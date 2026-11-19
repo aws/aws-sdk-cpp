@@ -65,7 +65,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace Route53Profiles {
-using Route53ProfilesClientConfiguration = Aws::Client::GenericClientConfiguration;
 using Route53ProfilesEndpointProviderBase = Aws::Route53Profiles::Endpoint::Route53ProfilesEndpointProviderBase;
 using Route53ProfilesEndpointProvider = Aws::Route53Profiles::Endpoint::Route53ProfilesEndpointProvider;
 

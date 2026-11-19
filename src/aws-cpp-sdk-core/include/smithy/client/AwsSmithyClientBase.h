@@ -112,10 +112,11 @@ namespace client
           m_errorMarshaller(std::move(errorMarshaller)),
           m_interceptors({
               Aws::MakeShared<ChecksumInterceptor>("AwsSmithyClientBase", *m_clientConfig),
-              Aws::MakeShared<features::ChunkingInterceptor>("AwsSmithyClientBase", 
+              Aws::MakeShared<features::ChunkingInterceptor>("AwsSmithyClientBase",
                   m_httpClient->IsDefaultAwsHttpClient() ? Aws::Client::HttpClientChunkedMode::DEFAULT : m_clientConfig->httpClientChunkedMode,
                   m_clientConfig->awsChunkedBufferSize)
           })
+          m_interceptors(m_clientConfig->CreateInterceptors({m_httpClient})),
         {
             
             baseInit();

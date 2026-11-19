@@ -166,7 +166,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace mgn {
-using MgnClientConfiguration = Aws::Client::GenericClientConfiguration;
 using MgnEndpointProviderBase = Aws::mgn::Endpoint::MgnEndpointProviderBase;
 using MgnEndpointProvider = Aws::mgn::Endpoint::MgnEndpointProvider;
 
