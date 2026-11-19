@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/payments/PaymentsClient.h>
+#include <aws/payments/PaymentsClientConfiguration.h>
 #include <aws/payments/PaymentsClientPagination.h>
 #include <aws/payments/PaymentsEndpointProvider.h>
 #include <aws/payments/PaymentsErrorMarshaller.h>

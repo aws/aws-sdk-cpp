@@ -54,7 +54,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace Payments {
-using PaymentsClientConfiguration = Aws::Client::GenericClientConfiguration;
 using PaymentsEndpointProviderBase = Aws::Payments::Endpoint::PaymentsEndpointProviderBase;
 using PaymentsEndpointProvider = Aws::Payments::Endpoint::PaymentsEndpointProvider;
 

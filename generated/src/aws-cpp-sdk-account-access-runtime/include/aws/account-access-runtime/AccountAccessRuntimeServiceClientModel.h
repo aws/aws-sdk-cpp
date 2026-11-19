@@ -47,7 +47,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace AccountAccessRuntime {
-using AccountAccessRuntimeClientConfiguration = Aws::Client::GenericClientConfiguration;
 using AccountAccessRuntimeEndpointProviderBase = Aws::AccountAccessRuntime::Endpoint::AccountAccessRuntimeEndpointProviderBase;
 using AccountAccessRuntimeEndpointProvider = Aws::AccountAccessRuntime::Endpoint::AccountAccessRuntimeEndpointProvider;
 

@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/connectscheduling/ConnectSchedulingClient.h>
+#include <aws/connectscheduling/ConnectSchedulingClientConfiguration.h>
 #include <aws/connectscheduling/ConnectSchedulingEndpointProvider.h>
 #include <aws/connectscheduling/ConnectSchedulingErrorMarshaller.h>
 #include <aws/connectscheduling/ConnectSchedulingErrors.h>

@@ -35,8 +35,6 @@ TEST_F(ElasticLoadBalancingv2SmokeTestSuite, DescribeLoadBalancersSuccess )
 {
     Aws::ElasticLoadBalancingv2::ElasticLoadBalancingv2ClientConfiguration clientConfiguration;
     clientConfiguration.region = "us-west-2";
-    clientConfiguration.useFIPS = false;
-    clientConfiguration.useDualStack = false;
     auto clientSp = Aws::MakeShared<ElasticLoadBalancingv2Client>(ALLOCATION_TAG, clientConfiguration);
     //populate input params
     
@@ -48,8 +46,6 @@ TEST_F(ElasticLoadBalancingv2SmokeTestSuite, DescribeLoadBalancersFailure )
 {
     Aws::ElasticLoadBalancingv2::ElasticLoadBalancingv2ClientConfiguration clientConfiguration;
     clientConfiguration.region = "us-west-2";
-    clientConfiguration.useFIPS = false;
-    clientConfiguration.useDualStack = false;
     auto clientSp = Aws::MakeShared<ElasticLoadBalancingv2Client>(ALLOCATION_TAG, clientConfiguration);
     //Prepare test data
     auto GetdescribeloadbalancersElemLvl0Idx0 = [&]() -> Aws::Vector<Aws::String>

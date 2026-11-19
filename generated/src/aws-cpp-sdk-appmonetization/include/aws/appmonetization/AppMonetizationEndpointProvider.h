@@ -4,8 +4,8 @@
  */
 
 #pragma once
+#include <aws/appmonetization/AppMonetizationClientConfiguration.h>
 #include <aws/appmonetization/AppMonetization_EXPORTS.h>
-#include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/core/endpoint/BDDEndpointProvider.h>
 #include <aws/core/endpoint/EndpointParameter.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -14,14 +14,23 @@
 namespace Aws {
 namespace AppMonetization {
 namespace Endpoint {
+using AppMonetizationClientConfiguration = Aws::AppMonetization::AppMonetizationClientConfiguration;
 using EndpointParameters = Aws::Endpoint::EndpointParameters;
 using Aws::Endpoint::BDDEndpointProvider;
 using Aws::Endpoint::EndpointProviderBase;
 
 using AppMonetizationClientContextParameters = Aws::Endpoint::ClientContextParameters;
 
-using AppMonetizationClientConfiguration = Aws::Client::GenericClientConfiguration;
-using AppMonetizationBuiltInParameters = Aws::Endpoint::BuiltInParameters;
+class AWS_APPMONETIZATION_API AppMonetizationBuiltInParameters : public Aws::Endpoint::BuiltInParameters {
+ public:
+  virtual ~AppMonetizationBuiltInParameters() {};
+  using Aws::Endpoint::BuiltInParameters::SetFromClientConfiguration;
+  virtual void SetFromClientConfiguration(const AppMonetizationClientConfiguration& config);
+  virtual void SetFromClientConfiguration(const AppMonetizationClientConfiguration& config, const Aws::String& serviceName);
+
+ private:
+  void SetServiceSpecificParameters(const AppMonetizationClientConfiguration& config);
+};
 
 /**
  * The type for the AppMonetization Client Endpoint Provider.
@@ -34,6 +43,24 @@ using AppMonetizationEndpointProviderBase =
 using AppMonetizationDefaultEpProviderBase =
     BDDEndpointProvider<AppMonetizationClientConfiguration, AppMonetizationBuiltInParameters, AppMonetizationClientContextParameters>;
 
+}  // namespace Endpoint
+}  // namespace AppMonetization
+
+namespace Endpoint {
+/**
+ * Export endpoint provider symbols for Windows DLL, otherwise declare as extern
+ */
+AWS_APPMONETIZATION_EXTERN template class AWS_APPMONETIZATION_API Aws::Endpoint::EndpointProviderBase<
+    AppMonetization::Endpoint::AppMonetizationClientConfiguration, AppMonetization::Endpoint::AppMonetizationBuiltInParameters,
+    AppMonetization::Endpoint::AppMonetizationClientContextParameters>;
+
+AWS_APPMONETIZATION_EXTERN template class AWS_APPMONETIZATION_API Aws::Endpoint::BDDEndpointProvider<
+    AppMonetization::Endpoint::AppMonetizationClientConfiguration, AppMonetization::Endpoint::AppMonetizationBuiltInParameters,
+    AppMonetization::Endpoint::AppMonetizationClientContextParameters>;
+}  // namespace Endpoint
+
+namespace AppMonetization {
+namespace Endpoint {
 /**
  * Default endpoint provider used for this service
  */

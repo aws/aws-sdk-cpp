@@ -103,7 +103,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace Context {
-using ContextClientConfiguration = Aws::Client::GenericClientConfiguration;
 using ContextEndpointProviderBase = Aws::Context::Endpoint::ContextEndpointProviderBase;
 using ContextEndpointProvider = Aws::Context::Endpoint::ContextEndpointProvider;
 

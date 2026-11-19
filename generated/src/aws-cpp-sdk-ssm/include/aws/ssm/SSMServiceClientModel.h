@@ -232,7 +232,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace SSM {
-using SSMClientConfiguration = Aws::Client::GenericClientConfiguration;
 using SSMEndpointProviderBase = Aws::SSM::Endpoint::SSMEndpointProviderBase;
 using SSMEndpointProvider = Aws::SSM::Endpoint::SSMEndpointProvider;
 

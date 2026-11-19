@@ -63,7 +63,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace CloudExtensions {
-using CloudExtensionsClientConfiguration = Aws::Client::GenericClientConfiguration;
 using CloudExtensionsEndpointProviderBase = Aws::CloudExtensions::Endpoint::CloudExtensionsEndpointProviderBase;
 using CloudExtensionsEndpointProvider = Aws::CloudExtensions::Endpoint::CloudExtensionsEndpointProvider;
 

@@ -4,24 +4,33 @@
  */
 
 #pragma once
-#include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/core/endpoint/BDDEndpointProvider.h>
 #include <aws/core/endpoint/EndpointParameter.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
+#include <aws/credentialbroker-control/CredentialBrokerControlClientConfiguration.h>
 #include <aws/credentialbroker-control/CredentialBrokerControl_EXPORTS.h>
 
 namespace Aws {
 namespace CredentialBrokerControl {
 namespace Endpoint {
+using CredentialBrokerControlClientConfiguration = Aws::CredentialBrokerControl::CredentialBrokerControlClientConfiguration;
 using EndpointParameters = Aws::Endpoint::EndpointParameters;
 using Aws::Endpoint::BDDEndpointProvider;
 using Aws::Endpoint::EndpointProviderBase;
 
 using CredentialBrokerControlClientContextParameters = Aws::Endpoint::ClientContextParameters;
 
-using CredentialBrokerControlClientConfiguration = Aws::Client::GenericClientConfiguration;
-using CredentialBrokerControlBuiltInParameters = Aws::Endpoint::BuiltInParameters;
+class AWS_CREDENTIALBROKERCONTROL_API CredentialBrokerControlBuiltInParameters : public Aws::Endpoint::BuiltInParameters {
+ public:
+  virtual ~CredentialBrokerControlBuiltInParameters() {};
+  using Aws::Endpoint::BuiltInParameters::SetFromClientConfiguration;
+  virtual void SetFromClientConfiguration(const CredentialBrokerControlClientConfiguration& config);
+  virtual void SetFromClientConfiguration(const CredentialBrokerControlClientConfiguration& config, const Aws::String& serviceName);
+
+ private:
+  void SetServiceSpecificParameters(const CredentialBrokerControlClientConfiguration& config);
+};
 
 /**
  * The type for the CredentialBrokerControl Client Endpoint Provider.
@@ -36,6 +45,26 @@ using CredentialBrokerControlDefaultEpProviderBase =
     BDDEndpointProvider<CredentialBrokerControlClientConfiguration, CredentialBrokerControlBuiltInParameters,
                         CredentialBrokerControlClientContextParameters>;
 
+}  // namespace Endpoint
+}  // namespace CredentialBrokerControl
+
+namespace Endpoint {
+/**
+ * Export endpoint provider symbols for Windows DLL, otherwise declare as extern
+ */
+AWS_CREDENTIALBROKERCONTROL_EXTERN template class AWS_CREDENTIALBROKERCONTROL_API
+    Aws::Endpoint::EndpointProviderBase<CredentialBrokerControl::Endpoint::CredentialBrokerControlClientConfiguration,
+                                        CredentialBrokerControl::Endpoint::CredentialBrokerControlBuiltInParameters,
+                                        CredentialBrokerControl::Endpoint::CredentialBrokerControlClientContextParameters>;
+
+AWS_CREDENTIALBROKERCONTROL_EXTERN template class AWS_CREDENTIALBROKERCONTROL_API
+    Aws::Endpoint::BDDEndpointProvider<CredentialBrokerControl::Endpoint::CredentialBrokerControlClientConfiguration,
+                                       CredentialBrokerControl::Endpoint::CredentialBrokerControlBuiltInParameters,
+                                       CredentialBrokerControl::Endpoint::CredentialBrokerControlClientContextParameters>;
+}  // namespace Endpoint
+
+namespace CredentialBrokerControl {
+namespace Endpoint {
 /**
  * Default endpoint provider used for this service
  */

@@ -48,7 +48,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace SageMakerInferenceRouterRuntime {
-using SageMakerInferenceRouterRuntimeClientConfiguration = Aws::Client::GenericClientConfiguration;
 using SageMakerInferenceRouterRuntimeEndpointProviderBase =
     Aws::SageMakerInferenceRouterRuntime::Endpoint::SageMakerInferenceRouterRuntimeEndpointProviderBase;
 using SageMakerInferenceRouterRuntimeEndpointProvider =

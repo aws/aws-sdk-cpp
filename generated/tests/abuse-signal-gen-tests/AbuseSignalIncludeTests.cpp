@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/abuse-signal/AbuseSignalClient.h>
+#include <aws/abuse-signal/AbuseSignalClientConfiguration.h>
 #include <aws/abuse-signal/AbuseSignalClientPagination.h>
 #include <aws/abuse-signal/AbuseSignalEndpointProvider.h>
 #include <aws/abuse-signal/AbuseSignalErrorMarshaller.h>

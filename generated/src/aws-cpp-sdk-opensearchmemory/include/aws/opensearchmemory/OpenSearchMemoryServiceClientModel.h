@@ -67,7 +67,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace OpenSearchMemory {
-using OpenSearchMemoryClientConfiguration = Aws::Client::GenericClientConfiguration;
 using OpenSearchMemoryEndpointProviderBase = Aws::OpenSearchMemory::Endpoint::OpenSearchMemoryEndpointProviderBase;
 using OpenSearchMemoryEndpointProvider = Aws::OpenSearchMemory::Endpoint::OpenSearchMemoryEndpointProvider;
 

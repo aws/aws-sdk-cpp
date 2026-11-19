@@ -80,7 +80,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace BackupExternal {
-using BackupExternalClientConfiguration = Aws::Client::GenericClientConfiguration;
 using BackupExternalEndpointProviderBase = Aws::BackupExternal::Endpoint::BackupExternalEndpointProviderBase;
 using BackupExternalEndpointProvider = Aws::BackupExternal::Endpoint::BackupExternalEndpointProvider;
 

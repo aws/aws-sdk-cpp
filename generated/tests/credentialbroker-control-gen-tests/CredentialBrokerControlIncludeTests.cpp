@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/credentialbroker-control/CredentialBrokerControlClient.h>
+#include <aws/credentialbroker-control/CredentialBrokerControlClientConfiguration.h>
 #include <aws/credentialbroker-control/CredentialBrokerControlClientPagination.h>
 #include <aws/credentialbroker-control/CredentialBrokerControlEndpointProvider.h>
 #include <aws/credentialbroker-control/CredentialBrokerControlErrorMarshaller.h>

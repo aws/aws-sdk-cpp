@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/account-access-runtime/AccountAccessRuntimeClient.h>
+#include <aws/account-access-runtime/AccountAccessRuntimeClientConfiguration.h>
 #include <aws/account-access-runtime/AccountAccessRuntimeClientPagination.h>
 #include <aws/account-access-runtime/AccountAccessRuntimeEndpointProvider.h>
 #include <aws/account-access-runtime/AccountAccessRuntimeErrorMarshaller.h>

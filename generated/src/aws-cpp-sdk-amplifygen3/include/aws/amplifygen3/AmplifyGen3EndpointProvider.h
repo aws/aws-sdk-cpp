@@ -4,8 +4,8 @@
  */
 
 #pragma once
+#include <aws/amplifygen3/AmplifyGen3ClientConfiguration.h>
 #include <aws/amplifygen3/AmplifyGen3_EXPORTS.h>
-#include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/core/endpoint/BDDEndpointProvider.h>
 #include <aws/core/endpoint/EndpointParameter.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -14,14 +14,23 @@
 namespace Aws {
 namespace AmplifyGen3 {
 namespace Endpoint {
+using AmplifyGen3ClientConfiguration = Aws::AmplifyGen3::AmplifyGen3ClientConfiguration;
 using EndpointParameters = Aws::Endpoint::EndpointParameters;
 using Aws::Endpoint::BDDEndpointProvider;
 using Aws::Endpoint::EndpointProviderBase;
 
 using AmplifyGen3ClientContextParameters = Aws::Endpoint::ClientContextParameters;
 
-using AmplifyGen3ClientConfiguration = Aws::Client::GenericClientConfiguration;
-using AmplifyGen3BuiltInParameters = Aws::Endpoint::BuiltInParameters;
+class AWS_AMPLIFYGEN3_API AmplifyGen3BuiltInParameters : public Aws::Endpoint::BuiltInParameters {
+ public:
+  virtual ~AmplifyGen3BuiltInParameters() {};
+  using Aws::Endpoint::BuiltInParameters::SetFromClientConfiguration;
+  virtual void SetFromClientConfiguration(const AmplifyGen3ClientConfiguration& config);
+  virtual void SetFromClientConfiguration(const AmplifyGen3ClientConfiguration& config, const Aws::String& serviceName);
+
+ private:
+  void SetServiceSpecificParameters(const AmplifyGen3ClientConfiguration& config);
+};
 
 /**
  * The type for the AmplifyGen3 Client Endpoint Provider.
@@ -34,6 +43,24 @@ using AmplifyGen3EndpointProviderBase =
 using AmplifyGen3DefaultEpProviderBase =
     BDDEndpointProvider<AmplifyGen3ClientConfiguration, AmplifyGen3BuiltInParameters, AmplifyGen3ClientContextParameters>;
 
+}  // namespace Endpoint
+}  // namespace AmplifyGen3
+
+namespace Endpoint {
+/**
+ * Export endpoint provider symbols for Windows DLL, otherwise declare as extern
+ */
+AWS_AMPLIFYGEN3_EXTERN template class AWS_AMPLIFYGEN3_API Aws::Endpoint::EndpointProviderBase<
+    AmplifyGen3::Endpoint::AmplifyGen3ClientConfiguration, AmplifyGen3::Endpoint::AmplifyGen3BuiltInParameters,
+    AmplifyGen3::Endpoint::AmplifyGen3ClientContextParameters>;
+
+AWS_AMPLIFYGEN3_EXTERN template class AWS_AMPLIFYGEN3_API Aws::Endpoint::BDDEndpointProvider<
+    AmplifyGen3::Endpoint::AmplifyGen3ClientConfiguration, AmplifyGen3::Endpoint::AmplifyGen3BuiltInParameters,
+    AmplifyGen3::Endpoint::AmplifyGen3ClientContextParameters>;
+}  // namespace Endpoint
+
+namespace AmplifyGen3 {
+namespace Endpoint {
 /**
  * Default endpoint provider used for this service
  */
