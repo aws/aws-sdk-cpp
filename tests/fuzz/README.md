@@ -4,7 +4,8 @@ Coverage-guided fuzzing for the schema-based serde in `aws-cpp-sdk-core`
 (`src/aws-cpp-sdk-core/{include,source}/smithy/client/schema/`), built on
 [google/fuzztest](https://github.com/google/fuzztest).
 
-FuzzTest requires Linux and Clang, so everything runs in a container. `tools/scripts/run_fuzz.sh` builds the
+FuzzTest requires Linux and Clang, so everything runs in an Amazon Linux 2023 container
+(`tools/CI/docker-file/AmazonLinux2023-schema-fuzz`) with Clang 18. `tools/scripts/run_fuzz.sh` builds the
 image, configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON`, and runs
 `aws-cpp-sdk-schema-fuzz-tests`. The build tree lives in the Docker volume `aws-sdk-cpp-schema-fuzz-build`.
 
@@ -30,7 +31,7 @@ FuzzTest's default stack limit (128 KiB) is too small for the seeds, which nest 
 raises it to 2304 KiB. A "stack limit exceeded" failure therefore means the stack used per nesting level has grown.
 
 `SCHEMA_FUZZ_LOCALE` sets `LC_NUMERIC` before the SDK starts, e.g. `SCHEMA_FUZZ_LOCALE=de_DE.UTF-8 run_fuzz.sh campaign`
-runs every target with a ',' decimal point. The image generates `de_DE.UTF-8`.
+runs every target with a ',' decimal point. The image installs `de_DE.UTF-8` (`glibc-langpack-de`).
 
 On a Linux host the container runs as the calling user, so files it writes under `tests/fuzz/reproducers/` stay yours;
 the first such run hands an existing root-owned build volume over to that user.

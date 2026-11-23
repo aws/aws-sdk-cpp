@@ -138,9 +138,9 @@ echo "=== campaign: ${FAILED} failed"
 [ "${FAILED}" -eq 0 ]
 EOS
 
-BUILD_DIR="/build/schema-fuzz-$(echo "${FUZZING}" | tr '[:upper:]' '[:lower:]')"
+BUILD_DIR="/build/schema-fuzz-al2023-$(echo "${FUZZING}" | tr '[:upper:]' '[:lower:]')"
 
-docker build -q -t "${IMAGE}" "${REPO_ROOT}/tools/CI/docker-file/Ubuntu/24.04-schema-fuzz" >/dev/null
+docker build -q -t "${IMAGE}" "${REPO_ROOT}/tools/CI/docker-file/AmazonLinux2023-schema-fuzz" >/dev/null
 
 DOCKER_RUN=(docker run --rm)
 if [ "${MODE}" != "unit" ] && command -v caffeinate >/dev/null 2>&1; then
