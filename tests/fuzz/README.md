@@ -4,8 +4,8 @@ Coverage-guided fuzzing for the schema-based serde in `aws-cpp-sdk-core`
 (`src/aws-cpp-sdk-core/{include,source}/smithy/client/schema/`), built on
 [google/fuzztest](https://github.com/google/fuzztest).
 
-FuzzTest requires Linux and Clang, so everything runs in an Amazon Linux 2023 container
-(`tools/CI/docker-file/AmazonLinux2023-schema-fuzz`) with Clang 18.
+FuzzTest supports only Linux with Clang (GCC is not supported), so on every host, macOS included, the build and the runs
+happen in an Amazon Linux 2023 container (`tools/CI/docker-file/AmazonLinux2023-schema-fuzz`) with Clang 18.
 `tools/scripts/run_fuzz.sh build` configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON` and builds
 `aws-cpp-sdk-schema-fuzz-tests`; every other mode only runs a binary built that way. The build trees live in the Docker
 volume `aws-sdk-cpp-schema-fuzz-build`. `BUILD_ONLY=sts` is there because an empty `BUILD_ONLY` configures every service;
@@ -30,9 +30,10 @@ the binary reads `corpus/` from the path it was built at (`/src`).
 
 `fuzz`, `campaign`, `repro` and `replay` pass `--stack_limit_kb=2304`; all but `repro` also pass
 `--time_limit_per_input=10s`. Durations are `<number><s|m|h>`; anything else is a usage error. Arguments
-reach the container as positional parameters, so spaces, globs and quotes in gtest filters survive. On
-macOS these modes run under `caffeinate -i`, because host idle sleep freezes the container clock and
-FuzzTest then reports a false per-input timeout (closing the lid on battery still sleeps the host).
+reach the container as positional parameters, so spaces, globs and quotes in gtest filters survive. On a
+macOS host these modes run under `caffeinate -i`, because host idle sleep freezes the container clock and
+FuzzTest then reports a false per-input timeout (closing the lid on battery still sleeps the host). `caffeinate` is
+macOS-only; the script uses it only when it is on the `PATH`, so Linux hosts and CI skip it.
 
 FuzzTest's default stack limit (128 KiB) is too small for the seeds, which nest `MAX_NESTING_DEPTH` deep, so the script
 raises it to 2304 KiB. A "stack limit exceeded" failure therefore means the stack used per nesting level has grown.
