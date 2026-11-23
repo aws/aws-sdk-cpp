@@ -2,12 +2,12 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0.
 
-# Builds and runs aws-cpp-sdk-schema-fuzz-tests in a Linux container. See tests/fuzz/README.md.
+# Builds, then separately runs, aws-cpp-sdk-schema-fuzz-tests in a Linux container. See tests/fuzz/README.md.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 IMAGE="aws-sdk-cpp-schema-fuzz"
-MODE="${1:-unit}"
+MODE="${1:-}"
 shift || true
 
 STACK_LIMIT_KB=2304
@@ -17,8 +17,9 @@ DURATION_PATTERN='^[0-9]+[smh]$'
 BYTE_TARGET_PATTERN='\.(DeserializeNeverCrashes|ReserializeIsStable|DeserializeResponse[A-Za-z]*|ReadDocumentNeverCrashes|JsonMatchesReference|XmlMatchesReference)$'
 
 usage() {
-  echo "usage: $0 unit [gtest-args...] | fuzz <Suite.Test> <duration> | campaign [duration] [jobs] | repro <Suite.Test> <repo-path> | replay <Suite.Test> <repo-path>" >&2
-  echo "       duration is <number><s|m|h>, e.g. 90s, 10m, 2h" >&2
+  echo "usage: $0 build <unit|fuzzing>" >&2
+  echo "       $0 unit [gtest-args...] | fuzz <Suite.Test> <duration> | campaign [duration] [jobs] | repro <Suite.Test> <repo-path> | replay <Suite.Test> <repo-path>" >&2
+  echo "       duration is <number><s|m|h>, e.g. 90s, 10m, 2h; unit runs the unit build, every other mode the fuzzing build" >&2
   exit 2
 }
 
@@ -40,6 +41,13 @@ ENV_ARGS=()
 RUN_ARGS=()
 REPRODUCERS_OUT_DIR=""
 case "${MODE}" in
+  build)
+    [ $# -eq 1 ] || usage
+    case "$1" in
+      unit) FUZZING=OFF ;;
+      fuzzing) FUZZING=ON ;;
+      *) usage ;;
+    esac ;;
   unit) FUZZING=OFF; RUN_ARGS=("$@") ;;
   fuzz)
     [ $# -eq 2 ] || usage
@@ -139,11 +147,13 @@ echo "=== campaign: ${FAILED} failed"
 EOS
 
 BUILD_DIR="/build/schema-fuzz-al2023-$(echo "${FUZZING}" | tr '[:upper:]' '[:lower:]')"
+BUILD_KIND="$([ "${FUZZING}" = ON ] && echo fuzzing || echo unit)"
+BIN="${BUILD_DIR}/tests/fuzz/aws-cpp-sdk-schema-fuzz-tests"
 
 docker build -q -t "${IMAGE}" "${REPO_ROOT}/tools/CI/docker-file/AmazonLinux2023-schema-fuzz" >/dev/null
 
 DOCKER_RUN=(docker run --rm)
-if [ "${MODE}" != "unit" ] && command -v caffeinate >/dev/null 2>&1; then
+if [[ "${MODE}" != unit && "${MODE}" != build ]] && command -v caffeinate >/dev/null 2>&1; then
   # Idle sleep freezes the container clock and FuzzTest then reports a false per-input timeout.
   DOCKER_RUN=(caffeinate -i docker run --rm)
 fi
@@ -154,11 +164,20 @@ if [ "$(uname -s)" = Linux ]; then
     sh -c '[ "$(stat -c %u:%g /build)" = "$1" ] || chown -R "$1" /build' _ "${HOST_IDS}"
   DOCKER_RUN+=(--user "${HOST_IDS}" -e HOME=/tmp)
 fi
+# A binary built by an earlier step, e.g. a CI artifact, runs in place of the build volume's.
+if [ "${MODE}" != build ] && [ -n "${SCHEMA_FUZZ_BIN:-}" ]; then
+  if [ ! -f "${SCHEMA_FUZZ_BIN}" ]; then
+    echo "SCHEMA_FUZZ_BIN '${SCHEMA_FUZZ_BIN}' is not a file" >&2
+    exit 2
+  fi
+  BIN="/opt/schema-fuzz/aws-cpp-sdk-schema-fuzz-tests"
+  DOCKER_RUN+=(-v "$(cd "$(dirname "${SCHEMA_FUZZ_BIN}")" && pwd)/$(basename "${SCHEMA_FUZZ_BIN}"):${BIN}:ro")
+fi
 
-# User-controlled values reach the inner script only as environment variables or positional parameters.
-read -r -d '' INNER_RUN <<'EOS' || true
+# User-controlled values reach the inner scripts only as environment variables or positional parameters.
+read -r -d '' INNER_BUILD <<'EOS' || true
 set -euo pipefail
-if [ -n "${FUZZTEST_REPRODUCERS_OUT_DIR}" ]; then mkdir -p "${FUZZTEST_REPRODUCERS_OUT_DIR}"; fi
+# BUILD_ONLY must name a client or every service is configured; only the fuzz target is built, so STS is never compiled.
 cmake -S /src -B "${BUILD_DIR}" -G Ninja \
   -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DBUILD_ONLY=sts \
@@ -169,7 +188,15 @@ cmake -S /src -B "${BUILD_DIR}" -G Ninja \
   -DENABLE_SCHEMA_FUZZ_TESTS=ON \
   -DFUZZTEST_FUZZING_MODE="${FUZZING}" >/dev/null
 cmake --build "${BUILD_DIR}" --target aws-cpp-sdk-schema-fuzz-tests
-BIN="${BUILD_DIR}/tests/fuzz/aws-cpp-sdk-schema-fuzz-tests"
+EOS
+
+read -r -d '' INNER_RUN <<'EOS' || true
+set -euo pipefail
+if [ ! -x "${BIN}" ]; then
+  echo "${BIN} does not exist; build it first: tools/scripts/run_fuzz.sh build ${BUILD_KIND}" >&2
+  exit 1
+fi
+if [ -n "${FUZZTEST_REPRODUCERS_OUT_DIR}" ]; then mkdir -p "${FUZZTEST_REPRODUCERS_OUT_DIR}"; fi
 if [ "${FUZZ_MODE}" = campaign ]; then
   bash -c "${CAMPAIGN_RUN}" _ "${BIN}" "$1" "$2" "${CAMPAIGN_RSS_MB}" "${STACK_LIMIT_KB}"
 else
@@ -186,7 +213,9 @@ EOS
   -e FUZZ_MODE="${MODE}" \
   -e FUZZING="${FUZZING}" \
   -e BUILD_DIR="${BUILD_DIR}" \
+  -e BUILD_KIND="${BUILD_KIND}" \
+  -e BIN="${BIN}" \
   -e CAMPAIGN_RSS_MB="${CAMPAIGN_RSS_MB}" \
   -e STACK_LIMIT_KB="${STACK_LIMIT_KB}" \
   -e SCHEMA_FUZZ_LOCALE="${SCHEMA_FUZZ_LOCALE:-}" \
-  "${IMAGE}" bash -c "${INNER_RUN}" _ ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}
+  "${IMAGE}" bash -c "$([ "${MODE}" = build ] && echo "${INNER_BUILD}" || echo "${INNER_RUN}")" _ ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}

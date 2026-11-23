@@ -5,21 +5,28 @@ Coverage-guided fuzzing for the schema-based serde in `aws-cpp-sdk-core`
 [google/fuzztest](https://github.com/google/fuzztest).
 
 FuzzTest requires Linux and Clang, so everything runs in an Amazon Linux 2023 container
-(`tools/CI/docker-file/AmazonLinux2023-schema-fuzz`) with Clang 18. `tools/scripts/run_fuzz.sh` builds the
-image, configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON`, and runs
-`aws-cpp-sdk-schema-fuzz-tests`. The build tree lives in the Docker volume `aws-sdk-cpp-schema-fuzz-build`.
+(`tools/CI/docker-file/AmazonLinux2023-schema-fuzz`) with Clang 18.
+`tools/scripts/run_fuzz.sh build` configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON` and builds
+`aws-cpp-sdk-schema-fuzz-tests`; every other mode only runs a binary built that way. The build trees live in the Docker
+volume `aws-sdk-cpp-schema-fuzz-build`. `BUILD_ONLY=sts` is there because an empty `BUILD_ONLY` configures every service;
+only the fuzz target is built, so STS is never compiled.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
+| `tools/scripts/run_fuzz.sh build <unit\|fuzzing>` | Builds the binary the run modes use: `unit` for `unit`, `fuzzing` (coverage-instrumented, `-DFUZZTEST_FUZZING_MODE=ON`) for the rest. Re-run it after changing code. |
 | `tools/scripts/run_fuzz.sh unit [gtest-args]` | Unit-test mode: every target replays its seeds and `corpus/`, plus a short random burst; plain gtests run too. ASan + UBSan (`SCHEMA_FUZZ_UNIT_SANITIZERS`, on by default), no coverage instrumentation. |
 | `tools/scripts/run_fuzz.sh fuzz <Suite.Test> <duration>` | One target, coverage-guided, ASan + UBSan, e.g. `10m`. |
 | `tools/scripts/run_fuzz.sh campaign [duration] [jobs]` | Every `FUZZ_TEST` in parallel, `<duration>` each (default `30m`); see [Campaign](#campaign). |
 | `tools/scripts/run_fuzz.sh repro <Suite.Test> <repo-path>` | Runs one raw byte file as the only seed, under sanitizers. Byte targets only; typed targets are rejected with a pointer to `replay`. |
 | `tools/scripts/run_fuzz.sh replay <Suite.Test> <repo-path>` | Replays a FuzzTest reproducer file with `FUZZTEST_REPLAY=/src/<repo-path>` against the fuzzing-mode binary, under sanitizers. Works for every target. |
 
-Example: `run_fuzz.sh unit --gtest_filter='JsonCodecFuzz.*'`.
+Example: `run_fuzz.sh build unit && run_fuzz.sh unit --gtest_filter='JsonCodecFuzz.*'`.
+
+A run mode fails if its binary has not been built. `SCHEMA_FUZZ_BIN=<host-path>` runs a binary built elsewhere, such as a
+CI artifact, instead of the one in the build volume; it must be built from this checkout with the matching mode, because
+the binary reads `corpus/` from the path it was built at (`/src`).
 
 `fuzz`, `campaign`, `repro` and `replay` pass `--stack_limit_kb=2304`; all but `repro` also pass
 `--time_limit_per_input=10s`. Durations are `<number><s|m|h>`; anything else is a usage error. Arguments
@@ -51,7 +58,7 @@ Reproducer files for failures found by `fuzz` and `campaign` are written to `tes
 
 ## Campaign
 
-`run_fuzz.sh campaign [duration] [jobs]` builds once, lists the targets with `--list_fuzz_tests`, and
+`run_fuzz.sh campaign [duration] [jobs]` uses the `fuzzing` build, lists the targets with `--list_fuzz_tests`, and
 runs one process per target in a job pool, so a finding in one target does not stop the others.
 
 - Each process gets `--rss_limit_mb` (default 2560, override with `FUZZ_CAMPAIGN_RSS_MB`),
@@ -193,7 +200,7 @@ named for a float bug can hold an `<IntegerValue>` body that reaches `FloatValue
 Add a schema to `FuzzSchemas.cpp` and every byte target picks it up; keep ids free of `#`, because
 the XML serializer uses the shape id as the root element name. For a new codec, add a
 `targets/<Name>Fuzz.cpp` that calls the shared oracles with that codec and its tolerance. New files
-are globbed, so re-run the script (it re-configures CMake).
+are globbed, so re-run `run_fuzz.sh build` (it re-configures CMake).
 
 Seeds passed to `.WithSeeds` must be lambdas (`.WithSeeds([] { ... })`). `FUZZ_TEST` registration
 runs before `Aws::InitAPI`, so an eager seed list would build schema objects too early.
