@@ -15,6 +15,7 @@
 #include <cstdio>
 #include <cstring>
 #include <functional>
+#include <limits>
 
 #ifdef _WIN32
 #include <Windows.h>
@@ -435,6 +436,15 @@ namespace
         const auto localized = InCLocaleForm(text);
         return localized.has_value() && std::strtof(localized->c_str(), nullptr) == value;
     }
+
+    template <typename T>
+    Aws::String FormatToPrecision(T value, int precision)
+    {
+        Aws::OStringStream stream;
+        stream.imbue(std::locale::classic());
+        stream << std::setprecision(precision) << value;
+        return stream.str();
+    }
 }
 
 Aws::Crt::Optional<double> StringUtils::ParseDouble(const Aws::String& source)
@@ -453,37 +463,25 @@ Aws::Crt::Optional<double> StringUtils::ParseDouble(const Aws::String& source)
     return value;
 }
 
-Aws::String StringUtils::FormatRoundTripDouble(double value)
+Aws::String StringUtils::FormatLosslessDouble(double value)
 {
-    Aws::OStringStream s15;
-    s15.imbue(std::locale::classic());
-    s15 << std::setprecision(15) << value;
-    Aws::String text = s15.str();
+    const Aws::String text = FormatToPrecision(value, std::numeric_limits<double>::digits10);
     const auto reparsed = ParseDouble(text);
     if (reparsed.has_value() && *reparsed == value)
     {
         return text;
     }
-    Aws::OStringStream s17;
-    s17.imbue(std::locale::classic());
-    s17 << std::setprecision(17) << value;
-    return s17.str();
+    return FormatToPrecision(value, std::numeric_limits<double>::max_digits10);
 }
 
-Aws::String StringUtils::FormatRoundTripFloat(float value)
+Aws::String StringUtils::FormatLosslessFloat(float value)
 {
-    Aws::OStringStream s6;
-    s6.imbue(std::locale::classic());
-    s6 << std::setprecision(6) << value;
-    Aws::String text = s6.str();
-    if (!ReparsesAsFloat(text, value))
+    const Aws::String text = FormatToPrecision(value, std::numeric_limits<float>::digits10);
+    if (ReparsesAsFloat(text, value))
     {
-        Aws::OStringStream s9;
-        s9.imbue(std::locale::classic());
-        s9 << std::setprecision(9) << value;
-        text = s9.str();
+        return text;
     }
-    return text;
+    return FormatToPrecision(value, std::numeric_limits<float>::max_digits10);
 }
 
 Aws::String StringUtils::Join(const Aws::Vector<Aws::String>& elements, char delimiter)

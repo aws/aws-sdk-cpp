@@ -190,15 +190,17 @@ namespace Aws
             static Aws::Crt::Optional<double> ParseDouble(const Aws::String& source);
 
             /**
-             * Formats a double with 15 significant digits, or 17 when 15 does not round-trip.
+             * Formats a double in the classic locale with digits10 (15) significant digits, or max_digits10 (17)
+             * when 15 do not parse back to the same value, as cJSON does.
              */
-            static Aws::String FormatRoundTripDouble(double value);
+            static Aws::String FormatLosslessDouble(double value);
 
 
             /**
-             * Formats a finite float with 6 significant digits, or 9 when 6 does not round-trip.
+             * Formats a finite float in the classic locale with digits10 (6) significant digits, or max_digits10 (9)
+             * when 6 do not parse back to the same value.
              */
-            static Aws::String FormatRoundTripFloat(float value);
+            static Aws::String FormatLosslessFloat(float value);
 
 
 

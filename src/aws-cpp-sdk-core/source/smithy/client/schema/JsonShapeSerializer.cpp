@@ -87,7 +87,7 @@ class JsonShapeSerializer::Impl final : public ShapeSerializer {
   // Preserve the double type through a JSON round-trip: an integral-valued double formats as "2",
   // which the document deserializer reclassifies as Long. Append a ".0" marker when absent.
   static Aws::String FormatDouble(double value) {
-    Aws::String text = StringUtils::FormatRoundTripDouble(value);
+    Aws::String text = StringUtils::FormatLosslessDouble(value);
     if (text.find_first_of(".eE") == Aws::String::npos) {
       text += ".0";
     }
@@ -95,7 +95,7 @@ class JsonShapeSerializer::Impl final : public ShapeSerializer {
   }
 
   static Aws::String FormatFloat(float value) {
-    Aws::String text = StringUtils::FormatRoundTripFloat(value);
+    Aws::String text = StringUtils::FormatLosslessFloat(value);
     if (text.find_first_of(".eE") == Aws::String::npos) {
       text += ".0";
     }

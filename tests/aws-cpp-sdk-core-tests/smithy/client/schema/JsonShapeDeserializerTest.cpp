@@ -1039,7 +1039,7 @@ TEST_F(JsonShapeDeserializerTest, FloatNarrowingBoundaries) {
   auto schema = Schema::CreateFloat("F");
   const auto readFloat = [&](double value) {
     Aws::Crt::Optional<float> got;
-    WithJson(Aws::Utils::StringUtils::FormatRoundTripDouble(value), [&](JsonShapeDeserializer& d) { got = d.ReadFloat(*schema); });
+    WithJson(Aws::Utils::StringUtils::FormatLosslessDouble(value), [&](JsonShapeDeserializer& d) { got = d.ReadFloat(*schema); });
     return got;
   };
   const double max = static_cast<double>((std::numeric_limits<float>::max)());

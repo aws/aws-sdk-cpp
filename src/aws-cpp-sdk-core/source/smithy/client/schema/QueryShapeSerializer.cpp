@@ -64,7 +64,7 @@ class QueryShapeSerializer::Impl final : public ShapeSerializer {
   void WriteLong(const Schema&, int64_t value) override { EmitField(StringUtils::to_string(value)); }
   void WriteFloat(const Schema&, float value) override {
     EmitField(StringUtils::URLEncode(
-        (std::isfinite(value) ? StringUtils::FormatRoundTripFloat(value) : FormatFloatingPoint(static_cast<double>(value))).c_str()));
+        (std::isfinite(value) ? StringUtils::FormatLosslessFloat(value) : FormatFloatingPoint(static_cast<double>(value))).c_str()));
   }
   void WriteDouble(const Schema&, double value) override { EmitField(StringUtils::URLEncode(FormatFloatingPoint(value).c_str())); }
   void WriteString(const Schema&, const Aws::String& value) override { EmitField(StringUtils::URLEncode(value.c_str())); }
@@ -286,7 +286,7 @@ class QueryShapeSerializer::Impl final : public ShapeSerializer {
 
   static Aws::String FormatFloatingPoint(double value) {
     if (std::isfinite(value)) {
-      return StringUtils::FormatRoundTripDouble(value);
+      return StringUtils::FormatLosslessDouble(value);
     }
     if (std::isnan(value)) {
       return "NaN";

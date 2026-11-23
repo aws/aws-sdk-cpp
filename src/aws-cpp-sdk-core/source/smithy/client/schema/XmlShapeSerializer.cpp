@@ -31,9 +31,9 @@ Aws::String NonFiniteText(double value) {
   return value > 0 ? "Infinity" : "-Infinity";
 }
 
-Aws::String FloatText(float value) { return std::isfinite(value) ? StringUtils::FormatRoundTripFloat(value) : NonFiniteText(value); }
+Aws::String FloatText(float value) { return std::isfinite(value) ? StringUtils::FormatLosslessFloat(value) : NonFiniteText(value); }
 
-Aws::String DoubleText(double value) { return std::isfinite(value) ? StringUtils::FormatRoundTripDouble(value) : NonFiniteText(value); }
+Aws::String DoubleText(double value) { return std::isfinite(value) ? StringUtils::FormatLosslessDouble(value) : NonFiniteText(value); }
 
 void AppendXmlEscaped(Aws::String& buf, const Aws::String& value) {
   const char* data = value.data();

@@ -687,8 +687,8 @@ TEST_F(StringUtilsTest, NumberConversionsIgnoreTheCNumericLocale)
     ASSERT_TRUE(StringUtils::ParseDouble("-1.5e-3").has_value());
     ASSERT_DOUBLE_EQ(-1.5e-3, StringUtils::ParseDouble("-1.5e-3").value());
     ASSERT_FALSE(StringUtils::ParseDouble("3,14").has_value());
-    ASSERT_EQ("0.1", StringUtils::FormatRoundTripDouble(0.1));
-    ASSERT_EQ("0.1", StringUtils::FormatRoundTripFloat(0.1f));
+    ASSERT_EQ("0.1", StringUtils::FormatLosslessDouble(0.1));
+    ASSERT_EQ("0.1", StringUtils::FormatLosslessFloat(0.1f));
 }
 
 TEST_F(StringUtilsTest, FormattingIgnoresTheGlobalLocale)
@@ -699,42 +699,42 @@ TEST_F(StringUtilsTest, FormattingIgnoresTheGlobalLocale)
         GTEST_SKIP() << "de_DE.UTF-8 is not installed";
     }
     ASSERT_EQ("1234567", StringUtils::to_string(1234567));
-    ASSERT_EQ("3.14", StringUtils::FormatRoundTripDouble(3.14));
-    ASSERT_EQ("3.14", StringUtils::FormatRoundTripFloat(3.14f));
+    ASSERT_EQ("3.14", StringUtils::FormatLosslessDouble(3.14));
+    ASSERT_EQ("3.14", StringUtils::FormatLosslessFloat(3.14f));
     ASSERT_TRUE(StringUtils::ParseDouble("3.14").has_value());
     ASSERT_DOUBLE_EQ(3.14, StringUtils::ParseDouble("3.14").value());
 }
 
-TEST_F(StringUtilsTest, TestFormatRoundTripDouble)
+TEST_F(StringUtilsTest, TestFormatLosslessDouble)
 {
-    ASSERT_EQ("0", StringUtils::FormatRoundTripDouble(0.0));
-    ASSERT_EQ("0.1", StringUtils::FormatRoundTripDouble(0.1));
-    ASSERT_EQ("-2.5", StringUtils::FormatRoundTripDouble(-2.5));
-    ASSERT_EQ("3.14", StringUtils::FormatRoundTripDouble(3.14));
-    ASSERT_EQ("2147483647", StringUtils::FormatRoundTripDouble(2147483647.0));
+    ASSERT_EQ("0", StringUtils::FormatLosslessDouble(0.0));
+    ASSERT_EQ("0.1", StringUtils::FormatLosslessDouble(0.1));
+    ASSERT_EQ("-2.5", StringUtils::FormatLosslessDouble(-2.5));
+    ASSERT_EQ("3.14", StringUtils::FormatLosslessDouble(3.14));
+    ASSERT_EQ("2147483647", StringUtils::FormatLosslessDouble(2147483647.0));
     // 15 digits would print "0.3", which reparses to a different double.
-    ASSERT_EQ("0.30000000000000004", StringUtils::FormatRoundTripDouble(0.1 + 0.2));
-    ASSERT_EQ("1.7976931348623157e+308", StringUtils::FormatRoundTripDouble((std::numeric_limits<double>::max)()));
+    ASSERT_EQ("0.30000000000000004", StringUtils::FormatLosslessDouble(0.1 + 0.2));
+    ASSERT_EQ("1.7976931348623157e+308", StringUtils::FormatLosslessDouble((std::numeric_limits<double>::max)()));
 
     for (const double value : {0.1 + 0.2, 1.0 / 3.0, 123456789.123456789, 5e-324, -(std::numeric_limits<double>::max)()})
     {
-        ASSERT_EQ(value, StringUtils::ParseDouble(StringUtils::FormatRoundTripDouble(value)).value());
+        ASSERT_EQ(value, StringUtils::ParseDouble(StringUtils::FormatLosslessDouble(value)).value());
     }
 }
 
-TEST_F(StringUtilsTest, TestFormatRoundTripFloat)
+TEST_F(StringUtilsTest, TestFormatLosslessFloat)
 {
-    ASSERT_EQ("0", StringUtils::FormatRoundTripFloat(0.0f));
-    ASSERT_EQ("0.1", StringUtils::FormatRoundTripFloat(0.1f));
-    ASSERT_EQ("3.14", StringUtils::FormatRoundTripFloat(3.14f));
+    ASSERT_EQ("0", StringUtils::FormatLosslessFloat(0.0f));
+    ASSERT_EQ("0.1", StringUtils::FormatLosslessFloat(0.1f));
+    ASSERT_EQ("3.14", StringUtils::FormatLosslessFloat(3.14f));
     // 6 digits would print "1.67772e+07" and "1", which reparse to different floats.
-    ASSERT_EQ("16777216", StringUtils::FormatRoundTripFloat(16777216.0f));
-    ASSERT_EQ("1.00000012", StringUtils::FormatRoundTripFloat(std::nextafter(1.0f, 2.0f)));
-    ASSERT_EQ("3.40282347e+38", StringUtils::FormatRoundTripFloat((std::numeric_limits<float>::max)()));
+    ASSERT_EQ("16777216", StringUtils::FormatLosslessFloat(16777216.0f));
+    ASSERT_EQ("1.00000012", StringUtils::FormatLosslessFloat(std::nextafter(1.0f, 2.0f)));
+    ASSERT_EQ("3.40282347e+38", StringUtils::FormatLosslessFloat((std::numeric_limits<float>::max)()));
 
     for (const float value : {1.0f / 3.0f, 123456.789f, (std::numeric_limits<float>::min)(), -(std::numeric_limits<float>::max)()})
     {
-        ASSERT_EQ(value, std::strtof(StringUtils::FormatRoundTripFloat(value).c_str(), nullptr));
+        ASSERT_EQ(value, std::strtof(StringUtils::FormatLosslessFloat(value).c_str(), nullptr));
     }
 }
 
