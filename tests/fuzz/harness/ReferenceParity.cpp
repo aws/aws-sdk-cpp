@@ -18,6 +18,7 @@
 #include <smithy/client/schema/JsonTraits.h>
 #include <smithy/client/schema/SerdeTraits.h>
 #include <smithy/client/schema/XmlTraits.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 #include <tinyxml2.h>
 
 #include <algorithm>

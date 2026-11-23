@@ -10,6 +10,7 @@
 #include <smithy/client/schema/SerdeTraits.h>
 #include <smithy/client/schema/XmlShapeDeserializer.h>
 #include <smithy/client/schema/XmlTraits.h>
+#include <smithy/client/schema/internal/DeserializerState.h>
 
 #include <algorithm>
 #include <cmath>
@@ -27,13 +28,13 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
       : m_xml(reinterpret_cast<const char*>(data.ptr), data.len), m_settings(settings) {
     const auto malformed = CheckWellFormed();
     if (malformed.has_value()) {
-      Fail(*malformed);
+      m_state.Fail(*malformed);
       return;
     }
     const Element root = FindRoot();
     if (!root.found) {
       if (m_xml.find_first_not_of(" \t\r\n") != Aws::String::npos) {
-        Fail("Malformed XML: no root element");
+        m_state.Fail("Malformed XML: no root element");
       }
       return;
     }
@@ -42,15 +43,15 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   void ReadStruct(const Schema& schema, const StructMemberConsumer& consumer) override {
-    if (!m_valid || HasFailed()) {
+    if (!m_valid || m_state.HasFailed()) {
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
     bool delivered = false;
-    for (uint16_t i = 0; i < schema.GetMemberCount() && !HasFailed(); ++i) {
+    for (uint16_t i = 0; i < schema.GetMemberCount() && !m_state.HasFailed(); ++i) {
       const auto member = schema.GetMember(static_cast<int>(i));
       if (!member.has_value() || !*member) {
         continue;
@@ -84,7 +85,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
           }
         }
       }
-      if (deliver && AdmitMember(schema, delivered)) {
+      if (deliver && m_state.AdmitMember(schema, delivered)) {
         consumer(memberSchema, *this);
       }
       RestoreCursor(saved);
@@ -92,10 +93,10 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   void ReadList(const Schema& schema, const ListElementConsumer& consumer) override {
-    if (!m_valid || HasFailed()) {
+    if (!m_valid || m_state.HasFailed()) {
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -103,7 +104,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     const Aws::String itemName = m_flattened ? m_flatName : GetListItemName(schema);
     const size_t begin = m_contentBegin;
     const size_t end = m_contentEnd;
-    for (Element item = FindChild(begin, end, itemName, begin); item.found && !HasFailed();
+    for (Element item = FindChild(begin, end, itemName, begin); item.found && !m_state.HasFailed();
          item = FindChild(begin, end, itemName, item.nodeEnd)) {
       const Cursor saved = SaveCursor();
       EnterElement(item);
@@ -115,10 +116,10 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   void ReadMap(const Schema& schema, const MapEntryConsumer& consumer) override {
-    if (!m_valid || HasFailed()) {
+    if (!m_valid || m_state.HasFailed()) {
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -127,7 +128,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     const Aws::String valueName = GetMapValueName(schema);
     const size_t begin = m_contentBegin;
     const size_t end = m_contentEnd;
-    for (Element entry = FindChild(begin, end, entryName, begin); entry.found && !HasFailed();
+    for (Element entry = FindChild(begin, end, entryName, begin); entry.found && !m_state.HasFailed();
          entry = FindChild(begin, end, entryName, entry.nodeEnd)) {
       const Element valueNode = FindChild(entry.contentBegin, entry.contentEnd, valueName, entry.contentBegin);
       if (!valueNode.found) {
@@ -145,7 +146,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   Aws::Crt::Optional<bool> ReadBoolean(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     Aws::String text = ScalarText();
@@ -165,14 +166,14 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!val.has_value()) {
       return {};
     }
-    return NarrowToInt(val.value());
+    return m_state.NarrowToInt(val.value());
   }
 
   Aws::Crt::Optional<int64_t> ReadLong(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
-    return ParseLong(ScalarText());
+    return m_state.ParseLong(ScalarText());
   }
 
   Aws::Crt::Optional<float> ReadFloat(const Schema& schema) override {
@@ -180,11 +181,11 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!val.has_value()) {
       return {};
     }
-    return NarrowToFloat(val.value());
+    return m_state.NarrowToFloat(val.value());
   }
 
   Aws::Crt::Optional<double> ReadDouble(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     const Aws::String text = ScalarText();
@@ -199,21 +200,21 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     }
     const auto value = StringUtils::ParseDouble(text);
     if (value.has_value() && !std::isfinite(*value)) {
-      FailUnrepresentable("double");
+      m_state.FailUnrepresentable("double");
       return {};
     }
     return value;
   }
 
   Aws::Crt::Optional<Aws::String> ReadString(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     return CurrentText();
   }
 
   Aws::Crt::Optional<DateTime> ReadTimestamp(const Schema& schema) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     const auto format = ResolveTimestampFormat(schema, m_settings.GetDefaultTimestampFormat());
@@ -222,7 +223,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
       if (!seconds.has_value()) {
         return {};
       }
-      return EpochSecondsToTimestamp(*seconds);
+      return m_state.EpochSecondsToTimestamp(*seconds);
     }
     const DateFormat df =
         format == TimestampFormatTrait::Format::HTTP_DATE ? DateFormat::RFC822 : DateFormat::ISO_8601;
@@ -234,7 +235,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   Aws::Crt::Optional<ByteBuffer> ReadBlob(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     return HashingUtils::Base64Decode(CurrentText());
@@ -246,6 +247,8 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   bool IsNull() override { return !m_valid; }
+
+  Aws::Crt::Optional<DeserializerError> GetError() const override { return m_state.GetError(); }
 
  private:
   struct Element {
@@ -272,6 +275,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     m_flatName = c.flatName;
     m_attrValue = c.attrValue;
   }
+
   void EnterElement(const Element& e) {
     m_tagBegin = e.tagBegin;
     m_tagEnd = e.tagEnd;
@@ -764,6 +768,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   Aws::String m_flatName;
   Aws::Crt::Optional<Aws::String> m_attrValue;
   CodecSettings m_settings;
+  DeserializerState m_state;
 };
 
 XmlShapeDeserializer::XmlShapeDeserializer(Aws::Crt::ByteCursor data, CodecSettings settings)

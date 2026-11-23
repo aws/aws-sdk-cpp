@@ -13,6 +13,7 @@
 #include <smithy/client/schema/JsonShapeDeserializer.h>
 #include <smithy/client/schema/JsonTraits.h>
 #include <smithy/client/schema/SerdeTraits.h>
+#include <smithy/client/schema/internal/DeserializerState.h>
 
 #include <cmath>
 #include <cstring>
@@ -31,22 +32,22 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
         m_settings(settings) {}
 
   void ReadStruct(const Schema& schema, const StructMemberConsumer& consumer) override {
-    const bool root = AtRoot();
+    const bool root = m_state.AtRoot();
     ReadStructBody(schema, consumer);
-    if (root && !HasFailed() && !AtEnd()) {
-      Fail("Malformed JSON: trailing data after root value");
+    if (root && !m_state.HasFailed() && !AtEnd()) {
+      m_state.Fail("Malformed JSON: trailing data after root value");
     }
   }
 
   void ReadList(const Schema&, const ListElementConsumer& consumer) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return;
     }
     if (PeekNonWs() != '[') {
       SkipValue();
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -55,7 +56,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       ++m_pos;
       return;
     }
-    while (!HasFailed()) {
+    while (!m_state.HasFailed()) {
       PeekNonWs();
       if (IsNull()) {
         SkipValue();
@@ -69,14 +70,14 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   void ReadMap(const Schema&, const MapEntryConsumer& consumer) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return;
     }
     if (PeekNonWs() != '{') {
       SkipValue();
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -85,10 +86,10 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       ++m_pos;
       return;
     }
-    while (!HasFailed()) {
+    while (!m_state.HasFailed()) {
       auto key = ParseString();
       if (!key.has_value()) {
-        Fail("Malformed JSON: expected object key");
+        m_state.Fail("Malformed JSON: expected object key");
         return;
       }
       if (!ExpectColon()) {
@@ -106,7 +107,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   Aws::Crt::Optional<bool> ReadBoolean(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     if (Match("true")) {
@@ -124,11 +125,11 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!val.has_value()) {
       return {};
     }
-    return NarrowToInt(val.value());
+    return m_state.NarrowToInt(val.value());
   }
 
   Aws::Crt::Optional<int64_t> ReadLong(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     if (!IsNumberStart(PeekNonWs())) {
@@ -136,18 +137,18 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       return {};
     }
     const Aws::String token = ReadNumberToken();
-    const auto value = ParseLong(token);
-    if (value.has_value() || HasFailed()) {
+    const auto value = m_state.ParseLong(token);
+    if (value.has_value() || m_state.HasFailed()) {
       return value;
     }
     // Fraction/exponent forms are accepted only when they denote an exact int64.
     const auto d = StringUtils::ParseDouble(token);
     if (!d.has_value()) {
-      Fail("Malformed JSON: invalid number");
+      m_state.Fail("Malformed JSON: invalid number");
       return {};
     }
     if (!IsRepresentableAsInt64(*d) || std::trunc(*d) != *d) {
-      FailUnrepresentable("long");
+      m_state.FailUnrepresentable("long");
       return {};
     }
     return static_cast<int64_t>(*d);
@@ -158,11 +159,11 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!val.has_value()) {
       return {};
     }
-    return NarrowToFloat(val.value());
+    return m_state.NarrowToFloat(val.value());
   }
 
   Aws::Crt::Optional<double> ReadDouble(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     const char c = PeekNonWs();
@@ -188,18 +189,18 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     }
     const auto value = StringUtils::ParseDouble(ReadNumberToken());
     if (!value.has_value()) {
-      Fail("Malformed JSON: invalid number");
+      m_state.Fail("Malformed JSON: invalid number");
       return {};
     }
     if (!std::isfinite(*value)) {
-      FailUnrepresentable("double");
+      m_state.FailUnrepresentable("double");
       return {};
     }
     return value;
   }
 
   Aws::Crt::Optional<Aws::String> ReadString(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     if (PeekNonWs() != '"') {
@@ -210,17 +211,17 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   Aws::Crt::Optional<DateTime> ReadTimestamp(const Schema& schema) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     const char c = PeekNonWs();
     if (IsNumberStart(c)) {
       const auto seconds = StringUtils::ParseDouble(ReadNumberToken());
       if (!seconds.has_value()) {
-        Fail("Malformed JSON: invalid number");
+        m_state.Fail("Malformed JSON: invalid number");
         return {};
       }
-      return EpochSecondsToTimestamp(*seconds);
+      return m_state.EpochSecondsToTimestamp(*seconds);
     }
     if (c == '"') {
       auto token = ParseString();
@@ -240,7 +241,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   Aws::Crt::Optional<ByteBuffer> ReadBlob(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     if (PeekNonWs() != '"') {
@@ -255,12 +256,12 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   std::shared_ptr<const Document> ReadDocument(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return nullptr;
     }
     const size_t start = m_pos;
     auto doc = ReadDocumentValue();
-    if (!doc && !HasFailed()) {
+    if (!doc && !m_state.HasFailed()) {
       // Rewind past a partly parsed unrecognised literal so siblings stay aligned.
       m_pos = start;
       SkipValue();
@@ -276,20 +277,22 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     return p + 4 <= m_bytes.size() && std::memcmp(m_bytes.c_str() + p, "null", 4) == 0;
   }
 
+  Aws::Crt::Optional<DeserializerError> GetError() const override { return m_state.GetError(); }
+
  private:
   void ReadStructBody(const Schema& schema, const StructMemberConsumer& consumer) {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return;
     }
     if (PeekNonWs() != '{') {
-      if (!AtRoot()) {
+      if (!m_state.AtRoot()) {
         SkipValue();
       } else if (!AtEnd() && !Match("null")) {
-        Fail("Malformed JSON: expected object");
+        m_state.Fail("Malformed JSON: expected object");
       }
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -299,10 +302,10 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       return;
     }
     bool delivered = false;
-    while (!HasFailed()) {
+    while (!m_state.HasFailed()) {
       auto key = ParseString();
       if (!key.has_value()) {
-        Fail("Malformed JSON: expected object key");
+        m_state.Fail("Malformed JSON: expected object key");
         return;
       }
       if (!ExpectColon()) {
@@ -310,7 +313,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       }
       const auto member = ResolveMember(schema, *key);
       if (member.has_value() && *member && !IsNull()) {
-        if (!AdmitMember(schema, delivered)) {
+        if (!m_state.AdmitMember(schema, delivered)) {
           return;
         }
         ConsumeOne([&] { consumer(**member, *this); });
@@ -332,7 +335,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   std::shared_ptr<const Document> ReadDocumentValue() {
     const char c = PeekNonWs();
     if (c == '{') {
-      const ContainerScope scope(*this);
+      const DeserializerState::ContainerScope scope(m_state);
       if (!scope.Entered()) {
         return nullptr;
       }
@@ -347,7 +350,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       while (true) {
         auto key = ParseString();
         if (!key.has_value()) {
-          Fail("Malformed JSON: expected object key");
+          m_state.Fail("Malformed JSON: expected object key");
           return nullptr;
         }
         if (!ExpectColon()) {
@@ -359,7 +362,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
         }
         object.emplace(std::move(*key), std::move(value));
         if (!NextOrClose('}')) {
-          if (HasFailed()) {
+          if (m_state.HasFailed()) {
             return nullptr;
           }
           break;
@@ -370,7 +373,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       return node;
     }
     if (c == '[') {
-      const ContainerScope scope(*this);
+      const DeserializerState::ContainerScope scope(m_state);
       if (!scope.Entered()) {
         return nullptr;
       }
@@ -389,7 +392,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
         }
         list.push_back(std::move(value));
         if (!NextOrClose(']')) {
-          if (HasFailed()) {
+          if (m_state.HasFailed()) {
             return nullptr;
           }
           break;
@@ -432,11 +435,11 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       // Fraction/exponent forms, and integers out of int64 range (magnitude preserved rather than clamped).
       const auto d = StringUtils::ParseDouble(token);
       if (!d.has_value()) {
-        Fail("Malformed JSON: invalid number");
+        m_state.Fail("Malformed JSON: invalid number");
         return nullptr;
       }
       if (!std::isfinite(*d)) {
-        FailUnrepresentable("document number");
+        m_state.FailUnrepresentable("document number");
         return nullptr;
       }
       auto node = NewJsonNode();
@@ -465,7 +468,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   void ConsumeOne(const Fn& fn) {
     const size_t before = m_pos;
     fn();
-    if (m_pos == before && !HasFailed()) {
+    if (m_pos == before && !m_state.HasFailed()) {
       SkipValue();
     }
   }
@@ -477,7 +480,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       return true;
     }
     if (c != close) {
-      Fail("Malformed JSON: expected ',' or closing bracket");
+      m_state.Fail("Malformed JSON: expected ',' or closing bracket");
       return false;
     }
     ++m_pos;
@@ -486,7 +489,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
 
   bool ExpectColon() {
     if (PeekNonWs() != ':') {
-      Fail("Malformed JSON: expected ':' after object key");
+      m_state.Fail("Malformed JSON: expected ':' after object key");
       return false;
     }
     ++m_pos;
@@ -578,16 +581,16 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
           break;
         case 'u':
           if (!AppendUnicodeEscape(out)) {
-            Fail("Malformed JSON: invalid \\u escape");
+            m_state.Fail("Malformed JSON: invalid \\u escape");
             return {};
           }
           break;
         default:
-          Fail("Malformed JSON: invalid escape");
+          m_state.Fail("Malformed JSON: invalid escape");
           return {};
       }
     }
-    Fail("Malformed JSON: unterminated string");
+    m_state.Fail("Malformed JSON: unterminated string");
     return {};
   }
 
@@ -600,15 +603,15 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       SkipContainer(c == '{' ? '}' : ']');
     } else if (IsNumberStart(c)) {
       if (!StringUtils::ParseDouble(ReadNumberToken()).has_value()) {
-        Fail("Malformed JSON: invalid number");
+        m_state.Fail("Malformed JSON: invalid number");
       }
     } else if (!Match("true") && !Match("false") && !Match("null")) {
-      Fail("Malformed JSON: unexpected token");
+      m_state.Fail("Malformed JSON: unexpected token");
     }
   }
 
   void SkipContainer(char close) {
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -618,10 +621,10 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       return;
     }
     bool more = true;
-    while (more && !HasFailed()) {
+    while (more && !m_state.HasFailed()) {
       if (close == '}') {
         if (PeekNonWs() != '"') {
-          Fail("Malformed JSON: expected object key");
+          m_state.Fail("Malformed JSON: expected object key");
           return;
         }
         if (!ParseString().has_value() || !ExpectColon()) {
@@ -629,7 +632,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
         }
       }
       SkipValue();
-      more = !HasFailed() && NextOrClose(close);
+      more = !m_state.HasFailed() && NextOrClose(close);
     }
   }
 
@@ -692,6 +695,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   Aws::String m_bytes;
   size_t m_pos;
   CodecSettings m_settings;
+  DeserializerState m_state;
 };
 
 JsonShapeDeserializer::JsonShapeDeserializer(Aws::Crt::ByteCursor data, CodecSettings settings)

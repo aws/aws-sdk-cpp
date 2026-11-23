@@ -14,6 +14,7 @@
 #include <smithy/client/schema/ShapeDeserializer.h>
 #include <smithy/client/schema/ShapeSerializer.h>
 #include <smithy/client/schema/XmlTraits.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 
 #include <functional>
 #include <memory>

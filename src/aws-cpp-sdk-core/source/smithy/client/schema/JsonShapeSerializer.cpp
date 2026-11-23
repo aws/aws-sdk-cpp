@@ -11,6 +11,7 @@
 #include <smithy/client/schema/MapSerializer.h>
 #include <smithy/client/schema/SerdeTraits.h>
 #include <smithy/client/schema/SerializableStruct.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 
 #include <cmath>
 

@@ -9,6 +9,7 @@
 #include <smithy/client/schema/Document.h>
 #include <smithy/client/schema/MapSerializer.h>
 #include <smithy/client/schema/SerializableStruct.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 
 using namespace smithy::schema;
 using namespace Aws::Utils;

@@ -6,6 +6,7 @@
 #include <aws/crt/cbor/Cbor.h>
 #include <smithy/client/schema/CborShapeDeserializer.h>
 #include <smithy/client/schema/Document.h>
+#include <smithy/client/schema/internal/DeserializerState.h>
 
 #include <algorithm>
 #include <initializer_list>
@@ -20,10 +21,10 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
   explicit Impl(Aws::Crt::ByteCursor data) : m_decoder(data), m_inputSize(data.len) {}
 
   void ReadStruct(const Schema& schema, const StructMemberConsumer& consumer) override {
-    const bool root = AtRoot();
+    const bool root = m_state.AtRoot();
     ReadStructBody(schema, consumer);
-    if (root && !HasFailed() && m_decoder.GetRemainingLength() != 0) {
-      Fail("Malformed CBOR: trailing data after root item");
+    if (root && !m_state.HasFailed() && m_decoder.GetRemainingLength() != 0) {
+      m_state.Fail("Malformed CBOR: trailing data after root item");
     }
   }
 
@@ -33,7 +34,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!OpenArray(indefinite, count)) {
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -56,14 +57,14 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!OpenMap(indefinite, count)) {
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
     for (size_t i = 0; MoreEntries(indefinite, count, i); ++i) {
       auto key = ReadText();
       if (!key.has_value()) {
-        Fail("Malformed CBOR: expected text key");
+        m_state.Fail("Malformed CBOR: expected text key");
         break;
       }
       if (!HasNextItem()) {
@@ -95,7 +96,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!val.has_value()) {
       return {};
     }
-    return NarrowToInt(val.value());
+    return m_state.NarrowToInt(val.value());
   }
 
   Aws::Crt::Optional<int64_t> ReadLong(const Schema&) override {
@@ -110,7 +111,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
         return {};
       }
       if (val.value() > INT64_MAX_AS_UINT64) {
-        FailUnrepresentable("long");
+        m_state.FailUnrepresentable("long");
         return {};
       }
       return static_cast<int64_t>(val.value());
@@ -121,7 +122,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
       return {};
     }
     if (val.value() > INT64_MAX_AS_UINT64) {
-      FailUnrepresentable("long");
+      m_state.FailUnrepresentable("long");
       return {};
     }
     return -1 - static_cast<int64_t>(val.value());
@@ -132,7 +133,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!val.has_value()) {
       return {};
     }
-    return NarrowToFloat(val.value());
+    return m_state.NarrowToFloat(val.value());
   }
 
   Aws::Crt::Optional<double> ReadDouble(const Schema&) override {
@@ -185,7 +186,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!seconds.has_value() || seconds.value() < 0.0) {
       return {};
     }
-    return EpochSecondsToTimestamp(seconds.value());
+    return m_state.EpochSecondsToTimestamp(seconds.value());
   }
 
   Aws::Crt::Optional<ByteBuffer> ReadBlob(const Schema&) override {
@@ -197,7 +198,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   std::shared_ptr<const Document> ReadDocument(const Schema&) override {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return nullptr;
     }
     AWS_LOGSTREAM_WARN("CborShapeDeserializer", "document type is not yet supported by the RPCv2 CBOR protocol");
@@ -210,6 +211,8 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     return type.has_value() && *type == CborType::Null;
   }
 
+  Aws::Crt::Optional<DeserializerError> GetError() const override { return m_state.GetError(); }
+
  private:
   void ReadStructBody(const Schema& schema, const StructMemberConsumer& consumer) {
     bool indefinite = false;
@@ -217,7 +220,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!OpenMap(indefinite, count)) {
       return;
     }
-    const ContainerScope scope(*this);
+    const DeserializerState::ContainerScope scope(m_state);
     if (!scope.Entered()) {
       return;
     }
@@ -225,7 +228,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     for (size_t i = 0; MoreEntries(indefinite, count, i); ++i) {
       auto key = ReadText();
       if (!key.has_value()) {
-        Fail("Malformed CBOR: expected text key");
+        m_state.Fail("Malformed CBOR: expected text key");
         break;
       }
       if (!HasNextItem()) {
@@ -233,7 +236,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
       }
       const auto member = schema.GetMember(key->c_str());
       if (member.has_value() && *member && !IsNull()) {
-        if (!AdmitMember(schema, delivered)) {
+        if (!m_state.AdmitMember(schema, delivered)) {
           break;
         }
         consumer(**member, *this);
@@ -246,7 +249,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
 
   // Only the root can fail to decode here. Empty input and a null root are an empty struct, as in JSON.
   bool OpenMap(bool& indefinite, size_t& count) {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return false;
     }
     auto type = m_decoder.PeekType();
@@ -263,9 +266,9 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
       return true;
     }
     if (*type != CborType::MapStart) {
-      if (AtRoot() && *type == CborType::Null) {
+      if (m_state.AtRoot() && *type == CborType::Null) {
         SkipValue();
-      } else if (AtRoot()) {
+      } else if (m_state.AtRoot()) {
         FailMalformed();
       } else {
         SkipValue();
@@ -283,7 +286,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   bool OpenArray(bool& indefinite, size_t& count) {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return false;
     }
     auto type = m_decoder.PeekType();
@@ -313,10 +316,10 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     return true;
   }
 
-  void FailMalformed() { Fail("Malformed CBOR: truncated or invalid data item"); }
+  void FailMalformed() { m_state.Fail("Malformed CBOR: truncated or invalid data item"); }
 
   bool HasNextItem() {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return false;
     }
     if (m_decoder.PeekType().has_value()) {
@@ -327,7 +330,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   bool MoreEntries(bool indefinite, size_t count, size_t index) {
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return false;
     }
     if (indefinite) {
@@ -337,7 +340,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   void CloseIndefinite(bool indefinite) {
-    if (indefinite && !HasFailed()) {
+    if (indefinite && !m_state.HasFailed()) {
       m_decoder.ConsumeNextSingleElement();
     }
   }
@@ -384,7 +387,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
       joined.append(reinterpret_cast<const char*>(chunk->ptr), chunk->len);
       more = chunked;
     }
-    if (HasFailed()) {
+    if (m_state.HasFailed()) {
       return {};
     }
     return joined;
@@ -398,6 +401,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
 
   CborDecoder m_decoder;
   size_t m_inputSize;
+  DeserializerState m_state;
 };
 
 CborShapeDeserializer::CborShapeDeserializer(Aws::Crt::ByteCursor data)

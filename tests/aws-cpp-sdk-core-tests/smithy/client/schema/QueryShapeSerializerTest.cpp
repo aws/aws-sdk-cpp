@@ -12,6 +12,7 @@
 #include <smithy/client/schema/SchemaBuilder.h>
 #include <smithy/client/schema/SerdeTraits.h>
 #include <smithy/client/schema/XmlTraits.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 
 #include <functional>
 #include <limits>

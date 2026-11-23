@@ -17,6 +17,7 @@
 #include <smithy/client/schema/Schema.h>
 #include <smithy/client/schema/SchemaBuilder.h>
 #include <smithy/client/schema/SerdeTraits.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 
 #include <chrono>
 #include <cmath>

@@ -9,6 +9,7 @@
 #include <smithy/client/schema/Codec.h>
 #include <smithy/client/schema/Document.h>
 #include <smithy/client/schema/Schema.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 
 #include <cstdint>
 #include <memory>
