@@ -51,8 +51,8 @@ FUZZ_TEST(XmlReferenceFuzz, XmlMatchesReference).WithDomains(fuzz::PayloadDomain
 
 FUZZ_TEST(JsonReferenceFuzz, JsonSerializedOutputMatchesReference)
     .WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("json.dict"))
-    .WithSeeds([] { return fuzz::TapeSeeds("JsonReferenceFuzz.JsonSerializedOutputMatchesReference"); });
+    .WithSeeds([] { return fuzz::TapeSeeds(); });
 
 FUZZ_TEST(XmlReferenceFuzz, XmlSerializedOutputMatchesReference)
     .WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("xml.dict"))
-    .WithSeeds([] { return fuzz::TapeSeeds("XmlReferenceFuzz.XmlSerializedOutputMatchesReference"); });
+    .WithSeeds([] { return fuzz::TapeSeeds(); });

@@ -12,7 +12,7 @@ image, configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON`,
 
 | Command | What it does |
 |---|---|
-| `tools/scripts/run_fuzz.sh unit [gtest-args]` | Unit-test mode: every target replays its seeds, `corpus/` and `findings/`, plus a short random burst; plain gtests run too. ASan + UBSan (`SCHEMA_FUZZ_UNIT_SANITIZERS`, on by default), no coverage instrumentation. |
+| `tools/scripts/run_fuzz.sh unit [gtest-args]` | Unit-test mode: every target replays its seeds and `corpus/`, plus a short random burst; plain gtests run too. ASan + UBSan (`SCHEMA_FUZZ_UNIT_SANITIZERS`, on by default), no coverage instrumentation. |
 | `tools/scripts/run_fuzz.sh fuzz <Suite.Test> <duration>` | One target, coverage-guided, ASan + UBSan, e.g. `10m`. |
 | `tools/scripts/run_fuzz.sh campaign [duration] [jobs]` | Every `FUZZ_TEST` in parallel, `<duration>` each (default `30m`); see [Campaign](#campaign). |
 | `tools/scripts/run_fuzz.sh repro <Suite.Test> <repo-path>` | Runs one raw byte file as the only seed, under sanitizers. Byte targets only; typed targets are rejected with a pointer to `replay`. |
@@ -168,11 +168,9 @@ What a reference cannot judge is skipped, each for a stated reason in `Reference
 - `harness/ScalarText.*` - the oracles' own integer, double and epoch-seconds parsers.
 - `targets/*.cpp` - one file per codec or protocol: a thin wrapper plus `FUZZ_TEST` registrations.
 - `dictionaries/*.dict` - AFL dictionaries from smithy-java (Apache-2.0).
-- `corpus/<Suite.Test>/` - raw byte regression inputs, replayed on every `unit` run.
-- `findings/<Suite.Test>/` - `.tape` records of failing typed inputs (`choices: {...}` and `strings: {...}` lines,
-  strings with C escapes). Each typed target adds its records to its seeds, and `CodecRegression.*` replays the codec
-  ones, so a recorded finding is re-run on every `unit` run. A malformed record aborts. Typed targets never load files
-  from `corpus/`.
+- `corpus/<Suite.Test>/` - raw byte regression inputs, replayed on every `unit` run. Typed targets never load them.
+- `harness/CodecRegressionTest.cpp` - one named `TEST` per typed finding, calling the target's property on the failing
+  value written out literally.
 
 Corpus files must sit in a directory named for a real `Suite.Test` and stay under 1 KiB. Binary inputs (CBOR) are stored
 base64-encoded in a file ending `.b64` and decoded when the seeds load; text inputs (JSON, XML) are stored as written.
@@ -209,12 +207,15 @@ gtest collide, and CMake stops with an error.
 ## When a target fails
 
 1. Save the input. FuzzTest prints it, and byte targets also print it base64-encoded. For a byte
-   target write the input to `corpus/<Suite.Test>/<short-description>`, as `<short-description>.b64` if it is binary; for a typed target record
-   the printed `choices`/`strings` in `findings/<Suite.Test>/<short-description>.tape`, strings included in full.
+   target write the input to `corpus/<Suite.Test>/<short-description>`, as `<short-description>.b64` if it is binary.
+   For a typed target add a `TEST(CodecRegression, <Bug>)` that calls the property (`ExpectRoundTrip` for
+   `RoundTripsTypedValues`) on the value the failure printed, built with `FuzzValue`. Do not commit the choice tape:
+   it encodes the generator's choice order, so a generator change silently makes it build a different value.
 2. Reproduce: `run_fuzz.sh replay <Suite.Test> tests/fuzz/reproducers/<file>` for any target, or, for a
    byte target, `run_fuzz.sh repro <Suite.Test> tests/fuzz/corpus/<Suite.Test>/<file>`.
 3. If the codec is wrong, add a failing test in
-   `tests/aws-cpp-sdk-core-tests/smithy/client/schema/` first, then fix it, then keep the corpus file.
+   `tests/aws-cpp-sdk-core-tests/smithy/client/schema/` first, then fix it, then keep the corpus file or regression
+   `TEST`.
 4. If the behaviour is deliberate and an existing core unit test already asserts it, add a named
    flag to `CodecTolerance` citing that test, plus a `FuzzValueTest` case. Do not widen an existing flag.
 5. If the harness is wrong, fix it and add a harness test.

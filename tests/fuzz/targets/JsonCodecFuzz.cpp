@@ -35,5 +35,5 @@ FUZZ_TEST(JsonCodecFuzz, ReserializeIsStable).WithDomains(fuzz::PayloadDomain("j
 });
 
 FUZZ_TEST(JsonCodecFuzz, RoundTripsTypedValues).WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("json.dict")).WithSeeds([] {
-  return fuzz::TapeSeeds("JsonCodecFuzz.RoundTripsTypedValues");
+  return fuzz::TapeSeeds();
 });

@@ -134,42 +134,6 @@ TEST(FuzzDomains, DeepDocumentPayloadNestsToTheRequestedDepth) {
   EXPECT_NE(std::find(seeds.begin(), seeds.end(), std::make_tuple(std::string(deep.data(), deep.size()))), seeds.end());
 }
 
-TEST(FuzzDomains, FindingTapesParse) {
-  for (const char* suiteTest :
-       {"CborCodecFuzz.RoundTripsTypedValues", "JsonCodecFuzz.RoundTripsTypedValues", "XmlCodecFuzz.RoundTripsTypedValues"}) {
-    const auto tapes = LoadTapes(suiteTest);
-    ASSERT_FALSE(tapes.empty()) << suiteTest;
-    for (const auto& tape : tapes) {
-      EXPECT_FALSE(std::get<0>(tape).empty()) << suiteTest;
-    }
-  }
-  const auto cbor = LoadTapes("CborCodecFuzz.RoundTripsTypedValues");
-  ASSERT_EQ(std::get<1>(cbor[0]).size(), 9u);
-  EXPECT_EQ(std::get<1>(cbor[0])[6], "\021\021\021");
-}
-
-TEST(FuzzDomains, TimestampFindingTapeBuildsTheRecordedEntry) {
-  const auto schema = FindFuzzSchema("StringTimestampMapValue");
-  bool found = false;
-  Aws::String built;
-  for (const auto& tape : LoadTapes("JsonCodecFuzz.RoundTripsTypedValues")) {
-    ChoiceTape choices(std::get<0>(tape), std::get<1>(tape));
-    const FuzzValue value = BuildStruct(*schema, choices);
-    built += value.Describe() + " ";
-    const auto member = value.GetMembers().find(0);
-    if (member != value.GetMembers().end() && member->second.GetMap().size() == 1) {
-      const auto& entry = *member->second.GetMap().begin();
-      found = found || (entry.first.empty() && entry.second.GetTimestamp().Millis() == -4307758798296LL);
-    }
-  }
-  EXPECT_TRUE(found) << built;
-}
-
-TEST(FuzzDomains, TapeSeedsForATargetIncludeItsFindings) {
-  EXPECT_EQ(TapeSeeds("XmlCodecFuzz.RoundTripsTypedValues").size(), TapeSeeds().size() + 1);
-  EXPECT_EQ(TapeSeeds("NoSuch.Target").size(), TapeSeeds().size());
-}
-
 TEST(FuzzDomains, Base64CorpusFilesAreDecoded) {
   const auto seeds = ByteSeeds(CborCodec(), "CborCodecFuzz.ReserializeIsStable");
   const std::string indefiniteText("\xA1\x65value\x7F\x62" "ab\x60\x61" "c\xFF", 15);

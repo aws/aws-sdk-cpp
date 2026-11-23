@@ -23,8 +23,7 @@ set_compiler_warnings(aws-cpp-sdk-schema-fuzz-tests)
 target_include_directories(aws-cpp-sdk-schema-fuzz-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(aws-cpp-sdk-schema-fuzz-tests PRIVATE
         "SCHEMA_FUZZ_CORPUS_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/corpus\""
-        "SCHEMA_FUZZ_DICTIONARY_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/dictionaries\""
-        "SCHEMA_FUZZ_FINDINGS_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/findings\"")
+        "SCHEMA_FUZZ_DICTIONARY_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/dictionaries\"")
 target_link_libraries(aws-cpp-sdk-schema-fuzz-tests PRIVATE aws-cpp-sdk-core schema-fuzz-tinyxml2)
 link_fuzztest(aws-cpp-sdk-schema-fuzz-tests)
 

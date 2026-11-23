@@ -35,5 +35,5 @@ FUZZ_TEST(CborCodecFuzz, ReserializeIsStable).WithDomains(fuzz::PayloadDomain("c
 });
 
 FUZZ_TEST(CborCodecFuzz, RoundTripsTypedValues).WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("cbor.dict")).WithSeeds([] {
-  return fuzz::TapeSeeds("CborCodecFuzz.RoundTripsTypedValues");
+  return fuzz::TapeSeeds();
 });

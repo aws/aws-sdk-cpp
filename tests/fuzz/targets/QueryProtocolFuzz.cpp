@@ -496,7 +496,7 @@ TEST(QueryProtocolOracle, RequestsAreWellFormedUnderCommaDecimalLocale) {
   if (std::setlocale(LC_NUMERIC, "de_DE.UTF-8") == nullptr) {
     GTEST_SKIP() << "de_DE.UTF-8 is not installed";
   }
-  for (const auto& tape : fuzz::TapeSeeds("QueryProtocolFuzz.SerializeRequestIsWellFormedForm")) {
+  for (const auto& tape : fuzz::TapeSeeds()) {
     SerializeRequestIsWellFormedForm(std::get<0>(tape), std::get<1>(tape));
   }
   std::setlocale(LC_NUMERIC, previous.c_str());
@@ -504,7 +504,7 @@ TEST(QueryProtocolOracle, RequestsAreWellFormedUnderCommaDecimalLocale) {
 
 FUZZ_TEST(QueryProtocolFuzz, SerializeRequestIsWellFormedForm)
     .WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("xml.dict"))
-    .WithSeeds([] { return fuzz::TapeSeeds("QueryProtocolFuzz.SerializeRequestIsWellFormedForm"); });
+    .WithSeeds([] { return fuzz::TapeSeeds(); });
 
 FUZZ_TEST(QueryProtocolFuzz, DeserializeResponseNeverCrashes).WithDomains(fuzz::PayloadDomain(ResponseDictionary())).WithSeeds([] {
   return ResponseSeeds("QueryProtocolFuzz.DeserializeResponseNeverCrashes");

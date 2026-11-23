@@ -50,6 +50,8 @@ void ExpectReadBackUnchanged(const Codec& codec, const CodecTolerance& tolerance
   EXPECT_EQ(thirdPayload.GetResult(), secondPayload.GetResult()) << schema->GetId() << " input(base64)=" << Base64(bytes);
 }
 
+}  // namespace
+
 void ExpectRoundTrip(const Codec& codec, const CodecTolerance& tolerance, const std::shared_ptr<const Schema>& schema,
                      const FuzzValue& value) {
   DynamicStruct original(schema, value);
@@ -62,8 +64,6 @@ void ExpectRoundTrip(const Codec& codec, const CodecTolerance& tolerance, const 
   EXPECT_EQ(FindMismatch(value, decoded.GetValue(), *schema, tolerance), "")
       << schema->GetId() << " payload=" << payload.GetResult() << " value=" << value.Describe();
 }
-
-}  // namespace
 
 void DeserializeNeverCrashes(const Codec& codec, const std::string& bytes) {
   for (const auto& schema : FuzzSchemas()) {

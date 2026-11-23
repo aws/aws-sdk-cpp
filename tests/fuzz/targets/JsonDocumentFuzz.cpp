@@ -85,9 +85,9 @@ FUZZ_TEST(JsonDocumentFuzz, ReadDocumentNeverCrashes).WithDomains(fuzz::PayloadD
 });
 
 FUZZ_TEST(JsonDocumentFuzz, DocumentRoundTrips).WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("json.dict")).WithSeeds([] {
-  return fuzz::TapeSeeds("JsonDocumentFuzz.DocumentRoundTrips");
+  return fuzz::TapeSeeds();
 });
 
 FUZZ_TEST(JsonDocumentFuzz, NonJsonCodecsRejectDocuments)
     .WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("json.dict"))
-    .WithSeeds([] { return fuzz::TapeSeeds("JsonDocumentFuzz.NonJsonCodecsRejectDocuments"); });
+    .WithSeeds([] { return fuzz::TapeSeeds(); });

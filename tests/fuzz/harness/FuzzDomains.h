@@ -65,10 +65,6 @@ std::vector<std::string> LoadDictionary(const char* fileName);
 using TapeSeed = std::tuple<std::vector<uint64_t>, std::vector<std::string>>;
 std::vector<TapeSeed> TapeSeeds();
 
-std::vector<TapeSeed> LoadTapes(const char* suiteTest);
-
-std::vector<TapeSeed> TapeSeeds(const char* suiteTest);
-
 Aws::String DeepNodePayload(const Codec& codec, int depth);
 
 Aws::String DeepDocumentPayload(int depth);

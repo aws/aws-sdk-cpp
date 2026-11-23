@@ -8,6 +8,7 @@
 #include <smithy/client/schema/Codec.h>
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -21,6 +22,10 @@ void ReserializeIsStable(const Codec& codec, const CodecTolerance& tolerance, co
 
 void RoundTripsTypedValues(const Codec& codec, const CodecTolerance& tolerance, const std::vector<uint64_t>& choices,
                            const std::vector<std::string>& strings);
+
+// Writes the value, reads it back and expects it unchanged up to the codec's tolerated losses.
+void ExpectRoundTrip(const Codec& codec, const CodecTolerance& tolerance, const std::shared_ptr<const Schema>& schema,
+                     const FuzzValue& value);
 
 bool CodecSupportsDocuments(const Codec& codec);
 

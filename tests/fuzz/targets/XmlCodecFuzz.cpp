@@ -35,5 +35,5 @@ FUZZ_TEST(XmlCodecFuzz, ReserializeIsStable).WithDomains(fuzz::PayloadDomain("xm
 });
 
 FUZZ_TEST(XmlCodecFuzz, RoundTripsTypedValues).WithDomains(fuzz::ChoicesDomain(), fuzz::StringPoolDomain("xml.dict")).WithSeeds([] {
-  return fuzz::TapeSeeds("XmlCodecFuzz.RoundTripsTypedValues");
+  return fuzz::TapeSeeds();
 });
