@@ -22,16 +22,16 @@ ListReservationsResult::ListReservationsResult(const Aws::AmazonWebServiceResult
 ListReservationsResult& ListReservationsResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("nextToken")) {
-    m_nextToken = jsonValue.GetString("nextToken");
-    m_nextTokenHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("reservationsList")) {
     Aws::Utils::Array<JsonView> reservationsListJsonList = jsonValue.GetArray("reservationsList");
     for (unsigned reservationsListIndex = 0; reservationsListIndex < reservationsListJsonList.GetLength(); ++reservationsListIndex) {
       m_reservationsList.push_back(reservationsListJsonList[reservationsListIndex].AsObject());
     }
     m_reservationsListHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("nextToken")) {
+    m_nextToken = jsonValue.GetString("nextToken");
+    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

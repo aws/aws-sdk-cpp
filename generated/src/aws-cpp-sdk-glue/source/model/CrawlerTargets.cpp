@@ -74,6 +74,13 @@ CrawlerTargets& CrawlerTargets::operator=(JsonView jsonValue) {
     }
     m_hudiTargetsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("LineageTargets")) {
+    Aws::Utils::Array<JsonView> lineageTargetsJsonList = jsonValue.GetArray("LineageTargets");
+    for (unsigned lineageTargetsIndex = 0; lineageTargetsIndex < lineageTargetsJsonList.GetLength(); ++lineageTargetsIndex) {
+      m_lineageTargets.push_back(lineageTargetsJsonList[lineageTargetsIndex].AsObject());
+    }
+    m_lineageTargetsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -142,6 +149,14 @@ JsonValue CrawlerTargets::Jsonize() const {
       hudiTargetsJsonList[hudiTargetsIndex].AsObject(m_hudiTargets[hudiTargetsIndex].Jsonize());
     }
     payload.WithArray("HudiTargets", std::move(hudiTargetsJsonList));
+  }
+
+  if (m_lineageTargetsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> lineageTargetsJsonList(m_lineageTargets.size());
+    for (unsigned lineageTargetsIndex = 0; lineageTargetsIndex < lineageTargetsJsonList.GetLength(); ++lineageTargetsIndex) {
+      lineageTargetsJsonList[lineageTargetsIndex].AsObject(m_lineageTargets[lineageTargetsIndex].Jsonize());
+    }
+    payload.WithArray("LineageTargets", std::move(lineageTargetsJsonList));
   }
 
   return payload;

@@ -29,6 +29,7 @@
 #include <aws/glue/model/GetBlueprintRequest.h>
 #include <aws/glue/model/GetBlueprintRunRequest.h>
 #include <aws/glue/model/GetBlueprintRunsRequest.h>
+#include <aws/glue/model/GetCatalogDiscoveryRequest.h>
 #include <aws/glue/model/GetCatalogImportStatusRequest.h>
 #include <aws/glue/model/GetCatalogRequest.h>
 #include <aws/glue/model/GetCatalogsRequest.h>
@@ -74,6 +75,7 @@
 #include <aws/glue/model/GetJobRunsRequest.h>
 #include <aws/glue/model/GetJobUpgradeAnalysisRequest.h>
 #include <aws/glue/model/GetJobsRequest.h>
+#include <aws/glue/model/GetLineageNodeRequest.h>
 #include <aws/glue/model/GetMLTaskRunRequest.h>
 #include <aws/glue/model/GetMLTaskRunsRequest.h>
 #include <aws/glue/model/GetMLTransformRequest.h>
@@ -98,6 +100,7 @@
 #include <aws/glue/model/GetStatementRequest.h>
 #include <aws/glue/model/GetSystemLogsForJobRunRequest.h>
 #include <aws/glue/model/GetSystemLogsForSessionRequest.h>
+#include <aws/glue/model/GetSystemTableRequest.h>
 #include <aws/glue/model/GetTableOptimizerRequest.h>
 #include <aws/glue/model/GetTableRequest.h>
 #include <aws/glue/model/GetTableVersionRequest.h>
@@ -117,9 +120,6 @@
 #include <aws/glue/model/GetWorkflowRunRequest.h>
 #include <aws/glue/model/GetWorkflowRunsRequest.h>
 #include <aws/glue/model/ImportCatalogToGlueRequest.h>
-#include <aws/glue/model/ListAssetTypesRequest.h>
-#include <aws/glue/model/ListBlueprintsRequest.h>
-#include <aws/glue/model/ListColumnStatisticsTaskRunsRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -185,6 +185,12 @@ GetBlueprintRunsOutcome GlueClient::GetBlueprintRuns(const GetBlueprintRunsReque
 GetCatalogOutcome GlueClient::GetCatalog(const GetCatalogRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetCatalogOutcome(result.GetResultWithOwnership()) : GetCatalogOutcome(std::move(result.GetError()));
+}
+
+GetCatalogDiscoveryOutcome GlueClient::GetCatalogDiscovery(const GetCatalogDiscoveryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetCatalogDiscoveryOutcome(result.GetResultWithOwnership())
+                            : GetCatalogDiscoveryOutcome(std::move(result.GetError()));
 }
 
 GetCatalogImportStatusOutcome GlueClient::GetCatalogImportStatus(const GetCatalogImportStatusRequest& request) const {
@@ -443,6 +449,11 @@ GetJobsOutcome GlueClient::GetJobs(const GetJobsRequest& request) const {
   return result.IsSuccess() ? GetJobsOutcome(result.GetResultWithOwnership()) : GetJobsOutcome(std::move(result.GetError()));
 }
 
+GetLineageNodeOutcome GlueClient::GetLineageNode(const GetLineageNodeRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetLineageNodeOutcome(result.GetResultWithOwnership()) : GetLineageNodeOutcome(std::move(result.GetError()));
+}
+
 GetMLTaskRunOutcome GlueClient::GetMLTaskRun(const GetMLTaskRunRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetMLTaskRunOutcome(result.GetResultWithOwnership()) : GetMLTaskRunOutcome(std::move(result.GetError()));
@@ -577,6 +588,11 @@ GetSystemLogsForSessionOutcome GlueClient::GetSystemLogsForSession(const GetSyst
                             : GetSystemLogsForSessionOutcome(std::move(result.GetError()));
 }
 
+GetSystemTableOutcome GlueClient::GetSystemTable(const GetSystemTableRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetSystemTableOutcome(result.GetResultWithOwnership()) : GetSystemTableOutcome(std::move(result.GetError()));
+}
+
 GetTableOutcome GlueClient::GetTable(const GetTableRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetTableOutcome(result.GetResultWithOwnership()) : GetTableOutcome(std::move(result.GetError()));
@@ -684,20 +700,4 @@ ImportCatalogToGlueOutcome GlueClient::ImportCatalogToGlue(const ImportCatalogTo
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ImportCatalogToGlueOutcome(result.GetResultWithOwnership())
                             : ImportCatalogToGlueOutcome(std::move(result.GetError()));
-}
-
-ListAssetTypesOutcome GlueClient::ListAssetTypes(const ListAssetTypesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListAssetTypesOutcome(result.GetResultWithOwnership()) : ListAssetTypesOutcome(std::move(result.GetError()));
-}
-
-ListBlueprintsOutcome GlueClient::ListBlueprints(const ListBlueprintsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListBlueprintsOutcome(result.GetResultWithOwnership()) : ListBlueprintsOutcome(std::move(result.GetError()));
-}
-
-ListColumnStatisticsTaskRunsOutcome GlueClient::ListColumnStatisticsTaskRuns(const ListColumnStatisticsTaskRunsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListColumnStatisticsTaskRunsOutcome(result.GetResultWithOwnership())
-                            : ListColumnStatisticsTaskRunsOutcome(std::move(result.GetError()));
 }

@@ -50,6 +50,18 @@ CrawlerMetrics& CrawlerMetrics::operator=(JsonView jsonValue) {
     m_tablesDeleted = jsonValue.GetInteger("TablesDeleted");
     m_tablesDeletedHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AssetsCreated")) {
+    m_assetsCreated = jsonValue.GetInteger("AssetsCreated");
+    m_assetsCreatedHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("AssetsUpdated")) {
+    m_assetsUpdated = jsonValue.GetInteger("AssetsUpdated");
+    m_assetsUpdatedHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("AssetsDeleted")) {
+    m_assetsDeleted = jsonValue.GetInteger("AssetsDeleted");
+    m_assetsDeletedHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -86,6 +98,18 @@ JsonValue CrawlerMetrics::Jsonize() const {
 
   if (m_tablesDeletedHasBeenSet) {
     payload.WithInteger("TablesDeleted", m_tablesDeleted);
+  }
+
+  if (m_assetsCreatedHasBeenSet) {
+    payload.WithInteger("AssetsCreated", m_assetsCreated);
+  }
+
+  if (m_assetsUpdatedHasBeenSet) {
+    payload.WithInteger("AssetsUpdated", m_assetsUpdated);
+  }
+
+  if (m_assetsDeletedHasBeenSet) {
+    payload.WithInteger("AssetsDeleted", m_assetsDeleted);
   }
 
   return payload;

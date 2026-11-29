@@ -33,6 +33,11 @@ Rule& Rule::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decode
               if (initialKeyStr == "telemetryRule") {
                 m_telemetryRule = TelemetryRule(decoder);
                 m_telemetryRuleHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "sloRule") {
+                m_sloRule = SloRule(decoder);
+                m_sloRuleHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -63,6 +68,11 @@ Rule& Rule::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decode
             if (initialKeyStr == "telemetryRule") {
               m_telemetryRule = TelemetryRule(decoder);
               m_telemetryRuleHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "sloRule") {
+              m_sloRule = SloRule(decoder);
+              m_sloRuleHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -82,12 +92,20 @@ void Rule::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_telemetryRuleHasBeenSet) {
     mapSize++;
   }
+  if (m_sloRuleHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
   if (m_telemetryRuleHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("telemetryRule"));
     m_telemetryRule.CborEncode(encoder);
+  }
+
+  if (m_sloRuleHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("sloRule"));
+    m_sloRule.CborEncode(encoder);
   }
 }
 

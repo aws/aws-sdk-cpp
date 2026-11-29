@@ -132,6 +132,73 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Adds models from the supported model catalog to your account's model list.
+   * The operation ignores models that are already on the list. You can specify up to
+   * 25 models in a request. If a model isn't in the supported model catalog, the
+   * operation returns an error. If the request would exceed the maximum number of
+   * models on your account's model list, the operation returns
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAccountModels">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateAccountModelsOutcome AssociateAccountModels(const Model::AssociateAccountModelsRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateAccountModels that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AssociateAccountModelsRequestT = Model::AssociateAccountModelsRequest>
+  Model::AssociateAccountModelsOutcomeCallable AssociateAccountModelsCallable(const AssociateAccountModelsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::AssociateAccountModels, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateAccountModels that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AssociateAccountModelsRequestT = Model::AssociateAccountModelsRequest>
+  void AssociateAccountModelsAsync(const AssociateAccountModelsRequestT& request,
+                                   const AssociateAccountModelsResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::AssociateAccountModels, request, handler, context);
+  }
+
+  /**
+   * <p>Associates an agent-enforced policy with the specified WorkSpace, replacing
+   * its current agent-enforced policy. If the WorkSpace can't apply the policy, the
+   * policy stays associated and the operation returns
+   * <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that
+   * doesn't allow the change, the policy is being deleted, or another request
+   * changed the WorkSpace's agent-enforced policy at the same time, the operation
+   * returns <code>ConflictException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAgentEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateAgentEnforcedPolicyOutcome AssociateAgentEnforcedPolicy(
+      const Model::AssociateAgentEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateAgentEnforcedPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename AssociateAgentEnforcedPolicyRequestT = Model::AssociateAgentEnforcedPolicyRequest>
+  Model::AssociateAgentEnforcedPolicyOutcomeCallable AssociateAgentEnforcedPolicyCallable(
+      const AssociateAgentEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::AssociateAgentEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateAgentEnforcedPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AssociateAgentEnforcedPolicyRequestT = Model::AssociateAgentEnforcedPolicyRequest>
+  void AssociateAgentEnforcedPolicyAsync(const AssociateAgentEnforcedPolicyRequestT& request,
+                                         const AssociateAgentEnforcedPolicyResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::AssociateAgentEnforcedPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Associates the specified connection alias with the specified directory to
    * enable cross-Region redirection. For more information, see <a
    * href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html">
@@ -193,6 +260,73 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Associates agentic connectors with the specified WorkSpace. The operation
+   * ignores connectors that are already associated with the WorkSpace. The
+   * connectors must be activated for your account. To activate a connector, call
+   * <code>UpdateAgenticConnectorActivationStatus</code>. A WorkSpace can have up to
+   * 25 connectors. If the request would exceed this limit, the operation returns
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticConnectors">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateWorkspaceAgenticConnectorsOutcome AssociateWorkspaceAgenticConnectors(
+      const Model::AssociateWorkspaceAgenticConnectorsRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateWorkspaceAgenticConnectors that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename AssociateWorkspaceAgenticConnectorsRequestT = Model::AssociateWorkspaceAgenticConnectorsRequest>
+  Model::AssociateWorkspaceAgenticConnectorsOutcomeCallable AssociateWorkspaceAgenticConnectorsCallable(
+      const AssociateWorkspaceAgenticConnectorsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::AssociateWorkspaceAgenticConnectors, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateWorkspaceAgenticConnectors that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename AssociateWorkspaceAgenticConnectorsRequestT = Model::AssociateWorkspaceAgenticConnectorsRequest>
+  void AssociateWorkspaceAgenticConnectorsAsync(const AssociateWorkspaceAgenticConnectorsRequestT& request,
+                                                const AssociateWorkspaceAgenticConnectorsResponseReceivedHandler& handler,
+                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::AssociateWorkspaceAgenticConnectors, request, handler, context);
+  }
+
+  /**
+   * <p>Associates agentic contexts with the specified WorkSpace. The operation
+   * ignores contexts that are already associated with the WorkSpace. A WorkSpace can
+   * have up to 50 contexts. If the request would exceed this limit, the operation
+   * returns <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticContexts">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateWorkspaceAgenticContextsOutcome AssociateWorkspaceAgenticContexts(
+      const Model::AssociateWorkspaceAgenticContextsRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateWorkspaceAgenticContexts that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename AssociateWorkspaceAgenticContextsRequestT = Model::AssociateWorkspaceAgenticContextsRequest>
+  Model::AssociateWorkspaceAgenticContextsOutcomeCallable AssociateWorkspaceAgenticContextsCallable(
+      const AssociateWorkspaceAgenticContextsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::AssociateWorkspaceAgenticContexts, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateWorkspaceAgenticContexts that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename AssociateWorkspaceAgenticContextsRequestT = Model::AssociateWorkspaceAgenticContextsRequest>
+  void AssociateWorkspaceAgenticContextsAsync(const AssociateWorkspaceAgenticContextsRequestT& request,
+                                              const AssociateWorkspaceAgenticContextsResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::AssociateWorkspaceAgenticContexts, request, handler, context);
+  }
+
+  /**
    * <p>Associates the specified application to the specified
    * WorkSpace.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceApplication">AWS
@@ -223,6 +357,72 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Associates a WorkSpace-enforced policy with the specified WorkSpace,
+   * replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply
+   * the policy, the policy stays associated and the operation returns
+   * <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that
+   * doesn't allow the change, the policy is being deleted, or another request
+   * changed the WorkSpace's WorkSpace-enforced policy at the same time, the
+   * operation returns <code>ConflictException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateWorkspaceEnforcedPolicyOutcome AssociateWorkspaceEnforcedPolicy(
+      const Model::AssociateWorkspaceEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateWorkspaceEnforcedPolicy that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename AssociateWorkspaceEnforcedPolicyRequestT = Model::AssociateWorkspaceEnforcedPolicyRequest>
+  Model::AssociateWorkspaceEnforcedPolicyOutcomeCallable AssociateWorkspaceEnforcedPolicyCallable(
+      const AssociateWorkspaceEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::AssociateWorkspaceEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateWorkspaceEnforcedPolicy that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename AssociateWorkspaceEnforcedPolicyRequestT = Model::AssociateWorkspaceEnforcedPolicyRequest>
+  void AssociateWorkspaceEnforcedPolicyAsync(const AssociateWorkspaceEnforcedPolicyRequestT& request,
+                                             const AssociateWorkspaceEnforcedPolicyResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::AssociateWorkspaceEnforcedPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Associates models with the specified WorkSpace. The models must be on your
+   * account's model list. The operation ignores models that are already associated
+   * with the WorkSpace. A WorkSpace can have up to 25 models. If the request would
+   * exceed this limit, the operation returns
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceModels">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateWorkspaceModelsOutcome AssociateWorkspaceModels(const Model::AssociateWorkspaceModelsRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateWorkspaceModels that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AssociateWorkspaceModelsRequestT = Model::AssociateWorkspaceModelsRequest>
+  Model::AssociateWorkspaceModelsOutcomeCallable AssociateWorkspaceModelsCallable(const AssociateWorkspaceModelsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::AssociateWorkspaceModels, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateWorkspaceModels that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AssociateWorkspaceModelsRequestT = Model::AssociateWorkspaceModelsRequest>
+  void AssociateWorkspaceModelsAsync(const AssociateWorkspaceModelsRequestT& request,
+                                     const AssociateWorkspaceModelsResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::AssociateWorkspaceModels, request, handler, context);
+  }
+
+  /**
    * <p>Adds one or more rules to the specified IP access control group.</p> <p>This
    * action gives users permission to access their WorkSpaces from the CIDR address
    * ranges specified in the rules.</p><p><h3>See Also:</h3>   <a
@@ -248,6 +448,209 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   void AuthorizeIpRulesAsync(const AuthorizeIpRulesRequestT& request, const AuthorizeIpRulesResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WorkSpacesClient::AuthorizeIpRules, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the specified agent-enforced policies.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetAgentEnforcedPolicyOutcome BatchGetAgentEnforcedPolicy(
+      const Model::BatchGetAgentEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetAgentEnforcedPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename BatchGetAgentEnforcedPolicyRequestT = Model::BatchGetAgentEnforcedPolicyRequest>
+  Model::BatchGetAgentEnforcedPolicyOutcomeCallable BatchGetAgentEnforcedPolicyCallable(
+      const BatchGetAgentEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::BatchGetAgentEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetAgentEnforcedPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetAgentEnforcedPolicyRequestT = Model::BatchGetAgentEnforcedPolicyRequest>
+  void BatchGetAgentEnforcedPolicyAsync(const BatchGetAgentEnforcedPolicyRequestT& request,
+                                        const BatchGetAgentEnforcedPolicyResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::BatchGetAgentEnforcedPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the specified agent runtimes.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentRuntime">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetAgentRuntimeOutcome BatchGetAgentRuntime(const Model::BatchGetAgentRuntimeRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetAgentRuntime that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetAgentRuntimeRequestT = Model::BatchGetAgentRuntimeRequest>
+  Model::BatchGetAgentRuntimeOutcomeCallable BatchGetAgentRuntimeCallable(const BatchGetAgentRuntimeRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::BatchGetAgentRuntime, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetAgentRuntime that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetAgentRuntimeRequestT = Model::BatchGetAgentRuntimeRequest>
+  void BatchGetAgentRuntimeAsync(const BatchGetAgentRuntimeRequestT& request, const BatchGetAgentRuntimeResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::BatchGetAgentRuntime, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the specified agentic connectors.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticConnector">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetAgenticConnectorOutcome BatchGetAgenticConnector(const Model::BatchGetAgenticConnectorRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetAgenticConnector that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetAgenticConnectorRequestT = Model::BatchGetAgenticConnectorRequest>
+  Model::BatchGetAgenticConnectorOutcomeCallable BatchGetAgenticConnectorCallable(const BatchGetAgenticConnectorRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::BatchGetAgenticConnector, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetAgenticConnector that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetAgenticConnectorRequestT = Model::BatchGetAgenticConnectorRequest>
+  void BatchGetAgenticConnectorAsync(const BatchGetAgenticConnectorRequestT& request,
+                                     const BatchGetAgenticConnectorResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::BatchGetAgenticConnector, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the specified agentic contexts, without their bodies. To get the
+   * body of a context, call <code>GetAgenticContext</code>. If you don't have
+   * permission to describe any one of the specified contexts, the operation returns
+   * <code>AccessDeniedException</code> and no results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticContextMetadata">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetAgenticContextMetadataOutcome BatchGetAgenticContextMetadata(
+      const Model::BatchGetAgenticContextMetadataRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetAgenticContextMetadata that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename BatchGetAgenticContextMetadataRequestT = Model::BatchGetAgenticContextMetadataRequest>
+  Model::BatchGetAgenticContextMetadataOutcomeCallable BatchGetAgenticContextMetadataCallable(
+      const BatchGetAgenticContextMetadataRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::BatchGetAgenticContextMetadata, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetAgenticContextMetadata that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename BatchGetAgenticContextMetadataRequestT = Model::BatchGetAgenticContextMetadataRequest>
+  void BatchGetAgenticContextMetadataAsync(const BatchGetAgenticContextMetadataRequestT& request,
+                                           const BatchGetAgenticContextMetadataResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::BatchGetAgenticContextMetadata, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the specified agentic persona configurations. If you don't have
+   * permission to describe any one of the specified persona configurations, the
+   * operation returns <code>AccessDeniedException</code> and no
+   * results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticPersonaConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetAgenticPersonaConfigurationOutcome BatchGetAgenticPersonaConfiguration(
+      const Model::BatchGetAgenticPersonaConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetAgenticPersonaConfiguration that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename BatchGetAgenticPersonaConfigurationRequestT = Model::BatchGetAgenticPersonaConfigurationRequest>
+  Model::BatchGetAgenticPersonaConfigurationOutcomeCallable BatchGetAgenticPersonaConfigurationCallable(
+      const BatchGetAgenticPersonaConfigurationRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::BatchGetAgenticPersonaConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetAgenticPersonaConfiguration that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename BatchGetAgenticPersonaConfigurationRequestT = Model::BatchGetAgenticPersonaConfigurationRequest>
+  void BatchGetAgenticPersonaConfigurationAsync(const BatchGetAgenticPersonaConfigurationRequestT& request,
+                                                const BatchGetAgenticPersonaConfigurationResponseReceivedHandler& handler,
+                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::BatchGetAgenticPersonaConfiguration, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the specified models from the supported model
+   * catalog.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetModel">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetModelOutcome BatchGetModel(const Model::BatchGetModelRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetModel that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename BatchGetModelRequestT = Model::BatchGetModelRequest>
+  Model::BatchGetModelOutcomeCallable BatchGetModelCallable(const BatchGetModelRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::BatchGetModel, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetModel that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename BatchGetModelRequestT = Model::BatchGetModelRequest>
+  void BatchGetModelAsync(const BatchGetModelRequestT& request, const BatchGetModelResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::BatchGetModel, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the specified WorkSpace-enforced policies.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetWorkspaceEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetWorkspaceEnforcedPolicyOutcome BatchGetWorkspaceEnforcedPolicy(
+      const Model::BatchGetWorkspaceEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetWorkspaceEnforcedPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename BatchGetWorkspaceEnforcedPolicyRequestT = Model::BatchGetWorkspaceEnforcedPolicyRequest>
+  Model::BatchGetWorkspaceEnforcedPolicyOutcomeCallable BatchGetWorkspaceEnforcedPolicyCallable(
+      const BatchGetWorkspaceEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::BatchGetWorkspaceEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetWorkspaceEnforcedPolicy that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename BatchGetWorkspaceEnforcedPolicyRequestT = Model::BatchGetWorkspaceEnforcedPolicyRequest>
+  void BatchGetWorkspaceEnforcedPolicyAsync(const BatchGetWorkspaceEnforcedPolicyRequestT& request,
+                                            const BatchGetWorkspaceEnforcedPolicyResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::BatchGetWorkspaceEnforcedPolicy, request, handler, context);
   }
 
   /**
@@ -316,6 +719,106 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
                                         const CreateAccountLinkInvitationResponseReceivedHandler& handler,
                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WorkSpacesClient::CreateAccountLinkInvitation, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an agent-enforced policy, which the agent on the WorkSpace applies.
+   * The name must be unique among the agent-enforced policies in your account. If it
+   * isn't, the operation returns <code>ConflictException</code>, and its
+   * <code>ResourceId</code> identifies the existing policy. If your account would
+   * exceed its maximum number of agent-enforced policies, the operation returns
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgentEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateAgentEnforcedPolicyOutcome CreateAgentEnforcedPolicy(const Model::CreateAgentEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateAgentEnforcedPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateAgentEnforcedPolicyRequestT = Model::CreateAgentEnforcedPolicyRequest>
+  Model::CreateAgentEnforcedPolicyOutcomeCallable CreateAgentEnforcedPolicyCallable(
+      const CreateAgentEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::CreateAgentEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for CreateAgentEnforcedPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateAgentEnforcedPolicyRequestT = Model::CreateAgentEnforcedPolicyRequest>
+  void CreateAgentEnforcedPolicyAsync(const CreateAgentEnforcedPolicyRequestT& request,
+                                      const CreateAgentEnforcedPolicyResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::CreateAgentEnforcedPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an agentic context, which is Markdown content that the service writes
+   * to a file on the WorkSpace for the agent to use. The name must be unique among
+   * the contexts in your account. If it isn't, the operation returns
+   * <code>ConflictException</code>, and its <code>ResourceId</code> identifies the
+   * existing context. If the tags would exceed the limit of 50 tags per resource,
+   * the operation returns <code>ServiceQuotaExceededException</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticContext">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateAgenticContextOutcome CreateAgenticContext(const Model::CreateAgenticContextRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateAgenticContext that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateAgenticContextRequestT = Model::CreateAgenticContextRequest>
+  Model::CreateAgenticContextOutcomeCallable CreateAgenticContextCallable(const CreateAgenticContextRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::CreateAgenticContext, request);
+  }
+
+  /**
+   * An Async wrapper for CreateAgenticContext that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateAgenticContextRequestT = Model::CreateAgenticContextRequest>
+  void CreateAgenticContextAsync(const CreateAgenticContextRequestT& request, const CreateAgenticContextResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::CreateAgenticContext, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an Amazon WorkSpaces agentic persona configuration with the specified
+   * models, connectors, contexts, and enforced policies. The name must be unique
+   * among the persona configurations in your account.</p> <p>If the name is in use,
+   * the operation returns <code>ConflictException</code>, and its
+   * <code>ResourceId</code> identifies the existing persona configuration. If you
+   * exceed the persona or tag limit, it returns
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticPersonaConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateAgenticPersonaConfigurationOutcome CreateAgenticPersonaConfiguration(
+      const Model::CreateAgenticPersonaConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateAgenticPersonaConfiguration that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename CreateAgenticPersonaConfigurationRequestT = Model::CreateAgenticPersonaConfigurationRequest>
+  Model::CreateAgenticPersonaConfigurationOutcomeCallable CreateAgenticPersonaConfigurationCallable(
+      const CreateAgenticPersonaConfigurationRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::CreateAgenticPersonaConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for CreateAgenticPersonaConfiguration that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateAgenticPersonaConfigurationRequestT = Model::CreateAgenticPersonaConfigurationRequest>
+  void CreateAgenticPersonaConfigurationAsync(const CreateAgenticPersonaConfigurationRequestT& request,
+                                              const CreateAgenticPersonaConfigurationResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::CreateAgenticPersonaConfiguration, request, handler, context);
   }
 
   /**
@@ -538,6 +1041,40 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name
+   * must be unique among the WorkSpace-enforced policies in your account. If it
+   * isn't, the operation returns <code>ConflictException</code>, and its
+   * <code>ResourceId</code> identifies the existing policy. If your account would
+   * exceed its maximum number of WorkSpace-enforced policies, the operation returns
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaceEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateWorkspaceEnforcedPolicyOutcome CreateWorkspaceEnforcedPolicy(
+      const Model::CreateWorkspaceEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateWorkspaceEnforcedPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateWorkspaceEnforcedPolicyRequestT = Model::CreateWorkspaceEnforcedPolicyRequest>
+  Model::CreateWorkspaceEnforcedPolicyOutcomeCallable CreateWorkspaceEnforcedPolicyCallable(
+      const CreateWorkspaceEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::CreateWorkspaceEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for CreateWorkspaceEnforcedPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateWorkspaceEnforcedPolicyRequestT = Model::CreateWorkspaceEnforcedPolicyRequest>
+  void CreateWorkspaceEnforcedPolicyAsync(const CreateWorkspaceEnforcedPolicyRequestT& request,
+                                          const CreateWorkspaceEnforcedPolicyResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::CreateWorkspaceEnforcedPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Creates a new WorkSpace image from an existing WorkSpace.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaceImage">AWS
@@ -662,6 +1199,103 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
                                         const DeleteAccountLinkInvitationResponseReceivedHandler& handler,
                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WorkSpacesClient::DeleteAccountLinkInvitation, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an agent-enforced policy that you created. You can't undo this
+   * action. You can't delete a policy that Amazon owns. If you try, the operation
+   * returns <code>ValidationException</code>. You can't delete a policy that a
+   * persona configuration or a WorkSpace uses. If you try, the operation returns
+   * <code>ConflictException</code>, and its <code>ResourceId</code> identifies a
+   * persona configuration or WorkSpace that uses the policy.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgentEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteAgentEnforcedPolicyOutcome DeleteAgentEnforcedPolicy(const Model::DeleteAgentEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteAgentEnforcedPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteAgentEnforcedPolicyRequestT = Model::DeleteAgentEnforcedPolicyRequest>
+  Model::DeleteAgentEnforcedPolicyOutcomeCallable DeleteAgentEnforcedPolicyCallable(
+      const DeleteAgentEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DeleteAgentEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteAgentEnforcedPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteAgentEnforcedPolicyRequestT = Model::DeleteAgentEnforcedPolicyRequest>
+  void DeleteAgentEnforcedPolicyAsync(const DeleteAgentEnforcedPolicyRequestT& request,
+                                      const DeleteAgentEnforcedPolicyResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DeleteAgentEnforcedPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an agentic context. You can't undo this action. You can't delete a
+   * context that a persona configuration or WorkSpace uses. If you try, the
+   * operation returns <code>ConflictException</code>, and its
+   * <code>ResourceId</code> identifies a persona configuration or WorkSpace that
+   * uses the context.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticContext">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteAgenticContextOutcome DeleteAgenticContext(const Model::DeleteAgenticContextRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteAgenticContext that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteAgenticContextRequestT = Model::DeleteAgenticContextRequest>
+  Model::DeleteAgenticContextOutcomeCallable DeleteAgenticContextCallable(const DeleteAgenticContextRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DeleteAgenticContext, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteAgenticContext that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteAgenticContextRequestT = Model::DeleteAgenticContextRequest>
+  void DeleteAgenticContextAsync(const DeleteAgenticContextRequestT& request, const DeleteAgenticContextResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DeleteAgenticContext, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an agentic persona configuration. You can't undo this action.
+   * Deleting a persona configuration doesn't affect WorkSpaces that you already
+   * created with it. If another request is already deleting the persona
+   * configuration, the operation returns
+   * <code>ConflictException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticPersonaConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteAgenticPersonaConfigurationOutcome DeleteAgenticPersonaConfiguration(
+      const Model::DeleteAgenticPersonaConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteAgenticPersonaConfiguration that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DeleteAgenticPersonaConfigurationRequestT = Model::DeleteAgenticPersonaConfigurationRequest>
+  Model::DeleteAgenticPersonaConfigurationOutcomeCallable DeleteAgenticPersonaConfigurationCallable(
+      const DeleteAgenticPersonaConfigurationRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DeleteAgenticPersonaConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteAgenticPersonaConfiguration that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteAgenticPersonaConfigurationRequestT = Model::DeleteAgenticPersonaConfigurationRequest>
+  void DeleteAgenticPersonaConfigurationAsync(const DeleteAgenticPersonaConfigurationRequestT& request,
+                                              const DeleteAgenticPersonaConfigurationResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DeleteAgenticPersonaConfiguration, request, handler, context);
   }
 
   /**
@@ -843,6 +1477,41 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                   const DeleteWorkspaceBundleRequestT& request = {}) const {
     return SubmitAsync(&WorkSpacesClient::DeleteWorkspaceBundle, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a WorkSpace-enforced policy that you created. You can't undo this
+   * action. You can't delete a policy that Amazon owns. If you try, the operation
+   * returns <code>ValidationException</code>. You can't delete a policy that a
+   * persona configuration or a WorkSpace uses. If you try, the operation returns
+   * <code>ConflictException</code>, and its <code>ResourceId</code> identifies a
+   * persona configuration or WorkSpace that uses the policy.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceEnforcedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteWorkspaceEnforcedPolicyOutcome DeleteWorkspaceEnforcedPolicy(
+      const Model::DeleteWorkspaceEnforcedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteWorkspaceEnforcedPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteWorkspaceEnforcedPolicyRequestT = Model::DeleteWorkspaceEnforcedPolicyRequest>
+  Model::DeleteWorkspaceEnforcedPolicyOutcomeCallable DeleteWorkspaceEnforcedPolicyCallable(
+      const DeleteWorkspaceEnforcedPolicyRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DeleteWorkspaceEnforcedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteWorkspaceEnforcedPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteWorkspaceEnforcedPolicyRequestT = Model::DeleteWorkspaceEnforcedPolicyRequest>
+  void DeleteWorkspaceEnforcedPolicyAsync(const DeleteWorkspaceEnforcedPolicyRequestT& request,
+                                          const DeleteWorkspaceEnforcedPolicyResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DeleteWorkspaceEnforcedPolicy, request, handler, context);
   }
 
   /**
@@ -1669,6 +2338,39 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Removes models from your account's model list. The operation ignores models
+   * that aren't on the list. WorkSpaces and persona configurations that use a
+   * removed model continue to reference it in their configuration, but the service
+   * blocks requests to the model. Your account must keep at least one model. If the
+   * request would remove the last model, the operation returns
+   * <code>ValidationException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateAccountModels">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateAccountModelsOutcome DisassociateAccountModels(const Model::DisassociateAccountModelsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateAccountModels that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DisassociateAccountModelsRequestT = Model::DisassociateAccountModelsRequest>
+  Model::DisassociateAccountModelsOutcomeCallable DisassociateAccountModelsCallable(
+      const DisassociateAccountModelsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DisassociateAccountModels, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateAccountModels that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DisassociateAccountModelsRequestT = Model::DisassociateAccountModelsRequest>
+  void DisassociateAccountModelsAsync(const DisassociateAccountModelsRequestT& request,
+                                      const DisassociateAccountModelsResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DisassociateAccountModels, request, handler, context);
+  }
+
+  /**
    * <p>Disassociates a connection alias from a directory. Disassociating a
    * connection alias disables cross-Region redirection between two directories in
    * different Regions. For more information, see <a
@@ -1733,6 +2435,70 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Disassociates agentic connectors from the specified WorkSpace. The operation
+   * ignores connectors that aren't associated with the WorkSpace. If the WorkSpace
+   * is in a state that doesn't allow the change, the operation returns
+   * <code>ConflictException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticConnectors">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateWorkspaceAgenticConnectorsOutcome DisassociateWorkspaceAgenticConnectors(
+      const Model::DisassociateWorkspaceAgenticConnectorsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateWorkspaceAgenticConnectors that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DisassociateWorkspaceAgenticConnectorsRequestT = Model::DisassociateWorkspaceAgenticConnectorsRequest>
+  Model::DisassociateWorkspaceAgenticConnectorsOutcomeCallable DisassociateWorkspaceAgenticConnectorsCallable(
+      const DisassociateWorkspaceAgenticConnectorsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DisassociateWorkspaceAgenticConnectors, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateWorkspaceAgenticConnectors that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DisassociateWorkspaceAgenticConnectorsRequestT = Model::DisassociateWorkspaceAgenticConnectorsRequest>
+  void DisassociateWorkspaceAgenticConnectorsAsync(const DisassociateWorkspaceAgenticConnectorsRequestT& request,
+                                                   const DisassociateWorkspaceAgenticConnectorsResponseReceivedHandler& handler,
+                                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DisassociateWorkspaceAgenticConnectors, request, handler, context);
+  }
+
+  /**
+   * <p>Disassociates agentic contexts from the specified WorkSpace. The operation
+   * ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is
+   * in a state that doesn't allow the change, the operation returns
+   * <code>ConflictException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticContexts">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateWorkspaceAgenticContextsOutcome DisassociateWorkspaceAgenticContexts(
+      const Model::DisassociateWorkspaceAgenticContextsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateWorkspaceAgenticContexts that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DisassociateWorkspaceAgenticContextsRequestT = Model::DisassociateWorkspaceAgenticContextsRequest>
+  Model::DisassociateWorkspaceAgenticContextsOutcomeCallable DisassociateWorkspaceAgenticContextsCallable(
+      const DisassociateWorkspaceAgenticContextsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DisassociateWorkspaceAgenticContexts, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateWorkspaceAgenticContexts that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DisassociateWorkspaceAgenticContextsRequestT = Model::DisassociateWorkspaceAgenticContextsRequest>
+  void DisassociateWorkspaceAgenticContextsAsync(const DisassociateWorkspaceAgenticContextsRequestT& request,
+                                                 const DisassociateWorkspaceAgenticContextsResponseReceivedHandler& handler,
+                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DisassociateWorkspaceAgenticContexts, request, handler, context);
+  }
+
+  /**
    * <p>Disassociates the specified application from a WorkSpace.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceApplication">AWS
@@ -1763,6 +2529,40 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Disassociates models from the specified WorkSpace. The operation ignores
+   * models that aren't associated with the WorkSpace. A WorkSpace must keep at least
+   * one model. If the request would remove the last model, the operation returns
+   * <code>ValidationException</code>. If the WorkSpace is in a state that doesn't
+   * allow the change, the operation returns
+   * <code>ConflictException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceModels">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateWorkspaceModelsOutcome DisassociateWorkspaceModels(
+      const Model::DisassociateWorkspaceModelsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateWorkspaceModels that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DisassociateWorkspaceModelsRequestT = Model::DisassociateWorkspaceModelsRequest>
+  Model::DisassociateWorkspaceModelsOutcomeCallable DisassociateWorkspaceModelsCallable(
+      const DisassociateWorkspaceModelsRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::DisassociateWorkspaceModels, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateWorkspaceModels that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DisassociateWorkspaceModelsRequestT = Model::DisassociateWorkspaceModelsRequest>
+  void DisassociateWorkspaceModelsAsync(const DisassociateWorkspaceModelsRequestT& request,
+                                        const DisassociateWorkspaceModelsResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::DisassociateWorkspaceModels, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves account link information.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAccountLink">AWS
    * API Reference</a></p>
@@ -1786,6 +2586,93 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                            const GetAccountLinkRequestT& request = {}) const {
     return SubmitAsync(&WorkSpacesClient::GetAccountLink, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the agentic setup of your account in the current Region. If you
+   * haven't set up your account, the status is
+   * <code>NOT_SET_UP</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticAccountSetup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetAgenticAccountSetupOutcome GetAgenticAccountSetup(const Model::GetAgenticAccountSetupRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetAgenticAccountSetup that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetAgenticAccountSetupRequestT = Model::GetAgenticAccountSetupRequest>
+  Model::GetAgenticAccountSetupOutcomeCallable GetAgenticAccountSetupCallable(const GetAgenticAccountSetupRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::GetAgenticAccountSetup, request);
+  }
+
+  /**
+   * An Async wrapper for GetAgenticAccountSetup that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetAgenticAccountSetupRequestT = Model::GetAgenticAccountSetupRequest>
+  void GetAgenticAccountSetupAsync(const GetAgenticAccountSetupResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                   const GetAgenticAccountSetupRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::GetAgenticAccountSetup, request, handler, context);
+  }
+
+  /**
+   * <p>Describes an agentic context, including its body.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticContext">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetAgenticContextOutcome GetAgenticContext(const Model::GetAgenticContextRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetAgenticContext that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetAgenticContextRequestT = Model::GetAgenticContextRequest>
+  Model::GetAgenticContextOutcomeCallable GetAgenticContextCallable(const GetAgenticContextRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::GetAgenticContext, request);
+  }
+
+  /**
+   * An Async wrapper for GetAgenticContext that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetAgenticContextRequestT = Model::GetAgenticContextRequest>
+  void GetAgenticContextAsync(const GetAgenticContextRequestT& request, const GetAgenticContextResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::GetAgenticContext, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the agentic configuration of the specified WorkSpace, including its
+   * models, agent runtime, connectors, contexts, enforced policies, and agent
+   * health.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticWorkspaceConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetAgenticWorkspaceConfigurationOutcome GetAgenticWorkspaceConfiguration(
+      const Model::GetAgenticWorkspaceConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetAgenticWorkspaceConfiguration that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename GetAgenticWorkspaceConfigurationRequestT = Model::GetAgenticWorkspaceConfigurationRequest>
+  Model::GetAgenticWorkspaceConfigurationOutcomeCallable GetAgenticWorkspaceConfigurationCallable(
+      const GetAgenticWorkspaceConfigurationRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::GetAgenticWorkspaceConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for GetAgenticWorkspaceConfiguration that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename GetAgenticWorkspaceConfigurationRequestT = Model::GetAgenticWorkspaceConfigurationRequest>
+  void GetAgenticWorkspaceConfigurationAsync(const GetAgenticWorkspaceConfigurationRequestT& request,
+                                             const GetAgenticWorkspaceConfigurationResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::GetAgenticWorkspaceConfiguration, request, handler, context);
   }
 
   /**
@@ -1920,6 +2807,155 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Lists the models on your account's model list, sorted by model ID. This
+   * operation is paginated. To get the next page, pass the <code>NextToken</code>
+   * from the previous response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountModels">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAccountModelsOutcome ListAccountModels(const Model::ListAccountModelsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAccountModels that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAccountModelsRequestT = Model::ListAccountModelsRequest>
+  Model::ListAccountModelsOutcomeCallable ListAccountModelsCallable(const ListAccountModelsRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::ListAccountModels, request);
+  }
+
+  /**
+   * An Async wrapper for ListAccountModels that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListAccountModelsRequestT = Model::ListAccountModelsRequest>
+  void ListAccountModelsAsync(const ListAccountModelsResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                              const ListAccountModelsRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::ListAccountModels, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the agent-enforced policies that you can use, including policies that
+   * Amazon owns. This operation is paginated. To get the next page, pass the
+   * <code>NextToken</code> from the previous response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgentEnforcedPolicies">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAgentEnforcedPoliciesOutcome ListAgentEnforcedPolicies(
+      const Model::ListAgentEnforcedPoliciesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAgentEnforcedPolicies that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAgentEnforcedPoliciesRequestT = Model::ListAgentEnforcedPoliciesRequest>
+  Model::ListAgentEnforcedPoliciesOutcomeCallable ListAgentEnforcedPoliciesCallable(
+      const ListAgentEnforcedPoliciesRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::ListAgentEnforcedPolicies, request);
+  }
+
+  /**
+   * An Async wrapper for ListAgentEnforcedPolicies that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListAgentEnforcedPoliciesRequestT = Model::ListAgentEnforcedPoliciesRequest>
+  void ListAgentEnforcedPoliciesAsync(const ListAgentEnforcedPoliciesResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                      const ListAgentEnforcedPoliciesRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::ListAgentEnforcedPolicies, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the agentic connectors available to your account, with their activation
+   * status. This operation is paginated. To get the next page, pass the
+   * <code>NextToken</code> from the previous response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticConnectors">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAgenticConnectorsOutcome ListAgenticConnectors(const Model::ListAgenticConnectorsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAgenticConnectors that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAgenticConnectorsRequestT = Model::ListAgenticConnectorsRequest>
+  Model::ListAgenticConnectorsOutcomeCallable ListAgenticConnectorsCallable(const ListAgenticConnectorsRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::ListAgenticConnectors, request);
+  }
+
+  /**
+   * An Async wrapper for ListAgenticConnectors that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListAgenticConnectorsRequestT = Model::ListAgenticConnectorsRequest>
+  void ListAgenticConnectorsAsync(const ListAgenticConnectorsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                  const ListAgenticConnectorsRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::ListAgenticConnectors, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the agentic contexts in your account. This operation is paginated. To
+   * get the next page, pass the <code>NextToken</code> from the previous
+   * response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticContexts">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAgenticContextsOutcome ListAgenticContexts(const Model::ListAgenticContextsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAgenticContexts that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAgenticContextsRequestT = Model::ListAgenticContextsRequest>
+  Model::ListAgenticContextsOutcomeCallable ListAgenticContextsCallable(const ListAgenticContextsRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::ListAgenticContexts, request);
+  }
+
+  /**
+   * An Async wrapper for ListAgenticContexts that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListAgenticContextsRequestT = Model::ListAgenticContextsRequest>
+  void ListAgenticContextsAsync(const ListAgenticContextsResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                const ListAgenticContextsRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::ListAgenticContexts, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the agentic persona configurations in your account. This operation is
+   * paginated. To get the next page, pass the <code>NextToken</code> from the
+   * previous response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticPersonaConfigurations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAgenticPersonaConfigurationsOutcome ListAgenticPersonaConfigurations(
+      const Model::ListAgenticPersonaConfigurationsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAgenticPersonaConfigurations that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename ListAgenticPersonaConfigurationsRequestT = Model::ListAgenticPersonaConfigurationsRequest>
+  Model::ListAgenticPersonaConfigurationsOutcomeCallable ListAgenticPersonaConfigurationsCallable(
+      const ListAgenticPersonaConfigurationsRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::ListAgenticPersonaConfigurations, request);
+  }
+
+  /**
+   * An Async wrapper for ListAgenticPersonaConfigurations that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListAgenticPersonaConfigurationsRequestT = Model::ListAgenticPersonaConfigurationsRequest>
+  void ListAgenticPersonaConfigurationsAsync(const ListAgenticPersonaConfigurationsResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                             const ListAgenticPersonaConfigurationsRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::ListAgenticPersonaConfigurations, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that
    * you can use for the network management interface when you enable Bring Your Own
    * License (BYOL). </p> <p>This operation can be run only by Amazon Web Services
@@ -1954,6 +2990,66 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
                                               const ListAvailableManagementCidrRangesResponseReceivedHandler& handler,
                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WorkSpacesClient::ListAvailableManagementCidrRanges, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the models that you can add to your account's model list, sorted by
+   * model ID. This operation is paginated. To get the next page, pass the
+   * <code>NextToken</code> from the previous response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListSupportedModels">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSupportedModelsOutcome ListSupportedModels(const Model::ListSupportedModelsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListSupportedModels that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListSupportedModelsRequestT = Model::ListSupportedModelsRequest>
+  Model::ListSupportedModelsOutcomeCallable ListSupportedModelsCallable(const ListSupportedModelsRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::ListSupportedModels, request);
+  }
+
+  /**
+   * An Async wrapper for ListSupportedModels that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListSupportedModelsRequestT = Model::ListSupportedModelsRequest>
+  void ListSupportedModelsAsync(const ListSupportedModelsResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                const ListSupportedModelsRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::ListSupportedModels, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the WorkSpace-enforced policies that you can use, including policies
+   * that Amazon owns. This operation is paginated. To get the next page, pass the
+   * <code>NextToken</code> from the previous response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListWorkspaceEnforcedPolicies">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListWorkspaceEnforcedPoliciesOutcome ListWorkspaceEnforcedPolicies(
+      const Model::ListWorkspaceEnforcedPoliciesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListWorkspaceEnforcedPolicies that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListWorkspaceEnforcedPoliciesRequestT = Model::ListWorkspaceEnforcedPoliciesRequest>
+  Model::ListWorkspaceEnforcedPoliciesOutcomeCallable ListWorkspaceEnforcedPoliciesCallable(
+      const ListWorkspaceEnforcedPoliciesRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::ListWorkspaceEnforcedPolicies, request);
+  }
+
+  /**
+   * An Async wrapper for ListWorkspaceEnforcedPolicies that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListWorkspaceEnforcedPoliciesRequestT = Model::ListWorkspaceEnforcedPoliciesRequest>
+  void ListWorkspaceEnforcedPoliciesAsync(const ListWorkspaceEnforcedPoliciesResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                          const ListWorkspaceEnforcedPoliciesRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::ListWorkspaceEnforcedPolicies, request, handler, context);
   }
 
   /**
@@ -2516,6 +3612,38 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Starts setting up Agentic WorkSpaces for your account in the current Region.
+   * Setup is asynchronous. To track its progress, call
+   * <code>GetAgenticAccountSetup</code>. If setup fails, this operation doesn't
+   * return an error. Instead, <code>GetAgenticAccountSetup</code> returns the
+   * <code>SETUP_FAILED</code> status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/StartAgenticAccountSetup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartAgenticAccountSetupOutcome StartAgenticAccountSetup(const Model::StartAgenticAccountSetupRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for StartAgenticAccountSetup that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StartAgenticAccountSetupRequestT = Model::StartAgenticAccountSetupRequest>
+  Model::StartAgenticAccountSetupOutcomeCallable StartAgenticAccountSetupCallable(
+      const StartAgenticAccountSetupRequestT& request = {}) const {
+    return SubmitCallable(&WorkSpacesClient::StartAgenticAccountSetup, request);
+  }
+
+  /**
+   * An Async wrapper for StartAgenticAccountSetup that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartAgenticAccountSetupRequestT = Model::StartAgenticAccountSetupRequest>
+  void StartAgenticAccountSetupAsync(const StartAgenticAccountSetupResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                     const StartAgenticAccountSetupRequestT& request = {}) const {
+    return SubmitAsync(&WorkSpacesClient::StartAgenticAccountSetup, request, handler, context);
+  }
+
+  /**
    * <p>Starts the specified WorkSpaces.</p> <p>You cannot start a WorkSpace unless
    * it has a running mode of <code>AutoStop</code> or <code>Manual</code> and a
    * state of <code>STOPPED</code>.</p><p><h3>See Also:</h3>   <a
@@ -2753,6 +3881,40 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
                                            const TerminateWorkspacesPoolSessionResponseReceivedHandler& handler,
                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WorkSpacesClient::TerminateWorkspacesPoolSession, request, handler, context);
+  }
+
+  /**
+   * <p>Activates or deactivates an agentic connector for your account. Your account
+   * setup must be <code>READY</code> first. The change is asynchronous. To track it,
+   * check the connector's <code>ActivationStatus</code>. You can repeat the same
+   * change safely. An account can have up to 25 activated connectors. If activating
+   * a connector would exceed this limit, the operation returns
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/UpdateAgenticConnectorActivationStatus">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateAgenticConnectorActivationStatusOutcome UpdateAgenticConnectorActivationStatus(
+      const Model::UpdateAgenticConnectorActivationStatusRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateAgenticConnectorActivationStatus that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename UpdateAgenticConnectorActivationStatusRequestT = Model::UpdateAgenticConnectorActivationStatusRequest>
+  Model::UpdateAgenticConnectorActivationStatusOutcomeCallable UpdateAgenticConnectorActivationStatusCallable(
+      const UpdateAgenticConnectorActivationStatusRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::UpdateAgenticConnectorActivationStatus, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateAgenticConnectorActivationStatus that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename UpdateAgenticConnectorActivationStatusRequestT = Model::UpdateAgenticConnectorActivationStatusRequest>
+  void UpdateAgenticConnectorActivationStatusAsync(const UpdateAgenticConnectorActivationStatusRequestT& request,
+                                                   const UpdateAgenticConnectorActivationStatusResponseReceivedHandler& handler,
+                                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::UpdateAgenticConnectorActivationStatus, request, handler, context);
   }
 
   /**

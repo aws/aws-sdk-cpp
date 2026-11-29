@@ -8,8 +8,10 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/InstanceSecondaryInterfaceIpv6AddressRequest.h>
 #include <aws/ec2/model/InstanceSecondaryInterfacePrivateIpAddressRequest.h>
 #include <aws/ec2/model/SecondaryInterfaceType.h>
+#include <aws/ec2/model/SecondaryInterfaceVlanMode.h>
 
 #include <utility>
 
@@ -116,6 +118,53 @@ class InstanceSecondaryInterfaceSpecificationRequest {
 
   ///@{
   /**
+   * <p>The IPv6 addresses to assign to the secondary interface. You can specify this
+   * parameter only for a secondary interface in an IPv6 secondary subnet. You can't
+   * specify both <code>Ipv6Addresses</code> and <code>Ipv6AddressCount</code>.
+   * Supported only for <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline const Aws::Vector<InstanceSecondaryInterfaceIpv6AddressRequest>& GetIpv6Addresses() const { return m_ipv6Addresses; }
+  inline bool Ipv6AddressesHasBeenSet() const { return m_ipv6AddressesHasBeenSet; }
+  template <typename Ipv6AddressesT = Aws::Vector<InstanceSecondaryInterfaceIpv6AddressRequest>>
+  void SetIpv6Addresses(Ipv6AddressesT&& value) {
+    m_ipv6AddressesHasBeenSet = true;
+    m_ipv6Addresses = std::forward<Ipv6AddressesT>(value);
+  }
+  template <typename Ipv6AddressesT = Aws::Vector<InstanceSecondaryInterfaceIpv6AddressRequest>>
+  InstanceSecondaryInterfaceSpecificationRequest& WithIpv6Addresses(Ipv6AddressesT&& value) {
+    SetIpv6Addresses(std::forward<Ipv6AddressesT>(value));
+    return *this;
+  }
+  template <typename Ipv6AddressesT = InstanceSecondaryInterfaceIpv6AddressRequest>
+  InstanceSecondaryInterfaceSpecificationRequest& AddIpv6Addresses(Ipv6AddressesT&& value) {
+    m_ipv6AddressesHasBeenSet = true;
+    m_ipv6Addresses.emplace_back(std::forward<Ipv6AddressesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The number of IPv6 addresses to assign to the secondary interface. The value
+   * must be greater than 0. You can specify this parameter only for a secondary
+   * interface in an IPv6 secondary subnet. You can't specify both
+   * <code>Ipv6Addresses</code> and <code>Ipv6AddressCount</code>. Supported only for
+   * <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline int GetIpv6AddressCount() const { return m_ipv6AddressCount; }
+  inline bool Ipv6AddressCountHasBeenSet() const { return m_ipv6AddressCountHasBeenSet; }
+  inline void SetIpv6AddressCount(int value) {
+    m_ipv6AddressCountHasBeenSet = true;
+    m_ipv6AddressCount = value;
+  }
+  inline InstanceSecondaryInterfaceSpecificationRequest& WithIpv6AddressCount(int value) {
+    SetIpv6AddressCount(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ID of the secondary subnet.</p>
    */
   inline const Aws::String& GetSecondarySubnetId() const { return m_secondarySubnetId; }
@@ -164,6 +213,44 @@ class InstanceSecondaryInterfaceSpecificationRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The number of ENA queues to create for the secondary interface. The value
+   * must be a power of 2 and can't exceed the maximum for each interface. The total
+   * for the interfaces on a network card can't exceed the network card's maximum. If
+   * you don't specify a value, Amazon EC2 uses the network card's default. Supported
+   * only for <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline int GetEnaQueueCount() const { return m_enaQueueCount; }
+  inline bool EnaQueueCountHasBeenSet() const { return m_enaQueueCountHasBeenSet; }
+  inline void SetEnaQueueCount(int value) {
+    m_enaQueueCountHasBeenSet = true;
+    m_enaQueueCount = value;
+  }
+  inline InstanceSecondaryInterfaceSpecificationRequest& WithEnaQueueCount(int value) {
+    SetEnaQueueCount(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The VLAN mode of the secondary interface. Required for secondary interfaces
+   * in <code>virtual-edge</code> secondary networks, and not supported for secondary
+   * interfaces in <code>rdma</code> secondary networks.</p>
+   */
+  inline SecondaryInterfaceVlanMode GetVlanMode() const { return m_vlanMode; }
+  inline bool VlanModeHasBeenSet() const { return m_vlanModeHasBeenSet; }
+  inline void SetVlanMode(SecondaryInterfaceVlanMode value) {
+    m_vlanModeHasBeenSet = true;
+    m_vlanMode = value;
+  }
+  inline InstanceSecondaryInterfaceSpecificationRequest& WithVlanMode(SecondaryInterfaceVlanMode value) {
+    SetVlanMode(value);
+    return *this;
+  }
+  ///@}
  private:
   bool m_deleteOnTermination{false};
 
@@ -173,18 +260,30 @@ class InstanceSecondaryInterfaceSpecificationRequest {
 
   int m_privateIpAddressCount{0};
 
+  Aws::Vector<InstanceSecondaryInterfaceIpv6AddressRequest> m_ipv6Addresses;
+
+  int m_ipv6AddressCount{0};
+
   Aws::String m_secondarySubnetId;
 
   SecondaryInterfaceType m_interfaceType{SecondaryInterfaceType::NOT_SET};
 
   int m_networkCardIndex{0};
+
+  int m_enaQueueCount{0};
+
+  SecondaryInterfaceVlanMode m_vlanMode{SecondaryInterfaceVlanMode::NOT_SET};
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_deviceIndexHasBeenSet = false;
   bool m_privateIpAddressesHasBeenSet = false;
   bool m_privateIpAddressCountHasBeenSet = false;
+  bool m_ipv6AddressesHasBeenSet = false;
+  bool m_ipv6AddressCountHasBeenSet = false;
   bool m_secondarySubnetIdHasBeenSet = false;
   bool m_interfaceTypeHasBeenSet = false;
   bool m_networkCardIndexHasBeenSet = false;
+  bool m_enaQueueCountHasBeenSet = false;
+  bool m_vlanModeHasBeenSet = false;
 };
 
 }  // namespace Model

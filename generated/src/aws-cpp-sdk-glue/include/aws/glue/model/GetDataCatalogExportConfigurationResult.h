@@ -9,6 +9,8 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/glue/Glue_EXPORTS.h>
 #include <aws/glue/model/AssetsExportResult.h>
+#include <aws/glue/model/DataQualityExportResult.h>
+#include <aws/glue/model/LineageExportResult.h>
 #include <aws/glue/model/S3TablesConfigurationResult.h>
 
 #include <utility>
@@ -107,6 +109,40 @@ class GetDataCatalogExportConfigurationResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The export setting and current export state for lineage events.</p>
+   */
+  inline const LineageExportResult& GetLineage() const { return m_lineage; }
+  template <typename LineageT = LineageExportResult>
+  void SetLineage(LineageT&& value) {
+    m_lineageHasBeenSet = true;
+    m_lineage = std::forward<LineageT>(value);
+  }
+  template <typename LineageT = LineageExportResult>
+  GetDataCatalogExportConfigurationResult& WithLineage(LineageT&& value) {
+    SetLineage(std::forward<LineageT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The export setting and current export state for data quality results.</p>
+   */
+  inline const DataQualityExportResult& GetDataQuality() const { return m_dataQuality; }
+  template <typename DataQualityT = DataQualityExportResult>
+  void SetDataQuality(DataQualityT&& value) {
+    m_dataQualityHasBeenSet = true;
+    m_dataQuality = std::forward<DataQualityT>(value);
+  }
+  template <typename DataQualityT = DataQualityExportResult>
+  GetDataCatalogExportConfigurationResult& WithDataQuality(DataQualityT&& value) {
+    SetDataQuality(std::forward<DataQualityT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -131,12 +167,18 @@ class GetDataCatalogExportConfigurationResult {
 
   AssetsExportResult m_assets;
 
+  LineageExportResult m_lineage;
+
+  DataQualityExportResult m_dataQuality;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
   bool m_s3TablesConfigurationHasBeenSet = false;
   bool m_assetsHasBeenSet = false;
+  bool m_lineageHasBeenSet = false;
+  bool m_dataQualityHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

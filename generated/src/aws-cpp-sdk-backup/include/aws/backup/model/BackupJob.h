@@ -115,9 +115,10 @@ class BackupJob {
   ///@{
   /**
    * <p>The type of backup vault where the recovery point is stored. Valid values are
-   * <code>BACKUP_VAULT</code> for standard backup vaults and
-   * <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped
-   * vaults.</p>
+   * <code>BACKUP_VAULT</code> for standard backup vaults,
+   * <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults,
+   * and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup
+   * appliance.</p>
    */
   inline const Aws::String& GetVaultType() const { return m_vaultType; }
   inline bool VaultTypeHasBeenSet() const { return m_vaultTypeHasBeenSet; }

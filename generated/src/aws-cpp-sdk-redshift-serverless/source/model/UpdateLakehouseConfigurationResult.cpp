@@ -24,9 +24,9 @@ UpdateLakehouseConfigurationResult::UpdateLakehouseConfigurationResult(const Aws
 UpdateLakehouseConfigurationResult& UpdateLakehouseConfigurationResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("catalogArn")) {
-    m_catalogArn = jsonValue.GetString("catalogArn");
-    m_catalogArnHasBeenSet = true;
+  if (jsonValue.ValueExists("namespaceName")) {
+    m_namespaceName = jsonValue.GetString("namespaceName");
+    m_namespaceNameHasBeenSet = true;
   }
   if (jsonValue.ValueExists("lakehouseIdcApplicationArn")) {
     m_lakehouseIdcApplicationArn = jsonValue.GetString("lakehouseIdcApplicationArn");
@@ -36,9 +36,9 @@ UpdateLakehouseConfigurationResult& UpdateLakehouseConfigurationResult::operator
     m_lakehouseRegistrationStatus = jsonValue.GetString("lakehouseRegistrationStatus");
     m_lakehouseRegistrationStatusHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("namespaceName")) {
-    m_namespaceName = jsonValue.GetString("namespaceName");
-    m_namespaceNameHasBeenSet = true;
+  if (jsonValue.ValueExists("catalogArn")) {
+    m_catalogArn = jsonValue.GetString("catalogArn");
+    m_catalogArnHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

@@ -38,6 +38,9 @@
 #include <aws/networkmanager/model/CreateLinkRequest.h>
 #include <aws/networkmanager/model/CreateSiteRequest.h>
 #include <aws/networkmanager/model/CreateSiteToSiteVpnAttachmentRequest.h>
+#include <aws/networkmanager/model/CreateSseConnectAttachmentRequest.h>
+#include <aws/networkmanager/model/CreateSseConnectRequest.h>
+#include <aws/networkmanager/model/CreateSseConnectTransitGatewayAttachmentRequest.h>
 #include <aws/networkmanager/model/CreateTransitGatewayPeeringRequest.h>
 #include <aws/networkmanager/model/CreateTransitGatewayRouteTableAttachmentRequest.h>
 #include <aws/networkmanager/model/CreateVpcAttachmentRequest.h>
@@ -54,6 +57,8 @@
 #include <aws/networkmanager/model/DeletePeeringRequest.h>
 #include <aws/networkmanager/model/DeleteResourcePolicyRequest.h>
 #include <aws/networkmanager/model/DeleteSiteRequest.h>
+#include <aws/networkmanager/model/DeleteSseConnectRequest.h>
+#include <aws/networkmanager/model/DeleteSseConnectTransitGatewayAttachmentRequest.h>
 #include <aws/networkmanager/model/DeregisterTransitGatewayRequest.h>
 #include <aws/networkmanager/model/DescribeGlobalNetworksRequest.h>
 #include <aws/networkmanager/model/DisassociateConnectPeerRequest.h>
@@ -87,6 +92,10 @@
 #include <aws/networkmanager/model/GetRouteAnalysisRequest.h>
 #include <aws/networkmanager/model/GetSiteToSiteVpnAttachmentRequest.h>
 #include <aws/networkmanager/model/GetSitesRequest.h>
+#include <aws/networkmanager/model/GetSseConnectAttachmentRequest.h>
+#include <aws/networkmanager/model/GetSseConnectRequest.h>
+#include <aws/networkmanager/model/GetSseConnectRoutesRequest.h>
+#include <aws/networkmanager/model/GetSseConnectTransitGatewayAttachmentRequest.h>
 #include <aws/networkmanager/model/GetTransitGatewayConnectPeerAssociationsRequest.h>
 #include <aws/networkmanager/model/GetTransitGatewayPeeringRequest.h>
 #include <aws/networkmanager/model/GetTransitGatewayRegistrationsRequest.h>
@@ -106,6 +115,9 @@
 #include <aws/networkmanager/model/ListCoreNetworksRequest.h>
 #include <aws/networkmanager/model/ListOrganizationServiceAccessStatusRequest.h>
 #include <aws/networkmanager/model/ListPeeringsRequest.h>
+#include <aws/networkmanager/model/ListSSERegionsRequest.h>
+#include <aws/networkmanager/model/ListSseConnectTransitGatewayAttachmentsRequest.h>
+#include <aws/networkmanager/model/ListSseConnectsRequest.h>
 #include <aws/networkmanager/model/ListTagsForResourceRequest.h>
 #include <aws/networkmanager/model/PutAttachmentRoutingPolicyLabelRequest.h>
 #include <aws/networkmanager/model/PutCoreNetworkPolicyRequest.h>
@@ -128,6 +140,7 @@
 #include <aws/networkmanager/model/UpdateLinkRequest.h>
 #include <aws/networkmanager/model/UpdateNetworkResourceMetadataRequest.h>
 #include <aws/networkmanager/model/UpdateSiteRequest.h>
+#include <aws/networkmanager/model/UpdateSseConnectRequest.h>
 #include <aws/networkmanager/model/UpdateVpcAttachmentRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
@@ -571,6 +584,40 @@ CreateSiteToSiteVpnAttachmentOutcome NetworkManagerClient::CreateSiteToSiteVpnAt
                             : CreateSiteToSiteVpnAttachmentOutcome(std::move(result.GetError()));
 }
 
+CreateSseConnectOutcome NetworkManagerClient::CreateSseConnect(const CreateSseConnectRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connects");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateSseConnectOutcome(result.GetResultWithOwnership())
+                            : CreateSseConnectOutcome(std::move(result.GetError()));
+}
+
+CreateSseConnectAttachmentOutcome NetworkManagerClient::CreateSseConnectAttachment(const CreateSseConnectAttachmentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connect-attachments");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateSseConnectAttachmentOutcome(result.GetResultWithOwnership())
+                            : CreateSseConnectAttachmentOutcome(std::move(result.GetError()));
+}
+
+CreateSseConnectTransitGatewayAttachmentOutcome NetworkManagerClient::CreateSseConnectTransitGatewayAttachment(
+    const CreateSseConnectTransitGatewayAttachmentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connect-tgw-attachments");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateSseConnectTransitGatewayAttachmentOutcome(result.GetResultWithOwnership())
+                            : CreateSseConnectTransitGatewayAttachmentOutcome(std::move(result.GetError()));
+}
+
 CreateTransitGatewayPeeringOutcome NetworkManagerClient::CreateTransitGatewayPeering(
     const CreateTransitGatewayPeeringRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -878,6 +925,44 @@ DeleteSiteOutcome NetworkManagerClient::DeleteSite(const DeleteSiteRequest& requ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteSiteOutcome(result.GetResultWithOwnership()) : DeleteSiteOutcome(std::move(result.GetError()));
+}
+
+DeleteSseConnectOutcome NetworkManagerClient::DeleteSseConnect(const DeleteSseConnectRequest& request) const {
+  if (!request.SseConnectIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteSseConnect", "Required field: SseConnectId, is not set");
+    return DeleteSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                               "Missing required field [SseConnectId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connects/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSseConnectId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteSseConnectOutcome(result.GetResultWithOwnership())
+                            : DeleteSseConnectOutcome(std::move(result.GetError()));
+}
+
+DeleteSseConnectTransitGatewayAttachmentOutcome NetworkManagerClient::DeleteSseConnectTransitGatewayAttachment(
+    const DeleteSseConnectTransitGatewayAttachmentRequest& request) const {
+  if (!request.SseConnectTransitGatewayAttachmentIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteSseConnectTransitGatewayAttachment", "Required field: SseConnectTransitGatewayAttachmentId, is not set");
+    return DeleteSseConnectTransitGatewayAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                    "Missing required field [SseConnectTransitGatewayAttachmentId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connect-tgw-attachments/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSseConnectTransitGatewayAttachmentId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteSseConnectTransitGatewayAttachmentOutcome(result.GetResultWithOwnership())
+                            : DeleteSseConnectTransitGatewayAttachmentOutcome(std::move(result.GetError()));
 }
 
 DeregisterTransitGatewayOutcome NetworkManagerClient::DeregisterTransitGateway(const DeregisterTransitGatewayRequest& request) const {
@@ -1563,6 +1648,80 @@ GetSitesOutcome NetworkManagerClient::GetSites(const GetSitesRequest& request) c
   return result.IsSuccess() ? GetSitesOutcome(result.GetResultWithOwnership()) : GetSitesOutcome(std::move(result.GetError()));
 }
 
+GetSseConnectOutcome NetworkManagerClient::GetSseConnect(const GetSseConnectRequest& request) const {
+  if (!request.SseConnectIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnect", "Required field: SseConnectId, is not set");
+    return GetSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                            "Missing required field [SseConnectId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connects/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSseConnectId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetSseConnectOutcome(result.GetResultWithOwnership()) : GetSseConnectOutcome(std::move(result.GetError()));
+}
+
+GetSseConnectAttachmentOutcome NetworkManagerClient::GetSseConnectAttachment(const GetSseConnectAttachmentRequest& request) const {
+  if (!request.AttachmentIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnectAttachment", "Required field: AttachmentId, is not set");
+    return GetSseConnectAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connect-attachments/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetAttachmentId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetSseConnectAttachmentOutcome(result.GetResultWithOwnership())
+                            : GetSseConnectAttachmentOutcome(std::move(result.GetError()));
+}
+
+GetSseConnectRoutesOutcome NetworkManagerClient::GetSseConnectRoutes(const GetSseConnectRoutesRequest& request) const {
+  if (!request.SseConnectIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnectRoutes", "Required field: SseConnectId, is not set");
+    return GetSseConnectRoutesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SseConnectId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connects/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSseConnectId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/routes");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetSseConnectRoutesOutcome(result.GetResultWithOwnership())
+                            : GetSseConnectRoutesOutcome(std::move(result.GetError()));
+}
+
+GetSseConnectTransitGatewayAttachmentOutcome NetworkManagerClient::GetSseConnectTransitGatewayAttachment(
+    const GetSseConnectTransitGatewayAttachmentRequest& request) const {
+  if (!request.SseConnectTransitGatewayAttachmentIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnectTransitGatewayAttachment", "Required field: SseConnectTransitGatewayAttachmentId, is not set");
+    return GetSseConnectTransitGatewayAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                    "Missing required field [SseConnectTransitGatewayAttachmentId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connect-tgw-attachments/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSseConnectTransitGatewayAttachmentId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetSseConnectTransitGatewayAttachmentOutcome(result.GetResultWithOwnership())
+                            : GetSseConnectTransitGatewayAttachmentOutcome(std::move(result.GetError()));
+}
+
 GetTransitGatewayConnectPeerAssociationsOutcome NetworkManagerClient::GetTransitGatewayConnectPeerAssociations(
     const GetTransitGatewayConnectPeerAssociationsRequest& request) const {
   if (!request.GlobalNetworkIdHasBeenSet()) {
@@ -1874,6 +2033,45 @@ ListPeeringsOutcome NetworkManagerClient::ListPeerings(const ListPeeringsRequest
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListPeeringsOutcome(result.GetResultWithOwnership()) : ListPeeringsOutcome(std::move(result.GetError()));
+}
+
+ListSSERegionsOutcome NetworkManagerClient::ListSSERegions(const ListSSERegionsRequest& request) const {
+  if (!request.SseVendorHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListSSERegions", "Required field: SseVendor, is not set");
+    return ListSSERegionsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [SseVendor]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-regions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListSSERegionsOutcome(result.GetResultWithOwnership()) : ListSSERegionsOutcome(std::move(result.GetError()));
+}
+
+ListSseConnectTransitGatewayAttachmentsOutcome NetworkManagerClient::ListSseConnectTransitGatewayAttachments(
+    const ListSseConnectTransitGatewayAttachmentsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connect-tgw-attachments");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListSseConnectTransitGatewayAttachmentsOutcome(result.GetResultWithOwnership())
+                            : ListSseConnectTransitGatewayAttachmentsOutcome(std::move(result.GetError()));
+}
+
+ListSseConnectsOutcome NetworkManagerClient::ListSseConnects(const ListSseConnectsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connects");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListSseConnectsOutcome(result.GetResultWithOwnership())
+                            : ListSseConnectsOutcome(std::move(result.GetError()));
 }
 
 ListTagsForResourceOutcome NetworkManagerClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
@@ -2319,6 +2517,24 @@ UpdateSiteOutcome NetworkManagerClient::UpdateSite(const UpdateSiteRequest& requ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateSiteOutcome(result.GetResultWithOwnership()) : UpdateSiteOutcome(std::move(result.GetError()));
+}
+
+UpdateSseConnectOutcome NetworkManagerClient::UpdateSseConnect(const UpdateSseConnectRequest& request) const {
+  if (!request.SseConnectIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateSseConnect", "Required field: SseConnectId, is not set");
+    return UpdateSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                               "Missing required field [SseConnectId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sse-connects/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSseConnectId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
+  return result.IsSuccess() ? UpdateSseConnectOutcome(result.GetResultWithOwnership())
+                            : UpdateSseConnectOutcome(std::move(result.GetError()));
 }
 
 UpdateVpcAttachmentOutcome NetworkManagerClient::UpdateVpcAttachment(const UpdateVpcAttachmentRequest& request) const {

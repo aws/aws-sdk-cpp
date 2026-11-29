@@ -11,7 +11,11 @@
 #include <aws/acm/model/ListAcmeExternalAccountBindingsPaginationTraits.h>
 #include <aws/acm/model/ListCertificateDomainValidationsPaginationTraits.h>
 #include <aws/acm/model/ListCertificatesPaginationTraits.h>
+#include <aws/acm/model/ListInventoryFindingsPaginationTraits.h>
+#include <aws/acm/model/ListInventoryRelatedResourcesPaginationTraits.h>
+#include <aws/acm/model/ListInventoryUsagesPaginationTraits.h>
 #include <aws/acm/model/SearchCertificatesPaginationTraits.h>
+#include <aws/acm/model/SearchInventoryPaginationTraits.h>
 #include <aws/core/utils/pagination/Paginator.h>
 
 namespace Aws {
@@ -32,8 +36,17 @@ using ListCertificateDomainValidationsPaginator =
                                       Pagination::ListCertificateDomainValidationsPaginationTraits<ACMClient>>;
 using ListCertificatesPaginator =
     Aws::Utils::Pagination::Paginator<ACMClient, Model::ListCertificatesRequest, Pagination::ListCertificatesPaginationTraits<ACMClient>>;
+using ListInventoryFindingsPaginator = Aws::Utils::Pagination::Paginator<ACMClient, Model::ListInventoryFindingsRequest,
+                                                                         Pagination::ListInventoryFindingsPaginationTraits<ACMClient>>;
+using ListInventoryRelatedResourcesPaginator =
+    Aws::Utils::Pagination::Paginator<ACMClient, Model::ListInventoryRelatedResourcesRequest,
+                                      Pagination::ListInventoryRelatedResourcesPaginationTraits<ACMClient>>;
+using ListInventoryUsagesPaginator = Aws::Utils::Pagination::Paginator<ACMClient, Model::ListInventoryUsagesRequest,
+                                                                       Pagination::ListInventoryUsagesPaginationTraits<ACMClient>>;
 using SearchCertificatesPaginator = Aws::Utils::Pagination::Paginator<ACMClient, Model::SearchCertificatesRequest,
                                                                       Pagination::SearchCertificatesPaginationTraits<ACMClient>>;
+using SearchInventoryPaginator =
+    Aws::Utils::Pagination::Paginator<ACMClient, Model::SearchInventoryRequest, Pagination::SearchInventoryPaginationTraits<ACMClient>>;
 
 }  // namespace ACM
 }  // namespace Aws

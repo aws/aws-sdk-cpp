@@ -14,6 +14,8 @@
 #include <aws/acm/model/DeleteAcmeEndpointRequest.h>
 #include <aws/acm/model/DeleteAcmeExternalAccountBindingRequest.h>
 #include <aws/acm/model/DeleteCertificateRequest.h>
+#include <aws/acm/model/DeleteMemberCertificateAuthorityRequest.h>
+#include <aws/acm/model/DeleteMemberCertificateRequest.h>
 #include <aws/acm/model/DescribeAcmeAccountRequest.h>
 #include <aws/acm/model/DescribeAcmeDomainValidationRequest.h>
 #include <aws/acm/model/DescribeAcmeEndpointRequest.h>
@@ -23,6 +25,8 @@
 #include <aws/acm/model/GetAccountConfigurationRequest.h>
 #include <aws/acm/model/GetAcmeExternalAccountBindingCredentialsRequest.h>
 #include <aws/acm/model/GetCertificateRequest.h>
+#include <aws/acm/model/GetInventoryConfigurationRequest.h>
+#include <aws/acm/model/GetInventoryInsightsRequest.h>
 #include <aws/acm/model/ImportCertificateRequest.h>
 #include <aws/acm/model/ListAcmeAccountsRequest.h>
 #include <aws/acm/model/ListAcmeDomainValidationsRequest.h>
@@ -30,22 +34,33 @@
 #include <aws/acm/model/ListAcmeExternalAccountBindingsRequest.h>
 #include <aws/acm/model/ListCertificateDomainValidationsRequest.h>
 #include <aws/acm/model/ListCertificatesRequest.h>
+#include <aws/acm/model/ListInventoryFindingsRequest.h>
+#include <aws/acm/model/ListInventoryRelatedResourcesRequest.h>
+#include <aws/acm/model/ListInventoryUsagesRequest.h>
 #include <aws/acm/model/ListTagsForCertificateRequest.h>
 #include <aws/acm/model/ListTagsForResourceRequest.h>
 #include <aws/acm/model/PutAccountConfigurationRequest.h>
+#include <aws/acm/model/PutInventoryConfigurationRequest.h>
 #include <aws/acm/model/RemoveTagsFromCertificateRequest.h>
 #include <aws/acm/model/RenewCertificateRequest.h>
+#include <aws/acm/model/RenewMemberCertificateRequest.h>
 #include <aws/acm/model/RequestCertificateRequest.h>
 #include <aws/acm/model/ResendValidationEmailRequest.h>
+#include <aws/acm/model/RestoreMemberCertificateAuthorityRequest.h>
 #include <aws/acm/model/RevokeAcmeAccountRequest.h>
 #include <aws/acm/model/RevokeAcmeExternalAccountBindingRequest.h>
 #include <aws/acm/model/RevokeCertificateRequest.h>
+#include <aws/acm/model/RevokeMemberCertificateRequest.h>
+#include <aws/acm/model/RevokeMemberIssuedCertificateRequest.h>
 #include <aws/acm/model/SearchCertificatesRequest.h>
+#include <aws/acm/model/SearchInventoryRequest.h>
 #include <aws/acm/model/TagResourceRequest.h>
 #include <aws/acm/model/UntagResourceRequest.h>
 #include <aws/acm/model/UpdateAcmeDomainValidationRequest.h>
 #include <aws/acm/model/UpdateAcmeEndpointRequest.h>
 #include <aws/acm/model/UpdateCertificateOptionsRequest.h>
+#include <aws/acm/model/UpdateMemberCertificateAuthorityRequest.h>
+#include <aws/acm/model/UpdateMemberCertificateOptionsRequest.h>
 #include <aws/core/auth/AWSAuthSigner.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/client/CoreErrors.h>
@@ -260,6 +275,19 @@ DeleteCertificateOutcome ACMClient::DeleteCertificate(const DeleteCertificateReq
                             : DeleteCertificateOutcome(std::move(result.GetError()));
 }
 
+DeleteMemberCertificateOutcome ACMClient::DeleteMemberCertificate(const DeleteMemberCertificateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteMemberCertificateOutcome(result.GetResultWithOwnership())
+                            : DeleteMemberCertificateOutcome(std::move(result.GetError()));
+}
+
+DeleteMemberCertificateAuthorityOutcome ACMClient::DeleteMemberCertificateAuthority(
+    const DeleteMemberCertificateAuthorityRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteMemberCertificateAuthorityOutcome(result.GetResultWithOwnership())
+                            : DeleteMemberCertificateAuthorityOutcome(std::move(result.GetError()));
+}
+
 DescribeAcmeAccountOutcome ACMClient::DescribeAcmeAccount(const DescribeAcmeAccountRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeAcmeAccountOutcome(result.GetResultWithOwnership())
@@ -315,6 +343,18 @@ GetCertificateOutcome ACMClient::GetCertificate(const GetCertificateRequest& req
   return result.IsSuccess() ? GetCertificateOutcome(result.GetResultWithOwnership()) : GetCertificateOutcome(std::move(result.GetError()));
 }
 
+GetInventoryConfigurationOutcome ACMClient::GetInventoryConfiguration(const GetInventoryConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetInventoryConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetInventoryConfigurationOutcome(std::move(result.GetError()));
+}
+
+GetInventoryInsightsOutcome ACMClient::GetInventoryInsights(const GetInventoryInsightsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetInventoryInsightsOutcome(result.GetResultWithOwnership())
+                            : GetInventoryInsightsOutcome(std::move(result.GetError()));
+}
+
 ImportCertificateOutcome ACMClient::ImportCertificate(const ImportCertificateRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ImportCertificateOutcome(result.GetResultWithOwnership())
@@ -359,6 +399,24 @@ ListCertificatesOutcome ACMClient::ListCertificates(const ListCertificatesReques
                             : ListCertificatesOutcome(std::move(result.GetError()));
 }
 
+ListInventoryFindingsOutcome ACMClient::ListInventoryFindings(const ListInventoryFindingsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInventoryFindingsOutcome(result.GetResultWithOwnership())
+                            : ListInventoryFindingsOutcome(std::move(result.GetError()));
+}
+
+ListInventoryRelatedResourcesOutcome ACMClient::ListInventoryRelatedResources(const ListInventoryRelatedResourcesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInventoryRelatedResourcesOutcome(result.GetResultWithOwnership())
+                            : ListInventoryRelatedResourcesOutcome(std::move(result.GetError()));
+}
+
+ListInventoryUsagesOutcome ACMClient::ListInventoryUsages(const ListInventoryUsagesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInventoryUsagesOutcome(result.GetResultWithOwnership())
+                            : ListInventoryUsagesOutcome(std::move(result.GetError()));
+}
+
 ListTagsForCertificateOutcome ACMClient::ListTagsForCertificate(const ListTagsForCertificateRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListTagsForCertificateOutcome(result.GetResultWithOwnership())
@@ -377,6 +435,12 @@ PutAccountConfigurationOutcome ACMClient::PutAccountConfiguration(const PutAccou
                             : PutAccountConfigurationOutcome(std::move(result.GetError()));
 }
 
+PutInventoryConfigurationOutcome ACMClient::PutInventoryConfiguration(const PutInventoryConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutInventoryConfigurationOutcome(result.GetResultWithOwnership())
+                            : PutInventoryConfigurationOutcome(std::move(result.GetError()));
+}
+
 RemoveTagsFromCertificateOutcome ACMClient::RemoveTagsFromCertificate(const RemoveTagsFromCertificateRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RemoveTagsFromCertificateOutcome(result.GetResultWithOwnership())
@@ -389,6 +453,12 @@ RenewCertificateOutcome ACMClient::RenewCertificate(const RenewCertificateReques
                             : RenewCertificateOutcome(std::move(result.GetError()));
 }
 
+RenewMemberCertificateOutcome ACMClient::RenewMemberCertificate(const RenewMemberCertificateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RenewMemberCertificateOutcome(result.GetResultWithOwnership())
+                            : RenewMemberCertificateOutcome(std::move(result.GetError()));
+}
+
 RequestCertificateOutcome ACMClient::RequestCertificate(const RequestCertificateRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RequestCertificateOutcome(result.GetResultWithOwnership())
@@ -399,6 +469,13 @@ ResendValidationEmailOutcome ACMClient::ResendValidationEmail(const ResendValida
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ResendValidationEmailOutcome(result.GetResultWithOwnership())
                             : ResendValidationEmailOutcome(std::move(result.GetError()));
+}
+
+RestoreMemberCertificateAuthorityOutcome ACMClient::RestoreMemberCertificateAuthority(
+    const RestoreMemberCertificateAuthorityRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RestoreMemberCertificateAuthorityOutcome(result.GetResultWithOwnership())
+                            : RestoreMemberCertificateAuthorityOutcome(std::move(result.GetError()));
 }
 
 RevokeAcmeAccountOutcome ACMClient::RevokeAcmeAccount(const RevokeAcmeAccountRequest& request) const {
@@ -420,10 +497,28 @@ RevokeCertificateOutcome ACMClient::RevokeCertificate(const RevokeCertificateReq
                             : RevokeCertificateOutcome(std::move(result.GetError()));
 }
 
+RevokeMemberCertificateOutcome ACMClient::RevokeMemberCertificate(const RevokeMemberCertificateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RevokeMemberCertificateOutcome(result.GetResultWithOwnership())
+                            : RevokeMemberCertificateOutcome(std::move(result.GetError()));
+}
+
+RevokeMemberIssuedCertificateOutcome ACMClient::RevokeMemberIssuedCertificate(const RevokeMemberIssuedCertificateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RevokeMemberIssuedCertificateOutcome(result.GetResultWithOwnership())
+                            : RevokeMemberIssuedCertificateOutcome(std::move(result.GetError()));
+}
+
 SearchCertificatesOutcome ACMClient::SearchCertificates(const SearchCertificatesRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? SearchCertificatesOutcome(result.GetResultWithOwnership())
                             : SearchCertificatesOutcome(std::move(result.GetError()));
+}
+
+SearchInventoryOutcome ACMClient::SearchInventory(const SearchInventoryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchInventoryOutcome(result.GetResultWithOwnership())
+                            : SearchInventoryOutcome(std::move(result.GetError()));
 }
 
 TagResourceOutcome ACMClient::TagResource(const TagResourceRequest& request) const {
@@ -452,4 +547,18 @@ UpdateCertificateOptionsOutcome ACMClient::UpdateCertificateOptions(const Update
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateCertificateOptionsOutcome(result.GetResultWithOwnership())
                             : UpdateCertificateOptionsOutcome(std::move(result.GetError()));
+}
+
+UpdateMemberCertificateAuthorityOutcome ACMClient::UpdateMemberCertificateAuthority(
+    const UpdateMemberCertificateAuthorityRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateMemberCertificateAuthorityOutcome(result.GetResultWithOwnership())
+                            : UpdateMemberCertificateAuthorityOutcome(std::move(result.GetError()));
+}
+
+UpdateMemberCertificateOptionsOutcome ACMClient::UpdateMemberCertificateOptions(
+    const UpdateMemberCertificateOptionsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateMemberCertificateOptionsOutcome(result.GetResultWithOwnership())
+                            : UpdateMemberCertificateOptionsOutcome(std::move(result.GetError()));
 }

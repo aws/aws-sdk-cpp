@@ -35,7 +35,10 @@ class MigrationOutputConfiguration {
 
   ///@{
   /**
-   * <p>The general purpose bucket that the migration writes every report to.</p>
+   * <p>The Amazon Resource Name (ARN) of the general purpose bucket that the
+   * migration writes every report to, for example
+   * <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket
+   * name.</p>
    */
   inline const Aws::String& GetBucket() const { return m_bucket; }
   inline bool BucketHasBeenSet() const { return m_bucketHasBeenSet; }

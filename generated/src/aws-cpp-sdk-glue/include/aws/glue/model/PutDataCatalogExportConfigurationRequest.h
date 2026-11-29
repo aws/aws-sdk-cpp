@@ -9,6 +9,8 @@
 #include <aws/glue/GlueRequest.h>
 #include <aws/glue/Glue_EXPORTS.h>
 #include <aws/glue/model/AssetsExport.h>
+#include <aws/glue/model/DataQualityExport.h>
+#include <aws/glue/model/LineageExport.h>
 #include <aws/glue/model/S3TablesConfiguration.h>
 
 #include <utility>
@@ -91,15 +93,66 @@ class PutDataCatalogExportConfigurationRequest : public GlueRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The export setting for lineage events. Set <code>S3TablesExport</code> to
+   * <code>ENABLED</code> to start exporting lineage events to the
+   * <code>lineage.events</code> table in the same <code>aws-catalog</code> table
+   * bucket and with the same encryption configuration as the catalog metadata
+   * export, or to <code>DISABLED</code> to stop exporting.</p>
+   */
+  inline const LineageExport& GetLineage() const { return m_lineage; }
+  inline bool LineageHasBeenSet() const { return m_lineageHasBeenSet; }
+  template <typename LineageT = LineageExport>
+  void SetLineage(LineageT&& value) {
+    m_lineageHasBeenSet = true;
+    m_lineage = std::forward<LineageT>(value);
+  }
+  template <typename LineageT = LineageExport>
+  PutDataCatalogExportConfigurationRequest& WithLineage(LineageT&& value) {
+    SetLineage(std::forward<LineageT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The export setting for data quality results. Set <code>S3TablesExport</code>
+   * to <code>ENABLED</code> to start exporting Glue Data Quality results to tables
+   * in the same <code>aws-catalog</code> table bucket and with the same encryption
+   * configuration as the catalog metadata export, or to <code>DISABLED</code> to
+   * stop exporting. Results produced before the export is enabled are not
+   * exported.</p>
+   */
+  inline const DataQualityExport& GetDataQuality() const { return m_dataQuality; }
+  inline bool DataQualityHasBeenSet() const { return m_dataQualityHasBeenSet; }
+  template <typename DataQualityT = DataQualityExport>
+  void SetDataQuality(DataQualityT&& value) {
+    m_dataQualityHasBeenSet = true;
+    m_dataQuality = std::forward<DataQualityT>(value);
+  }
+  template <typename DataQualityT = DataQualityExport>
+  PutDataCatalogExportConfigurationRequest& WithDataQuality(DataQualityT&& value) {
+    SetDataQuality(std::forward<DataQualityT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
   S3TablesConfiguration m_s3TablesConfiguration;
 
   AssetsExport m_assets;
+
+  LineageExport m_lineage;
+
+  DataQualityExport m_dataQuality;
   bool m_clientTokenHasBeenSet = true;
   bool m_s3TablesConfigurationHasBeenSet = false;
   bool m_assetsHasBeenSet = false;
+  bool m_lineageHasBeenSet = false;
+  bool m_dataQualityHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -18,13 +18,13 @@ namespace Model {
 VpcSecurityGroupMembership::VpcSecurityGroupMembership(JsonView jsonValue) { *this = jsonValue; }
 
 VpcSecurityGroupMembership& VpcSecurityGroupMembership::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("status")) {
-    m_status = jsonValue.GetString("status");
-    m_statusHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("vpcSecurityGroupId")) {
     m_vpcSecurityGroupId = jsonValue.GetString("vpcSecurityGroupId");
     m_vpcSecurityGroupIdHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("status")) {
+    m_status = jsonValue.GetString("status");
+    m_statusHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ VpcSecurityGroupMembership& VpcSecurityGroupMembership::operator=(JsonView jsonV
 JsonValue VpcSecurityGroupMembership::Jsonize() const {
   JsonValue payload;
 
-  if (m_statusHasBeenSet) {
-    payload.WithString("status", m_status);
-  }
-
   if (m_vpcSecurityGroupIdHasBeenSet) {
     payload.WithString("vpcSecurityGroupId", m_vpcSecurityGroupId);
+  }
+
+  if (m_statusHasBeenSet) {
+    payload.WithString("status", m_status);
   }
 
   return payload;

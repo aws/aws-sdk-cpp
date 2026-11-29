@@ -36,31 +36,6 @@ class VpcEndpoint {
 
   ///@{
   /**
-   * <p>One or more network interfaces of the endpoint. Also known as an interface
-   * endpoint.</p>
-   */
-  inline const Aws::Vector<NetworkInterface>& GetNetworkInterfaces() const { return m_networkInterfaces; }
-  inline bool NetworkInterfacesHasBeenSet() const { return m_networkInterfacesHasBeenSet; }
-  template <typename NetworkInterfacesT = Aws::Vector<NetworkInterface>>
-  void SetNetworkInterfaces(NetworkInterfacesT&& value) {
-    m_networkInterfacesHasBeenSet = true;
-    m_networkInterfaces = std::forward<NetworkInterfacesT>(value);
-  }
-  template <typename NetworkInterfacesT = Aws::Vector<NetworkInterface>>
-  VpcEndpoint& WithNetworkInterfaces(NetworkInterfacesT&& value) {
-    SetNetworkInterfaces(std::forward<NetworkInterfacesT>(value));
-    return *this;
-  }
-  template <typename NetworkInterfacesT = NetworkInterface>
-  VpcEndpoint& AddNetworkInterfaces(NetworkInterfacesT&& value) {
-    m_networkInterfacesHasBeenSet = true;
-    m_networkInterfaces.emplace_back(std::forward<NetworkInterfacesT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The connection endpoint ID for connecting to Amazon Redshift Serverless.</p>
    */
   inline const Aws::String& GetVpcEndpointId() const { return m_vpcEndpointId; }
@@ -94,15 +69,40 @@ class VpcEndpoint {
     return *this;
   }
   ///@}
- private:
-  Aws::Vector<NetworkInterface> m_networkInterfaces;
 
+  ///@{
+  /**
+   * <p>One or more network interfaces of the endpoint. Also known as an interface
+   * endpoint.</p>
+   */
+  inline const Aws::Vector<NetworkInterface>& GetNetworkInterfaces() const { return m_networkInterfaces; }
+  inline bool NetworkInterfacesHasBeenSet() const { return m_networkInterfacesHasBeenSet; }
+  template <typename NetworkInterfacesT = Aws::Vector<NetworkInterface>>
+  void SetNetworkInterfaces(NetworkInterfacesT&& value) {
+    m_networkInterfacesHasBeenSet = true;
+    m_networkInterfaces = std::forward<NetworkInterfacesT>(value);
+  }
+  template <typename NetworkInterfacesT = Aws::Vector<NetworkInterface>>
+  VpcEndpoint& WithNetworkInterfaces(NetworkInterfacesT&& value) {
+    SetNetworkInterfaces(std::forward<NetworkInterfacesT>(value));
+    return *this;
+  }
+  template <typename NetworkInterfacesT = NetworkInterface>
+  VpcEndpoint& AddNetworkInterfaces(NetworkInterfacesT&& value) {
+    m_networkInterfacesHasBeenSet = true;
+    m_networkInterfaces.emplace_back(std::forward<NetworkInterfacesT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_vpcEndpointId;
 
   Aws::String m_vpcId;
-  bool m_networkInterfacesHasBeenSet = false;
+
+  Aws::Vector<NetworkInterface> m_networkInterfaces;
   bool m_vpcEndpointIdHasBeenSet = false;
   bool m_vpcIdHasBeenSet = false;
+  bool m_networkInterfacesHasBeenSet = false;
 };
 
 }  // namespace Model

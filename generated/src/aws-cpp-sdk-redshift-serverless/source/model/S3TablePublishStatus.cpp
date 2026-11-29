@@ -18,6 +18,21 @@ namespace Model {
 S3TablePublishStatus::S3TablePublishStatus(JsonView jsonValue) { *this = jsonValue; }
 
 S3TablePublishStatus& S3TablePublishStatus::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("s3Tables")) {
+    Aws::Utils::Array<JsonView> s3TablesJsonList = jsonValue.GetArray("s3Tables");
+    for (unsigned s3TablesIndex = 0; s3TablesIndex < s3TablesJsonList.GetLength(); ++s3TablesIndex) {
+      m_s3Tables.push_back(s3TablesJsonList[s3TablesIndex].AsString());
+    }
+    m_s3TablesHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("s3TableNamespace")) {
+    m_s3TableNamespace = jsonValue.GetString("s3TableNamespace");
+    m_s3TableNamespaceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("s3TableGranularity")) {
+    m_s3TableGranularity = S3TableGranularityMapper::GetS3TableGranularityForName(jsonValue.GetString("s3TableGranularity"));
+    m_s3TableGranularityHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("enabledAll")) {
     m_enabledAll = jsonValue.GetBool("enabledAll");
     m_enabledAllHasBeenSet = true;
@@ -29,26 +44,27 @@ S3TablePublishStatus& S3TablePublishStatus::operator=(JsonView jsonValue) {
     }
     m_lastIngestionTimesHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("s3TableGranularity")) {
-    m_s3TableGranularity = S3TableGranularityMapper::GetS3TableGranularityForName(jsonValue.GetString("s3TableGranularity"));
-    m_s3TableGranularityHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("s3TableNamespace")) {
-    m_s3TableNamespace = jsonValue.GetString("s3TableNamespace");
-    m_s3TableNamespaceHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("s3Tables")) {
-    Aws::Utils::Array<JsonView> s3TablesJsonList = jsonValue.GetArray("s3Tables");
-    for (unsigned s3TablesIndex = 0; s3TablesIndex < s3TablesJsonList.GetLength(); ++s3TablesIndex) {
-      m_s3Tables.push_back(s3TablesJsonList[s3TablesIndex].AsString());
-    }
-    m_s3TablesHasBeenSet = true;
-  }
   return *this;
 }
 
 JsonValue S3TablePublishStatus::Jsonize() const {
   JsonValue payload;
+
+  if (m_s3TablesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> s3TablesJsonList(m_s3Tables.size());
+    for (unsigned s3TablesIndex = 0; s3TablesIndex < s3TablesJsonList.GetLength(); ++s3TablesIndex) {
+      s3TablesJsonList[s3TablesIndex].AsString(m_s3Tables[s3TablesIndex]);
+    }
+    payload.WithArray("s3Tables", std::move(s3TablesJsonList));
+  }
+
+  if (m_s3TableNamespaceHasBeenSet) {
+    payload.WithString("s3TableNamespace", m_s3TableNamespace);
+  }
+
+  if (m_s3TableGranularityHasBeenSet) {
+    payload.WithString("s3TableGranularity", S3TableGranularityMapper::GetNameForS3TableGranularity(m_s3TableGranularity));
+  }
 
   if (m_enabledAllHasBeenSet) {
     payload.WithBool("enabledAll", m_enabledAll);
@@ -60,22 +76,6 @@ JsonValue S3TablePublishStatus::Jsonize() const {
       lastIngestionTimesJsonMap.WithString(lastIngestionTimesItem.first, lastIngestionTimesItem.second);
     }
     payload.WithObject("lastIngestionTimes", std::move(lastIngestionTimesJsonMap));
-  }
-
-  if (m_s3TableGranularityHasBeenSet) {
-    payload.WithString("s3TableGranularity", S3TableGranularityMapper::GetNameForS3TableGranularity(m_s3TableGranularity));
-  }
-
-  if (m_s3TableNamespaceHasBeenSet) {
-    payload.WithString("s3TableNamespace", m_s3TableNamespace);
-  }
-
-  if (m_s3TablesHasBeenSet) {
-    Aws::Utils::Array<JsonValue> s3TablesJsonList(m_s3Tables.size());
-    for (unsigned s3TablesIndex = 0; s3TablesIndex < s3TablesJsonList.GetLength(); ++s3TablesIndex) {
-      s3TablesJsonList[s3TablesIndex].AsString(m_s3Tables[s3TablesIndex]);
-    }
-    payload.WithArray("s3Tables", std::move(s3TablesJsonList));
   }
 
   return payload;

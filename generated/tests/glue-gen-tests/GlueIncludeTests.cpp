@@ -37,6 +37,7 @@
 #include <aws/glue/model/AssetTypeItem.h>
 #include <aws/glue/model/AssetsExport.h>
 #include <aws/glue/model/AssetsExportResult.h>
+#include <aws/glue/model/AssetsSyncConfiguration.h>
 #include <aws/glue/model/AssociateGlossaryTermsRequest.h>
 #include <aws/glue/model/AssociateGlossaryTermsResult.h>
 #include <aws/glue/model/AthenaConnectorSource.h>
@@ -122,6 +123,8 @@
 #include <aws/glue/model/Capabilities.h>
 #include <aws/glue/model/Catalog.h>
 #include <aws/glue/model/CatalogDeltaSource.h>
+#include <aws/glue/model/CatalogDiscoveryError.h>
+#include <aws/glue/model/CatalogDiscoveryMode.h>
 #include <aws/glue/model/CatalogEncryptionMode.h>
 #include <aws/glue/model/CatalogEntry.h>
 #include <aws/glue/model/CatalogHudiSource.h>
@@ -197,6 +200,7 @@
 #include <aws/glue/model/CrawlerLineageSettings.h>
 #include <aws/glue/model/CrawlerMetrics.h>
 #include <aws/glue/model/CrawlerNodeDetails.h>
+#include <aws/glue/model/CrawlerProvisioningStatus.h>
 #include <aws/glue/model/CrawlerState.h>
 #include <aws/glue/model/CrawlerTargets.h>
 #include <aws/glue/model/CrawlsFilter.h>
@@ -269,6 +273,7 @@
 #include <aws/glue/model/CreateWorkflowRequest.h>
 #include <aws/glue/model/CreateWorkflowResult.h>
 #include <aws/glue/model/CreateXMLClassifierRequest.h>
+#include <aws/glue/model/CredentialBrokerProperties.h>
 #include <aws/glue/model/CsvClassifier.h>
 #include <aws/glue/model/CsvHeaderOption.h>
 #include <aws/glue/model/CsvSerdeOption.h>
@@ -306,6 +311,8 @@
 #include <aws/glue/model/DataQualityEvaluationConfigTrigger.h>
 #include <aws/glue/model/DataQualityEvaluationRunAdditionalRunOptions.h>
 #include <aws/glue/model/DataQualityEvaluationRunMode.h>
+#include <aws/glue/model/DataQualityExport.h>
+#include <aws/glue/model/DataQualityExportResult.h>
 #include <aws/glue/model/DataQualityGlueTable.h>
 #include <aws/glue/model/DataQualityMetricValues.h>
 #include <aws/glue/model/DataQualityModelStatus.h>
@@ -512,6 +519,8 @@
 #include <aws/glue/model/GetBlueprintRunsPaginationTraits.h>
 #include <aws/glue/model/GetBlueprintRunsRequest.h>
 #include <aws/glue/model/GetBlueprintRunsResult.h>
+#include <aws/glue/model/GetCatalogDiscoveryRequest.h>
+#include <aws/glue/model/GetCatalogDiscoveryResult.h>
 #include <aws/glue/model/GetCatalogImportStatusRequest.h>
 #include <aws/glue/model/GetCatalogImportStatusResult.h>
 #include <aws/glue/model/GetCatalogRequest.h>
@@ -612,6 +621,8 @@
 #include <aws/glue/model/GetJobsPaginationTraits.h>
 #include <aws/glue/model/GetJobsRequest.h>
 #include <aws/glue/model/GetJobsResult.h>
+#include <aws/glue/model/GetLineageNodeRequest.h>
+#include <aws/glue/model/GetLineageNodeResult.h>
 #include <aws/glue/model/GetMLTaskRunRequest.h>
 #include <aws/glue/model/GetMLTaskRunResult.h>
 #include <aws/glue/model/GetMLTaskRunsPaginationTraits.h>
@@ -666,6 +677,8 @@
 #include <aws/glue/model/GetSystemLogsForJobRunResult.h>
 #include <aws/glue/model/GetSystemLogsForSessionRequest.h>
 #include <aws/glue/model/GetSystemLogsForSessionResult.h>
+#include <aws/glue/model/GetSystemTableRequest.h>
+#include <aws/glue/model/GetSystemTableResult.h>
 #include <aws/glue/model/GetTableOptimizerRequest.h>
 #include <aws/glue/model/GetTableOptimizerResult.h>
 #include <aws/glue/model/GetTableRequest.h>
@@ -803,6 +816,12 @@
 #include <aws/glue/model/LastCrawlStatus.h>
 #include <aws/glue/model/LastRefreshType.h>
 #include <aws/glue/model/LineageConfiguration.h>
+#include <aws/glue/model/LineageExport.h>
+#include <aws/glue/model/LineageExportResult.h>
+#include <aws/glue/model/LineageForm.h>
+#include <aws/glue/model/LineageNodeReference.h>
+#include <aws/glue/model/LineageSyncConfiguration.h>
+#include <aws/glue/model/LineageTarget.h>
 #include <aws/glue/model/ListAssetTypesPaginationTraits.h>
 #include <aws/glue/model/ListAssetTypesRequest.h>
 #include <aws/glue/model/ListAssetTypesResult.h>
@@ -909,6 +928,7 @@
 #include <aws/glue/model/MLTransform.h>
 #include <aws/glue/model/MLUserDataEncryption.h>
 #include <aws/glue/model/MLUserDataEncryptionModeString.h>
+#include <aws/glue/model/ManagedCrawlerDetails.h>
 #include <aws/glue/model/Mapping.h>
 #include <aws/glue/model/MappingEntry.h>
 #include <aws/glue/model/MaterializedViewRefreshState.h>
@@ -964,6 +984,8 @@
 #include <aws/glue/model/PermissionType.h>
 #include <aws/glue/model/PhysicalConnectionRequirements.h>
 #include <aws/glue/model/PiiType.h>
+#include <aws/glue/model/PostLineageEventRequest.h>
+#include <aws/glue/model/PostLineageEventResult.h>
 #include <aws/glue/model/PostgreSQLCatalogSource.h>
 #include <aws/glue/model/PostgreSQLCatalogTarget.h>
 #include <aws/glue/model/Predecessor.h>
@@ -982,6 +1004,8 @@
 #include <aws/glue/model/PutAssetResult.h>
 #include <aws/glue/model/PutAttachmentRequest.h>
 #include <aws/glue/model/PutAttachmentResult.h>
+#include <aws/glue/model/PutCatalogDiscoveryRequest.h>
+#include <aws/glue/model/PutCatalogDiscoveryResult.h>
 #include <aws/glue/model/PutDataCatalogEncryptionSettingsRequest.h>
 #include <aws/glue/model/PutDataCatalogEncryptionSettingsResult.h>
 #include <aws/glue/model/PutDataCatalogExportConfigurationRequest.h>
@@ -1197,6 +1221,9 @@
 #include <aws/glue/model/SubObjectSourceType.h>
 #include <aws/glue/model/SubObjectStatistics.h>
 #include <aws/glue/model/SupportedDialect.h>
+#include <aws/glue/model/SyncConfiguration.h>
+#include <aws/glue/model/SyncStatus.h>
+#include <aws/glue/model/SystemTableEncryptionConfiguration.h>
 #include <aws/glue/model/Table.h>
 #include <aws/glue/model/TableAttributes.h>
 #include <aws/glue/model/TableError.h>
@@ -1310,6 +1337,8 @@
 #include <aws/glue/model/UpdateSchemaResult.h>
 #include <aws/glue/model/UpdateSourceControlFromJobRequest.h>
 #include <aws/glue/model/UpdateSourceControlFromJobResult.h>
+#include <aws/glue/model/UpdateSystemTableRequest.h>
+#include <aws/glue/model/UpdateSystemTableResult.h>
 #include <aws/glue/model/UpdateTableOptimizerRequest.h>
 #include <aws/glue/model/UpdateTableOptimizerResult.h>
 #include <aws/glue/model/UpdateTableRequest.h>

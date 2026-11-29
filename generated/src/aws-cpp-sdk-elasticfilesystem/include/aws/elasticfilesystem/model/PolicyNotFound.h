@@ -20,8 +20,10 @@ namespace EFS {
 namespace Model {
 
 /**
- * <p>Returned if <code>no backup</code> is specified for a One Zone EFS file
- * system.</p><p><h3>See Also:</h3>   <a
+ * <p>Returned if the specified IAM policy or resource policy cannot be located or
+ * accessed. Depending on the action being performed, the error may also be
+ * returned if the default file system policy is in effect for the EFS file system
+ * or if no backup policy is specified.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/PolicyNotFound">AWS
  * API Reference</a></p>
  */

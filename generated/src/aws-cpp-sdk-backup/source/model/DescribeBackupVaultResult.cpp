@@ -90,6 +90,10 @@ DescribeBackupVaultResult& DescribeBackupVaultResult::operator=(const Aws::Amazo
     m_encryptionKeyType = EncryptionKeyTypeMapper::GetEncryptionKeyTypeForName(jsonValue.GetString("EncryptionKeyType"));
     m_encryptionKeyTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ApplianceArn")) {
+    m_applianceArn = jsonValue.GetString("ApplianceArn");
+    m_applianceArnHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

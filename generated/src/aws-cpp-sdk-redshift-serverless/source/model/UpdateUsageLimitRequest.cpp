@@ -15,16 +15,16 @@ using namespace Aws::Utils;
 Aws::String UpdateUsageLimitRequest::SerializePayload() const {
   JsonValue payload;
 
+  if (m_usageLimitIdHasBeenSet) {
+    payload.WithString("usageLimitId", m_usageLimitId);
+  }
+
   if (m_amountHasBeenSet) {
     payload.WithInt64("amount", m_amount);
   }
 
   if (m_breachActionHasBeenSet) {
     payload.WithString("breachAction", UsageLimitBreachActionMapper::GetNameForUsageLimitBreachAction(m_breachAction));
-  }
-
-  if (m_usageLimitIdHasBeenSet) {
-    payload.WithString("usageLimitId", m_usageLimitId);
   }
 
   return payload.View().WriteReadable();

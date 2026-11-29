@@ -15,24 +15,24 @@ using namespace Aws::Utils;
 Aws::String ListEndpointAccessRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_maxResultsHasBeenSet) {
-    payload.WithInteger("maxResults", m_maxResults);
-  }
-
   if (m_nextTokenHasBeenSet) {
     payload.WithString("nextToken", m_nextToken);
   }
 
-  if (m_ownerAccountHasBeenSet) {
-    payload.WithString("ownerAccount", m_ownerAccount);
+  if (m_maxResultsHasBeenSet) {
+    payload.WithInteger("maxResults", m_maxResults);
+  }
+
+  if (m_workgroupNameHasBeenSet) {
+    payload.WithString("workgroupName", m_workgroupName);
   }
 
   if (m_vpcIdHasBeenSet) {
     payload.WithString("vpcId", m_vpcId);
   }
 
-  if (m_workgroupNameHasBeenSet) {
-    payload.WithString("workgroupName", m_workgroupName);
+  if (m_ownerAccountHasBeenSet) {
+    payload.WithString("ownerAccount", m_ownerAccount);
   }
 
   return payload.View().WriteReadable();

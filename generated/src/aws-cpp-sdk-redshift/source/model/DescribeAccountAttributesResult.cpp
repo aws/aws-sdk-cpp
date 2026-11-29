@@ -40,6 +40,11 @@ DescribeAccountAttributesResult& DescribeAccountAttributesResult::operator=(cons
 
       m_accountAttributesHasBeenSet = true;
     }
+    XmlNode identityConfigurationNode = resultNode.FirstChild("IdentityConfiguration");
+    if (!identityConfigurationNode.IsNull()) {
+      m_identityConfiguration = identityConfigurationNode;
+      m_identityConfigurationHasBeenSet = true;
+    }
   }
 
   if (!rootNode.IsNull()) {

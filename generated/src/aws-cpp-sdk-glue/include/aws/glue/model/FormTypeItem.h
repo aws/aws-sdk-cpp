@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/glue/Glue_EXPORTS.h>
 
@@ -66,12 +67,34 @@ class FormTypeItem {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The timestamp at which the form type was last updated. This value is not
+   * returned for built-in form types.</p>
+   */
+  inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
+  inline bool UpdatedAtHasBeenSet() const { return m_updatedAtHasBeenSet; }
+  template <typename UpdatedAtT = Aws::Utils::DateTime>
+  void SetUpdatedAt(UpdatedAtT&& value) {
+    m_updatedAtHasBeenSet = true;
+    m_updatedAt = std::forward<UpdatedAtT>(value);
+  }
+  template <typename UpdatedAtT = Aws::Utils::DateTime>
+  FormTypeItem& WithUpdatedAt(UpdatedAtT&& value) {
+    SetUpdatedAt(std::forward<UpdatedAtT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
   Aws::String m_name;
+
+  Aws::Utils::DateTime m_updatedAt{};
   bool m_idHasBeenSet = false;
   bool m_nameHasBeenSet = false;
+  bool m_updatedAtHasBeenSet = false;
 };
 
 }  // namespace Model

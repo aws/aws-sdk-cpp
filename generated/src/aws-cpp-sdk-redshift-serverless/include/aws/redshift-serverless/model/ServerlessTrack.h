@@ -58,6 +58,24 @@ class ServerlessTrack {
 
   ///@{
   /**
+   * <p>The workgroup version number for the workgroup release.</p>
+   */
+  inline const Aws::String& GetWorkgroupVersion() const { return m_workgroupVersion; }
+  inline bool WorkgroupVersionHasBeenSet() const { return m_workgroupVersionHasBeenSet; }
+  template <typename WorkgroupVersionT = Aws::String>
+  void SetWorkgroupVersion(WorkgroupVersionT&& value) {
+    m_workgroupVersionHasBeenSet = true;
+    m_workgroupVersion = std::forward<WorkgroupVersionT>(value);
+  }
+  template <typename WorkgroupVersionT = Aws::String>
+  ServerlessTrack& WithWorkgroupVersion(WorkgroupVersionT&& value) {
+    SetWorkgroupVersion(std::forward<WorkgroupVersionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>An array of <code>UpdateTarget</code> objects to update with the track.</p>
    */
   inline const Aws::Vector<UpdateTarget>& GetUpdateTargets() const { return m_updateTargets; }
@@ -79,33 +97,15 @@ class ServerlessTrack {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The workgroup version number for the workgroup release.</p>
-   */
-  inline const Aws::String& GetWorkgroupVersion() const { return m_workgroupVersion; }
-  inline bool WorkgroupVersionHasBeenSet() const { return m_workgroupVersionHasBeenSet; }
-  template <typename WorkgroupVersionT = Aws::String>
-  void SetWorkgroupVersion(WorkgroupVersionT&& value) {
-    m_workgroupVersionHasBeenSet = true;
-    m_workgroupVersion = std::forward<WorkgroupVersionT>(value);
-  }
-  template <typename WorkgroupVersionT = Aws::String>
-  ServerlessTrack& WithWorkgroupVersion(WorkgroupVersionT&& value) {
-    SetWorkgroupVersion(std::forward<WorkgroupVersionT>(value));
-    return *this;
-  }
-  ///@}
  private:
   Aws::String m_trackName;
 
-  Aws::Vector<UpdateTarget> m_updateTargets;
-
   Aws::String m_workgroupVersion;
+
+  Aws::Vector<UpdateTarget> m_updateTargets;
   bool m_trackNameHasBeenSet = false;
-  bool m_updateTargetsHasBeenSet = false;
   bool m_workgroupVersionHasBeenSet = false;
+  bool m_updateTargetsHasBeenSet = false;
 };
 
 }  // namespace Model

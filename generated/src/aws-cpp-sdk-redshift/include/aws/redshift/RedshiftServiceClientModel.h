@@ -151,6 +151,8 @@
 #include <aws/redshift/model/GetResourcePolicyResult.h>
 #include <aws/redshift/model/ListRecommendationsRequest.h>
 #include <aws/redshift/model/ListRecommendationsResult.h>
+#include <aws/redshift/model/ModifyAccountAttributesRequest.h>
+#include <aws/redshift/model/ModifyAccountAttributesResult.h>
 #include <aws/redshift/model/ModifyAquaConfigurationResult.h>
 #include <aws/redshift/model/ModifyAuthenticationProfileResult.h>
 #include <aws/redshift/model/ModifyClusterDbRevisionResult.h>
@@ -329,6 +331,7 @@ class GetReservedNodeExchangeConfigurationOptionsRequest;
 class GetReservedNodeExchangeOfferingsRequest;
 class GetResourcePolicyRequest;
 class ListRecommendationsRequest;
+class ModifyAccountAttributesRequest;
 class ModifyAquaConfigurationRequest;
 class ModifyAuthenticationProfileRequest;
 class ModifyClusterRequest;
@@ -478,6 +481,7 @@ typedef Aws::Utils::Outcome<GetReservedNodeExchangeConfigurationOptionsResult, R
 typedef Aws::Utils::Outcome<GetReservedNodeExchangeOfferingsResult, RedshiftError> GetReservedNodeExchangeOfferingsOutcome;
 typedef Aws::Utils::Outcome<GetResourcePolicyResult, RedshiftError> GetResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<ListRecommendationsResult, RedshiftError> ListRecommendationsOutcome;
+typedef Aws::Utils::Outcome<ModifyAccountAttributesResult, RedshiftError> ModifyAccountAttributesOutcome;
 typedef Aws::Utils::Outcome<ModifyAquaConfigurationResult, RedshiftError> ModifyAquaConfigurationOutcome;
 typedef Aws::Utils::Outcome<ModifyAuthenticationProfileResult, RedshiftError> ModifyAuthenticationProfileOutcome;
 typedef Aws::Utils::Outcome<ModifyClusterResult, RedshiftError> ModifyClusterOutcome;
@@ -626,6 +630,7 @@ typedef std::future<GetReservedNodeExchangeConfigurationOptionsOutcome> GetReser
 typedef std::future<GetReservedNodeExchangeOfferingsOutcome> GetReservedNodeExchangeOfferingsOutcomeCallable;
 typedef std::future<GetResourcePolicyOutcome> GetResourcePolicyOutcomeCallable;
 typedef std::future<ListRecommendationsOutcome> ListRecommendationsOutcomeCallable;
+typedef std::future<ModifyAccountAttributesOutcome> ModifyAccountAttributesOutcomeCallable;
 typedef std::future<ModifyAquaConfigurationOutcome> ModifyAquaConfigurationOutcomeCallable;
 typedef std::future<ModifyAuthenticationProfileOutcome> ModifyAuthenticationProfileOutcomeCallable;
 typedef std::future<ModifyClusterOutcome> ModifyClusterOutcomeCallable;
@@ -1016,6 +1021,9 @@ typedef std::function<void(const RedshiftClient*, const Model::GetResourcePolicy
 typedef std::function<void(const RedshiftClient*, const Model::ListRecommendationsRequest&, const Model::ListRecommendationsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListRecommendationsResponseReceivedHandler;
+typedef std::function<void(const RedshiftClient*, const Model::ModifyAccountAttributesRequest&,
+                           const Model::ModifyAccountAttributesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ModifyAccountAttributesResponseReceivedHandler;
 typedef std::function<void(const RedshiftClient*, const Model::ModifyAquaConfigurationRequest&,
                            const Model::ModifyAquaConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyAquaConfigurationResponseReceivedHandler;

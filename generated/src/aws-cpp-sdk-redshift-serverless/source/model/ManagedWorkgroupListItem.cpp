@@ -18,17 +18,13 @@ namespace Model {
 ManagedWorkgroupListItem::ManagedWorkgroupListItem(JsonView jsonValue) { *this = jsonValue; }
 
 ManagedWorkgroupListItem& ManagedWorkgroupListItem::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("creationDate")) {
-    m_creationDate = jsonValue.GetString("creationDate");
-    m_creationDateHasBeenSet = true;
+  if (jsonValue.ValueExists("managedWorkgroupName")) {
+    m_managedWorkgroupName = jsonValue.GetString("managedWorkgroupName");
+    m_managedWorkgroupNameHasBeenSet = true;
   }
   if (jsonValue.ValueExists("managedWorkgroupId")) {
     m_managedWorkgroupId = jsonValue.GetString("managedWorkgroupId");
     m_managedWorkgroupIdHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("managedWorkgroupName")) {
-    m_managedWorkgroupName = jsonValue.GetString("managedWorkgroupName");
-    m_managedWorkgroupNameHasBeenSet = true;
   }
   if (jsonValue.ValueExists("sourceArn")) {
     m_sourceArn = jsonValue.GetString("sourceArn");
@@ -38,22 +34,22 @@ ManagedWorkgroupListItem& ManagedWorkgroupListItem::operator=(JsonView jsonValue
     m_status = ManagedWorkgroupStatusMapper::GetManagedWorkgroupStatusForName(jsonValue.GetString("status"));
     m_statusHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("creationDate")) {
+    m_creationDate = jsonValue.GetString("creationDate");
+    m_creationDateHasBeenSet = true;
+  }
   return *this;
 }
 
 JsonValue ManagedWorkgroupListItem::Jsonize() const {
   JsonValue payload;
 
-  if (m_creationDateHasBeenSet) {
-    payload.WithString("creationDate", m_creationDate.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
+  if (m_managedWorkgroupNameHasBeenSet) {
+    payload.WithString("managedWorkgroupName", m_managedWorkgroupName);
   }
 
   if (m_managedWorkgroupIdHasBeenSet) {
     payload.WithString("managedWorkgroupId", m_managedWorkgroupId);
-  }
-
-  if (m_managedWorkgroupNameHasBeenSet) {
-    payload.WithString("managedWorkgroupName", m_managedWorkgroupName);
   }
 
   if (m_sourceArnHasBeenSet) {
@@ -62,6 +58,10 @@ JsonValue ManagedWorkgroupListItem::Jsonize() const {
 
   if (m_statusHasBeenSet) {
     payload.WithString("status", ManagedWorkgroupStatusMapper::GetNameForManagedWorkgroupStatus(m_status));
+  }
+
+  if (m_creationDateHasBeenSet) {
+    payload.WithString("creationDate", m_creationDate.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
   }
 
   return payload;

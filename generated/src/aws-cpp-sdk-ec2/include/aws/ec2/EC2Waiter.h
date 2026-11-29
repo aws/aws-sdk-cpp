@@ -35,6 +35,10 @@
 #include <aws/ec2/model/DescribeNatGatewaysResponse.h>
 #include <aws/ec2/model/DescribeNetworkInterfacesRequest.h>
 #include <aws/ec2/model/DescribeNetworkInterfacesResponse.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclAssociationsRequest.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclAssociationsResponse.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclsRequest.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclsResponse.h>
 #include <aws/ec2/model/DescribeSecondaryNetworksRequest.h>
 #include <aws/ec2/model/DescribeSecondaryNetworksResponse.h>
 #include <aws/ec2/model/DescribeSecondarySubnetsRequest.h>
@@ -51,6 +55,14 @@
 #include <aws/ec2/model/DescribeStoreImageTasksResponse.h>
 #include <aws/ec2/model/DescribeSubnetsRequest.h>
 #include <aws/ec2/model/DescribeSubnetsResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTablesResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewaysRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewaysResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkRouteServerPeersRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkRouteServerPeersResponse.h>
 #include <aws/ec2/model/DescribeVolumesRequest.h>
 #include <aws/ec2/model/DescribeVolumesResponse.h>
 #include <aws/ec2/model/DescribeVpcPeeringConnectionsRequest.h>
@@ -66,12 +78,18 @@
 #include <aws/ec2/model/InstanceStateName.h>
 #include <aws/ec2/model/NatGatewayState.h>
 #include <aws/ec2/model/NetworkInterfaceStatus.h>
+#include <aws/ec2/model/SecondaryNetworkAclAssociationState.h>
+#include <aws/ec2/model/SecondaryNetworkAclState.h>
 #include <aws/ec2/model/SecondaryNetworkState.h>
 #include <aws/ec2/model/SecondarySubnetState.h>
 #include <aws/ec2/model/SecurityGroupVpcAssociationState.h>
 #include <aws/ec2/model/SnapshotState.h>
 #include <aws/ec2/model/SubnetState.h>
 #include <aws/ec2/model/SummaryStatus.h>
+#include <aws/ec2/model/VirtualEdgeNetworkGatewayRouteTableAssociationState.h>
+#include <aws/ec2/model/VirtualEdgeNetworkGatewayRouteTableState.h>
+#include <aws/ec2/model/VirtualEdgeNetworkGatewayState.h>
+#include <aws/ec2/model/VirtualEdgeNetworkRouteServerPeerState.h>
 #include <aws/ec2/model/VolumeState.h>
 #include <aws/ec2/model/VpcPeeringConnectionStateReasonCode.h>
 #include <aws/ec2/model/VpcState.h>
@@ -718,6 +736,149 @@ class EC2Waiter {
     return waiter.Wait(request);
   }
 
+  Aws::Utils::WaiterOutcome<Model::DescribeSecondaryNetworkAclAssociationsOutcome> WaitUntilSecondaryNetworkAclAssociationCreateComplete(
+      const Model::DescribeSecondaryNetworkAclAssociationsRequest& request) {
+    using OutcomeT = Model::DescribeSecondaryNetworkAclAssociationsOutcome;
+    using RequestT = Model::DescribeSecondaryNetworkAclAssociationsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclAssociationCreateCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("create-complete"),
+        [](const Model::DescribeSecondaryNetworkAclAssociationsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetSecondaryNetworkAclAssociations().begin(), result.GetSecondaryNetworkAclAssociations().end(),
+                             [&](const Model::SecondaryNetworkAclAssociation& item) {
+                               return Model::SecondaryNetworkAclAssociationStateMapper::GetNameForSecondaryNetworkAclAssociationState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclAssociationCreateCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("create-failed"),
+        [](const Model::DescribeSecondaryNetworkAclAssociationsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetSecondaryNetworkAclAssociations().begin(), result.GetSecondaryNetworkAclAssociations().end(),
+                             [&](const Model::SecondaryNetworkAclAssociation& item) {
+                               return Model::SecondaryNetworkAclAssociationStateMapper::GetNameForSecondaryNetworkAclAssociationState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclAssociationCreateCompleteWaiter", Aws::Utils::WaiterState::RETRY,
+        Aws::String("InvalidSecondaryNetworkAclAssociationId.NotFound")));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeSecondaryNetworkAclAssociations(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilSecondaryNetworkAclAssociationCreateComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeSecondaryNetworkAclAssociationsOutcome> WaitUntilSecondaryNetworkAclAssociationDeleteComplete(
+      const Model::DescribeSecondaryNetworkAclAssociationsRequest& request) {
+    using OutcomeT = Model::DescribeSecondaryNetworkAclAssociationsOutcome;
+    using RequestT = Model::DescribeSecondaryNetworkAclAssociationsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclAssociationDeleteCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("delete-complete"),
+        [](const Model::DescribeSecondaryNetworkAclAssociationsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetSecondaryNetworkAclAssociations().begin(), result.GetSecondaryNetworkAclAssociations().end(),
+                             [&](const Model::SecondaryNetworkAclAssociation& item) {
+                               return Model::SecondaryNetworkAclAssociationStateMapper::GetNameForSecondaryNetworkAclAssociationState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclAssociationDeleteCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("delete-failed"),
+        [](const Model::DescribeSecondaryNetworkAclAssociationsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetSecondaryNetworkAclAssociations().begin(), result.GetSecondaryNetworkAclAssociations().end(),
+                             [&](const Model::SecondaryNetworkAclAssociation& item) {
+                               return Model::SecondaryNetworkAclAssociationStateMapper::GetNameForSecondaryNetworkAclAssociationState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeSecondaryNetworkAclAssociations(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilSecondaryNetworkAclAssociationDeleteComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeSecondaryNetworkAclsOutcome> WaitUntilSecondaryNetworkAclCreateComplete(
+      const Model::DescribeSecondaryNetworkAclsRequest& request) {
+    using OutcomeT = Model::DescribeSecondaryNetworkAclsOutcome;
+    using RequestT = Model::DescribeSecondaryNetworkAclsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclCreateCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("create-complete"),
+        [](const Model::DescribeSecondaryNetworkAclsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetSecondaryNetworkAcls().begin(), result.GetSecondaryNetworkAcls().end(),
+                             [&](const Model::SecondaryNetworkAcl& item) {
+                               return Model::SecondaryNetworkAclStateMapper::GetNameForSecondaryNetworkAclState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclCreateCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("create-failed"),
+        [](const Model::DescribeSecondaryNetworkAclsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetSecondaryNetworkAcls().begin(), result.GetSecondaryNetworkAcls().end(),
+                             [&](const Model::SecondaryNetworkAcl& item) {
+                               return Model::SecondaryNetworkAclStateMapper::GetNameForSecondaryNetworkAclState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclCreateCompleteWaiter", Aws::Utils::WaiterState::RETRY, Aws::String("InvalidSecondaryNetworkAclId.NotFound")));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeSecondaryNetworkAcls(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation, "WaitUntilSecondaryNetworkAclCreateComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeSecondaryNetworkAclsOutcome> WaitUntilSecondaryNetworkAclDeleteComplete(
+      const Model::DescribeSecondaryNetworkAclsRequest& request) {
+    using OutcomeT = Model::DescribeSecondaryNetworkAclsOutcome;
+    using RequestT = Model::DescribeSecondaryNetworkAclsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclDeleteCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("delete-complete"),
+        [](const Model::DescribeSecondaryNetworkAclsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetSecondaryNetworkAcls().begin(), result.GetSecondaryNetworkAcls().end(),
+                             [&](const Model::SecondaryNetworkAcl& item) {
+                               return Model::SecondaryNetworkAclStateMapper::GetNameForSecondaryNetworkAclState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondaryNetworkAclDeleteCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("delete-failed"),
+        [](const Model::DescribeSecondaryNetworkAclsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetSecondaryNetworkAcls().begin(), result.GetSecondaryNetworkAcls().end(),
+                             [&](const Model::SecondaryNetworkAcl& item) {
+                               return Model::SecondaryNetworkAclStateMapper::GetNameForSecondaryNetworkAclState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeSecondaryNetworkAcls(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation, "WaitUntilSecondaryNetworkAclDeleteComplete");
+    return waiter.Wait(request);
+  }
+
   Aws::Utils::WaiterOutcome<Model::DescribeSecondaryNetworksOutcome> WaitUntilSecondaryNetworkCreateComplete(
       const Model::DescribeSecondaryNetworksRequest& request) {
     using OutcomeT = Model::DescribeSecondaryNetworksOutcome;
@@ -793,6 +954,16 @@ class EC2Waiter {
           if (!outcome.IsSuccess()) return false;
           const auto& result = outcome.GetResult();
           return std::all_of(
+              result.GetSecondarySubnets().begin(), result.GetSecondarySubnets().end(), [&](const Model::SecondarySubnet& item) {
+                return Model::SecondarySubnetStateMapper::GetNameForSecondarySubnetState(item.GetState()) == expected.get<Aws::String>();
+              });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "SecondarySubnetCreateCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("create-failed"),
+        [](const Model::DescribeSecondarySubnetsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(
               result.GetSecondarySubnets().begin(), result.GetSecondarySubnets().end(), [&](const Model::SecondarySubnet& item) {
                 return Model::SecondarySubnetStateMapper::GetNameForSecondarySubnetState(item.GetState()) == expected.get<Aws::String>();
               });
@@ -1112,6 +1283,324 @@ class EC2Waiter {
 
     auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeSubnets(req); };
     Aws::Utils::Waiter<RequestT, OutcomeT> waiter(15, 8, std::move(acceptors), operation, "WaitUntilSubnetAvailable");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome>
+  WaitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete(
+      const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableAssociationCreateCompleteWaiter", Aws::Utils::WaiterState::SUCCESS,
+        Aws::String("create-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome& outcome,
+           const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().begin(),
+                             result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().end(),
+                             [&](const Model::VirtualEdgeNetworkGatewayRouteTableAssociation& item) {
+                               return Model::VirtualEdgeNetworkGatewayRouteTableAssociationStateMapper::
+                                          GetNameForVirtualEdgeNetworkGatewayRouteTableAssociationState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableAssociationCreateCompleteWaiter", Aws::Utils::WaiterState::FAILURE,
+        Aws::String("create-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome& outcome,
+           const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().begin(),
+                             result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().end(),
+                             [&](const Model::VirtualEdgeNetworkGatewayRouteTableAssociation& item) {
+                               return Model::VirtualEdgeNetworkGatewayRouteTableAssociationStateMapper::
+                                          GetNameForVirtualEdgeNetworkGatewayRouteTableAssociationState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableAssociationCreateCompleteWaiter", Aws::Utils::WaiterState::RETRY,
+        Aws::String("InvalidVirtualEdgeNetworkGatewayRouteTableAssociationId.NotFound")));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome>
+  WaitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete(
+      const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableAssociationDeleteCompleteWaiter", Aws::Utils::WaiterState::SUCCESS,
+        Aws::String("delete-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome& outcome,
+           const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().begin(),
+                             result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().end(),
+                             [&](const Model::VirtualEdgeNetworkGatewayRouteTableAssociation& item) {
+                               return Model::VirtualEdgeNetworkGatewayRouteTableAssociationStateMapper::
+                                          GetNameForVirtualEdgeNetworkGatewayRouteTableAssociationState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableAssociationDeleteCompleteWaiter", Aws::Utils::WaiterState::FAILURE,
+        Aws::String("delete-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome& outcome,
+           const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().begin(),
+                             result.GetVirtualEdgeNetworkGatewayRouteTableAssociations().end(),
+                             [&](const Model::VirtualEdgeNetworkGatewayRouteTableAssociation& item) {
+                               return Model::VirtualEdgeNetworkGatewayRouteTableAssociationStateMapper::
+                                          GetNameForVirtualEdgeNetworkGatewayRouteTableAssociationState(item.GetState()) ==
+                                      expected.get<Aws::String>();
+                             });
+        }));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome>
+  WaitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete(const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableCreateCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("create-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(
+              result.GetVirtualEdgeNetworkGatewayRouteTables().begin(), result.GetVirtualEdgeNetworkGatewayRouteTables().end(),
+              [&](const Model::VirtualEdgeNetworkGatewayRouteTable& item) {
+                return Model::VirtualEdgeNetworkGatewayRouteTableStateMapper::GetNameForVirtualEdgeNetworkGatewayRouteTableState(
+                           item.GetState()) == expected.get<Aws::String>();
+              });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableCreateCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("create-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(
+              result.GetVirtualEdgeNetworkGatewayRouteTables().begin(), result.GetVirtualEdgeNetworkGatewayRouteTables().end(),
+              [&](const Model::VirtualEdgeNetworkGatewayRouteTable& item) {
+                return Model::VirtualEdgeNetworkGatewayRouteTableStateMapper::GetNameForVirtualEdgeNetworkGatewayRouteTableState(
+                           item.GetState()) == expected.get<Aws::String>();
+              });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableCreateCompleteWaiter", Aws::Utils::WaiterState::RETRY,
+        Aws::String("InvalidVirtualEdgeNetworkGatewayRouteTableId.NotFound")));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkGatewayRouteTables(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome>
+  WaitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete(const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableDeleteCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("delete-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(
+              result.GetVirtualEdgeNetworkGatewayRouteTables().begin(), result.GetVirtualEdgeNetworkGatewayRouteTables().end(),
+              [&](const Model::VirtualEdgeNetworkGatewayRouteTable& item) {
+                return Model::VirtualEdgeNetworkGatewayRouteTableStateMapper::GetNameForVirtualEdgeNetworkGatewayRouteTableState(
+                           item.GetState()) == expected.get<Aws::String>();
+              });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayRouteTableDeleteCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("delete-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(
+              result.GetVirtualEdgeNetworkGatewayRouteTables().begin(), result.GetVirtualEdgeNetworkGatewayRouteTables().end(),
+              [&](const Model::VirtualEdgeNetworkGatewayRouteTable& item) {
+                return Model::VirtualEdgeNetworkGatewayRouteTableStateMapper::GetNameForVirtualEdgeNetworkGatewayRouteTableState(
+                           item.GetState()) == expected.get<Aws::String>();
+              });
+        }));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkGatewayRouteTables(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkGatewaysOutcome> WaitUntilVirtualEdgeNetworkGatewayCreateComplete(
+      const Model::DescribeVirtualEdgeNetworkGatewaysRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkGatewaysOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkGatewaysRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayCreateCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("create-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewaysOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetVirtualEdgeNetworkGateways().begin(), result.GetVirtualEdgeNetworkGateways().end(),
+                             [&](const Model::VirtualEdgeNetworkGateway& item) {
+                               return Model::VirtualEdgeNetworkGatewayStateMapper::GetNameForVirtualEdgeNetworkGatewayState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayCreateCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("create-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewaysOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetVirtualEdgeNetworkGateways().begin(), result.GetVirtualEdgeNetworkGateways().end(),
+                             [&](const Model::VirtualEdgeNetworkGateway& item) {
+                               return Model::VirtualEdgeNetworkGatewayStateMapper::GetNameForVirtualEdgeNetworkGatewayState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayCreateCompleteWaiter", Aws::Utils::WaiterState::RETRY,
+        Aws::String("InvalidVirtualEdgeNetworkGatewayId.NotFound")));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkGateways(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkGatewayCreateComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkGatewaysOutcome> WaitUntilVirtualEdgeNetworkGatewayDeleteComplete(
+      const Model::DescribeVirtualEdgeNetworkGatewaysRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkGatewaysOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkGatewaysRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayDeleteCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("delete-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewaysOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetVirtualEdgeNetworkGateways().begin(), result.GetVirtualEdgeNetworkGateways().end(),
+                             [&](const Model::VirtualEdgeNetworkGateway& item) {
+                               return Model::VirtualEdgeNetworkGatewayStateMapper::GetNameForVirtualEdgeNetworkGatewayState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkGatewayDeleteCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("delete-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkGatewaysOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetVirtualEdgeNetworkGateways().begin(), result.GetVirtualEdgeNetworkGateways().end(),
+                             [&](const Model::VirtualEdgeNetworkGateway& item) {
+                               return Model::VirtualEdgeNetworkGatewayStateMapper::GetNameForVirtualEdgeNetworkGatewayState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkGateways(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkGatewayDeleteComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome>
+  WaitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete(const Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkRouteServerPeerCreateCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("create-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetVirtualEdgeNetworkRouteServerPeers().begin(), result.GetVirtualEdgeNetworkRouteServerPeers().end(),
+                             [&](const Model::VirtualEdgeNetworkRouteServerPeer& item) {
+                               return Model::VirtualEdgeNetworkRouteServerPeerStateMapper::GetNameForVirtualEdgeNetworkRouteServerPeerState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkRouteServerPeerCreateCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("create-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetVirtualEdgeNetworkRouteServerPeers().begin(), result.GetVirtualEdgeNetworkRouteServerPeers().end(),
+                             [&](const Model::VirtualEdgeNetworkRouteServerPeer& item) {
+                               return Model::VirtualEdgeNetworkRouteServerPeerStateMapper::GetNameForVirtualEdgeNetworkRouteServerPeerState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkRouteServerPeerCreateCompleteWaiter", Aws::Utils::WaiterState::RETRY,
+        Aws::String("InvalidVirtualEdgeNetworkRouteServerPeerId.NotFound")));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkRouteServerPeers(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome>
+  WaitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete(const Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest& request) {
+    using OutcomeT = Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome;
+    using RequestT = Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkRouteServerPeerDeleteCompleteWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("delete-complete"),
+        [](const Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetVirtualEdgeNetworkRouteServerPeers().begin(), result.GetVirtualEdgeNetworkRouteServerPeers().end(),
+                             [&](const Model::VirtualEdgeNetworkRouteServerPeer& item) {
+                               return Model::VirtualEdgeNetworkRouteServerPeerStateMapper::GetNameForVirtualEdgeNetworkRouteServerPeerState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "VirtualEdgeNetworkRouteServerPeerDeleteCompleteWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("delete-failed"),
+        [](const Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetVirtualEdgeNetworkRouteServerPeers().begin(), result.GetVirtualEdgeNetworkRouteServerPeers().end(),
+                             [&](const Model::VirtualEdgeNetworkRouteServerPeer& item) {
+                               return Model::VirtualEdgeNetworkRouteServerPeerStateMapper::GetNameForVirtualEdgeNetworkRouteServerPeerState(
+                                          item.GetState()) == expected.get<Aws::String>();
+                             });
+        }));
+
+    auto operation = [this](const RequestT& req) {
+      return static_cast<DerivedClient*>(this)->DescribeVirtualEdgeNetworkRouteServerPeers(req);
+    };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(10, 12, std::move(acceptors), operation,
+                                                  "WaitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete");
     return waiter.Wait(request);
   }
 

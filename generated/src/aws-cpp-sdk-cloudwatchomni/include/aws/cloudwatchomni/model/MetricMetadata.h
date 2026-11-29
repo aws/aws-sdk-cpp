@@ -10,6 +10,7 @@
 #include <aws/cloudwatchomni/model/MetricSemantics.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/crt/cbor/Cbor.h>
 
 #include <utility>
@@ -179,6 +180,33 @@ class MetricMetadata {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Names of the operations this metric measures. Each is a key in the node's
+   * <code>operationDetails</code>, whose identifier sets select that operation on
+   * this metric. Absent when the metric measures no operation or when the
+   * association is unknown.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetOperations() const { return m_operations; }
+  inline bool OperationsHasBeenSet() const { return m_operationsHasBeenSet; }
+  template <typename OperationsT = Aws::Vector<Aws::String>>
+  void SetOperations(OperationsT&& value) {
+    m_operationsHasBeenSet = true;
+    m_operations = std::forward<OperationsT>(value);
+  }
+  template <typename OperationsT = Aws::Vector<Aws::String>>
+  MetricMetadata& WithOperations(OperationsT&& value) {
+    SetOperations(std::forward<OperationsT>(value));
+    return *this;
+  }
+  template <typename OperationsT = Aws::String>
+  MetricMetadata& AddOperations(OperationsT&& value) {
+    m_operationsHasBeenSet = true;
+    m_operations.emplace_back(std::forward<OperationsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -193,6 +221,8 @@ class MetricMetadata {
   MetricAggregationTemporality m_aggregationTemporality{MetricAggregationTemporality::NOT_SET};
 
   MetricMonotonicity m_monotonicity{MetricMonotonicity::NOT_SET};
+
+  Aws::Vector<Aws::String> m_operations;
   bool m_nameHasBeenSet = false;
   bool m_preferredStatHasBeenSet = false;
   bool m_metricTypeHasBeenSet = false;
@@ -200,6 +230,7 @@ class MetricMetadata {
   bool m_semanticsHasBeenSet = false;
   bool m_aggregationTemporalityHasBeenSet = false;
   bool m_monotonicityHasBeenSet = false;
+  bool m_operationsHasBeenSet = false;
 };
 
 }  // namespace Model

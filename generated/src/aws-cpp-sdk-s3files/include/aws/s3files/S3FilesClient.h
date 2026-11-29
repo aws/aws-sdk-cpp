@@ -138,6 +138,35 @@ class AWS_S3FILES_API S3FilesClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates a mount session for an S3 File System and returns a set of endpoints
+   * that you can use to mount the file system. Each endpoint includes an IP address,
+   * a port, and a mount token that a client presents when it connects to the
+   * endpoint.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3files-2025-05-05/CreateMountSession">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateMountSessionOutcome CreateMountSession(const Model::CreateMountSessionRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateMountSession that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateMountSessionRequestT = Model::CreateMountSessionRequest>
+  Model::CreateMountSessionOutcomeCallable CreateMountSessionCallable(const CreateMountSessionRequestT& request) const {
+    return SubmitCallable(&S3FilesClient::CreateMountSession, request);
+  }
+
+  /**
+   * An Async wrapper for CreateMountSession that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateMountSessionRequestT = Model::CreateMountSessionRequest>
+  void CreateMountSessionAsync(const CreateMountSessionRequestT& request, const CreateMountSessionResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3FilesClient::CreateMountSession, request, handler, context);
+  }
+
+  /**
    * <p>Creates a mount target resource as an endpoint for mounting the S3 File
    * System from compute resources in a specific Availability Zone and VPC. Mount
    * targets provide network access to the file system.</p><p><h3>See Also:</h3>   <a

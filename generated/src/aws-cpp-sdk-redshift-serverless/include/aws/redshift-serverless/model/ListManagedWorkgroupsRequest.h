@@ -32,17 +32,19 @@ class ListManagedWorkgroupsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return.
-   * You can use nextToken to display the next page of results.</p>
+   * <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data
+   * Catalog.</p>
    */
-  inline int GetMaxResults() const { return m_maxResults; }
-  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
-  inline void SetMaxResults(int value) {
-    m_maxResultsHasBeenSet = true;
-    m_maxResults = value;
+  inline const Aws::String& GetSourceArn() const { return m_sourceArn; }
+  inline bool SourceArnHasBeenSet() const { return m_sourceArnHasBeenSet; }
+  template <typename SourceArnT = Aws::String>
+  void SetSourceArn(SourceArnT&& value) {
+    m_sourceArnHasBeenSet = true;
+    m_sourceArn = std::forward<SourceArnT>(value);
   }
-  inline ListManagedWorkgroupsRequest& WithMaxResults(int value) {
-    SetMaxResults(value);
+  template <typename SourceArnT = Aws::String>
+  ListManagedWorkgroupsRequest& WithSourceArn(SourceArnT&& value) {
+    SetSourceArn(std::forward<SourceArnT>(value));
     return *this;
   }
   ///@}
@@ -69,31 +71,29 @@ class ListManagedWorkgroupsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data
-   * Catalog.</p>
+   * <p>An optional parameter that specifies the maximum number of results to return.
+   * You can use nextToken to display the next page of results.</p>
    */
-  inline const Aws::String& GetSourceArn() const { return m_sourceArn; }
-  inline bool SourceArnHasBeenSet() const { return m_sourceArnHasBeenSet; }
-  template <typename SourceArnT = Aws::String>
-  void SetSourceArn(SourceArnT&& value) {
-    m_sourceArnHasBeenSet = true;
-    m_sourceArn = std::forward<SourceArnT>(value);
+  inline int GetMaxResults() const { return m_maxResults; }
+  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
+  inline void SetMaxResults(int value) {
+    m_maxResultsHasBeenSet = true;
+    m_maxResults = value;
   }
-  template <typename SourceArnT = Aws::String>
-  ListManagedWorkgroupsRequest& WithSourceArn(SourceArnT&& value) {
-    SetSourceArn(std::forward<SourceArnT>(value));
+  inline ListManagedWorkgroupsRequest& WithMaxResults(int value) {
+    SetMaxResults(value);
     return *this;
   }
   ///@}
  private:
-  int m_maxResults{0};
+  Aws::String m_sourceArn;
 
   Aws::String m_nextToken;
 
-  Aws::String m_sourceArn;
-  bool m_maxResultsHasBeenSet = false;
-  bool m_nextTokenHasBeenSet = false;
+  int m_maxResults{0};
   bool m_sourceArnHasBeenSet = false;
+  bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
 };
 
 }  // namespace Model

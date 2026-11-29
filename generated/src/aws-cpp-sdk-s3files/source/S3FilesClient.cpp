@@ -22,6 +22,7 @@
 #include <aws/s3files/S3FilesErrorMarshaller.h>
 #include <aws/s3files/model/CreateAccessPointRequest.h>
 #include <aws/s3files/model/CreateFileSystemRequest.h>
+#include <aws/s3files/model/CreateMountSessionRequest.h>
 #include <aws/s3files/model/CreateMountTargetRequest.h>
 #include <aws/s3files/model/DeleteAccessPointRequest.h>
 #include <aws/s3files/model/DeleteFileSystemPolicyRequest.h>
@@ -216,6 +217,25 @@ CreateFileSystemOutcome S3FilesClient::CreateFileSystem(const CreateFileSystemRe
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? CreateFileSystemOutcome(result.GetResultWithOwnership())
                             : CreateFileSystemOutcome(std::move(result.GetError()));
+}
+
+CreateMountSessionOutcome S3FilesClient::CreateMountSession(const CreateMountSessionRequest& request) const {
+  if (!request.FileSystemIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateMountSession", "Required field: FileSystemId, is not set");
+    return CreateMountSessionOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                          "Missing required field [FileSystemId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/file-systems/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetFileSystemId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/mount-sessions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateMountSessionOutcome(result.GetResultWithOwnership())
+                            : CreateMountSessionOutcome(std::move(result.GetError()));
 }
 
 CreateMountTargetOutcome S3FilesClient::CreateMountTarget(const CreateMountTargetRequest& request) const {

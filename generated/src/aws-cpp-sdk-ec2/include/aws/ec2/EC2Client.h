@@ -292,6 +292,41 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Accepts an SSE Connect attachment to a transit gateway. To use this
+   * operation, you must have ownership of the transit gateway and must have shared
+   * it with the SSE Connect owner using Amazon Web Services Resource Access Manager
+   * (Amazon Web Services RAM).</p> <p>The attachment must be in the
+   * <code>pendingAcceptance</code> state. To reject the attachment, use
+   * <a>RejectTransitGatewaySseConnectAttachment</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewaySseConnectAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AcceptTransitGatewaySseConnectAttachmentOutcome AcceptTransitGatewaySseConnectAttachment(
+      const Model::AcceptTransitGatewaySseConnectAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for AcceptTransitGatewaySseConnectAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename AcceptTransitGatewaySseConnectAttachmentRequestT = Model::AcceptTransitGatewaySseConnectAttachmentRequest>
+  Model::AcceptTransitGatewaySseConnectAttachmentOutcomeCallable AcceptTransitGatewaySseConnectAttachmentCallable(
+      const AcceptTransitGatewaySseConnectAttachmentRequestT& request) const {
+    return SubmitCallable(&EC2Client::AcceptTransitGatewaySseConnectAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for AcceptTransitGatewaySseConnectAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename AcceptTransitGatewaySseConnectAttachmentRequestT = Model::AcceptTransitGatewaySseConnectAttachmentRequest>
+  void AcceptTransitGatewaySseConnectAttachmentAsync(
+      const AcceptTransitGatewaySseConnectAttachmentRequestT& request,
+      const AcceptTransitGatewaySseConnectAttachmentResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::AcceptTransitGatewaySseConnectAttachment, request, handler, context);
+  }
+
+  /**
    * <p>Accepts a request to attach a VPC to a transit gateway.</p> <p>The VPC
    * attachment must be in the <code>pendingAcceptance</code> state. Use
    * <a>DescribeTransitGatewayVpcAttachments</a> to view your pending VPC attachment
@@ -4881,9 +4916,7 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
-   * <p>Creates a secondary network.</p> <p>The allowed size for a secondary network
-   * CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576
-   * IP addresses).</p><p><h3>See Also:</h3>   <a
+   * <p>Creates a secondary network.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetwork">AWS
    * API Reference</a></p>
    */
@@ -4910,13 +4943,119 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Creates a secondary network ACL in a secondary network.</p> <p>A secondary
+   * network ACL provides stateless filtering of inbound and outbound traffic for the
+   * secondary subnets that it is associated with.</p> <p>A secondary network ACL
+   * doesn't filter traffic between instances in the same secondary subnet. Traffic
+   * that matches no entry is denied. This operation is supported only for
+   * <code>virtual-edge</code> secondary networks.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAcl">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSecondaryNetworkAclOutcome CreateSecondaryNetworkAcl(const Model::CreateSecondaryNetworkAclRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSecondaryNetworkAcl that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateSecondaryNetworkAclRequestT = Model::CreateSecondaryNetworkAclRequest>
+  Model::CreateSecondaryNetworkAclOutcomeCallable CreateSecondaryNetworkAclCallable(
+      const CreateSecondaryNetworkAclRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateSecondaryNetworkAcl, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSecondaryNetworkAcl that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateSecondaryNetworkAclRequestT = Model::CreateSecondaryNetworkAclRequest>
+  void CreateSecondaryNetworkAclAsync(const CreateSecondaryNetworkAclRequestT& request,
+                                      const CreateSecondaryNetworkAclResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateSecondaryNetworkAcl, request, handler, context);
+  }
+
+  /**
+   * <p>Associates a secondary network ACL with a secondary subnet. The secondary
+   * network ACL and the secondary subnet must belong to the same secondary network.
+   * The address family of the secondary network ACL must match the address family of
+   * the secondary subnet's CIDR block. This operation is supported only for
+   * secondary subnets in <code>virtual-edge</code> secondary networks.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSecondaryNetworkAclAssociationOutcome CreateSecondaryNetworkAclAssociation(
+      const Model::CreateSecondaryNetworkAclAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSecondaryNetworkAclAssociation that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateSecondaryNetworkAclAssociationRequestT = Model::CreateSecondaryNetworkAclAssociationRequest>
+  Model::CreateSecondaryNetworkAclAssociationOutcomeCallable CreateSecondaryNetworkAclAssociationCallable(
+      const CreateSecondaryNetworkAclAssociationRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateSecondaryNetworkAclAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSecondaryNetworkAclAssociation that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateSecondaryNetworkAclAssociationRequestT = Model::CreateSecondaryNetworkAclAssociationRequest>
+  void CreateSecondaryNetworkAclAssociationAsync(const CreateSecondaryNetworkAclAssociationRequestT& request,
+                                                 const CreateSecondaryNetworkAclAssociationResponseReceivedHandler& handler,
+                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateSecondaryNetworkAclAssociation, request, handler, context);
+  }
+
+  /**
+   * <p>Creates one or more entries in a secondary network ACL.</p> <p>Each secondary
+   * network ACL has a set of numbered ingress entries and a separate set of numbered
+   * egress entries. When determining whether a packet is allowed in or out of a
+   * secondary subnet that is associated with the secondary network ACL, we process
+   * the entries in ascending order by rule number. Each entry must have a unique
+   * combination of direction and rule number in the secondary network
+   * ACL.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclEntries">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSecondaryNetworkAclEntriesOutcome CreateSecondaryNetworkAclEntries(
+      const Model::CreateSecondaryNetworkAclEntriesRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSecondaryNetworkAclEntries that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename CreateSecondaryNetworkAclEntriesRequestT = Model::CreateSecondaryNetworkAclEntriesRequest>
+  Model::CreateSecondaryNetworkAclEntriesOutcomeCallable CreateSecondaryNetworkAclEntriesCallable(
+      const CreateSecondaryNetworkAclEntriesRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateSecondaryNetworkAclEntries, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSecondaryNetworkAclEntries that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateSecondaryNetworkAclEntriesRequestT = Model::CreateSecondaryNetworkAclEntriesRequest>
+  void CreateSecondaryNetworkAclEntriesAsync(const CreateSecondaryNetworkAclEntriesRequestT& request,
+                                             const CreateSecondaryNetworkAclEntriesResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateSecondaryNetworkAclEntries, request, handler, context);
+  }
+
+  /**
    * <p>Creates a secondary subnet in a secondary network.</p> <p>A secondary subnet
    * CIDR block must not overlap with the CIDR block of an existing secondary subnet
    * in the secondary network. After you create a secondary subnet, you can't change
-   * its CIDR block.</p> <p>The allowed size for a secondary subnet CIDR block is
-   * between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
-   * Amazon reserves the first four IP addresses and the last IP address in each
-   * secondary subnet for internal use.</p><p><h3>See Also:</h3>   <a
+   * its CIDR block.</p> <p>For an IPv4 CIDR block, the allowed size is between /28
+   * netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between /44
+   * netmask and /64 netmask. Amazon Web Services reserves IP addresses in each
+   * secondary subnet for internal use. In an <code>rdma</code> secondary subnet,
+   * Amazon Web Services reserves the first four IP addresses and the last IP
+   * address. In a <code>virtual-edge</code> secondary subnet, Amazon Web Services
+   * reserves the first five IP addresses and the last IP address.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondarySubnet">AWS
    * API Reference</a></p>
    */
@@ -6011,6 +6150,212 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
                                               const CreateVerifiedAccessTrustProviderResponseReceivedHandler& handler,
                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EC2Client::CreateVerifiedAccessTrustProvider, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a virtual edge network gateway in a secondary network.</p> <p>The
+   * secondary network must have the network type <code>virtual-edge</code>. The
+   * virtual edge network gateway is in the same Availability Zone as the secondary
+   * network.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateVirtualEdgeNetworkGatewayOutcome CreateVirtualEdgeNetworkGateway(
+      const Model::CreateVirtualEdgeNetworkGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateVirtualEdgeNetworkGateway that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRequestT = Model::CreateVirtualEdgeNetworkGatewayRequest>
+  Model::CreateVirtualEdgeNetworkGatewayOutcomeCallable CreateVirtualEdgeNetworkGatewayCallable(
+      const CreateVirtualEdgeNetworkGatewayRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateVirtualEdgeNetworkGateway, request);
+  }
+
+  /**
+   * An Async wrapper for CreateVirtualEdgeNetworkGateway that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRequestT = Model::CreateVirtualEdgeNetworkGatewayRequest>
+  void CreateVirtualEdgeNetworkGatewayAsync(const CreateVirtualEdgeNetworkGatewayRequestT& request,
+                                            const CreateVirtualEdgeNetworkGatewayResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateVirtualEdgeNetworkGateway, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an allowed advertisement for a virtual edge network gateway.</p>
+   * <p>An allowed advertisement specifies a CIDR block that the virtual edge network
+   * gateway is allowed to advertise, and where the CIDR block can be advertised.</p>
+   * <p>Specify one of the following combinations:</p> <ul> <li> <p>
+   * <code>IpamPoolId</code> and exactly one of <code>Ipv4CidrBlock</code> or
+   * <code>Ipv6CidrBlock</code>, to allow a CIDR block from an IPAM pool.</p> </li>
+   * <li> <p>Exactly one of <code>Ipv4NetmaskLength</code> or
+   * <code>Ipv6NetmaskLength</code>, without <code>IpamPoolId</code> or a CIDR block,
+   * to have Amazon allocate a CIDR block of that size for you.</p> </li>
+   * </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayAllowedAdvertisement">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(
+      const Model::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateVirtualEdgeNetworkGatewayAllowedAdvertisement that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT =
+                Model::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest>
+  Model::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutcomeCallable CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCallable(
+      const CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateVirtualEdgeNetworkGatewayAllowedAdvertisement, request);
+  }
+
+  /**
+   * An Async wrapper for CreateVirtualEdgeNetworkGatewayAllowedAdvertisement that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT =
+                Model::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest>
+  void CreateVirtualEdgeNetworkGatewayAllowedAdvertisementAsync(
+      const CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT& request,
+      const CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateVirtualEdgeNetworkGatewayAllowedAdvertisement, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a route table for a virtual edge network gateway.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTable">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateVirtualEdgeNetworkGatewayRouteTableOutcome CreateVirtualEdgeNetworkGatewayRouteTable(
+      const Model::CreateVirtualEdgeNetworkGatewayRouteTableRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateVirtualEdgeNetworkGatewayRouteTable that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRouteTableRequestT = Model::CreateVirtualEdgeNetworkGatewayRouteTableRequest>
+  Model::CreateVirtualEdgeNetworkGatewayRouteTableOutcomeCallable CreateVirtualEdgeNetworkGatewayRouteTableCallable(
+      const CreateVirtualEdgeNetworkGatewayRouteTableRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateVirtualEdgeNetworkGatewayRouteTable, request);
+  }
+
+  /**
+   * An Async wrapper for CreateVirtualEdgeNetworkGatewayRouteTable that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRouteTableRequestT = Model::CreateVirtualEdgeNetworkGatewayRouteTableRequest>
+  void CreateVirtualEdgeNetworkGatewayRouteTableAsync(
+      const CreateVirtualEdgeNetworkGatewayRouteTableRequestT& request,
+      const CreateVirtualEdgeNetworkGatewayRouteTableResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateVirtualEdgeNetworkGatewayRouteTable, request, handler, context);
+  }
+
+  /**
+   * <p>Associates a virtual edge network gateway route table with a secondary
+   * subnet.</p> <p>The secondary subnet must be in the same secondary network as the
+   * route table. The address family of the route table must match the address family
+   * of the secondary subnet CIDR block.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutcome CreateVirtualEdgeNetworkGatewayRouteTableAssociation(
+      const Model::CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateVirtualEdgeNetworkGatewayRouteTableAssociation that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequestT =
+                Model::CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest>
+  Model::CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutcomeCallable CreateVirtualEdgeNetworkGatewayRouteTableAssociationCallable(
+      const CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateVirtualEdgeNetworkGatewayRouteTableAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for CreateVirtualEdgeNetworkGatewayRouteTableAssociation that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequestT =
+                Model::CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest>
+  void CreateVirtualEdgeNetworkGatewayRouteTableAssociationAsync(
+      const CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequestT& request,
+      const CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateVirtualEdgeNetworkGatewayRouteTableAssociation, request, handler, context);
+  }
+
+  /**
+   * <p>Creates one or more static routes in a virtual edge network gateway route
+   * table.</p> <p>The request creates all of the specified routes or none of them.
+   * Each destination CIDR block must be unique in the request and must not already
+   * exist in the route table.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRoutes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateVirtualEdgeNetworkGatewayRoutesOutcome CreateVirtualEdgeNetworkGatewayRoutes(
+      const Model::CreateVirtualEdgeNetworkGatewayRoutesRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateVirtualEdgeNetworkGatewayRoutes that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRoutesRequestT = Model::CreateVirtualEdgeNetworkGatewayRoutesRequest>
+  Model::CreateVirtualEdgeNetworkGatewayRoutesOutcomeCallable CreateVirtualEdgeNetworkGatewayRoutesCallable(
+      const CreateVirtualEdgeNetworkGatewayRoutesRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateVirtualEdgeNetworkGatewayRoutes, request);
+  }
+
+  /**
+   * An Async wrapper for CreateVirtualEdgeNetworkGatewayRoutes that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateVirtualEdgeNetworkGatewayRoutesRequestT = Model::CreateVirtualEdgeNetworkGatewayRoutesRequest>
+  void CreateVirtualEdgeNetworkGatewayRoutesAsync(const CreateVirtualEdgeNetworkGatewayRoutesRequestT& request,
+                                                  const CreateVirtualEdgeNetworkGatewayRoutesResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateVirtualEdgeNetworkGatewayRoutes, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a virtual edge network route server peer in a secondary subnet.</p>
+   * <p>A route server peer authorizes Border Gateway Protocol (BGP) sessions between
+   * a route server endpoint and your instances that run a BGP daemon in the
+   * secondary subnet.</p> <p>Each secondary subnet has two route server endpoints,
+   * <code>endpoint-1</code> and <code>endpoint-2</code>. Each route server peer
+   * connects to one endpoint, so for redundancy, create a route server peer for each
+   * endpoint with the same settings.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkRouteServerPeer">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateVirtualEdgeNetworkRouteServerPeerOutcome CreateVirtualEdgeNetworkRouteServerPeer(
+      const Model::CreateVirtualEdgeNetworkRouteServerPeerRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateVirtualEdgeNetworkRouteServerPeer that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateVirtualEdgeNetworkRouteServerPeerRequestT = Model::CreateVirtualEdgeNetworkRouteServerPeerRequest>
+  Model::CreateVirtualEdgeNetworkRouteServerPeerOutcomeCallable CreateVirtualEdgeNetworkRouteServerPeerCallable(
+      const CreateVirtualEdgeNetworkRouteServerPeerRequestT& request) const {
+    return SubmitCallable(&EC2Client::CreateVirtualEdgeNetworkRouteServerPeer, request);
+  }
+
+  /**
+   * An Async wrapper for CreateVirtualEdgeNetworkRouteServerPeer that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateVirtualEdgeNetworkRouteServerPeerRequestT = Model::CreateVirtualEdgeNetworkRouteServerPeerRequest>
+  void CreateVirtualEdgeNetworkRouteServerPeerAsync(const CreateVirtualEdgeNetworkRouteServerPeerRequestT& request,
+                                                    const CreateVirtualEdgeNetworkRouteServerPeerResponseReceivedHandler& handler,
+                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::CreateVirtualEdgeNetworkRouteServerPeer, request, handler, context);
   }
 
   /**
@@ -8192,9 +8537,9 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
-   * <p>Deletes a secondary network. You must delete all secondary subnets in the
-   * secondary network before you can delete the secondary network.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Deletes a secondary network. You must delete all secondary subnets, virtual
+   * edge network gateways, and secondary network ACLs in the secondary network
+   * before you can delete the secondary network.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetwork">AWS
    * API Reference</a></p>
    */
@@ -8221,8 +8566,102 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Deletes a secondary network ACL. You must delete all associations for the
+   * secondary network ACL before you can delete it. You don't need to delete its
+   * entries first.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAcl">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSecondaryNetworkAclOutcome DeleteSecondaryNetworkAcl(const Model::DeleteSecondaryNetworkAclRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSecondaryNetworkAcl that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteSecondaryNetworkAclRequestT = Model::DeleteSecondaryNetworkAclRequest>
+  Model::DeleteSecondaryNetworkAclOutcomeCallable DeleteSecondaryNetworkAclCallable(
+      const DeleteSecondaryNetworkAclRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteSecondaryNetworkAcl, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSecondaryNetworkAcl that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteSecondaryNetworkAclRequestT = Model::DeleteSecondaryNetworkAclRequest>
+  void DeleteSecondaryNetworkAclAsync(const DeleteSecondaryNetworkAclRequestT& request,
+                                      const DeleteSecondaryNetworkAclResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteSecondaryNetworkAcl, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an association between a secondary network ACL and a secondary
+   * subnet.</p> <p>A secondary subnet that isn't associated with a secondary network
+   * ACL denies all inbound and outbound traffic.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSecondaryNetworkAclAssociationOutcome DeleteSecondaryNetworkAclAssociation(
+      const Model::DeleteSecondaryNetworkAclAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSecondaryNetworkAclAssociation that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteSecondaryNetworkAclAssociationRequestT = Model::DeleteSecondaryNetworkAclAssociationRequest>
+  Model::DeleteSecondaryNetworkAclAssociationOutcomeCallable DeleteSecondaryNetworkAclAssociationCallable(
+      const DeleteSecondaryNetworkAclAssociationRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteSecondaryNetworkAclAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSecondaryNetworkAclAssociation that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteSecondaryNetworkAclAssociationRequestT = Model::DeleteSecondaryNetworkAclAssociationRequest>
+  void DeleteSecondaryNetworkAclAssociationAsync(const DeleteSecondaryNetworkAclAssociationRequestT& request,
+                                                 const DeleteSecondaryNetworkAclAssociationResponseReceivedHandler& handler,
+                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteSecondaryNetworkAclAssociation, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes one or more entries from a secondary network ACL.</p> <p>You identify
+   * each entry by its direction and rule number.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclEntries">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSecondaryNetworkAclEntriesOutcome DeleteSecondaryNetworkAclEntries(
+      const Model::DeleteSecondaryNetworkAclEntriesRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSecondaryNetworkAclEntries that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DeleteSecondaryNetworkAclEntriesRequestT = Model::DeleteSecondaryNetworkAclEntriesRequest>
+  Model::DeleteSecondaryNetworkAclEntriesOutcomeCallable DeleteSecondaryNetworkAclEntriesCallable(
+      const DeleteSecondaryNetworkAclEntriesRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteSecondaryNetworkAclEntries, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSecondaryNetworkAclEntries that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteSecondaryNetworkAclEntriesRequestT = Model::DeleteSecondaryNetworkAclEntriesRequest>
+  void DeleteSecondaryNetworkAclEntriesAsync(const DeleteSecondaryNetworkAclEntriesRequestT& request,
+                                             const DeleteSecondaryNetworkAclEntriesResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteSecondaryNetworkAclEntries, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a secondary subnet. A secondary subnet must not contain any secondary
-   * interfaces prior to deletion.</p><p><h3>See Also:</h3>   <a
+   * interfaces prior to deletion.</p> <p>A <code>virtual-edge</code> secondary
+   * subnet also must not have a route table association, route server peers, or a
+   * secondary network ACL association prior to deletion.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondarySubnet">AWS
    * API Reference</a></p>
    */
@@ -9142,6 +9581,200 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
                                               const DeleteVerifiedAccessTrustProviderResponseReceivedHandler& handler,
                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EC2Client::DeleteVerifiedAccessTrustProvider, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a virtual edge network gateway. A virtual edge network gateway must
+   * not have any route tables or allowed advertisements prior to
+   * deletion.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteVirtualEdgeNetworkGatewayOutcome DeleteVirtualEdgeNetworkGateway(
+      const Model::DeleteVirtualEdgeNetworkGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteVirtualEdgeNetworkGateway that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRequestT = Model::DeleteVirtualEdgeNetworkGatewayRequest>
+  Model::DeleteVirtualEdgeNetworkGatewayOutcomeCallable DeleteVirtualEdgeNetworkGatewayCallable(
+      const DeleteVirtualEdgeNetworkGatewayRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteVirtualEdgeNetworkGateway, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteVirtualEdgeNetworkGateway that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRequestT = Model::DeleteVirtualEdgeNetworkGatewayRequest>
+  void DeleteVirtualEdgeNetworkGatewayAsync(const DeleteVirtualEdgeNetworkGatewayRequestT& request,
+                                            const DeleteVirtualEdgeNetworkGatewayResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteVirtualEdgeNetworkGateway, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an allowed advertisement from a virtual edge network gateway.</p>
+   * <p>An allowed advertisement is identified by the ID of the virtual edge network
+   * gateway and its CIDR block.</p> <p>An allowed advertisement must not be used by
+   * a secondary subnet, and must not cover an advertised route, prior to
+   * deletion.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+      const Model::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT =
+                Model::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest>
+  Model::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcomeCallable DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCallable(
+      const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT =
+                Model::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest>
+  void DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementAsync(
+      const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequestT& request,
+      const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a virtual edge network gateway route table. A route table must not
+   * have any route table associations prior to deletion. You don't need to delete
+   * the routes in the route table first.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTable">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteVirtualEdgeNetworkGatewayRouteTableOutcome DeleteVirtualEdgeNetworkGatewayRouteTable(
+      const Model::DeleteVirtualEdgeNetworkGatewayRouteTableRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteVirtualEdgeNetworkGatewayRouteTable that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRouteTableRequestT = Model::DeleteVirtualEdgeNetworkGatewayRouteTableRequest>
+  Model::DeleteVirtualEdgeNetworkGatewayRouteTableOutcomeCallable DeleteVirtualEdgeNetworkGatewayRouteTableCallable(
+      const DeleteVirtualEdgeNetworkGatewayRouteTableRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteVirtualEdgeNetworkGatewayRouteTable, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteVirtualEdgeNetworkGatewayRouteTable that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRouteTableRequestT = Model::DeleteVirtualEdgeNetworkGatewayRouteTableRequest>
+  void DeleteVirtualEdgeNetworkGatewayRouteTableAsync(
+      const DeleteVirtualEdgeNetworkGatewayRouteTableRequestT& request,
+      const DeleteVirtualEdgeNetworkGatewayRouteTableResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteVirtualEdgeNetworkGatewayRouteTable, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an association between a virtual edge network gateway route table and
+   * a secondary subnet.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcome DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+      const Model::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteVirtualEdgeNetworkGatewayRouteTableAssociation that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequestT =
+                Model::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest>
+  Model::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcomeCallable DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCallable(
+      const DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteVirtualEdgeNetworkGatewayRouteTableAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteVirtualEdgeNetworkGatewayRouteTableAssociation that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequestT =
+                Model::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest>
+  void DeleteVirtualEdgeNetworkGatewayRouteTableAssociationAsync(
+      const DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequestT& request,
+      const DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteVirtualEdgeNetworkGatewayRouteTableAssociation, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes one or more static routes from a virtual edge network gateway route
+   * table.</p> <p>You identify each route by its destination CIDR block. Route
+   * deletions are atomic: either all of the specified routes are deleted or none of
+   * them are.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRoutes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteVirtualEdgeNetworkGatewayRoutesOutcome DeleteVirtualEdgeNetworkGatewayRoutes(
+      const Model::DeleteVirtualEdgeNetworkGatewayRoutesRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteVirtualEdgeNetworkGatewayRoutes that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRoutesRequestT = Model::DeleteVirtualEdgeNetworkGatewayRoutesRequest>
+  Model::DeleteVirtualEdgeNetworkGatewayRoutesOutcomeCallable DeleteVirtualEdgeNetworkGatewayRoutesCallable(
+      const DeleteVirtualEdgeNetworkGatewayRoutesRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteVirtualEdgeNetworkGatewayRoutes, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteVirtualEdgeNetworkGatewayRoutes that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteVirtualEdgeNetworkGatewayRoutesRequestT = Model::DeleteVirtualEdgeNetworkGatewayRoutesRequest>
+  void DeleteVirtualEdgeNetworkGatewayRoutesAsync(const DeleteVirtualEdgeNetworkGatewayRoutesRequestT& request,
+                                                  const DeleteVirtualEdgeNetworkGatewayRoutesResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteVirtualEdgeNetworkGatewayRoutes, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a virtual edge network route server peer.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkRouteServerPeer">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteVirtualEdgeNetworkRouteServerPeerOutcome DeleteVirtualEdgeNetworkRouteServerPeer(
+      const Model::DeleteVirtualEdgeNetworkRouteServerPeerRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteVirtualEdgeNetworkRouteServerPeer that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteVirtualEdgeNetworkRouteServerPeerRequestT = Model::DeleteVirtualEdgeNetworkRouteServerPeerRequest>
+  Model::DeleteVirtualEdgeNetworkRouteServerPeerOutcomeCallable DeleteVirtualEdgeNetworkRouteServerPeerCallable(
+      const DeleteVirtualEdgeNetworkRouteServerPeerRequestT& request) const {
+    return SubmitCallable(&EC2Client::DeleteVirtualEdgeNetworkRouteServerPeer, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteVirtualEdgeNetworkRouteServerPeer that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteVirtualEdgeNetworkRouteServerPeerRequestT = Model::DeleteVirtualEdgeNetworkRouteServerPeerRequest>
+  void DeleteVirtualEdgeNetworkRouteServerPeerAsync(const DeleteVirtualEdgeNetworkRouteServerPeerRequestT& request,
+                                                    const DeleteVirtualEdgeNetworkRouteServerPeerResponseReceivedHandler& handler,
+                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DeleteVirtualEdgeNetworkRouteServerPeer, request, handler, context);
   }
 
   /**
@@ -14239,6 +14872,95 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Describes one or more secondary network ACL associations.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeSecondaryNetworkAclAssociationsOutcome DescribeSecondaryNetworkAclAssociations(
+      const Model::DescribeSecondaryNetworkAclAssociationsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeSecondaryNetworkAclAssociations that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DescribeSecondaryNetworkAclAssociationsRequestT = Model::DescribeSecondaryNetworkAclAssociationsRequest>
+  Model::DescribeSecondaryNetworkAclAssociationsOutcomeCallable DescribeSecondaryNetworkAclAssociationsCallable(
+      const DescribeSecondaryNetworkAclAssociationsRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeSecondaryNetworkAclAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeSecondaryNetworkAclAssociations that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DescribeSecondaryNetworkAclAssociationsRequestT = Model::DescribeSecondaryNetworkAclAssociationsRequest>
+  void DescribeSecondaryNetworkAclAssociationsAsync(const DescribeSecondaryNetworkAclAssociationsResponseReceivedHandler& handler,
+                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                    const DescribeSecondaryNetworkAclAssociationsRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeSecondaryNetworkAclAssociations, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the entries in your secondary network ACLs.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclEntries">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeSecondaryNetworkAclEntriesOutcome DescribeSecondaryNetworkAclEntries(
+      const Model::DescribeSecondaryNetworkAclEntriesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeSecondaryNetworkAclEntries that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DescribeSecondaryNetworkAclEntriesRequestT = Model::DescribeSecondaryNetworkAclEntriesRequest>
+  Model::DescribeSecondaryNetworkAclEntriesOutcomeCallable DescribeSecondaryNetworkAclEntriesCallable(
+      const DescribeSecondaryNetworkAclEntriesRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeSecondaryNetworkAclEntries, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeSecondaryNetworkAclEntries that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DescribeSecondaryNetworkAclEntriesRequestT = Model::DescribeSecondaryNetworkAclEntriesRequest>
+  void DescribeSecondaryNetworkAclEntriesAsync(const DescribeSecondaryNetworkAclEntriesResponseReceivedHandler& handler,
+                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                               const DescribeSecondaryNetworkAclEntriesRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeSecondaryNetworkAclEntries, request, handler, context);
+  }
+
+  /**
+   * <p>Describes one or more secondary network ACLs.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAcls">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeSecondaryNetworkAclsOutcome DescribeSecondaryNetworkAcls(
+      const Model::DescribeSecondaryNetworkAclsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeSecondaryNetworkAcls that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeSecondaryNetworkAclsRequestT = Model::DescribeSecondaryNetworkAclsRequest>
+  Model::DescribeSecondaryNetworkAclsOutcomeCallable DescribeSecondaryNetworkAclsCallable(
+      const DescribeSecondaryNetworkAclsRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeSecondaryNetworkAcls, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeSecondaryNetworkAcls that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeSecondaryNetworkAclsRequestT = Model::DescribeSecondaryNetworkAclsRequest>
+  void DescribeSecondaryNetworkAclsAsync(const DescribeSecondaryNetworkAclsResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                         const DescribeSecondaryNetworkAclsRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeSecondaryNetworkAcls, request, handler, context);
+  }
+
+  /**
    * <p>Describes one or more secondary networks.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworks">AWS
    * API Reference</a></p>
@@ -15589,6 +16311,274 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                                  const DescribeVerifiedAccessTrustProvidersRequestT& request = {}) const {
     return SubmitAsync(&EC2Client::DescribeVerifiedAccessTrustProviders, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the allowed advertisements for your virtual edge network
+   * gateways.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutcome DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+      const Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequestT =
+                Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest>
+  Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutcomeCallable
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCallable(
+      const DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequestT =
+                Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest>
+  void DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsAsync(
+      const DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+      const DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements, request, handler, context);
+  }
+
+  /**
+   * <p>Describes one or more virtual edge network gateway route table
+   * associations.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(
+      const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequestT =
+                Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest>
+  Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcomeCallable
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCallable(
+      const DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTableAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations that queues the request into a thread executor and
+   * triggers associated callback when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequestT =
+                Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest>
+  void DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsAsync(
+      const DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+      const DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTableAssociations, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the forwarding information base (FIB) of a virtual edge network
+   * gateway route table.</p> <p>The FIB contains the routes that are applied to
+   * traffic. For more information about viewing all candidate routes, including
+   * routes that are filtered out of the FIB, see
+   * <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableFib">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibOutcome DescribeVirtualEdgeNetworkGatewayRouteTableFib(
+      const Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkGatewayRouteTableFib that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTableFibRequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest>
+  Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibOutcomeCallable DescribeVirtualEdgeNetworkGatewayRouteTableFibCallable(
+      const DescribeVirtualEdgeNetworkGatewayRouteTableFibRequestT& request) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTableFib, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkGatewayRouteTableFib that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTableFibRequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest>
+  void DescribeVirtualEdgeNetworkGatewayRouteTableFibAsync(
+      const DescribeVirtualEdgeNetworkGatewayRouteTableFibRequestT& request,
+      const DescribeVirtualEdgeNetworkGatewayRouteTableFibResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTableFib, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the routing information base (RIB) of a virtual edge network
+   * gateway route table.</p> <p>The RIB contains all candidate routes for the route
+   * table, including static routes and routes learned from route server peers. For
+   * each route, <code>filtered</code> indicates whether the route is filtered out of
+   * the forwarding information base (FIB), and <code>filteredReason</code> indicates
+   * why. To view only the routes that are applied to traffic, use
+   * <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableRib">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibOutcome DescribeVirtualEdgeNetworkGatewayRouteTableRib(
+      const Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkGatewayRouteTableRib that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTableRibRequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest>
+  Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibOutcomeCallable DescribeVirtualEdgeNetworkGatewayRouteTableRibCallable(
+      const DescribeVirtualEdgeNetworkGatewayRouteTableRibRequestT& request) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTableRib, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkGatewayRouteTableRib that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTableRibRequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest>
+  void DescribeVirtualEdgeNetworkGatewayRouteTableRibAsync(
+      const DescribeVirtualEdgeNetworkGatewayRouteTableRibRequestT& request,
+      const DescribeVirtualEdgeNetworkGatewayRouteTableRibResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTableRib, request, handler, context);
+  }
+
+  /**
+   * <p>Describes one or more virtual edge network gateway route tables.</p> <p>To
+   * view the routes in a route table, use
+   * <a>DescribeVirtualEdgeNetworkGatewayRoutes</a>,
+   * <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>, or
+   * <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTables">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome DescribeVirtualEdgeNetworkGatewayRouteTables(
+      const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkGatewayRouteTables that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTablesRequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest>
+  Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcomeCallable DescribeVirtualEdgeNetworkGatewayRouteTablesCallable(
+      const DescribeVirtualEdgeNetworkGatewayRouteTablesRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTables, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkGatewayRouteTables that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRouteTablesRequestT = Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest>
+  void DescribeVirtualEdgeNetworkGatewayRouteTablesAsync(const DescribeVirtualEdgeNetworkGatewayRouteTablesResponseReceivedHandler& handler,
+                                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                         const DescribeVirtualEdgeNetworkGatewayRouteTablesRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkGatewayRouteTables, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the static routes in your virtual edge network gateway route
+   * tables.</p> <p>This operation returns only static routes. For more information
+   * about viewing all routes in a route table, including routes learned from route
+   * server peers, see
+   * <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRoutes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkGatewayRoutesOutcome DescribeVirtualEdgeNetworkGatewayRoutes(
+      const Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkGatewayRoutes that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRoutesRequestT = Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest>
+  Model::DescribeVirtualEdgeNetworkGatewayRoutesOutcomeCallable DescribeVirtualEdgeNetworkGatewayRoutesCallable(
+      const DescribeVirtualEdgeNetworkGatewayRoutesRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkGatewayRoutes, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkGatewayRoutes that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewayRoutesRequestT = Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest>
+  void DescribeVirtualEdgeNetworkGatewayRoutesAsync(const DescribeVirtualEdgeNetworkGatewayRoutesResponseReceivedHandler& handler,
+                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                    const DescribeVirtualEdgeNetworkGatewayRoutesRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkGatewayRoutes, request, handler, context);
+  }
+
+  /**
+   * <p>Describes one or more virtual edge network gateways.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGateways">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkGatewaysOutcome DescribeVirtualEdgeNetworkGateways(
+      const Model::DescribeVirtualEdgeNetworkGatewaysRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkGateways that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewaysRequestT = Model::DescribeVirtualEdgeNetworkGatewaysRequest>
+  Model::DescribeVirtualEdgeNetworkGatewaysOutcomeCallable DescribeVirtualEdgeNetworkGatewaysCallable(
+      const DescribeVirtualEdgeNetworkGatewaysRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkGateways, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkGateways that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkGatewaysRequestT = Model::DescribeVirtualEdgeNetworkGatewaysRequest>
+  void DescribeVirtualEdgeNetworkGatewaysAsync(const DescribeVirtualEdgeNetworkGatewaysResponseReceivedHandler& handler,
+                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                               const DescribeVirtualEdgeNetworkGatewaysRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkGateways, request, handler, context);
+  }
+
+  /**
+   * <p>Describes one or more virtual edge network route server peers.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkRouteServerPeers">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome DescribeVirtualEdgeNetworkRouteServerPeers(
+      const Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeVirtualEdgeNetworkRouteServerPeers that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DescribeVirtualEdgeNetworkRouteServerPeersRequestT = Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest>
+  Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcomeCallable DescribeVirtualEdgeNetworkRouteServerPeersCallable(
+      const DescribeVirtualEdgeNetworkRouteServerPeersRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DescribeVirtualEdgeNetworkRouteServerPeers, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeVirtualEdgeNetworkRouteServerPeers that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DescribeVirtualEdgeNetworkRouteServerPeersRequestT = Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest>
+  void DescribeVirtualEdgeNetworkRouteServerPeersAsync(const DescribeVirtualEdgeNetworkRouteServerPeersResponseReceivedHandler& handler,
+                                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                       const DescribeVirtualEdgeNetworkRouteServerPeersRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DescribeVirtualEdgeNetworkRouteServerPeers, request, handler, context);
   }
 
   /**
@@ -25886,6 +26876,41 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
                                                   const RejectTransitGatewayPeeringAttachmentResponseReceivedHandler& handler,
                                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EC2Client::RejectTransitGatewayPeeringAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Rejects an SSE Connect attachment to a transit gateway. To use this
+   * operation, you must have ownership of the transit gateway and must have shared
+   * it with the SSE Connect owner using Amazon Web Services Resource Access Manager
+   * (Amazon Web Services RAM).</p> <p>The attachment must be in the
+   * <code>pendingAcceptance</code> state. To accept the attachment, use
+   * <a>AcceptTransitGatewaySseConnectAttachment</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewaySseConnectAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RejectTransitGatewaySseConnectAttachmentOutcome RejectTransitGatewaySseConnectAttachment(
+      const Model::RejectTransitGatewaySseConnectAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for RejectTransitGatewaySseConnectAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename RejectTransitGatewaySseConnectAttachmentRequestT = Model::RejectTransitGatewaySseConnectAttachmentRequest>
+  Model::RejectTransitGatewaySseConnectAttachmentOutcomeCallable RejectTransitGatewaySseConnectAttachmentCallable(
+      const RejectTransitGatewaySseConnectAttachmentRequestT& request) const {
+    return SubmitCallable(&EC2Client::RejectTransitGatewaySseConnectAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for RejectTransitGatewaySseConnectAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename RejectTransitGatewaySseConnectAttachmentRequestT = Model::RejectTransitGatewaySseConnectAttachmentRequest>
+  void RejectTransitGatewaySseConnectAttachmentAsync(
+      const RejectTransitGatewaySseConnectAttachmentRequestT& request,
+      const RejectTransitGatewaySseConnectAttachmentResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::RejectTransitGatewaySseConnectAttachment, request, handler, context);
   }
 
   /**

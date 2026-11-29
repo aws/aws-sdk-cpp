@@ -12,6 +12,7 @@
 #include <aws/mwaa-serverless/model/Environment.h>
 #include <aws/mwaa-serverless/model/LoggingConfiguration.h>
 #include <aws/mwaa-serverless/model/NetworkConfiguration.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfIdentity.h>
 
 #include <utility>
 
@@ -220,6 +221,38 @@ class UpdateWorkflowRequest : public MWAAServerlessRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether scheduled runs of the new workflow version carry your
+   * identity context in addition to the execution role. Identity context is
+   * information about your user identity that Amazon Web Services propagates with
+   * your credentials, for example when you sign in through IAM Identity Center.
+   * Specify one of the following values:</p> <ul> <li> <p>
+   * <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only
+   * the execution role that you specify in <code>RoleArn</code>.</p> </li> <li> <p>
+   * <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the
+   * execution role that you specify in <code>RoleArn</code>, with your identity
+   * context attached. To use this value, the workflow definition must include a
+   * schedule. The credentials that you sign the request with must also include
+   * identity context.</p> </li> </ul>  <p>If you don't specify this
+   * parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its
+   * scheduled runs no longer carry your identity context. To keep your identity
+   * context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again.
+   * Scheduled runs of the new version then carry the identity context from your
+   * update request.</p>
+   */
+  inline OnBehalfOfIdentity GetOnBehalfOf() const { return m_onBehalfOf; }
+  inline bool OnBehalfOfHasBeenSet() const { return m_onBehalfOfHasBeenSet; }
+  inline void SetOnBehalfOf(OnBehalfOfIdentity value) {
+    m_onBehalfOfHasBeenSet = true;
+    m_onBehalfOf = value;
+  }
+  inline UpdateWorkflowRequest& WithOnBehalfOf(OnBehalfOfIdentity value) {
+    SetOnBehalfOf(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_workflowArn;
 
@@ -240,6 +273,8 @@ class UpdateWorkflowRequest : public MWAAServerlessRequest {
   Environment m_environment;
 
   Aws::String m_triggerMode;
+
+  OnBehalfOfIdentity m_onBehalfOf{OnBehalfOfIdentity::NOT_SET};
   bool m_workflowArnHasBeenSet = false;
   bool m_definitionS3LocationHasBeenSet = false;
   bool m_codeHasBeenSet = false;
@@ -250,6 +285,7 @@ class UpdateWorkflowRequest : public MWAAServerlessRequest {
   bool m_networkConfigurationHasBeenSet = false;
   bool m_environmentHasBeenSet = false;
   bool m_triggerModeHasBeenSet = false;
+  bool m_onBehalfOfHasBeenSet = false;
 };
 
 }  // namespace Model

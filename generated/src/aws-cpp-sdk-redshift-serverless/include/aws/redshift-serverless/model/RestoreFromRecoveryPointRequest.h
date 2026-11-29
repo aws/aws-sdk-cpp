@@ -32,19 +32,18 @@ class RestoreFromRecoveryPointRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event
-   * integrations when restoring. Otherwise, integrations will not be maintained
-   * after the restore operation. Integrations are only maintained when restored to
-   * the same serverless namespace.</p> <p>Default: true</p>
+   * <p>The unique identifier of the recovery point to restore from.</p>
    */
-  inline bool GetMaintainIntegration() const { return m_maintainIntegration; }
-  inline bool MaintainIntegrationHasBeenSet() const { return m_maintainIntegrationHasBeenSet; }
-  inline void SetMaintainIntegration(bool value) {
-    m_maintainIntegrationHasBeenSet = true;
-    m_maintainIntegration = value;
+  inline const Aws::String& GetRecoveryPointId() const { return m_recoveryPointId; }
+  inline bool RecoveryPointIdHasBeenSet() const { return m_recoveryPointIdHasBeenSet; }
+  template <typename RecoveryPointIdT = Aws::String>
+  void SetRecoveryPointId(RecoveryPointIdT&& value) {
+    m_recoveryPointIdHasBeenSet = true;
+    m_recoveryPointId = std::forward<RecoveryPointIdT>(value);
   }
-  inline RestoreFromRecoveryPointRequest& WithMaintainIntegration(bool value) {
-    SetMaintainIntegration(value);
+  template <typename RecoveryPointIdT = Aws::String>
+  RestoreFromRecoveryPointRequest& WithRecoveryPointId(RecoveryPointIdT&& value) {
+    SetRecoveryPointId(std::forward<RecoveryPointIdT>(value));
     return *this;
   }
   ///@}
@@ -69,24 +68,6 @@ class RestoreFromRecoveryPointRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the recovery point to restore from.</p>
-   */
-  inline const Aws::String& GetRecoveryPointId() const { return m_recoveryPointId; }
-  inline bool RecoveryPointIdHasBeenSet() const { return m_recoveryPointIdHasBeenSet; }
-  template <typename RecoveryPointIdT = Aws::String>
-  void SetRecoveryPointId(RecoveryPointIdT&& value) {
-    m_recoveryPointIdHasBeenSet = true;
-    m_recoveryPointId = std::forward<RecoveryPointIdT>(value);
-  }
-  template <typename RecoveryPointIdT = Aws::String>
-  RestoreFromRecoveryPointRequest& WithRecoveryPointId(RecoveryPointIdT&& value) {
-    SetRecoveryPointId(std::forward<RecoveryPointIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the workgroup used to restore data.</p>
    */
   inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
@@ -102,18 +83,37 @@ class RestoreFromRecoveryPointRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event
+   * integrations when restoring. Otherwise, integrations will not be maintained
+   * after the restore operation. Integrations are only maintained when restored to
+   * the same serverless namespace.</p> <p>Default: true</p>
+   */
+  inline bool GetMaintainIntegration() const { return m_maintainIntegration; }
+  inline bool MaintainIntegrationHasBeenSet() const { return m_maintainIntegrationHasBeenSet; }
+  inline void SetMaintainIntegration(bool value) {
+    m_maintainIntegrationHasBeenSet = true;
+    m_maintainIntegration = value;
+  }
+  inline RestoreFromRecoveryPointRequest& WithMaintainIntegration(bool value) {
+    SetMaintainIntegration(value);
+    return *this;
+  }
+  ///@}
  private:
-  bool m_maintainIntegration{false};
+  Aws::String m_recoveryPointId;
 
   Aws::String m_namespaceName;
 
-  Aws::String m_recoveryPointId;
-
   Aws::String m_workgroupName;
-  bool m_maintainIntegrationHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
+
+  bool m_maintainIntegration{false};
   bool m_recoveryPointIdHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
   bool m_workgroupNameHasBeenSet = false;
+  bool m_maintainIntegrationHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -112,6 +112,8 @@
 #include <aws/elasticmapreduce/model/GetSessionResult.h>
 #include <aws/elasticmapreduce/model/GetStudioSessionMappingRequest.h>
 #include <aws/elasticmapreduce/model/GetStudioSessionMappingResult.h>
+#include <aws/elasticmapreduce/model/GetSystemTablesConfigurationRequest.h>
+#include <aws/elasticmapreduce/model/GetSystemTablesConfigurationResult.h>
 #include <aws/elasticmapreduce/model/HadoopJarStepConfig.h>
 #include <aws/elasticmapreduce/model/HadoopStepConfig.h>
 #include <aws/elasticmapreduce/model/IdcUserAssignment.h>
@@ -236,6 +238,8 @@
 #include <aws/elasticmapreduce/model/PutBlockPublicAccessConfigurationResult.h>
 #include <aws/elasticmapreduce/model/PutManagedScalingPolicyRequest.h>
 #include <aws/elasticmapreduce/model/PutManagedScalingPolicyResult.h>
+#include <aws/elasticmapreduce/model/PutSystemTablesConfigurationRequest.h>
+#include <aws/elasticmapreduce/model/PutSystemTablesConfigurationResult.h>
 #include <aws/elasticmapreduce/model/ReconfigurationType.h>
 #include <aws/elasticmapreduce/model/ReleaseLabelFilter.h>
 #include <aws/elasticmapreduce/model/RemoveAutoScalingPolicyRequest.h>
@@ -302,6 +306,15 @@
 #include <aws/elasticmapreduce/model/StudioSummary.h>
 #include <aws/elasticmapreduce/model/SupportedInstanceType.h>
 #include <aws/elasticmapreduce/model/SupportedProductConfig.h>
+#include <aws/elasticmapreduce/model/SystemTable.h>
+#include <aws/elasticmapreduce/model/SystemTableStatus.h>
+#include <aws/elasticmapreduce/model/SystemTableType.h>
+#include <aws/elasticmapreduce/model/SystemTablesConfiguration.h>
+#include <aws/elasticmapreduce/model/SystemTablesConfigurationSummary.h>
+#include <aws/elasticmapreduce/model/SystemTablesEncryptionConfiguration.h>
+#include <aws/elasticmapreduce/model/SystemTablesMode.h>
+#include <aws/elasticmapreduce/model/SystemTablesPlatform.h>
+#include <aws/elasticmapreduce/model/SystemTablesSelection.h>
 #include <aws/elasticmapreduce/model/Tag.h>
 #include <aws/elasticmapreduce/model/TerminateJobFlowsRequest.h>
 #include <aws/elasticmapreduce/model/TerminateSessionRequest.h>

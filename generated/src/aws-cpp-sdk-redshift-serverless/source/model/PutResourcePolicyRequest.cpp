@@ -15,12 +15,12 @@ using namespace Aws::Utils;
 Aws::String PutResourcePolicyRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_policyHasBeenSet) {
-    payload.WithString("policy", m_policy);
-  }
-
   if (m_resourceArnHasBeenSet) {
     payload.WithString("resourceArn", m_resourceArn);
+  }
+
+  if (m_policyHasBeenSet) {
+    payload.WithString("policy", m_policy);
   }
 
   return payload.View().WriteReadable();

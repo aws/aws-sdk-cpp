@@ -227,6 +227,42 @@ class WorkspaceRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The identifier of the agentic persona configuration to apply when you create
+   * the WorkSpace. If you omit this field, the service creates the WorkSpace without
+   * a persona configuration.</p> <p>The persona configuration must be in your
+   * account, and your account must have its agentic models set up. The models in the
+   * persona configuration must be allowed for your account, and its connectors must
+   * be activated.</p> <p>The bundle must meet all of these requirements:</p> <ul>
+   * <li> <p>It runs Windows Server 2025.</p> </li> <li> <p>It uses the DCV (formerly
+   * WSP) protocol.</p> </li> <li> <p>It isn't a Bring Your Own License or Bring Your
+   * Own Protocol bundle.</p> </li> <li> <p>It doesn't use the Value, Standard, or
+   * Performance compute type.</p> </li> </ul> <p>If the persona configuration isn't
+   * found or your account can't use it, the request is listed in
+   * <code>FailedRequests</code> with the error code
+   * <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An
+   * unsupported bundle is also listed in <code>FailedRequests</code>, and the
+   * WorkSpace isn't created.</p> <p>A WorkSpace that you create with a persona
+   * configuration has the <code>AGENTIC</code> category. If you delete the persona
+   * configuration before the WorkSpace is provisioned, the WorkSpace goes to the
+   * <code>ERROR</code> state with the error code
+   * <code>AgenticConfiguration.PersonaNotFound</code>.</p>
+   */
+  inline const Aws::String& GetAgenticPersonaConfigurationId() const { return m_agenticPersonaConfigurationId; }
+  inline bool AgenticPersonaConfigurationIdHasBeenSet() const { return m_agenticPersonaConfigurationIdHasBeenSet; }
+  template <typename AgenticPersonaConfigurationIdT = Aws::String>
+  void SetAgenticPersonaConfigurationId(AgenticPersonaConfigurationIdT&& value) {
+    m_agenticPersonaConfigurationIdHasBeenSet = true;
+    m_agenticPersonaConfigurationId = std::forward<AgenticPersonaConfigurationIdT>(value);
+  }
+  template <typename AgenticPersonaConfigurationIdT = Aws::String>
+  WorkspaceRequest& WithAgenticPersonaConfigurationId(AgenticPersonaConfigurationIdT&& value) {
+    SetAgenticPersonaConfigurationId(std::forward<AgenticPersonaConfigurationIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_directoryId;
 
@@ -247,6 +283,8 @@ class WorkspaceRequest {
   Aws::String m_workspaceName;
 
   Aws::String m_ipv6Address;
+
+  Aws::String m_agenticPersonaConfigurationId;
   bool m_directoryIdHasBeenSet = false;
   bool m_userNameHasBeenSet = false;
   bool m_bundleIdHasBeenSet = false;
@@ -257,6 +295,7 @@ class WorkspaceRequest {
   bool m_tagsHasBeenSet = false;
   bool m_workspaceNameHasBeenSet = false;
   bool m_ipv6AddressHasBeenSet = false;
+  bool m_agenticPersonaConfigurationIdHasBeenSet = false;
 };
 
 }  // namespace Model

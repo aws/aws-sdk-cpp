@@ -58,6 +58,12 @@ InstanceSecondaryInterfaceAttachment& InstanceSecondaryInterfaceAttachment::oper
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(networkCardIndexNode.GetText()).c_str()).c_str());
       m_networkCardIndexHasBeenSet = true;
     }
+    XmlNode enaQueueCountNode = resultNode.FirstChild("enaQueueCount");
+    if (!enaQueueCountNode.IsNull()) {
+      m_enaQueueCount = StringUtils::ConvertToInt32(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(enaQueueCountNode.GetText()).c_str()).c_str());
+      m_enaQueueCountHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -90,6 +96,10 @@ void InstanceSecondaryInterfaceAttachment::OutputToStream(Aws::OStream& oStream,
   if (m_networkCardIndexHasBeenSet) {
     oStream << location << index << locationValue << ".NetworkCardIndex=" << m_networkCardIndex << "&";
   }
+
+  if (m_enaQueueCountHasBeenSet) {
+    oStream << location << index << locationValue << ".EnaQueueCount=" << m_enaQueueCount << "&";
+  }
 }
 
 void InstanceSecondaryInterfaceAttachment::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -111,6 +121,9 @@ void InstanceSecondaryInterfaceAttachment::OutputToStream(Aws::OStream& oStream,
   }
   if (m_networkCardIndexHasBeenSet) {
     oStream << location << ".NetworkCardIndex=" << m_networkCardIndex << "&";
+  }
+  if (m_enaQueueCountHasBeenSet) {
+    oStream << location << ".EnaQueueCount=" << m_enaQueueCount << "&";
   }
 }
 

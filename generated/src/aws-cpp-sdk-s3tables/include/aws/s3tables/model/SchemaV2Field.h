@@ -21,10 +21,9 @@ namespace S3Tables {
 namespace Model {
 
 /**
- * <p>Contains details about a schema field in the V2 format. This field format
- * supports nested and complex data types such as <code>struct</code>,
- * <code>list</code>, and <code>map</code>, in addition to primitive
- * types.</p><p><h3>See Also:</h3>   <a
+ * <p>Contains details about a schema field. This field format supports nested and
+ * complex data types such as <code>struct</code>, <code>list</code>, and
+ * <code>map</code>, in addition to primitive types.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/SchemaV2Field">AWS
  * API Reference</a></p>
  */

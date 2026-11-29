@@ -36,6 +36,42 @@ class CreateWorkgroupRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The name of the created workgroup.</p>
+   */
+  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
+  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
+  template <typename WorkgroupNameT = Aws::String>
+  void SetWorkgroupName(WorkgroupNameT&& value) {
+    m_workgroupNameHasBeenSet = true;
+    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  }
+  template <typename WorkgroupNameT = Aws::String>
+  CreateWorkgroupRequest& WithWorkgroupName(WorkgroupNameT&& value) {
+    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The name of the namespace to associate with the workgroup.</p>
+   */
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
+  }
+  template <typename NamespaceNameT = Aws::String>
+  CreateWorkgroupRequest& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The base data warehouse capacity of the workgroup in Redshift Processing
    * Units (RPUs).</p>
    */
@@ -53,9 +89,28 @@ class CreateWorkgroupRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The value that specifies whether to turn on enhanced virtual private cloud
+   * (VPC) routing, which forces Amazon Redshift Serverless to route traffic through
+   * your VPC instead of over the internet.</p>
+   */
+  inline bool GetEnhancedVpcRouting() const { return m_enhancedVpcRouting; }
+  inline bool EnhancedVpcRoutingHasBeenSet() const { return m_enhancedVpcRoutingHasBeenSet; }
+  inline void SetEnhancedVpcRouting(bool value) {
+    m_enhancedVpcRoutingHasBeenSet = true;
+    m_enhancedVpcRouting = value;
+  }
+  inline CreateWorkgroupRequest& WithEnhancedVpcRouting(bool value) {
+    SetEnhancedVpcRouting(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>An array of parameters to set for advanced control over a database. The
    * options are <code>auto_mv</code>, <code>datestyle</code>,
    * <code>enable_case_sensitive_identifier</code>,
+   * <code>enable_large_strings_opt_in</code>,
    * <code>enable_user_activity_logging</code>, <code>query_group</code>,
    * <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>,
    * and either <code>wlm_json_configuration</code> or query monitoring metrics that
@@ -85,148 +140,6 @@ class CreateWorkgroupRequest : public RedshiftServerlessRequest {
   CreateWorkgroupRequest& AddConfigParameters(ConfigParametersT&& value) {
     m_configParametersHasBeenSet = true;
     m_configParameters.emplace_back(std::forward<ConfigParametersT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The value that specifies whether to turn on enhanced virtual private cloud
-   * (VPC) routing, which forces Amazon Redshift Serverless to route traffic through
-   * your VPC instead of over the internet.</p>
-   */
-  inline bool GetEnhancedVpcRouting() const { return m_enhancedVpcRouting; }
-  inline bool EnhancedVpcRoutingHasBeenSet() const { return m_enhancedVpcRoutingHasBeenSet; }
-  inline void SetEnhancedVpcRouting(bool value) {
-    m_enhancedVpcRoutingHasBeenSet = true;
-    m_enhancedVpcRouting = value;
-  }
-  inline CreateWorkgroupRequest& WithEnhancedVpcRouting(bool value) {
-    SetEnhancedVpcRouting(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>If <code>true</code>, allocates additional compute resources for running
-   * automatic optimization operations.</p> <p>Default: false</p>
-   */
-  inline bool GetExtraComputeForAutomaticOptimization() const { return m_extraComputeForAutomaticOptimization; }
-  inline bool ExtraComputeForAutomaticOptimizationHasBeenSet() const { return m_extraComputeForAutomaticOptimizationHasBeenSet; }
-  inline void SetExtraComputeForAutomaticOptimization(bool value) {
-    m_extraComputeForAutomaticOptimizationHasBeenSet = true;
-    m_extraComputeForAutomaticOptimization = value;
-  }
-  inline CreateWorkgroupRequest& WithExtraComputeForAutomaticOptimization(bool value) {
-    SetExtraComputeForAutomaticOptimization(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The IP address type that the workgroup supports. Possible values are
-   * <code>ipv4</code> and <code>dualstack</code>.</p>
-   */
-  inline const Aws::String& GetIpAddressType() const { return m_ipAddressType; }
-  inline bool IpAddressTypeHasBeenSet() const { return m_ipAddressTypeHasBeenSet; }
-  template <typename IpAddressTypeT = Aws::String>
-  void SetIpAddressType(IpAddressTypeT&& value) {
-    m_ipAddressTypeHasBeenSet = true;
-    m_ipAddressType = std::forward<IpAddressTypeT>(value);
-  }
-  template <typename IpAddressTypeT = Aws::String>
-  CreateWorkgroupRequest& WithIpAddressType(IpAddressTypeT&& value) {
-    SetIpAddressType(std::forward<IpAddressTypeT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve
-   * queries. The max capacity is specified in RPUs.</p>
-   */
-  inline int GetMaxCapacity() const { return m_maxCapacity; }
-  inline bool MaxCapacityHasBeenSet() const { return m_maxCapacityHasBeenSet; }
-  inline void SetMaxCapacity(int value) {
-    m_maxCapacityHasBeenSet = true;
-    m_maxCapacity = value;
-  }
-  inline CreateWorkgroupRequest& WithMaxCapacity(int value) {
-    SetMaxCapacity(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the namespace to associate with the workgroup.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
-  }
-  template <typename NamespaceNameT = Aws::String>
-  CreateWorkgroupRequest& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The custom port to use when connecting to a workgroup. Valid port ranges are
-   * 5431-5455 and 8191-8215. The default is 5439.</p>
-   */
-  inline int GetPort() const { return m_port; }
-  inline bool PortHasBeenSet() const { return m_portHasBeenSet; }
-  inline void SetPort(int value) {
-    m_portHasBeenSet = true;
-    m_port = value;
-  }
-  inline CreateWorkgroupRequest& WithPort(int value) {
-    SetPort(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>An object that represents the price performance target settings for the
-   * workgroup.</p>
-   */
-  inline const PerformanceTarget& GetPricePerformanceTarget() const { return m_pricePerformanceTarget; }
-  inline bool PricePerformanceTargetHasBeenSet() const { return m_pricePerformanceTargetHasBeenSet; }
-  template <typename PricePerformanceTargetT = PerformanceTarget>
-  void SetPricePerformanceTarget(PricePerformanceTargetT&& value) {
-    m_pricePerformanceTargetHasBeenSet = true;
-    m_pricePerformanceTarget = std::forward<PricePerformanceTargetT>(value);
-  }
-  template <typename PricePerformanceTargetT = PerformanceTarget>
-  CreateWorkgroupRequest& WithPricePerformanceTarget(PricePerformanceTargetT&& value) {
-    SetPricePerformanceTarget(std::forward<PricePerformanceTargetT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>A value that specifies whether the workgroup can be accessed from a public
-   * network.</p>
-   */
-  inline bool GetPubliclyAccessible() const { return m_publiclyAccessible; }
-  inline bool PubliclyAccessibleHasBeenSet() const { return m_publiclyAccessibleHasBeenSet; }
-  inline void SetPubliclyAccessible(bool value) {
-    m_publiclyAccessibleHasBeenSet = true;
-    m_publiclyAccessible = value;
-  }
-  inline CreateWorkgroupRequest& WithPubliclyAccessible(bool value) {
-    SetPubliclyAccessible(value);
     return *this;
   }
   ///@}
@@ -281,6 +194,23 @@ class CreateWorkgroupRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>A value that specifies whether the workgroup can be accessed from a public
+   * network.</p>
+   */
+  inline bool GetPubliclyAccessible() const { return m_publiclyAccessible; }
+  inline bool PubliclyAccessibleHasBeenSet() const { return m_publiclyAccessibleHasBeenSet; }
+  inline void SetPubliclyAccessible(bool value) {
+    m_publiclyAccessibleHasBeenSet = true;
+    m_publiclyAccessible = value;
+  }
+  inline CreateWorkgroupRequest& WithPubliclyAccessible(bool value) {
+    SetPubliclyAccessible(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A array of tag instances.</p>
    */
   inline const Aws::Vector<Tag>& GetTags() const { return m_tags; }
@@ -299,6 +229,78 @@ class CreateWorkgroupRequest : public RedshiftServerlessRequest {
   CreateWorkgroupRequest& AddTags(TagsT&& value) {
     m_tagsHasBeenSet = true;
     m_tags.emplace_back(std::forward<TagsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The custom port to use when connecting to a workgroup. Valid port ranges are
+   * 5431-5455 and 8191-8215. The default is 5439.</p>
+   */
+  inline int GetPort() const { return m_port; }
+  inline bool PortHasBeenSet() const { return m_portHasBeenSet; }
+  inline void SetPort(int value) {
+    m_portHasBeenSet = true;
+    m_port = value;
+  }
+  inline CreateWorkgroupRequest& WithPort(int value) {
+    SetPort(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve
+   * queries. The max capacity is specified in RPUs.</p>
+   */
+  inline int GetMaxCapacity() const { return m_maxCapacity; }
+  inline bool MaxCapacityHasBeenSet() const { return m_maxCapacityHasBeenSet; }
+  inline void SetMaxCapacity(int value) {
+    m_maxCapacityHasBeenSet = true;
+    m_maxCapacity = value;
+  }
+  inline CreateWorkgroupRequest& WithMaxCapacity(int value) {
+    SetMaxCapacity(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>An object that represents the price performance target settings for the
+   * workgroup.</p>
+   */
+  inline const PerformanceTarget& GetPricePerformanceTarget() const { return m_pricePerformanceTarget; }
+  inline bool PricePerformanceTargetHasBeenSet() const { return m_pricePerformanceTargetHasBeenSet; }
+  template <typename PricePerformanceTargetT = PerformanceTarget>
+  void SetPricePerformanceTarget(PricePerformanceTargetT&& value) {
+    m_pricePerformanceTargetHasBeenSet = true;
+    m_pricePerformanceTarget = std::forward<PricePerformanceTargetT>(value);
+  }
+  template <typename PricePerformanceTargetT = PerformanceTarget>
+  CreateWorkgroupRequest& WithPricePerformanceTarget(PricePerformanceTargetT&& value) {
+    SetPricePerformanceTarget(std::forward<PricePerformanceTargetT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The IP address type that the workgroup supports. Possible values are
+   * <code>ipv4</code> and <code>dualstack</code>.</p>
+   */
+  inline const Aws::String& GetIpAddressType() const { return m_ipAddressType; }
+  inline bool IpAddressTypeHasBeenSet() const { return m_ipAddressTypeHasBeenSet; }
+  template <typename IpAddressTypeT = Aws::String>
+  void SetIpAddressType(IpAddressTypeT&& value) {
+    m_ipAddressTypeHasBeenSet = true;
+    m_ipAddressType = std::forward<IpAddressTypeT>(value);
+  }
+  template <typename IpAddressTypeT = Aws::String>
+  CreateWorkgroupRequest& WithIpAddressType(IpAddressTypeT&& value) {
+    SetIpAddressType(std::forward<IpAddressTypeT>(value));
     return *this;
   }
   ///@}
@@ -325,66 +327,65 @@ class CreateWorkgroupRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The name of the created workgroup.</p>
+   * <p>If <code>true</code>, allocates additional compute resources for running
+   * automatic optimization operations.</p> <p>Default: false</p>
    */
-  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
-  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
-  template <typename WorkgroupNameT = Aws::String>
-  void SetWorkgroupName(WorkgroupNameT&& value) {
-    m_workgroupNameHasBeenSet = true;
-    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  inline bool GetExtraComputeForAutomaticOptimization() const { return m_extraComputeForAutomaticOptimization; }
+  inline bool ExtraComputeForAutomaticOptimizationHasBeenSet() const { return m_extraComputeForAutomaticOptimizationHasBeenSet; }
+  inline void SetExtraComputeForAutomaticOptimization(bool value) {
+    m_extraComputeForAutomaticOptimizationHasBeenSet = true;
+    m_extraComputeForAutomaticOptimization = value;
   }
-  template <typename WorkgroupNameT = Aws::String>
-  CreateWorkgroupRequest& WithWorkgroupName(WorkgroupNameT&& value) {
-    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+  inline CreateWorkgroupRequest& WithExtraComputeForAutomaticOptimization(bool value) {
+    SetExtraComputeForAutomaticOptimization(value);
     return *this;
   }
   ///@}
  private:
-  int m_baseCapacity{0};
-
-  Aws::Vector<ConfigParameter> m_configParameters;
-
-  bool m_enhancedVpcRouting{false};
-
-  bool m_extraComputeForAutomaticOptimization{false};
-
-  Aws::String m_ipAddressType;
-
-  int m_maxCapacity{0};
+  Aws::String m_workgroupName;
 
   Aws::String m_namespaceName;
 
-  int m_port{0};
+  int m_baseCapacity{0};
 
-  PerformanceTarget m_pricePerformanceTarget;
+  bool m_enhancedVpcRouting{false};
 
-  bool m_publiclyAccessible{false};
+  Aws::Vector<ConfigParameter> m_configParameters;
 
   Aws::Vector<Aws::String> m_securityGroupIds;
 
   Aws::Vector<Aws::String> m_subnetIds;
 
+  bool m_publiclyAccessible{false};
+
   Aws::Vector<Tag> m_tags;
+
+  int m_port{0};
+
+  int m_maxCapacity{0};
+
+  PerformanceTarget m_pricePerformanceTarget;
+
+  Aws::String m_ipAddressType;
 
   Aws::String m_trackName;
 
-  Aws::String m_workgroupName;
-  bool m_baseCapacityHasBeenSet = false;
-  bool m_configParametersHasBeenSet = false;
-  bool m_enhancedVpcRoutingHasBeenSet = false;
-  bool m_extraComputeForAutomaticOptimizationHasBeenSet = false;
-  bool m_ipAddressTypeHasBeenSet = false;
-  bool m_maxCapacityHasBeenSet = false;
+  bool m_extraComputeForAutomaticOptimization{false};
+  bool m_workgroupNameHasBeenSet = false;
   bool m_namespaceNameHasBeenSet = false;
-  bool m_portHasBeenSet = false;
-  bool m_pricePerformanceTargetHasBeenSet = false;
-  bool m_publiclyAccessibleHasBeenSet = false;
+  bool m_baseCapacityHasBeenSet = false;
+  bool m_enhancedVpcRoutingHasBeenSet = false;
+  bool m_configParametersHasBeenSet = false;
   bool m_securityGroupIdsHasBeenSet = false;
   bool m_subnetIdsHasBeenSet = false;
+  bool m_publiclyAccessibleHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_portHasBeenSet = false;
+  bool m_maxCapacityHasBeenSet = false;
+  bool m_pricePerformanceTargetHasBeenSet = false;
+  bool m_ipAddressTypeHasBeenSet = false;
   bool m_trackNameHasBeenSet = false;
-  bool m_workgroupNameHasBeenSet = false;
+  bool m_extraComputeForAutomaticOptimizationHasBeenSet = false;
 };
 
 }  // namespace Model

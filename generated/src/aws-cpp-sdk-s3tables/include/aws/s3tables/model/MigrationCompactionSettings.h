@@ -53,7 +53,8 @@ class MigrationCompactionSettings {
   ///@{
   /**
    * <p>The compaction strategy. The only valid value is <code>binpack</code>, which
-   * is the default.</p>
+   * is the default. The request fails if you specify <code>auto</code>,
+   * <code>sort</code>, or <code>z-order</code>.</p>
    */
   inline IcebergCompactionStrategy GetStrategy() const { return m_strategy; }
   inline bool StrategyHasBeenSet() const { return m_strategyHasBeenSet; }

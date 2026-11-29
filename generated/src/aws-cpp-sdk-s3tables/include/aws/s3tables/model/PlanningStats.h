@@ -50,10 +50,10 @@ class PlanningStats {
   ///@{
   /**
    * <p>The number of source objects in the migration. For a start, these are the
-   * data files in the Amazon Web Services Glue table's partitions, or under the
+   * source objects in the Amazon Web Services Glue table's partitions, or under the
    * table's location if the table isn't partitioned. For a sync, these are all the
-   * data files of the table after the sync, including files that earlier migrations
-   * migrated.</p>
+   * source objects of the table after the sync, including objects that earlier
+   * migrations migrated.</p>
    */
   inline long long GetObjectsPlanned() const { return m_objectsPlanned; }
   inline bool ObjectsPlannedHasBeenSet() const { return m_objectsPlannedHasBeenSet; }

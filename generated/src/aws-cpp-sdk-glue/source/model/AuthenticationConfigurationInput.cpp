@@ -34,6 +34,10 @@ AuthenticationConfigurationInput& AuthenticationConfigurationInput::operator=(Js
     m_kmsKeyArn = jsonValue.GetString("KmsKeyArn");
     m_kmsKeyArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("CredentialBrokerProperties")) {
+    m_credentialBrokerProperties = jsonValue.GetObject("CredentialBrokerProperties");
+    m_credentialBrokerPropertiesHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("BasicAuthenticationCredentials")) {
     m_basicAuthenticationCredentials = jsonValue.GetObject("BasicAuthenticationCredentials");
     m_basicAuthenticationCredentialsHasBeenSet = true;
@@ -66,6 +70,10 @@ JsonValue AuthenticationConfigurationInput::Jsonize() const {
 
   if (m_kmsKeyArnHasBeenSet) {
     payload.WithString("KmsKeyArn", m_kmsKeyArn);
+  }
+
+  if (m_credentialBrokerPropertiesHasBeenSet) {
+    payload.WithObject("CredentialBrokerProperties", m_credentialBrokerProperties.Jsonize());
   }
 
   if (m_basicAuthenticationCredentialsHasBeenSet) {

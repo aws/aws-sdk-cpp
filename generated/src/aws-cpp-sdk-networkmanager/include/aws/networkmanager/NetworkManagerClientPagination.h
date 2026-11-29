@@ -21,6 +21,7 @@
 #include <aws/networkmanager/model/GetNetworkRoutesPaginationTraits.h>
 #include <aws/networkmanager/model/GetNetworkTelemetryPaginationTraits.h>
 #include <aws/networkmanager/model/GetSitesPaginationTraits.h>
+#include <aws/networkmanager/model/GetSseConnectRoutesPaginationTraits.h>
 #include <aws/networkmanager/model/GetTransitGatewayConnectPeerAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/GetTransitGatewayRegistrationsPaginationTraits.h>
 #include <aws/networkmanager/model/ListAttachmentNatConfigurationsPaginationTraits.h>
@@ -36,6 +37,9 @@
 #include <aws/networkmanager/model/ListCoreNetworkRoutingInformationPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworksPaginationTraits.h>
 #include <aws/networkmanager/model/ListPeeringsPaginationTraits.h>
+#include <aws/networkmanager/model/ListSSERegionsPaginationTraits.h>
+#include <aws/networkmanager/model/ListSseConnectTransitGatewayAttachmentsPaginationTraits.h>
+#include <aws/networkmanager/model/ListSseConnectsPaginationTraits.h>
 
 namespace Aws {
 namespace NetworkManager {
@@ -80,6 +84,9 @@ using GetNetworkTelemetryPaginator =
                                       Pagination::GetNetworkTelemetryPaginationTraits<NetworkManagerClient>>;
 using GetSitesPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::GetSitesRequest,
                                                             Pagination::GetSitesPaginationTraits<NetworkManagerClient>>;
+using GetSseConnectRoutesPaginator =
+    Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::GetSseConnectRoutesRequest,
+                                      Pagination::GetSseConnectRoutesPaginationTraits<NetworkManagerClient>>;
 using GetTransitGatewayConnectPeerAssociationsPaginator =
     Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::GetTransitGatewayConnectPeerAssociationsRequest,
                                       Pagination::GetTransitGatewayConnectPeerAssociationsPaginationTraits<NetworkManagerClient>>;
@@ -118,6 +125,13 @@ using ListCoreNetworksPaginator = Aws::Utils::Pagination::Paginator<NetworkManag
                                                                     Pagination::ListCoreNetworksPaginationTraits<NetworkManagerClient>>;
 using ListPeeringsPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListPeeringsRequest,
                                                                 Pagination::ListPeeringsPaginationTraits<NetworkManagerClient>>;
+using ListSseConnectsPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListSseConnectsRequest,
+                                                                   Pagination::ListSseConnectsPaginationTraits<NetworkManagerClient>>;
+using ListSseConnectTransitGatewayAttachmentsPaginator =
+    Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListSseConnectTransitGatewayAttachmentsRequest,
+                                      Pagination::ListSseConnectTransitGatewayAttachmentsPaginationTraits<NetworkManagerClient>>;
+using ListSSERegionsPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListSSERegionsRequest,
+                                                                  Pagination::ListSSERegionsPaginationTraits<NetworkManagerClient>>;
 
 }  // namespace NetworkManager
 }  // namespace Aws

@@ -18,6 +18,7 @@ namespace NotificationTargetTypeMapper {
 static const int sns_HASH = HashingUtils::HashString("sns");
 static const int slack_HASH = HashingUtils::HashString("slack");
 static const int pagerduty_HASH = HashingUtils::HashString("pagerduty");
+static const int investigation_HASH = HashingUtils::HashString("investigation");
 
 NotificationTargetType GetNotificationTargetTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ NotificationTargetType GetNotificationTargetTypeForName(const Aws::String& name)
     return NotificationTargetType::slack;
   } else if (hashCode == pagerduty_HASH) {
     return NotificationTargetType::pagerduty;
+  } else if (hashCode == investigation_HASH) {
+    return NotificationTargetType::investigation;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForNotificationTargetType(NotificationTargetType enumValue) {
       return "slack";
     case NotificationTargetType::pagerduty:
       return "pagerduty";
+    case NotificationTargetType::investigation:
+      return "investigation";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

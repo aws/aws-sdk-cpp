@@ -32,24 +32,6 @@ class ListReservationsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The maximum number of items to return for this call. The call also returns a
-   * token that you can specify in a subsequent call to get the next set of
-   * results.</p>
-   */
-  inline int GetMaxResults() const { return m_maxResults; }
-  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
-  inline void SetMaxResults(int value) {
-    m_maxResultsHasBeenSet = true;
-    m_maxResults = value;
-  }
-  inline ListReservationsRequest& WithMaxResults(int value) {
-    SetMaxResults(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The token for the next set of items to return. (You received this token from
    * a previous call.)</p>
    */
@@ -66,12 +48,30 @@ class ListReservationsRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
- private:
-  int m_maxResults{0};
 
+  ///@{
+  /**
+   * <p>The maximum number of items to return for this call. The call also returns a
+   * token that you can specify in a subsequent call to get the next set of
+   * results.</p>
+   */
+  inline int GetMaxResults() const { return m_maxResults; }
+  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
+  inline void SetMaxResults(int value) {
+    m_maxResultsHasBeenSet = true;
+    m_maxResults = value;
+  }
+  inline ListReservationsRequest& WithMaxResults(int value) {
+    SetMaxResults(value);
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_nextToken;
-  bool m_maxResultsHasBeenSet = false;
+
+  int m_maxResults{0};
   bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Backup {
 namespace Model {
-enum class VaultType { NOT_SET, BACKUP_VAULT, LOGICALLY_AIR_GAPPED_BACKUP_VAULT, RESTORE_ACCESS_BACKUP_VAULT };
+enum class VaultType { NOT_SET, BACKUP_VAULT, LOGICALLY_AIR_GAPPED_BACKUP_VAULT, RESTORE_ACCESS_BACKUP_VAULT, LOCAL_BACKUP_VAULT };
 
 namespace VaultTypeMapper {
 AWS_BACKUP_API VaultType GetVaultTypeForName(const Aws::String& name);

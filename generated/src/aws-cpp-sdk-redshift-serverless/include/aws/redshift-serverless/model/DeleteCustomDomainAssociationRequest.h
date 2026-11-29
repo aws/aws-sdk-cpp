@@ -32,24 +32,6 @@ class DeleteCustomDomainAssociationRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
-   */
-  inline const Aws::String& GetCustomDomainName() const { return m_customDomainName; }
-  inline bool CustomDomainNameHasBeenSet() const { return m_customDomainNameHasBeenSet; }
-  template <typename CustomDomainNameT = Aws::String>
-  void SetCustomDomainName(CustomDomainNameT&& value) {
-    m_customDomainNameHasBeenSet = true;
-    m_customDomainName = std::forward<CustomDomainNameT>(value);
-  }
-  template <typename CustomDomainNameT = Aws::String>
-  DeleteCustomDomainAssociationRequest& WithCustomDomainName(CustomDomainNameT&& value) {
-    SetCustomDomainName(std::forward<CustomDomainNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the workgroup associated with the database.</p>
    */
   inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
@@ -65,12 +47,30 @@ class DeleteCustomDomainAssociationRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_customDomainName;
 
+  ///@{
+  /**
+   * <p>The custom domain name associated with the workgroup.</p>
+   */
+  inline const Aws::String& GetCustomDomainName() const { return m_customDomainName; }
+  inline bool CustomDomainNameHasBeenSet() const { return m_customDomainNameHasBeenSet; }
+  template <typename CustomDomainNameT = Aws::String>
+  void SetCustomDomainName(CustomDomainNameT&& value) {
+    m_customDomainNameHasBeenSet = true;
+    m_customDomainName = std::forward<CustomDomainNameT>(value);
+  }
+  template <typename CustomDomainNameT = Aws::String>
+  DeleteCustomDomainAssociationRequest& WithCustomDomainName(CustomDomainNameT&& value) {
+    SetCustomDomainName(std::forward<CustomDomainNameT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_workgroupName;
-  bool m_customDomainNameHasBeenSet = false;
+
+  Aws::String m_customDomainName;
   bool m_workgroupNameHasBeenSet = false;
+  bool m_customDomainNameHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -74,7 +74,7 @@ protected:
 };
 
 Aws::UniquePtrSafeDeleted<Aws::Vector<ACMEndpointProviderEndpointTestCase>> ACMEndpointProviderTests::TEST_CASES;
-const size_t ACMEndpointProviderTests::TEST_CASES_SZ = 51;
+const size_t ACMEndpointProviderTests::TEST_CASES_SZ = 61;
 
 Aws::Vector<ACMEndpointProviderEndpointTestCase> ACMEndpointProviderTests::getTestCase() {
 
@@ -525,6 +525,96 @@ Aws::Vector<ACMEndpointProviderEndpointTestCase> ACMEndpointProviderTests::getTe
     {EpParam("UseFIPS", true), EpParam("ServiceType", "ACM-ACME"), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
     {{/*No endpoint expected*/}, /*error*/"FIPS endpoints are not available for ACME operations"} // expect
+  },
+  /*TEST CASE 51*/
+  {"ACM-INVENTORY standard endpoint for us-east-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 52*/
+  {"ACM-INVENTORY standard endpoint for us-west-2", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-west-2"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory.us-west-2.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 53*/
+  {"ACM-INVENTORY with DualStack enabled for us-east-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", true)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 54*/
+  {"ACM-INVENTORY FIPS endpoint for us-east-1", // documentation
+    {EpParam("UseFIPS", true), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory-fips.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 55*/
+  {"ACM-INVENTORY FIPS with DualStack enabled for us-east-1", // documentation
+    {EpParam("UseFIPS", true), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", true)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory-fips.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 56*/
+  {"ACM-INVENTORY custom endpoint", // documentation
+    {EpParam("UseFIPS", false), EpParam("Endpoint", "https://custom.example.com"), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://custom.example.com",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 57*/
+  {"ACM-INVENTORY standard endpoint for us-gov-west-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory.us-gov-west-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 58*/
+  {"ACM-INVENTORY standard endpoint for cn-north-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory.cn-north-1.api.amazonwebservices.com.cn",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 59*/
+  {"ACM-INVENTORY FIPS endpoint for us-gov-west-1", // documentation
+    {EpParam("UseFIPS", true), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory-fips.us-gov-west-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 60*/
+  {"ACM-INVENTORY standard endpoint for us-iso-east-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-iso-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-inventory.us-iso-east-1.api.aws.ic.gov",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
   }
   };
   return test_cases;

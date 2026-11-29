@@ -17,6 +17,9 @@ Aws::String PutIntelligenceConfigurationRequest::SerializePayload() const {
 
   // Calculate map size
   size_t mapSize = 0;
+  if (m_intelligenceEnabledHasBeenSet) {
+    mapSize++;
+  }
   if (m_kmsKeyArnHasBeenSet) {
     mapSize++;
   }
@@ -26,8 +29,19 @@ Aws::String PutIntelligenceConfigurationRequest::SerializePayload() const {
   if (m_clientTokenHasBeenSet) {
     mapSize++;
   }
+  if (m_notificationTargetsHasBeenSet) {
+    mapSize++;
+  }
+  if (m_autoInvestigationsHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
+
+  if (m_intelligenceEnabledHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("intelligenceEnabled"));
+    encoder.WriteBool(m_intelligenceEnabled);
+  }
 
   if (m_kmsKeyArnHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("kmsKeyArn"));
@@ -42,6 +56,22 @@ Aws::String PutIntelligenceConfigurationRequest::SerializePayload() const {
   if (m_clientTokenHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("clientToken"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_clientToken.c_str()));
+  }
+
+  if (m_notificationTargetsHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("notificationTargets"));
+    encoder.WriteArrayStart(m_notificationTargets.size());
+    for (const auto& item_0 : m_notificationTargets) {
+      item_0.CborEncode(encoder);
+    }
+  }
+
+  if (m_autoInvestigationsHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("autoInvestigations"));
+    encoder.WriteArrayStart(m_autoInvestigations.size());
+    for (const auto& item_0 : m_autoInvestigations) {
+      item_0.CborEncode(encoder);
+    }
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

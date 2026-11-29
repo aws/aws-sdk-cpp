@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Backup {
 namespace Model {
-enum class LifecycleDeleteAfterEvent { NOT_SET, DELETE_AFTER_COPY };
+enum class LifecycleDeleteAfterEvent { NOT_SET, DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP };
 
 namespace LifecycleDeleteAfterEventMapper {
 AWS_BACKUP_API LifecycleDeleteAfterEvent GetLifecycleDeleteAfterEventForName(const Aws::String& name);

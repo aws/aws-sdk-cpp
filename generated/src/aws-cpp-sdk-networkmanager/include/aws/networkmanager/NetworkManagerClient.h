@@ -610,6 +610,110 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic
+   * from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN
+   * network through a third-party Security Service Edge (SSE) provider for
+   * inspection, policy enforcement, and internet egress.</p> <p>You can create one
+   * SSE connect for each SSE provider in your account. The SSE provider must be
+   * available in each Amazon Web Services Region that you specify. To find these
+   * Regions, use <a>ListSSERegions</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSseConnectOutcome CreateSseConnect(const Model::CreateSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSseConnect that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateSseConnectRequestT = Model::CreateSseConnectRequest>
+  Model::CreateSseConnectOutcomeCallable CreateSseConnectCallable(const CreateSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSseConnect that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateSseConnectRequestT = Model::CreateSseConnectRequest>
+  void CreateSseConnectAsync(const CreateSseConnectRequestT& request, const CreateSseConnectResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateSseConnect, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an attachment between an SSE connect and a Cloud WAN core network. A
+   * core network uses a single attachment to an SSE connect for all Regions, so you
+   * don't specify an edge location. The SSE connect must be in the
+   * <code>AVAILABLE</code> state.</p> <p>The attachment propagates default routes
+   * (<code>0.0.0.0/0</code> and <code>::/0</code>) toward your core network. To send
+   * traffic to the SSE provider, place the attachment in a network function group
+   * and use a <code>send-to</code> segment action in your core network
+   * policy.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSseConnectAttachmentOutcome CreateSseConnectAttachment(
+      const Model::CreateSseConnectAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSseConnectAttachment that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateSseConnectAttachmentRequestT = Model::CreateSseConnectAttachmentRequest>
+  Model::CreateSseConnectAttachmentOutcomeCallable CreateSseConnectAttachmentCallable(
+      const CreateSseConnectAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateSseConnectAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSseConnectAttachment that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateSseConnectAttachmentRequestT = Model::CreateSseConnectAttachmentRequest>
+  void CreateSseConnectAttachmentAsync(const CreateSseConnectAttachmentRequestT& request,
+                                       const CreateSseConnectAttachmentResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateSseConnectAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an attachment between an SSE connect and a transit gateway. The
+   * attachment is in the Region of the transit gateway, which doesn't need to be one
+   * of the Regions of the SSE connect. The SSE connect must be in the
+   * <code>AVAILABLE</code> state.</p> <p>If another account owns the transit
+   * gateway, the attachment is in the <code>PENDING_ATTACHMENT_ACCEPTANCE</code>
+   * state until the transit gateway owner accepts it. You can't change the transit
+   * gateway of an attachment.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSseConnectTransitGatewayAttachmentOutcome CreateSseConnectTransitGatewayAttachment(
+      const Model::CreateSseConnectTransitGatewayAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSseConnectTransitGatewayAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateSseConnectTransitGatewayAttachmentRequestT = Model::CreateSseConnectTransitGatewayAttachmentRequest>
+  Model::CreateSseConnectTransitGatewayAttachmentOutcomeCallable CreateSseConnectTransitGatewayAttachmentCallable(
+      const CreateSseConnectTransitGatewayAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateSseConnectTransitGatewayAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSseConnectTransitGatewayAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateSseConnectTransitGatewayAttachmentRequestT = Model::CreateSseConnectTransitGatewayAttachmentRequest>
+  void CreateSseConnectTransitGatewayAttachmentAsync(
+      const CreateSseConnectTransitGatewayAttachmentRequestT& request,
+      const CreateSseConnectTransitGatewayAttachmentResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateSseConnectTransitGatewayAttachment, request, handler, context);
+  }
+
+  /**
    * <p>Creates a transit gateway peering connection.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateTransitGatewayPeering">AWS
    * API Reference</a></p>
@@ -1049,6 +1153,66 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void DeleteSiteAsync(const DeleteSiteRequestT& request, const DeleteSiteResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::DeleteSite, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an SSE connect. You must delete all attachments of the SSE connect
+   * before you delete it. Deleting an SSE connect doesn't cancel your subscription
+   * with the SSE provider.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSseConnectOutcome DeleteSseConnect(const Model::DeleteSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSseConnect that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteSseConnectRequestT = Model::DeleteSseConnectRequest>
+  Model::DeleteSseConnectOutcomeCallable DeleteSseConnectCallable(const DeleteSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DeleteSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSseConnect that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteSseConnectRequestT = Model::DeleteSseConnectRequest>
+  void DeleteSseConnectAsync(const DeleteSseConnectRequestT& request, const DeleteSseConnectResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DeleteSseConnect, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an SSE connect transit gateway attachment. Before you delete the
+   * attachment, update the transit gateway route tables that direct traffic to
+   * it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSseConnectTransitGatewayAttachmentOutcome DeleteSseConnectTransitGatewayAttachment(
+      const Model::DeleteSseConnectTransitGatewayAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSseConnectTransitGatewayAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteSseConnectTransitGatewayAttachmentRequestT = Model::DeleteSseConnectTransitGatewayAttachmentRequest>
+  Model::DeleteSseConnectTransitGatewayAttachmentOutcomeCallable DeleteSseConnectTransitGatewayAttachmentCallable(
+      const DeleteSseConnectTransitGatewayAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DeleteSseConnectTransitGatewayAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSseConnectTransitGatewayAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteSseConnectTransitGatewayAttachmentRequestT = Model::DeleteSseConnectTransitGatewayAttachmentRequest>
+  void DeleteSseConnectTransitGatewayAttachmentAsync(
+      const DeleteSseConnectTransitGatewayAttachmentRequestT& request,
+      const DeleteSseConnectTransitGatewayAttachmentResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DeleteSseConnectTransitGatewayAttachment, request, handler, context);
   }
 
   /**
@@ -1983,6 +2147,120 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Returns information about an SSE connect, including its state, link status,
+   * Regions, and peer health.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectOutcome GetSseConnect(const Model::GetSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnect that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetSseConnectRequestT = Model::GetSseConnectRequest>
+  Model::GetSseConnectOutcomeCallable GetSseConnectCallable(const GetSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnect that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetSseConnectRequestT = Model::GetSseConnectRequest>
+  void GetSseConnectAsync(const GetSseConnectRequestT& request, const GetSseConnectResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnect, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about an attachment between an SSE connect and a Cloud
+   * WAN core network.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectAttachmentOutcome GetSseConnectAttachment(const Model::GetSseConnectAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnectAttachment that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetSseConnectAttachmentRequestT = Model::GetSseConnectAttachmentRequest>
+  Model::GetSseConnectAttachmentOutcomeCallable GetSseConnectAttachmentCallable(const GetSseConnectAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnectAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnectAttachment that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetSseConnectAttachmentRequestT = Model::GetSseConnectAttachmentRequest>
+  void GetSseConnectAttachmentAsync(const GetSseConnectAttachmentRequestT& request,
+                                    const GetSseConnectAttachmentResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnectAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the routes of an SSE connect in a Region. You can filter the routes by
+   * destination CIDR block or by route destination. Results are paginated. Use the
+   * <code>NextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectRoutesOutcome GetSseConnectRoutes(const Model::GetSseConnectRoutesRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnectRoutes that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetSseConnectRoutesRequestT = Model::GetSseConnectRoutesRequest>
+  Model::GetSseConnectRoutesOutcomeCallable GetSseConnectRoutesCallable(const GetSseConnectRoutesRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnectRoutes, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnectRoutes that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetSseConnectRoutesRequestT = Model::GetSseConnectRoutesRequest>
+  void GetSseConnectRoutesAsync(const GetSseConnectRoutesRequestT& request, const GetSseConnectRoutesResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnectRoutes, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about an SSE connect transit gateway attachment,
+   * including the ID of the underlying transit gateway attachment.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectTransitGatewayAttachmentOutcome GetSseConnectTransitGatewayAttachment(
+      const Model::GetSseConnectTransitGatewayAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnectTransitGatewayAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename GetSseConnectTransitGatewayAttachmentRequestT = Model::GetSseConnectTransitGatewayAttachmentRequest>
+  Model::GetSseConnectTransitGatewayAttachmentOutcomeCallable GetSseConnectTransitGatewayAttachmentCallable(
+      const GetSseConnectTransitGatewayAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnectTransitGatewayAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnectTransitGatewayAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename GetSseConnectTransitGatewayAttachmentRequestT = Model::GetSseConnectTransitGatewayAttachmentRequest>
+  void GetSseConnectTransitGatewayAttachmentAsync(const GetSseConnectTransitGatewayAttachmentRequestT& request,
+                                                  const GetSseConnectTransitGatewayAttachmentResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnectTransitGatewayAttachment, request, handler, context);
+  }
+
+  /**
    * <p>Gets information about one or more of your transit gateway Connect peer
    * associations in a global network.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetTransitGatewayConnectPeerAssociations">AWS
@@ -2527,6 +2805,94 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                          const ListPeeringsRequestT& request = {}) const {
     return SubmitAsync(&NetworkManagerClient::ListPeerings, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the Regions where an SSE provider is available. You can specify these
+   * Regions when you create or update an SSE connect. Results are paginated. Use the
+   * <code>NextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSSERegionsOutcome ListSSERegions(const Model::ListSSERegionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListSSERegions that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListSSERegionsRequestT = Model::ListSSERegionsRequest>
+  Model::ListSSERegionsOutcomeCallable ListSSERegionsCallable(const ListSSERegionsRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListSSERegions, request);
+  }
+
+  /**
+   * An Async wrapper for ListSSERegions that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListSSERegionsRequestT = Model::ListSSERegionsRequest>
+  void ListSSERegionsAsync(const ListSSERegionsRequestT& request, const ListSSERegionsResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListSSERegions, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the SSE connect transit gateway attachments in your account. You can
+   * return only the attachments of a specific SSE connect. Results are paginated.
+   * Use the <code>NextToken</code> parameter to retrieve additional
+   * results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSseConnectTransitGatewayAttachmentsOutcome ListSseConnectTransitGatewayAttachments(
+      const Model::ListSseConnectTransitGatewayAttachmentsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListSseConnectTransitGatewayAttachments that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename ListSseConnectTransitGatewayAttachmentsRequestT = Model::ListSseConnectTransitGatewayAttachmentsRequest>
+  Model::ListSseConnectTransitGatewayAttachmentsOutcomeCallable ListSseConnectTransitGatewayAttachmentsCallable(
+      const ListSseConnectTransitGatewayAttachmentsRequestT& request = {}) const {
+    return SubmitCallable(&NetworkManagerClient::ListSseConnectTransitGatewayAttachments, request);
+  }
+
+  /**
+   * An Async wrapper for ListSseConnectTransitGatewayAttachments that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename ListSseConnectTransitGatewayAttachmentsRequestT = Model::ListSseConnectTransitGatewayAttachmentsRequest>
+  void ListSseConnectTransitGatewayAttachmentsAsync(const ListSseConnectTransitGatewayAttachmentsResponseReceivedHandler& handler,
+                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                    const ListSseConnectTransitGatewayAttachmentsRequestT& request = {}) const {
+    return SubmitAsync(&NetworkManagerClient::ListSseConnectTransitGatewayAttachments, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the SSE connects in your account. Results are paginated. Use the
+   * <code>NextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSseConnectsOutcome ListSseConnects(const Model::ListSseConnectsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListSseConnects that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListSseConnectsRequestT = Model::ListSseConnectsRequest>
+  Model::ListSseConnectsOutcomeCallable ListSseConnectsCallable(const ListSseConnectsRequestT& request = {}) const {
+    return SubmitCallable(&NetworkManagerClient::ListSseConnects, request);
+  }
+
+  /**
+   * An Async wrapper for ListSseConnects that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListSseConnectsRequestT = Model::ListSseConnectsRequest>
+  void ListSseConnectsAsync(const ListSseConnectsResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                            const ListSseConnectsRequestT& request = {}) const {
+    return SubmitAsync(&NetworkManagerClient::ListSseConnects, request, handler, context);
   }
 
   /**
@@ -3154,6 +3520,37 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void UpdateSiteAsync(const UpdateSiteRequestT& request, const UpdateSiteResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::UpdateSite, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the description or the Regions of an SSE connect. Specify at least
+   * one of <code>Description</code> or <code>SseRegions</code>. You can't change the
+   * SSE provider. The SSE connect must be in the <code>AVAILABLE</code> state.</p>
+   * <p>You can't remove a Region while a core network is attached to the SSE connect
+   * in that Region. Update the core network attachment first.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateSseConnectOutcome UpdateSseConnect(const Model::UpdateSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateSseConnect that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateSseConnectRequestT = Model::UpdateSseConnectRequest>
+  Model::UpdateSseConnectOutcomeCallable UpdateSseConnectCallable(const UpdateSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::UpdateSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateSseConnect that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateSseConnectRequestT = Model::UpdateSseConnectRequest>
+  void UpdateSseConnectAsync(const UpdateSseConnectRequestT& request, const UpdateSseConnectResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::UpdateSseConnect, request, handler, context);
   }
 
   /**

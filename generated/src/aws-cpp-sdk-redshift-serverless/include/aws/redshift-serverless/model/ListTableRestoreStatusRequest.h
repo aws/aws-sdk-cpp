@@ -32,6 +32,27 @@ class ListTableRestoreStatusRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>If your initial <code>ListTableRestoreStatus</code> operation returns a
+   * nextToken, you can include the returned <code>nextToken</code> in following
+   * <code>ListTableRestoreStatus</code> operations. This will return results on the
+   * next page.</p>
+   */
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
+  }
+  template <typename NextTokenT = Aws::String>
+  ListTableRestoreStatusRequest& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>An optional parameter that specifies the maximum number of results to return.
    * You can use nextToken to display the next page of results.</p>
    */
@@ -68,27 +89,6 @@ class ListTableRestoreStatusRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>If your initial <code>ListTableRestoreStatus</code> operation returns a
-   * nextToken, you can include the returned <code>nextToken</code> in following
-   * <code>ListTableRestoreStatus</code> operations. This will return results on the
-   * next page.</p>
-   */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
-  }
-  template <typename NextTokenT = Aws::String>
-  ListTableRestoreStatusRequest& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The workgroup from which to list all of the statuses of
    * <code>RestoreTableFromSnapshot</code> operations.</p>
    */
@@ -106,16 +106,16 @@ class ListTableRestoreStatusRequest : public RedshiftServerlessRequest {
   }
   ///@}
  private:
+  Aws::String m_nextToken;
+
   int m_maxResults{0};
 
   Aws::String m_namespaceName;
 
-  Aws::String m_nextToken;
-
   Aws::String m_workgroupName;
+  bool m_nextTokenHasBeenSet = false;
   bool m_maxResultsHasBeenSet = false;
   bool m_namespaceNameHasBeenSet = false;
-  bool m_nextTokenHasBeenSet = false;
   bool m_workgroupNameHasBeenSet = false;
 };
 

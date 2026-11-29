@@ -22,16 +22,16 @@ ListNamespacesResult::ListNamespacesResult(const Aws::AmazonWebServiceResult<Jso
 ListNamespacesResult& ListNamespacesResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
+  if (jsonValue.ValueExists("nextToken")) {
+    m_nextToken = jsonValue.GetString("nextToken");
+    m_nextTokenHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("namespaces")) {
     Aws::Utils::Array<JsonView> namespacesJsonList = jsonValue.GetArray("namespaces");
     for (unsigned namespacesIndex = 0; namespacesIndex < namespacesJsonList.GetLength(); ++namespacesIndex) {
       m_namespaces.push_back(namespacesJsonList[namespacesIndex].AsObject());
     }
     m_namespacesHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("nextToken")) {
-    m_nextToken = jsonValue.GetString("nextToken");
-    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

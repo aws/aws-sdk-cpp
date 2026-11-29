@@ -20,6 +20,9 @@
 #include <aws/redshift/model/AcceptReservedNodeExchangeRequest.h>
 #include <aws/redshift/model/AcceptReservedNodeExchangeResult.h>
 #include <aws/redshift/model/AccountAttribute.h>
+#include <aws/redshift/model/AccountIdentityConfiguration.h>
+#include <aws/redshift/model/AccountIdentityFederation.h>
+#include <aws/redshift/model/AccountSystemRolesFederation.h>
 #include <aws/redshift/model/AccountWithRestoreAccess.h>
 #include <aws/redshift/model/ActionType.h>
 #include <aws/redshift/model/AddPartnerRequest.h>
@@ -305,6 +308,9 @@
 #include <aws/redshift/model/HsmConfiguration.h>
 #include <aws/redshift/model/HsmStatus.h>
 #include <aws/redshift/model/IPRange.h>
+#include <aws/redshift/model/IdentityConfiguration.h>
+#include <aws/redshift/model/IdentityFederationSetting.h>
+#include <aws/redshift/model/IdentityFederationValue.h>
 #include <aws/redshift/model/ImpactRankingType.h>
 #include <aws/redshift/model/InboundIntegration.h>
 #include <aws/redshift/model/Integration.h>
@@ -320,6 +326,8 @@
 #include <aws/redshift/model/LoggingPublishStatus.h>
 #include <aws/redshift/model/MaintenanceTrack.h>
 #include <aws/redshift/model/Mode.h>
+#include <aws/redshift/model/ModifyAccountAttributesRequest.h>
+#include <aws/redshift/model/ModifyAccountAttributesResult.h>
 #include <aws/redshift/model/ModifyAquaConfigurationRequest.h>
 #include <aws/redshift/model/ModifyAquaConfigurationResult.h>
 #include <aws/redshift/model/ModifyAuthenticationProfileRequest.h>
@@ -453,6 +461,7 @@
 #include <aws/redshift/model/Subnet.h>
 #include <aws/redshift/model/SupportedOperation.h>
 #include <aws/redshift/model/SupportedPlatform.h>
+#include <aws/redshift/model/SystemRolesFederationSetting.h>
 #include <aws/redshift/model/TableRestoreStatus.h>
 #include <aws/redshift/model/TableRestoreStatusType.h>
 #include <aws/redshift/model/Tag.h>

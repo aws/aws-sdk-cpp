@@ -1,0 +1,58 @@
+﻿/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#include <aws/acm/model/InventoryTierStatus.h>
+#include <aws/core/Globals.h>
+#include <aws/core/utils/EnumParseOverflowContainer.h>
+#include <aws/core/utils/HashingUtils.h>
+
+using namespace Aws::Utils;
+
+namespace Aws {
+namespace ACM {
+namespace Model {
+namespace InventoryTierStatusMapper {
+
+static const int PENDING_HASH = HashingUtils::HashString("PENDING");
+static const int ACTIVE_HASH = HashingUtils::HashString("ACTIVE");
+
+InventoryTierStatus GetInventoryTierStatusForName(const Aws::String& name) {
+  int hashCode = HashingUtils::HashString(name.c_str());
+  if (hashCode == PENDING_HASH) {
+    return InventoryTierStatus::PENDING;
+  } else if (hashCode == ACTIVE_HASH) {
+    return InventoryTierStatus::ACTIVE;
+  }
+  EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
+  if (overflowContainer) {
+    overflowContainer->StoreOverflow(hashCode, name);
+    return static_cast<InventoryTierStatus>(hashCode);
+  }
+
+  return InventoryTierStatus::NOT_SET;
+}
+
+Aws::String GetNameForInventoryTierStatus(InventoryTierStatus enumValue) {
+  switch (enumValue) {
+    case InventoryTierStatus::NOT_SET:
+      return {};
+    case InventoryTierStatus::PENDING:
+      return "PENDING";
+    case InventoryTierStatus::ACTIVE:
+      return "ACTIVE";
+    default:
+      EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
+      if (overflowContainer) {
+        return overflowContainer->RetrieveOverflow(static_cast<int>(enumValue));
+      }
+
+      return {};
+  }
+}
+
+}  // namespace InventoryTierStatusMapper
+}  // namespace Model
+}  // namespace ACM
+}  // namespace Aws

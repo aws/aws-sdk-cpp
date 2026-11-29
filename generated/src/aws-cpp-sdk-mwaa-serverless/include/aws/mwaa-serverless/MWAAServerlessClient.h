@@ -156,13 +156,10 @@ class AWS_MWAASERVERLESS_API MWAAServerlessClient : public Aws::Client::AWSJsonC
   }
 
   /**
-   * <p>Deletes a workflow and all its versions. This operation permanently removes
-   * the workflow and cannot be undone. Amazon Managed Workflows for Apache Airflow
-   * Serverless ensures that all associated resources are properly cleaned up,
-   * including stopping any running executions, removing scheduled triggers, and
-   * cleaning up execution history. The deletion process respects the multi-tenant
-   * isolation boundaries and ensures that no residual data or configurations remain
-   * that could affect other customers or workflows.</p><p><h3>See Also:</h3>   <a
+   * <p>Deletes a workflow. By default, this operation deletes the workflow and all
+   * of its versions. To delete only a specific version, provide the
+   * <code>WorkflowVersion</code> parameter. This operation is permanent and can't be
+   * undone.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/DeleteWorkflow">AWS
    * API Reference</a></p>
    */

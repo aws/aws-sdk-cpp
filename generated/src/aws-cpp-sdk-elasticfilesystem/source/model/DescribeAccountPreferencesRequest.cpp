@@ -3,7 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
+#include <aws/core/http/URI.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/elasticfilesystem/model/DescribeAccountPreferencesRequest.h>
 
 #include <utility>
@@ -11,17 +13,21 @@
 using namespace Aws::EFS::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
+using namespace Aws::Http;
 
-Aws::String DescribeAccountPreferencesRequest::SerializePayload() const {
-  JsonValue payload;
+Aws::String DescribeAccountPreferencesRequest::SerializePayload() const { return {}; }
 
+void DescribeAccountPreferencesRequest::AddQueryStringParameters(URI& uri) const {
+  Aws::StringStream ss;
   if (m_nextTokenHasBeenSet) {
-    payload.WithString("NextToken", m_nextToken);
+    ss << m_nextToken;
+    uri.AddQueryStringParameter("NextToken", ss.str());
+    ss.str("");
   }
 
   if (m_maxResultsHasBeenSet) {
-    payload.WithInteger("MaxResults", m_maxResults);
+    ss << m_maxResults;
+    uri.AddQueryStringParameter("MaxResults", ss.str());
+    ss.str("");
   }
-
-  return payload.View().WriteReadable();
 }

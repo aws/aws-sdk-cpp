@@ -150,6 +150,10 @@ Aws::String ModifyClusterRequest::SerializePayload() const {
     ss << "ExtraComputeForAutomaticOptimization=" << std::boolalpha << m_extraComputeForAutomaticOptimization << "&";
   }
 
+  if (m_identityConfigurationHasBeenSet) {
+    m_identityConfiguration.OutputToStream(ss, "IdentityConfiguration");
+  }
+
   ss << "Version=2012-12-01";
   return ss.str();
 }

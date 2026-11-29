@@ -26,6 +26,7 @@
 #include <aws/ec2/model/AcceptTransitGatewayClientVpnAttachmentRequest.h>
 #include <aws/ec2/model/AcceptTransitGatewayMulticastDomainAssociationsRequest.h>
 #include <aws/ec2/model/AcceptTransitGatewayPeeringAttachmentRequest.h>
+#include <aws/ec2/model/AcceptTransitGatewaySseConnectAttachmentRequest.h>
 #include <aws/ec2/model/AcceptTransitGatewayVpcAttachmentRequest.h>
 #include <aws/ec2/model/AcceptVpcEndpointConnectionsRequest.h>
 #include <aws/ec2/model/AcceptVpcPeeringConnectionRequest.h>
@@ -118,7 +119,6 @@
 #include <aws/ec2/model/CreateIpamExternalResourceVerificationTokenRequest.h>
 #include <aws/ec2/model/CreateIpamInternetRegistryAssociationRequest.h>
 #include <aws/ec2/model/CreateIpamPolicyRequest.h>
-#include <aws/ec2/model/CreateIpamPoolRequest.h>
 #include <aws/ec2/model/CreateIpamRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
@@ -309,6 +309,13 @@ AcceptTransitGatewayPeeringAttachmentOutcome EC2Client::AcceptTransitGatewayPeer
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AcceptTransitGatewayPeeringAttachmentOutcome(result.GetResultWithOwnership())
                             : AcceptTransitGatewayPeeringAttachmentOutcome(std::move(result.GetError()));
+}
+
+AcceptTransitGatewaySseConnectAttachmentOutcome EC2Client::AcceptTransitGatewaySseConnectAttachment(
+    const AcceptTransitGatewaySseConnectAttachmentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AcceptTransitGatewaySseConnectAttachmentOutcome(result.GetResultWithOwnership())
+                            : AcceptTransitGatewaySseConnectAttachmentOutcome(std::move(result.GetError()));
 }
 
 AcceptTransitGatewayVpcAttachmentOutcome EC2Client::AcceptTransitGatewayVpcAttachment(
@@ -896,9 +903,4 @@ CreateIpamPolicyOutcome EC2Client::CreateIpamPolicy(const CreateIpamPolicyReques
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateIpamPolicyOutcome(result.GetResultWithOwnership())
                             : CreateIpamPolicyOutcome(std::move(result.GetError()));
-}
-
-CreateIpamPoolOutcome EC2Client::CreateIpamPool(const CreateIpamPoolRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? CreateIpamPoolOutcome(result.GetResultWithOwnership()) : CreateIpamPoolOutcome(std::move(result.GetError()));
 }

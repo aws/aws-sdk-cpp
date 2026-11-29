@@ -8,6 +8,8 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/glue/Glue_EXPORTS.h>
 #include <aws/glue/model/AssetsExport.h>
+#include <aws/glue/model/DataQualityExport.h>
+#include <aws/glue/model/LineageExport.h>
 #include <aws/glue/model/S3TablesConfiguration.h>
 
 #include <utility>
@@ -71,6 +73,40 @@ class PutDataCatalogExportConfigurationResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The export setting for lineage events.</p>
+   */
+  inline const LineageExport& GetLineage() const { return m_lineage; }
+  template <typename LineageT = LineageExport>
+  void SetLineage(LineageT&& value) {
+    m_lineageHasBeenSet = true;
+    m_lineage = std::forward<LineageT>(value);
+  }
+  template <typename LineageT = LineageExport>
+  PutDataCatalogExportConfigurationResult& WithLineage(LineageT&& value) {
+    SetLineage(std::forward<LineageT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The export setting for data quality results.</p>
+   */
+  inline const DataQualityExport& GetDataQuality() const { return m_dataQuality; }
+  template <typename DataQualityT = DataQualityExport>
+  void SetDataQuality(DataQualityT&& value) {
+    m_dataQualityHasBeenSet = true;
+    m_dataQuality = std::forward<DataQualityT>(value);
+  }
+  template <typename DataQualityT = DataQualityExport>
+  PutDataCatalogExportConfigurationResult& WithDataQuality(DataQualityT&& value) {
+    SetDataQuality(std::forward<DataQualityT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -91,10 +127,16 @@ class PutDataCatalogExportConfigurationResult {
 
   AssetsExport m_assets;
 
+  LineageExport m_lineage;
+
+  DataQualityExport m_dataQuality;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_s3TablesConfigurationHasBeenSet = false;
   bool m_assetsHasBeenSet = false;
+  bool m_lineageHasBeenSet = false;
+  bool m_dataQualityHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

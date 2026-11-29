@@ -108,6 +108,24 @@ class SecondaryInterfaceAttachment {
 
   ///@{
   /**
+   * <p>The number of ENA queues for the secondary interface. This value is returned
+   * only for secondary interfaces in <code>virtual-edge</code> secondary
+   * networks.</p>
+   */
+  inline int GetEnaQueueCount() const { return m_enaQueueCount; }
+  inline bool EnaQueueCountHasBeenSet() const { return m_enaQueueCountHasBeenSet; }
+  inline void SetEnaQueueCount(int value) {
+    m_enaQueueCountHasBeenSet = true;
+    m_enaQueueCount = value;
+  }
+  inline SecondaryInterfaceAttachment& WithEnaQueueCount(int value) {
+    SetEnaQueueCount(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ID of the instance to which the secondary interface is attached.</p>
    */
   inline const Aws::String& GetInstanceId() const { return m_instanceId; }
@@ -182,6 +200,8 @@ class SecondaryInterfaceAttachment {
 
   int m_deviceIndex{0};
 
+  int m_enaQueueCount{0};
+
   Aws::String m_instanceId;
 
   Aws::String m_instanceOwnerId;
@@ -193,6 +213,7 @@ class SecondaryInterfaceAttachment {
   bool m_attachTimeHasBeenSet = false;
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_deviceIndexHasBeenSet = false;
+  bool m_enaQueueCountHasBeenSet = false;
   bool m_instanceIdHasBeenSet = false;
   bool m_instanceOwnerIdHasBeenSet = false;
   bool m_networkCardIndexHasBeenSet = false;

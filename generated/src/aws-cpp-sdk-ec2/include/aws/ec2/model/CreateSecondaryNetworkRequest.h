@@ -10,6 +10,7 @@
 #include <aws/ec2/EC2Request.h>
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/SecondaryNetworkType.h>
+#include <aws/ec2/model/SecondaryNetworkVlanMode.h>
 #include <aws/ec2/model/TagSpecification.h>
 
 #include <utility>
@@ -78,8 +79,10 @@ class CreateSecondaryNetworkRequest : public EC2Request {
 
   ///@{
   /**
-   * <p>The IPv4 CIDR block for the secondary network. The CIDR block size must be
-   * between /12 and /28.</p>
+   * <p>The IPv4 CIDR block for the secondary network. The allowed size for the CIDR
+   * block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP
+   * addresses). Required for <code>rdma</code> secondary networks, and not supported
+   * for <code>virtual-edge</code> secondary networks.</p>
    */
   inline const Aws::String& GetIpv4CidrBlock() const { return m_ipv4CidrBlock; }
   inline bool Ipv4CidrBlockHasBeenSet() const { return m_ipv4CidrBlockHasBeenSet; }
@@ -97,7 +100,8 @@ class CreateSecondaryNetworkRequest : public EC2Request {
 
   ///@{
   /**
-   * <p>The type of secondary network.</p>
+   * <p>The type of secondary network. To create a virtual edge network, specify
+   * <code>virtual-edge</code>.</p>
    */
   inline SecondaryNetworkType GetNetworkType() const { return m_networkType; }
   inline bool NetworkTypeHasBeenSet() const { return m_networkTypeHasBeenSet; }
@@ -107,6 +111,24 @@ class CreateSecondaryNetworkRequest : public EC2Request {
   }
   inline CreateSecondaryNetworkRequest& WithNetworkType(SecondaryNetworkType value) {
     SetNetworkType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The VLAN mode of the secondary network. Required for
+   * <code>virtual-edge</code> secondary networks, and not supported for
+   * <code>rdma</code> secondary networks.</p>
+   */
+  inline SecondaryNetworkVlanMode GetVlanMode() const { return m_vlanMode; }
+  inline bool VlanModeHasBeenSet() const { return m_vlanModeHasBeenSet; }
+  inline void SetVlanMode(SecondaryNetworkVlanMode value) {
+    m_vlanModeHasBeenSet = true;
+    m_vlanMode = value;
+  }
+  inline CreateSecondaryNetworkRequest& WithVlanMode(SecondaryNetworkVlanMode value) {
+    SetVlanMode(value);
     return *this;
   }
   ///@}
@@ -134,6 +156,69 @@ class CreateSecondaryNetworkRequest : public EC2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Availability Zone or Local Zone where you run the secondary network. You
+   * must specify either <code>AvailabilityZone</code> or
+   * <code>AvailabilityZoneId</code>, but not both. Supported only for
+   * <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline const Aws::String& GetAvailabilityZone() const { return m_availabilityZone; }
+  inline bool AvailabilityZoneHasBeenSet() const { return m_availabilityZoneHasBeenSet; }
+  template <typename AvailabilityZoneT = Aws::String>
+  void SetAvailabilityZone(AvailabilityZoneT&& value) {
+    m_availabilityZoneHasBeenSet = true;
+    m_availabilityZone = std::forward<AvailabilityZoneT>(value);
+  }
+  template <typename AvailabilityZoneT = Aws::String>
+  CreateSecondaryNetworkRequest& WithAvailabilityZone(AvailabilityZoneT&& value) {
+    SetAvailabilityZone(std::forward<AvailabilityZoneT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the Availability Zone or Local Zone where you run the secondary
+   * network. You must specify either <code>AvailabilityZone</code> or
+   * <code>AvailabilityZoneId</code>, but not both. This option is preferred over
+   * <code>AvailabilityZone</code> because it provides a consistent identifier across
+   * Amazon Web Services accounts. Supported only for <code>virtual-edge</code>
+   * secondary networks.</p>
+   */
+  inline const Aws::String& GetAvailabilityZoneId() const { return m_availabilityZoneId; }
+  inline bool AvailabilityZoneIdHasBeenSet() const { return m_availabilityZoneIdHasBeenSet; }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  void SetAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    m_availabilityZoneIdHasBeenSet = true;
+    m_availabilityZoneId = std::forward<AvailabilityZoneIdT>(value);
+  }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  CreateSecondaryNetworkRequest& WithAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    SetAvailabilityZoneId(std::forward<AvailabilityZoneIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The default native VLAN ID for the secondary network. Secondary subnets that
+   * you create in the secondary network use this VLAN. Valid values are from 1 to
+   * 4094. The default is 1. Supported only for <code>virtual-edge</code> secondary
+   * networks.</p>
+   */
+  inline int GetDefaultNativeVlan() const { return m_defaultNativeVlan; }
+  inline bool DefaultNativeVlanHasBeenSet() const { return m_defaultNativeVlanHasBeenSet; }
+  inline void SetDefaultNativeVlan(int value) {
+    m_defaultNativeVlanHasBeenSet = true;
+    m_defaultNativeVlan = value;
+  }
+  inline CreateSecondaryNetworkRequest& WithDefaultNativeVlan(int value) {
+    SetDefaultNativeVlan(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
@@ -143,12 +228,24 @@ class CreateSecondaryNetworkRequest : public EC2Request {
 
   SecondaryNetworkType m_networkType{SecondaryNetworkType::NOT_SET};
 
+  SecondaryNetworkVlanMode m_vlanMode{SecondaryNetworkVlanMode::NOT_SET};
+
   Aws::Vector<TagSpecification> m_tagSpecifications;
+
+  Aws::String m_availabilityZone;
+
+  Aws::String m_availabilityZoneId;
+
+  int m_defaultNativeVlan{0};
   bool m_clientTokenHasBeenSet = true;
   bool m_dryRunHasBeenSet = false;
   bool m_ipv4CidrBlockHasBeenSet = false;
   bool m_networkTypeHasBeenSet = false;
+  bool m_vlanModeHasBeenSet = false;
   bool m_tagSpecificationsHasBeenSet = false;
+  bool m_availabilityZoneHasBeenSet = false;
+  bool m_availabilityZoneIdHasBeenSet = false;
+  bool m_defaultNativeVlanHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -28,5 +28,9 @@ Aws::String PutBackupVaultNotificationsRequest::SerializePayload() const {
     payload.WithArray("BackupVaultEvents", std::move(backupVaultEventsJsonList));
   }
 
+  if (m_reportsInS3HasBeenSet) {
+    payload.WithObject("ReportsInS3", m_reportsInS3.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

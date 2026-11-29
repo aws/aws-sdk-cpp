@@ -98,6 +98,14 @@ GetWorkflowResult& GetWorkflowResult::operator=(const Aws::AmazonWebServiceResul
     m_workflowDefinition = jsonValue.GetString("WorkflowDefinition");
     m_workflowDefinitionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("OnBehalfOf")) {
+    m_onBehalfOf = jsonValue.GetObject("OnBehalfOf");
+    m_onBehalfOfHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("IdentityContextStatus")) {
+    m_identityContextStatus = jsonValue.GetObject("IdentityContextStatus");
+    m_identityContextStatusHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

@@ -30,6 +30,14 @@ GlossaryTermItem& GlossaryTermItem::operator=(JsonView jsonValue) {
     m_shortDescription = jsonValue.GetString("ShortDescription");
     m_shortDescriptionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("CreatedAt")) {
+    m_createdAt = jsonValue.GetDouble("CreatedAt");
+    m_createdAtHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UpdatedAt")) {
+    m_updatedAt = jsonValue.GetDouble("UpdatedAt");
+    m_updatedAtHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +54,14 @@ JsonValue GlossaryTermItem::Jsonize() const {
 
   if (m_shortDescriptionHasBeenSet) {
     payload.WithString("ShortDescription", m_shortDescription);
+  }
+
+  if (m_createdAtHasBeenSet) {
+    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
+  }
+
+  if (m_updatedAtHasBeenSet) {
+    payload.WithDouble("UpdatedAt", m_updatedAt.SecondsWithMSPrecision());
   }
 
   return payload;

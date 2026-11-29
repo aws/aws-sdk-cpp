@@ -22,6 +22,7 @@
 #include <aws/networkmanager/model/GetNetworkRoutesPaginationTraits.h>
 #include <aws/networkmanager/model/GetNetworkTelemetryPaginationTraits.h>
 #include <aws/networkmanager/model/GetSitesPaginationTraits.h>
+#include <aws/networkmanager/model/GetSseConnectRoutesPaginationTraits.h>
 #include <aws/networkmanager/model/GetTransitGatewayConnectPeerAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/GetTransitGatewayRegistrationsPaginationTraits.h>
 #include <aws/networkmanager/model/ListAttachmentNatConfigurationsPaginationTraits.h>
@@ -37,6 +38,9 @@
 #include <aws/networkmanager/model/ListCoreNetworkRoutingInformationPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworksPaginationTraits.h>
 #include <aws/networkmanager/model/ListPeeringsPaginationTraits.h>
+#include <aws/networkmanager/model/ListSSERegionsPaginationTraits.h>
+#include <aws/networkmanager/model/ListSseConnectTransitGatewayAttachmentsPaginationTraits.h>
+#include <aws/networkmanager/model/ListSseConnectsPaginationTraits.h>
 
 #include <memory>
 
@@ -221,6 +225,18 @@ class NetworkManagerPaginationBase {
   }
 
   /**
+   * Create a paginator for GetSseConnectRoutes operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::GetSseConnectRoutesRequest,
+                                    Pagination::GetSseConnectRoutesPaginationTraits<DerivedClient>>
+  GetSseConnectRoutesPaginator(const Model::GetSseConnectRoutesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::GetSseConnectRoutesRequest,
+                                             Pagination::GetSseConnectRoutesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
    * Create a paginator for GetTransitGatewayConnectPeerAssociations operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::GetTransitGatewayConnectPeerAssociationsRequest,
@@ -396,6 +412,41 @@ class NetworkManagerPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPeeringsRequest,
                                              Pagination::ListPeeringsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                       request};
+  }
+
+  /**
+   * Create a paginator for ListSseConnects operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSseConnectsRequest,
+                                    Pagination::ListSseConnectsPaginationTraits<DerivedClient>>
+  ListSseConnectsPaginator(const Model::ListSseConnectsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSseConnectsRequest,
+                                             Pagination::ListSseConnectsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                         request};
+  }
+
+  /**
+   * Create a paginator for ListSseConnectTransitGatewayAttachments operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSseConnectTransitGatewayAttachmentsRequest,
+                                    Pagination::ListSseConnectTransitGatewayAttachmentsPaginationTraits<DerivedClient>>
+  ListSseConnectTransitGatewayAttachmentsPaginator(const Model::ListSseConnectTransitGatewayAttachmentsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSseConnectTransitGatewayAttachmentsRequest,
+                                             Pagination::ListSseConnectTransitGatewayAttachmentsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListSSERegions operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSSERegionsRequest, Pagination::ListSSERegionsPaginationTraits<DerivedClient>>
+  ListSSERegionsPaginator(const Model::ListSSERegionsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSSERegionsRequest,
+                                             Pagination::ListSSERegionsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                        request};
   }
 };
 }  // namespace NetworkManager

@@ -33,6 +33,14 @@ PutDataCatalogExportConfigurationResult& PutDataCatalogExportConfigurationResult
     m_assets = jsonValue.GetObject("Assets");
     m_assetsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Lineage")) {
+    m_lineage = jsonValue.GetObject("Lineage");
+    m_lineageHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("DataQuality")) {
+    m_dataQuality = jsonValue.GetObject("DataQuality");
+    m_dataQualityHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

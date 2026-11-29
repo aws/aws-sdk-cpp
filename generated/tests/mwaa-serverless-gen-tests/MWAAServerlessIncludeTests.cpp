@@ -35,6 +35,8 @@
 #include <aws/mwaa-serverless/model/GetWorkflowResult.h>
 #include <aws/mwaa-serverless/model/GetWorkflowRunRequest.h>
 #include <aws/mwaa-serverless/model/GetWorkflowRunResult.h>
+#include <aws/mwaa-serverless/model/IdentityContextStatus.h>
+#include <aws/mwaa-serverless/model/IdentityContextStatusValue.h>
 #include <aws/mwaa-serverless/model/InternalServerException.h>
 #include <aws/mwaa-serverless/model/ListTagsForResourceRequest.h>
 #include <aws/mwaa-serverless/model/ListTagsForResourceResult.h>
@@ -52,6 +54,8 @@
 #include <aws/mwaa-serverless/model/ListWorkflowsResult.h>
 #include <aws/mwaa-serverless/model/LoggingConfiguration.h>
 #include <aws/mwaa-serverless/model/NetworkConfiguration.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfDetails.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfIdentity.h>
 #include <aws/mwaa-serverless/model/ResourceNotFoundException.h>
 #include <aws/mwaa-serverless/model/RunDetailSummary.h>
 #include <aws/mwaa-serverless/model/RunType.h>

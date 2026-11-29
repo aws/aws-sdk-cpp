@@ -15,20 +15,20 @@ using namespace Aws::Utils;
 Aws::String ListUsageLimitsRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_maxResultsHasBeenSet) {
-    payload.WithInteger("maxResults", m_maxResults);
-  }
-
-  if (m_nextTokenHasBeenSet) {
-    payload.WithString("nextToken", m_nextToken);
-  }
-
   if (m_resourceArnHasBeenSet) {
     payload.WithString("resourceArn", m_resourceArn);
   }
 
   if (m_usageTypeHasBeenSet) {
     payload.WithString("usageType", UsageLimitUsageTypeMapper::GetNameForUsageLimitUsageType(m_usageType));
+  }
+
+  if (m_nextTokenHasBeenSet) {
+    payload.WithString("nextToken", m_nextToken);
+  }
+
+  if (m_maxResultsHasBeenSet) {
+    payload.WithInteger("maxResults", m_maxResults);
   }
 
   return payload.View().WriteReadable();

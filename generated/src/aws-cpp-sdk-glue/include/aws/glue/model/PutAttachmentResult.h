@@ -97,6 +97,23 @@ class PutAttachmentResult {
 
   ///@{
   /**
+   * <p>The JSON content of the form that was attached.</p>
+   */
+  inline const Aws::String& GetContent() const { return m_content; }
+  template <typename ContentT = Aws::String>
+  void SetContent(ContentT&& value) {
+    m_contentHasBeenSet = true;
+    m_content = std::forward<ContentT>(value);
+  }
+  template <typename ContentT = Aws::String>
+  PutAttachmentResult& WithContent(ContentT&& value) {
+    SetContent(std::forward<ContentT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The identifier of the form type for this attachment.</p>
    */
   inline const Aws::String& GetFormTypeId() const { return m_formTypeId; }
@@ -137,6 +154,8 @@ class PutAttachmentResult {
 
   Aws::String m_attachmentName;
 
+  Aws::String m_content;
+
   Aws::String m_formTypeId;
 
   Aws::String m_requestId;
@@ -145,6 +164,7 @@ class PutAttachmentResult {
   bool m_iterableFormNameHasBeenSet = false;
   bool m_itemIdHasBeenSet = false;
   bool m_attachmentNameHasBeenSet = false;
+  bool m_contentHasBeenSet = false;
   bool m_formTypeIdHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

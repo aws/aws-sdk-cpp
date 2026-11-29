@@ -79,6 +79,23 @@ class DeleteAttachmentResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The name of the attachment that was deleted.</p>
+   */
+  inline const Aws::String& GetAttachmentName() const { return m_attachmentName; }
+  template <typename AttachmentNameT = Aws::String>
+  void SetAttachmentName(AttachmentNameT&& value) {
+    m_attachmentNameHasBeenSet = true;
+    m_attachmentName = std::forward<AttachmentNameT>(value);
+  }
+  template <typename AttachmentNameT = Aws::String>
+  DeleteAttachmentResult& WithAttachmentName(AttachmentNameT&& value) {
+    SetAttachmentName(std::forward<AttachmentNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -101,11 +118,14 @@ class DeleteAttachmentResult {
 
   Aws::String m_itemId;
 
+  Aws::String m_attachmentName;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_assetIdHasBeenSet = false;
   bool m_iterableFormNameHasBeenSet = false;
   bool m_itemIdHasBeenSet = false;
+  bool m_attachmentNameHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

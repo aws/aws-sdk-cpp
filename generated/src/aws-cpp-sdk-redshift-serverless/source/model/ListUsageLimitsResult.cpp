@@ -22,16 +22,16 @@ ListUsageLimitsResult::ListUsageLimitsResult(const Aws::AmazonWebServiceResult<J
 ListUsageLimitsResult& ListUsageLimitsResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("nextToken")) {
-    m_nextToken = jsonValue.GetString("nextToken");
-    m_nextTokenHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("usageLimits")) {
     Aws::Utils::Array<JsonView> usageLimitsJsonList = jsonValue.GetArray("usageLimits");
     for (unsigned usageLimitsIndex = 0; usageLimitsIndex < usageLimitsJsonList.GetLength(); ++usageLimitsIndex) {
       m_usageLimits.push_back(usageLimitsJsonList[usageLimitsIndex].AsObject());
     }
     m_usageLimitsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("nextToken")) {
+    m_nextToken = jsonValue.GetString("nextToken");
+    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

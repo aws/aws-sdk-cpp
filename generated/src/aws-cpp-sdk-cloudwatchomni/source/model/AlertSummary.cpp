@@ -120,6 +120,36 @@ AlertSummary& AlertSummary::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
                 m_spaceIdHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "sloId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_sloId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_sloId = ss.str();
+                  }
+                }
+                m_sloIdHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "profileId") {
                 auto peekType = decoder->PeekType();
                 if (peekType.has_value()) {
@@ -355,6 +385,36 @@ AlertSummary& AlertSummary::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
               m_spaceIdHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "sloId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_sloId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_sloId = ss.str();
+                }
+              }
+              m_sloIdHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "profileId") {
               auto peekType = decoder->PeekType();
               if (peekType.has_value()) {
@@ -498,6 +558,9 @@ void AlertSummary::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_spaceIdHasBeenSet) {
     mapSize++;
   }
+  if (m_sloIdHasBeenSet) {
+    mapSize++;
+  }
   if (m_profileIdHasBeenSet) {
     mapSize++;
   }
@@ -532,6 +595,11 @@ void AlertSummary::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_spaceIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("spaceId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_spaceId.c_str()));
+  }
+
+  if (m_sloIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("sloId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_sloId.c_str()));
   }
 
   if (m_profileIdHasBeenSet) {

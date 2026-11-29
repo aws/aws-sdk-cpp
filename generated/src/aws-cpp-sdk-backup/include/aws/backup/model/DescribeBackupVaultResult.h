@@ -353,6 +353,25 @@ class DescribeBackupVaultResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup
+   * vault is associated with. This value is returned only for local backup
+   * vaults.</p>
+   */
+  inline const Aws::String& GetApplianceArn() const { return m_applianceArn; }
+  template <typename ApplianceArnT = Aws::String>
+  void SetApplianceArn(ApplianceArnT&& value) {
+    m_applianceArnHasBeenSet = true;
+    m_applianceArn = std::forward<ApplianceArnT>(value);
+  }
+  template <typename ApplianceArnT = Aws::String>
+  DescribeBackupVaultResult& WithApplianceArn(ApplianceArnT&& value) {
+    SetApplianceArn(std::forward<ApplianceArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -403,6 +422,8 @@ class DescribeBackupVaultResult {
 
   EncryptionKeyType m_encryptionKeyType{EncryptionKeyType::NOT_SET};
 
+  Aws::String m_applianceArn;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_backupVaultNameHasBeenSet = false;
@@ -422,6 +443,7 @@ class DescribeBackupVaultResult {
   bool m_mpaSessionArnHasBeenSet = false;
   bool m_latestMpaApprovalTeamUpdateHasBeenSet = false;
   bool m_encryptionKeyTypeHasBeenSet = false;
+  bool m_applianceArnHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

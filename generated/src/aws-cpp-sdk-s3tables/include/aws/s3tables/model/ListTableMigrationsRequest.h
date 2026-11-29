@@ -132,8 +132,9 @@ class ListTableMigrationsRequest : public S3TablesRequest {
 
   ///@{
   /**
-   * <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that
-   * are still planning aren't listed, whichever value you specify.</p>
+   * <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value
+   * you specify, <code>ListTableMigrations</code> lists a migration only after
+   * planning records a result.</p>
    */
   inline bool GetHasValidPlan() const { return m_hasValidPlan; }
   inline bool HasValidPlanHasBeenSet() const { return m_hasValidPlanHasBeenSet; }

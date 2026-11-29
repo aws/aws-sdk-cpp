@@ -15,20 +15,20 @@ using namespace Aws::Utils;
 Aws::String CreateSnapshotCopyConfigurationRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_destinationKmsKeyIdHasBeenSet) {
-    payload.WithString("destinationKmsKeyId", m_destinationKmsKeyId);
+  if (m_namespaceNameHasBeenSet) {
+    payload.WithString("namespaceName", m_namespaceName);
   }
 
   if (m_destinationRegionHasBeenSet) {
     payload.WithString("destinationRegion", m_destinationRegion);
   }
 
-  if (m_namespaceNameHasBeenSet) {
-    payload.WithString("namespaceName", m_namespaceName);
-  }
-
   if (m_snapshotRetentionPeriodHasBeenSet) {
     payload.WithInteger("snapshotRetentionPeriod", m_snapshotRetentionPeriod);
+  }
+
+  if (m_destinationKmsKeyIdHasBeenSet) {
+    payload.WithString("destinationKmsKeyId", m_destinationKmsKeyId);
   }
 
   return payload.View().WriteReadable();

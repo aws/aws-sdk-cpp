@@ -63,6 +63,10 @@ MountTargetDescription& MountTargetDescription::operator=(JsonView jsonValue) {
     m_vpcId = jsonValue.GetString("VpcId");
     m_vpcIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("StatusMessage")) {
+    m_statusMessage = jsonValue.GetString("StatusMessage");
+    m_statusMessageHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -111,6 +115,10 @@ JsonValue MountTargetDescription::Jsonize() const {
 
   if (m_vpcIdHasBeenSet) {
     payload.WithString("VpcId", m_vpcId);
+  }
+
+  if (m_statusMessageHasBeenSet) {
+    payload.WithString("StatusMessage", m_statusMessage);
   }
 
   return payload;

@@ -2780,6 +2780,54 @@ class AWS_S3CRT_API S3CrtClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   *  <p>This operation is not supported for directory buckets.</p>
+   * <p>Returns the default storage class of the general purpose bucket. Amazon S3
+   * uses the default storage class for new objects that you write to the bucket
+   * without the <code>x-amz-storage-class</code> request header. If you haven't set
+   * a default storage class for the bucket, Amazon S3 returns <code>STANDARD</code>.
+   * For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+   * the default storage class for a bucket</a> in the <i>Amazon S3 User
+   * Guide</i>.</p> <p>To use this operation, you must have the
+   * <code>s3:GetBucketDefaultStorageClass</code> permission.</p> <p>The following
+   * operations are related to <code>GetBucketDefaultStorageClass</code>:</p> <ul>
+   * <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html">PutBucketDefaultStorageClass</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html">CopyObject</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+   * </p> </li> </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetBucketDefaultStorageClass">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBucketDefaultStorageClassOutcome GetBucketDefaultStorageClass(
+      const Model::GetBucketDefaultStorageClassRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBucketDefaultStorageClass that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetBucketDefaultStorageClassRequestT = Model::GetBucketDefaultStorageClassRequest>
+  Model::GetBucketDefaultStorageClassOutcomeCallable GetBucketDefaultStorageClassCallable(
+      const GetBucketDefaultStorageClassRequestT& request) const {
+    return SubmitCallable(&S3CrtClient::GetBucketDefaultStorageClass, request);
+  }
+
+  /**
+   * An Async wrapper for GetBucketDefaultStorageClass that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetBucketDefaultStorageClassRequestT = Model::GetBucketDefaultStorageClassRequest>
+  void GetBucketDefaultStorageClassAsync(const GetBucketDefaultStorageClassRequestT& request,
+                                         const GetBucketDefaultStorageClassResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3CrtClient::GetBucketDefaultStorageClass, request, handler, context);
+  }
+
+  /**
    * <p>Returns the default encryption configuration for an Amazon S3 bucket. By
    * default, all buckets have a default encryption configuration that uses
    * server-side encryption with Amazon S3 managed keys (SSE-S3). This operation also
@@ -4439,6 +4487,108 @@ class AWS_S3CRT_API S3CrtClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Retrieves a single part of an in-progress or completed multipart upload.</p>
+   * <p>Before retrieving any part corresponding to an upload ID, a multipart upload
+   * must be initiated (see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>).
+   * In response to the initiate request, S3 returns an upload ID, a unique
+   * identifier that must be included in the <code>GetPart</code> request.</p>
+   * <p>Part numbers can be any number from 1 to 10,000, inclusive. A part number
+   * uniquely identifies a part and also defines its position within the object being
+   * created.</p> <p>The <code>GetPart</code> request must specify the full key name
+   * for the object. To retrieve a specific range of bytes from a part, use the
+   * <code>Range</code> header to specify the byte range (for example,
+   * <code>bytes=0-9</code>).</p> <p>Both the virtual-hosted-style requests and the
+   * path-style requests are supported. For a virtual hosted-style request example,
+   * the object <code>photos/2006/February/sample.jpg</code> is specified as
+   * <code>/photos/2006/February/sample.jpg</code>. For a path-style request example,
+   * the object <code>photos/2006/February/sample.jpg</code> in the bucket named
+   * <code>examplebucket</code> is specified as
+   * <code>/examplebucket/photos/2006/February/sample.jpg</code>. For more
+   * information about request types, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket">HTTP
+   * Host Header Bucket Specification</a> in the <i>Amazon S3 User Guide</i>.</p>
+   * <dl> <dt>Permissions</dt> <dd> <p> <b>General purpose bucket permissions</b> -
+   * The <code>s3:GetObject</code> permission is required to use <code>GetPart</code>
+   * for unversioned objects or uploads. For versioned objects or uploads, the
+   * <code>s3:GetObjectVersion</code> permission is required instead. For all
+   * requests to in-progress multipart uploads, the
+   * <code>s3:GetIncompleteUpload</code> permission is also required. For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html">Specifying
+   * permissions in a policy</a> in the <i>Amazon S3 User Guide</i>.</p> </dd>
+   * <dt>Storage classes</dt> <dd> <p>For completed multipart uploads,
+   * <code>GetPart</code> does not support retrieving a part from an object that is
+   * stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep
+   * Archive storage class, or the S3 Intelligent-Tiering storage class. Such
+   * requests will return an <code>InvalidObjectState</code> error. Restoring is not
+   * supported for <code>GetPart</code>. For more information about storage classes,
+   * see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">Using
+   * Amazon S3 storage classes</a> in the <i>Amazon S3 User Guide</i>. </p> </dd>
+   * <dt>Encryption</dt> <dd> <p>Encryption request headers, like
+   * <code>x-amz-server-side-encryption</code>, should not be sent for the
+   * <code>GetPart</code> requests, if your object uses server-side encryption with
+   * Amazon S3 managed encryption keys (SSE-S3), server-side encryption with Key
+   * Management Service (KMS) keys (SSE-KMS), or dual-layer server-side encryption
+   * with Amazon Web Services KMS keys (DSSE-KMS). If you include the header in your
+   * <code>GetPart</code> requests for the object that uses these types of keys,
+   * you’ll get an HTTP <code>400 Bad Request</code> error.</p> <p>Server-side
+   * encryption with customer-provided keys (SSE-C) is not supported for
+   * <code>GetPart</code>.</p> </dd> </dl>  <p> <code>GetPart</code> is only
+   * supported for Amazon S3 general purpose buckets. It is not supported for <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Amazon
+   * S3 on Outposts</a>, <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html">S3
+   * directory buckets</a>, and <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html">S3
+   * Access Points</a>.</p> <p> <code>GetPart</code> is only supported for multipart
+   * uploads that were initiated after November 29, 2026, 00:00 UTC.
+   * <code>GetPart</code> is also not supported for multipart uploads completed with
+   * non-consecutive part numbers. Use <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html">GetObject</a>
+   * instead.</p>  <p>The following operations are related to
+   * <code>GetPart</code>:</p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html">UploadPart</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html">CompleteMultipartUpload</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html">AbortMultipartUpload</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html">ListParts</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html">ListMultipartUploads</a>
+   * </p> </li> </ul>  <p>You must URL encode any signed header values
+   * that contain spaces. For example, if your header value is <code>my
+   * file.txt</code>, containing two spaces after <code>my</code>, you must URL
+   * encode this value to <code>my%20%20file.txt</code>.</p> <p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetPart">AWS API
+   * Reference</a></p>
+   */
+  virtual Model::GetPartOutcome GetPart(const Model::GetPartRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPart that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetPartRequestT = Model::GetPartRequest>
+  Model::GetPartOutcomeCallable GetPartCallable(const GetPartRequestT& request) const {
+    return SubmitCallable(&S3CrtClient::GetPart, request);
+  }
+
+  /**
+   * An Async wrapper for GetPart that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetPartRequestT = Model::GetPartRequest>
+  void GetPartAsync(const GetPartRequestT& request, const GetPartResponseReceivedHandler& handler,
+                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3CrtClient::GetPart, request, handler, context);
+  }
+
+  /**
    *  <p>This operation is not supported for directory buckets.</p>
    * <p>Retrieves the <code>PublicAccessBlock</code> configuration for an Amazon S3
    * bucket. This operation returns the bucket-level configuration only. To
@@ -5941,6 +6091,58 @@ class AWS_S3CRT_API S3CrtClient : public Aws::Client::AWSXMLClient,
   void PutBucketCorsAsync(const PutBucketCorsRequestT& request, const PutBucketCorsResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&S3CrtClient::PutBucketCors, request, handler, context);
+  }
+
+  /**
+   *  <p>This operation is not supported for directory buckets.</p>
+   * <p>Sets the default storage class of the general purpose bucket. Amazon S3 uses
+   * the default storage class for new objects that you write to the bucket without
+   * the <code>x-amz-storage-class</code> request header. A storage class that you
+   * specify on the write request takes precedence over the bucket default. For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+   * the default storage class for a bucket</a> in the <i>Amazon S3 User
+   * Guide</i>.</p> <p>Changing the default storage class applies only to objects
+   * that you write after you change it. Amazon S3 doesn't change the storage class
+   * of objects that are already in the bucket. There is no operation to delete the
+   * default storage class. To revert the bucket to its original default, set the
+   * storage class to <code>STANDARD</code>.</p> <p>To use this operation, you must
+   * have the <code>s3:PutBucketDefaultStorageClass</code> permission.</p> <p>The
+   * following operations are related to
+   * <code>PutBucketDefaultStorageClass</code>:</p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html">GetBucketDefaultStorageClass</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html">CopyObject</a>
+   * </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+   * </p> </li> </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/PutBucketDefaultStorageClass">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutBucketDefaultStorageClassOutcome PutBucketDefaultStorageClass(
+      const Model::PutBucketDefaultStorageClassRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutBucketDefaultStorageClass that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename PutBucketDefaultStorageClassRequestT = Model::PutBucketDefaultStorageClassRequest>
+  Model::PutBucketDefaultStorageClassOutcomeCallable PutBucketDefaultStorageClassCallable(
+      const PutBucketDefaultStorageClassRequestT& request) const {
+    return SubmitCallable(&S3CrtClient::PutBucketDefaultStorageClass, request);
+  }
+
+  /**
+   * An Async wrapper for PutBucketDefaultStorageClass that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutBucketDefaultStorageClassRequestT = Model::PutBucketDefaultStorageClassRequest>
+  void PutBucketDefaultStorageClassAsync(const PutBucketDefaultStorageClassRequestT& request,
+                                         const PutBucketDefaultStorageClassResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3CrtClient::PutBucketDefaultStorageClass, request, handler, context);
   }
 
   /**
@@ -8732,6 +8934,10 @@ class AWS_S3CRT_API S3CrtClient : public Aws::Client::AWSXMLClient,
   virtual Aws::String GeneratePresignedUrlWithSSEC(const Aws::String& bucket, const Aws::String& key, Aws::Http::HttpMethod method,
                                                    Http::HeaderValueCollection customizedHeaders, const Aws::String& base64EncodedAES256Key,
                                                    uint64_t expirationInSeconds = MAX_EXPIRATION_SECONDS);
+
+  virtual Aws::Utils::Outcome<Aws::String, S3CrtError> GeneratePresignedUrlForGetPart(
+      const Aws::String& bucket, const Aws::String& key, const Aws::String& uploadId, int partNumber,
+      const Http::HeaderValueCollection& customizedHeaders = {}, uint64_t expirationInSeconds = MAX_EXPIRATION_SECONDS);
 
   virtual bool MultipartUploadSupported() const;
 

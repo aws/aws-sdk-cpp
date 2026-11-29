@@ -128,6 +128,7 @@
 #include <aws/redshift/model/GetReservedNodeExchangeOfferingsRequest.h>
 #include <aws/redshift/model/GetResourcePolicyRequest.h>
 #include <aws/redshift/model/ListRecommendationsRequest.h>
+#include <aws/redshift/model/ModifyAccountAttributesRequest.h>
 #include <aws/redshift/model/ModifyAquaConfigurationRequest.h>
 #include <aws/redshift/model/ModifyAuthenticationProfileRequest.h>
 #include <aws/redshift/model/ModifyClusterDbRevisionRequest.h>
@@ -991,6 +992,12 @@ ListRecommendationsOutcome RedshiftClient::ListRecommendations(const ListRecomme
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListRecommendationsOutcome(result.GetResultWithOwnership())
                             : ListRecommendationsOutcome(std::move(result.GetError()));
+}
+
+ModifyAccountAttributesOutcome RedshiftClient::ModifyAccountAttributes(const ModifyAccountAttributesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ModifyAccountAttributesOutcome(result.GetResultWithOwnership())
+                            : ModifyAccountAttributesOutcome(std::move(result.GetError()));
 }
 
 ModifyAquaConfigurationOutcome RedshiftClient::ModifyAquaConfiguration(const ModifyAquaConfigurationRequest& request) const {

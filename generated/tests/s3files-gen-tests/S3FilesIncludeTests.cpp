@@ -22,6 +22,8 @@
 #include <aws/s3files/model/CreateAccessPointResult.h>
 #include <aws/s3files/model/CreateFileSystemRequest.h>
 #include <aws/s3files/model/CreateFileSystemResult.h>
+#include <aws/s3files/model/CreateMountSessionRequest.h>
+#include <aws/s3files/model/CreateMountSessionResult.h>
 #include <aws/s3files/model/CreateMountTargetRequest.h>
 #include <aws/s3files/model/CreateMountTargetResult.h>
 #include <aws/s3files/model/CreationPermissions.h>
@@ -60,6 +62,8 @@
 #include <aws/s3files/model/ListTagsForResourcePaginationTraits.h>
 #include <aws/s3files/model/ListTagsForResourceRequest.h>
 #include <aws/s3files/model/ListTagsForResourceResult.h>
+#include <aws/s3files/model/MountSessionEndpoint.h>
+#include <aws/s3files/model/NetworkOrigin.h>
 #include <aws/s3files/model/PosixUser.h>
 #include <aws/s3files/model/PutFileSystemPolicyRequest.h>
 #include <aws/s3files/model/PutFileSystemPolicyResult.h>

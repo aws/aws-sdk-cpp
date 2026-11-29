@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/redshift-serverless/RedshiftServerlessRequest.h>
 #include <aws/redshift-serverless/RedshiftServerless_EXPORTS.h>
+#include <aws/redshift-serverless/model/IdentityConfiguration.h>
 #include <aws/redshift-serverless/model/LogExport.h>
 #include <aws/redshift-serverless/model/Tag.h>
 
@@ -35,20 +36,37 @@ class CreateNamespaceRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the
-   * namespace's admin credentials secret. You can only use this parameter if
-   * <code>manageAdminPassword</code> is true.</p>
+   * <p>The name of the namespace.</p>
    */
-  inline const Aws::String& GetAdminPasswordSecretKmsKeyId() const { return m_adminPasswordSecretKmsKeyId; }
-  inline bool AdminPasswordSecretKmsKeyIdHasBeenSet() const { return m_adminPasswordSecretKmsKeyIdHasBeenSet; }
-  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
-  void SetAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
-    m_adminPasswordSecretKmsKeyIdHasBeenSet = true;
-    m_adminPasswordSecretKmsKeyId = std::forward<AdminPasswordSecretKmsKeyIdT>(value);
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
   }
-  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
-  CreateNamespaceRequest& WithAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
-    SetAdminPasswordSecretKmsKeyId(std::forward<AdminPasswordSecretKmsKeyIdT>(value));
+  template <typename NamespaceNameT = Aws::String>
+  CreateNamespaceRequest& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The username of the administrator for the first database created in the
+   * namespace.</p>
+   */
+  inline const Aws::String& GetAdminUsername() const { return m_adminUsername; }
+  inline bool AdminUsernameHasBeenSet() const { return m_adminUsernameHasBeenSet; }
+  template <typename AdminUsernameT = Aws::String>
+  void SetAdminUsername(AdminUsernameT&& value) {
+    m_adminUsernameHasBeenSet = true;
+    m_adminUsername = std::forward<AdminUsernameT>(value);
+  }
+  template <typename AdminUsernameT = Aws::String>
+  CreateNamespaceRequest& WithAdminUsername(AdminUsernameT&& value) {
+    SetAdminUsername(std::forward<AdminUsernameT>(value));
     return *this;
   }
   ///@}
@@ -75,25 +93,6 @@ class CreateNamespaceRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The username of the administrator for the first database created in the
-   * namespace.</p>
-   */
-  inline const Aws::String& GetAdminUsername() const { return m_adminUsername; }
-  inline bool AdminUsernameHasBeenSet() const { return m_adminUsernameHasBeenSet; }
-  template <typename AdminUsernameT = Aws::String>
-  void SetAdminUsername(AdminUsernameT&& value) {
-    m_adminUsernameHasBeenSet = true;
-    m_adminUsername = std::forward<AdminUsernameT>(value);
-  }
-  template <typename AdminUsernameT = Aws::String>
-  CreateNamespaceRequest& WithAdminUsername(AdminUsernameT&& value) {
-    SetAdminUsername(std::forward<AdminUsernameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the first database created in the namespace.</p>
    */
   inline const Aws::String& GetDbName() const { return m_dbName; }
@@ -106,6 +105,25 @@ class CreateNamespaceRequest : public RedshiftServerlessRequest {
   template <typename DbNameT = Aws::String>
   CreateNamespaceRequest& WithDbName(DbNameT&& value) {
     SetDbName(std::forward<DbNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the Amazon Web Services Key Management Service key used to encrypt
+   * your data.</p>
+   */
+  inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
+  inline bool KmsKeyIdHasBeenSet() const { return m_kmsKeyIdHasBeenSet; }
+  template <typename KmsKeyIdT = Aws::String>
+  void SetKmsKeyId(KmsKeyIdT&& value) {
+    m_kmsKeyIdHasBeenSet = true;
+    m_kmsKeyId = std::forward<KmsKeyIdT>(value);
+  }
+  template <typename KmsKeyIdT = Aws::String>
+  CreateNamespaceRequest& WithKmsKeyId(KmsKeyIdT&& value) {
+    SetKmsKeyId(std::forward<KmsKeyIdT>(value));
     return *this;
   }
   ///@}
@@ -155,25 +173,6 @@ class CreateNamespaceRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The ID of the Amazon Web Services Key Management Service key used to encrypt
-   * your data.</p>
-   */
-  inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
-  inline bool KmsKeyIdHasBeenSet() const { return m_kmsKeyIdHasBeenSet; }
-  template <typename KmsKeyIdT = Aws::String>
-  void SetKmsKeyId(KmsKeyIdT&& value) {
-    m_kmsKeyIdHasBeenSet = true;
-    m_kmsKeyId = std::forward<KmsKeyIdT>(value);
-  }
-  template <typename KmsKeyIdT = Aws::String>
-  CreateNamespaceRequest& WithKmsKeyId(KmsKeyIdT&& value) {
-    SetKmsKeyId(std::forward<KmsKeyIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The types of logs the namespace can export. Available export types are
    * <code>userlog</code>, <code>connectionlog</code>, and
    * <code>useractivitylog</code>.</p>
@@ -193,63 +192,6 @@ class CreateNamespaceRequest : public RedshiftServerlessRequest {
   inline CreateNamespaceRequest& AddLogExports(LogExport value) {
     m_logExportsHasBeenSet = true;
     m_logExports.push_back(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the
-   * namespace's admin credentials. You can't use <code>adminUserPassword</code> if
-   * <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is
-   * false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the
-   * admin user account's password. </p>
-   */
-  inline bool GetManageAdminPassword() const { return m_manageAdminPassword; }
-  inline bool ManageAdminPasswordHasBeenSet() const { return m_manageAdminPasswordHasBeenSet; }
-  inline void SetManageAdminPassword(bool value) {
-    m_manageAdminPasswordHasBeenSet = true;
-    m_manageAdminPassword = value;
-  }
-  inline CreateNamespaceRequest& WithManageAdminPassword(bool value) {
-    SetManageAdminPassword(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the namespace.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
-  }
-  template <typename NamespaceNameT = Aws::String>
-  CreateNamespaceRequest& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The ARN for the Redshift application that integrates with IAM Identity
-   * Center.</p>
-   */
-  inline const Aws::String& GetRedshiftIdcApplicationArn() const { return m_redshiftIdcApplicationArn; }
-  inline bool RedshiftIdcApplicationArnHasBeenSet() const { return m_redshiftIdcApplicationArnHasBeenSet; }
-  template <typename RedshiftIdcApplicationArnT = Aws::String>
-  void SetRedshiftIdcApplicationArn(RedshiftIdcApplicationArnT&& value) {
-    m_redshiftIdcApplicationArnHasBeenSet = true;
-    m_redshiftIdcApplicationArn = std::forward<RedshiftIdcApplicationArnT>(value);
-  }
-  template <typename RedshiftIdcApplicationArnT = Aws::String>
-  CreateNamespaceRequest& WithRedshiftIdcApplicationArn(RedshiftIdcApplicationArnT&& value) {
-    SetRedshiftIdcApplicationArn(std::forward<RedshiftIdcApplicationArnT>(value));
     return *this;
   }
   ///@}
@@ -277,42 +219,122 @@ class CreateNamespaceRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_adminPasswordSecretKmsKeyId;
 
-  Aws::String m_adminUserPassword;
+  ///@{
+  /**
+   * <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the
+   * namespace's admin credentials. You can't use <code>adminUserPassword</code> if
+   * <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is
+   * false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the
+   * admin user account's password. </p>
+   */
+  inline bool GetManageAdminPassword() const { return m_manageAdminPassword; }
+  inline bool ManageAdminPasswordHasBeenSet() const { return m_manageAdminPasswordHasBeenSet; }
+  inline void SetManageAdminPassword(bool value) {
+    m_manageAdminPasswordHasBeenSet = true;
+    m_manageAdminPassword = value;
+  }
+  inline CreateNamespaceRequest& WithManageAdminPassword(bool value) {
+    SetManageAdminPassword(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the
+   * namespace's admin credentials secret. You can only use this parameter if
+   * <code>manageAdminPassword</code> is true.</p>
+   */
+  inline const Aws::String& GetAdminPasswordSecretKmsKeyId() const { return m_adminPasswordSecretKmsKeyId; }
+  inline bool AdminPasswordSecretKmsKeyIdHasBeenSet() const { return m_adminPasswordSecretKmsKeyIdHasBeenSet; }
+  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
+  void SetAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
+    m_adminPasswordSecretKmsKeyIdHasBeenSet = true;
+    m_adminPasswordSecretKmsKeyId = std::forward<AdminPasswordSecretKmsKeyIdT>(value);
+  }
+  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
+  CreateNamespaceRequest& WithAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
+    SetAdminPasswordSecretKmsKeyId(std::forward<AdminPasswordSecretKmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ARN for the Redshift application that integrates with IAM Identity
+   * Center.</p>
+   */
+  inline const Aws::String& GetRedshiftIdcApplicationArn() const { return m_redshiftIdcApplicationArn; }
+  inline bool RedshiftIdcApplicationArnHasBeenSet() const { return m_redshiftIdcApplicationArnHasBeenSet; }
+  template <typename RedshiftIdcApplicationArnT = Aws::String>
+  void SetRedshiftIdcApplicationArn(RedshiftIdcApplicationArnT&& value) {
+    m_redshiftIdcApplicationArnHasBeenSet = true;
+    m_redshiftIdcApplicationArn = std::forward<RedshiftIdcApplicationArnT>(value);
+  }
+  template <typename RedshiftIdcApplicationArnT = Aws::String>
+  CreateNamespaceRequest& WithRedshiftIdcApplicationArn(RedshiftIdcApplicationArnT&& value) {
+    SetRedshiftIdcApplicationArn(std::forward<RedshiftIdcApplicationArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identity configuration for the namespace.</p>
+   */
+  inline const IdentityConfiguration& GetIdentityConfiguration() const { return m_identityConfiguration; }
+  inline bool IdentityConfigurationHasBeenSet() const { return m_identityConfigurationHasBeenSet; }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  void SetIdentityConfiguration(IdentityConfigurationT&& value) {
+    m_identityConfigurationHasBeenSet = true;
+    m_identityConfiguration = std::forward<IdentityConfigurationT>(value);
+  }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  CreateNamespaceRequest& WithIdentityConfiguration(IdentityConfigurationT&& value) {
+    SetIdentityConfiguration(std::forward<IdentityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+ private:
+  Aws::String m_namespaceName;
 
   Aws::String m_adminUsername;
 
+  Aws::String m_adminUserPassword;
+
   Aws::String m_dbName;
+
+  Aws::String m_kmsKeyId;
 
   Aws::String m_defaultIamRoleArn;
 
   Aws::Vector<Aws::String> m_iamRoles;
 
-  Aws::String m_kmsKeyId;
-
   Aws::Vector<LogExport> m_logExports;
+
+  Aws::Vector<Tag> m_tags;
 
   bool m_manageAdminPassword{false};
 
-  Aws::String m_namespaceName;
+  Aws::String m_adminPasswordSecretKmsKeyId;
 
   Aws::String m_redshiftIdcApplicationArn;
 
-  Aws::Vector<Tag> m_tags;
-  bool m_adminPasswordSecretKmsKeyIdHasBeenSet = false;
-  bool m_adminUserPasswordHasBeenSet = false;
+  IdentityConfiguration m_identityConfiguration;
+  bool m_namespaceNameHasBeenSet = false;
   bool m_adminUsernameHasBeenSet = false;
+  bool m_adminUserPasswordHasBeenSet = false;
   bool m_dbNameHasBeenSet = false;
+  bool m_kmsKeyIdHasBeenSet = false;
   bool m_defaultIamRoleArnHasBeenSet = false;
   bool m_iamRolesHasBeenSet = false;
-  bool m_kmsKeyIdHasBeenSet = false;
   bool m_logExportsHasBeenSet = false;
-  bool m_manageAdminPasswordHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
-  bool m_redshiftIdcApplicationArnHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_manageAdminPasswordHasBeenSet = false;
+  bool m_adminPasswordSecretKmsKeyIdHasBeenSet = false;
+  bool m_redshiftIdcApplicationArnHasBeenSet = false;
+  bool m_identityConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -19,6 +19,9 @@ static const int RUNNING_HASH = HashingUtils::HashString("RUNNING");
 static const int TERMINATING_HASH = HashingUtils::HashString("TERMINATING");
 static const int TERMINATED_HASH = HashingUtils::HashString("TERMINATED");
 static const int ARRESTED_HASH = HashingUtils::HashString("ARRESTED");
+static const int SUBMITTED_HASH = HashingUtils::HashString("SUBMITTED");
+static const int BOOTSTRAPPING_HASH = HashingUtils::HashString("BOOTSTRAPPING");
+static const int TERMINATED_WITH_ERRORS_HASH = HashingUtils::HashString("TERMINATED_WITH_ERRORS");
 
 VirtualClusterState GetVirtualClusterStateForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +33,12 @@ VirtualClusterState GetVirtualClusterStateForName(const Aws::String& name) {
     return VirtualClusterState::TERMINATED;
   } else if (hashCode == ARRESTED_HASH) {
     return VirtualClusterState::ARRESTED;
+  } else if (hashCode == SUBMITTED_HASH) {
+    return VirtualClusterState::SUBMITTED;
+  } else if (hashCode == BOOTSTRAPPING_HASH) {
+    return VirtualClusterState::BOOTSTRAPPING;
+  } else if (hashCode == TERMINATED_WITH_ERRORS_HASH) {
+    return VirtualClusterState::TERMINATED_WITH_ERRORS;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +61,12 @@ Aws::String GetNameForVirtualClusterState(VirtualClusterState enumValue) {
       return "TERMINATED";
     case VirtualClusterState::ARRESTED:
       return "ARRESTED";
+    case VirtualClusterState::SUBMITTED:
+      return "SUBMITTED";
+    case VirtualClusterState::BOOTSTRAPPING:
+      return "BOOTSTRAPPING";
+    case VirtualClusterState::TERMINATED_WITH_ERRORS:
+      return "TERMINATED_WITH_ERRORS";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

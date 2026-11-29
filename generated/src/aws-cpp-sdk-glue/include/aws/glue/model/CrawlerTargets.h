@@ -12,6 +12,7 @@
 #include <aws/glue/model/HudiTarget.h>
 #include <aws/glue/model/IcebergTarget.h>
 #include <aws/glue/model/JdbcTarget.h>
+#include <aws/glue/model/LineageTarget.h>
 #include <aws/glue/model/MongoDBTarget.h>
 #include <aws/glue/model/S3Target.h>
 
@@ -230,6 +231,30 @@ class CrawlerTargets {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies lineage targets.</p>
+   */
+  inline const Aws::Vector<LineageTarget>& GetLineageTargets() const { return m_lineageTargets; }
+  inline bool LineageTargetsHasBeenSet() const { return m_lineageTargetsHasBeenSet; }
+  template <typename LineageTargetsT = Aws::Vector<LineageTarget>>
+  void SetLineageTargets(LineageTargetsT&& value) {
+    m_lineageTargetsHasBeenSet = true;
+    m_lineageTargets = std::forward<LineageTargetsT>(value);
+  }
+  template <typename LineageTargetsT = Aws::Vector<LineageTarget>>
+  CrawlerTargets& WithLineageTargets(LineageTargetsT&& value) {
+    SetLineageTargets(std::forward<LineageTargetsT>(value));
+    return *this;
+  }
+  template <typename LineageTargetsT = LineageTarget>
+  CrawlerTargets& AddLineageTargets(LineageTargetsT&& value) {
+    m_lineageTargetsHasBeenSet = true;
+    m_lineageTargets.emplace_back(std::forward<LineageTargetsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<S3Target> m_s3Targets;
 
@@ -246,6 +271,8 @@ class CrawlerTargets {
   Aws::Vector<IcebergTarget> m_icebergTargets;
 
   Aws::Vector<HudiTarget> m_hudiTargets;
+
+  Aws::Vector<LineageTarget> m_lineageTargets;
   bool m_s3TargetsHasBeenSet = false;
   bool m_jdbcTargetsHasBeenSet = false;
   bool m_mongoDBTargetsHasBeenSet = false;
@@ -254,6 +281,7 @@ class CrawlerTargets {
   bool m_deltaTargetsHasBeenSet = false;
   bool m_icebergTargetsHasBeenSet = false;
   bool m_hudiTargetsHasBeenSet = false;
+  bool m_lineageTargetsHasBeenSet = false;
 };
 
 }  // namespace Model

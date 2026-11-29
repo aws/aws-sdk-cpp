@@ -36,18 +36,18 @@ class ManagedWorkgroupListItem {
 
   ///@{
   /**
-   * <p>The creation date of the managed workgroup.</p>
+   * <p>The name of the managed workgroup.</p>
    */
-  inline const Aws::Utils::DateTime& GetCreationDate() const { return m_creationDate; }
-  inline bool CreationDateHasBeenSet() const { return m_creationDateHasBeenSet; }
-  template <typename CreationDateT = Aws::Utils::DateTime>
-  void SetCreationDate(CreationDateT&& value) {
-    m_creationDateHasBeenSet = true;
-    m_creationDate = std::forward<CreationDateT>(value);
+  inline const Aws::String& GetManagedWorkgroupName() const { return m_managedWorkgroupName; }
+  inline bool ManagedWorkgroupNameHasBeenSet() const { return m_managedWorkgroupNameHasBeenSet; }
+  template <typename ManagedWorkgroupNameT = Aws::String>
+  void SetManagedWorkgroupName(ManagedWorkgroupNameT&& value) {
+    m_managedWorkgroupNameHasBeenSet = true;
+    m_managedWorkgroupName = std::forward<ManagedWorkgroupNameT>(value);
   }
-  template <typename CreationDateT = Aws::Utils::DateTime>
-  ManagedWorkgroupListItem& WithCreationDate(CreationDateT&& value) {
-    SetCreationDate(std::forward<CreationDateT>(value));
+  template <typename ManagedWorkgroupNameT = Aws::String>
+  ManagedWorkgroupListItem& WithManagedWorkgroupName(ManagedWorkgroupNameT&& value) {
+    SetManagedWorkgroupName(std::forward<ManagedWorkgroupNameT>(value));
     return *this;
   }
   ///@}
@@ -66,24 +66,6 @@ class ManagedWorkgroupListItem {
   template <typename ManagedWorkgroupIdT = Aws::String>
   ManagedWorkgroupListItem& WithManagedWorkgroupId(ManagedWorkgroupIdT&& value) {
     SetManagedWorkgroupId(std::forward<ManagedWorkgroupIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the managed workgroup.</p>
-   */
-  inline const Aws::String& GetManagedWorkgroupName() const { return m_managedWorkgroupName; }
-  inline bool ManagedWorkgroupNameHasBeenSet() const { return m_managedWorkgroupNameHasBeenSet; }
-  template <typename ManagedWorkgroupNameT = Aws::String>
-  void SetManagedWorkgroupName(ManagedWorkgroupNameT&& value) {
-    m_managedWorkgroupNameHasBeenSet = true;
-    m_managedWorkgroupName = std::forward<ManagedWorkgroupNameT>(value);
-  }
-  template <typename ManagedWorkgroupNameT = Aws::String>
-  ManagedWorkgroupListItem& WithManagedWorkgroupName(ManagedWorkgroupNameT&& value) {
-    SetManagedWorkgroupName(std::forward<ManagedWorkgroupNameT>(value));
     return *this;
   }
   ///@}
@@ -122,21 +104,39 @@ class ManagedWorkgroupListItem {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The creation date of the managed workgroup.</p>
+   */
+  inline const Aws::Utils::DateTime& GetCreationDate() const { return m_creationDate; }
+  inline bool CreationDateHasBeenSet() const { return m_creationDateHasBeenSet; }
+  template <typename CreationDateT = Aws::Utils::DateTime>
+  void SetCreationDate(CreationDateT&& value) {
+    m_creationDateHasBeenSet = true;
+    m_creationDate = std::forward<CreationDateT>(value);
+  }
+  template <typename CreationDateT = Aws::Utils::DateTime>
+  ManagedWorkgroupListItem& WithCreationDate(CreationDateT&& value) {
+    SetCreationDate(std::forward<CreationDateT>(value));
+    return *this;
+  }
+  ///@}
  private:
-  Aws::Utils::DateTime m_creationDate{};
+  Aws::String m_managedWorkgroupName;
 
   Aws::String m_managedWorkgroupId;
-
-  Aws::String m_managedWorkgroupName;
 
   Aws::String m_sourceArn;
 
   ManagedWorkgroupStatus m_status{ManagedWorkgroupStatus::NOT_SET};
-  bool m_creationDateHasBeenSet = false;
-  bool m_managedWorkgroupIdHasBeenSet = false;
+
+  Aws::Utils::DateTime m_creationDate{};
   bool m_managedWorkgroupNameHasBeenSet = false;
+  bool m_managedWorkgroupIdHasBeenSet = false;
   bool m_sourceArnHasBeenSet = false;
   bool m_statusHasBeenSet = false;
+  bool m_creationDateHasBeenSet = false;
 };
 
 }  // namespace Model

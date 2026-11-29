@@ -19,6 +19,7 @@ static const int AUTHORIZATION_CODE_HASH = HashingUtils::HashString("AUTHORIZATI
 static const int CLIENT_CREDENTIALS_HASH = HashingUtils::HashString("CLIENT_CREDENTIALS");
 static const int JWT_BEARER_HASH = HashingUtils::HashString("JWT_BEARER");
 static const int REFRESH_TOKEN_HASH = HashingUtils::HashString("REFRESH_TOKEN");
+static const int TOKEN_EXCHANGE_HASH = HashingUtils::HashString("TOKEN_EXCHANGE");
 
 OAuth2GrantType GetOAuth2GrantTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ OAuth2GrantType GetOAuth2GrantTypeForName(const Aws::String& name) {
     return OAuth2GrantType::JWT_BEARER;
   } else if (hashCode == REFRESH_TOKEN_HASH) {
     return OAuth2GrantType::REFRESH_TOKEN;
+  } else if (hashCode == TOKEN_EXCHANGE_HASH) {
+    return OAuth2GrantType::TOKEN_EXCHANGE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForOAuth2GrantType(OAuth2GrantType enumValue) {
       return "JWT_BEARER";
     case OAuth2GrantType::REFRESH_TOKEN:
       return "REFRESH_TOKEN";
+    case OAuth2GrantType::TOKEN_EXCHANGE:
+      return "TOKEN_EXCHANGE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

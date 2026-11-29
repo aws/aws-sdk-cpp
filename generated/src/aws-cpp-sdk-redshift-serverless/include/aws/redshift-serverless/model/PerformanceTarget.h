@@ -34,6 +34,22 @@ class PerformanceTarget {
 
   ///@{
   /**
+   * <p>Whether the price performance target is enabled for the workgroup.</p>
+   */
+  inline PerformanceTargetStatus GetStatus() const { return m_status; }
+  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
+  inline void SetStatus(PerformanceTargetStatus value) {
+    m_statusHasBeenSet = true;
+    m_status = value;
+  }
+  inline PerformanceTarget& WithStatus(PerformanceTargetStatus value) {
+    SetStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The target price performance level for the workgroup. Valid values include 1,
    * 25, 50, 75, and 100. These correspond to the price performance levels LOW_COST,
    * ECONOMICAL, BALANCED, RESOURCEFUL, and HIGH_PERFORMANCE.</p>
@@ -49,28 +65,12 @@ class PerformanceTarget {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>Whether the price performance target is enabled for the workgroup.</p>
-   */
-  inline PerformanceTargetStatus GetStatus() const { return m_status; }
-  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
-  inline void SetStatus(PerformanceTargetStatus value) {
-    m_statusHasBeenSet = true;
-    m_status = value;
-  }
-  inline PerformanceTarget& WithStatus(PerformanceTargetStatus value) {
-    SetStatus(value);
-    return *this;
-  }
-  ///@}
  private:
-  int m_level{0};
-
   PerformanceTargetStatus m_status{PerformanceTargetStatus::NOT_SET};
-  bool m_levelHasBeenSet = false;
+
+  int m_level{0};
   bool m_statusHasBeenSet = false;
+  bool m_levelHasBeenSet = false;
 };
 
 }  // namespace Model

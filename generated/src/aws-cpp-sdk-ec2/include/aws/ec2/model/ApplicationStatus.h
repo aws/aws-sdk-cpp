@@ -49,7 +49,7 @@ class ApplicationStatus {
    * insufficient data, and no included check is impaired or initializing.</p> </li>
    * <li> <p> <code>not-applicable</code> – No checks with <code>Aggregation</code>
    * set to <code>included</code> apply to the instance.</p> </li> <li> <p>
-   * <code>suppressed</code> – Application status reporting is suppressed for the
+   * <code>suppressed</code> �� Application status reporting is suppressed for the
    * instance.</p> </li> </ul> <p>Checks with <code>Aggregation</code> set to
    * <code>excluded</code> do not affect this value.</p>
    */

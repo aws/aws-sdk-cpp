@@ -15,16 +15,16 @@ using namespace Aws::Utils;
 Aws::String UpdateCustomDomainAssociationRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_customDomainCertificateArnHasBeenSet) {
-    payload.WithString("customDomainCertificateArn", m_customDomainCertificateArn);
+  if (m_workgroupNameHasBeenSet) {
+    payload.WithString("workgroupName", m_workgroupName);
   }
 
   if (m_customDomainNameHasBeenSet) {
     payload.WithString("customDomainName", m_customDomainName);
   }
 
-  if (m_workgroupNameHasBeenSet) {
-    payload.WithString("workgroupName", m_workgroupName);
+  if (m_customDomainCertificateArnHasBeenSet) {
+    payload.WithString("customDomainCertificateArn", m_customDomainCertificateArn);
   }
 
   return payload.View().WriteReadable();

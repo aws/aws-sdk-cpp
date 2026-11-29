@@ -12,6 +12,7 @@
 #include <aws/workspaces/model/ModificationState.h>
 #include <aws/workspaces/model/RelatedWorkspaceProperties.h>
 #include <aws/workspaces/model/StandbyWorkspacesProperties.h>
+#include <aws/workspaces/model/WorkspaceCategory.h>
 #include <aws/workspaces/model/WorkspaceProperties.h>
 #include <aws/workspaces/model/WorkspaceState.h>
 
@@ -443,6 +444,23 @@ class Workspace {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The category of the WorkSpace: <code>PERSONAL</code> or
+   * <code>AGENTIC</code>.</p>
+   */
+  inline WorkspaceCategory GetWorkspaceCategory() const { return m_workspaceCategory; }
+  inline bool WorkspaceCategoryHasBeenSet() const { return m_workspaceCategoryHasBeenSet; }
+  inline void SetWorkspaceCategory(WorkspaceCategory value) {
+    m_workspaceCategoryHasBeenSet = true;
+    m_workspaceCategory = value;
+  }
+  inline Workspace& WithWorkspaceCategory(WorkspaceCategory value) {
+    SetWorkspaceCategory(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_workspaceId;
 
@@ -483,6 +501,8 @@ class Workspace {
   DataReplicationSettings m_dataReplicationSettings;
 
   Aws::Vector<StandbyWorkspacesProperties> m_standbyWorkspacesProperties;
+
+  WorkspaceCategory m_workspaceCategory{WorkspaceCategory::NOT_SET};
   bool m_workspaceIdHasBeenSet = false;
   bool m_directoryIdHasBeenSet = false;
   bool m_userNameHasBeenSet = false;
@@ -503,6 +523,7 @@ class Workspace {
   bool m_relatedWorkspacesHasBeenSet = false;
   bool m_dataReplicationSettingsHasBeenSet = false;
   bool m_standbyWorkspacesPropertiesHasBeenSet = false;
+  bool m_workspaceCategoryHasBeenSet = false;
 };
 
 }  // namespace Model

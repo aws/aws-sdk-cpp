@@ -92,6 +92,25 @@ class AlertSummary {
 
   ///@{
   /**
+   * <p>The SLO the alert is built on. Present only for alerts with an sloRule;
+   * absent for telemetry alerts.</p>
+   */
+  inline const Aws::String& GetSloId() const { return m_sloId; }
+  inline bool SloIdHasBeenSet() const { return m_sloIdHasBeenSet; }
+  template <typename SloIdT = Aws::String>
+  void SetSloId(SloIdT&& value) {
+    m_sloIdHasBeenSet = true;
+    m_sloId = std::forward<SloIdT>(value);
+  }
+  template <typename SloIdT = Aws::String>
+  AlertSummary& WithSloId(SloIdT&& value) {
+    SetSloId(std::forward<SloIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ID of the access profile associated with the alert.</p>
    */
   inline const Aws::String& GetProfileId() const { return m_profileId; }
@@ -202,6 +221,8 @@ class AlertSummary {
 
   Aws::String m_spaceId;
 
+  Aws::String m_sloId;
+
   Aws::String m_profileId;
 
   NotificationStatus m_notificationStatus{NotificationStatus::NOT_SET};
@@ -216,6 +237,7 @@ class AlertSummary {
   bool m_nameHasBeenSet = false;
   bool m_alertIdHasBeenSet = false;
   bool m_spaceIdHasBeenSet = false;
+  bool m_sloIdHasBeenSet = false;
   bool m_profileIdHasBeenSet = false;
   bool m_notificationStatusHasBeenSet = false;
   bool m_stateHasBeenSet = false;

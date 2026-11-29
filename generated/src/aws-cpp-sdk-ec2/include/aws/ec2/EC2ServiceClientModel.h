@@ -27,6 +27,7 @@
 #include <aws/ec2/model/AcceptTransitGatewayMulticastDomainAssociationsRequest.h>
 #include <aws/ec2/model/AcceptTransitGatewayMulticastDomainAssociationsResponse.h>
 #include <aws/ec2/model/AcceptTransitGatewayPeeringAttachmentResponse.h>
+#include <aws/ec2/model/AcceptTransitGatewaySseConnectAttachmentResponse.h>
 #include <aws/ec2/model/AcceptTransitGatewayVpcAttachmentResponse.h>
 #include <aws/ec2/model/AcceptVpcEndpointConnectionsResponse.h>
 #include <aws/ec2/model/AcceptVpcPeeringConnectionResponse.h>
@@ -165,6 +166,9 @@
 #include <aws/ec2/model/CreateRouteServerPeerResponse.h>
 #include <aws/ec2/model/CreateRouteServerResponse.h>
 #include <aws/ec2/model/CreateRouteTableResponse.h>
+#include <aws/ec2/model/CreateSecondaryNetworkAclAssociationResponse.h>
+#include <aws/ec2/model/CreateSecondaryNetworkAclEntriesResponse.h>
+#include <aws/ec2/model/CreateSecondaryNetworkAclResponse.h>
 #include <aws/ec2/model/CreateSecondaryNetworkResponse.h>
 #include <aws/ec2/model/CreateSecondarySubnetResponse.h>
 #include <aws/ec2/model/CreateSecurityGroupResponse.h>
@@ -201,6 +205,12 @@
 #include <aws/ec2/model/CreateVerifiedAccessInstanceRequest.h>
 #include <aws/ec2/model/CreateVerifiedAccessInstanceResponse.h>
 #include <aws/ec2/model/CreateVerifiedAccessTrustProviderResponse.h>
+#include <aws/ec2/model/CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse.h>
+#include <aws/ec2/model/CreateVirtualEdgeNetworkGatewayResponse.h>
+#include <aws/ec2/model/CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse.h>
+#include <aws/ec2/model/CreateVirtualEdgeNetworkGatewayRouteTableResponse.h>
+#include <aws/ec2/model/CreateVirtualEdgeNetworkGatewayRoutesResponse.h>
+#include <aws/ec2/model/CreateVirtualEdgeNetworkRouteServerPeerResponse.h>
 #include <aws/ec2/model/CreateVolumeRequest.h>
 #include <aws/ec2/model/CreateVolumeResponse.h>
 #include <aws/ec2/model/CreateVpcBlockPublicAccessExclusionResponse.h>
@@ -265,6 +275,9 @@
 #include <aws/ec2/model/DeleteRouteServerEndpointResponse.h>
 #include <aws/ec2/model/DeleteRouteServerPeerResponse.h>
 #include <aws/ec2/model/DeleteRouteServerResponse.h>
+#include <aws/ec2/model/DeleteSecondaryNetworkAclAssociationResponse.h>
+#include <aws/ec2/model/DeleteSecondaryNetworkAclEntriesResponse.h>
+#include <aws/ec2/model/DeleteSecondaryNetworkAclResponse.h>
 #include <aws/ec2/model/DeleteSecondaryNetworkResponse.h>
 #include <aws/ec2/model/DeleteSecondarySubnetResponse.h>
 #include <aws/ec2/model/DeleteSecurityGroupRequest.h>
@@ -295,6 +308,12 @@
 #include <aws/ec2/model/DeleteVerifiedAccessGroupResponse.h>
 #include <aws/ec2/model/DeleteVerifiedAccessInstanceResponse.h>
 #include <aws/ec2/model/DeleteVerifiedAccessTrustProviderResponse.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayResponse.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayRouteTableResponse.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayRoutesResponse.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkRouteServerPeerResponse.h>
 #include <aws/ec2/model/DeleteVpcBlockPublicAccessExclusionResponse.h>
 #include <aws/ec2/model/DeleteVpcEncryptionControlResponse.h>
 #include <aws/ec2/model/DeleteVpcEndpointConnectionNotificationsResponse.h>
@@ -561,6 +580,12 @@
 #include <aws/ec2/model/DescribeScheduledInstancesResponse.h>
 #include <aws/ec2/model/DescribeSecondaryInterfacesRequest.h>
 #include <aws/ec2/model/DescribeSecondaryInterfacesResponse.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclAssociationsRequest.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclAssociationsResponse.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclEntriesRequest.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclEntriesResponse.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclsRequest.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclsResponse.h>
 #include <aws/ec2/model/DescribeSecondaryNetworksRequest.h>
 #include <aws/ec2/model/DescribeSecondaryNetworksResponse.h>
 #include <aws/ec2/model/DescribeSecondarySubnetsRequest.h>
@@ -640,6 +665,20 @@
 #include <aws/ec2/model/DescribeVerifiedAccessInstancesResponse.h>
 #include <aws/ec2/model/DescribeVerifiedAccessTrustProvidersRequest.h>
 #include <aws/ec2/model/DescribeVerifiedAccessTrustProvidersResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTablesResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRoutesRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRoutesResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewaysRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewaysResponse.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkRouteServerPeersRequest.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkRouteServerPeersResponse.h>
 #include <aws/ec2/model/DescribeVolumeAttributeResponse.h>
 #include <aws/ec2/model/DescribeVolumeStatusRequest.h>
 #include <aws/ec2/model/DescribeVolumeStatusResponse.h>
@@ -986,6 +1025,7 @@
 #include <aws/ec2/model/RejectTransitGatewayMulticastDomainAssociationsRequest.h>
 #include <aws/ec2/model/RejectTransitGatewayMulticastDomainAssociationsResponse.h>
 #include <aws/ec2/model/RejectTransitGatewayPeeringAttachmentResponse.h>
+#include <aws/ec2/model/RejectTransitGatewaySseConnectAttachmentResponse.h>
 #include <aws/ec2/model/RejectTransitGatewayVpcAttachmentResponse.h>
 #include <aws/ec2/model/RejectVpcEndpointConnectionsResponse.h>
 #include <aws/ec2/model/RejectVpcPeeringConnectionResponse.h>
@@ -1083,6 +1123,7 @@ class AcceptReservedInstancesExchangeQuoteRequest;
 class AcceptTransitGatewayClientVpnAttachmentRequest;
 class AcceptTransitGatewayMulticastDomainAssociationsRequest;
 class AcceptTransitGatewayPeeringAttachmentRequest;
+class AcceptTransitGatewaySseConnectAttachmentRequest;
 class AcceptTransitGatewayVpcAttachmentRequest;
 class AcceptVpcEndpointConnectionsRequest;
 class AcceptVpcPeeringConnectionRequest;
@@ -1213,6 +1254,9 @@ class CreateRouteServerEndpointRequest;
 class CreateRouteServerPeerRequest;
 class CreateRouteTableRequest;
 class CreateSecondaryNetworkRequest;
+class CreateSecondaryNetworkAclRequest;
+class CreateSecondaryNetworkAclAssociationRequest;
+class CreateSecondaryNetworkAclEntriesRequest;
 class CreateSecondarySubnetRequest;
 class CreateSecurityGroupRequest;
 class CreateSnapshotRequest;
@@ -1245,6 +1289,12 @@ class CreateVerifiedAccessEndpointRequest;
 class CreateVerifiedAccessGroupRequest;
 class CreateVerifiedAccessInstanceRequest;
 class CreateVerifiedAccessTrustProviderRequest;
+class CreateVirtualEdgeNetworkGatewayRequest;
+class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+class CreateVirtualEdgeNetworkGatewayRouteTableRequest;
+class CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+class CreateVirtualEdgeNetworkGatewayRoutesRequest;
+class CreateVirtualEdgeNetworkRouteServerPeerRequest;
 class CreateVolumeRequest;
 class CreateVpcRequest;
 class CreateVpcBlockPublicAccessExclusionRequest;
@@ -1315,6 +1365,9 @@ class DeleteRouteServerEndpointRequest;
 class DeleteRouteServerPeerRequest;
 class DeleteRouteTableRequest;
 class DeleteSecondaryNetworkRequest;
+class DeleteSecondaryNetworkAclRequest;
+class DeleteSecondaryNetworkAclAssociationRequest;
+class DeleteSecondaryNetworkAclEntriesRequest;
 class DeleteSecondarySubnetRequest;
 class DeleteSecurityGroupRequest;
 class DeleteSnapshotRequest;
@@ -1346,6 +1399,12 @@ class DeleteVerifiedAccessEndpointRequest;
 class DeleteVerifiedAccessGroupRequest;
 class DeleteVerifiedAccessInstanceRequest;
 class DeleteVerifiedAccessTrustProviderRequest;
+class DeleteVirtualEdgeNetworkGatewayRequest;
+class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+class DeleteVirtualEdgeNetworkGatewayRouteTableRequest;
+class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+class DeleteVirtualEdgeNetworkGatewayRoutesRequest;
+class DeleteVirtualEdgeNetworkRouteServerPeerRequest;
 class DeleteVolumeRequest;
 class DeleteVpcRequest;
 class DeleteVpcBlockPublicAccessExclusionRequest;
@@ -1499,6 +1558,9 @@ class DescribeRouteTablesRequest;
 class DescribeScheduledInstanceAvailabilityRequest;
 class DescribeScheduledInstancesRequest;
 class DescribeSecondaryInterfacesRequest;
+class DescribeSecondaryNetworkAclAssociationsRequest;
+class DescribeSecondaryNetworkAclEntriesRequest;
+class DescribeSecondaryNetworkAclsRequest;
 class DescribeSecondaryNetworksRequest;
 class DescribeSecondarySubnetsRequest;
 class DescribeSecurityGroupReferencesRequest;
@@ -1541,6 +1603,14 @@ class DescribeVerifiedAccessGroupsRequest;
 class DescribeVerifiedAccessInstanceLoggingConfigurationsRequest;
 class DescribeVerifiedAccessInstancesRequest;
 class DescribeVerifiedAccessTrustProvidersRequest;
+class DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest;
+class DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest;
+class DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest;
+class DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest;
+class DescribeVirtualEdgeNetworkGatewayRouteTablesRequest;
+class DescribeVirtualEdgeNetworkGatewayRoutesRequest;
+class DescribeVirtualEdgeNetworkGatewaysRequest;
+class DescribeVirtualEdgeNetworkRouteServerPeersRequest;
 class DescribeVolumeAttributeRequest;
 class DescribeVolumeStatusRequest;
 class DescribeVolumesRequest;
@@ -1847,6 +1917,7 @@ class RejectCapacityReservationBillingOwnershipRequest;
 class RejectTransitGatewayClientVpnAttachmentRequest;
 class RejectTransitGatewayMulticastDomainAssociationsRequest;
 class RejectTransitGatewayPeeringAttachmentRequest;
+class RejectTransitGatewaySseConnectAttachmentRequest;
 class RejectTransitGatewayVpcAttachmentRequest;
 class RejectVpcEndpointConnectionsRequest;
 class RejectVpcPeeringConnectionRequest;
@@ -1917,6 +1988,7 @@ typedef Aws::Utils::Outcome<AcceptTransitGatewayClientVpnAttachmentResponse, EC2
 typedef Aws::Utils::Outcome<AcceptTransitGatewayMulticastDomainAssociationsResponse, EC2Error>
     AcceptTransitGatewayMulticastDomainAssociationsOutcome;
 typedef Aws::Utils::Outcome<AcceptTransitGatewayPeeringAttachmentResponse, EC2Error> AcceptTransitGatewayPeeringAttachmentOutcome;
+typedef Aws::Utils::Outcome<AcceptTransitGatewaySseConnectAttachmentResponse, EC2Error> AcceptTransitGatewaySseConnectAttachmentOutcome;
 typedef Aws::Utils::Outcome<AcceptTransitGatewayVpcAttachmentResponse, EC2Error> AcceptTransitGatewayVpcAttachmentOutcome;
 typedef Aws::Utils::Outcome<AcceptVpcEndpointConnectionsResponse, EC2Error> AcceptVpcEndpointConnectionsOutcome;
 typedef Aws::Utils::Outcome<AcceptVpcPeeringConnectionResponse, EC2Error> AcceptVpcPeeringConnectionOutcome;
@@ -2053,6 +2125,9 @@ typedef Aws::Utils::Outcome<CreateRouteServerEndpointResponse, EC2Error> CreateR
 typedef Aws::Utils::Outcome<CreateRouteServerPeerResponse, EC2Error> CreateRouteServerPeerOutcome;
 typedef Aws::Utils::Outcome<CreateRouteTableResponse, EC2Error> CreateRouteTableOutcome;
 typedef Aws::Utils::Outcome<CreateSecondaryNetworkResponse, EC2Error> CreateSecondaryNetworkOutcome;
+typedef Aws::Utils::Outcome<CreateSecondaryNetworkAclResponse, EC2Error> CreateSecondaryNetworkAclOutcome;
+typedef Aws::Utils::Outcome<CreateSecondaryNetworkAclAssociationResponse, EC2Error> CreateSecondaryNetworkAclAssociationOutcome;
+typedef Aws::Utils::Outcome<CreateSecondaryNetworkAclEntriesResponse, EC2Error> CreateSecondaryNetworkAclEntriesOutcome;
 typedef Aws::Utils::Outcome<CreateSecondarySubnetResponse, EC2Error> CreateSecondarySubnetOutcome;
 typedef Aws::Utils::Outcome<CreateSecurityGroupResponse, EC2Error> CreateSecurityGroupOutcome;
 typedef Aws::Utils::Outcome<CreateSnapshotResponse, EC2Error> CreateSnapshotOutcome;
@@ -2086,6 +2161,14 @@ typedef Aws::Utils::Outcome<CreateVerifiedAccessEndpointResponse, EC2Error> Crea
 typedef Aws::Utils::Outcome<CreateVerifiedAccessGroupResponse, EC2Error> CreateVerifiedAccessGroupOutcome;
 typedef Aws::Utils::Outcome<CreateVerifiedAccessInstanceResponse, EC2Error> CreateVerifiedAccessInstanceOutcome;
 typedef Aws::Utils::Outcome<CreateVerifiedAccessTrustProviderResponse, EC2Error> CreateVerifiedAccessTrustProviderOutcome;
+typedef Aws::Utils::Outcome<CreateVirtualEdgeNetworkGatewayResponse, EC2Error> CreateVirtualEdgeNetworkGatewayOutcome;
+typedef Aws::Utils::Outcome<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse, EC2Error>
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome;
+typedef Aws::Utils::Outcome<CreateVirtualEdgeNetworkGatewayRouteTableResponse, EC2Error> CreateVirtualEdgeNetworkGatewayRouteTableOutcome;
+typedef Aws::Utils::Outcome<CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse, EC2Error>
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutcome;
+typedef Aws::Utils::Outcome<CreateVirtualEdgeNetworkGatewayRoutesResponse, EC2Error> CreateVirtualEdgeNetworkGatewayRoutesOutcome;
+typedef Aws::Utils::Outcome<CreateVirtualEdgeNetworkRouteServerPeerResponse, EC2Error> CreateVirtualEdgeNetworkRouteServerPeerOutcome;
 typedef Aws::Utils::Outcome<CreateVolumeResponse, EC2Error> CreateVolumeOutcome;
 typedef Aws::Utils::Outcome<CreateVpcResponse, EC2Error> CreateVpcOutcome;
 typedef Aws::Utils::Outcome<CreateVpcBlockPublicAccessExclusionResponse, EC2Error> CreateVpcBlockPublicAccessExclusionOutcome;
@@ -2158,6 +2241,9 @@ typedef Aws::Utils::Outcome<DeleteRouteServerEndpointResponse, EC2Error> DeleteR
 typedef Aws::Utils::Outcome<DeleteRouteServerPeerResponse, EC2Error> DeleteRouteServerPeerOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> DeleteRouteTableOutcome;
 typedef Aws::Utils::Outcome<DeleteSecondaryNetworkResponse, EC2Error> DeleteSecondaryNetworkOutcome;
+typedef Aws::Utils::Outcome<DeleteSecondaryNetworkAclResponse, EC2Error> DeleteSecondaryNetworkAclOutcome;
+typedef Aws::Utils::Outcome<DeleteSecondaryNetworkAclAssociationResponse, EC2Error> DeleteSecondaryNetworkAclAssociationOutcome;
+typedef Aws::Utils::Outcome<DeleteSecondaryNetworkAclEntriesResponse, EC2Error> DeleteSecondaryNetworkAclEntriesOutcome;
 typedef Aws::Utils::Outcome<DeleteSecondarySubnetResponse, EC2Error> DeleteSecondarySubnetOutcome;
 typedef Aws::Utils::Outcome<DeleteSecurityGroupResponse, EC2Error> DeleteSecurityGroupOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> DeleteSnapshotOutcome;
@@ -2190,6 +2276,14 @@ typedef Aws::Utils::Outcome<DeleteVerifiedAccessEndpointResponse, EC2Error> Dele
 typedef Aws::Utils::Outcome<DeleteVerifiedAccessGroupResponse, EC2Error> DeleteVerifiedAccessGroupOutcome;
 typedef Aws::Utils::Outcome<DeleteVerifiedAccessInstanceResponse, EC2Error> DeleteVerifiedAccessInstanceOutcome;
 typedef Aws::Utils::Outcome<DeleteVerifiedAccessTrustProviderResponse, EC2Error> DeleteVerifiedAccessTrustProviderOutcome;
+typedef Aws::Utils::Outcome<DeleteVirtualEdgeNetworkGatewayResponse, EC2Error> DeleteVirtualEdgeNetworkGatewayOutcome;
+typedef Aws::Utils::Outcome<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse, EC2Error>
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome;
+typedef Aws::Utils::Outcome<DeleteVirtualEdgeNetworkGatewayRouteTableResponse, EC2Error> DeleteVirtualEdgeNetworkGatewayRouteTableOutcome;
+typedef Aws::Utils::Outcome<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse, EC2Error>
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcome;
+typedef Aws::Utils::Outcome<DeleteVirtualEdgeNetworkGatewayRoutesResponse, EC2Error> DeleteVirtualEdgeNetworkGatewayRoutesOutcome;
+typedef Aws::Utils::Outcome<DeleteVirtualEdgeNetworkRouteServerPeerResponse, EC2Error> DeleteVirtualEdgeNetworkRouteServerPeerOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> DeleteVolumeOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> DeleteVpcOutcome;
 typedef Aws::Utils::Outcome<DeleteVpcBlockPublicAccessExclusionResponse, EC2Error> DeleteVpcBlockPublicAccessExclusionOutcome;
@@ -2355,6 +2449,9 @@ typedef Aws::Utils::Outcome<DescribeRouteTablesResponse, EC2Error> DescribeRoute
 typedef Aws::Utils::Outcome<DescribeScheduledInstanceAvailabilityResponse, EC2Error> DescribeScheduledInstanceAvailabilityOutcome;
 typedef Aws::Utils::Outcome<DescribeScheduledInstancesResponse, EC2Error> DescribeScheduledInstancesOutcome;
 typedef Aws::Utils::Outcome<DescribeSecondaryInterfacesResponse, EC2Error> DescribeSecondaryInterfacesOutcome;
+typedef Aws::Utils::Outcome<DescribeSecondaryNetworkAclAssociationsResponse, EC2Error> DescribeSecondaryNetworkAclAssociationsOutcome;
+typedef Aws::Utils::Outcome<DescribeSecondaryNetworkAclEntriesResponse, EC2Error> DescribeSecondaryNetworkAclEntriesOutcome;
+typedef Aws::Utils::Outcome<DescribeSecondaryNetworkAclsResponse, EC2Error> DescribeSecondaryNetworkAclsOutcome;
 typedef Aws::Utils::Outcome<DescribeSecondaryNetworksResponse, EC2Error> DescribeSecondaryNetworksOutcome;
 typedef Aws::Utils::Outcome<DescribeSecondarySubnetsResponse, EC2Error> DescribeSecondarySubnetsOutcome;
 typedef Aws::Utils::Outcome<DescribeSecurityGroupReferencesResponse, EC2Error> DescribeSecurityGroupReferencesOutcome;
@@ -2400,6 +2497,19 @@ typedef Aws::Utils::Outcome<DescribeVerifiedAccessInstanceLoggingConfigurationsR
     DescribeVerifiedAccessInstanceLoggingConfigurationsOutcome;
 typedef Aws::Utils::Outcome<DescribeVerifiedAccessInstancesResponse, EC2Error> DescribeVerifiedAccessInstancesOutcome;
 typedef Aws::Utils::Outcome<DescribeVerifiedAccessTrustProvidersResponse, EC2Error> DescribeVerifiedAccessTrustProvidersOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse, EC2Error>
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse, EC2Error>
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse, EC2Error>
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse, EC2Error>
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkGatewayRouteTablesResponse, EC2Error>
+    DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkGatewayRoutesResponse, EC2Error> DescribeVirtualEdgeNetworkGatewayRoutesOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkGatewaysResponse, EC2Error> DescribeVirtualEdgeNetworkGatewaysOutcome;
+typedef Aws::Utils::Outcome<DescribeVirtualEdgeNetworkRouteServerPeersResponse, EC2Error> DescribeVirtualEdgeNetworkRouteServerPeersOutcome;
 typedef Aws::Utils::Outcome<DescribeVolumeAttributeResponse, EC2Error> DescribeVolumeAttributeOutcome;
 typedef Aws::Utils::Outcome<DescribeVolumeStatusResponse, EC2Error> DescribeVolumeStatusOutcome;
 typedef Aws::Utils::Outcome<DescribeVolumesResponse, EC2Error> DescribeVolumesOutcome;
@@ -2728,6 +2838,7 @@ typedef Aws::Utils::Outcome<RejectTransitGatewayClientVpnAttachmentResponse, EC2
 typedef Aws::Utils::Outcome<RejectTransitGatewayMulticastDomainAssociationsResponse, EC2Error>
     RejectTransitGatewayMulticastDomainAssociationsOutcome;
 typedef Aws::Utils::Outcome<RejectTransitGatewayPeeringAttachmentResponse, EC2Error> RejectTransitGatewayPeeringAttachmentOutcome;
+typedef Aws::Utils::Outcome<RejectTransitGatewaySseConnectAttachmentResponse, EC2Error> RejectTransitGatewaySseConnectAttachmentOutcome;
 typedef Aws::Utils::Outcome<RejectTransitGatewayVpcAttachmentResponse, EC2Error> RejectTransitGatewayVpcAttachmentOutcome;
 typedef Aws::Utils::Outcome<RejectVpcEndpointConnectionsResponse, EC2Error> RejectVpcEndpointConnectionsOutcome;
 typedef Aws::Utils::Outcome<RejectVpcPeeringConnectionResponse, EC2Error> RejectVpcPeeringConnectionOutcome;
@@ -2800,6 +2911,7 @@ typedef std::future<AcceptReservedInstancesExchangeQuoteOutcome> AcceptReservedI
 typedef std::future<AcceptTransitGatewayClientVpnAttachmentOutcome> AcceptTransitGatewayClientVpnAttachmentOutcomeCallable;
 typedef std::future<AcceptTransitGatewayMulticastDomainAssociationsOutcome> AcceptTransitGatewayMulticastDomainAssociationsOutcomeCallable;
 typedef std::future<AcceptTransitGatewayPeeringAttachmentOutcome> AcceptTransitGatewayPeeringAttachmentOutcomeCallable;
+typedef std::future<AcceptTransitGatewaySseConnectAttachmentOutcome> AcceptTransitGatewaySseConnectAttachmentOutcomeCallable;
 typedef std::future<AcceptTransitGatewayVpcAttachmentOutcome> AcceptTransitGatewayVpcAttachmentOutcomeCallable;
 typedef std::future<AcceptVpcEndpointConnectionsOutcome> AcceptVpcEndpointConnectionsOutcomeCallable;
 typedef std::future<AcceptVpcPeeringConnectionOutcome> AcceptVpcPeeringConnectionOutcomeCallable;
@@ -2933,6 +3045,9 @@ typedef std::future<CreateRouteServerEndpointOutcome> CreateRouteServerEndpointO
 typedef std::future<CreateRouteServerPeerOutcome> CreateRouteServerPeerOutcomeCallable;
 typedef std::future<CreateRouteTableOutcome> CreateRouteTableOutcomeCallable;
 typedef std::future<CreateSecondaryNetworkOutcome> CreateSecondaryNetworkOutcomeCallable;
+typedef std::future<CreateSecondaryNetworkAclOutcome> CreateSecondaryNetworkAclOutcomeCallable;
+typedef std::future<CreateSecondaryNetworkAclAssociationOutcome> CreateSecondaryNetworkAclAssociationOutcomeCallable;
+typedef std::future<CreateSecondaryNetworkAclEntriesOutcome> CreateSecondaryNetworkAclEntriesOutcomeCallable;
 typedef std::future<CreateSecondarySubnetOutcome> CreateSecondarySubnetOutcomeCallable;
 typedef std::future<CreateSecurityGroupOutcome> CreateSecurityGroupOutcomeCallable;
 typedef std::future<CreateSnapshotOutcome> CreateSnapshotOutcomeCallable;
@@ -2965,6 +3080,14 @@ typedef std::future<CreateVerifiedAccessEndpointOutcome> CreateVerifiedAccessEnd
 typedef std::future<CreateVerifiedAccessGroupOutcome> CreateVerifiedAccessGroupOutcomeCallable;
 typedef std::future<CreateVerifiedAccessInstanceOutcome> CreateVerifiedAccessInstanceOutcomeCallable;
 typedef std::future<CreateVerifiedAccessTrustProviderOutcome> CreateVerifiedAccessTrustProviderOutcomeCallable;
+typedef std::future<CreateVirtualEdgeNetworkGatewayOutcome> CreateVirtualEdgeNetworkGatewayOutcomeCallable;
+typedef std::future<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome>
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutcomeCallable;
+typedef std::future<CreateVirtualEdgeNetworkGatewayRouteTableOutcome> CreateVirtualEdgeNetworkGatewayRouteTableOutcomeCallable;
+typedef std::future<CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutcome>
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutcomeCallable;
+typedef std::future<CreateVirtualEdgeNetworkGatewayRoutesOutcome> CreateVirtualEdgeNetworkGatewayRoutesOutcomeCallable;
+typedef std::future<CreateVirtualEdgeNetworkRouteServerPeerOutcome> CreateVirtualEdgeNetworkRouteServerPeerOutcomeCallable;
 typedef std::future<CreateVolumeOutcome> CreateVolumeOutcomeCallable;
 typedef std::future<CreateVpcOutcome> CreateVpcOutcomeCallable;
 typedef std::future<CreateVpcBlockPublicAccessExclusionOutcome> CreateVpcBlockPublicAccessExclusionOutcomeCallable;
@@ -3036,6 +3159,9 @@ typedef std::future<DeleteRouteServerEndpointOutcome> DeleteRouteServerEndpointO
 typedef std::future<DeleteRouteServerPeerOutcome> DeleteRouteServerPeerOutcomeCallable;
 typedef std::future<DeleteRouteTableOutcome> DeleteRouteTableOutcomeCallable;
 typedef std::future<DeleteSecondaryNetworkOutcome> DeleteSecondaryNetworkOutcomeCallable;
+typedef std::future<DeleteSecondaryNetworkAclOutcome> DeleteSecondaryNetworkAclOutcomeCallable;
+typedef std::future<DeleteSecondaryNetworkAclAssociationOutcome> DeleteSecondaryNetworkAclAssociationOutcomeCallable;
+typedef std::future<DeleteSecondaryNetworkAclEntriesOutcome> DeleteSecondaryNetworkAclEntriesOutcomeCallable;
 typedef std::future<DeleteSecondarySubnetOutcome> DeleteSecondarySubnetOutcomeCallable;
 typedef std::future<DeleteSecurityGroupOutcome> DeleteSecurityGroupOutcomeCallable;
 typedef std::future<DeleteSnapshotOutcome> DeleteSnapshotOutcomeCallable;
@@ -3067,6 +3193,14 @@ typedef std::future<DeleteVerifiedAccessEndpointOutcome> DeleteVerifiedAccessEnd
 typedef std::future<DeleteVerifiedAccessGroupOutcome> DeleteVerifiedAccessGroupOutcomeCallable;
 typedef std::future<DeleteVerifiedAccessInstanceOutcome> DeleteVerifiedAccessInstanceOutcomeCallable;
 typedef std::future<DeleteVerifiedAccessTrustProviderOutcome> DeleteVerifiedAccessTrustProviderOutcomeCallable;
+typedef std::future<DeleteVirtualEdgeNetworkGatewayOutcome> DeleteVirtualEdgeNetworkGatewayOutcomeCallable;
+typedef std::future<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome>
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcomeCallable;
+typedef std::future<DeleteVirtualEdgeNetworkGatewayRouteTableOutcome> DeleteVirtualEdgeNetworkGatewayRouteTableOutcomeCallable;
+typedef std::future<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcome>
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcomeCallable;
+typedef std::future<DeleteVirtualEdgeNetworkGatewayRoutesOutcome> DeleteVirtualEdgeNetworkGatewayRoutesOutcomeCallable;
+typedef std::future<DeleteVirtualEdgeNetworkRouteServerPeerOutcome> DeleteVirtualEdgeNetworkRouteServerPeerOutcomeCallable;
 typedef std::future<DeleteVolumeOutcome> DeleteVolumeOutcomeCallable;
 typedef std::future<DeleteVpcOutcome> DeleteVpcOutcomeCallable;
 typedef std::future<DeleteVpcBlockPublicAccessExclusionOutcome> DeleteVpcBlockPublicAccessExclusionOutcomeCallable;
@@ -3223,6 +3357,9 @@ typedef std::future<DescribeRouteTablesOutcome> DescribeRouteTablesOutcomeCallab
 typedef std::future<DescribeScheduledInstanceAvailabilityOutcome> DescribeScheduledInstanceAvailabilityOutcomeCallable;
 typedef std::future<DescribeScheduledInstancesOutcome> DescribeScheduledInstancesOutcomeCallable;
 typedef std::future<DescribeSecondaryInterfacesOutcome> DescribeSecondaryInterfacesOutcomeCallable;
+typedef std::future<DescribeSecondaryNetworkAclAssociationsOutcome> DescribeSecondaryNetworkAclAssociationsOutcomeCallable;
+typedef std::future<DescribeSecondaryNetworkAclEntriesOutcome> DescribeSecondaryNetworkAclEntriesOutcomeCallable;
+typedef std::future<DescribeSecondaryNetworkAclsOutcome> DescribeSecondaryNetworkAclsOutcomeCallable;
 typedef std::future<DescribeSecondaryNetworksOutcome> DescribeSecondaryNetworksOutcomeCallable;
 typedef std::future<DescribeSecondarySubnetsOutcome> DescribeSecondarySubnetsOutcomeCallable;
 typedef std::future<DescribeSecurityGroupReferencesOutcome> DescribeSecurityGroupReferencesOutcomeCallable;
@@ -3267,6 +3404,16 @@ typedef std::future<DescribeVerifiedAccessInstanceLoggingConfigurationsOutcome>
     DescribeVerifiedAccessInstanceLoggingConfigurationsOutcomeCallable;
 typedef std::future<DescribeVerifiedAccessInstancesOutcome> DescribeVerifiedAccessInstancesOutcomeCallable;
 typedef std::future<DescribeVerifiedAccessTrustProvidersOutcome> DescribeVerifiedAccessTrustProvidersOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutcome>
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome>
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkGatewayRouteTableFibOutcome> DescribeVirtualEdgeNetworkGatewayRouteTableFibOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkGatewayRouteTableRibOutcome> DescribeVirtualEdgeNetworkGatewayRouteTableRibOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome> DescribeVirtualEdgeNetworkGatewayRouteTablesOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkGatewayRoutesOutcome> DescribeVirtualEdgeNetworkGatewayRoutesOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkGatewaysOutcome> DescribeVirtualEdgeNetworkGatewaysOutcomeCallable;
+typedef std::future<DescribeVirtualEdgeNetworkRouteServerPeersOutcome> DescribeVirtualEdgeNetworkRouteServerPeersOutcomeCallable;
 typedef std::future<DescribeVolumeAttributeOutcome> DescribeVolumeAttributeOutcomeCallable;
 typedef std::future<DescribeVolumeStatusOutcome> DescribeVolumeStatusOutcomeCallable;
 typedef std::future<DescribeVolumesOutcome> DescribeVolumesOutcomeCallable;
@@ -3574,6 +3721,7 @@ typedef std::future<RejectCapacityReservationBillingOwnershipOutcome> RejectCapa
 typedef std::future<RejectTransitGatewayClientVpnAttachmentOutcome> RejectTransitGatewayClientVpnAttachmentOutcomeCallable;
 typedef std::future<RejectTransitGatewayMulticastDomainAssociationsOutcome> RejectTransitGatewayMulticastDomainAssociationsOutcomeCallable;
 typedef std::future<RejectTransitGatewayPeeringAttachmentOutcome> RejectTransitGatewayPeeringAttachmentOutcomeCallable;
+typedef std::future<RejectTransitGatewaySseConnectAttachmentOutcome> RejectTransitGatewaySseConnectAttachmentOutcomeCallable;
 typedef std::future<RejectTransitGatewayVpcAttachmentOutcome> RejectTransitGatewayVpcAttachmentOutcomeCallable;
 typedef std::future<RejectVpcEndpointConnectionsOutcome> RejectVpcEndpointConnectionsOutcomeCallable;
 typedef std::future<RejectVpcPeeringConnectionOutcome> RejectVpcPeeringConnectionOutcomeCallable;
@@ -3664,6 +3812,10 @@ typedef std::function<void(const EC2Client*, const Model::AcceptTransitGatewayPe
                            const Model::AcceptTransitGatewayPeeringAttachmentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AcceptTransitGatewayPeeringAttachmentResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::AcceptTransitGatewaySseConnectAttachmentRequest&,
+                           const Model::AcceptTransitGatewaySseConnectAttachmentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AcceptTransitGatewaySseConnectAttachmentResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::AcceptTransitGatewayVpcAttachmentRequest&,
                            const Model::AcceptTransitGatewayVpcAttachmentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -4100,6 +4252,17 @@ typedef std::function<void(const EC2Client*, const Model::CreateRouteTableReques
 typedef std::function<void(const EC2Client*, const Model::CreateSecondaryNetworkRequest&, const Model::CreateSecondaryNetworkOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateSecondaryNetworkResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateSecondaryNetworkAclRequest&, const Model::CreateSecondaryNetworkAclOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateSecondaryNetworkAclResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateSecondaryNetworkAclAssociationRequest&,
+                           const Model::CreateSecondaryNetworkAclAssociationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateSecondaryNetworkAclAssociationResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateSecondaryNetworkAclEntriesRequest&,
+                           const Model::CreateSecondaryNetworkAclEntriesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateSecondaryNetworkAclEntriesResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::CreateSecondarySubnetRequest&, const Model::CreateSecondarySubnetOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateSecondarySubnetResponseReceivedHandler;
@@ -4213,6 +4376,30 @@ typedef std::function<void(const EC2Client*, const Model::CreateVerifiedAccessTr
                            const Model::CreateVerifiedAccessTrustProviderOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateVerifiedAccessTrustProviderResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateVirtualEdgeNetworkGatewayRequest&,
+                           const Model::CreateVirtualEdgeNetworkGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateVirtualEdgeNetworkGatewayResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest&,
+                           const Model::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateVirtualEdgeNetworkGatewayRouteTableRequest&,
+                           const Model::CreateVirtualEdgeNetworkGatewayRouteTableOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateVirtualEdgeNetworkGatewayRouteTableResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest&,
+                           const Model::CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateVirtualEdgeNetworkGatewayRoutesRequest&,
+                           const Model::CreateVirtualEdgeNetworkGatewayRoutesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateVirtualEdgeNetworkGatewayRoutesResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::CreateVirtualEdgeNetworkRouteServerPeerRequest&,
+                           const Model::CreateVirtualEdgeNetworkRouteServerPeerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateVirtualEdgeNetworkRouteServerPeerResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::CreateVolumeRequest&, const Model::CreateVolumeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateVolumeResponseReceivedHandler;
@@ -4448,6 +4635,17 @@ typedef std::function<void(const EC2Client*, const Model::DeleteRouteTableReques
 typedef std::function<void(const EC2Client*, const Model::DeleteSecondaryNetworkRequest&, const Model::DeleteSecondaryNetworkOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteSecondaryNetworkResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteSecondaryNetworkAclRequest&, const Model::DeleteSecondaryNetworkAclOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteSecondaryNetworkAclResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteSecondaryNetworkAclAssociationRequest&,
+                           const Model::DeleteSecondaryNetworkAclAssociationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteSecondaryNetworkAclAssociationResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteSecondaryNetworkAclEntriesRequest&,
+                           const Model::DeleteSecondaryNetworkAclEntriesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteSecondaryNetworkAclEntriesResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::DeleteSecondarySubnetRequest&, const Model::DeleteSecondarySubnetOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteSecondarySubnetResponseReceivedHandler;
@@ -4559,6 +4757,30 @@ typedef std::function<void(const EC2Client*, const Model::DeleteVerifiedAccessTr
                            const Model::DeleteVerifiedAccessTrustProviderOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteVerifiedAccessTrustProviderResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteVirtualEdgeNetworkGatewayRequest&,
+                           const Model::DeleteVirtualEdgeNetworkGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteVirtualEdgeNetworkGatewayResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest&,
+                           const Model::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteVirtualEdgeNetworkGatewayRouteTableRequest&,
+                           const Model::DeleteVirtualEdgeNetworkGatewayRouteTableOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteVirtualEdgeNetworkGatewayRouteTableResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest&,
+                           const Model::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteVirtualEdgeNetworkGatewayRoutesRequest&,
+                           const Model::DeleteVirtualEdgeNetworkGatewayRoutesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteVirtualEdgeNetworkGatewayRoutesResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DeleteVirtualEdgeNetworkRouteServerPeerRequest&,
+                           const Model::DeleteVirtualEdgeNetworkRouteServerPeerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteVirtualEdgeNetworkRouteServerPeerResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::DeleteVolumeRequest&, const Model::DeleteVolumeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteVolumeResponseReceivedHandler;
@@ -5083,6 +5305,18 @@ typedef std::function<void(const EC2Client*, const Model::DescribeScheduledInsta
 typedef std::function<void(const EC2Client*, const Model::DescribeSecondaryInterfacesRequest&,
                            const Model::DescribeSecondaryInterfacesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeSecondaryInterfacesResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeSecondaryNetworkAclAssociationsRequest&,
+                           const Model::DescribeSecondaryNetworkAclAssociationsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeSecondaryNetworkAclAssociationsResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeSecondaryNetworkAclEntriesRequest&,
+                           const Model::DescribeSecondaryNetworkAclEntriesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeSecondaryNetworkAclEntriesResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeSecondaryNetworkAclsRequest&,
+                           const Model::DescribeSecondaryNetworkAclsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeSecondaryNetworkAclsResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::DescribeSecondaryNetworksRequest&, const Model::DescribeSecondaryNetworksOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeSecondaryNetworksResponseReceivedHandler;
@@ -5236,6 +5470,38 @@ typedef std::function<void(const EC2Client*, const Model::DescribeVerifiedAccess
                            const Model::DescribeVerifiedAccessTrustProvidersOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeVerifiedAccessTrustProvidersResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest&,
+                           const Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest&,
+                           const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest&,
+                           const Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest&,
+                           const Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest&,
+                           const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkGatewayRouteTablesResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest&,
+                           const Model::DescribeVirtualEdgeNetworkGatewayRoutesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkGatewayRoutesResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkGatewaysRequest&,
+                           const Model::DescribeVirtualEdgeNetworkGatewaysOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkGatewaysResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest&,
+                           const Model::DescribeVirtualEdgeNetworkRouteServerPeersOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeVirtualEdgeNetworkRouteServerPeersResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::DescribeVolumeAttributeRequest&, const Model::DescribeVolumeAttributeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeVolumeAttributeResponseReceivedHandler;
@@ -6314,6 +6580,10 @@ typedef std::function<void(const EC2Client*, const Model::RejectTransitGatewayPe
                            const Model::RejectTransitGatewayPeeringAttachmentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RejectTransitGatewayPeeringAttachmentResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::RejectTransitGatewaySseConnectAttachmentRequest&,
+                           const Model::RejectTransitGatewaySseConnectAttachmentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    RejectTransitGatewaySseConnectAttachmentResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::RejectTransitGatewayVpcAttachmentRequest&,
                            const Model::RejectTransitGatewayVpcAttachmentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

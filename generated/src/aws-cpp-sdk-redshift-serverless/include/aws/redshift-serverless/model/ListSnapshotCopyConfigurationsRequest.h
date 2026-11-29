@@ -32,23 +32,6 @@ class ListSnapshotCopyConfigurationsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return.
-   * You can use <code>nextToken</code> to display the next page of results.</p>
-   */
-  inline int GetMaxResults() const { return m_maxResults; }
-  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
-  inline void SetMaxResults(int value) {
-    m_maxResultsHasBeenSet = true;
-    m_maxResults = value;
-  }
-  inline ListSnapshotCopyConfigurationsRequest& WithMaxResults(int value) {
-    SetMaxResults(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The namespace from which to list all snapshot copy configurations.</p>
    */
   inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
@@ -84,15 +67,32 @@ class ListSnapshotCopyConfigurationsRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
- private:
-  int m_maxResults{0};
 
+  ///@{
+  /**
+   * <p>An optional parameter that specifies the maximum number of results to return.
+   * You can use <code>nextToken</code> to display the next page of results.</p>
+   */
+  inline int GetMaxResults() const { return m_maxResults; }
+  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
+  inline void SetMaxResults(int value) {
+    m_maxResultsHasBeenSet = true;
+    m_maxResults = value;
+  }
+  inline ListSnapshotCopyConfigurationsRequest& WithMaxResults(int value) {
+    SetMaxResults(value);
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_namespaceName;
 
   Aws::String m_nextToken;
-  bool m_maxResultsHasBeenSet = false;
+
+  int m_maxResults{0};
   bool m_namespaceNameHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
 };
 
 }  // namespace Model

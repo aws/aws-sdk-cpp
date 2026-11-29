@@ -9,6 +9,7 @@
 #include <aws/glue/Glue_EXPORTS.h>
 #include <aws/glue/model/AuthenticationType.h>
 #include <aws/glue/model/BasicAuthenticationCredentials.h>
+#include <aws/glue/model/CredentialBrokerProperties.h>
 #include <aws/glue/model/OAuth2PropertiesInput.h>
 
 #include <utility>
@@ -111,6 +112,25 @@ class AuthenticationConfigurationInput {
 
   ///@{
   /**
+   * <p>Credential broker settings used to obtain OAuth tokens for this
+   * connection.</p>
+   */
+  inline const CredentialBrokerProperties& GetCredentialBrokerProperties() const { return m_credentialBrokerProperties; }
+  inline bool CredentialBrokerPropertiesHasBeenSet() const { return m_credentialBrokerPropertiesHasBeenSet; }
+  template <typename CredentialBrokerPropertiesT = CredentialBrokerProperties>
+  void SetCredentialBrokerProperties(CredentialBrokerPropertiesT&& value) {
+    m_credentialBrokerPropertiesHasBeenSet = true;
+    m_credentialBrokerProperties = std::forward<CredentialBrokerPropertiesT>(value);
+  }
+  template <typename CredentialBrokerPropertiesT = CredentialBrokerProperties>
+  AuthenticationConfigurationInput& WithCredentialBrokerProperties(CredentialBrokerPropertiesT&& value) {
+    SetCredentialBrokerProperties(std::forward<CredentialBrokerPropertiesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The credentials used when the authentication type is basic
    * authentication.</p>
    */
@@ -163,6 +183,8 @@ class AuthenticationConfigurationInput {
 
   Aws::String m_kmsKeyArn;
 
+  CredentialBrokerProperties m_credentialBrokerProperties;
+
   BasicAuthenticationCredentials m_basicAuthenticationCredentials;
 
   Aws::Map<Aws::String, Aws::String> m_customAuthenticationCredentials;
@@ -170,6 +192,7 @@ class AuthenticationConfigurationInput {
   bool m_oAuth2PropertiesHasBeenSet = false;
   bool m_secretArnHasBeenSet = false;
   bool m_kmsKeyArnHasBeenSet = false;
+  bool m_credentialBrokerPropertiesHasBeenSet = false;
   bool m_basicAuthenticationCredentialsHasBeenSet = false;
   bool m_customAuthenticationCredentialsHasBeenSet = false;
 };

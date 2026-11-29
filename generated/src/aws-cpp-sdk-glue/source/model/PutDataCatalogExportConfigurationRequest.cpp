@@ -27,6 +27,14 @@ Aws::String PutDataCatalogExportConfigurationRequest::SerializePayload() const {
     payload.WithObject("Assets", m_assets.Jsonize());
   }
 
+  if (m_lineageHasBeenSet) {
+    payload.WithObject("Lineage", m_lineage.Jsonize());
+  }
+
+  if (m_dataQualityHasBeenSet) {
+    payload.WithObject("DataQuality", m_dataQuality.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }
 

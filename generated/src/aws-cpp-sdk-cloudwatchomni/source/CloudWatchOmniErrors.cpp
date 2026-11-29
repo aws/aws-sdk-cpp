@@ -4,6 +4,7 @@
  */
 
 #include <aws/cloudwatchomni/CloudWatchOmniErrors.h>
+#include <aws/cloudwatchomni/model/AccessDeniedException.h>
 #include <aws/cloudwatchomni/model/ConflictException.h>
 #include <aws/cloudwatchomni/model/InternalServerException.h>
 #include <aws/cloudwatchomni/model/ResourceNotFoundException.h>
@@ -53,6 +54,13 @@ AWS_CLOUDWATCHOMNI_API ValidationException CloudWatchOmniError::GetModeledError(
   assert(this->GetErrorType() == CloudWatchOmniErrors::VALIDATION);
   Aws::Utils::Cbor::CborValue payload(this->GetCborPayload());
   return ValidationException(payload.GetDecoder());
+}
+
+template <>
+AWS_CLOUDWATCHOMNI_API AccessDeniedException CloudWatchOmniError::GetModeledError() {
+  assert(this->GetErrorType() == CloudWatchOmniErrors::ACCESS_DENIED);
+  Aws::Utils::Cbor::CborValue payload(this->GetCborPayload());
+  return AccessDeniedException(payload.GetDecoder());
 }
 
 namespace CloudWatchOmniErrorMapper {

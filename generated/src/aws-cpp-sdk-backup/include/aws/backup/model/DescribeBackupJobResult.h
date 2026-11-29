@@ -122,9 +122,10 @@ class DescribeBackupJobResult {
   ///@{
   /**
    * <p>The type of backup vault where the recovery point is stored. Valid values are
-   * <code>BACKUP_VAULT</code> for standard backup vaults and
-   * <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped
-   * vaults.</p>
+   * <code>BACKUP_VAULT</code> for standard backup vaults,
+   * <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults,
+   * and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup
+   * appliance.</p>
    */
   inline const Aws::String& GetVaultType() const { return m_vaultType; }
   template <typename VaultTypeT = Aws::String>
@@ -643,6 +644,25 @@ class DescribeBackupJobResult {
   ///@}
 
   ///@{
+  /**
+   * <p>A code that gives more detail about the progress of a running backup job. For
+   * example, for log backups of resources that you register with a backup appliance,
+   * this code shows the log capture status of the job.</p>
+   */
+  inline const Aws::String& GetJobStatusCode() const { return m_jobStatusCode; }
+  template <typename JobStatusCodeT = Aws::String>
+  void SetJobStatusCode(JobStatusCodeT&& value) {
+    m_jobStatusCodeHasBeenSet = true;
+    m_jobStatusCode = std::forward<JobStatusCodeT>(value);
+  }
+  template <typename JobStatusCodeT = Aws::String>
+  DescribeBackupJobResult& WithJobStatusCode(JobStatusCodeT&& value) {
+    SetJobStatusCode(std::forward<JobStatusCodeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -723,6 +743,8 @@ class DescribeBackupJobResult {
 
   Aws::String m_messageCategory;
 
+  Aws::String m_jobStatusCode;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_accountIdHasBeenSet = false;
@@ -757,6 +779,7 @@ class DescribeBackupJobResult {
   bool m_resourceNameHasBeenSet = false;
   bool m_initiationDateHasBeenSet = false;
   bool m_messageCategoryHasBeenSet = false;
+  bool m_jobStatusCodeHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

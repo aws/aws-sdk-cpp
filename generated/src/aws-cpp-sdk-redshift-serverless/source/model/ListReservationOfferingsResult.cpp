@@ -22,10 +22,6 @@ ListReservationOfferingsResult::ListReservationOfferingsResult(const Aws::Amazon
 ListReservationOfferingsResult& ListReservationOfferingsResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("nextToken")) {
-    m_nextToken = jsonValue.GetString("nextToken");
-    m_nextTokenHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("reservationOfferingsList")) {
     Aws::Utils::Array<JsonView> reservationOfferingsListJsonList = jsonValue.GetArray("reservationOfferingsList");
     for (unsigned reservationOfferingsListIndex = 0; reservationOfferingsListIndex < reservationOfferingsListJsonList.GetLength();
@@ -33,6 +29,10 @@ ListReservationOfferingsResult& ListReservationOfferingsResult::operator=(const 
       m_reservationOfferingsList.push_back(reservationOfferingsListJsonList[reservationOfferingsListIndex].AsObject());
     }
     m_reservationOfferingsListHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("nextToken")) {
+    m_nextToken = jsonValue.GetString("nextToken");
+    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

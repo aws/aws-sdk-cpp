@@ -23,6 +23,7 @@ static const int IAM_ROOT_HASH = HashingUtils::HashString("IAM_ROOT");
 static const int ACCESS_PROFILE_HASH = HashingUtils::HashString("ACCESS_PROFILE");
 static const int ALERT_HASH = HashingUtils::HashString("ALERT");
 static const int AGENT_HASH = HashingUtils::HashString("AGENT");
+static const int SLO_HASH = HashingUtils::HashString("SLO");
 
 AccessGrantPrincipalType GetAccessGrantPrincipalTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -42,6 +43,8 @@ AccessGrantPrincipalType GetAccessGrantPrincipalTypeForName(const Aws::String& n
     return AccessGrantPrincipalType::ALERT;
   } else if (hashCode == AGENT_HASH) {
     return AccessGrantPrincipalType::AGENT;
+  } else if (hashCode == SLO_HASH) {
+    return AccessGrantPrincipalType::SLO;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -72,6 +75,8 @@ Aws::String GetNameForAccessGrantPrincipalType(AccessGrantPrincipalType enumValu
       return "ALERT";
     case AccessGrantPrincipalType::AGENT:
       return "AGENT";
+    case AccessGrantPrincipalType::SLO:
+      return "SLO";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

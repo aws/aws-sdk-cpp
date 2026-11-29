@@ -38,6 +38,9 @@
 #include <aws/networkmanager/model/CreateLinkResult.h>
 #include <aws/networkmanager/model/CreateSiteResult.h>
 #include <aws/networkmanager/model/CreateSiteToSiteVpnAttachmentResult.h>
+#include <aws/networkmanager/model/CreateSseConnectAttachmentResult.h>
+#include <aws/networkmanager/model/CreateSseConnectResult.h>
+#include <aws/networkmanager/model/CreateSseConnectTransitGatewayAttachmentResult.h>
 #include <aws/networkmanager/model/CreateTransitGatewayPeeringResult.h>
 #include <aws/networkmanager/model/CreateTransitGatewayRouteTableAttachmentResult.h>
 #include <aws/networkmanager/model/CreateVpcAttachmentResult.h>
@@ -54,6 +57,8 @@
 #include <aws/networkmanager/model/DeletePeeringResult.h>
 #include <aws/networkmanager/model/DeleteResourcePolicyResult.h>
 #include <aws/networkmanager/model/DeleteSiteResult.h>
+#include <aws/networkmanager/model/DeleteSseConnectResult.h>
+#include <aws/networkmanager/model/DeleteSseConnectTransitGatewayAttachmentResult.h>
 #include <aws/networkmanager/model/DeregisterTransitGatewayResult.h>
 #include <aws/networkmanager/model/DescribeGlobalNetworksRequest.h>
 #include <aws/networkmanager/model/DescribeGlobalNetworksResult.h>
@@ -88,6 +93,10 @@
 #include <aws/networkmanager/model/GetRouteAnalysisResult.h>
 #include <aws/networkmanager/model/GetSiteToSiteVpnAttachmentResult.h>
 #include <aws/networkmanager/model/GetSitesResult.h>
+#include <aws/networkmanager/model/GetSseConnectAttachmentResult.h>
+#include <aws/networkmanager/model/GetSseConnectResult.h>
+#include <aws/networkmanager/model/GetSseConnectRoutesResult.h>
+#include <aws/networkmanager/model/GetSseConnectTransitGatewayAttachmentResult.h>
 #include <aws/networkmanager/model/GetTransitGatewayConnectPeerAssociationsResult.h>
 #include <aws/networkmanager/model/GetTransitGatewayPeeringResult.h>
 #include <aws/networkmanager/model/GetTransitGatewayRegistrationsResult.h>
@@ -114,6 +123,11 @@
 #include <aws/networkmanager/model/ListOrganizationServiceAccessStatusResult.h>
 #include <aws/networkmanager/model/ListPeeringsRequest.h>
 #include <aws/networkmanager/model/ListPeeringsResult.h>
+#include <aws/networkmanager/model/ListSSERegionsResult.h>
+#include <aws/networkmanager/model/ListSseConnectTransitGatewayAttachmentsRequest.h>
+#include <aws/networkmanager/model/ListSseConnectTransitGatewayAttachmentsResult.h>
+#include <aws/networkmanager/model/ListSseConnectsRequest.h>
+#include <aws/networkmanager/model/ListSseConnectsResult.h>
 #include <aws/networkmanager/model/ListTagsForResourceResult.h>
 #include <aws/networkmanager/model/PutAttachmentRoutingPolicyLabelResult.h>
 #include <aws/networkmanager/model/PutCoreNetworkPolicyResult.h>
@@ -136,6 +150,7 @@
 #include <aws/networkmanager/model/UpdateLinkResult.h>
 #include <aws/networkmanager/model/UpdateNetworkResourceMetadataResult.h>
 #include <aws/networkmanager/model/UpdateSiteResult.h>
+#include <aws/networkmanager/model/UpdateSseConnectResult.h>
 #include <aws/networkmanager/model/UpdateVpcAttachmentResult.h>
 /* End of service model headers required in NetworkManagerClient header */
 
@@ -188,6 +203,9 @@ class CreateGlobalNetworkRequest;
 class CreateLinkRequest;
 class CreateSiteRequest;
 class CreateSiteToSiteVpnAttachmentRequest;
+class CreateSseConnectRequest;
+class CreateSseConnectAttachmentRequest;
+class CreateSseConnectTransitGatewayAttachmentRequest;
 class CreateTransitGatewayPeeringRequest;
 class CreateTransitGatewayRouteTableAttachmentRequest;
 class CreateVpcAttachmentRequest;
@@ -204,6 +222,8 @@ class DeleteLinkRequest;
 class DeletePeeringRequest;
 class DeleteResourcePolicyRequest;
 class DeleteSiteRequest;
+class DeleteSseConnectRequest;
+class DeleteSseConnectTransitGatewayAttachmentRequest;
 class DeregisterTransitGatewayRequest;
 class DescribeGlobalNetworksRequest;
 class DisassociateConnectPeerRequest;
@@ -237,6 +257,10 @@ class GetResourcePolicyRequest;
 class GetRouteAnalysisRequest;
 class GetSiteToSiteVpnAttachmentRequest;
 class GetSitesRequest;
+class GetSseConnectRequest;
+class GetSseConnectAttachmentRequest;
+class GetSseConnectRoutesRequest;
+class GetSseConnectTransitGatewayAttachmentRequest;
 class GetTransitGatewayConnectPeerAssociationsRequest;
 class GetTransitGatewayPeeringRequest;
 class GetTransitGatewayRegistrationsRequest;
@@ -256,6 +280,9 @@ class ListCoreNetworkRoutingInformationRequest;
 class ListCoreNetworksRequest;
 class ListOrganizationServiceAccessStatusRequest;
 class ListPeeringsRequest;
+class ListSSERegionsRequest;
+class ListSseConnectTransitGatewayAttachmentsRequest;
+class ListSseConnectsRequest;
 class ListTagsForResourceRequest;
 class PutAttachmentRoutingPolicyLabelRequest;
 class PutCoreNetworkPolicyRequest;
@@ -278,6 +305,7 @@ class UpdateGlobalNetworkRequest;
 class UpdateLinkRequest;
 class UpdateNetworkResourceMetadataRequest;
 class UpdateSiteRequest;
+class UpdateSseConnectRequest;
 class UpdateVpcAttachmentRequest;
 /* End of service model forward declarations required in NetworkManagerClient header */
 
@@ -301,6 +329,10 @@ typedef Aws::Utils::Outcome<CreateGlobalNetworkResult, NetworkManagerError> Crea
 typedef Aws::Utils::Outcome<CreateLinkResult, NetworkManagerError> CreateLinkOutcome;
 typedef Aws::Utils::Outcome<CreateSiteResult, NetworkManagerError> CreateSiteOutcome;
 typedef Aws::Utils::Outcome<CreateSiteToSiteVpnAttachmentResult, NetworkManagerError> CreateSiteToSiteVpnAttachmentOutcome;
+typedef Aws::Utils::Outcome<CreateSseConnectResult, NetworkManagerError> CreateSseConnectOutcome;
+typedef Aws::Utils::Outcome<CreateSseConnectAttachmentResult, NetworkManagerError> CreateSseConnectAttachmentOutcome;
+typedef Aws::Utils::Outcome<CreateSseConnectTransitGatewayAttachmentResult, NetworkManagerError>
+    CreateSseConnectTransitGatewayAttachmentOutcome;
 typedef Aws::Utils::Outcome<CreateTransitGatewayPeeringResult, NetworkManagerError> CreateTransitGatewayPeeringOutcome;
 typedef Aws::Utils::Outcome<CreateTransitGatewayRouteTableAttachmentResult, NetworkManagerError>
     CreateTransitGatewayRouteTableAttachmentOutcome;
@@ -319,6 +351,9 @@ typedef Aws::Utils::Outcome<DeleteLinkResult, NetworkManagerError> DeleteLinkOut
 typedef Aws::Utils::Outcome<DeletePeeringResult, NetworkManagerError> DeletePeeringOutcome;
 typedef Aws::Utils::Outcome<DeleteResourcePolicyResult, NetworkManagerError> DeleteResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<DeleteSiteResult, NetworkManagerError> DeleteSiteOutcome;
+typedef Aws::Utils::Outcome<DeleteSseConnectResult, NetworkManagerError> DeleteSseConnectOutcome;
+typedef Aws::Utils::Outcome<DeleteSseConnectTransitGatewayAttachmentResult, NetworkManagerError>
+    DeleteSseConnectTransitGatewayAttachmentOutcome;
 typedef Aws::Utils::Outcome<DeregisterTransitGatewayResult, NetworkManagerError> DeregisterTransitGatewayOutcome;
 typedef Aws::Utils::Outcome<DescribeGlobalNetworksResult, NetworkManagerError> DescribeGlobalNetworksOutcome;
 typedef Aws::Utils::Outcome<DisassociateConnectPeerResult, NetworkManagerError> DisassociateConnectPeerOutcome;
@@ -352,6 +387,10 @@ typedef Aws::Utils::Outcome<GetResourcePolicyResult, NetworkManagerError> GetRes
 typedef Aws::Utils::Outcome<GetRouteAnalysisResult, NetworkManagerError> GetRouteAnalysisOutcome;
 typedef Aws::Utils::Outcome<GetSiteToSiteVpnAttachmentResult, NetworkManagerError> GetSiteToSiteVpnAttachmentOutcome;
 typedef Aws::Utils::Outcome<GetSitesResult, NetworkManagerError> GetSitesOutcome;
+typedef Aws::Utils::Outcome<GetSseConnectResult, NetworkManagerError> GetSseConnectOutcome;
+typedef Aws::Utils::Outcome<GetSseConnectAttachmentResult, NetworkManagerError> GetSseConnectAttachmentOutcome;
+typedef Aws::Utils::Outcome<GetSseConnectRoutesResult, NetworkManagerError> GetSseConnectRoutesOutcome;
+typedef Aws::Utils::Outcome<GetSseConnectTransitGatewayAttachmentResult, NetworkManagerError> GetSseConnectTransitGatewayAttachmentOutcome;
 typedef Aws::Utils::Outcome<GetTransitGatewayConnectPeerAssociationsResult, NetworkManagerError>
     GetTransitGatewayConnectPeerAssociationsOutcome;
 typedef Aws::Utils::Outcome<GetTransitGatewayPeeringResult, NetworkManagerError> GetTransitGatewayPeeringOutcome;
@@ -373,6 +412,10 @@ typedef Aws::Utils::Outcome<ListCoreNetworkRoutingInformationResult, NetworkMana
 typedef Aws::Utils::Outcome<ListCoreNetworksResult, NetworkManagerError> ListCoreNetworksOutcome;
 typedef Aws::Utils::Outcome<ListOrganizationServiceAccessStatusResult, NetworkManagerError> ListOrganizationServiceAccessStatusOutcome;
 typedef Aws::Utils::Outcome<ListPeeringsResult, NetworkManagerError> ListPeeringsOutcome;
+typedef Aws::Utils::Outcome<ListSSERegionsResult, NetworkManagerError> ListSSERegionsOutcome;
+typedef Aws::Utils::Outcome<ListSseConnectTransitGatewayAttachmentsResult, NetworkManagerError>
+    ListSseConnectTransitGatewayAttachmentsOutcome;
+typedef Aws::Utils::Outcome<ListSseConnectsResult, NetworkManagerError> ListSseConnectsOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, NetworkManagerError> ListTagsForResourceOutcome;
 typedef Aws::Utils::Outcome<PutAttachmentRoutingPolicyLabelResult, NetworkManagerError> PutAttachmentRoutingPolicyLabelOutcome;
 typedef Aws::Utils::Outcome<PutCoreNetworkPolicyResult, NetworkManagerError> PutCoreNetworkPolicyOutcome;
@@ -395,6 +438,7 @@ typedef Aws::Utils::Outcome<UpdateGlobalNetworkResult, NetworkManagerError> Upda
 typedef Aws::Utils::Outcome<UpdateLinkResult, NetworkManagerError> UpdateLinkOutcome;
 typedef Aws::Utils::Outcome<UpdateNetworkResourceMetadataResult, NetworkManagerError> UpdateNetworkResourceMetadataOutcome;
 typedef Aws::Utils::Outcome<UpdateSiteResult, NetworkManagerError> UpdateSiteOutcome;
+typedef Aws::Utils::Outcome<UpdateSseConnectResult, NetworkManagerError> UpdateSseConnectOutcome;
 typedef Aws::Utils::Outcome<UpdateVpcAttachmentResult, NetworkManagerError> UpdateVpcAttachmentOutcome;
 /* End of service model Outcome class definitions */
 
@@ -417,6 +461,9 @@ typedef std::future<CreateGlobalNetworkOutcome> CreateGlobalNetworkOutcomeCallab
 typedef std::future<CreateLinkOutcome> CreateLinkOutcomeCallable;
 typedef std::future<CreateSiteOutcome> CreateSiteOutcomeCallable;
 typedef std::future<CreateSiteToSiteVpnAttachmentOutcome> CreateSiteToSiteVpnAttachmentOutcomeCallable;
+typedef std::future<CreateSseConnectOutcome> CreateSseConnectOutcomeCallable;
+typedef std::future<CreateSseConnectAttachmentOutcome> CreateSseConnectAttachmentOutcomeCallable;
+typedef std::future<CreateSseConnectTransitGatewayAttachmentOutcome> CreateSseConnectTransitGatewayAttachmentOutcomeCallable;
 typedef std::future<CreateTransitGatewayPeeringOutcome> CreateTransitGatewayPeeringOutcomeCallable;
 typedef std::future<CreateTransitGatewayRouteTableAttachmentOutcome> CreateTransitGatewayRouteTableAttachmentOutcomeCallable;
 typedef std::future<CreateVpcAttachmentOutcome> CreateVpcAttachmentOutcomeCallable;
@@ -433,6 +480,8 @@ typedef std::future<DeleteLinkOutcome> DeleteLinkOutcomeCallable;
 typedef std::future<DeletePeeringOutcome> DeletePeeringOutcomeCallable;
 typedef std::future<DeleteResourcePolicyOutcome> DeleteResourcePolicyOutcomeCallable;
 typedef std::future<DeleteSiteOutcome> DeleteSiteOutcomeCallable;
+typedef std::future<DeleteSseConnectOutcome> DeleteSseConnectOutcomeCallable;
+typedef std::future<DeleteSseConnectTransitGatewayAttachmentOutcome> DeleteSseConnectTransitGatewayAttachmentOutcomeCallable;
 typedef std::future<DeregisterTransitGatewayOutcome> DeregisterTransitGatewayOutcomeCallable;
 typedef std::future<DescribeGlobalNetworksOutcome> DescribeGlobalNetworksOutcomeCallable;
 typedef std::future<DisassociateConnectPeerOutcome> DisassociateConnectPeerOutcomeCallable;
@@ -466,6 +515,10 @@ typedef std::future<GetResourcePolicyOutcome> GetResourcePolicyOutcomeCallable;
 typedef std::future<GetRouteAnalysisOutcome> GetRouteAnalysisOutcomeCallable;
 typedef std::future<GetSiteToSiteVpnAttachmentOutcome> GetSiteToSiteVpnAttachmentOutcomeCallable;
 typedef std::future<GetSitesOutcome> GetSitesOutcomeCallable;
+typedef std::future<GetSseConnectOutcome> GetSseConnectOutcomeCallable;
+typedef std::future<GetSseConnectAttachmentOutcome> GetSseConnectAttachmentOutcomeCallable;
+typedef std::future<GetSseConnectRoutesOutcome> GetSseConnectRoutesOutcomeCallable;
+typedef std::future<GetSseConnectTransitGatewayAttachmentOutcome> GetSseConnectTransitGatewayAttachmentOutcomeCallable;
 typedef std::future<GetTransitGatewayConnectPeerAssociationsOutcome> GetTransitGatewayConnectPeerAssociationsOutcomeCallable;
 typedef std::future<GetTransitGatewayPeeringOutcome> GetTransitGatewayPeeringOutcomeCallable;
 typedef std::future<GetTransitGatewayRegistrationsOutcome> GetTransitGatewayRegistrationsOutcomeCallable;
@@ -485,6 +538,9 @@ typedef std::future<ListCoreNetworkRoutingInformationOutcome> ListCoreNetworkRou
 typedef std::future<ListCoreNetworksOutcome> ListCoreNetworksOutcomeCallable;
 typedef std::future<ListOrganizationServiceAccessStatusOutcome> ListOrganizationServiceAccessStatusOutcomeCallable;
 typedef std::future<ListPeeringsOutcome> ListPeeringsOutcomeCallable;
+typedef std::future<ListSSERegionsOutcome> ListSSERegionsOutcomeCallable;
+typedef std::future<ListSseConnectTransitGatewayAttachmentsOutcome> ListSseConnectTransitGatewayAttachmentsOutcomeCallable;
+typedef std::future<ListSseConnectsOutcome> ListSseConnectsOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
 typedef std::future<PutAttachmentRoutingPolicyLabelOutcome> PutAttachmentRoutingPolicyLabelOutcomeCallable;
 typedef std::future<PutCoreNetworkPolicyOutcome> PutCoreNetworkPolicyOutcomeCallable;
@@ -507,6 +563,7 @@ typedef std::future<UpdateGlobalNetworkOutcome> UpdateGlobalNetworkOutcomeCallab
 typedef std::future<UpdateLinkOutcome> UpdateLinkOutcomeCallable;
 typedef std::future<UpdateNetworkResourceMetadataOutcome> UpdateNetworkResourceMetadataOutcomeCallable;
 typedef std::future<UpdateSiteOutcome> UpdateSiteOutcomeCallable;
+typedef std::future<UpdateSseConnectOutcome> UpdateSseConnectOutcomeCallable;
 typedef std::future<UpdateVpcAttachmentOutcome> UpdateVpcAttachmentOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
@@ -572,6 +629,16 @@ typedef std::function<void(const NetworkManagerClient*, const Model::CreateSiteT
                            const Model::CreateSiteToSiteVpnAttachmentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateSiteToSiteVpnAttachmentResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::CreateSseConnectRequest&, const Model::CreateSseConnectOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateSseConnectResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::CreateSseConnectAttachmentRequest&,
+                           const Model::CreateSseConnectAttachmentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateSseConnectAttachmentResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::CreateSseConnectTransitGatewayAttachmentRequest&,
+                           const Model::CreateSseConnectTransitGatewayAttachmentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateSseConnectTransitGatewayAttachmentResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::CreateTransitGatewayPeeringRequest&,
                            const Model::CreateTransitGatewayPeeringOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateTransitGatewayPeeringResponseReceivedHandler;
@@ -623,6 +690,13 @@ typedef std::function<void(const NetworkManagerClient*, const Model::DeleteResou
 typedef std::function<void(const NetworkManagerClient*, const Model::DeleteSiteRequest&, const Model::DeleteSiteOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteSiteResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::DeleteSseConnectRequest&, const Model::DeleteSseConnectOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteSseConnectResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::DeleteSseConnectTransitGatewayAttachmentRequest&,
+                           const Model::DeleteSseConnectTransitGatewayAttachmentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteSseConnectTransitGatewayAttachmentResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::DeregisterTransitGatewayRequest&,
                            const Model::DeregisterTransitGatewayOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeregisterTransitGatewayResponseReceivedHandler;
@@ -726,6 +800,19 @@ typedef std::function<void(const NetworkManagerClient*, const Model::GetSiteToSi
 typedef std::function<void(const NetworkManagerClient*, const Model::GetSitesRequest&, const Model::GetSitesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetSitesResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::GetSseConnectRequest&, const Model::GetSseConnectOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetSseConnectResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::GetSseConnectAttachmentRequest&,
+                           const Model::GetSseConnectAttachmentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetSseConnectAttachmentResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::GetSseConnectRoutesRequest&, const Model::GetSseConnectRoutesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetSseConnectRoutesResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::GetSseConnectTransitGatewayAttachmentRequest&,
+                           const Model::GetSseConnectTransitGatewayAttachmentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetSseConnectTransitGatewayAttachmentResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::GetTransitGatewayConnectPeerAssociationsRequest&,
                            const Model::GetTransitGatewayConnectPeerAssociationsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -793,6 +880,16 @@ typedef std::function<void(const NetworkManagerClient*, const Model::ListOrganiz
 typedef std::function<void(const NetworkManagerClient*, const Model::ListPeeringsRequest&, const Model::ListPeeringsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListPeeringsResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::ListSSERegionsRequest&, const Model::ListSSERegionsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListSSERegionsResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::ListSseConnectTransitGatewayAttachmentsRequest&,
+                           const Model::ListSseConnectTransitGatewayAttachmentsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListSseConnectTransitGatewayAttachmentsResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::ListSseConnectsRequest&, const Model::ListSseConnectsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListSseConnectsResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::ListTagsForResourceRequest&, const Model::ListTagsForResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTagsForResourceResponseReceivedHandler;
@@ -866,6 +963,9 @@ typedef std::function<void(const NetworkManagerClient*, const Model::UpdateNetwo
 typedef std::function<void(const NetworkManagerClient*, const Model::UpdateSiteRequest&, const Model::UpdateSiteOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSiteResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::UpdateSseConnectRequest&, const Model::UpdateSseConnectOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateSseConnectResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::UpdateVpcAttachmentRequest&, const Model::UpdateVpcAttachmentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateVpcAttachmentResponseReceivedHandler;

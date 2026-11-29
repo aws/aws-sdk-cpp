@@ -37,12 +37,14 @@ class MigrationPolicies {
   /**
    * <p>The migration policy for a source field that has no matching column in the
    * destination schema. Valid values:</p> <ul> <li> <p> <code>fail</code> - Fails
-   * the migration. This is the default.</p> </li> <li> <p> <code>drop</code> -
-   * Leaves source columns that the destination schema doesn't have out of the
-   * destination table, and doesn't migrate source objects outside the Amazon Web
-   * Services Glue table's partition locations.</p> </li> </ul> <p>A destination
-   * schema that leaves out a partition column or a field of a struct column fails
-   * the migration under either value.</p>
+   * the migration. Source objects under the table location that no Amazon Web
+   * Services Glue partition references, including objects in a subdirectory of an
+   * unpartitioned table, also fail the migration. This is the default.</p> </li>
+   * <li> <p> <code>drop</code> - Leaves source columns that the destination schema
+   * doesn't have out of the destination table, and doesn't migrate source objects
+   * outside the Amazon Web Services Glue table's partition locations.</p> </li>
+   * </ul> <p>A destination schema that leaves out a partition column or a field of a
+   * struct column fails the migration under either value.</p>
    */
   inline UnmatchedSourceFieldsPolicy GetUnmatchedSourceFieldsPolicy() const { return m_unmatchedSourceFieldsPolicy; }
   inline bool UnmatchedSourceFieldsPolicyHasBeenSet() const { return m_unmatchedSourceFieldsPolicyHasBeenSet; }
@@ -61,10 +63,11 @@ class MigrationPolicies {
    * <p>The migration policy for a source value that the destination column's type
    * can't hold. Valid values:</p> <ul> <li> <p> <code>fail</code> - Fails the
    * migration. This is the default.</p> </li> <li> <p> <code>setNull</code> - Writes
-   * null for a value that the destination column's type can't hold. If a column's
-   * type in a source object is incompatible with the destination column's type, the
-   * column is null for that whole object.</p> </li> </ul> <p>A required column, or a
-   * type that migration doesn't support, fails the migration under either value.</p>
+   * null for a value that the destination column's type can't hold. If a column's or
+   * nested field's type in a source object is incompatible with the destination
+   * type, that column or field is null for that whole object.</p> </li> </ul> <p>A
+   * value that would be written as null in a required column, or a type that
+   * migration doesn't support, fails the migration under either value.</p>
    */
   inline IncompatibleValuesPolicy GetIncompatibleValuesPolicy() const { return m_incompatibleValuesPolicy; }
   inline bool IncompatibleValuesPolicyHasBeenSet() const { return m_incompatibleValuesPolicyHasBeenSet; }

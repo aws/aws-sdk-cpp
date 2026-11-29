@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/emr-containers/EMRContainers_EXPORTS.h>
 #include <aws/emr-containers/model/ContainerProvider.h>
+#include <aws/emr-containers/model/FailureReason.h>
 #include <aws/emr-containers/model/SchedulerConfiguration.h>
 #include <aws/emr-containers/model/SchedulerStatus.h>
 #include <aws/emr-containers/model/VirtualClusterState.h>
@@ -99,7 +100,21 @@ class VirtualCluster {
 
   ///@{
   /**
-   * <p>The state of the virtual cluster.</p>
+   * <p>The state of the virtual cluster. Virtual clusters that are created
+   * asynchronously start in <code>SUBMITTED</code> and move through
+   * <code>BOOTSTRAPPING</code> to <code>RUNNING</code>. Valid values:</p> <ul>
+   * <li><p><code>SUBMITTED</code> - The service accepted the request to create the
+   * virtual cluster, and creation hasn't started yet.</p></li>
+   * <li><p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual
+   * cluster.</p></li> <li><p><code>RUNNING</code> - The virtual cluster is
+   * ready.</p></li> <li><p><code>TERMINATING</code> - The virtual cluster is being
+   * deleted, or is being cleaned up after its creation failed.</p></li>
+   * <li><p><code>TERMINATED</code> - The virtual cluster is deleted. This is a
+   * terminal state.</p></li> <li><p><code>TERMINATED_WITH_ERRORS</code> - The
+   * virtual cluster terminated with errors. This is a terminal state. For the cause,
+   * see <code>stateDetails</code> and <code>failureReason</code>.</p></li>
+   * <li><p><code>ARRESTED</code> - The virtual cluster can't be used, and action is
+   * required before it can return to service.</p></li> </ul>
    */
   inline VirtualClusterState GetState() const { return m_state; }
   inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
@@ -245,6 +260,40 @@ class VirtualCluster {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The details about the current state of the virtual cluster.</p>
+   */
+  inline const Aws::String& GetStateDetails() const { return m_stateDetails; }
+  inline bool StateDetailsHasBeenSet() const { return m_stateDetailsHasBeenSet; }
+  template <typename StateDetailsT = Aws::String>
+  void SetStateDetails(StateDetailsT&& value) {
+    m_stateDetailsHasBeenSet = true;
+    m_stateDetails = std::forward<StateDetailsT>(value);
+  }
+  template <typename StateDetailsT = Aws::String>
+  VirtualCluster& WithStateDetails(StateDetailsT&& value) {
+    SetStateDetails(std::forward<StateDetailsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The reason for the virtual cluster to be in its current state.</p>
+   */
+  inline FailureReason GetFailureReason() const { return m_failureReason; }
+  inline bool FailureReasonHasBeenSet() const { return m_failureReasonHasBeenSet; }
+  inline void SetFailureReason(FailureReason value) {
+    m_failureReasonHasBeenSet = true;
+    m_failureReason = value;
+  }
+  inline VirtualCluster& WithFailureReason(FailureReason value) {
+    SetFailureReason(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
@@ -267,6 +316,10 @@ class VirtualCluster {
   SchedulerConfiguration m_schedulerConfiguration;
 
   SchedulerStatus m_schedulerStatus;
+
+  Aws::String m_stateDetails;
+
+  FailureReason m_failureReason{FailureReason::NOT_SET};
   bool m_idHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_arnHasBeenSet = false;
@@ -278,6 +331,8 @@ class VirtualCluster {
   bool m_sessionEnabledHasBeenSet = false;
   bool m_schedulerConfigurationHasBeenSet = false;
   bool m_schedulerStatusHasBeenSet = false;
+  bool m_stateDetailsHasBeenSet = false;
+  bool m_failureReasonHasBeenSet = false;
 };
 
 }  // namespace Model

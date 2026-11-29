@@ -31,25 +31,6 @@ class ListTracksResult {
 
   ///@{
   /**
-   * <p>When <code>nextToken</code> is returned, there are more results available.
-   * The value of <code>nextToken</code> is a unique pagination token for each page.
-   * Make the call again using the returned token to retrieve the next page.</p>
-   */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
-  }
-  template <typename NextTokenT = Aws::String>
-  ListTracksResult& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The returned tracks.</p>
    */
   inline const Aws::Vector<ServerlessTrack>& GetTracks() const { return m_tracks; }
@@ -72,6 +53,25 @@ class ListTracksResult {
   ///@}
 
   ///@{
+  /**
+   * <p>When <code>nextToken</code> is returned, there are more results available.
+   * The value of <code>nextToken</code> is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.</p>
+   */
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
+  }
+  template <typename NextTokenT = Aws::String>
+  ListTracksResult& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -88,14 +88,14 @@ class ListTracksResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::String m_nextToken;
-
   Aws::Vector<ServerlessTrack> m_tracks;
+
+  Aws::String m_nextToken;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_nextTokenHasBeenSet = false;
   bool m_tracksHasBeenSet = false;
+  bool m_nextTokenHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -35,6 +35,7 @@
 #include <aws/s3-crt/model/GetBucketAclResult.h>
 #include <aws/s3-crt/model/GetBucketAnalyticsConfigurationResult.h>
 #include <aws/s3-crt/model/GetBucketCorsResult.h>
+#include <aws/s3-crt/model/GetBucketDefaultStorageClassResult.h>
 #include <aws/s3-crt/model/GetBucketEncryptionResult.h>
 #include <aws/s3-crt/model/GetBucketIntelligentTieringConfigurationResult.h>
 #include <aws/s3-crt/model/GetBucketInventoryConfigurationResult.h>
@@ -62,6 +63,7 @@
 #include <aws/s3-crt/model/GetObjectRetentionResult.h>
 #include <aws/s3-crt/model/GetObjectTaggingResult.h>
 #include <aws/s3-crt/model/GetObjectTorrentResult.h>
+#include <aws/s3-crt/model/GetPartResult.h>
 #include <aws/s3-crt/model/GetPublicAccessBlockResult.h>
 #include <aws/s3-crt/model/HeadBucketResult.h>
 #include <aws/s3-crt/model/HeadObjectResult.h>
@@ -157,6 +159,7 @@ class GetBucketAccelerateConfigurationRequest;
 class GetBucketAclRequest;
 class GetBucketAnalyticsConfigurationRequest;
 class GetBucketCorsRequest;
+class GetBucketDefaultStorageClassRequest;
 class GetBucketEncryptionRequest;
 class GetBucketIntelligentTieringConfigurationRequest;
 class GetBucketInventoryConfigurationRequest;
@@ -184,6 +187,7 @@ class GetObjectLockConfigurationRequest;
 class GetObjectRetentionRequest;
 class GetObjectTaggingRequest;
 class GetObjectTorrentRequest;
+class GetPartRequest;
 class GetPublicAccessBlockRequest;
 class HeadBucketRequest;
 class HeadObjectRequest;
@@ -204,6 +208,7 @@ class PutBucketAccelerateConfigurationRequest;
 class PutBucketAclRequest;
 class PutBucketAnalyticsConfigurationRequest;
 class PutBucketCorsRequest;
+class PutBucketDefaultStorageClassRequest;
 class PutBucketEncryptionRequest;
 class PutBucketIntelligentTieringConfigurationRequest;
 class PutBucketInventoryConfigurationRequest;
@@ -272,6 +277,7 @@ typedef Aws::Utils::Outcome<GetBucketAccelerateConfigurationResult, S3CrtError> 
 typedef Aws::Utils::Outcome<GetBucketAclResult, S3CrtError> GetBucketAclOutcome;
 typedef Aws::Utils::Outcome<GetBucketAnalyticsConfigurationResult, S3CrtError> GetBucketAnalyticsConfigurationOutcome;
 typedef Aws::Utils::Outcome<GetBucketCorsResult, S3CrtError> GetBucketCorsOutcome;
+typedef Aws::Utils::Outcome<GetBucketDefaultStorageClassResult, S3CrtError> GetBucketDefaultStorageClassOutcome;
 typedef Aws::Utils::Outcome<GetBucketEncryptionResult, S3CrtError> GetBucketEncryptionOutcome;
 typedef Aws::Utils::Outcome<GetBucketIntelligentTieringConfigurationResult, S3CrtError> GetBucketIntelligentTieringConfigurationOutcome;
 typedef Aws::Utils::Outcome<GetBucketInventoryConfigurationResult, S3CrtError> GetBucketInventoryConfigurationOutcome;
@@ -299,6 +305,7 @@ typedef Aws::Utils::Outcome<GetObjectLockConfigurationResult, S3CrtError> GetObj
 typedef Aws::Utils::Outcome<GetObjectRetentionResult, S3CrtError> GetObjectRetentionOutcome;
 typedef Aws::Utils::Outcome<GetObjectTaggingResult, S3CrtError> GetObjectTaggingOutcome;
 typedef Aws::Utils::Outcome<GetObjectTorrentResult, S3CrtError> GetObjectTorrentOutcome;
+typedef Aws::Utils::Outcome<GetPartResult, S3CrtError> GetPartOutcome;
 typedef Aws::Utils::Outcome<GetPublicAccessBlockResult, S3CrtError> GetPublicAccessBlockOutcome;
 typedef Aws::Utils::Outcome<HeadBucketResult, S3CrtError> HeadBucketOutcome;
 typedef Aws::Utils::Outcome<HeadObjectResult, S3CrtError> HeadObjectOutcome;
@@ -319,6 +326,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketAccelerateConfig
 typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketAclOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketAnalyticsConfigurationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketCorsOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketDefaultStorageClassOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketEncryptionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketIntelligentTieringConfigurationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3CrtError> PutBucketInventoryConfigurationOutcome;
@@ -386,6 +394,7 @@ typedef std::future<GetBucketAccelerateConfigurationOutcome> GetBucketAccelerate
 typedef std::future<GetBucketAclOutcome> GetBucketAclOutcomeCallable;
 typedef std::future<GetBucketAnalyticsConfigurationOutcome> GetBucketAnalyticsConfigurationOutcomeCallable;
 typedef std::future<GetBucketCorsOutcome> GetBucketCorsOutcomeCallable;
+typedef std::future<GetBucketDefaultStorageClassOutcome> GetBucketDefaultStorageClassOutcomeCallable;
 typedef std::future<GetBucketEncryptionOutcome> GetBucketEncryptionOutcomeCallable;
 typedef std::future<GetBucketIntelligentTieringConfigurationOutcome> GetBucketIntelligentTieringConfigurationOutcomeCallable;
 typedef std::future<GetBucketInventoryConfigurationOutcome> GetBucketInventoryConfigurationOutcomeCallable;
@@ -412,6 +421,7 @@ typedef std::future<GetObjectLockConfigurationOutcome> GetObjectLockConfiguratio
 typedef std::future<GetObjectRetentionOutcome> GetObjectRetentionOutcomeCallable;
 typedef std::future<GetObjectTaggingOutcome> GetObjectTaggingOutcomeCallable;
 typedef std::future<GetObjectTorrentOutcome> GetObjectTorrentOutcomeCallable;
+typedef std::future<GetPartOutcome> GetPartOutcomeCallable;
 typedef std::future<GetPublicAccessBlockOutcome> GetPublicAccessBlockOutcomeCallable;
 typedef std::future<HeadBucketOutcome> HeadBucketOutcomeCallable;
 typedef std::future<HeadObjectOutcome> HeadObjectOutcomeCallable;
@@ -432,6 +442,7 @@ typedef std::future<PutBucketAccelerateConfigurationOutcome> PutBucketAccelerate
 typedef std::future<PutBucketAclOutcome> PutBucketAclOutcomeCallable;
 typedef std::future<PutBucketAnalyticsConfigurationOutcome> PutBucketAnalyticsConfigurationOutcomeCallable;
 typedef std::future<PutBucketCorsOutcome> PutBucketCorsOutcomeCallable;
+typedef std::future<PutBucketDefaultStorageClassOutcome> PutBucketDefaultStorageClassOutcomeCallable;
 typedef std::future<PutBucketEncryptionOutcome> PutBucketEncryptionOutcomeCallable;
 typedef std::future<PutBucketIntelligentTieringConfigurationOutcome> PutBucketIntelligentTieringConfigurationOutcomeCallable;
 typedef std::future<PutBucketInventoryConfigurationOutcome> PutBucketInventoryConfigurationOutcomeCallable;
@@ -580,6 +591,10 @@ typedef std::function<void(const S3CrtClient*, const Model::GetBucketAnalyticsCo
 typedef std::function<void(const S3CrtClient*, const Model::GetBucketCorsRequest&, const Model::GetBucketCorsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetBucketCorsResponseReceivedHandler;
+typedef std::function<void(const S3CrtClient*, const Model::GetBucketDefaultStorageClassRequest&,
+                           const Model::GetBucketDefaultStorageClassOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetBucketDefaultStorageClassResponseReceivedHandler;
 typedef std::function<void(const S3CrtClient*, const Model::GetBucketEncryptionRequest&, const Model::GetBucketEncryptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetBucketEncryptionResponseReceivedHandler;
@@ -668,6 +683,9 @@ typedef std::function<void(const S3CrtClient*, const Model::GetObjectTaggingRequ
 typedef std::function<void(const S3CrtClient*, const Model::GetObjectTorrentRequest&, Model::GetObjectTorrentOutcome,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetObjectTorrentResponseReceivedHandler;
+typedef std::function<void(const S3CrtClient*, const Model::GetPartRequest&, Model::GetPartOutcome,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetPartResponseReceivedHandler;
 typedef std::function<void(const S3CrtClient*, const Model::GetPublicAccessBlockRequest&, const Model::GetPublicAccessBlockOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetPublicAccessBlockResponseReceivedHandler;
@@ -734,6 +752,10 @@ typedef std::function<void(const S3CrtClient*, const Model::PutBucketAnalyticsCo
 typedef std::function<void(const S3CrtClient*, const Model::PutBucketCorsRequest&, const Model::PutBucketCorsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutBucketCorsResponseReceivedHandler;
+typedef std::function<void(const S3CrtClient*, const Model::PutBucketDefaultStorageClassRequest&,
+                           const Model::PutBucketDefaultStorageClassOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutBucketDefaultStorageClassResponseReceivedHandler;
 typedef std::function<void(const S3CrtClient*, const Model::PutBucketEncryptionRequest&, const Model::PutBucketEncryptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutBucketEncryptionResponseReceivedHandler;

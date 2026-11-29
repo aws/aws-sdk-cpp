@@ -22,13 +22,13 @@ GetIdentityCenterAuthTokenResult::GetIdentityCenterAuthTokenResult(const Aws::Am
 GetIdentityCenterAuthTokenResult& GetIdentityCenterAuthTokenResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("expirationTime")) {
-    m_expirationTime = jsonValue.GetString("expirationTime");
-    m_expirationTimeHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("token")) {
     m_token = jsonValue.GetString("token");
     m_tokenHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("expirationTime")) {
+    m_expirationTime = jsonValue.GetString("expirationTime");
+    m_expirationTimeHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

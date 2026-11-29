@@ -22,13 +22,13 @@ CreateSnapshotScheduleActionParameters& CreateSnapshotScheduleActionParameters::
     m_namespaceName = jsonValue.GetString("namespaceName");
     m_namespaceNameHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("retentionPeriod")) {
-    m_retentionPeriod = jsonValue.GetInteger("retentionPeriod");
-    m_retentionPeriodHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("snapshotNamePrefix")) {
     m_snapshotNamePrefix = jsonValue.GetString("snapshotNamePrefix");
     m_snapshotNamePrefixHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("retentionPeriod")) {
+    m_retentionPeriod = jsonValue.GetInteger("retentionPeriod");
+    m_retentionPeriodHasBeenSet = true;
   }
   if (jsonValue.ValueExists("tags")) {
     Aws::Utils::Array<JsonView> tagsJsonList = jsonValue.GetArray("tags");
@@ -47,12 +47,12 @@ JsonValue CreateSnapshotScheduleActionParameters::Jsonize() const {
     payload.WithString("namespaceName", m_namespaceName);
   }
 
-  if (m_retentionPeriodHasBeenSet) {
-    payload.WithInteger("retentionPeriod", m_retentionPeriod);
-  }
-
   if (m_snapshotNamePrefixHasBeenSet) {
     payload.WithString("snapshotNamePrefix", m_snapshotNamePrefix);
+  }
+
+  if (m_retentionPeriodHasBeenSet) {
+    payload.WithInteger("retentionPeriod", m_retentionPeriod);
   }
 
   if (m_tagsHasBeenSet) {

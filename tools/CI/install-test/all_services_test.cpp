@@ -24,6 +24,7 @@
 #include <aws/apigatewayv2/ApiGatewayV2Client.h>
 #include <aws/apiportal/APIPortalClient.h>
 #include <aws/appconfig/AppConfigClient.h>
+#include <aws/appconfigcloudextension/AppConfigCloudExtensionClient.h>
 #include <aws/appconfigdata/AppConfigDataClient.h>
 #include <aws/appfabric/AppFabricClient.h>
 #include <aws/appflow/AppflowClient.h>
@@ -33,6 +34,7 @@
 #include <aws/application-signals/ApplicationSignalsClient.h>
 #include <aws/applicationcostprofiler/ApplicationCostProfilerClient.h>
 #include <aws/appmesh/AppMeshClient.h>
+#include <aws/appmonetization/AppMonetizationClient.h>
 #include <aws/apprunner/AppRunnerClient.h>
 #include <aws/appstream/AppStreamClient.h>
 #include <aws/appsync/AppSyncClient.h>
@@ -45,6 +47,7 @@
 #include <aws/autoscaling/AutoScalingClient.h>
 #include <aws/awstransfer/TransferClient.h>
 #include <aws/b2bi/B2BIClient.h>
+#include <aws/backup-external/BackupExternalClient.h>
 #include <aws/backup-gateway/BackupGatewayClient.h>
 #include <aws/backup/BackupClient.h>
 #include <aws/backupsearch/BackupSearchClient.h>
@@ -78,6 +81,7 @@
 #include <aws/cloud9/Cloud9Client.h>
 #include <aws/cloudcontrol/CloudControlApiClient.h>
 #include <aws/clouddirectory/CloudDirectoryClient.h>
+#include <aws/cloudextensions/CloudExtensionsClient.h>
 #include <aws/cloudformation/CloudFormationClient.h>
 #include <aws/cloudfront-keyvaluestore/CloudFrontKeyValueStoreClient.h>
 #include <aws/cloudfront/CloudFrontClient.h>
@@ -120,6 +124,8 @@
 #include <aws/controlcatalog/ControlCatalogClient.h>
 #include <aws/controltower/ControlTowerClient.h>
 #include <aws/cost-optimization-hub/CostOptimizationHubClient.h>
+#include <aws/credentialbroker-control/CredentialBrokerControlClient.h>
+#include <aws/credentialbroker/CredentialBrokerClient.h>
 #include <aws/cur/CostandUsageReportServiceClient.h>
 #include <aws/customer-profiles/CustomerProfilesClient.h>
 #include <aws/databrew/GlueDataBrewClient.h>

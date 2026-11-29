@@ -16,11 +16,14 @@ namespace Model {
 namespace LifecycleDeleteAfterEventMapper {
 
 static const int DELETE_AFTER_COPY_HASH = HashingUtils::HashString("DELETE_AFTER_COPY");
+static const int DELETE_AFTER_NEXT_BACKUP_HASH = HashingUtils::HashString("DELETE_AFTER_NEXT_BACKUP");
 
 LifecycleDeleteAfterEvent GetLifecycleDeleteAfterEventForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == DELETE_AFTER_COPY_HASH) {
     return LifecycleDeleteAfterEvent::DELETE_AFTER_COPY;
+  } else if (hashCode == DELETE_AFTER_NEXT_BACKUP_HASH) {
+    return LifecycleDeleteAfterEvent::DELETE_AFTER_NEXT_BACKUP;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForLifecycleDeleteAfterEvent(LifecycleDeleteAfterEvent enumVa
       return {};
     case LifecycleDeleteAfterEvent::DELETE_AFTER_COPY:
       return "DELETE_AFTER_COPY";
+    case LifecycleDeleteAfterEvent::DELETE_AFTER_NEXT_BACKUP:
+      return "DELETE_AFTER_NEXT_BACKUP";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

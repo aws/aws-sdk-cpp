@@ -34,6 +34,10 @@ DeleteAttachmentResult& DeleteAttachmentResult::operator=(const Aws::AmazonWebSe
     m_itemId = jsonValue.GetString("ItemId");
     m_itemIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AttachmentName")) {
+    m_attachmentName = jsonValue.GetString("AttachmentName");
+    m_attachmentNameHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

@@ -38,6 +38,10 @@ PutAttachmentResult& PutAttachmentResult::operator=(const Aws::AmazonWebServiceR
     m_attachmentName = jsonValue.GetString("AttachmentName");
     m_attachmentNameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Content")) {
+    m_content = jsonValue.GetString("Content");
+    m_contentHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("FormTypeId")) {
     m_formTypeId = jsonValue.GetString("FormTypeId");
     m_formTypeIdHasBeenSet = true;

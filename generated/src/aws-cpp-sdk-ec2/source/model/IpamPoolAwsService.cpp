@@ -17,6 +17,7 @@ namespace IpamPoolAwsServiceMapper {
 
 static const int ec2_HASH = HashingUtils::HashString("ec2");
 static const int global_services_HASH = HashingUtils::HashString("global-services");
+static const int virtual_edge_network_HASH = HashingUtils::HashString("virtual-edge-network");
 
 IpamPoolAwsService GetIpamPoolAwsServiceForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ IpamPoolAwsService GetIpamPoolAwsServiceForName(const Aws::String& name) {
     return IpamPoolAwsService::ec2;
   } else if (hashCode == global_services_HASH) {
     return IpamPoolAwsService::global_services;
+  } else if (hashCode == virtual_edge_network_HASH) {
+    return IpamPoolAwsService::virtual_edge_network;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForIpamPoolAwsService(IpamPoolAwsService enumValue) {
       return "ec2";
     case IpamPoolAwsService::global_services:
       return "global-services";
+    case IpamPoolAwsService::virtual_edge_network:
+      return "virtual-edge-network";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

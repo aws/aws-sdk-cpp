@@ -36,6 +36,7 @@ class ConfigParameter {
   /**
    * <p>The key of the parameter. The options are <code>auto_mv</code>,
    * <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>,
+   * <code>enable_large_strings_opt_in</code>,
    * <code>enable_user_activity_logging</code>, <code>query_group</code>,
    * <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>,
    * and either <code>wlm_json_configuration</code> or query monitoring metrics that

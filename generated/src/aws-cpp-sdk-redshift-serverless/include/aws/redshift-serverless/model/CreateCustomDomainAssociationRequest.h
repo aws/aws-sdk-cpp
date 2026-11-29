@@ -32,18 +32,18 @@ class CreateCustomDomainAssociationRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * <p>The name of the workgroup associated with the database.</p>
    */
-  inline const Aws::String& GetCustomDomainCertificateArn() const { return m_customDomainCertificateArn; }
-  inline bool CustomDomainCertificateArnHasBeenSet() const { return m_customDomainCertificateArnHasBeenSet; }
-  template <typename CustomDomainCertificateArnT = Aws::String>
-  void SetCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
-    m_customDomainCertificateArnHasBeenSet = true;
-    m_customDomainCertificateArn = std::forward<CustomDomainCertificateArnT>(value);
+  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
+  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
+  template <typename WorkgroupNameT = Aws::String>
+  void SetWorkgroupName(WorkgroupNameT&& value) {
+    m_workgroupNameHasBeenSet = true;
+    m_workgroupName = std::forward<WorkgroupNameT>(value);
   }
-  template <typename CustomDomainCertificateArnT = Aws::String>
-  CreateCustomDomainAssociationRequest& WithCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
-    SetCustomDomainCertificateArn(std::forward<CustomDomainCertificateArnT>(value));
+  template <typename WorkgroupNameT = Aws::String>
+  CreateCustomDomainAssociationRequest& WithWorkgroupName(WorkgroupNameT&& value) {
+    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
     return *this;
   }
   ///@}
@@ -68,30 +68,30 @@ class CreateCustomDomainAssociationRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
    */
-  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
-  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
-  template <typename WorkgroupNameT = Aws::String>
-  void SetWorkgroupName(WorkgroupNameT&& value) {
-    m_workgroupNameHasBeenSet = true;
-    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  inline const Aws::String& GetCustomDomainCertificateArn() const { return m_customDomainCertificateArn; }
+  inline bool CustomDomainCertificateArnHasBeenSet() const { return m_customDomainCertificateArnHasBeenSet; }
+  template <typename CustomDomainCertificateArnT = Aws::String>
+  void SetCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
+    m_customDomainCertificateArnHasBeenSet = true;
+    m_customDomainCertificateArn = std::forward<CustomDomainCertificateArnT>(value);
   }
-  template <typename WorkgroupNameT = Aws::String>
-  CreateCustomDomainAssociationRequest& WithWorkgroupName(WorkgroupNameT&& value) {
-    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+  template <typename CustomDomainCertificateArnT = Aws::String>
+  CreateCustomDomainAssociationRequest& WithCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
+    SetCustomDomainCertificateArn(std::forward<CustomDomainCertificateArnT>(value));
     return *this;
   }
   ///@}
  private:
-  Aws::String m_customDomainCertificateArn;
+  Aws::String m_workgroupName;
 
   Aws::String m_customDomainName;
 
-  Aws::String m_workgroupName;
-  bool m_customDomainCertificateArnHasBeenSet = false;
-  bool m_customDomainNameHasBeenSet = false;
+  Aws::String m_customDomainCertificateArn;
   bool m_workgroupNameHasBeenSet = false;
+  bool m_customDomainNameHasBeenSet = false;
+  bool m_customDomainCertificateArnHasBeenSet = false;
 };
 
 }  // namespace Model

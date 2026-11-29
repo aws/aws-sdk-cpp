@@ -20,6 +20,7 @@ static const int METRICS_HASH = HashingUtils::HashString("METRICS");
 static const int TRACES_HASH = HashingUtils::HashString("TRACES");
 static const int CONFIG_HASH = HashingUtils::HashString("CONFIG");
 static const int UNKNOWN_HASH = HashingUtils::HashString("UNKNOWN");
+static const int PROFILES_HASH = HashingUtils::HashString("PROFILES");
 
 Signal GetSignalForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -33,6 +34,8 @@ Signal GetSignalForName(const Aws::String& name) {
     return Signal::CONFIG;
   } else if (hashCode == UNKNOWN_HASH) {
     return Signal::UNKNOWN;
+  } else if (hashCode == PROFILES_HASH) {
+    return Signal::PROFILES;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -57,6 +60,8 @@ Aws::String GetNameForSignal(Signal enumValue) {
       return "CONFIG";
     case Signal::UNKNOWN:
       return "UNKNOWN";
+    case Signal::PROFILES:
+      return "PROFILES";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {
