@@ -13,6 +13,7 @@ import com.amazonaws.util.awsclientgenerator.domainmodels.codegeneration.ShapeMe
 import com.amazonaws.util.awsclientgenerator.domainmodels.codegeneration.cpp.CppShapeInformation;
 import com.amazonaws.util.awsclientgenerator.domainmodels.codegeneration.cpp.CppViewHelper;
 import com.amazonaws.util.awsclientgenerator.generators.cpp.RestXmlCppClientGenerator;
+import com.amazonaws.util.awsclientgenerator.domainmodels.codegeneration.CustomPresignedUtility;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -158,6 +159,8 @@ public class S3RestXmlCppClientGenerator extends RestXmlCppClientGenerator {
             "ChecksumXXHASH128", "XXHASH128",
             "ChecksumMD5", "MD5"
     );
+
+    private static final String GET_PART_OPERATION = "GetPart";
 
     static {
         opsThatDoNotSupportVirtualAddressing.add("CreateBucket");
@@ -350,6 +353,54 @@ public class S3RestXmlCppClientGenerator extends RestXmlCppClientGenerator {
                             member.setChecksumMember(true);
                             member.setChecksumEnumMember(CHECKSUM_MEMBERS_ENUMS.get(member.getShape().getName()));
                         }));
+
+        if (serviceModel.getOperations().containsKey(GET_PART_OPERATION)) {
+            serviceModel.setPresigners(ImmutableList.of(
+                    CustomPresignedUtility.builder()
+                            .functionName("GeneratePresignedUrlForGetPart")
+                            .operation(GET_PART_OPERATION)
+                            .arguments(ImmutableList.of(
+                                    CustomPresignedUtility.Argument.builder()
+                                            .type(CustomPresignedUtility.STRING_QUERY_PARAM_TYPE)
+                                            .name("bucket")
+                                            .build(),
+                                    CustomPresignedUtility.Argument.builder()
+                                            .type(CustomPresignedUtility.STRING_QUERY_PARAM_TYPE)
+                                            .name("key")
+                                            .build(),
+                                    CustomPresignedUtility.Argument.builder()
+                                            .type(CustomPresignedUtility.STRING_QUERY_PARAM_TYPE)
+                                            .name("uploadId")
+                                            .build(),
+                                    CustomPresignedUtility.Argument.builder()
+                                            .type(CustomPresignedUtility.INT_QUERY_PARAM_TYPE)
+                                            .name("partNumber")
+                                            .build()
+                            ))
+                            .endpointParams(ImmutableList.of(
+                                    CustomPresignedUtility.Param.builder()
+                                            .variableName("bucket")
+                                            .paramterName("Bucket")
+                                            .build()
+                            ))
+                            .pathParams(ImmutableList.of(
+                                    CustomPresignedUtility.Param.builder()
+                                            .variableName("key")
+                                            .paramterName("Key")
+                                            .build()
+                            ))
+                            .queryParams(ImmutableList.of(
+                                    CustomPresignedUtility.Param.builder()
+                                            .variableName("uploadId")
+                                            .paramterName("uploadId")
+                                            .build(),
+                                    CustomPresignedUtility.Param.builder()
+                                            .variableName("partNumber")
+                                            .paramterName("partNumber")
+                                            .build()
+                            ))
+                            .build()));
+        }
 
         return Stream.concat(generateS3ExpressFiles(serviceModel).stream(),
                         Arrays.stream(super.generateSourceFiles(serviceModel)))
