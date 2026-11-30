@@ -1,8 +1,12 @@
 ## Be careful to not have this outcome name clash with an operation outcome name (specifically lambda:Invoke)
 #if($serviceModel.metadata.findFirstSupportedProtocol() == "json" || $serviceModel.metadata.findFirstSupportedProtocol() == "rest-json" || $serviceModel.metadata.findFirstSupportedProtocol() == "application-json")
 #set($invokeResponseType = "Aws::Utils::Json::JsonValue")
-#elseif($serviceModel.metadata.findFirstSupportedProtocol() == "rest-xml" || $serviceModel.metadata.findFirstSupportedProtocol() == "query")
+#elseif($serviceModel.metadata.findFirstSupportedProtocol() == "rest-xml" || $serviceModel.metadata.findFirstSupportedProtocol() == "query" || $serviceModel.metadata.findFirstSupportedProtocol() == "ec2")
 #set($invokeResponseType = "Aws::Utils::Xml::XmlDocument")
+#end
+## Schema-serde clients (Smithy-generated models) carry the raw response body; see SmithyClientHeader.vm.
+#if($serviceModel.skipModelGeneration)
+#set($invokeResponseType = "Aws::String")
 #end
 typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<${invokeResponseType}>, ${metadata.classNamePrefix}Error> InvokeOperationOutcome;
 
