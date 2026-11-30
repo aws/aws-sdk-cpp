@@ -11,6 +11,7 @@
 #include <smithy/identity/auth/AuthSchemeOption.h>
 #include <smithy/identity/auth/AuthSchemeResolverBase.h>
 #include <smithy/tracing/TelemetryProvider.h>
+#include <smithy/tracing/TracingUtils.h>
 
 #include <aws/crt/Variant.h>
 
@@ -25,6 +26,12 @@
 #include <aws/core/http/HttpClientFactory.h>
 #include <smithy/identity/signer/built-in/SignerProperties.h>
 #include <smithy/client/AwsLegacyClient.h>
+#include <smithy/client/schema/ClientProtocol.h>
+#include <smithy/client/schema/OperationRequestContext.h>
+#include <smithy/client/schema/SchemaBuilder.h>
+#include <smithy/client/schema/SerializableStruct.h>
+
+#include <type_traits>
 
 namespace smithy {
   namespace client {
@@ -36,6 +43,21 @@ namespace smithy {
 namespace smithy {
 namespace client
 {
+    namespace detail {
+        // The output of an operation that returns nothing: a structure without members, so its response
+        // is read through the protocol like any other output.
+        class NoOutput final : public smithy::schema::SerializableStruct {
+         public:
+          NoOutput() : m_schema(smithy::schema::Schema::StructureBuilder("Unit").Build()) {}
+          const smithy::schema::Schema& GetSchema() const override { return *m_schema; }
+          void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
+          void From(const smithy::schema::Schema&, smithy::schema::ShapeDeserializer&) override {}
+
+         private:
+          std::shared_ptr<const smithy::schema::Schema> m_schema;
+        };
+    }  // namespace detail
+
     template<const char* ServiceNameT,
              typename ServiceClientConfigurationT,
              typename ServiceAuthSchemeResolverT,
@@ -148,6 +170,20 @@ namespace client
         template <typename OutcomeT, typename ClientT, typename RequestT, typename EncoderStreamT, typename HandlerT>
         friend class SmithyBidirectionalStreamingWriteDataTask;
 
+        template <typename ConfigT, typename = void>
+        struct HasHostPrefixInjectionSetting : std::false_type {};
+        template <typename ConfigT>
+        struct HasHostPrefixInjectionSetting<ConfigT, std::void_t<decltype(std::declval<const ConfigT&>().enableHostPrefixInjection)>>
+            : std::true_type {};
+
+        bool IsHostPrefixInjectionEnabled() const override {
+          if constexpr (HasHostPrefixInjectionSetting<ServiceClientConfigurationT>::value) {
+            return m_clientConfiguration.enableHostPrefixInjection;
+          } else {
+            return AwsSmithyClientBase::IsHostPrefixInjectionEnabled();
+          }
+        }
+
         void initClient() {
           if (m_endpointProvider && m_authSchemeResolver) {
             m_endpointProvider->InitBuiltInParameters(m_clientConfiguration, m_serviceName);
@@ -238,6 +274,43 @@ namespace client
 
         GetContextEndpointParametersOutcome GetContextEndpointParameters(const AwsSmithyClientAsyncRequestContext& ctx) const override {
           return GetContextEndpointParametersImpl(ctx);
+        }
+
+        // Builds an operation's result from the raw response: the client's protocol parses the body
+        // (kept unparsed by the RawOutcomeSerializer) once and fills the result through its adapter, as
+        // GetSchemaSerdeOutput() exposes it. An operation without output (NoResult) reads into a member-less
+        // structure.
+        template <typename ResultT, typename AwsResultT>
+        ResultT BuildOperationResult(AwsResultT&& awsResult, const smithy::schema::OperationRequestContext& operation) const {
+          ResultT typed = [&]() {
+            if constexpr (std::is_same<ResultT, Aws::NoResult>::value) {
+              return Aws::NoResult();
+            } else {
+              return ResultT(awsResult);
+            }
+          }();
+          const auto& protocol = this->GetClientProtocol();
+          if (!protocol) {
+            return typed;
+          }
+          Aws::UniquePtr<smithy::schema::SerializableStruct> output;
+          if constexpr (std::is_same<ResultT, Aws::NoResult>::value) {
+            output = Aws::MakeUnique<detail::NoOutput>(GetServiceClientName());
+          } else {
+            output = typed.GetSchemaSerdeOutput();
+          }
+          const Aws::String& rawBody = awsResult.GetPayload();
+          components::tracing::TracingUtils::MakeCallWithTiming(
+              [&]() -> void {
+                protocol->DeserializeHttpResponse(
+                    operation, static_cast<int>(awsResult.GetResponseCode()), awsResult.GetHeaderValueCollection(),
+                    Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(rawBody.data()), rawBody.size()), *output);
+              },
+              components::tracing::TracingUtils::SMITHY_CLIENT_DESERIALIZATION_METRIC,
+              *m_clientConfiguration.telemetryProvider->getMeter(GetServiceClientName(), {}),
+              {{components::tracing::TracingUtils::SMITHY_METHOD_DIMENSION, operation.action},
+               {components::tracing::TracingUtils::SMITHY_SERVICE_DIMENSION, GetServiceClientName()}});
+          return typed;
         }
 
         ResponseT MakeRequestDeserialize(Aws::AmazonWebServiceRequest const * const request,

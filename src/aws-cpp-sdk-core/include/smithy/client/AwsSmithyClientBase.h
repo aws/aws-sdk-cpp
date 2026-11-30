@@ -74,6 +74,7 @@ namespace Aws
 }
 
 namespace smithy {
+namespace schema { class ClientProtocol; struct HttpRequestParts; }
 namespace client
 {
     class AwsSmithyClientAsyncRequestContext;
@@ -171,6 +172,15 @@ namespace client
         inline virtual const std::shared_ptr<Aws::Http::HttpClient>& GetHttpClient() { return m_httpClient; }
         const std::shared_ptr<Aws::Http::HttpClient>& GetHttpClient() const { return m_httpClient; }
 
+        /**
+         * The wire protocol this client drives serialization through. When set (and the request is a
+         * schema-serde shape), the marshaller builds the request body via this protocol instead of the
+         * legacy per-shape {@code SerializePayload()}. Runtime-swappable: changing it changes the wire
+         * format with no change to any generated shape. Null on non-schema-serde clients (legacy path).
+         */
+        void SetClientProtocol(const std::shared_ptr<smithy::schema::ClientProtocol>& protocol) { m_clientProtocol = protocol; }
+        const std::shared_ptr<smithy::schema::ClientProtocol>& GetClientProtocol() const { return m_clientProtocol; }
+
     protected:
         template <typename OutcomeT, typename ClientT, typename RequestT, typename HandlerT>
         friend class SmithyBidirectionalEventStreamingTask;
@@ -231,6 +241,12 @@ namespace client
             Aws::AmazonWebServiceRequest const * const request,
             const char* requestName,
             EndpointUpdateCallback&& endpointCallback) const;
+        /**
+         * Whether a protocol's host prefix (the Smithy endpoint trait) is added to the request host. The setting lives in
+         * the service's own client configuration, so AwsSmithyClientT reads it there. Services without the setting have
+         * no host prefixes, and the default leaves injection on, as C2J does.
+         */
+        virtual bool IsHostPrefixInjectionEnabled() const { return true; }
 
         /* AwsSmithyClientT class binds its config reference to this pointer, so don't remove const and don't re-allocate it.
          * This is done to avoid duplication of config object between this base and actual service template classes.
@@ -244,7 +260,11 @@ namespace client
         Aws::Vector<std::shared_ptr<smithy::interceptor::Interceptor>> m_interceptors{};
         std::shared_ptr<smithy::client::UserAgentInterceptor> m_userAgentInterceptor;
         mutable std::shared_ptr<Aws::Internal::ClientSkew> m_clientSkew;
+        // Client-owned wire protocol for schema-serde shapes; null on legacy (C2J-serde) clients.
+        std::shared_ptr<smithy::schema::ClientProtocol> m_clientProtocol;
     private:
+        // Applies a protocol's HTTP-bound request parts (path, query, host prefix, headers, Content-Type).
+        void ApplyHttpRequestParts(const smithy::schema::HttpRequestParts& parts, Aws::Http::HttpRequest& httpRequest) const;
         void UpdateAuthSchemeFromEndpoint(const Aws::Endpoint::AWSEndpoint& endpoint, AuthSchemeOption& authscheme) const;
         static StreamOutcome ProcessUnparsedResponse(HttpResponseOutcome& httpResponseOutcome);
         std::shared_ptr<AwsSmithyClientAsyncRequestContext> CreateRequestContext(Aws::AmazonWebServiceRequest const * const request,
