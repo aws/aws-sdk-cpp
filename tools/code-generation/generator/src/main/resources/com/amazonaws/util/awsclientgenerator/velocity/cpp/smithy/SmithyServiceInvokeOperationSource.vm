@@ -28,6 +28,10 @@ ${className}::InvokeOperationOutcome ${className}::InvokeServiceOperation(
         auto result = MakeRequestDeserialize(&request, operationName, httpMethod, [&](Aws::Endpoint::AWSEndpoint& resolvedEndpoint) -> void {
 #if($metadata.protocol == "rest-json" || $metadata.protocol == "rest-xml")
           resolveUri(resolvedEndpoint);
+#elseif($metadata.protocol == "smithy-rpc-v2-cbor")
+          // rpcv2Cbor sends every request to /service/{ServiceName}/operation/{OperationName}, as the legacy
+          // CBOR client does (common/UriRequestPathSegments.vm).
+          resolvedEndpoint.AddPathSegments(Aws::String("/service/${serviceModel.metadata.targetPrefix}/operation/") + operationName);
 #else
           AWS_UNREFERENCED_PARAM(resolvedEndpoint);
 #end
