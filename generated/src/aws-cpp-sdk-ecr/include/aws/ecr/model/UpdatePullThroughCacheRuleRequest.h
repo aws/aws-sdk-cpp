@@ -72,7 +72,8 @@ class UpdatePullThroughCacheRuleRequest : public ECRRequest {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
-   * secret that identifies the credentials to authenticate to the upstream
+   * secret that identifies the credentials to authenticate to the upstream registry.
+   * You can't use this parameter with the Amazon ECR Public Premium upstream
    * registry.</p>
    */
   inline const Aws::String& GetCredentialArn() const { return m_credentialArn; }
@@ -91,9 +92,11 @@ class UpdatePullThroughCacheRuleRequest : public ECRRequest {
 
   ///@{
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to
-   * authenticate to the ECR upstream registry. This role must be in the same account
-   * as the registry that you are configuring.</p>
+   * <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to
+   * authenticate to the upstream registry. This role must be in the same account as
+   * the registry that you are configuring.</p> <p>For an Amazon ECR Public Premium
+   * upstream registry, specify this role together with <code>upstreamRoleArn</code>.
+   * If you specify neither role, Amazon ECR uses its service-linked role.</p>
    */
   inline const Aws::String& GetCustomRoleArn() const { return m_customRoleArn; }
   inline bool CustomRoleArnHasBeenSet() const { return m_customRoleArnHasBeenSet; }
@@ -108,6 +111,29 @@ class UpdatePullThroughCacheRuleRequest : public ECRRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code>
+   * partition that Amazon ECR assumes through <code>customRoleArn</code> to
+   * authenticate to the Amazon ECR Public Premium upstream registry. You can use
+   * this parameter only for the Amazon ECR Public Premium upstream registry, and it
+   * requires <code>customRoleArn</code>. If you omit both <code>customRoleArn</code>
+   * and <code>upstreamRoleArn</code>, Amazon ECR uses its service-linked role.</p>
+   */
+  inline const Aws::String& GetUpstreamRoleArn() const { return m_upstreamRoleArn; }
+  inline bool UpstreamRoleArnHasBeenSet() const { return m_upstreamRoleArnHasBeenSet; }
+  template <typename UpstreamRoleArnT = Aws::String>
+  void SetUpstreamRoleArn(UpstreamRoleArnT&& value) {
+    m_upstreamRoleArnHasBeenSet = true;
+    m_upstreamRoleArn = std::forward<UpstreamRoleArnT>(value);
+  }
+  template <typename UpstreamRoleArnT = Aws::String>
+  UpdatePullThroughCacheRuleRequest& WithUpstreamRoleArn(UpstreamRoleArnT&& value) {
+    SetUpstreamRoleArn(std::forward<UpstreamRoleArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_registryId;
 
@@ -116,10 +142,13 @@ class UpdatePullThroughCacheRuleRequest : public ECRRequest {
   Aws::String m_credentialArn;
 
   Aws::String m_customRoleArn;
+
+  Aws::String m_upstreamRoleArn;
   bool m_registryIdHasBeenSet = false;
   bool m_ecrRepositoryPrefixHasBeenSet = false;
   bool m_credentialArnHasBeenSet = false;
   bool m_customRoleArnHasBeenSet = false;
+  bool m_upstreamRoleArnHasBeenSet = false;
 };
 
 }  // namespace Model

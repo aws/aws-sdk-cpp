@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/ContactInteractionType.h>
+#include <aws/connect/model/EvaluationFormAutomatedParticipantRole.h>
 #include <aws/connect/model/EvaluationFormLanguageCode.h>
 #include <aws/connect/model/EvaluationFormVersionStatus.h>
 #include <aws/core/utils/DateTime.h>
@@ -315,6 +316,26 @@ class EvaluationFormSearchSummary {
 
   ///@{
   /**
+   * <p>The role of the automated participant that this evaluation form targets. This
+   * applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>,
+   * and identifies which automated participant the evaluation is for, such as an
+   * Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or
+   * the system (<code>SYSTEM</code>).</p>
+   */
+  inline EvaluationFormAutomatedParticipantRole GetAutomatedParticipantRole() const { return m_automatedParticipantRole; }
+  inline bool AutomatedParticipantRoleHasBeenSet() const { return m_automatedParticipantRoleHasBeenSet; }
+  inline void SetAutomatedParticipantRole(EvaluationFormAutomatedParticipantRole value) {
+    m_automatedParticipantRoleHasBeenSet = true;
+    m_automatedParticipantRole = value;
+  }
+  inline EvaluationFormSearchSummary& WithAutomatedParticipantRole(EvaluationFormAutomatedParticipantRole value) {
+    SetAutomatedParticipantRole(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The tags used to organize, track, or control access for this resource. For
    * example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>
    */
@@ -389,6 +410,8 @@ class EvaluationFormSearchSummary {
 
   ContactInteractionType m_contactInteractionType{ContactInteractionType::NOT_SET};
 
+  EvaluationFormAutomatedParticipantRole m_automatedParticipantRole{EvaluationFormAutomatedParticipantRole::NOT_SET};
+
   Aws::Map<Aws::String, Aws::String> m_tags;
 
   Aws::String m_aIVersion;
@@ -408,6 +431,7 @@ class EvaluationFormSearchSummary {
   bool m_autoEvaluationEnabledHasBeenSet = false;
   bool m_evaluationFormLanguageHasBeenSet = false;
   bool m_contactInteractionTypeHasBeenSet = false;
+  bool m_automatedParticipantRoleHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_aIVersionHasBeenSet = false;
 };

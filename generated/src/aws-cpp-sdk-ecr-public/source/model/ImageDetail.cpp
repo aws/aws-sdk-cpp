@@ -26,6 +26,10 @@ ImageDetail& ImageDetail::operator=(JsonView jsonValue) {
     m_repositoryName = jsonValue.GetString("repositoryName");
     m_repositoryNameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("repositoryType")) {
+    m_repositoryType = RepositoryTypeMapper::GetRepositoryTypeForName(jsonValue.GetString("repositoryType"));
+    m_repositoryTypeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("imageDigest")) {
     m_imageDigest = jsonValue.GetString("imageDigest");
     m_imageDigestHasBeenSet = true;
@@ -53,6 +57,18 @@ ImageDetail& ImageDetail::operator=(JsonView jsonValue) {
     m_artifactMediaType = jsonValue.GetString("artifactMediaType");
     m_artifactMediaTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("subjectManifestDigest")) {
+    m_subjectManifestDigest = jsonValue.GetString("subjectManifestDigest");
+    m_subjectManifestDigestHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("imageStatus")) {
+    m_imageStatus = ImageStatusMapper::GetImageStatusForName(jsonValue.GetString("imageStatus"));
+    m_imageStatusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("scheduledDeletionAt")) {
+    m_scheduledDeletionAt = jsonValue.GetDouble("scheduledDeletionAt");
+    m_scheduledDeletionAtHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -65,6 +81,10 @@ JsonValue ImageDetail::Jsonize() const {
 
   if (m_repositoryNameHasBeenSet) {
     payload.WithString("repositoryName", m_repositoryName);
+  }
+
+  if (m_repositoryTypeHasBeenSet) {
+    payload.WithString("repositoryType", RepositoryTypeMapper::GetNameForRepositoryType(m_repositoryType));
   }
 
   if (m_imageDigestHasBeenSet) {
@@ -93,6 +113,18 @@ JsonValue ImageDetail::Jsonize() const {
 
   if (m_artifactMediaTypeHasBeenSet) {
     payload.WithString("artifactMediaType", m_artifactMediaType);
+  }
+
+  if (m_subjectManifestDigestHasBeenSet) {
+    payload.WithString("subjectManifestDigest", m_subjectManifestDigest);
+  }
+
+  if (m_imageStatusHasBeenSet) {
+    payload.WithString("imageStatus", ImageStatusMapper::GetNameForImageStatus(m_imageStatus));
+  }
+
+  if (m_scheduledDeletionAtHasBeenSet) {
+    payload.WithDouble("scheduledDeletionAt", m_scheduledDeletionAt.SecondsWithMSPrecision());
   }
 
   return payload;

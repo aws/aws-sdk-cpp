@@ -31,7 +31,8 @@ class DescribeImagesResult {
 
   ///@{
   /**
-   * <p>A list of <a>ImageDetail</a> objects that contain data about the image.</p>
+   * <p>A list of <code>ImageDetail</code> objects that contain data about the
+   * image.</p>
    */
   inline const Aws::Vector<ImageDetail>& GetImageDetails() const { return m_imageDetails; }
   template <typename ImageDetailsT = Aws::Vector<ImageDetail>>

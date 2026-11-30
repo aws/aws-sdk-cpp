@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <aws/core/utils/Array.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ecr-public/ECRPublicRequest.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
@@ -50,9 +51,53 @@ class PutRegistryCatalogDataRequest : public ECRPublicRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>A description of the public registry. This description is shown in the Amazon
+   * ECR Public Gallery.</p>
+   */
+  inline const Aws::String& GetDescription() const { return m_description; }
+  inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
+  template <typename DescriptionT = Aws::String>
+  void SetDescription(DescriptionT&& value) {
+    m_descriptionHasBeenSet = true;
+    m_description = std::forward<DescriptionT>(value);
+  }
+  template <typename DescriptionT = Aws::String>
+  PutRegistryCatalogDataRequest& WithDescription(DescriptionT&& value) {
+    SetDescription(std::forward<DescriptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The base64-encoded logo image for the public registry. This logo is shown in
+   * the Amazon ECR Public Gallery.</p>
+   */
+  inline const Aws::Utils::ByteBuffer& GetLogoImageBlob() const { return m_logoImageBlob; }
+  inline bool LogoImageBlobHasBeenSet() const { return m_logoImageBlobHasBeenSet; }
+  template <typename LogoImageBlobT = Aws::Utils::ByteBuffer>
+  void SetLogoImageBlob(LogoImageBlobT&& value) {
+    m_logoImageBlobHasBeenSet = true;
+    m_logoImageBlob = std::forward<LogoImageBlobT>(value);
+  }
+  template <typename LogoImageBlobT = Aws::Utils::ByteBuffer>
+  PutRegistryCatalogDataRequest& WithLogoImageBlob(LogoImageBlobT&& value) {
+    SetLogoImageBlob(std::forward<LogoImageBlobT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_displayName;
+
+  Aws::String m_description;
+
+  Aws::Utils::ByteBuffer m_logoImageBlob{};
   bool m_displayNameHasBeenSet = false;
+  bool m_descriptionHasBeenSet = false;
+  bool m_logoImageBlobHasBeenSet = false;
 };
 
 }  // namespace Model

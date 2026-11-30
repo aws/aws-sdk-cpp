@@ -38,6 +38,14 @@ Repository& Repository::operator=(JsonView jsonValue) {
     m_createdAt = jsonValue.GetDouble("createdAt");
     m_createdAtHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("associatedRepositories")) {
+    Aws::Utils::Array<JsonView> associatedRepositoriesJsonList = jsonValue.GetArray("associatedRepositories");
+    for (unsigned associatedRepositoriesIndex = 0; associatedRepositoriesIndex < associatedRepositoriesJsonList.GetLength();
+         ++associatedRepositoriesIndex) {
+      m_associatedRepositories.push_back(associatedRepositoriesJsonList[associatedRepositoriesIndex].AsObject());
+    }
+    m_associatedRepositoriesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -62,6 +70,15 @@ JsonValue Repository::Jsonize() const {
 
   if (m_createdAtHasBeenSet) {
     payload.WithDouble("createdAt", m_createdAt.SecondsWithMSPrecision());
+  }
+
+  if (m_associatedRepositoriesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> associatedRepositoriesJsonList(m_associatedRepositories.size());
+    for (unsigned associatedRepositoriesIndex = 0; associatedRepositoriesIndex < associatedRepositoriesJsonList.GetLength();
+         ++associatedRepositoriesIndex) {
+      associatedRepositoriesJsonList[associatedRepositoriesIndex].AsObject(m_associatedRepositories[associatedRepositoriesIndex].Jsonize());
+    }
+    payload.WithArray("associatedRepositories", std::move(associatedRepositoriesJsonList));
   }
 
   return payload;

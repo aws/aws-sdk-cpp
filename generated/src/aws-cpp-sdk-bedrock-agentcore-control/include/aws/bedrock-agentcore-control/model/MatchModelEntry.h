@@ -57,7 +57,7 @@ class MatchModelEntry {
   /**
    * <p>The operator to use when comparing the requested model to the value:</p> <ul>
    * <li> <p> <code>StringEquals</code> – Requires an exact match.</p> </li> <li> <p>
-   * <code>StringLike</code> – Supports wildcard patterns using <code>*</code> and
+   * <code>StringLike</code> �� Supports wildcard patterns using <code>*</code> and
    * <code>?</code>. This is the default.</p> </li> </ul>
    */
   inline MatchOperator GetOperator() const { return m_operator; }

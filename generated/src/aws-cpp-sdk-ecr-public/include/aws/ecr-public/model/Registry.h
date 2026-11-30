@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
 #include <aws/ecr-public/model/RegistryAlias.h>
+#include <aws/ecr-public/model/RegistryPremiumStatus.h>
 
 #include <utility>
 
@@ -130,6 +131,40 @@ class Registry {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether the registry is enabled for premium repositories.</p>
+   */
+  inline RegistryPremiumStatus GetPremiumStatus() const { return m_premiumStatus; }
+  inline bool PremiumStatusHasBeenSet() const { return m_premiumStatusHasBeenSet; }
+  inline void SetPremiumStatus(RegistryPremiumStatus value) {
+    m_premiumStatusHasBeenSet = true;
+    m_premiumStatus = value;
+  }
+  inline Registry& WithPremiumStatus(RegistryPremiumStatus value) {
+    SetPremiumStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The URI of the endpoint for the premium repositories in the registry.</p>
+   */
+  inline const Aws::String& GetPremiumRegistryUri() const { return m_premiumRegistryUri; }
+  inline bool PremiumRegistryUriHasBeenSet() const { return m_premiumRegistryUriHasBeenSet; }
+  template <typename PremiumRegistryUriT = Aws::String>
+  void SetPremiumRegistryUri(PremiumRegistryUriT&& value) {
+    m_premiumRegistryUriHasBeenSet = true;
+    m_premiumRegistryUri = std::forward<PremiumRegistryUriT>(value);
+  }
+  template <typename PremiumRegistryUriT = Aws::String>
+  Registry& WithPremiumRegistryUri(PremiumRegistryUriT&& value) {
+    SetPremiumRegistryUri(std::forward<PremiumRegistryUriT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_registryId;
 
@@ -140,11 +175,17 @@ class Registry {
   bool m_verified{false};
 
   Aws::Vector<RegistryAlias> m_aliases;
+
+  RegistryPremiumStatus m_premiumStatus{RegistryPremiumStatus::NOT_SET};
+
+  Aws::String m_premiumRegistryUri;
   bool m_registryIdHasBeenSet = false;
   bool m_registryArnHasBeenSet = false;
   bool m_registryUriHasBeenSet = false;
   bool m_verifiedHasBeenSet = false;
   bool m_aliasesHasBeenSet = false;
+  bool m_premiumStatusHasBeenSet = false;
+  bool m_premiumRegistryUriHasBeenSet = false;
 };
 
 }  // namespace Model

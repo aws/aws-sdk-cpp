@@ -7,6 +7,7 @@
 #include <aws/connect/ConnectRequest.h>
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/AutoEvaluationConfiguration.h>
+#include <aws/connect/model/EvaluationContactParticipant.h>
 #include <aws/core/utils/UUID.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -89,6 +90,26 @@ class StartContactEvaluationRequest : public ConnectRequest {
 
   ///@{
   /**
+   * <p>The target contact participant in this evaluation. Specify this when you need
+   * to evaluate a particular automated participant, such as an AI agent or an Amazon
+   * Lex bot.</p>
+   */
+  inline const EvaluationContactParticipant& GetContactParticipant() const { return m_contactParticipant; }
+  inline bool ContactParticipantHasBeenSet() const { return m_contactParticipantHasBeenSet; }
+  template <typename ContactParticipantT = EvaluationContactParticipant>
+  void SetContactParticipant(ContactParticipantT&& value) {
+    m_contactParticipantHasBeenSet = true;
+    m_contactParticipant = std::forward<ContactParticipantT>(value);
+  }
+  template <typename ContactParticipantT = EvaluationContactParticipant>
+  StartContactEvaluationRequest& WithContactParticipant(ContactParticipantT&& value) {
+    SetContactParticipant(std::forward<ContactParticipantT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Whether automated evaluations are enabled.</p>
    */
   inline const AutoEvaluationConfiguration& GetAutoEvaluationConfiguration() const { return m_autoEvaluationConfiguration; }
@@ -158,6 +179,8 @@ class StartContactEvaluationRequest : public ConnectRequest {
 
   Aws::String m_evaluationFormId;
 
+  EvaluationContactParticipant m_contactParticipant;
+
   AutoEvaluationConfiguration m_autoEvaluationConfiguration;
 
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
@@ -166,6 +189,7 @@ class StartContactEvaluationRequest : public ConnectRequest {
   bool m_instanceIdHasBeenSet = false;
   bool m_contactIdHasBeenSet = false;
   bool m_evaluationFormIdHasBeenSet = false;
+  bool m_contactParticipantHasBeenSet = false;
   bool m_autoEvaluationConfigurationHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
   bool m_tagsHasBeenSet = false;

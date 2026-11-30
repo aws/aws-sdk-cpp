@@ -115,7 +115,7 @@ class ProcessPaymentRequest : public BedrockAgentCoreRequest {
    * created. For the <code>AWS_BILLING_X402</code> payment type, specify the
    * service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>.
    * You don't create this instrument; it's available for any payment manager that
-   * has an AWS Billing payment connector.</p>
+   * has an Amazon Web Services Billing payment connector.</p>
    */
   inline const Aws::String& GetPaymentInstrumentId() const { return m_paymentInstrumentId; }
   inline bool PaymentInstrumentIdHasBeenSet() const { return m_paymentInstrumentIdHasBeenSet; }

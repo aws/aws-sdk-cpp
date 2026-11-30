@@ -20,7 +20,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>The output of an AWS Billing x402 payment.</p><p><h3>See Also:</h3>   <a
+ * <p>The output of an Amazon Web Services Billing x402 payment.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AwsBillingX402PaymentOutput">AWS
  * API Reference</a></p>
  */

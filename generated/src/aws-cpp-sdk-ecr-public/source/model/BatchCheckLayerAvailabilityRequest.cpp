@@ -23,6 +23,10 @@ Aws::String BatchCheckLayerAvailabilityRequest::SerializePayload() const {
     payload.WithString("repositoryName", m_repositoryName);
   }
 
+  if (m_repositoryTypeHasBeenSet) {
+    payload.WithString("repositoryType", RepositoryTypeMapper::GetNameForRepositoryType(m_repositoryType));
+  }
+
   if (m_layerDigestsHasBeenSet) {
     Aws::Utils::Array<JsonValue> layerDigestsJsonList(m_layerDigests.size());
     for (unsigned layerDigestsIndex = 0; layerDigestsIndex < layerDigestsJsonList.GetLength(); ++layerDigestsIndex) {

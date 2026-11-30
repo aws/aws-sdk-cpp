@@ -20,7 +20,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Optional settings for an AWS Billing payment.</p><p><h3>See Also:</h3>   <a
+ * <p>Optional settings for an Amazon Web Services Billing payment.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AwsBillingPaymentOptions">AWS
  * API Reference</a></p>
  */

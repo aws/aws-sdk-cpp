@@ -96,8 +96,8 @@ class S3BucketMountConfiguration {
 
   ///@{
   /**
-   * <p>The AWS account ID that must own the bucket. If you omit it, the bucket must
-   * be owned by the account that owns the AgentCore Runtime.</p>
+   * <p>The Amazon Web Services account ID that must own the bucket. If you omit it,
+   * the bucket must be owned by the account that owns the AgentCore Runtime.</p>
    */
   inline const Aws::String& GetS3BucketOwner() const { return m_s3BucketOwner; }
   inline bool S3BucketOwnerHasBeenSet() const { return m_s3BucketOwnerHasBeenSet; }
@@ -115,8 +115,8 @@ class S3BucketMountConfiguration {
 
   ///@{
   /**
-   * <p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the
-   * same Region as the AgentCore Runtime.</p>
+   * <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket
+   * must be in the same Region as the AgentCore Runtime.</p>
    */
   inline const Aws::String& GetS3BucketRegion() const { return m_s3BucketRegion; }
   inline bool S3BucketRegionHasBeenSet() const { return m_s3BucketRegionHasBeenSet; }

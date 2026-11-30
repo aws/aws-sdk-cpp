@@ -12,6 +12,7 @@
 #include <aws/customer-profiles/model/ListDomainObjectTypesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListEventStreamsPaginationTraits.h>
 #include <aws/customer-profiles/model/ListEventTriggersPaginationTraits.h>
+#include <aws/customer-profiles/model/ListIntentTypesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListObjectTypeAttributesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListRecommenderFiltersPaginationTraits.h>
 #include <aws/customer-profiles/model/ListRecommenderRecipesPaginationTraits.h>
@@ -88,6 +89,18 @@ class CustomerProfilesPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListEventTriggersRequest,
                                              Pagination::ListEventTriggersPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListIntentTypes operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIntentTypesRequest,
+                                    Pagination::ListIntentTypesPaginationTraits<DerivedClient>>
+  ListIntentTypesPaginator(const Model::ListIntentTypesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIntentTypesRequest,
+                                             Pagination::ListIntentTypesPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                         request};
   }
 
   /**

@@ -6,7 +6,9 @@
 #pragma once
 #include <aws/bedrock-agentcore/BedrockAgentCore_EXPORTS.h>
 #include <aws/bedrock-agentcore/model/CoinbaseCdpTokenRequestInput.h>
+#include <aws/bedrock-agentcore/model/PayPalTokenRequestInput.h>
 #include <aws/bedrock-agentcore/model/StripePrivyTokenRequestInput.h>
+#include <aws/bedrock-agentcore/model/StripeTokenRequestInput.h>
 
 #include <utility>
 
@@ -67,12 +69,55 @@ class PaymentTokenRequestInput {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Request for the Stripe restricted key that the credential provider
+   * stores.</p>
+   */
+  inline const StripeTokenRequestInput& GetStripeTokenRequest() const { return m_stripeTokenRequest; }
+  inline bool StripeTokenRequestHasBeenSet() const { return m_stripeTokenRequestHasBeenSet; }
+  template <typename StripeTokenRequestT = StripeTokenRequestInput>
+  void SetStripeTokenRequest(StripeTokenRequestT&& value) {
+    m_stripeTokenRequestHasBeenSet = true;
+    m_stripeTokenRequest = std::forward<StripeTokenRequestT>(value);
+  }
+  template <typename StripeTokenRequestT = StripeTokenRequestInput>
+  PaymentTokenRequestInput& WithStripeTokenRequest(StripeTokenRequestT&& value) {
+    SetStripeTokenRequest(std::forward<StripeTokenRequestT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Request for a short-lived PayPal OAuth2 access token.</p>
+   */
+  inline const PayPalTokenRequestInput& GetPayPalTokenRequest() const { return m_payPalTokenRequest; }
+  inline bool PayPalTokenRequestHasBeenSet() const { return m_payPalTokenRequestHasBeenSet; }
+  template <typename PayPalTokenRequestT = PayPalTokenRequestInput>
+  void SetPayPalTokenRequest(PayPalTokenRequestT&& value) {
+    m_payPalTokenRequestHasBeenSet = true;
+    m_payPalTokenRequest = std::forward<PayPalTokenRequestT>(value);
+  }
+  template <typename PayPalTokenRequestT = PayPalTokenRequestInput>
+  PaymentTokenRequestInput& WithPayPalTokenRequest(PayPalTokenRequestT&& value) {
+    SetPayPalTokenRequest(std::forward<PayPalTokenRequestT>(value));
+    return *this;
+  }
+  ///@}
  private:
   CoinbaseCdpTokenRequestInput m_coinbaseCdpTokenRequest;
 
   StripePrivyTokenRequestInput m_stripePrivyTokenRequest;
+
+  StripeTokenRequestInput m_stripeTokenRequest;
+
+  PayPalTokenRequestInput m_payPalTokenRequest;
   bool m_coinbaseCdpTokenRequestHasBeenSet = false;
   bool m_stripePrivyTokenRequestHasBeenSet = false;
+  bool m_stripeTokenRequestHasBeenSet = false;
+  bool m_payPalTokenRequestHasBeenSet = false;
 };
 
 }  // namespace Model

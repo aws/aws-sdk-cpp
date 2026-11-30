@@ -20,10 +20,11 @@ namespace BedrockAgentCoreControl {
 namespace Model {
 
 /**
- * <p>The configuration for an AWS Billing payment connector. Payments made through
- * an AWS Billing payment connector are charged to the AWS account that owns the
- * payment manager, and appear on that account's AWS bill as AWS Marketplace
- * charges.</p><p><h3>See Also:</h3>   <a
+ * <p>The configuration for an Amazon Web Services Billing payment connector.
+ * Payments made through an Amazon Web Services Billing payment connector are
+ * charged to the Amazon Web Services account that owns the payment manager, and
+ * appear on that account's Amazon Web Services bill as Amazon Web Services
+ * Marketplace charges.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AwsBillingConnectorConfiguration">AWS
  * API Reference</a></p>
  */
@@ -36,9 +37,9 @@ class AwsBillingConnectorConfiguration {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Marketplace service-linked role in
-   * the account that owns the payment manager. The service sets this value when it
-   * creates the connector.</p>
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace
+   * service-linked role in the account that owns the payment manager. The service
+   * sets this value when it creates the connector.</p>
    */
   inline const Aws::String& GetIamRoleArn() const { return m_iamRoleArn; }
   inline bool IamRoleArnHasBeenSet() const { return m_iamRoleArnHasBeenSet; }

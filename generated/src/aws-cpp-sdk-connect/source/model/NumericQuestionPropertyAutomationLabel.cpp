@@ -37,6 +37,9 @@ static const int AI_TOOL_MAX_LATENCY_HASH = HashingUtils::HashString("AI_TOOL_MA
 static const int AI_TOOL_SELECTION_ACCURACY_HASH = HashingUtils::HashString("AI_TOOL_SELECTION_ACCURACY");
 static const int AI_TOOL_PARAMETER_ACCURACY_HASH = HashingUtils::HashString("AI_TOOL_PARAMETER_ACCURACY");
 static const int AI_TOOL_UTILIZATION_ACCURACY_HASH = HashingUtils::HashString("AI_TOOL_UTILIZATION_ACCURACY");
+static const int AI_AGENT_CONVERSATION_TURNS_HASH = HashingUtils::HashString("AI_AGENT_CONVERSATION_TURNS");
+static const int AI_AGENT_CONTEXT_FIDELITY_SCORE_HASH = HashingUtils::HashString("AI_AGENT_CONTEXT_FIDELITY_SCORE");
+static const int LEX_BOT_INTENTS_SUCCESS_RATE_HASH = HashingUtils::HashString("LEX_BOT_INTENTS_SUCCESS_RATE");
 
 NumericQuestionPropertyAutomationLabel GetNumericQuestionPropertyAutomationLabelForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -84,6 +87,12 @@ NumericQuestionPropertyAutomationLabel GetNumericQuestionPropertyAutomationLabel
     return NumericQuestionPropertyAutomationLabel::AI_TOOL_PARAMETER_ACCURACY;
   } else if (hashCode == AI_TOOL_UTILIZATION_ACCURACY_HASH) {
     return NumericQuestionPropertyAutomationLabel::AI_TOOL_UTILIZATION_ACCURACY;
+  } else if (hashCode == AI_AGENT_CONVERSATION_TURNS_HASH) {
+    return NumericQuestionPropertyAutomationLabel::AI_AGENT_CONVERSATION_TURNS;
+  } else if (hashCode == AI_AGENT_CONTEXT_FIDELITY_SCORE_HASH) {
+    return NumericQuestionPropertyAutomationLabel::AI_AGENT_CONTEXT_FIDELITY_SCORE;
+  } else if (hashCode == LEX_BOT_INTENTS_SUCCESS_RATE_HASH) {
+    return NumericQuestionPropertyAutomationLabel::LEX_BOT_INTENTS_SUCCESS_RATE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -142,6 +151,12 @@ Aws::String GetNameForNumericQuestionPropertyAutomationLabel(NumericQuestionProp
       return "AI_TOOL_PARAMETER_ACCURACY";
     case NumericQuestionPropertyAutomationLabel::AI_TOOL_UTILIZATION_ACCURACY:
       return "AI_TOOL_UTILIZATION_ACCURACY";
+    case NumericQuestionPropertyAutomationLabel::AI_AGENT_CONVERSATION_TURNS:
+      return "AI_AGENT_CONVERSATION_TURNS";
+    case NumericQuestionPropertyAutomationLabel::AI_AGENT_CONTEXT_FIDELITY_SCORE:
+      return "AI_AGENT_CONTEXT_FIDELITY_SCORE";
+    case NumericQuestionPropertyAutomationLabel::LEX_BOT_INTENTS_SUCCESS_RATE:
+      return "LEX_BOT_INTENTS_SUCCESS_RATE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

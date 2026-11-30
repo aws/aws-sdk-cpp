@@ -86,6 +86,11 @@
 #include <aws/qconnect/model/ContentReference.h>
 #include <aws/qconnect/model/ContentStatus.h>
 #include <aws/qconnect/model/ContentSummary.h>
+#include <aws/qconnect/model/ContextConfiguration.h>
+#include <aws/qconnect/model/ContextConfigurationEntry.h>
+#include <aws/qconnect/model/ContextDataDestinationConfiguration.h>
+#include <aws/qconnect/model/ContextFulfillmentConfiguration.h>
+#include <aws/qconnect/model/ContextFulfillmentTiming.h>
 #include <aws/qconnect/model/ConversationContext.h>
 #include <aws/qconnect/model/ConversationState.h>
 #include <aws/qconnect/model/ConversationStatus.h>
@@ -124,8 +129,11 @@
 #include <aws/qconnect/model/CreateSessionResult.h>
 #include <aws/qconnect/model/CrossRegionStatus.h>
 #include <aws/qconnect/model/CustomerProfileAttributes.h>
+#include <aws/qconnect/model/DataConfiguration.h>
 #include <aws/qconnect/model/DataDetails.h>
 #include <aws/qconnect/model/DataReference.h>
+#include <aws/qconnect/model/DataRequestFulfillmentConfiguration.h>
+#include <aws/qconnect/model/DataRequestType.h>
 #include <aws/qconnect/model/DataSummary.h>
 #include <aws/qconnect/model/DeactivateMessageTemplateRequest.h>
 #include <aws/qconnect/model/DeactivateMessageTemplateResult.h>
@@ -160,6 +168,9 @@
 #include <aws/qconnect/model/DeleteMessageTemplateResult.h>
 #include <aws/qconnect/model/DeleteQuickResponseRequest.h>
 #include <aws/qconnect/model/DeleteQuickResponseResult.h>
+#include <aws/qconnect/model/DestinationConfiguration.h>
+#include <aws/qconnect/model/DestinationType.h>
+#include <aws/qconnect/model/DestinationTypeConfiguration.h>
 #include <aws/qconnect/model/Document.h>
 #include <aws/qconnect/model/DocumentText.h>
 #include <aws/qconnect/model/EmailGenerativeAnswerAIAgentConfiguration.h>

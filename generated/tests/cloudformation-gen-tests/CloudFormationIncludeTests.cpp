@@ -166,6 +166,7 @@
 #include <aws/cloudformation/model/GetTemplateSummaryRequest.h>
 #include <aws/cloudformation/model/GetTemplateSummaryResult.h>
 #include <aws/cloudformation/model/HandlerErrorCode.h>
+#include <aws/cloudformation/model/HookCategory.h>
 #include <aws/cloudformation/model/HookFailureMode.h>
 #include <aws/cloudformation/model/HookInvocationPoint.h>
 #include <aws/cloudformation/model/HookResultSummary.h>

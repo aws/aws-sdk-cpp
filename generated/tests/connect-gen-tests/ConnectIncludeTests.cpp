@@ -116,6 +116,9 @@
 #include <aws/connect/model/AutoAcceptConfig.h>
 #include <aws/connect/model/AutoEvaluationConfiguration.h>
 #include <aws/connect/model/AutoEvaluationDetails.h>
+#include <aws/connect/model/AutoEvaluationParticipantSelection.h>
+#include <aws/connect/model/AutoEvaluationParticipantSelectionMode.h>
+#include <aws/connect/model/AutoEvaluationParticipantType.h>
 #include <aws/connect/model/AutoEvaluationStatus.h>
 #include <aws/connect/model/AutomaticFailConfiguration.h>
 #include <aws/connect/model/AvailableFilter.h>
@@ -583,6 +586,7 @@
 #include <aws/connect/model/EvaluationFormAIVersionSummary.h>
 #include <aws/connect/model/EvaluationFormAiMetricsField.h>
 #include <aws/connect/model/EvaluationFormAutoEvaluationConfiguration.h>
+#include <aws/connect/model/EvaluationFormAutomatedParticipantRole.h>
 #include <aws/connect/model/EvaluationFormContactField.h>
 #include <aws/connect/model/EvaluationFormContent.h>
 #include <aws/connect/model/EvaluationFormEvaluationMetadataField.h>
@@ -1119,6 +1123,10 @@
 #include <aws/connect/model/PerformanceCategoryName.h>
 #include <aws/connect/model/PersistentChat.h>
 #include <aws/connect/model/PersistentConnectionConfig.h>
+#include <aws/connect/model/PersonaCommunicationStyle.h>
+#include <aws/connect/model/PersonaCooperativeness.h>
+#include <aws/connect/model/PersonaEmotionalState.h>
+#include <aws/connect/model/PersonaVoiceEngine.h>
 #include <aws/connect/model/PhoneNumberConfig.h>
 #include <aws/connect/model/PhoneNumberCountryCode.h>
 #include <aws/connect/model/PhoneNumberQuickConnectConfig.h>
@@ -1207,6 +1215,7 @@
 #include <aws/connect/model/RealtimeContactAnalysisSegment.h>
 #include <aws/connect/model/RecommenderConfig.h>
 #include <aws/connect/model/RecordPrimaryValue.h>
+#include <aws/connect/model/RecordType.h>
 #include <aws/connect/model/RecordingInfo.h>
 #include <aws/connect/model/RecordingStatus.h>
 #include <aws/connect/model/RecurrenceConfig.h>
@@ -1263,6 +1272,8 @@
 #include <aws/connect/model/RulesSearchCriteria.h>
 #include <aws/connect/model/RulesSearchFilter.h>
 #include <aws/connect/model/S3Config.h>
+#include <aws/connect/model/ScenarioKnownInput.h>
+#include <aws/connect/model/ScenarioStopConditions.h>
 #include <aws/connect/model/ScreenShareCapability.h>
 #include <aws/connect/model/SearchAgentStatusesPaginationTraits.h>
 #include <aws/connect/model/SearchAgentStatusesRequest.h>
@@ -1454,6 +1465,9 @@
 #include <aws/connect/model/SummaryMode.h>
 #include <aws/connect/model/SuspendContactRecordingRequest.h>
 #include <aws/connect/model/SuspendContactRecordingResult.h>
+#include <aws/connect/model/SyntheticCustomerConfiguration.h>
+#include <aws/connect/model/SyntheticCustomerPersona.h>
+#include <aws/connect/model/SyntheticCustomerScenario.h>
 #include <aws/connect/model/TagCondition.h>
 #include <aws/connect/model/TagContactRequest.h>
 #include <aws/connect/model/TagContactResult.h>

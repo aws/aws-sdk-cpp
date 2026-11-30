@@ -23,6 +23,10 @@ Aws::String PutImageRequest::SerializePayload() const {
     payload.WithString("repositoryName", m_repositoryName);
   }
 
+  if (m_repositoryTypeHasBeenSet) {
+    payload.WithString("repositoryType", RepositoryTypeMapper::GetNameForRepositoryType(m_repositoryType));
+  }
+
   if (m_imageManifestHasBeenSet) {
     payload.WithString("imageManifest", m_imageManifest);
   }

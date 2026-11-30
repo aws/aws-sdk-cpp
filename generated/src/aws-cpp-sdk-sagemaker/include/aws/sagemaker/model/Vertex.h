@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/LineageType.h>
+#include <aws/sagemaker/model/VertexSource.h>
 
 #include <utility>
 
@@ -85,15 +86,39 @@ class Vertex {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The source of the lineage entity. <code>QueryLineage</code> returns this only
+   * when you set <code>IncludeSource</code> to <code>True</code>.
+   * <code>QueryLineage</code> doesn't return the source for a deleted entity or for
+   * an entity in another account.</p>
+   */
+  inline const VertexSource& GetSource() const { return m_source; }
+  inline bool SourceHasBeenSet() const { return m_sourceHasBeenSet; }
+  template <typename SourceT = VertexSource>
+  void SetSource(SourceT&& value) {
+    m_sourceHasBeenSet = true;
+    m_source = std::forward<SourceT>(value);
+  }
+  template <typename SourceT = VertexSource>
+  Vertex& WithSource(SourceT&& value) {
+    SetSource(std::forward<SourceT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_arn;
 
   Aws::String m_type;
 
   LineageType m_lineageType{LineageType::NOT_SET};
+
+  VertexSource m_source;
   bool m_arnHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_lineageTypeHasBeenSet = false;
+  bool m_sourceHasBeenSet = false;
 };
 
 }  // namespace Model

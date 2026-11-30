@@ -10,6 +10,7 @@
 #include <aws/customer-profiles/CustomerProfiles_EXPORTS.h>
 #include <aws/customer-profiles/model/EventTriggerCondition.h>
 #include <aws/customer-profiles/model/EventTriggerLimits.h>
+#include <aws/customer-profiles/model/IntentFilterDefinition.h>
 
 #include <utility>
 
@@ -149,6 +150,27 @@ class UpdateEventTriggerRequest : public CustomerProfilesRequest {
 
   ///@{
   /**
+   * <p>Defines a filter on the intents of a profile. When set, the destination is
+   * triggered only if the event trigger conditions are met and the profile's intents
+   * also meet this filter. The intent types used in the filter must be enabled in
+   * the intent definition of the domain.</p>
+   */
+  inline const IntentFilterDefinition& GetIntentFilterDefinition() const { return m_intentFilterDefinition; }
+  inline bool IntentFilterDefinitionHasBeenSet() const { return m_intentFilterDefinitionHasBeenSet; }
+  template <typename IntentFilterDefinitionT = IntentFilterDefinition>
+  void SetIntentFilterDefinition(IntentFilterDefinitionT&& value) {
+    m_intentFilterDefinitionHasBeenSet = true;
+    m_intentFilterDefinition = std::forward<IntentFilterDefinitionT>(value);
+  }
+  template <typename IntentFilterDefinitionT = IntentFilterDefinition>
+  UpdateEventTriggerRequest& WithIntentFilterDefinition(IntentFilterDefinitionT&& value) {
+    SetIntentFilterDefinition(std::forward<IntentFilterDefinitionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Defines limits controlling whether an event triggers the destination, based
    * on ingestion latency and the number of invocations per profile over specific
    * time periods.</p>
@@ -179,6 +201,8 @@ class UpdateEventTriggerRequest : public CustomerProfilesRequest {
 
   Aws::String m_segmentFilter;
 
+  IntentFilterDefinition m_intentFilterDefinition;
+
   EventTriggerLimits m_eventTriggerLimits;
   bool m_domainNameHasBeenSet = false;
   bool m_eventTriggerNameHasBeenSet = false;
@@ -186,6 +210,7 @@ class UpdateEventTriggerRequest : public CustomerProfilesRequest {
   bool m_descriptionHasBeenSet = false;
   bool m_eventTriggerConditionsHasBeenSet = false;
   bool m_segmentFilterHasBeenSet = false;
+  bool m_intentFilterDefinitionHasBeenSet = false;
   bool m_eventTriggerLimitsHasBeenSet = false;
 };
 

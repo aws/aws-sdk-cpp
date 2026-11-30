@@ -77,6 +77,14 @@ Project& Project::operator=(JsonView jsonValue) {
     m_lastModifiedBy = jsonValue.GetObject("LastModifiedBy");
     m_lastModifiedByHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ProjectType")) {
+    m_projectType = ProjectTypeMapper::GetProjectTypeForName(jsonValue.GetString("ProjectType"));
+    m_projectTypeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ProjectConfigDetails")) {
+    m_projectConfigDetails = jsonValue.GetObject("ProjectConfigDetails");
+    m_projectConfigDetailsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -143,6 +151,14 @@ JsonValue Project::Jsonize() const {
 
   if (m_lastModifiedByHasBeenSet) {
     payload.WithObject("LastModifiedBy", m_lastModifiedBy.Jsonize());
+  }
+
+  if (m_projectTypeHasBeenSet) {
+    payload.WithString("ProjectType", ProjectTypeMapper::GetNameForProjectType(m_projectType));
+  }
+
+  if (m_projectConfigDetailsHasBeenSet) {
+    payload.WithObject("ProjectConfigDetails", m_projectConfigDetails.Jsonize());
   }
 
   return payload;

@@ -1,3 +1,17 @@
+# 1.11.941 (2026-11-30)
+
+## Service Updates
+* **Bedrock AgentCore Control**: Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86
+* **Bedrock AgentCore**: Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail.
+* **CloudFormation**: AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).
+* **Connect**: This is the combined reInvent release for Amazon Connect.
+* **Customer Profiles**: Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions.
+* **ECR PUBLIC**: ECR Public now supports premium content.
+* **ECR**: ECR Pull Through Cache Support for ECR Public release
+* **QConnect**: Adding support for Context reuse
+* **QuickSight**: This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+* **SageMaker**: Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+
 # 1.11.940 (2026-11-29)
 
 ## Service Updates

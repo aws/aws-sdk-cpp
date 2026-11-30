@@ -50,6 +50,10 @@ CreatePullThroughCacheRuleResult& CreatePullThroughCacheRuleResult::operator=(co
     m_customRoleArn = jsonValue.GetString("customRoleArn");
     m_customRoleArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("upstreamRoleArn")) {
+    m_upstreamRoleArn = jsonValue.GetString("upstreamRoleArn");
+    m_upstreamRoleArnHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("upstreamRepositoryPrefix")) {
     m_upstreamRepositoryPrefix = jsonValue.GetString("upstreamRepositoryPrefix");
     m_upstreamRepositoryPrefixHasBeenSet = true;

@@ -50,9 +50,51 @@ class RegistryCatalogData {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The description of the public registry.</p>
+   */
+  inline const Aws::String& GetDescription() const { return m_description; }
+  inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
+  template <typename DescriptionT = Aws::String>
+  void SetDescription(DescriptionT&& value) {
+    m_descriptionHasBeenSet = true;
+    m_description = std::forward<DescriptionT>(value);
+  }
+  template <typename DescriptionT = Aws::String>
+  RegistryCatalogData& WithDescription(DescriptionT&& value) {
+    SetDescription(std::forward<DescriptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The URL of the logo for the public registry.</p>
+   */
+  inline const Aws::String& GetLogoUrl() const { return m_logoUrl; }
+  inline bool LogoUrlHasBeenSet() const { return m_logoUrlHasBeenSet; }
+  template <typename LogoUrlT = Aws::String>
+  void SetLogoUrl(LogoUrlT&& value) {
+    m_logoUrlHasBeenSet = true;
+    m_logoUrl = std::forward<LogoUrlT>(value);
+  }
+  template <typename LogoUrlT = Aws::String>
+  RegistryCatalogData& WithLogoUrl(LogoUrlT&& value) {
+    SetLogoUrl(std::forward<LogoUrlT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_displayName;
+
+  Aws::String m_description;
+
+  Aws::String m_logoUrl;
   bool m_displayNameHasBeenSet = false;
+  bool m_descriptionHasBeenSet = false;
+  bool m_logoUrlHasBeenSet = false;
 };
 
 }  // namespace Model

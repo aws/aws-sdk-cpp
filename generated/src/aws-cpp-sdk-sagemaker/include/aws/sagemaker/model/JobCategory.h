@@ -10,7 +10,16 @@
 namespace Aws {
 namespace SageMaker {
 namespace Model {
-enum class JobCategory { NOT_SET, AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation };
+enum class JobCategory {
+  NOT_SET,
+  AgentRFT,
+  SyntheticDataGeneration,
+  DataQualityEvaluation,
+  AgentRFTEvaluation,
+  GenAIEvaluation,
+  GapAnalysis,
+  DataTransformation
+};
 
 namespace JobCategoryMapper {
 AWS_SAGEMAKER_API JobCategory GetJobCategoryForName(const Aws::String& name);

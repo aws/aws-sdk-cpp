@@ -22,6 +22,7 @@
 #include <aws/customer-profiles/model/AddProfileKeyResult.h>
 #include <aws/customer-profiles/model/AssociateStreamForSegmentsResult.h>
 #include <aws/customer-profiles/model/BatchGetCalculatedAttributeForProfileResult.h>
+#include <aws/customer-profiles/model/BatchGetIntentForProfileResult.h>
 #include <aws/customer-profiles/model/BatchGetProfileResult.h>
 #include <aws/customer-profiles/model/BatchPutProfileObjectResult.h>
 #include <aws/customer-profiles/model/CreateCalculatedAttributeDefinitionResult.h>
@@ -45,6 +46,7 @@
 #include <aws/customer-profiles/model/DeleteEventStreamResult.h>
 #include <aws/customer-profiles/model/DeleteEventTriggerResult.h>
 #include <aws/customer-profiles/model/DeleteIntegrationResult.h>
+#include <aws/customer-profiles/model/DeleteIntentDefinitionResult.h>
 #include <aws/customer-profiles/model/DeleteProfileKeyResult.h>
 #include <aws/customer-profiles/model/DeleteProfileObjectResult.h>
 #include <aws/customer-profiles/model/DeleteProfileObjectTypeResult.h>
@@ -67,6 +69,7 @@
 #include <aws/customer-profiles/model/GetEventTriggerResult.h>
 #include <aws/customer-profiles/model/GetIdentityResolutionJobResult.h>
 #include <aws/customer-profiles/model/GetIntegrationResult.h>
+#include <aws/customer-profiles/model/GetIntentDefinitionResult.h>
 #include <aws/customer-profiles/model/GetMatchesResult.h>
 #include <aws/customer-profiles/model/GetObjectTypeAttributeStatisticsResult.h>
 #include <aws/customer-profiles/model/GetProfileHistoryRecordResult.h>
@@ -98,6 +101,8 @@
 #include <aws/customer-profiles/model/ListEventTriggersResult.h>
 #include <aws/customer-profiles/model/ListIdentityResolutionJobsResult.h>
 #include <aws/customer-profiles/model/ListIntegrationsResult.h>
+#include <aws/customer-profiles/model/ListIntentTypesRequest.h>
+#include <aws/customer-profiles/model/ListIntentTypesResult.h>
 #include <aws/customer-profiles/model/ListObjectTypeAttributeValuesResult.h>
 #include <aws/customer-profiles/model/ListObjectTypeAttributesResult.h>
 #include <aws/customer-profiles/model/ListProfileAttributeValuesResult.h>
@@ -120,6 +125,7 @@
 #include <aws/customer-profiles/model/MergeProfilesResult.h>
 #include <aws/customer-profiles/model/PutDomainObjectTypeResult.h>
 #include <aws/customer-profiles/model/PutIntegrationResult.h>
+#include <aws/customer-profiles/model/PutIntentDefinitionResult.h>
 #include <aws/customer-profiles/model/PutProfileObjectResult.h>
 #include <aws/customer-profiles/model/PutProfileObjectTypeResult.h>
 #include <aws/customer-profiles/model/PutSegmentSubscriptionResult.h>
@@ -173,6 +179,7 @@ namespace Model {
 class AddProfileKeyRequest;
 class AssociateStreamForSegmentsRequest;
 class BatchGetCalculatedAttributeForProfileRequest;
+class BatchGetIntentForProfileRequest;
 class BatchGetProfileRequest;
 class BatchPutProfileObjectRequest;
 class CreateCalculatedAttributeDefinitionRequest;
@@ -196,6 +203,7 @@ class DeleteDomainObjectTypeRequest;
 class DeleteEventStreamRequest;
 class DeleteEventTriggerRequest;
 class DeleteIntegrationRequest;
+class DeleteIntentDefinitionRequest;
 class DeleteProfileRequest;
 class DeleteProfileKeyRequest;
 class DeleteProfileObjectRequest;
@@ -218,6 +226,7 @@ class GetEventStreamRequest;
 class GetEventTriggerRequest;
 class GetIdentityResolutionJobRequest;
 class GetIntegrationRequest;
+class GetIntentDefinitionRequest;
 class GetMatchesRequest;
 class GetObjectTypeAttributeStatisticsRequest;
 class GetProfileHistoryRecordRequest;
@@ -248,6 +257,7 @@ class ListEventStreamsRequest;
 class ListEventTriggersRequest;
 class ListIdentityResolutionJobsRequest;
 class ListIntegrationsRequest;
+class ListIntentTypesRequest;
 class ListObjectTypeAttributeValuesRequest;
 class ListObjectTypeAttributesRequest;
 class ListProfileAttributeValuesRequest;
@@ -268,6 +278,7 @@ class ListWorkflowsRequest;
 class MergeProfilesRequest;
 class PutDomainObjectTypeRequest;
 class PutIntegrationRequest;
+class PutIntentDefinitionRequest;
 class PutProfileObjectRequest;
 class PutProfileObjectTypeRequest;
 class PutSegmentSubscriptionRequest;
@@ -292,6 +303,7 @@ typedef Aws::Utils::Outcome<AddProfileKeyResult, CustomerProfilesError> AddProfi
 typedef Aws::Utils::Outcome<AssociateStreamForSegmentsResult, CustomerProfilesError> AssociateStreamForSegmentsOutcome;
 typedef Aws::Utils::Outcome<BatchGetCalculatedAttributeForProfileResult, CustomerProfilesError>
     BatchGetCalculatedAttributeForProfileOutcome;
+typedef Aws::Utils::Outcome<BatchGetIntentForProfileResult, CustomerProfilesError> BatchGetIntentForProfileOutcome;
 typedef Aws::Utils::Outcome<BatchGetProfileResult, CustomerProfilesError> BatchGetProfileOutcome;
 typedef Aws::Utils::Outcome<BatchPutProfileObjectResult, CustomerProfilesError> BatchPutProfileObjectOutcome;
 typedef Aws::Utils::Outcome<CreateCalculatedAttributeDefinitionResult, CustomerProfilesError> CreateCalculatedAttributeDefinitionOutcome;
@@ -315,6 +327,7 @@ typedef Aws::Utils::Outcome<DeleteDomainObjectTypeResult, CustomerProfilesError>
 typedef Aws::Utils::Outcome<DeleteEventStreamResult, CustomerProfilesError> DeleteEventStreamOutcome;
 typedef Aws::Utils::Outcome<DeleteEventTriggerResult, CustomerProfilesError> DeleteEventTriggerOutcome;
 typedef Aws::Utils::Outcome<DeleteIntegrationResult, CustomerProfilesError> DeleteIntegrationOutcome;
+typedef Aws::Utils::Outcome<DeleteIntentDefinitionResult, CustomerProfilesError> DeleteIntentDefinitionOutcome;
 typedef Aws::Utils::Outcome<DeleteProfileResult, CustomerProfilesError> DeleteProfileOutcome;
 typedef Aws::Utils::Outcome<DeleteProfileKeyResult, CustomerProfilesError> DeleteProfileKeyOutcome;
 typedef Aws::Utils::Outcome<DeleteProfileObjectResult, CustomerProfilesError> DeleteProfileObjectOutcome;
@@ -337,6 +350,7 @@ typedef Aws::Utils::Outcome<GetEventStreamResult, CustomerProfilesError> GetEven
 typedef Aws::Utils::Outcome<GetEventTriggerResult, CustomerProfilesError> GetEventTriggerOutcome;
 typedef Aws::Utils::Outcome<GetIdentityResolutionJobResult, CustomerProfilesError> GetIdentityResolutionJobOutcome;
 typedef Aws::Utils::Outcome<GetIntegrationResult, CustomerProfilesError> GetIntegrationOutcome;
+typedef Aws::Utils::Outcome<GetIntentDefinitionResult, CustomerProfilesError> GetIntentDefinitionOutcome;
 typedef Aws::Utils::Outcome<GetMatchesResult, CustomerProfilesError> GetMatchesOutcome;
 typedef Aws::Utils::Outcome<GetObjectTypeAttributeStatisticsResult, CustomerProfilesError> GetObjectTypeAttributeStatisticsOutcome;
 typedef Aws::Utils::Outcome<GetProfileHistoryRecordResult, CustomerProfilesError> GetProfileHistoryRecordOutcome;
@@ -367,6 +381,7 @@ typedef Aws::Utils::Outcome<ListEventStreamsResult, CustomerProfilesError> ListE
 typedef Aws::Utils::Outcome<ListEventTriggersResult, CustomerProfilesError> ListEventTriggersOutcome;
 typedef Aws::Utils::Outcome<ListIdentityResolutionJobsResult, CustomerProfilesError> ListIdentityResolutionJobsOutcome;
 typedef Aws::Utils::Outcome<ListIntegrationsResult, CustomerProfilesError> ListIntegrationsOutcome;
+typedef Aws::Utils::Outcome<ListIntentTypesResult, CustomerProfilesError> ListIntentTypesOutcome;
 typedef Aws::Utils::Outcome<ListObjectTypeAttributeValuesResult, CustomerProfilesError> ListObjectTypeAttributeValuesOutcome;
 typedef Aws::Utils::Outcome<ListObjectTypeAttributesResult, CustomerProfilesError> ListObjectTypeAttributesOutcome;
 typedef Aws::Utils::Outcome<ListProfileAttributeValuesResult, CustomerProfilesError> ListProfileAttributeValuesOutcome;
@@ -387,6 +402,7 @@ typedef Aws::Utils::Outcome<ListWorkflowsResult, CustomerProfilesError> ListWork
 typedef Aws::Utils::Outcome<MergeProfilesResult, CustomerProfilesError> MergeProfilesOutcome;
 typedef Aws::Utils::Outcome<PutDomainObjectTypeResult, CustomerProfilesError> PutDomainObjectTypeOutcome;
 typedef Aws::Utils::Outcome<PutIntegrationResult, CustomerProfilesError> PutIntegrationOutcome;
+typedef Aws::Utils::Outcome<PutIntentDefinitionResult, CustomerProfilesError> PutIntentDefinitionOutcome;
 typedef Aws::Utils::Outcome<PutProfileObjectResult, CustomerProfilesError> PutProfileObjectOutcome;
 typedef Aws::Utils::Outcome<PutProfileObjectTypeResult, CustomerProfilesError> PutProfileObjectTypeOutcome;
 typedef Aws::Utils::Outcome<PutSegmentSubscriptionResult, CustomerProfilesError> PutSegmentSubscriptionOutcome;
@@ -410,6 +426,7 @@ typedef Aws::Utils::Outcome<UpdateRecommenderResult, CustomerProfilesError> Upda
 typedef std::future<AddProfileKeyOutcome> AddProfileKeyOutcomeCallable;
 typedef std::future<AssociateStreamForSegmentsOutcome> AssociateStreamForSegmentsOutcomeCallable;
 typedef std::future<BatchGetCalculatedAttributeForProfileOutcome> BatchGetCalculatedAttributeForProfileOutcomeCallable;
+typedef std::future<BatchGetIntentForProfileOutcome> BatchGetIntentForProfileOutcomeCallable;
 typedef std::future<BatchGetProfileOutcome> BatchGetProfileOutcomeCallable;
 typedef std::future<BatchPutProfileObjectOutcome> BatchPutProfileObjectOutcomeCallable;
 typedef std::future<CreateCalculatedAttributeDefinitionOutcome> CreateCalculatedAttributeDefinitionOutcomeCallable;
@@ -433,6 +450,7 @@ typedef std::future<DeleteDomainObjectTypeOutcome> DeleteDomainObjectTypeOutcome
 typedef std::future<DeleteEventStreamOutcome> DeleteEventStreamOutcomeCallable;
 typedef std::future<DeleteEventTriggerOutcome> DeleteEventTriggerOutcomeCallable;
 typedef std::future<DeleteIntegrationOutcome> DeleteIntegrationOutcomeCallable;
+typedef std::future<DeleteIntentDefinitionOutcome> DeleteIntentDefinitionOutcomeCallable;
 typedef std::future<DeleteProfileOutcome> DeleteProfileOutcomeCallable;
 typedef std::future<DeleteProfileKeyOutcome> DeleteProfileKeyOutcomeCallable;
 typedef std::future<DeleteProfileObjectOutcome> DeleteProfileObjectOutcomeCallable;
@@ -455,6 +473,7 @@ typedef std::future<GetEventStreamOutcome> GetEventStreamOutcomeCallable;
 typedef std::future<GetEventTriggerOutcome> GetEventTriggerOutcomeCallable;
 typedef std::future<GetIdentityResolutionJobOutcome> GetIdentityResolutionJobOutcomeCallable;
 typedef std::future<GetIntegrationOutcome> GetIntegrationOutcomeCallable;
+typedef std::future<GetIntentDefinitionOutcome> GetIntentDefinitionOutcomeCallable;
 typedef std::future<GetMatchesOutcome> GetMatchesOutcomeCallable;
 typedef std::future<GetObjectTypeAttributeStatisticsOutcome> GetObjectTypeAttributeStatisticsOutcomeCallable;
 typedef std::future<GetProfileHistoryRecordOutcome> GetProfileHistoryRecordOutcomeCallable;
@@ -485,6 +504,7 @@ typedef std::future<ListEventStreamsOutcome> ListEventStreamsOutcomeCallable;
 typedef std::future<ListEventTriggersOutcome> ListEventTriggersOutcomeCallable;
 typedef std::future<ListIdentityResolutionJobsOutcome> ListIdentityResolutionJobsOutcomeCallable;
 typedef std::future<ListIntegrationsOutcome> ListIntegrationsOutcomeCallable;
+typedef std::future<ListIntentTypesOutcome> ListIntentTypesOutcomeCallable;
 typedef std::future<ListObjectTypeAttributeValuesOutcome> ListObjectTypeAttributeValuesOutcomeCallable;
 typedef std::future<ListObjectTypeAttributesOutcome> ListObjectTypeAttributesOutcomeCallable;
 typedef std::future<ListProfileAttributeValuesOutcome> ListProfileAttributeValuesOutcomeCallable;
@@ -505,6 +525,7 @@ typedef std::future<ListWorkflowsOutcome> ListWorkflowsOutcomeCallable;
 typedef std::future<MergeProfilesOutcome> MergeProfilesOutcomeCallable;
 typedef std::future<PutDomainObjectTypeOutcome> PutDomainObjectTypeOutcomeCallable;
 typedef std::future<PutIntegrationOutcome> PutIntegrationOutcomeCallable;
+typedef std::future<PutIntentDefinitionOutcome> PutIntentDefinitionOutcomeCallable;
 typedef std::future<PutProfileObjectOutcome> PutProfileObjectOutcomeCallable;
 typedef std::future<PutProfileObjectTypeOutcome> PutProfileObjectTypeOutcomeCallable;
 typedef std::future<PutSegmentSubscriptionOutcome> PutSegmentSubscriptionOutcomeCallable;
@@ -538,6 +559,9 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::BatchGetC
                            const Model::BatchGetCalculatedAttributeForProfileOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     BatchGetCalculatedAttributeForProfileResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::BatchGetIntentForProfileRequest&,
+                           const Model::BatchGetIntentForProfileOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetIntentForProfileResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::BatchGetProfileRequest&, const Model::BatchGetProfileOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     BatchGetProfileResponseReceivedHandler;
@@ -609,6 +633,9 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::DeleteEve
 typedef std::function<void(const CustomerProfilesClient*, const Model::DeleteIntegrationRequest&, const Model::DeleteIntegrationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteIntegrationResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::DeleteIntentDefinitionRequest&,
+                           const Model::DeleteIntentDefinitionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteIntentDefinitionResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::DeleteProfileRequest&, const Model::DeleteProfileOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteProfileResponseReceivedHandler;
@@ -678,6 +705,9 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::GetIdenti
 typedef std::function<void(const CustomerProfilesClient*, const Model::GetIntegrationRequest&, const Model::GetIntegrationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetIntegrationResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::GetIntentDefinitionRequest&,
+                           const Model::GetIntentDefinitionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetIntentDefinitionResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::GetMatchesRequest&, const Model::GetMatchesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetMatchesResponseReceivedHandler;
@@ -772,6 +802,9 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::ListIdent
 typedef std::function<void(const CustomerProfilesClient*, const Model::ListIntegrationsRequest&, const Model::ListIntegrationsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListIntegrationsResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::ListIntentTypesRequest&, const Model::ListIntentTypesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListIntentTypesResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::ListObjectTypeAttributeValuesRequest&,
                            const Model::ListObjectTypeAttributeValuesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -835,6 +868,9 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::PutDomain
 typedef std::function<void(const CustomerProfilesClient*, const Model::PutIntegrationRequest&, const Model::PutIntegrationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutIntegrationResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::PutIntentDefinitionRequest&,
+                           const Model::PutIntentDefinitionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutIntentDefinitionResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::PutProfileObjectRequest&, const Model::PutProfileObjectOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutProfileObjectResponseReceivedHandler;

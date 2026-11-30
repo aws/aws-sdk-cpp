@@ -30,7 +30,8 @@ class InitiateLayerUploadResult {
   ///@{
   /**
    * <p>The upload ID for the layer upload. This parameter is passed to further
-   * <a>UploadLayerPart</a> and <a>CompleteLayerUpload</a> operations.</p>
+   * <code>UploadLayerPart</code> and <code>CompleteLayerUpload</code>
+   * operations.</p>
    */
   inline const Aws::String& GetUploadId() const { return m_uploadId; }
   template <typename UploadIdT = Aws::String>

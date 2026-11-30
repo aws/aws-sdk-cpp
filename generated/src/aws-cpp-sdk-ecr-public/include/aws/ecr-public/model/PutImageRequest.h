@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ecr-public/ECRPublicRequest.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
+#include <aws/ecr-public/model/RepositoryType.h>
 
 #include <utility>
 
@@ -70,6 +71,25 @@ class PutImageRequest : public ECRPublicRequest {
 
   ///@{
   /**
+   * <p>The type of the repository. If you don't specify a type, Amazon ECR uses
+   * <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free
+   * repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that
+   * holds paid content.</p> </li> </ul>
+   */
+  inline RepositoryType GetRepositoryType() const { return m_repositoryType; }
+  inline bool RepositoryTypeHasBeenSet() const { return m_repositoryTypeHasBeenSet; }
+  inline void SetRepositoryType(RepositoryType value) {
+    m_repositoryTypeHasBeenSet = true;
+    m_repositoryType = value;
+  }
+  inline PutImageRequest& WithRepositoryType(RepositoryType value) {
+    SetRepositoryType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The image manifest that corresponds to the image to be uploaded.</p>
    */
   inline const Aws::String& GetImageManifest() const { return m_imageManifest; }
@@ -108,9 +128,7 @@ class PutImageRequest : public ECRPublicRequest {
 
   ///@{
   /**
-   * <p>The tag to associate with the image. This parameter is required for images
-   * that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative
-   * (OCI) formats.</p>
+   * <p>The tag to associate with the image. This parameter is optional.</p>
    */
   inline const Aws::String& GetImageTag() const { return m_imageTag; }
   inline bool ImageTagHasBeenSet() const { return m_imageTagHasBeenSet; }
@@ -148,6 +166,8 @@ class PutImageRequest : public ECRPublicRequest {
 
   Aws::String m_repositoryName;
 
+  RepositoryType m_repositoryType{RepositoryType::NOT_SET};
+
   Aws::String m_imageManifest;
 
   Aws::String m_imageManifestMediaType;
@@ -157,6 +177,7 @@ class PutImageRequest : public ECRPublicRequest {
   Aws::String m_imageDigest;
   bool m_registryIdHasBeenSet = false;
   bool m_repositoryNameHasBeenSet = false;
+  bool m_repositoryTypeHasBeenSet = false;
   bool m_imageManifestHasBeenSet = false;
   bool m_imageManifestMediaTypeHasBeenSet = false;
   bool m_imageTagHasBeenSet = false;

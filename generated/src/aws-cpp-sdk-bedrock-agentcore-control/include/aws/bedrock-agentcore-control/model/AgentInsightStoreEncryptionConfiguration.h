@@ -51,10 +51,10 @@ class AgentInsightStoreEncryptionConfiguration {
 
   ///@{
   /**
-   * <p>Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS key
-   * that you use to encrypt new Agent Insights. This field is required when
-   * <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified
-   * when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>
+   * <p>Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web
+   * Services KMS key that you use to encrypt new Agent Insights. This field is
+   * required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot
+   * be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>
    */
   inline const Aws::String& GetKmsKeyArn() const { return m_kmsKeyArn; }
   inline bool KmsKeyArnHasBeenSet() const { return m_kmsKeyArnHasBeenSet; }

@@ -10,6 +10,7 @@
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CapacityProviderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/CpuConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/FilesystemConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/LifecycleConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/NetworkConfiguration.h>
@@ -496,6 +497,29 @@ class GetAgentRuntimeResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime.</p>
+   */
+  inline const Aws::Vector<CpuConfiguration>& GetCpuConfigurations() const { return m_cpuConfigurations; }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  void SetCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations = std::forward<CpuConfigurationsT>(value);
+  }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  GetAgentRuntimeResult& WithCpuConfigurations(CpuConfigurationsT&& value) {
+    SetCpuConfigurations(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  template <typename CpuConfigurationsT = CpuConfiguration>
+  GetAgentRuntimeResult& AddCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations.emplace_back(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -562,6 +586,8 @@ class GetAgentRuntimeResult {
 
   Aws::Vector<ResourceConfiguration> m_resourceConfigurations;
 
+  Aws::Vector<CpuConfiguration> m_cpuConfigurations;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_agentRuntimeArnHasBeenSet = false;
@@ -589,6 +615,7 @@ class GetAgentRuntimeResult {
   bool m_platformVersionHasBeenSet = false;
   bool m_allowedPortsHasBeenSet = false;
   bool m_resourceConfigurationsHasBeenSet = false;
+  bool m_cpuConfigurationsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -26,6 +26,18 @@ CredentialsProviderConfiguration& CredentialsProviderConfiguration::operator=(Js
     m_stripePrivy = jsonValue.GetObject("stripePrivy");
     m_stripePrivyHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("stripe")) {
+    m_stripe = jsonValue.GetObject("stripe");
+    m_stripeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("payPal")) {
+    m_payPal = jsonValue.GetObject("payPal");
+    m_payPalHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("amazonPay")) {
+    m_amazonPay = jsonValue.GetObject("amazonPay");
+    m_amazonPayHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("awsBilling")) {
     m_awsBilling = jsonValue.GetObject("awsBilling");
     m_awsBillingHasBeenSet = true;
@@ -42,6 +54,18 @@ JsonValue CredentialsProviderConfiguration::Jsonize() const {
 
   if (m_stripePrivyHasBeenSet) {
     payload.WithObject("stripePrivy", m_stripePrivy.Jsonize());
+  }
+
+  if (m_stripeHasBeenSet) {
+    payload.WithObject("stripe", m_stripe.Jsonize());
+  }
+
+  if (m_payPalHasBeenSet) {
+    payload.WithObject("payPal", m_payPal.Jsonize());
+  }
+
+  if (m_amazonPayHasBeenSet) {
+    payload.WithObject("amazonPay", m_amazonPay.Jsonize());
   }
 
   if (m_awsBillingHasBeenSet) {

@@ -26,6 +26,10 @@ Image& Image::operator=(JsonView jsonValue) {
     m_repositoryName = jsonValue.GetString("repositoryName");
     m_repositoryNameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("repositoryType")) {
+    m_repositoryType = RepositoryTypeMapper::GetRepositoryTypeForName(jsonValue.GetString("repositoryType"));
+    m_repositoryTypeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("imageId")) {
     m_imageId = jsonValue.GetObject("imageId");
     m_imageIdHasBeenSet = true;
@@ -37,6 +41,10 @@ Image& Image::operator=(JsonView jsonValue) {
   if (jsonValue.ValueExists("imageManifestMediaType")) {
     m_imageManifestMediaType = jsonValue.GetString("imageManifestMediaType");
     m_imageManifestMediaTypeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("subjectManifestDigest")) {
+    m_subjectManifestDigest = jsonValue.GetString("subjectManifestDigest");
+    m_subjectManifestDigestHasBeenSet = true;
   }
   return *this;
 }
@@ -52,6 +60,10 @@ JsonValue Image::Jsonize() const {
     payload.WithString("repositoryName", m_repositoryName);
   }
 
+  if (m_repositoryTypeHasBeenSet) {
+    payload.WithString("repositoryType", RepositoryTypeMapper::GetNameForRepositoryType(m_repositoryType));
+  }
+
   if (m_imageIdHasBeenSet) {
     payload.WithObject("imageId", m_imageId.Jsonize());
   }
@@ -62,6 +74,10 @@ JsonValue Image::Jsonize() const {
 
   if (m_imageManifestMediaTypeHasBeenSet) {
     payload.WithString("imageManifestMediaType", m_imageManifestMediaType);
+  }
+
+  if (m_subjectManifestDigestHasBeenSet) {
+    payload.WithString("subjectManifestDigest", m_subjectManifestDigest);
   }
 
   return payload;

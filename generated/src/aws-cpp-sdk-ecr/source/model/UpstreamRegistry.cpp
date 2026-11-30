@@ -17,6 +17,7 @@ namespace UpstreamRegistryMapper {
 
 static const int ecr_HASH = HashingUtils::HashString("ecr");
 static const int ecr_public_HASH = HashingUtils::HashString("ecr-public");
+static const int ecr_public_premium_HASH = HashingUtils::HashString("ecr-public-premium");
 static const int quay_HASH = HashingUtils::HashString("quay");
 static const int k8s_HASH = HashingUtils::HashString("k8s");
 static const int docker_hub_HASH = HashingUtils::HashString("docker-hub");
@@ -31,6 +32,8 @@ UpstreamRegistry GetUpstreamRegistryForName(const Aws::String& name) {
     return UpstreamRegistry::ecr;
   } else if (hashCode == ecr_public_HASH) {
     return UpstreamRegistry::ecr_public;
+  } else if (hashCode == ecr_public_premium_HASH) {
+    return UpstreamRegistry::ecr_public_premium;
   } else if (hashCode == quay_HASH) {
     return UpstreamRegistry::quay;
   } else if (hashCode == k8s_HASH) {
@@ -63,6 +66,8 @@ Aws::String GetNameForUpstreamRegistry(UpstreamRegistry enumValue) {
       return "ecr";
     case UpstreamRegistry::ecr_public:
       return "ecr-public";
+    case UpstreamRegistry::ecr_public_premium:
+      return "ecr-public-premium";
     case UpstreamRegistry::quay:
       return "quay";
     case UpstreamRegistry::k8s:

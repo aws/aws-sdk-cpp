@@ -21,6 +21,8 @@ static const int AI_SESSION_GOAL_SUCCESS_RATE_HASH = HashingUtils::HashString("A
 static const int AI_SESSION_COMPLETENESS_SCORE_HASH = HashingUtils::HashString("AI_SESSION_COMPLETENESS_SCORE");
 static const int AI_SESSION_FAITHFULNESS_SCORE_HASH = HashingUtils::HashString("AI_SESSION_FAITHFULNESS_SCORE");
 static const int AI_AGENT_MAX_PROMPT_LATENCY_HASH = HashingUtils::HashString("AI_AGENT_MAX_PROMPT_LATENCY");
+static const int AI_AGENT_INVOCATION_SUCCESS_HASH = HashingUtils::HashString("AI_AGENT_INVOCATION_SUCCESS");
+static const int AI_AGENT_GOAL_SUCCESS_HASH = HashingUtils::HashString("AI_AGENT_GOAL_SUCCESS");
 static const int AI_TOOL_MAX_LATENCY_HASH = HashingUtils::HashString("AI_TOOL_MAX_LATENCY");
 static const int AI_TOOL_SELECTION_ACCURACY_HASH = HashingUtils::HashString("AI_TOOL_SELECTION_ACCURACY");
 static const int AI_TOOL_PARAMETER_ACCURACY_HASH = HashingUtils::HashString("AI_TOOL_PARAMETER_ACCURACY");
@@ -40,6 +42,10 @@ EvaluationFormAiMetricsField GetEvaluationFormAiMetricsFieldForName(const Aws::S
     return EvaluationFormAiMetricsField::AI_SESSION_FAITHFULNESS_SCORE;
   } else if (hashCode == AI_AGENT_MAX_PROMPT_LATENCY_HASH) {
     return EvaluationFormAiMetricsField::AI_AGENT_MAX_PROMPT_LATENCY;
+  } else if (hashCode == AI_AGENT_INVOCATION_SUCCESS_HASH) {
+    return EvaluationFormAiMetricsField::AI_AGENT_INVOCATION_SUCCESS;
+  } else if (hashCode == AI_AGENT_GOAL_SUCCESS_HASH) {
+    return EvaluationFormAiMetricsField::AI_AGENT_GOAL_SUCCESS;
   } else if (hashCode == AI_TOOL_MAX_LATENCY_HASH) {
     return EvaluationFormAiMetricsField::AI_TOOL_MAX_LATENCY;
   } else if (hashCode == AI_TOOL_SELECTION_ACCURACY_HASH) {
@@ -74,6 +80,10 @@ Aws::String GetNameForEvaluationFormAiMetricsField(EvaluationFormAiMetricsField 
       return "AI_SESSION_FAITHFULNESS_SCORE";
     case EvaluationFormAiMetricsField::AI_AGENT_MAX_PROMPT_LATENCY:
       return "AI_AGENT_MAX_PROMPT_LATENCY";
+    case EvaluationFormAiMetricsField::AI_AGENT_INVOCATION_SUCCESS:
+      return "AI_AGENT_INVOCATION_SUCCESS";
+    case EvaluationFormAiMetricsField::AI_AGENT_GOAL_SUCCESS:
+      return "AI_AGENT_GOAL_SUCCESS";
     case EvaluationFormAiMetricsField::AI_TOOL_MAX_LATENCY:
       return "AI_TOOL_MAX_LATENCY";
     case EvaluationFormAiMetricsField::AI_TOOL_SELECTION_ACCURACY:

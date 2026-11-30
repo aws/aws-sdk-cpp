@@ -20,11 +20,23 @@
 #include <aws/sagemaker/SageMakerClient.h>
 #include <aws/sagemaker/SageMakerEndpointProvider.h>
 #include <aws/sagemaker/SageMakerErrorMarshaller.h>
+#include <aws/sagemaker/model/ListHubContentsRequest.h>
+#include <aws/sagemaker/model/ListHubsRequest.h>
+#include <aws/sagemaker/model/ListHumanTaskUisRequest.h>
+#include <aws/sagemaker/model/ListHyperParameterTuningJobsRequest.h>
+#include <aws/sagemaker/model/ListImageVersionsRequest.h>
+#include <aws/sagemaker/model/ListImagesRequest.h>
+#include <aws/sagemaker/model/ListInferenceComponentsRequest.h>
+#include <aws/sagemaker/model/ListInferenceExperimentsRequest.h>
+#include <aws/sagemaker/model/ListInferenceGatewaysRequest.h>
+#include <aws/sagemaker/model/ListInferenceRecommendationsJobStepsRequest.h>
+#include <aws/sagemaker/model/ListInferenceRecommendationsJobsRequest.h>
 #include <aws/sagemaker/model/ListInferenceRoutersRequest.h>
 #include <aws/sagemaker/model/ListJobSchemaVersionsRequest.h>
 #include <aws/sagemaker/model/ListJobsRequest.h>
 #include <aws/sagemaker/model/ListLabelingJobsForWorkteamRequest.h>
 #include <aws/sagemaker/model/ListLabelingJobsRequest.h>
+#include <aws/sagemaker/model/ListLeaderboardsRequest.h>
 #include <aws/sagemaker/model/ListLineageGroupsRequest.h>
 #include <aws/sagemaker/model/ListMlflowAppsRequest.h>
 #include <aws/sagemaker/model/ListMlflowTrackingServersRequest.h>
@@ -34,6 +46,8 @@
 #include <aws/sagemaker/model/ListModelCardsRequest.h>
 #include <aws/sagemaker/model/ListModelExplainabilityJobDefinitionsRequest.h>
 #include <aws/sagemaker/model/ListModelMetadataRequest.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsRequest.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsRequest.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsRequest.h>
 #include <aws/sagemaker/model/ListModelPackagesRequest.h>
 #include <aws/sagemaker/model/ListModelQualityJobDefinitionsRequest.h>
@@ -106,20 +120,6 @@
 #include <aws/sagemaker/model/StopNotebookInstanceRequest.h>
 #include <aws/sagemaker/model/StopOptimizationJobRequest.h>
 #include <aws/sagemaker/model/StopPipelineExecutionRequest.h>
-#include <aws/sagemaker/model/StopProcessingJobRequest.h>
-#include <aws/sagemaker/model/StopTrainingJobRequest.h>
-#include <aws/sagemaker/model/StopTrainingSessionRequest.h>
-#include <aws/sagemaker/model/StopTransformJobRequest.h>
-#include <aws/sagemaker/model/UpdateActionRequest.h>
-#include <aws/sagemaker/model/UpdateAppImageConfigRequest.h>
-#include <aws/sagemaker/model/UpdateArtifactRequest.h>
-#include <aws/sagemaker/model/UpdateClusterExtensionRequest.h>
-#include <aws/sagemaker/model/UpdateClusterRequest.h>
-#include <aws/sagemaker/model/UpdateClusterSchedulerConfigRequest.h>
-#include <aws/sagemaker/model/UpdateClusterSoftwareRequest.h>
-#include <aws/sagemaker/model/UpdateCodeRepositoryRequest.h>
-#include <aws/sagemaker/model/UpdateComputeQuotaRequest.h>
-#include <aws/sagemaker/model/UpdateContextRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -131,6 +131,73 @@ using namespace Aws::Http;
 using namespace Aws::Utils::Json;
 using namespace smithy::components::tracing;
 using ResolveEndpointOutcome = Aws::Endpoint::ResolveEndpointOutcome;
+
+ListHubContentsOutcome SageMakerClient::ListHubContents(const ListHubContentsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListHubContentsOutcome(result.GetResultWithOwnership())
+                            : ListHubContentsOutcome(std::move(result.GetError()));
+}
+
+ListHubsOutcome SageMakerClient::ListHubs(const ListHubsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListHubsOutcome(result.GetResultWithOwnership()) : ListHubsOutcome(std::move(result.GetError()));
+}
+
+ListHumanTaskUisOutcome SageMakerClient::ListHumanTaskUis(const ListHumanTaskUisRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListHumanTaskUisOutcome(result.GetResultWithOwnership())
+                            : ListHumanTaskUisOutcome(std::move(result.GetError()));
+}
+
+ListHyperParameterTuningJobsOutcome SageMakerClient::ListHyperParameterTuningJobs(
+    const ListHyperParameterTuningJobsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListHyperParameterTuningJobsOutcome(result.GetResultWithOwnership())
+                            : ListHyperParameterTuningJobsOutcome(std::move(result.GetError()));
+}
+
+ListImageVersionsOutcome SageMakerClient::ListImageVersions(const ListImageVersionsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListImageVersionsOutcome(result.GetResultWithOwnership())
+                            : ListImageVersionsOutcome(std::move(result.GetError()));
+}
+
+ListImagesOutcome SageMakerClient::ListImages(const ListImagesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListImagesOutcome(result.GetResultWithOwnership()) : ListImagesOutcome(std::move(result.GetError()));
+}
+
+ListInferenceComponentsOutcome SageMakerClient::ListInferenceComponents(const ListInferenceComponentsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInferenceComponentsOutcome(result.GetResultWithOwnership())
+                            : ListInferenceComponentsOutcome(std::move(result.GetError()));
+}
+
+ListInferenceExperimentsOutcome SageMakerClient::ListInferenceExperiments(const ListInferenceExperimentsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInferenceExperimentsOutcome(result.GetResultWithOwnership())
+                            : ListInferenceExperimentsOutcome(std::move(result.GetError()));
+}
+
+ListInferenceGatewaysOutcome SageMakerClient::ListInferenceGateways(const ListInferenceGatewaysRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInferenceGatewaysOutcome(result.GetResultWithOwnership())
+                            : ListInferenceGatewaysOutcome(std::move(result.GetError()));
+}
+
+ListInferenceRecommendationsJobStepsOutcome SageMakerClient::ListInferenceRecommendationsJobSteps(
+    const ListInferenceRecommendationsJobStepsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInferenceRecommendationsJobStepsOutcome(result.GetResultWithOwnership())
+                            : ListInferenceRecommendationsJobStepsOutcome(std::move(result.GetError()));
+}
+
+ListInferenceRecommendationsJobsOutcome SageMakerClient::ListInferenceRecommendationsJobs(
+    const ListInferenceRecommendationsJobsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListInferenceRecommendationsJobsOutcome(result.GetResultWithOwnership())
+                            : ListInferenceRecommendationsJobsOutcome(std::move(result.GetError()));
+}
 
 ListInferenceRoutersOutcome SageMakerClient::ListInferenceRouters(const ListInferenceRoutersRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -159,6 +226,12 @@ ListLabelingJobsForWorkteamOutcome SageMakerClient::ListLabelingJobsForWorkteam(
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListLabelingJobsForWorkteamOutcome(result.GetResultWithOwnership())
                             : ListLabelingJobsForWorkteamOutcome(std::move(result.GetError()));
+}
+
+ListLeaderboardsOutcome SageMakerClient::ListLeaderboards(const ListLeaderboardsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListLeaderboardsOutcome(result.GetResultWithOwnership())
+                            : ListLeaderboardsOutcome(std::move(result.GetError()));
 }
 
 ListLineageGroupsOutcome SageMakerClient::ListLineageGroups(const ListLineageGroupsRequest& request) const {
@@ -212,6 +285,18 @@ ListModelMetadataOutcome SageMakerClient::ListModelMetadata(const ListModelMetad
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListModelMetadataOutcome(result.GetResultWithOwnership())
                             : ListModelMetadataOutcome(std::move(result.GetError()));
+}
+
+ListModelMonitorConfigsOutcome SageMakerClient::ListModelMonitorConfigs(const ListModelMonitorConfigsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListModelMonitorConfigsOutcome(result.GetResultWithOwnership())
+                            : ListModelMonitorConfigsOutcome(std::move(result.GetError()));
+}
+
+ListModelMonitorExecutionsOutcome SageMakerClient::ListModelMonitorExecutions(const ListModelMonitorExecutionsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListModelMonitorExecutionsOutcome(result.GetResultWithOwnership())
+                            : ListModelMonitorExecutionsOutcome(std::move(result.GetError()));
 }
 
 ListModelPackageGroupsOutcome SageMakerClient::ListModelPackageGroups(const ListModelPackageGroupsRequest& request) const {
@@ -639,85 +724,4 @@ StopPipelineExecutionOutcome SageMakerClient::StopPipelineExecution(const StopPi
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StopPipelineExecutionOutcome(result.GetResultWithOwnership())
                             : StopPipelineExecutionOutcome(std::move(result.GetError()));
-}
-
-StopProcessingJobOutcome SageMakerClient::StopProcessingJob(const StopProcessingJobRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? StopProcessingJobOutcome(result.GetResultWithOwnership())
-                            : StopProcessingJobOutcome(std::move(result.GetError()));
-}
-
-StopTrainingJobOutcome SageMakerClient::StopTrainingJob(const StopTrainingJobRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? StopTrainingJobOutcome(result.GetResultWithOwnership())
-                            : StopTrainingJobOutcome(std::move(result.GetError()));
-}
-
-StopTrainingSessionOutcome SageMakerClient::StopTrainingSession(const StopTrainingSessionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? StopTrainingSessionOutcome(result.GetResultWithOwnership())
-                            : StopTrainingSessionOutcome(std::move(result.GetError()));
-}
-
-StopTransformJobOutcome SageMakerClient::StopTransformJob(const StopTransformJobRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? StopTransformJobOutcome(result.GetResultWithOwnership())
-                            : StopTransformJobOutcome(std::move(result.GetError()));
-}
-
-UpdateActionOutcome SageMakerClient::UpdateAction(const UpdateActionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateActionOutcome(result.GetResultWithOwnership()) : UpdateActionOutcome(std::move(result.GetError()));
-}
-
-UpdateAppImageConfigOutcome SageMakerClient::UpdateAppImageConfig(const UpdateAppImageConfigRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateAppImageConfigOutcome(result.GetResultWithOwnership())
-                            : UpdateAppImageConfigOutcome(std::move(result.GetError()));
-}
-
-UpdateArtifactOutcome SageMakerClient::UpdateArtifact(const UpdateArtifactRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateArtifactOutcome(result.GetResultWithOwnership()) : UpdateArtifactOutcome(std::move(result.GetError()));
-}
-
-UpdateClusterOutcome SageMakerClient::UpdateCluster(const UpdateClusterRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateClusterOutcome(result.GetResultWithOwnership()) : UpdateClusterOutcome(std::move(result.GetError()));
-}
-
-UpdateClusterExtensionOutcome SageMakerClient::UpdateClusterExtension(const UpdateClusterExtensionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateClusterExtensionOutcome(result.GetResultWithOwnership())
-                            : UpdateClusterExtensionOutcome(std::move(result.GetError()));
-}
-
-UpdateClusterSchedulerConfigOutcome SageMakerClient::UpdateClusterSchedulerConfig(
-    const UpdateClusterSchedulerConfigRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateClusterSchedulerConfigOutcome(result.GetResultWithOwnership())
-                            : UpdateClusterSchedulerConfigOutcome(std::move(result.GetError()));
-}
-
-UpdateClusterSoftwareOutcome SageMakerClient::UpdateClusterSoftware(const UpdateClusterSoftwareRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateClusterSoftwareOutcome(result.GetResultWithOwnership())
-                            : UpdateClusterSoftwareOutcome(std::move(result.GetError()));
-}
-
-UpdateCodeRepositoryOutcome SageMakerClient::UpdateCodeRepository(const UpdateCodeRepositoryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateCodeRepositoryOutcome(result.GetResultWithOwnership())
-                            : UpdateCodeRepositoryOutcome(std::move(result.GetError()));
-}
-
-UpdateComputeQuotaOutcome SageMakerClient::UpdateComputeQuota(const UpdateComputeQuotaRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateComputeQuotaOutcome(result.GetResultWithOwnership())
-                            : UpdateComputeQuotaOutcome(std::move(result.GetError()));
-}
-
-UpdateContextOutcome SageMakerClient::UpdateContext(const UpdateContextRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateContextOutcome(result.GetResultWithOwnership()) : UpdateContextOutcome(std::move(result.GetError()));
 }

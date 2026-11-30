@@ -57,6 +57,7 @@
 #include <aws/sagemaker/model/ListClusterSchedulerConfigsPaginationTraits.h>
 #include <aws/sagemaker/model/ListAlgorithmsPaginationTraits.h>
 #include <aws/sagemaker/model/ListMonitoringAlertHistoryPaginationTraits.h>
+#include <aws/sagemaker/model/ListLeaderboardsPaginationTraits.h>
 #include <aws/sagemaker/model/ListDeviceFleetsPaginationTraits.h>
 #include <aws/sagemaker/model/ListNotebookInstanceLifecycleConfigsPaginationTraits.h>
 #include <aws/sagemaker/model/ListMonitoringSchedulesPaginationTraits.h>
@@ -77,6 +78,7 @@
 #include <aws/sagemaker/model/QueryLineagePaginationTraits.h>
 #include <aws/sagemaker/model/ListModelQualityJobDefinitionsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelMetadataPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsPaginationTraits.h>
 #include <aws/sagemaker/model/ListClusterExtensionVersionsPaginationTraits.h>
 #include <aws/sagemaker/model/ListGlobalInferenceGatewaysPaginationTraits.h>
 #include <aws/sagemaker/model/ListDataQualityJobDefinitionsPaginationTraits.h>
@@ -84,6 +86,7 @@
 #include <aws/sagemaker/model/ListInferenceRecommendationsJobStepsPaginationTraits.h>
 #include <aws/sagemaker/model/ListDevicesPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelPackagesPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsPaginationTraits.h>
 #include <aws/sagemaker/model/ListAIBenchmarkJobsPaginationTraits.h>
 #include <aws/sagemaker/model/ListStudioLifecycleConfigsPaginationTraits.h>
 #include <aws/sagemaker/model/ListJobSchemaVersionsPaginationTraits.h>
@@ -100,6 +103,7 @@
 #include <aws/sagemaker/model/ListClusterEventsPaginationTraits.h>
 #include <aws/sagemaker/model/ListNotebookInstancesPaginationTraits.h>
 #include <aws/sagemaker/model/ListUltraServersByReservedCapacityPaginationTraits.h>
+#include <aws/sagemaker/model/ListCandidatesPaginationTraits.h>
 #include <aws/sagemaker/model/ListEndpointsPaginationTraits.h>
 #include <aws/sagemaker/model/ListExperimentsPaginationTraits.h>
 #include <aws/sagemaker/model/ListInferenceComponentsPaginationTraits.h>

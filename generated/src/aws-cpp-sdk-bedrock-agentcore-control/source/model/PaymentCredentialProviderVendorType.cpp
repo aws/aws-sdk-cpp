@@ -17,6 +17,9 @@ namespace PaymentCredentialProviderVendorTypeMapper {
 
 static const int CoinbaseCDP_HASH = HashingUtils::HashString("CoinbaseCDP");
 static const int StripePrivy_HASH = HashingUtils::HashString("StripePrivy");
+static const int Stripe_HASH = HashingUtils::HashString("Stripe");
+static const int PayPal_HASH = HashingUtils::HashString("PayPal");
+static const int AmazonPay_HASH = HashingUtils::HashString("AmazonPay");
 
 PaymentCredentialProviderVendorType GetPaymentCredentialProviderVendorTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +27,12 @@ PaymentCredentialProviderVendorType GetPaymentCredentialProviderVendorTypeForNam
     return PaymentCredentialProviderVendorType::CoinbaseCDP;
   } else if (hashCode == StripePrivy_HASH) {
     return PaymentCredentialProviderVendorType::StripePrivy;
+  } else if (hashCode == Stripe_HASH) {
+    return PaymentCredentialProviderVendorType::Stripe;
+  } else if (hashCode == PayPal_HASH) {
+    return PaymentCredentialProviderVendorType::PayPal;
+  } else if (hashCode == AmazonPay_HASH) {
+    return PaymentCredentialProviderVendorType::AmazonPay;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +51,12 @@ Aws::String GetNameForPaymentCredentialProviderVendorType(PaymentCredentialProvi
       return "CoinbaseCDP";
     case PaymentCredentialProviderVendorType::StripePrivy:
       return "StripePrivy";
+    case PaymentCredentialProviderVendorType::Stripe:
+      return "Stripe";
+    case PaymentCredentialProviderVendorType::PayPal:
+      return "PayPal";
+    case PaymentCredentialProviderVendorType::AmazonPay:
+      return "AmazonPay";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

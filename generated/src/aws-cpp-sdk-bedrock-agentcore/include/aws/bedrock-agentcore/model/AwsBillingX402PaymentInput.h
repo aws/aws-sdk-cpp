@@ -22,10 +22,11 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>The input for an AWS Billing x402 payment. The payment pays an AWS
- * Marketplace seller's x402 (HTTP 402) payment requirement and is billed to the
- * AWS account that owns the payment manager, through the payment manager's AWS
- * Billing payment connector.</p><p><h3>See Also:</h3>   <a
+ * <p>The input for an Amazon Web Services Billing x402 payment. The payment pays
+ * an Amazon Web Services Marketplace seller's x402 (HTTP 402) payment requirement
+ * and is billed to the Amazon Web Services account that owns the payment manager,
+ * through the payment manager's Amazon Web Services Billing payment
+ * connector.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AwsBillingX402PaymentInput">AWS
  * API Reference</a></p>
  */
@@ -57,8 +58,8 @@ class AwsBillingX402PaymentInput {
 
   ///@{
   /**
-   * <p>The seller's x402 payment requirement for AWS Billing, passed unchanged as a
-   * JSON object. The service reads the seller-signed quote token from
+   * <p>The seller's x402 payment requirement for Amazon Web Services Billing, passed
+   * unchanged as a JSON object. The service reads the seller-signed quote token from
    * <code>extra.quoteToken</code> and returns a <code>ValidationException</code> if
    * it is missing or invalid. Any change to the quote token invalidates its
    * signature.</p>
@@ -79,7 +80,7 @@ class AwsBillingX402PaymentInput {
 
   ///@{
   /**
-   * <p>Optional settings for the AWS Billing payment.</p>
+   * <p>Optional settings for the Amazon Web Services Billing payment.</p>
    */
   inline const AwsBillingPaymentOptions& GetOptions() const { return m_options; }
   inline bool OptionsHasBeenSet() const { return m_optionsHasBeenSet; }

@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMakerRequest.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
+#include <aws/sagemaker/model/AccessControlConfiguration.h>
 #include <aws/sagemaker/model/AccountDefaultStatus.h>
 #include <aws/sagemaker/model/ModelRegistrationMode.h>
 
@@ -168,6 +169,29 @@ class UpdateMlflowAppRequest : public SageMakerRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow
+   * App. Use this parameter to enable or disable FGAC, or to change the Platform
+   * Admin. Enable FGAC when you need to control which IAM principals can access
+   * specific MLflow resources in the app. If you disable FGAC, the app stops
+   * enforcing permissions. If you re-enable FGAC, the app enforces the permissions
+   * that you configured before you disabled it.</p>
+   */
+  inline const AccessControlConfiguration& GetAccessControlConfiguration() const { return m_accessControlConfiguration; }
+  inline bool AccessControlConfigurationHasBeenSet() const { return m_accessControlConfigurationHasBeenSet; }
+  template <typename AccessControlConfigurationT = AccessControlConfiguration>
+  void SetAccessControlConfiguration(AccessControlConfigurationT&& value) {
+    m_accessControlConfigurationHasBeenSet = true;
+    m_accessControlConfiguration = std::forward<AccessControlConfigurationT>(value);
+  }
+  template <typename AccessControlConfigurationT = AccessControlConfiguration>
+  UpdateMlflowAppRequest& WithAccessControlConfiguration(AccessControlConfigurationT&& value) {
+    SetAccessControlConfiguration(std::forward<AccessControlConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_arn;
 
@@ -182,6 +206,8 @@ class UpdateMlflowAppRequest : public SageMakerRequest {
   Aws::Vector<Aws::String> m_defaultDomainIdList;
 
   AccountDefaultStatus m_accountDefaultStatus{AccountDefaultStatus::NOT_SET};
+
+  AccessControlConfiguration m_accessControlConfiguration;
   bool m_arnHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_artifactStoreUriHasBeenSet = false;
@@ -189,6 +215,7 @@ class UpdateMlflowAppRequest : public SageMakerRequest {
   bool m_weeklyMaintenanceWindowStartHasBeenSet = false;
   bool m_defaultDomainIdListHasBeenSet = false;
   bool m_accountDefaultStatusHasBeenSet = false;
+  bool m_accessControlConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

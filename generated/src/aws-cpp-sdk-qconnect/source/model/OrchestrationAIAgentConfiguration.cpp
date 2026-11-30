@@ -34,6 +34,10 @@ OrchestrationAIAgentConfiguration& OrchestrationAIAgentConfiguration::operator=(
     }
     m_toolConfigurationsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("contextConfiguration")) {
+    m_contextConfiguration = jsonValue.GetObject("contextConfiguration");
+    m_contextConfigurationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("multiAgentConfigurations")) {
     Aws::Utils::Array<JsonView> multiAgentConfigurationsJsonList = jsonValue.GetArray("multiAgentConfigurations");
     for (unsigned multiAgentConfigurationsIndex = 0; multiAgentConfigurationsIndex < multiAgentConfigurationsJsonList.GetLength();
@@ -85,6 +89,10 @@ JsonValue OrchestrationAIAgentConfiguration::Jsonize() const {
       toolConfigurationsJsonList[toolConfigurationsIndex].AsObject(m_toolConfigurations[toolConfigurationsIndex].Jsonize());
     }
     payload.WithArray("toolConfigurations", std::move(toolConfigurationsJsonList));
+  }
+
+  if (m_contextConfigurationHasBeenSet) {
+    payload.WithObject("contextConfiguration", m_contextConfiguration.Jsonize());
   }
 
   if (m_multiAgentConfigurationsHasBeenSet) {

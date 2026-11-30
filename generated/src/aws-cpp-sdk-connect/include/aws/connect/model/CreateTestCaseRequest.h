@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/ConnectRequest.h>
 #include <aws/connect/Connect_EXPORTS.h>
+#include <aws/connect/model/SyntheticCustomerConfiguration.h>
 #include <aws/connect/model/TestCaseEntryPoint.h>
 #include <aws/connect/model/TestCaseStatus.h>
 #include <aws/core/utils/DateTime.h>
@@ -144,6 +145,30 @@ class CreateTestCaseRequest : public ConnectRequest {
 
   ///@{
   /**
+   * <p>The configuration of an AI-driven synthetic customer that you use to simulate
+   * the customer side of the test. If you set <code>Enabled</code> to
+   * <code>true</code> and the test case status to <code>PUBLISHED</code>, you must
+   * provide a <code>Persona</code> with a <code>Name</code>, and a
+   * <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and
+   * <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you
+   * can provide a partial configuration.</p>
+   */
+  inline const SyntheticCustomerConfiguration& GetSyntheticCustomerConfiguration() const { return m_syntheticCustomerConfiguration; }
+  inline bool SyntheticCustomerConfigurationHasBeenSet() const { return m_syntheticCustomerConfigurationHasBeenSet; }
+  template <typename SyntheticCustomerConfigurationT = SyntheticCustomerConfiguration>
+  void SetSyntheticCustomerConfiguration(SyntheticCustomerConfigurationT&& value) {
+    m_syntheticCustomerConfigurationHasBeenSet = true;
+    m_syntheticCustomerConfiguration = std::forward<SyntheticCustomerConfigurationT>(value);
+  }
+  template <typename SyntheticCustomerConfigurationT = SyntheticCustomerConfiguration>
+  CreateTestCaseRequest& WithSyntheticCustomerConfiguration(SyntheticCustomerConfigurationT&& value) {
+    SetSyntheticCustomerConfiguration(std::forward<SyntheticCustomerConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status
    * will initiate validation on the content. The SAVED status does not initiate
    * validation of the content.</p>
@@ -251,6 +276,8 @@ class CreateTestCaseRequest : public ConnectRequest {
 
   Aws::String m_initializationData;
 
+  SyntheticCustomerConfiguration m_syntheticCustomerConfiguration;
+
   TestCaseStatus m_status{TestCaseStatus::NOT_SET};
 
   Aws::String m_testCaseId;
@@ -266,6 +293,7 @@ class CreateTestCaseRequest : public ConnectRequest {
   bool m_contentHasBeenSet = false;
   bool m_entryPointHasBeenSet = false;
   bool m_initializationDataHasBeenSet = false;
+  bool m_syntheticCustomerConfigurationHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_testCaseIdHasBeenSet = false;
   bool m_tagsHasBeenSet = false;

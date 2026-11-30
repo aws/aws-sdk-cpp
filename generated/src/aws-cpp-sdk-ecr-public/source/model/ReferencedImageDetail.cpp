@@ -38,6 +38,14 @@ ReferencedImageDetail& ReferencedImageDetail::operator=(JsonView jsonValue) {
     m_artifactMediaType = jsonValue.GetString("artifactMediaType");
     m_artifactMediaTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("imageStatus")) {
+    m_imageStatus = ImageStatusMapper::GetImageStatusForName(jsonValue.GetString("imageStatus"));
+    m_imageStatusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("scheduledDeletionAt")) {
+    m_scheduledDeletionAt = jsonValue.GetDouble("scheduledDeletionAt");
+    m_scheduledDeletionAtHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -62,6 +70,14 @@ JsonValue ReferencedImageDetail::Jsonize() const {
 
   if (m_artifactMediaTypeHasBeenSet) {
     payload.WithString("artifactMediaType", m_artifactMediaType);
+  }
+
+  if (m_imageStatusHasBeenSet) {
+    payload.WithString("imageStatus", ImageStatusMapper::GetNameForImageStatus(m_imageStatus));
+  }
+
+  if (m_scheduledDeletionAtHasBeenSet) {
+    payload.WithDouble("scheduledDeletionAt", m_scheduledDeletionAt.SecondsWithMSPrecision());
   }
 
   return payload;

@@ -62,6 +62,8 @@
 #include <aws/sagemaker/model/AIWorkloadS3DataSource.h>
 #include <aws/sagemaker/model/AcceleratorPartitionConfig.h>
 #include <aws/sagemaker/model/AcceleratorPartitionLayout.h>
+#include <aws/sagemaker/model/AccessControlConfiguration.h>
+#include <aws/sagemaker/model/AccessControlStatus.h>
 #include <aws/sagemaker/model/AccountDefaultStatus.h>
 #include <aws/sagemaker/model/ActionSource.h>
 #include <aws/sagemaker/model/ActionStatus.h>
@@ -70,6 +72,8 @@
 #include <aws/sagemaker/model/ActiveClusterOperationName.h>
 #include <aws/sagemaker/model/AddAssociationRequest.h>
 #include <aws/sagemaker/model/AddAssociationResult.h>
+#include <aws/sagemaker/model/AddCandidateRequest.h>
+#include <aws/sagemaker/model/AddCandidateResult.h>
 #include <aws/sagemaker/model/AddClusterNodeSpecification.h>
 #include <aws/sagemaker/model/AddInferenceGatewayRequest.h>
 #include <aws/sagemaker/model/AddInferenceGatewayResult.h>
@@ -205,6 +209,7 @@
 #include <aws/sagemaker/model/BedrockCustomModelDeploymentMetadata.h>
 #include <aws/sagemaker/model/BedrockCustomModelMetadata.h>
 #include <aws/sagemaker/model/BedrockModelImportMetadata.h>
+#include <aws/sagemaker/model/BedrockModelSource.h>
 #include <aws/sagemaker/model/BedrockProvisionedModelThroughputMetadata.h>
 #include <aws/sagemaker/model/BestObjectiveNotImproving.h>
 #include <aws/sagemaker/model/Bias.h>
@@ -344,6 +349,7 @@
 #include <aws/sagemaker/model/ClusterStatus.h>
 #include <aws/sagemaker/model/ClusterSummary.h>
 #include <aws/sagemaker/model/ClusterTieredStorageConfig.h>
+#include <aws/sagemaker/model/CodeCommitConfig.h>
 #include <aws/sagemaker/model/CodeEditorAppImageConfig.h>
 #include <aws/sagemaker/model/CodeEditorAppSettings.h>
 #include <aws/sagemaker/model/CodeRepository.h>
@@ -457,6 +463,8 @@
 #include <aws/sagemaker/model/CreateJobResult.h>
 #include <aws/sagemaker/model/CreateLabelingJobRequest.h>
 #include <aws/sagemaker/model/CreateLabelingJobResult.h>
+#include <aws/sagemaker/model/CreateLeaderboardRequest.h>
+#include <aws/sagemaker/model/CreateLeaderboardResult.h>
 #include <aws/sagemaker/model/CreateMlflowAppRequest.h>
 #include <aws/sagemaker/model/CreateMlflowAppResult.h>
 #include <aws/sagemaker/model/CreateMlflowTrackingServerRequest.h>
@@ -469,6 +477,8 @@
 #include <aws/sagemaker/model/CreateModelCardResult.h>
 #include <aws/sagemaker/model/CreateModelExplainabilityJobDefinitionRequest.h>
 #include <aws/sagemaker/model/CreateModelExplainabilityJobDefinitionResult.h>
+#include <aws/sagemaker/model/CreateModelMonitorConfigRequest.h>
+#include <aws/sagemaker/model/CreateModelMonitorConfigResult.h>
 #include <aws/sagemaker/model/CreateModelPackageGroupRequest.h>
 #include <aws/sagemaker/model/CreateModelPackageGroupResult.h>
 #include <aws/sagemaker/model/CreateModelPackageRequest.h>
@@ -570,6 +580,8 @@
 #include <aws/sagemaker/model/DeleteArtifactResult.h>
 #include <aws/sagemaker/model/DeleteAssociationRequest.h>
 #include <aws/sagemaker/model/DeleteAssociationResult.h>
+#include <aws/sagemaker/model/DeleteCandidateRequest.h>
+#include <aws/sagemaker/model/DeleteCandidateResult.h>
 #include <aws/sagemaker/model/DeleteClusterExtensionRequest.h>
 #include <aws/sagemaker/model/DeleteClusterExtensionResult.h>
 #include <aws/sagemaker/model/DeleteClusterRequest.h>
@@ -612,6 +624,8 @@
 #include <aws/sagemaker/model/DeleteInferenceRouterRequest.h>
 #include <aws/sagemaker/model/DeleteJobRequest.h>
 #include <aws/sagemaker/model/DeleteJobResult.h>
+#include <aws/sagemaker/model/DeleteLeaderboardRequest.h>
+#include <aws/sagemaker/model/DeleteLeaderboardResult.h>
 #include <aws/sagemaker/model/DeleteMlflowAppRequest.h>
 #include <aws/sagemaker/model/DeleteMlflowAppResult.h>
 #include <aws/sagemaker/model/DeleteMlflowTrackingServerRequest.h>
@@ -619,6 +633,8 @@
 #include <aws/sagemaker/model/DeleteModelBiasJobDefinitionRequest.h>
 #include <aws/sagemaker/model/DeleteModelCardRequest.h>
 #include <aws/sagemaker/model/DeleteModelExplainabilityJobDefinitionRequest.h>
+#include <aws/sagemaker/model/DeleteModelMonitorConfigRequest.h>
+#include <aws/sagemaker/model/DeleteModelMonitorConfigResult.h>
 #include <aws/sagemaker/model/DeleteModelPackageGroupPolicyRequest.h>
 #include <aws/sagemaker/model/DeleteModelPackageGroupRequest.h>
 #include <aws/sagemaker/model/DeleteModelPackageRequest.h>
@@ -903,6 +919,8 @@
 #include <aws/sagemaker/model/EnvironmentParameter.h>
 #include <aws/sagemaker/model/EnvironmentParameterRanges.h>
 #include <aws/sagemaker/model/ErrorInfo.h>
+#include <aws/sagemaker/model/EvalCriteriaConfig.h>
+#include <aws/sagemaker/model/EvaluationConfig.h>
 #include <aws/sagemaker/model/EvaluationType.h>
 #include <aws/sagemaker/model/EventDetails.h>
 #include <aws/sagemaker/model/EventMetadata.h>
@@ -960,6 +978,8 @@
 #include <aws/sagemaker/model/ForEachStepMetadata.h>
 #include <aws/sagemaker/model/Framework.h>
 #include <aws/sagemaker/model/GenerativeAiSettings.h>
+#include <aws/sagemaker/model/GetCandidateRequest.h>
+#include <aws/sagemaker/model/GetCandidateResult.h>
 #include <aws/sagemaker/model/GetCapacityReservationUsagePaginationTraits.h>
 #include <aws/sagemaker/model/GetCapacityReservationUsageRequest.h>
 #include <aws/sagemaker/model/GetCapacityReservationUsageResult.h>
@@ -967,8 +987,14 @@
 #include <aws/sagemaker/model/GetDeviceFleetReportResult.h>
 #include <aws/sagemaker/model/GetEndpointPolicyRequest.h>
 #include <aws/sagemaker/model/GetEndpointPolicyResult.h>
+#include <aws/sagemaker/model/GetLeaderboardRequest.h>
+#include <aws/sagemaker/model/GetLeaderboardResult.h>
 #include <aws/sagemaker/model/GetLineageGroupPolicyRequest.h>
 #include <aws/sagemaker/model/GetLineageGroupPolicyResult.h>
+#include <aws/sagemaker/model/GetModelMonitorConfigRequest.h>
+#include <aws/sagemaker/model/GetModelMonitorConfigResult.h>
+#include <aws/sagemaker/model/GetModelMonitorExecutionRequest.h>
+#include <aws/sagemaker/model/GetModelMonitorExecutionResult.h>
 #include <aws/sagemaker/model/GetModelPackageGroupPolicyRequest.h>
 #include <aws/sagemaker/model/GetModelPackageGroupPolicyResult.h>
 #include <aws/sagemaker/model/GetSagemakerServicecatalogPortfolioStatusRequest.h>
@@ -1150,6 +1176,20 @@
 #include <aws/sagemaker/model/LambdaStepMetadata.h>
 #include <aws/sagemaker/model/LastUpdateStatus.h>
 #include <aws/sagemaker/model/LastUpdateStatusValue.h>
+#include <aws/sagemaker/model/LeaderboardCandidateConfig.h>
+#include <aws/sagemaker/model/LeaderboardCandidateDimension.h>
+#include <aws/sagemaker/model/LeaderboardCandidateEvaluationResult.h>
+#include <aws/sagemaker/model/LeaderboardCandidateFilters.h>
+#include <aws/sagemaker/model/LeaderboardCandidateProducer.h>
+#include <aws/sagemaker/model/LeaderboardCandidateSummary.h>
+#include <aws/sagemaker/model/LeaderboardCustomerModelConfig.h>
+#include <aws/sagemaker/model/LeaderboardEvaluationResult.h>
+#include <aws/sagemaker/model/LeaderboardRequiredMetric.h>
+#include <aws/sagemaker/model/LeaderboardSortBy.h>
+#include <aws/sagemaker/model/LeaderboardSortMetric.h>
+#include <aws/sagemaker/model/LeaderboardSortOrder.h>
+#include <aws/sagemaker/model/LeaderboardSummary.h>
+#include <aws/sagemaker/model/LeaderboardType.h>
 #include <aws/sagemaker/model/LifecycleManagement.h>
 #include <aws/sagemaker/model/LineageGroupSummary.h>
 #include <aws/sagemaker/model/LineageMetadata.h>
@@ -1193,6 +1233,9 @@
 #include <aws/sagemaker/model/ListCandidatesForAutoMLJobPaginationTraits.h>
 #include <aws/sagemaker/model/ListCandidatesForAutoMLJobRequest.h>
 #include <aws/sagemaker/model/ListCandidatesForAutoMLJobResult.h>
+#include <aws/sagemaker/model/ListCandidatesPaginationTraits.h>
+#include <aws/sagemaker/model/ListCandidatesRequest.h>
+#include <aws/sagemaker/model/ListCandidatesResult.h>
 #include <aws/sagemaker/model/ListCapacityReservationsPaginationTraits.h>
 #include <aws/sagemaker/model/ListCapacityReservationsRequest.h>
 #include <aws/sagemaker/model/ListCapacityReservationsResult.h>
@@ -1319,6 +1362,9 @@
 #include <aws/sagemaker/model/ListLabelingJobsPaginationTraits.h>
 #include <aws/sagemaker/model/ListLabelingJobsRequest.h>
 #include <aws/sagemaker/model/ListLabelingJobsResult.h>
+#include <aws/sagemaker/model/ListLeaderboardsPaginationTraits.h>
+#include <aws/sagemaker/model/ListLeaderboardsRequest.h>
+#include <aws/sagemaker/model/ListLeaderboardsResult.h>
 #include <aws/sagemaker/model/ListLineageGroupsPaginationTraits.h>
 #include <aws/sagemaker/model/ListLineageGroupsRequest.h>
 #include <aws/sagemaker/model/ListLineageGroupsResult.h>
@@ -1346,6 +1392,12 @@
 #include <aws/sagemaker/model/ListModelMetadataPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelMetadataRequest.h>
 #include <aws/sagemaker/model/ListModelMetadataResult.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsRequest.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsResult.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsRequest.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsResult.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsRequest.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsResult.h>
@@ -1530,6 +1582,16 @@
 #include <aws/sagemaker/model/ModelMetadataSearchExpression.h>
 #include <aws/sagemaker/model/ModelMetadataSummary.h>
 #include <aws/sagemaker/model/ModelMetrics.h>
+#include <aws/sagemaker/model/ModelMonitorConfigStatus.h>
+#include <aws/sagemaker/model/ModelMonitorConfigSummary.h>
+#include <aws/sagemaker/model/ModelMonitorExecutionReasonCode.h>
+#include <aws/sagemaker/model/ModelMonitorExecutionStatus.h>
+#include <aws/sagemaker/model/ModelMonitorExecutionSummary.h>
+#include <aws/sagemaker/model/ModelMonitorSampling.h>
+#include <aws/sagemaker/model/ModelMonitorScheduleConfig.h>
+#include <aws/sagemaker/model/ModelMonitorScorerStat.h>
+#include <aws/sagemaker/model/ModelMonitorTarget.h>
+#include <aws/sagemaker/model/ModelMonitorTargetType.h>
 #include <aws/sagemaker/model/ModelPackage.h>
 #include <aws/sagemaker/model/ModelPackageConfig.h>
 #include <aws/sagemaker/model/ModelPackageContainerDefinition.h>
@@ -1597,6 +1659,7 @@
 #include <aws/sagemaker/model/MonitoringScheduleConfig.h>
 #include <aws/sagemaker/model/MonitoringScheduleSortKey.h>
 #include <aws/sagemaker/model/MonitoringScheduleSummary.h>
+#include <aws/sagemaker/model/MonitoringSource.h>
 #include <aws/sagemaker/model/MonitoringStatisticsResource.h>
 #include <aws/sagemaker/model/MonitoringStoppingCondition.h>
 #include <aws/sagemaker/model/MonitoringType.h>
@@ -1730,10 +1793,13 @@
 #include <aws/sagemaker/model/ProfilerRuleEvaluationStatus.h>
 #include <aws/sagemaker/model/ProfilingStatus.h>
 #include <aws/sagemaker/model/Project.h>
+#include <aws/sagemaker/model/ProjectConfig.h>
+#include <aws/sagemaker/model/ProjectConfigDetails.h>
 #include <aws/sagemaker/model/ProjectSortBy.h>
 #include <aws/sagemaker/model/ProjectSortOrder.h>
 #include <aws/sagemaker/model/ProjectStatus.h>
 #include <aws/sagemaker/model/ProjectSummary.h>
+#include <aws/sagemaker/model/ProjectType.h>
 #include <aws/sagemaker/model/PropertyNameQuery.h>
 #include <aws/sagemaker/model/PropertyNameSuggestion.h>
 #include <aws/sagemaker/model/ProvisioningParameter.h>
@@ -1787,6 +1853,7 @@
 #include <aws/sagemaker/model/RenderingError.h>
 #include <aws/sagemaker/model/RepositoryAccessMode.h>
 #include <aws/sagemaker/model/RepositoryAuthConfig.h>
+#include <aws/sagemaker/model/RepositoryConfig.h>
 #include <aws/sagemaker/model/ReservedCapacityInstanceType.h>
 #include <aws/sagemaker/model/ReservedCapacityOffering.h>
 #include <aws/sagemaker/model/ReservedCapacityStatus.h>
@@ -1829,6 +1896,7 @@
 #include <aws/sagemaker/model/S3ModelDataType.h>
 #include <aws/sagemaker/model/S3Presign.h>
 #include <aws/sagemaker/model/S3StorageConfig.h>
+#include <aws/sagemaker/model/SageMakerEndpointSource.h>
 #include <aws/sagemaker/model/SageMakerImageName.h>
 #include <aws/sagemaker/model/SageMakerResourceName.h>
 #include <aws/sagemaker/model/SagemakerServicecatalogStatus.h>
@@ -1987,6 +2055,7 @@
 #include <aws/sagemaker/model/TimeSeriesForecastingSettings.h>
 #include <aws/sagemaker/model/TimeSeriesTransformations.h>
 #include <aws/sagemaker/model/TotalHits.h>
+#include <aws/sagemaker/model/TracingConfig.h>
 #include <aws/sagemaker/model/TrackingServerMaintenanceStatus.h>
 #include <aws/sagemaker/model/TrackingServerSize.h>
 #include <aws/sagemaker/model/TrackingServerStatus.h>
@@ -2123,6 +2192,8 @@
 #include <aws/sagemaker/model/UpdateMlflowTrackingServerResult.h>
 #include <aws/sagemaker/model/UpdateModelCardRequest.h>
 #include <aws/sagemaker/model/UpdateModelCardResult.h>
+#include <aws/sagemaker/model/UpdateModelMonitorConfigRequest.h>
+#include <aws/sagemaker/model/UpdateModelMonitorConfigResult.h>
 #include <aws/sagemaker/model/UpdateModelPackageRequest.h>
 #include <aws/sagemaker/model/UpdateModelPackageResult.h>
 #include <aws/sagemaker/model/UpdateMonitoringAlertRequest.h>
@@ -2169,6 +2240,7 @@
 #include <aws/sagemaker/model/VectorConfig.h>
 #include <aws/sagemaker/model/VendorGuidance.h>
 #include <aws/sagemaker/model/Vertex.h>
+#include <aws/sagemaker/model/VertexSource.h>
 #include <aws/sagemaker/model/VisibilityConditions.h>
 #include <aws/sagemaker/model/VolumeAttachmentStatus.h>
 #include <aws/sagemaker/model/VpcConfig.h>

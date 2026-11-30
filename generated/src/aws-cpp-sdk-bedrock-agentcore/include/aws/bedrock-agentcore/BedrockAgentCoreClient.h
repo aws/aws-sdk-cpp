@@ -82,6 +82,42 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   virtual ~BedrockAgentCoreClient();
 
   /**
+   * <p>Authorize a payment intent with its stored payment connector.</p>
+   * <p>Completes provider authorization and transitions the intent to AUTHORIZED
+   * (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT —
+   * funds captured). For Stripe this is a server-side verify of the
+   * browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server
+   * call that produces the authorization/charge-permission.</p> <p>The
+   * partnerCallbackResult varies by partner:</p> <ul> <li>Stripe: not required
+   * (confirmed client-side)</li> <li>PayPal: not required</li> <li>Amazon Pay:
+   * amazonCheckoutSessionId (required)</li> </ul> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AuthorizePaymentIntentOutcome AuthorizePaymentIntent(const Model::AuthorizePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for AuthorizePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AuthorizePaymentIntentRequestT = Model::AuthorizePaymentIntentRequest>
+  Model::AuthorizePaymentIntentOutcomeCallable AuthorizePaymentIntentCallable(const AuthorizePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::AuthorizePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for AuthorizePaymentIntent that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AuthorizePaymentIntentRequestT = Model::AuthorizePaymentIntentRequest>
+  void AuthorizePaymentIntentAsync(const AuthorizePaymentIntentRequestT& request,
+                                   const AuthorizePaymentIntentResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::AuthorizePaymentIntent, request, handler, context);
+  }
+
+  /**
    * <p>Creates multiple memory records in a single batch operation for the specified
    * memory with custom content.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/BatchCreateMemoryRecords">AWS
@@ -166,6 +202,72 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Cancel a payment intent.</p> <p>Cancels an intent that has not been captured:
+   * a pre-authorization intent is abandoned (CANCELLED), and an authorized (held)
+   * intent has its authorization released / voided. Terminal intents (CAPTURED,
+   * FAILED, already CANCELLED) cannot be cancelled.</p> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CancelPaymentIntentOutcome CancelPaymentIntent(const Model::CancelPaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CancelPaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CancelPaymentIntentRequestT = Model::CancelPaymentIntentRequest>
+  Model::CancelPaymentIntentOutcomeCallable CancelPaymentIntentCallable(const CancelPaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CancelPaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for CancelPaymentIntent that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CancelPaymentIntentRequestT = Model::CancelPaymentIntentRequest>
+  void CancelPaymentIntentAsync(const CancelPaymentIntentRequestT& request, const CancelPaymentIntentResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CancelPaymentIntent, request, handler, context);
+  }
+
+  /**
+   * <p>Capture previously-authorized funds for a payment intent (FUTURE capture
+   * strategy).</p> <p>Settles funds held at Authorize using the intent's
+   * partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final)
+   * or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at
+   * Authorize). Supported for Stripe and PayPal.</p> <p>If the provider accepts the
+   * capture but has not settled it yet (e.g. PayPal capture status PENDING), the
+   * capture is returned with status CAPTURE_PENDING, it is not counted in the
+   * intent's capturedAmount, and the intent status is unchanged. Do not retry with a
+   * new clientToken: the capture already exists at the provider. Any later
+   * CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent
+   * lists them.</p> <p>Authentication: IAM or OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CapturePaymentIntentOutcome CapturePaymentIntent(const Model::CapturePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CapturePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CapturePaymentIntentRequestT = Model::CapturePaymentIntentRequest>
+  Model::CapturePaymentIntentOutcomeCallable CapturePaymentIntentCallable(const CapturePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CapturePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for CapturePaymentIntent that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CapturePaymentIntentRequestT = Model::CapturePaymentIntentRequest>
+  void CapturePaymentIntentAsync(const CapturePaymentIntentRequestT& request, const CapturePaymentIntentResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CapturePaymentIntent, request, handler, context);
+  }
+
+  /**
    * <p>Confirms the user authentication session for obtaining OAuth2.0 tokens for a
    * resource.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CompleteResourceTokenAuth">AWS
@@ -223,6 +325,35 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Create an opaque URL for collecting buyer approval of the current
+   * PaymentIntent version.</p> <p>Authentication: IAM or OAuth</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrl">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateBuyerApprovalUrlOutcome CreateBuyerApprovalUrl(const Model::CreateBuyerApprovalUrlRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateBuyerApprovalUrl that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateBuyerApprovalUrlRequestT = Model::CreateBuyerApprovalUrlRequest>
+  Model::CreateBuyerApprovalUrlOutcomeCallable CreateBuyerApprovalUrlCallable(const CreateBuyerApprovalUrlRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CreateBuyerApprovalUrl, request);
+  }
+
+  /**
+   * An Async wrapper for CreateBuyerApprovalUrl that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateBuyerApprovalUrlRequestT = Model::CreateBuyerApprovalUrlRequest>
+  void CreateBuyerApprovalUrlAsync(const CreateBuyerApprovalUrlRequestT& request,
+                                   const CreateBuyerApprovalUrlResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CreateBuyerApprovalUrl, request, handler, context);
+  }
+
+  /**
    * <p>Creates an event in an AgentCore Memory resource. Events represent
    * interactions or activities that occur within a session and are associated with
    * specific actors.</p> <p>To use this operation, you must have the
@@ -277,6 +408,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
                                     const CreatePaymentInstrumentResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::CreatePaymentInstrument, request, handler, context);
+  }
+
+  /**
+   * <p>Create a new payment intent.</p> <p>A payment intent represents a customer's
+   * intention to make a payment. It captures the checkout details (line items, total
+   * amount, return URL) and serves as the entry point for the traditional payment
+   * flow before a specific connector is selected.</p> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreatePaymentIntentOutcome CreatePaymentIntent(const Model::CreatePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreatePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreatePaymentIntentRequestT = Model::CreatePaymentIntentRequest>
+  Model::CreatePaymentIntentOutcomeCallable CreatePaymentIntentCallable(const CreatePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CreatePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for CreatePaymentIntent that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreatePaymentIntentRequestT = Model::CreatePaymentIntentRequest>
+  void CreatePaymentIntentAsync(const CreatePaymentIntentRequestT& request, const CreatePaymentIntentResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CreatePaymentIntent, request, handler, context);
   }
 
   /**
@@ -917,6 +1078,34 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Get a payment intent by ID.</p> <p>Returns the full payment intent record
+   * from the database.</p> <p>Authentication: IAM or OAuth</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPaymentIntentOutcome GetPaymentIntent(const Model::GetPaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetPaymentIntentRequestT = Model::GetPaymentIntentRequest>
+  Model::GetPaymentIntentOutcomeCallable GetPaymentIntentCallable(const GetPaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::GetPaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for GetPaymentIntent that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetPaymentIntentRequestT = Model::GetPaymentIntentRequest>
+  void GetPaymentIntentAsync(const GetPaymentIntentRequestT& request, const GetPaymentIntentResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::GetPaymentIntent, request, handler, context);
+  }
+
+  /**
    * <p>Get a payment session.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentSession">AWS
    * API Reference</a></p>
@@ -1166,6 +1355,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   void IngestDataAsync(const IngestDataRequestT& request, const IngestDataResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::IngestData, request, handler, context);
+  }
+
+  /**
+   * <p>Initiate the approved payment intent with its stored payment connector.</p>
+   * <p>Creates a partner-side payment session only after Buyer Approval is confirmed
+   * for the current PaymentIntent version. The connector is selected at
+   * CreatePaymentIntent and loaded by the service.</p> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::InitiatePaymentIntentOutcome InitiatePaymentIntent(const Model::InitiatePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for InitiatePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename InitiatePaymentIntentRequestT = Model::InitiatePaymentIntentRequest>
+  Model::InitiatePaymentIntentOutcomeCallable InitiatePaymentIntentCallable(const InitiatePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::InitiatePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for InitiatePaymentIntent that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename InitiatePaymentIntentRequestT = Model::InitiatePaymentIntentRequest>
+  void InitiatePaymentIntentAsync(const InitiatePaymentIntentRequestT& request, const InitiatePaymentIntentResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::InitiatePaymentIntent, request, handler, context);
   }
 
   /**

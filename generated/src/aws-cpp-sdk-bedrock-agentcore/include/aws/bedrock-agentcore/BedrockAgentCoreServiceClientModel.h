@@ -19,13 +19,18 @@
 /* End of generic header includes */
 
 /* Service model headers required in BedrockAgentCoreClient header */
+#include <aws/bedrock-agentcore/model/AuthorizePaymentIntentResult.h>
 #include <aws/bedrock-agentcore/model/BatchCreateMemoryRecordsResult.h>
 #include <aws/bedrock-agentcore/model/BatchDeleteMemoryRecordsResult.h>
 #include <aws/bedrock-agentcore/model/BatchUpdateMemoryRecordsResult.h>
+#include <aws/bedrock-agentcore/model/CancelPaymentIntentResult.h>
+#include <aws/bedrock-agentcore/model/CapturePaymentIntentResult.h>
 #include <aws/bedrock-agentcore/model/CompleteResourceTokenAuthResult.h>
 #include <aws/bedrock-agentcore/model/CreateABTestResult.h>
+#include <aws/bedrock-agentcore/model/CreateBuyerApprovalUrlResult.h>
 #include <aws/bedrock-agentcore/model/CreateEventResult.h>
 #include <aws/bedrock-agentcore/model/CreatePaymentInstrumentResult.h>
+#include <aws/bedrock-agentcore/model/CreatePaymentIntentResult.h>
 #include <aws/bedrock-agentcore/model/CreatePaymentSessionResult.h>
 #include <aws/bedrock-agentcore/model/DeleteABTestResult.h>
 #include <aws/bedrock-agentcore/model/DeleteBatchEvaluationResult.h>
@@ -48,6 +53,7 @@
 #include <aws/bedrock-agentcore/model/GetMemoryRecordResult.h>
 #include <aws/bedrock-agentcore/model/GetPaymentInstrumentBalanceResult.h>
 #include <aws/bedrock-agentcore/model/GetPaymentInstrumentResult.h>
+#include <aws/bedrock-agentcore/model/GetPaymentIntentResult.h>
 #include <aws/bedrock-agentcore/model/GetPaymentSessionResult.h>
 #include <aws/bedrock-agentcore/model/GetRecommendationResult.h>
 #include <aws/bedrock-agentcore/model/GetResourceApiKeyResult.h>
@@ -57,6 +63,7 @@
 #include <aws/bedrock-agentcore/model/GetWorkloadAccessTokenForUserIdResult.h>
 #include <aws/bedrock-agentcore/model/GetWorkloadAccessTokenResult.h>
 #include <aws/bedrock-agentcore/model/IngestDataResult.h>
+#include <aws/bedrock-agentcore/model/InitiatePaymentIntentResult.h>
 #include <aws/bedrock-agentcore/model/InvokeAgentRuntimeResult.h>
 #include <aws/bedrock-agentcore/model/InvokeBrowserResult.h>
 #include <aws/bedrock-agentcore/model/InvokeWebSearchResult.h>
@@ -129,13 +136,18 @@ using BedrockAgentCoreEndpointProvider = Aws::BedrockAgentCore::Endpoint::Bedroc
 
 namespace Model {
 /* Service model forward declarations required in BedrockAgentCoreClient header */
+class AuthorizePaymentIntentRequest;
 class BatchCreateMemoryRecordsRequest;
 class BatchDeleteMemoryRecordsRequest;
 class BatchUpdateMemoryRecordsRequest;
+class CancelPaymentIntentRequest;
+class CapturePaymentIntentRequest;
 class CompleteResourceTokenAuthRequest;
 class CreateABTestRequest;
+class CreateBuyerApprovalUrlRequest;
 class CreateEventRequest;
 class CreatePaymentInstrumentRequest;
+class CreatePaymentIntentRequest;
 class CreatePaymentSessionRequest;
 class DeleteABTestRequest;
 class DeleteBatchEvaluationRequest;
@@ -158,6 +170,7 @@ class GetEventRequest;
 class GetMemoryRecordRequest;
 class GetPaymentInstrumentRequest;
 class GetPaymentInstrumentBalanceRequest;
+class GetPaymentIntentRequest;
 class GetPaymentSessionRequest;
 class GetRecommendationRequest;
 class GetResourceApiKeyRequest;
@@ -167,6 +180,7 @@ class GetWorkloadAccessTokenRequest;
 class GetWorkloadAccessTokenForJWTRequest;
 class GetWorkloadAccessTokenForUserIdRequest;
 class IngestDataRequest;
+class InitiatePaymentIntentRequest;
 class InvokeAgentRuntimeRequest;
 class InvokeAgentRuntimeCommandRequest;
 class InvokeBrowserRequest;
@@ -207,13 +221,18 @@ class UpdateBrowserStreamRequest;
 /* End of service model forward declarations required in BedrockAgentCoreClient header */
 
 /* Service model Outcome class definitions */
+typedef Aws::Utils::Outcome<AuthorizePaymentIntentResult, BedrockAgentCoreError> AuthorizePaymentIntentOutcome;
 typedef Aws::Utils::Outcome<BatchCreateMemoryRecordsResult, BedrockAgentCoreError> BatchCreateMemoryRecordsOutcome;
 typedef Aws::Utils::Outcome<BatchDeleteMemoryRecordsResult, BedrockAgentCoreError> BatchDeleteMemoryRecordsOutcome;
 typedef Aws::Utils::Outcome<BatchUpdateMemoryRecordsResult, BedrockAgentCoreError> BatchUpdateMemoryRecordsOutcome;
+typedef Aws::Utils::Outcome<CancelPaymentIntentResult, BedrockAgentCoreError> CancelPaymentIntentOutcome;
+typedef Aws::Utils::Outcome<CapturePaymentIntentResult, BedrockAgentCoreError> CapturePaymentIntentOutcome;
 typedef Aws::Utils::Outcome<CompleteResourceTokenAuthResult, BedrockAgentCoreError> CompleteResourceTokenAuthOutcome;
 typedef Aws::Utils::Outcome<CreateABTestResult, BedrockAgentCoreError> CreateABTestOutcome;
+typedef Aws::Utils::Outcome<CreateBuyerApprovalUrlResult, BedrockAgentCoreError> CreateBuyerApprovalUrlOutcome;
 typedef Aws::Utils::Outcome<CreateEventResult, BedrockAgentCoreError> CreateEventOutcome;
 typedef Aws::Utils::Outcome<CreatePaymentInstrumentResult, BedrockAgentCoreError> CreatePaymentInstrumentOutcome;
+typedef Aws::Utils::Outcome<CreatePaymentIntentResult, BedrockAgentCoreError> CreatePaymentIntentOutcome;
 typedef Aws::Utils::Outcome<CreatePaymentSessionResult, BedrockAgentCoreError> CreatePaymentSessionOutcome;
 typedef Aws::Utils::Outcome<DeleteABTestResult, BedrockAgentCoreError> DeleteABTestOutcome;
 typedef Aws::Utils::Outcome<DeleteBatchEvaluationResult, BedrockAgentCoreError> DeleteBatchEvaluationOutcome;
@@ -236,6 +255,7 @@ typedef Aws::Utils::Outcome<GetEventResult, BedrockAgentCoreError> GetEventOutco
 typedef Aws::Utils::Outcome<GetMemoryRecordResult, BedrockAgentCoreError> GetMemoryRecordOutcome;
 typedef Aws::Utils::Outcome<GetPaymentInstrumentResult, BedrockAgentCoreError> GetPaymentInstrumentOutcome;
 typedef Aws::Utils::Outcome<GetPaymentInstrumentBalanceResult, BedrockAgentCoreError> GetPaymentInstrumentBalanceOutcome;
+typedef Aws::Utils::Outcome<GetPaymentIntentResult, BedrockAgentCoreError> GetPaymentIntentOutcome;
 typedef Aws::Utils::Outcome<GetPaymentSessionResult, BedrockAgentCoreError> GetPaymentSessionOutcome;
 typedef Aws::Utils::Outcome<GetRecommendationResult, BedrockAgentCoreError> GetRecommendationOutcome;
 typedef Aws::Utils::Outcome<GetResourceApiKeyResult, BedrockAgentCoreError> GetResourceApiKeyOutcome;
@@ -245,6 +265,7 @@ typedef Aws::Utils::Outcome<GetWorkloadAccessTokenResult, BedrockAgentCoreError>
 typedef Aws::Utils::Outcome<GetWorkloadAccessTokenForJWTResult, BedrockAgentCoreError> GetWorkloadAccessTokenForJWTOutcome;
 typedef Aws::Utils::Outcome<GetWorkloadAccessTokenForUserIdResult, BedrockAgentCoreError> GetWorkloadAccessTokenForUserIdOutcome;
 typedef Aws::Utils::Outcome<IngestDataResult, BedrockAgentCoreError> IngestDataOutcome;
+typedef Aws::Utils::Outcome<InitiatePaymentIntentResult, BedrockAgentCoreError> InitiatePaymentIntentOutcome;
 typedef Aws::Utils::Outcome<InvokeAgentRuntimeResult, BedrockAgentCoreError> InvokeAgentRuntimeOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, BedrockAgentCoreError> InvokeAgentRuntimeCommandOutcome;
 typedef Aws::Utils::Outcome<InvokeBrowserResult, BedrockAgentCoreError> InvokeBrowserOutcome;
@@ -285,13 +306,18 @@ typedef Aws::Utils::Outcome<UpdateBrowserStreamResult, BedrockAgentCoreError> Up
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
+typedef std::future<AuthorizePaymentIntentOutcome> AuthorizePaymentIntentOutcomeCallable;
 typedef std::future<BatchCreateMemoryRecordsOutcome> BatchCreateMemoryRecordsOutcomeCallable;
 typedef std::future<BatchDeleteMemoryRecordsOutcome> BatchDeleteMemoryRecordsOutcomeCallable;
 typedef std::future<BatchUpdateMemoryRecordsOutcome> BatchUpdateMemoryRecordsOutcomeCallable;
+typedef std::future<CancelPaymentIntentOutcome> CancelPaymentIntentOutcomeCallable;
+typedef std::future<CapturePaymentIntentOutcome> CapturePaymentIntentOutcomeCallable;
 typedef std::future<CompleteResourceTokenAuthOutcome> CompleteResourceTokenAuthOutcomeCallable;
 typedef std::future<CreateABTestOutcome> CreateABTestOutcomeCallable;
+typedef std::future<CreateBuyerApprovalUrlOutcome> CreateBuyerApprovalUrlOutcomeCallable;
 typedef std::future<CreateEventOutcome> CreateEventOutcomeCallable;
 typedef std::future<CreatePaymentInstrumentOutcome> CreatePaymentInstrumentOutcomeCallable;
+typedef std::future<CreatePaymentIntentOutcome> CreatePaymentIntentOutcomeCallable;
 typedef std::future<CreatePaymentSessionOutcome> CreatePaymentSessionOutcomeCallable;
 typedef std::future<DeleteABTestOutcome> DeleteABTestOutcomeCallable;
 typedef std::future<DeleteBatchEvaluationOutcome> DeleteBatchEvaluationOutcomeCallable;
@@ -314,6 +340,7 @@ typedef std::future<GetEventOutcome> GetEventOutcomeCallable;
 typedef std::future<GetMemoryRecordOutcome> GetMemoryRecordOutcomeCallable;
 typedef std::future<GetPaymentInstrumentOutcome> GetPaymentInstrumentOutcomeCallable;
 typedef std::future<GetPaymentInstrumentBalanceOutcome> GetPaymentInstrumentBalanceOutcomeCallable;
+typedef std::future<GetPaymentIntentOutcome> GetPaymentIntentOutcomeCallable;
 typedef std::future<GetPaymentSessionOutcome> GetPaymentSessionOutcomeCallable;
 typedef std::future<GetRecommendationOutcome> GetRecommendationOutcomeCallable;
 typedef std::future<GetResourceApiKeyOutcome> GetResourceApiKeyOutcomeCallable;
@@ -323,6 +350,7 @@ typedef std::future<GetWorkloadAccessTokenOutcome> GetWorkloadAccessTokenOutcome
 typedef std::future<GetWorkloadAccessTokenForJWTOutcome> GetWorkloadAccessTokenForJWTOutcomeCallable;
 typedef std::future<GetWorkloadAccessTokenForUserIdOutcome> GetWorkloadAccessTokenForUserIdOutcomeCallable;
 typedef std::future<IngestDataOutcome> IngestDataOutcomeCallable;
+typedef std::future<InitiatePaymentIntentOutcome> InitiatePaymentIntentOutcomeCallable;
 typedef std::future<InvokeAgentRuntimeOutcome> InvokeAgentRuntimeOutcomeCallable;
 typedef std::future<InvokeAgentRuntimeCommandOutcome> InvokeAgentRuntimeCommandOutcomeCallable;
 typedef std::future<InvokeBrowserOutcome> InvokeBrowserOutcomeCallable;
@@ -366,6 +394,9 @@ typedef std::future<UpdateBrowserStreamOutcome> UpdateBrowserStreamOutcomeCallab
 class BedrockAgentCoreClient;
 
 /* Service model async handlers definitions */
+typedef std::function<void(const BedrockAgentCoreClient*, const Model::AuthorizePaymentIntentRequest&,
+                           const Model::AuthorizePaymentIntentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AuthorizePaymentIntentResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::BatchCreateMemoryRecordsRequest&,
                            const Model::BatchCreateMemoryRecordsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     BatchCreateMemoryRecordsResponseReceivedHandler;
@@ -375,18 +406,30 @@ typedef std::function<void(const BedrockAgentCoreClient*, const Model::BatchDele
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::BatchUpdateMemoryRecordsRequest&,
                            const Model::BatchUpdateMemoryRecordsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     BatchUpdateMemoryRecordsResponseReceivedHandler;
+typedef std::function<void(const BedrockAgentCoreClient*, const Model::CancelPaymentIntentRequest&,
+                           const Model::CancelPaymentIntentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CancelPaymentIntentResponseReceivedHandler;
+typedef std::function<void(const BedrockAgentCoreClient*, const Model::CapturePaymentIntentRequest&,
+                           const Model::CapturePaymentIntentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CapturePaymentIntentResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::CompleteResourceTokenAuthRequest&,
                            const Model::CompleteResourceTokenAuthOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CompleteResourceTokenAuthResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::CreateABTestRequest&, const Model::CreateABTestOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateABTestResponseReceivedHandler;
+typedef std::function<void(const BedrockAgentCoreClient*, const Model::CreateBuyerApprovalUrlRequest&,
+                           const Model::CreateBuyerApprovalUrlOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateBuyerApprovalUrlResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::CreateEventRequest&, const Model::CreateEventOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateEventResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::CreatePaymentInstrumentRequest&,
                            const Model::CreatePaymentInstrumentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreatePaymentInstrumentResponseReceivedHandler;
+typedef std::function<void(const BedrockAgentCoreClient*, const Model::CreatePaymentIntentRequest&,
+                           const Model::CreatePaymentIntentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreatePaymentIntentResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::CreatePaymentSessionRequest&,
                            const Model::CreatePaymentSessionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreatePaymentSessionResponseReceivedHandler;
@@ -454,6 +497,9 @@ typedef std::function<void(const BedrockAgentCoreClient*, const Model::GetPaymen
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::GetPaymentInstrumentBalanceRequest&,
                            const Model::GetPaymentInstrumentBalanceOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetPaymentInstrumentBalanceResponseReceivedHandler;
+typedef std::function<void(const BedrockAgentCoreClient*, const Model::GetPaymentIntentRequest&, const Model::GetPaymentIntentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetPaymentIntentResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::GetPaymentSessionRequest&, const Model::GetPaymentSessionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetPaymentSessionResponseReceivedHandler;
@@ -483,6 +529,9 @@ typedef std::function<void(const BedrockAgentCoreClient*, const Model::GetWorklo
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::IngestDataRequest&, const Model::IngestDataOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     IngestDataResponseReceivedHandler;
+typedef std::function<void(const BedrockAgentCoreClient*, const Model::InitiatePaymentIntentRequest&,
+                           const Model::InitiatePaymentIntentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    InitiatePaymentIntentResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::InvokeAgentRuntimeRequest&, Model::InvokeAgentRuntimeOutcome,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     InvokeAgentRuntimeResponseReceivedHandler;

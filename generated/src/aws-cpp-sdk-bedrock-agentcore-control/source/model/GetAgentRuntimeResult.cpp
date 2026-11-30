@@ -136,6 +136,13 @@ GetAgentRuntimeResult& GetAgentRuntimeResult::operator=(const Aws::AmazonWebServ
     }
     m_resourceConfigurationsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("cpuConfigurations")) {
+    Aws::Utils::Array<JsonView> cpuConfigurationsJsonList = jsonValue.GetArray("cpuConfigurations");
+    for (unsigned cpuConfigurationsIndex = 0; cpuConfigurationsIndex < cpuConfigurationsJsonList.GetLength(); ++cpuConfigurationsIndex) {
+      m_cpuConfigurations.push_back(cpuConfigurationsJsonList[cpuConfigurationsIndex].AsObject());
+    }
+    m_cpuConfigurationsHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

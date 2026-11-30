@@ -30,6 +30,10 @@ Vertex& Vertex::operator=(JsonView jsonValue) {
     m_lineageType = LineageTypeMapper::GetLineageTypeForName(jsonValue.GetString("LineageType"));
     m_lineageTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Source")) {
+    m_source = jsonValue.GetObject("Source");
+    m_sourceHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue Vertex::Jsonize() const {
 
   if (m_lineageTypeHasBeenSet) {
     payload.WithString("LineageType", LineageTypeMapper::GetNameForLineageType(m_lineageType));
+  }
+
+  if (m_sourceHasBeenSet) {
+    payload.WithObject("Source", m_source.Jsonize());
   }
 
   return payload;

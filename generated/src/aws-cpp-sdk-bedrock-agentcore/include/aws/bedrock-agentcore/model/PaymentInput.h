@@ -70,8 +70,9 @@ class PaymentInput {
 
   ///@{
   /**
-   * <p>Input for an AWS Billing x402 payment, which pays an AWS Marketplace seller's
-   * quote and charges it to the AWS account that owns the payment manager.</p>
+   * <p>Input for an Amazon Web Services Billing x402 payment, which pays an Amazon
+   * Web Services Marketplace seller's quote and charges it to the Amazon Web
+   * Services account that owns the payment manager.</p>
    */
   inline const AwsBillingX402PaymentInput& GetAwsBillingX402() const { return m_awsBillingX402; }
   inline bool AwsBillingX402HasBeenSet() const { return m_awsBillingX402HasBeenSet; }

@@ -47,7 +47,9 @@ class CreateRepositoryResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The catalog data for the repository that was created.</p>
+   */
   inline const RepositoryCatalogData& GetCatalogData() const { return m_catalogData; }
   template <typename CatalogDataT = RepositoryCatalogData>
   void SetCatalogData(CatalogDataT&& value) {

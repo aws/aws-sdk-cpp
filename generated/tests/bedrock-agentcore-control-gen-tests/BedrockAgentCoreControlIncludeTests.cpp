@@ -30,6 +30,7 @@
 #include <aws/bedrock-agentcore-control/model/AgentInsightStoreSummary.h>
 #include <aws/bedrock-agentcore-control/model/AgentManagedRuntimeType.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntime.h>
+#include <aws/bedrock-agentcore-control/model/AgentRuntimeArchitecture.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeArtifact.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeEndpoint.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeEndpointStatus.h>
@@ -38,6 +39,10 @@
 #include <aws/bedrock-agentcore-control/model/AgentSkillsDescriptor.h>
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AllowedWorkloadConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayConfigurationOutput.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayEnvironmentType.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayRegionType.h>
 #include <aws/bedrock-agentcore-control/model/ApiGatewayTargetConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ApiGatewayToolConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ApiGatewayToolFilter.h>
@@ -125,6 +130,7 @@
 #include <aws/bedrock-agentcore-control/model/ContentConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ContentLevel.h>
 #include <aws/bedrock-agentcore-control/model/ContentType.h>
+#include <aws/bedrock-agentcore-control/model/CpuConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CpuOptions.h>
 #include <aws/bedrock-agentcore-control/model/CreateAgentRuntimeEndpointRequest.h>
 #include <aws/bedrock-agentcore-control/model/CreateAgentRuntimeEndpointResult.h>
@@ -712,6 +718,9 @@
 #include <aws/bedrock-agentcore-control/model/OverrideType.h>
 #include <aws/bedrock-agentcore-control/model/PassthroughProtocolType.h>
 #include <aws/bedrock-agentcore-control/model/PassthroughTargetConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/PayPalConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/PayPalConfigurationOutput.h>
+#include <aws/bedrock-agentcore-control/model/PayPalEnvironmentType.h>
 #include <aws/bedrock-agentcore-control/model/PaymentConnectorProvisionMode.h>
 #include <aws/bedrock-agentcore-control/model/PaymentConnectorStatus.h>
 #include <aws/bedrock-agentcore-control/model/PaymentConnectorSummary.h>
@@ -841,6 +850,8 @@
 #include <aws/bedrock-agentcore-control/model/StreamingConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/StringListValidation.h>
 #include <aws/bedrock-agentcore-control/model/StringValidation.h>
+#include <aws/bedrock-agentcore-control/model/StripeConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/StripeConfigurationOutput.h>
 #include <aws/bedrock-agentcore-control/model/StripePrivyConfigurationInput.h>
 #include <aws/bedrock-agentcore-control/model/StripePrivyConfigurationOutput.h>
 #include <aws/bedrock-agentcore-control/model/SubmitRegistryRecordForApprovalRequest.h>

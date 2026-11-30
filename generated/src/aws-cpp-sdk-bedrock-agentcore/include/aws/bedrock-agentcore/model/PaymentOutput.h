@@ -70,7 +70,7 @@ class PaymentOutput {
 
   ///@{
   /**
-   * <p>Output from an AWS Billing x402 payment.</p>
+   * <p>Output from an Amazon Web Services Billing x402 payment.</p>
    */
   inline const AwsBillingX402PaymentOutput& GetAwsBillingX402() const { return m_awsBillingX402; }
   inline bool AwsBillingX402HasBeenSet() const { return m_awsBillingX402HasBeenSet; }

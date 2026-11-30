@@ -8,7 +8,9 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
+#include <aws/sagemaker/model/ProjectConfigDetails.h>
 #include <aws/sagemaker/model/ProjectStatus.h>
+#include <aws/sagemaker/model/ProjectType.h>
 #include <aws/sagemaker/model/ServiceCatalogProvisionedProductDetails.h>
 #include <aws/sagemaker/model/ServiceCatalogProvisioningDetails.h>
 #include <aws/sagemaker/model/Tag.h>
@@ -285,6 +287,42 @@ class Project {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The type of the project. If this value is not returned, the project is a
+   * <code>CLASSIC</code> project.</p>
+   */
+  inline ProjectType GetProjectType() const { return m_projectType; }
+  inline bool ProjectTypeHasBeenSet() const { return m_projectTypeHasBeenSet; }
+  inline void SetProjectType(ProjectType value) {
+    m_projectTypeHasBeenSet = true;
+    m_projectType = value;
+  }
+  inline Project& WithProjectType(ProjectType value) {
+    SetProjectType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The configuration of a <code>STANDARD</code> project. Returned only for
+   * <code>STANDARD</code> projects.</p>
+   */
+  inline const ProjectConfigDetails& GetProjectConfigDetails() const { return m_projectConfigDetails; }
+  inline bool ProjectConfigDetailsHasBeenSet() const { return m_projectConfigDetailsHasBeenSet; }
+  template <typename ProjectConfigDetailsT = ProjectConfigDetails>
+  void SetProjectConfigDetails(ProjectConfigDetailsT&& value) {
+    m_projectConfigDetailsHasBeenSet = true;
+    m_projectConfigDetails = std::forward<ProjectConfigDetailsT>(value);
+  }
+  template <typename ProjectConfigDetailsT = ProjectConfigDetails>
+  Project& WithProjectConfigDetails(ProjectConfigDetailsT&& value) {
+    SetProjectConfigDetails(std::forward<ProjectConfigDetailsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_projectArn;
 
@@ -311,6 +349,10 @@ class Project {
   Aws::Utils::DateTime m_lastModifiedTime{};
 
   UserContext m_lastModifiedBy;
+
+  ProjectType m_projectType{ProjectType::NOT_SET};
+
+  ProjectConfigDetails m_projectConfigDetails;
   bool m_projectArnHasBeenSet = false;
   bool m_projectNameHasBeenSet = false;
   bool m_projectIdHasBeenSet = false;
@@ -324,6 +366,8 @@ class Project {
   bool m_tagsHasBeenSet = false;
   bool m_lastModifiedTimeHasBeenSet = false;
   bool m_lastModifiedByHasBeenSet = false;
+  bool m_projectTypeHasBeenSet = false;
+  bool m_projectConfigDetailsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -23,6 +23,7 @@
 #include <aws/sagemaker/model/ListAssociationsPaginationTraits.h>
 #include <aws/sagemaker/model/ListAutoMLJobsPaginationTraits.h>
 #include <aws/sagemaker/model/ListCandidatesForAutoMLJobPaginationTraits.h>
+#include <aws/sagemaker/model/ListCandidatesPaginationTraits.h>
 #include <aws/sagemaker/model/ListCapacityReservationsPaginationTraits.h>
 #include <aws/sagemaker/model/ListClusterEventsPaginationTraits.h>
 #include <aws/sagemaker/model/ListClusterExtensionVersionsPaginationTraits.h>
@@ -61,6 +62,7 @@
 #include <aws/sagemaker/model/ListJobsPaginationTraits.h>
 #include <aws/sagemaker/model/ListLabelingJobsForWorkteamPaginationTraits.h>
 #include <aws/sagemaker/model/ListLabelingJobsPaginationTraits.h>
+#include <aws/sagemaker/model/ListLeaderboardsPaginationTraits.h>
 #include <aws/sagemaker/model/ListLineageGroupsPaginationTraits.h>
 #include <aws/sagemaker/model/ListMlflowAppsPaginationTraits.h>
 #include <aws/sagemaker/model/ListMlflowTrackingServersPaginationTraits.h>
@@ -70,6 +72,8 @@
 #include <aws/sagemaker/model/ListModelCardsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelExplainabilityJobDefinitionsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelMetadataPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelPackagesPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelQualityJobDefinitionsPaginationTraits.h>
@@ -287,6 +291,17 @@ class SageMakerPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAutoMLJobsRequest,
                                              Pagination::ListAutoMLJobsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                        request};
+  }
+
+  /**
+   * Create a paginator for ListCandidates operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCandidatesRequest, Pagination::ListCandidatesPaginationTraits<DerivedClient>>
+  ListCandidatesPaginator(const Model::ListCandidatesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCandidatesRequest,
+                                             Pagination::ListCandidatesPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                         request};
   }
 
@@ -751,6 +766,18 @@ class SageMakerPaginationBase {
   }
 
   /**
+   * Create a paginator for ListLeaderboards operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListLeaderboardsRequest,
+                                    Pagination::ListLeaderboardsPaginationTraits<DerivedClient>>
+  ListLeaderboardsPaginator(const Model::ListLeaderboardsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListLeaderboardsRequest,
+                                             Pagination::ListLeaderboardsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                          request};
+  }
+
+  /**
    * Create a paginator for ListLineageGroups operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListLineageGroupsRequest,
@@ -853,6 +880,30 @@ class SageMakerPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListModelMetadataRequest,
                                              Pagination::ListModelMetadataPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListModelMonitorConfigs operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListModelMonitorConfigsRequest,
+                                    Pagination::ListModelMonitorConfigsPaginationTraits<DerivedClient>>
+  ListModelMonitorConfigsPaginator(const Model::ListModelMonitorConfigsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListModelMonitorConfigsRequest,
+                                             Pagination::ListModelMonitorConfigsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListModelMonitorExecutions operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListModelMonitorExecutionsRequest,
+                                    Pagination::ListModelMonitorExecutionsPaginationTraits<DerivedClient>>
+  ListModelMonitorExecutionsPaginator(const Model::ListModelMonitorExecutionsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListModelMonitorExecutionsRequest,
+                                             Pagination::ListModelMonitorExecutionsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

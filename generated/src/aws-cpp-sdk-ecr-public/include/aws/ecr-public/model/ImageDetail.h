@@ -8,6 +8,8 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
+#include <aws/ecr-public/model/ImageStatus.h>
+#include <aws/ecr-public/model/RepositoryType.h>
 
 #include <utility>
 
@@ -22,8 +24,8 @@ namespace ECRPublic {
 namespace Model {
 
 /**
- * <p>An object that describes an image that's returned by a <a>DescribeImages</a>
- * operation.</p><p><h3>See Also:</h3>   <a
+ * <p>An object that describes an image that's returned by a
+ * <code>DescribeImages</code> operation.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/ImageDetail">AWS
  * API Reference</a></p>
  */
@@ -67,6 +69,22 @@ class ImageDetail {
   template <typename RepositoryNameT = Aws::String>
   ImageDetail& WithRepositoryName(RepositoryNameT&& value) {
     SetRepositoryName(std::forward<RepositoryNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The type of the repository.</p>
+   */
+  inline RepositoryType GetRepositoryType() const { return m_repositoryType; }
+  inline bool RepositoryTypeHasBeenSet() const { return m_repositoryTypeHasBeenSet; }
+  inline void SetRepositoryType(RepositoryType value) {
+    m_repositoryTypeHasBeenSet = true;
+    m_repositoryType = value;
+  }
+  inline ImageDetail& WithRepositoryType(RepositoryType value) {
+    SetRepositoryType(value);
     return *this;
   }
   ///@}
@@ -121,7 +139,7 @@ class ImageDetail {
    * before pushing them to a V2 Docker registry. The output of the <code>docker
    * images</code> command shows the uncompressed image size, so it might return a
    * larger image size than the image sizes that are returned by
-   * <a>DescribeImages</a>.</p>
+   * <code>DescribeImages</code>.</p>
    */
   inline long long GetImageSizeInBytes() const { return m_imageSizeInBytes; }
   inline bool ImageSizeInBytesHasBeenSet() const { return m_imageSizeInBytesHasBeenSet; }
@@ -189,10 +207,70 @@ class ImageDetail {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The digest of the manifest that this image refers to as its subject.</p>
+   */
+  inline const Aws::String& GetSubjectManifestDigest() const { return m_subjectManifestDigest; }
+  inline bool SubjectManifestDigestHasBeenSet() const { return m_subjectManifestDigestHasBeenSet; }
+  template <typename SubjectManifestDigestT = Aws::String>
+  void SetSubjectManifestDigest(SubjectManifestDigestT&& value) {
+    m_subjectManifestDigestHasBeenSet = true;
+    m_subjectManifestDigest = std::forward<SubjectManifestDigestT>(value);
+  }
+  template <typename SubjectManifestDigestT = Aws::String>
+  ImageDetail& WithSubjectManifestDigest(SubjectManifestDigestT&& value) {
+    SetSubjectManifestDigest(std::forward<SubjectManifestDigestT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The status of the image. Valid values:</p> <ul> <li> <p> <code>ACTIVE</code>:
+   * The image isn't scheduled for deletion.</p> </li> <li> <p>
+   * <code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers
+   * can still pull it until it's deleted.</p> </li> </ul>
+   */
+  inline ImageStatus GetImageStatus() const { return m_imageStatus; }
+  inline bool ImageStatusHasBeenSet() const { return m_imageStatusHasBeenSet; }
+  inline void SetImageStatus(ImageStatus value) {
+    m_imageStatusHasBeenSet = true;
+    m_imageStatus = value;
+  }
+  inline ImageDetail& WithImageStatus(ImageStatus value) {
+    SetImageStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The date and time that the deprecated image is scheduled for deletion. This
+   * is the time of the <code>SetImageStatus</code> request plus the deprecation
+   * period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR
+   * returns this value only when the image status is <code>DEPRECATED</code>.</p>
+   */
+  inline const Aws::Utils::DateTime& GetScheduledDeletionAt() const { return m_scheduledDeletionAt; }
+  inline bool ScheduledDeletionAtHasBeenSet() const { return m_scheduledDeletionAtHasBeenSet; }
+  template <typename ScheduledDeletionAtT = Aws::Utils::DateTime>
+  void SetScheduledDeletionAt(ScheduledDeletionAtT&& value) {
+    m_scheduledDeletionAtHasBeenSet = true;
+    m_scheduledDeletionAt = std::forward<ScheduledDeletionAtT>(value);
+  }
+  template <typename ScheduledDeletionAtT = Aws::Utils::DateTime>
+  ImageDetail& WithScheduledDeletionAt(ScheduledDeletionAtT&& value) {
+    SetScheduledDeletionAt(std::forward<ScheduledDeletionAtT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_registryId;
 
   Aws::String m_repositoryName;
+
+  RepositoryType m_repositoryType{RepositoryType::NOT_SET};
 
   Aws::String m_imageDigest;
 
@@ -205,14 +283,24 @@ class ImageDetail {
   Aws::String m_imageManifestMediaType;
 
   Aws::String m_artifactMediaType;
+
+  Aws::String m_subjectManifestDigest;
+
+  ImageStatus m_imageStatus{ImageStatus::NOT_SET};
+
+  Aws::Utils::DateTime m_scheduledDeletionAt{};
   bool m_registryIdHasBeenSet = false;
   bool m_repositoryNameHasBeenSet = false;
+  bool m_repositoryTypeHasBeenSet = false;
   bool m_imageDigestHasBeenSet = false;
   bool m_imageTagsHasBeenSet = false;
   bool m_imageSizeInBytesHasBeenSet = false;
   bool m_imagePushedAtHasBeenSet = false;
   bool m_imageManifestMediaTypeHasBeenSet = false;
   bool m_artifactMediaTypeHasBeenSet = false;
+  bool m_subjectManifestDigestHasBeenSet = false;
+  bool m_imageStatusHasBeenSet = false;
+  bool m_scheduledDeletionAtHasBeenSet = false;
 };
 
 }  // namespace Model

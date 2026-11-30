@@ -30,6 +30,14 @@ VoiceCallEntryPointParameters& VoiceCallEntryPointParameters::operator=(JsonView
     m_flowId = jsonValue.GetString("FlowId");
     m_flowIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("TranscriptionLanguageCodes")) {
+    Aws::Utils::Array<JsonView> transcriptionLanguageCodesJsonList = jsonValue.GetArray("TranscriptionLanguageCodes");
+    for (unsigned transcriptionLanguageCodesIndex = 0; transcriptionLanguageCodesIndex < transcriptionLanguageCodesJsonList.GetLength();
+         ++transcriptionLanguageCodesIndex) {
+      m_transcriptionLanguageCodes.push_back(transcriptionLanguageCodesJsonList[transcriptionLanguageCodesIndex].AsString());
+    }
+    m_transcriptionLanguageCodesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +54,16 @@ JsonValue VoiceCallEntryPointParameters::Jsonize() const {
 
   if (m_flowIdHasBeenSet) {
     payload.WithString("FlowId", m_flowId);
+  }
+
+  if (m_transcriptionLanguageCodesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> transcriptionLanguageCodesJsonList(m_transcriptionLanguageCodes.size());
+    for (unsigned transcriptionLanguageCodesIndex = 0; transcriptionLanguageCodesIndex < transcriptionLanguageCodesJsonList.GetLength();
+         ++transcriptionLanguageCodesIndex) {
+      transcriptionLanguageCodesJsonList[transcriptionLanguageCodesIndex].AsString(
+          m_transcriptionLanguageCodes[transcriptionLanguageCodesIndex]);
+    }
+    payload.WithArray("TranscriptionLanguageCodes", std::move(transcriptionLanguageCodesJsonList));
   }
 
   return payload;

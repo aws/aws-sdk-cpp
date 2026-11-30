@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
+#include <aws/core/utils/HashingUtils.h>
 #include <aws/core/utils/json/JsonSerializer.h>
 #include <aws/ecr-public/model/PutRegistryCatalogDataRequest.h>
 
@@ -17,6 +18,14 @@ Aws::String PutRegistryCatalogDataRequest::SerializePayload() const {
 
   if (m_displayNameHasBeenSet) {
     payload.WithString("displayName", m_displayName);
+  }
+
+  if (m_descriptionHasBeenSet) {
+    payload.WithString("description", m_description);
+  }
+
+  if (m_logoImageBlobHasBeenSet) {
+    payload.WithString("logoImageBlob", HashingUtils::Base64Encode(m_logoImageBlob));
   }
 
   return payload.View().WriteReadable();

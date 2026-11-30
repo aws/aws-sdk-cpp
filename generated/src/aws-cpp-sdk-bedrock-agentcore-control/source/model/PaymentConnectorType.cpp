@@ -17,6 +17,9 @@ namespace PaymentConnectorTypeMapper {
 
 static const int CoinbaseCDP_HASH = HashingUtils::HashString("CoinbaseCDP");
 static const int StripePrivy_HASH = HashingUtils::HashString("StripePrivy");
+static const int Stripe_HASH = HashingUtils::HashString("Stripe");
+static const int PayPal_HASH = HashingUtils::HashString("PayPal");
+static const int AmazonPay_HASH = HashingUtils::HashString("AmazonPay");
 static const int AwsBilling_HASH = HashingUtils::HashString("AwsBilling");
 
 PaymentConnectorType GetPaymentConnectorTypeForName(const Aws::String& name) {
@@ -25,6 +28,12 @@ PaymentConnectorType GetPaymentConnectorTypeForName(const Aws::String& name) {
     return PaymentConnectorType::CoinbaseCDP;
   } else if (hashCode == StripePrivy_HASH) {
     return PaymentConnectorType::StripePrivy;
+  } else if (hashCode == Stripe_HASH) {
+    return PaymentConnectorType::Stripe;
+  } else if (hashCode == PayPal_HASH) {
+    return PaymentConnectorType::PayPal;
+  } else if (hashCode == AmazonPay_HASH) {
+    return PaymentConnectorType::AmazonPay;
   } else if (hashCode == AwsBilling_HASH) {
     return PaymentConnectorType::AwsBilling;
   }
@@ -45,6 +54,12 @@ Aws::String GetNameForPaymentConnectorType(PaymentConnectorType enumValue) {
       return "CoinbaseCDP";
     case PaymentConnectorType::StripePrivy:
       return "StripePrivy";
+    case PaymentConnectorType::Stripe:
+      return "Stripe";
+    case PaymentConnectorType::PayPal:
+      return "PayPal";
+    case PaymentConnectorType::AmazonPay:
+      return "AmazonPay";
     case PaymentConnectorType::AwsBilling:
       return "AwsBilling";
     default:

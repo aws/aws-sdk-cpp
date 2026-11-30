@@ -1916,7 +1916,13 @@ class AWS_CLOUDFORMATION_API CloudFormationClient : public Aws::Client::AWSXMLCl
    * specific Hook.</p> </li> <li> <p> <code>TypeArn</code> and <code>Status</code>:
    * Returns summaries for a specific Hook filtered by status.</p> </li> <li> <p>
    * <code>TargetId</code> and <code>TargetType</code>: Returns summaries for a
-   * specific Hook invocation target.</p> </li> </ul><p><h3>See Also:</h3>   <a
+   * specific Hook invocation target.</p> </li> <li> <p> <code>HookCategory</code>
+   * only: Returns summaries for the specified category.</p> </li> <li> <p>
+   * <code>HookCategory</code>, <code>TargetId</code>, and <code>TargetType</code>
+   * set to <code>CHANGE_SET</code>: Returns summaries for the specified category and
+   * change set.</p> </li> </ul> <p>A response can contain no results and a
+   * <code>NextToken</code>. Continue calling with <code>NextToken</code> until no
+   * token is returned.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/ListHookResults">AWS
    * API Reference</a></p>
    */

@@ -22,6 +22,7 @@
 #include <aws/sagemaker/model/ListAssociationsPaginationTraits.h>
 #include <aws/sagemaker/model/ListAutoMLJobsPaginationTraits.h>
 #include <aws/sagemaker/model/ListCandidatesForAutoMLJobPaginationTraits.h>
+#include <aws/sagemaker/model/ListCandidatesPaginationTraits.h>
 #include <aws/sagemaker/model/ListCapacityReservationsPaginationTraits.h>
 #include <aws/sagemaker/model/ListClusterEventsPaginationTraits.h>
 #include <aws/sagemaker/model/ListClusterExtensionVersionsPaginationTraits.h>
@@ -60,6 +61,7 @@
 #include <aws/sagemaker/model/ListJobsPaginationTraits.h>
 #include <aws/sagemaker/model/ListLabelingJobsForWorkteamPaginationTraits.h>
 #include <aws/sagemaker/model/ListLabelingJobsPaginationTraits.h>
+#include <aws/sagemaker/model/ListLeaderboardsPaginationTraits.h>
 #include <aws/sagemaker/model/ListLineageGroupsPaginationTraits.h>
 #include <aws/sagemaker/model/ListMlflowAppsPaginationTraits.h>
 #include <aws/sagemaker/model/ListMlflowTrackingServersPaginationTraits.h>
@@ -69,6 +71,8 @@
 #include <aws/sagemaker/model/ListModelCardsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelExplainabilityJobDefinitionsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelMetadataPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsPaginationTraits.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelPackagesPaginationTraits.h>
 #include <aws/sagemaker/model/ListModelQualityJobDefinitionsPaginationTraits.h>
@@ -147,6 +151,8 @@ using ListAssociationsPaginator = Aws::Utils::Pagination::Paginator<SageMakerCli
                                                                     Pagination::ListAssociationsPaginationTraits<SageMakerClient>>;
 using ListAutoMLJobsPaginator = Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListAutoMLJobsRequest,
                                                                   Pagination::ListAutoMLJobsPaginationTraits<SageMakerClient>>;
+using ListCandidatesPaginator = Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListCandidatesRequest,
+                                                                  Pagination::ListCandidatesPaginationTraits<SageMakerClient>>;
 using ListCandidatesForAutoMLJobPaginator =
     Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListCandidatesForAutoMLJobRequest,
                                       Pagination::ListCandidatesForAutoMLJobPaginationTraits<SageMakerClient>>;
@@ -243,6 +249,8 @@ using ListLabelingJobsPaginator = Aws::Utils::Pagination::Paginator<SageMakerCli
 using ListLabelingJobsForWorkteamPaginator =
     Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListLabelingJobsForWorkteamRequest,
                                       Pagination::ListLabelingJobsForWorkteamPaginationTraits<SageMakerClient>>;
+using ListLeaderboardsPaginator = Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListLeaderboardsRequest,
+                                                                    Pagination::ListLeaderboardsPaginationTraits<SageMakerClient>>;
 using ListLineageGroupsPaginator = Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListLineageGroupsRequest,
                                                                      Pagination::ListLineageGroupsPaginationTraits<SageMakerClient>>;
 using ListMlflowAppsPaginator = Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListMlflowAppsRequest,
@@ -266,6 +274,12 @@ using ListModelExplainabilityJobDefinitionsPaginator =
                                       Pagination::ListModelExplainabilityJobDefinitionsPaginationTraits<SageMakerClient>>;
 using ListModelMetadataPaginator = Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListModelMetadataRequest,
                                                                      Pagination::ListModelMetadataPaginationTraits<SageMakerClient>>;
+using ListModelMonitorConfigsPaginator =
+    Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListModelMonitorConfigsRequest,
+                                      Pagination::ListModelMonitorConfigsPaginationTraits<SageMakerClient>>;
+using ListModelMonitorExecutionsPaginator =
+    Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListModelMonitorExecutionsRequest,
+                                      Pagination::ListModelMonitorExecutionsPaginationTraits<SageMakerClient>>;
 using ListModelPackageGroupsPaginator =
     Aws::Utils::Pagination::Paginator<SageMakerClient, Model::ListModelPackageGroupsRequest,
                                       Pagination::ListModelPackageGroupsPaginationTraits<SageMakerClient>>;

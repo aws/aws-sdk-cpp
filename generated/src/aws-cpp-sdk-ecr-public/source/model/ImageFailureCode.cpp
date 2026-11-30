@@ -22,6 +22,7 @@ static const int ImageNotFound_HASH = HashingUtils::HashString("ImageNotFound");
 static const int MissingDigestAndTag_HASH = HashingUtils::HashString("MissingDigestAndTag");
 static const int ImageReferencedByManifestList_HASH = HashingUtils::HashString("ImageReferencedByManifestList");
 static const int KmsError_HASH = HashingUtils::HashString("KmsError");
+static const int ImageNotEligibleForDeletion_HASH = HashingUtils::HashString("ImageNotEligibleForDeletion");
 
 ImageFailureCode GetImageFailureCodeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -39,6 +40,8 @@ ImageFailureCode GetImageFailureCodeForName(const Aws::String& name) {
     return ImageFailureCode::ImageReferencedByManifestList;
   } else if (hashCode == KmsError_HASH) {
     return ImageFailureCode::KmsError;
+  } else if (hashCode == ImageNotEligibleForDeletion_HASH) {
+    return ImageFailureCode::ImageNotEligibleForDeletion;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -67,6 +70,8 @@ Aws::String GetNameForImageFailureCode(ImageFailureCode enumValue) {
       return "ImageReferencedByManifestList";
     case ImageFailureCode::KmsError:
       return "KmsError";
+    case ImageFailureCode::ImageNotEligibleForDeletion:
+      return "ImageNotEligibleForDeletion";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -42,6 +42,10 @@ TestCase& TestCase::operator=(JsonView jsonValue) {
     m_initializationData = jsonValue.GetString("InitializationData");
     m_initializationDataHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("SyntheticCustomerConfiguration")) {
+    m_syntheticCustomerConfiguration = jsonValue.GetObject("SyntheticCustomerConfiguration");
+    m_syntheticCustomerConfigurationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("Description")) {
     m_description = jsonValue.GetString("Description");
     m_descriptionHasBeenSet = true;
@@ -97,6 +101,10 @@ JsonValue TestCase::Jsonize() const {
 
   if (m_initializationDataHasBeenSet) {
     payload.WithString("InitializationData", m_initializationData);
+  }
+
+  if (m_syntheticCustomerConfigurationHasBeenSet) {
+    payload.WithObject("SyntheticCustomerConfiguration", m_syntheticCustomerConfiguration.Jsonize());
   }
 
   if (m_descriptionHasBeenSet) {

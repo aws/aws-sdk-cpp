@@ -90,6 +90,10 @@ DescribeEndpointResult& DescribeEndpointResult::operator=(const Aws::AmazonWebSe
     m_metricsConfig = jsonValue.GetObject("MetricsConfig");
     m_metricsConfigHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("TracingConfig")) {
+    m_tracingConfig = jsonValue.GetObject("TracingConfig");
+    m_tracingConfigHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("CrossRegionTrafficConfig")) {
     m_crossRegionTrafficConfig = jsonValue.GetObject("CrossRegionTrafficConfig");
     m_crossRegionTrafficConfigHasBeenSet = true;

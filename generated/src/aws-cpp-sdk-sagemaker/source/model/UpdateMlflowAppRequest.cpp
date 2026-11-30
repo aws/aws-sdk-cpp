@@ -48,6 +48,10 @@ Aws::String UpdateMlflowAppRequest::SerializePayload() const {
     payload.WithString("AccountDefaultStatus", AccountDefaultStatusMapper::GetNameForAccountDefaultStatus(m_accountDefaultStatus));
   }
 
+  if (m_accessControlConfigurationHasBeenSet) {
+    payload.WithObject("AccessControlConfiguration", m_accessControlConfiguration.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }
 

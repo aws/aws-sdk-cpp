@@ -9,6 +9,7 @@
 #include <aws/ecr-public/ECRPublicRequest.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
 #include <aws/ecr-public/model/ImageIdentifier.h>
+#include <aws/ecr-public/model/RepositoryType.h>
 
 #include <utility>
 
@@ -66,6 +67,25 @@ class DescribeImagesRequest : public ECRPublicRequest {
   template <typename RepositoryNameT = Aws::String>
   DescribeImagesRequest& WithRepositoryName(RepositoryNameT&& value) {
     SetRepositoryName(std::forward<RepositoryNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The type of the repository. If you don't specify a type, Amazon ECR uses
+   * <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free
+   * repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that
+   * holds paid content.</p> </li> </ul>
+   */
+  inline RepositoryType GetRepositoryType() const { return m_repositoryType; }
+  inline bool RepositoryTypeHasBeenSet() const { return m_repositoryTypeHasBeenSet; }
+  inline void SetRepositoryType(RepositoryType value) {
+    m_repositoryTypeHasBeenSet = true;
+    m_repositoryType = value;
+  }
+  inline DescribeImagesRequest& WithRepositoryType(RepositoryType value) {
+    SetRepositoryType(value);
     return *this;
   }
   ///@}
@@ -146,6 +166,8 @@ class DescribeImagesRequest : public ECRPublicRequest {
 
   Aws::String m_repositoryName;
 
+  RepositoryType m_repositoryType{RepositoryType::NOT_SET};
+
   Aws::Vector<ImageIdentifier> m_imageIds;
 
   Aws::String m_nextToken;
@@ -153,6 +175,7 @@ class DescribeImagesRequest : public ECRPublicRequest {
   int m_maxResults{0};
   bool m_registryIdHasBeenSet = false;
   bool m_repositoryNameHasBeenSet = false;
+  bool m_repositoryTypeHasBeenSet = false;
   bool m_imageIdsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
   bool m_maxResultsHasBeenSet = false;

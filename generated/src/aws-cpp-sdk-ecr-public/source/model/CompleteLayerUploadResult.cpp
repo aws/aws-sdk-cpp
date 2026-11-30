@@ -30,6 +30,10 @@ CompleteLayerUploadResult& CompleteLayerUploadResult::operator=(const Aws::Amazo
     m_repositoryName = jsonValue.GetString("repositoryName");
     m_repositoryNameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("repositoryType")) {
+    m_repositoryType = RepositoryTypeMapper::GetRepositoryTypeForName(jsonValue.GetString("repositoryType"));
+    m_repositoryTypeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("uploadId")) {
     m_uploadId = jsonValue.GetString("uploadId");
     m_uploadIdHasBeenSet = true;

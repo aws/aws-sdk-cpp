@@ -59,9 +59,11 @@ class CreatePullThroughCacheRuleRequest : public ECRRequest {
    * upstream registry.</p> <ul> <li> <p>Amazon ECR (<code>ecr</code>) –
    * <code>&lt;accountId&gt;.dkr.ecr.&lt;region&gt;.amazonaws.com</code> </p> </li>
    * <li> <p>Amazon ECR Public (<code>ecr-public</code>) –
-   * <code>public.ecr.aws</code> </p> </li> <li> <p>Docker Hub
-   * (<code>docker-hub</code>) – <code>registry-1.docker.io</code> </p> </li> <li>
-   * <p>GitHub Container Registry (<code>github-container-registry</code>) –
+   * <code>public.ecr.aws</code> </p> </li> <li> <p>Amazon ECR Public Premium
+   * (<code>ecr-public-premium</code>) – <code>ecr-premium.aws.com</code>, the
+   * registry endpoint for Amazon ECR Public Premium images</p> </li> <li> <p>Docker
+   * Hub (<code>docker-hub</code>) – <code>registry-1.docker.io</code> </p> </li>
+   * <li> <p>GitHub Container Registry (<code>github-container-registry</code>) –
    * <code>ghcr.io</code> </p> </li> <li> <p>GitLab Container Registry
    * (<code>gitlab-container-registry</code>) – <code>registry.gitlab.com</code> </p>
    * </li> <li> <p>Kubernetes (<code>k8s</code>) – <code>registry.k8s.io</code> </p>
@@ -123,7 +125,8 @@ class CreatePullThroughCacheRuleRequest : public ECRRequest {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
-   * secret that identifies the credentials to authenticate to the upstream
+   * secret that identifies the credentials to authenticate to the upstream registry.
+   * You can't use this parameter with the Amazon ECR Public Premium upstream
    * registry.</p>
    */
   inline const Aws::String& GetCredentialArn() const { return m_credentialArn; }
@@ -142,9 +145,11 @@ class CreatePullThroughCacheRuleRequest : public ECRRequest {
 
   ///@{
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to
-   * authenticate to the ECR upstream registry. This role must be in the same account
-   * as the registry that you are configuring.</p>
+   * <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to
+   * authenticate to the upstream registry. This role must be in the same account as
+   * the registry that you are configuring.</p> <p>For an Amazon ECR Public Premium
+   * upstream registry, specify this role together with <code>upstreamRoleArn</code>.
+   * If you specify neither role, Amazon ECR uses its service-linked role.</p>
    */
   inline const Aws::String& GetCustomRoleArn() const { return m_customRoleArn; }
   inline bool CustomRoleArnHasBeenSet() const { return m_customRoleArnHasBeenSet; }
@@ -156,6 +161,28 @@ class CreatePullThroughCacheRuleRequest : public ECRRequest {
   template <typename CustomRoleArnT = Aws::String>
   CreatePullThroughCacheRuleRequest& WithCustomRoleArn(CustomRoleArnT&& value) {
     SetCustomRoleArn(std::forward<CustomRoleArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code>
+   * partition that Amazon ECR assumes through <code>customRoleArn</code> to
+   * authenticate to the Amazon ECR Public Premium upstream registry. You can use
+   * this parameter only for the Amazon ECR Public Premium upstream registry, and it
+   * requires <code>customRoleArn</code>.</p>
+   */
+  inline const Aws::String& GetUpstreamRoleArn() const { return m_upstreamRoleArn; }
+  inline bool UpstreamRoleArnHasBeenSet() const { return m_upstreamRoleArnHasBeenSet; }
+  template <typename UpstreamRoleArnT = Aws::String>
+  void SetUpstreamRoleArn(UpstreamRoleArnT&& value) {
+    m_upstreamRoleArnHasBeenSet = true;
+    m_upstreamRoleArn = std::forward<UpstreamRoleArnT>(value);
+  }
+  template <typename UpstreamRoleArnT = Aws::String>
+  CreatePullThroughCacheRuleRequest& WithUpstreamRoleArn(UpstreamRoleArnT&& value) {
+    SetUpstreamRoleArn(std::forward<UpstreamRoleArnT>(value));
     return *this;
   }
   ///@}
@@ -192,6 +219,8 @@ class CreatePullThroughCacheRuleRequest : public ECRRequest {
 
   Aws::String m_customRoleArn;
 
+  Aws::String m_upstreamRoleArn;
+
   Aws::String m_upstreamRepositoryPrefix;
   bool m_ecrRepositoryPrefixHasBeenSet = false;
   bool m_upstreamRegistryUrlHasBeenSet = false;
@@ -199,6 +228,7 @@ class CreatePullThroughCacheRuleRequest : public ECRRequest {
   bool m_upstreamRegistryHasBeenSet = false;
   bool m_credentialArnHasBeenSet = false;
   bool m_customRoleArnHasBeenSet = false;
+  bool m_upstreamRoleArnHasBeenSet = false;
   bool m_upstreamRepositoryPrefixHasBeenSet = false;
 };
 

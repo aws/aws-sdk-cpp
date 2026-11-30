@@ -15,6 +15,7 @@
 #include <aws/sagemaker/model/ExplainerConfig.h>
 #include <aws/sagemaker/model/MetricsConfig.h>
 #include <aws/sagemaker/model/ProductionVariant.h>
+#include <aws/sagemaker/model/TracingConfig.h>
 #include <aws/sagemaker/model/VpcConfig.h>
 
 #include <utility>
@@ -274,6 +275,23 @@ class DescribeEndpointConfigResult {
 
   ///@{
   /**
+   * <p>The tracing configuration, if the endpoint configuration sets one.</p>
+   */
+  inline const TracingConfig& GetTracingConfig() const { return m_tracingConfig; }
+  template <typename TracingConfigT = TracingConfig>
+  void SetTracingConfig(TracingConfigT&& value) {
+    m_tracingConfigHasBeenSet = true;
+    m_tracingConfig = std::forward<TracingConfigT>(value);
+  }
+  template <typename TracingConfigT = TracingConfig>
+  DescribeEndpointConfigResult& WithTracingConfig(TracingConfigT&& value) {
+    SetTracingConfig(std::forward<TracingConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The cross-Region traffic cap, if the endpoint configuration sets one.</p>
    */
   inline const CrossRegionTrafficConfig& GetCrossRegionTrafficConfig() const { return m_crossRegionTrafficConfig; }
@@ -332,6 +350,8 @@ class DescribeEndpointConfigResult {
 
   MetricsConfig m_metricsConfig;
 
+  TracingConfig m_tracingConfig;
+
   CrossRegionTrafficConfig m_crossRegionTrafficConfig;
 
   Aws::String m_requestId;
@@ -349,6 +369,7 @@ class DescribeEndpointConfigResult {
   bool m_vpcConfigHasBeenSet = false;
   bool m_enableNetworkIsolationHasBeenSet = false;
   bool m_metricsConfigHasBeenSet = false;
+  bool m_tracingConfigHasBeenSet = false;
   bool m_crossRegionTrafficConfigHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

@@ -28,6 +28,10 @@ Aws::String UpdateTestCaseRequest::SerializePayload() const {
     payload.WithString("InitializationData", m_initializationData);
   }
 
+  if (m_syntheticCustomerConfigurationHasBeenSet) {
+    payload.WithObject("SyntheticCustomerConfiguration", m_syntheticCustomerConfiguration.Jsonize());
+  }
+
   if (m_nameHasBeenSet) {
     payload.WithString("Name", m_name);
   }

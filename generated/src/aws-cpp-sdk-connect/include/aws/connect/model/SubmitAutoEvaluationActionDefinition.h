@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
+#include <aws/connect/model/AutoEvaluationParticipantSelection.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
@@ -49,9 +50,33 @@ class SubmitAutoEvaluationActionDefinition {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The automated participants in the contact to evaluate. Amazon Connect submits
+   * one evaluation for each selected participant. This field is required when
+   * <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is
+   * not supported for any other event source.</p>
+   */
+  inline const AutoEvaluationParticipantSelection& GetParticipantSelection() const { return m_participantSelection; }
+  inline bool ParticipantSelectionHasBeenSet() const { return m_participantSelectionHasBeenSet; }
+  template <typename ParticipantSelectionT = AutoEvaluationParticipantSelection>
+  void SetParticipantSelection(ParticipantSelectionT&& value) {
+    m_participantSelectionHasBeenSet = true;
+    m_participantSelection = std::forward<ParticipantSelectionT>(value);
+  }
+  template <typename ParticipantSelectionT = AutoEvaluationParticipantSelection>
+  SubmitAutoEvaluationActionDefinition& WithParticipantSelection(ParticipantSelectionT&& value) {
+    SetParticipantSelection(std::forward<ParticipantSelectionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_evaluationFormId;
+
+  AutoEvaluationParticipantSelection m_participantSelection;
   bool m_evaluationFormIdHasBeenSet = false;
+  bool m_participantSelectionHasBeenSet = false;
 };
 
 }  // namespace Model

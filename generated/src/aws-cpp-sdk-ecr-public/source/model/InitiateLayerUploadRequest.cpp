@@ -23,6 +23,10 @@ Aws::String InitiateLayerUploadRequest::SerializePayload() const {
     payload.WithString("repositoryName", m_repositoryName);
   }
 
+  if (m_repositoryTypeHasBeenSet) {
+    payload.WithString("repositoryType", RepositoryTypeMapper::GetNameForRepositoryType(m_repositoryType));
+  }
+
   return payload.View().WriteReadable();
 }
 

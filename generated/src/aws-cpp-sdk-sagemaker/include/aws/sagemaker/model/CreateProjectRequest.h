@@ -9,6 +9,7 @@
 #include <aws/sagemaker/SageMakerRequest.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/CreateTemplateProvider.h>
+#include <aws/sagemaker/model/ProjectConfig.h>
 #include <aws/sagemaker/model/ServiceCatalogProvisioningDetails.h>
 #include <aws/sagemaker/model/Tag.h>
 
@@ -147,6 +148,27 @@ class CreateProjectRequest : public SageMakerRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The configuration for a <code>STANDARD</code> project. Specify this to create
+   * a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code>
+   * together with <code>ServiceCatalogProvisioningDetails</code> or
+   * <code>TemplateProviders</code>.</p>
+   */
+  inline const ProjectConfig& GetProjectConfig() const { return m_projectConfig; }
+  inline bool ProjectConfigHasBeenSet() const { return m_projectConfigHasBeenSet; }
+  template <typename ProjectConfigT = ProjectConfig>
+  void SetProjectConfig(ProjectConfigT&& value) {
+    m_projectConfigHasBeenSet = true;
+    m_projectConfig = std::forward<ProjectConfigT>(value);
+  }
+  template <typename ProjectConfigT = ProjectConfig>
+  CreateProjectRequest& WithProjectConfig(ProjectConfigT&& value) {
+    SetProjectConfig(std::forward<ProjectConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_projectName;
 
@@ -157,11 +179,14 @@ class CreateProjectRequest : public SageMakerRequest {
   Aws::Vector<Tag> m_tags;
 
   Aws::Vector<CreateTemplateProvider> m_templateProviders;
+
+  ProjectConfig m_projectConfig;
   bool m_projectNameHasBeenSet = false;
   bool m_projectDescriptionHasBeenSet = false;
   bool m_serviceCatalogProvisioningDetailsHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_templateProvidersHasBeenSet = false;
+  bool m_projectConfigHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -31,6 +31,10 @@ Aws::String UpdatePullThroughCacheRuleRequest::SerializePayload() const {
     payload.WithString("customRoleArn", m_customRoleArn);
   }
 
+  if (m_upstreamRoleArnHasBeenSet) {
+    payload.WithString("upstreamRoleArn", m_upstreamRoleArn);
+  }
+
   return payload.View().WriteReadable();
 }
 

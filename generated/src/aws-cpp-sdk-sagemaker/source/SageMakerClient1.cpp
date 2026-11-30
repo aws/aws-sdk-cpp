@@ -20,6 +20,10 @@
 #include <aws/sagemaker/SageMakerClient.h>
 #include <aws/sagemaker/SageMakerEndpointProvider.h>
 #include <aws/sagemaker/SageMakerErrorMarshaller.h>
+#include <aws/sagemaker/model/DeleteClusterExtensionRequest.h>
+#include <aws/sagemaker/model/DeleteClusterRequest.h>
+#include <aws/sagemaker/model/DeleteClusterSchedulerConfigRequest.h>
+#include <aws/sagemaker/model/DeleteCodeRepositoryRequest.h>
 #include <aws/sagemaker/model/DeleteCompilationJobRequest.h>
 #include <aws/sagemaker/model/DeleteComputeQuotaRequest.h>
 #include <aws/sagemaker/model/DeleteContextRequest.h>
@@ -46,11 +50,13 @@
 #include <aws/sagemaker/model/DeleteInferenceExperimentRequest.h>
 #include <aws/sagemaker/model/DeleteInferenceRouterRequest.h>
 #include <aws/sagemaker/model/DeleteJobRequest.h>
+#include <aws/sagemaker/model/DeleteLeaderboardRequest.h>
 #include <aws/sagemaker/model/DeleteMlflowAppRequest.h>
 #include <aws/sagemaker/model/DeleteMlflowTrackingServerRequest.h>
 #include <aws/sagemaker/model/DeleteModelBiasJobDefinitionRequest.h>
 #include <aws/sagemaker/model/DeleteModelCardRequest.h>
 #include <aws/sagemaker/model/DeleteModelExplainabilityJobDefinitionRequest.h>
+#include <aws/sagemaker/model/DeleteModelMonitorConfigRequest.h>
 #include <aws/sagemaker/model/DeleteModelPackageGroupPolicyRequest.h>
 #include <aws/sagemaker/model/DeleteModelPackageGroupRequest.h>
 #include <aws/sagemaker/model/DeleteModelPackageRequest.h>
@@ -114,12 +120,6 @@
 #include <aws/sagemaker/model/DescribeHumanTaskUiRequest.h>
 #include <aws/sagemaker/model/DescribeHyperParameterTuningJobRequest.h>
 #include <aws/sagemaker/model/DescribeImageRequest.h>
-#include <aws/sagemaker/model/DescribeImageVersionRequest.h>
-#include <aws/sagemaker/model/DescribeInferenceComponentRequest.h>
-#include <aws/sagemaker/model/DescribeInferenceExperimentRequest.h>
-#include <aws/sagemaker/model/DescribeInferenceRecommendationsJobRequest.h>
-#include <aws/sagemaker/model/DescribeInferenceRouterRequest.h>
-#include <aws/sagemaker/model/DescribeJobRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -131,6 +131,30 @@ using namespace Aws::Http;
 using namespace Aws::Utils::Json;
 using namespace smithy::components::tracing;
 using ResolveEndpointOutcome = Aws::Endpoint::ResolveEndpointOutcome;
+
+DeleteClusterOutcome SageMakerClient::DeleteCluster(const DeleteClusterRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteClusterOutcome(result.GetResultWithOwnership()) : DeleteClusterOutcome(std::move(result.GetError()));
+}
+
+DeleteClusterExtensionOutcome SageMakerClient::DeleteClusterExtension(const DeleteClusterExtensionRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteClusterExtensionOutcome(result.GetResultWithOwnership())
+                            : DeleteClusterExtensionOutcome(std::move(result.GetError()));
+}
+
+DeleteClusterSchedulerConfigOutcome SageMakerClient::DeleteClusterSchedulerConfig(
+    const DeleteClusterSchedulerConfigRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteClusterSchedulerConfigOutcome(result.GetResultWithOwnership())
+                            : DeleteClusterSchedulerConfigOutcome(std::move(result.GetError()));
+}
+
+DeleteCodeRepositoryOutcome SageMakerClient::DeleteCodeRepository(const DeleteCodeRepositoryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteCodeRepositoryOutcome(result.GetResultWithOwnership())
+                            : DeleteCodeRepositoryOutcome(std::move(result.GetError()));
+}
 
 DeleteCompilationJobOutcome SageMakerClient::DeleteCompilationJob(const DeleteCompilationJobRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -285,6 +309,12 @@ DeleteJobOutcome SageMakerClient::DeleteJob(const DeleteJobRequest& request) con
   return result.IsSuccess() ? DeleteJobOutcome(result.GetResultWithOwnership()) : DeleteJobOutcome(std::move(result.GetError()));
 }
 
+DeleteLeaderboardOutcome SageMakerClient::DeleteLeaderboard(const DeleteLeaderboardRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteLeaderboardOutcome(result.GetResultWithOwnership())
+                            : DeleteLeaderboardOutcome(std::move(result.GetError()));
+}
+
 DeleteMlflowAppOutcome SageMakerClient::DeleteMlflowApp(const DeleteMlflowAppRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteMlflowAppOutcome(result.GetResultWithOwnership())
@@ -320,6 +350,12 @@ DeleteModelExplainabilityJobDefinitionOutcome SageMakerClient::DeleteModelExplai
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteModelExplainabilityJobDefinitionOutcome(result.GetResultWithOwnership())
                             : DeleteModelExplainabilityJobDefinitionOutcome(std::move(result.GetError()));
+}
+
+DeleteModelMonitorConfigOutcome SageMakerClient::DeleteModelMonitorConfig(const DeleteModelMonitorConfigRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteModelMonitorConfigOutcome(result.GetResultWithOwnership())
+                            : DeleteModelMonitorConfigOutcome(std::move(result.GetError()));
 }
 
 DeleteModelPackageOutcome SageMakerClient::DeleteModelPackage(const DeleteModelPackageRequest& request) const {
@@ -687,40 +723,4 @@ DescribeHyperParameterTuningJobOutcome SageMakerClient::DescribeHyperParameterTu
 DescribeImageOutcome SageMakerClient::DescribeImage(const DescribeImageRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeImageOutcome(result.GetResultWithOwnership()) : DescribeImageOutcome(std::move(result.GetError()));
-}
-
-DescribeImageVersionOutcome SageMakerClient::DescribeImageVersion(const DescribeImageVersionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeImageVersionOutcome(result.GetResultWithOwnership())
-                            : DescribeImageVersionOutcome(std::move(result.GetError()));
-}
-
-DescribeInferenceComponentOutcome SageMakerClient::DescribeInferenceComponent(const DescribeInferenceComponentRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeInferenceComponentOutcome(result.GetResultWithOwnership())
-                            : DescribeInferenceComponentOutcome(std::move(result.GetError()));
-}
-
-DescribeInferenceExperimentOutcome SageMakerClient::DescribeInferenceExperiment(const DescribeInferenceExperimentRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeInferenceExperimentOutcome(result.GetResultWithOwnership())
-                            : DescribeInferenceExperimentOutcome(std::move(result.GetError()));
-}
-
-DescribeInferenceRecommendationsJobOutcome SageMakerClient::DescribeInferenceRecommendationsJob(
-    const DescribeInferenceRecommendationsJobRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeInferenceRecommendationsJobOutcome(result.GetResultWithOwnership())
-                            : DescribeInferenceRecommendationsJobOutcome(std::move(result.GetError()));
-}
-
-DescribeInferenceRouterOutcome SageMakerClient::DescribeInferenceRouter(const DescribeInferenceRouterRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeInferenceRouterOutcome(result.GetResultWithOwnership())
-                            : DescribeInferenceRouterOutcome(std::move(result.GetError()));
-}
-
-DescribeJobOutcome SageMakerClient::DescribeJob(const DescribeJobRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeJobOutcome(result.GetResultWithOwnership()) : DescribeJobOutcome(std::move(result.GetError()));
 }

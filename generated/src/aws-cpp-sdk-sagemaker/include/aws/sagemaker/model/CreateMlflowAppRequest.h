@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMakerRequest.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
+#include <aws/sagemaker/model/AccessControlConfiguration.h>
 #include <aws/sagemaker/model/AccountDefaultStatus.h>
 #include <aws/sagemaker/model/ModelRegistrationMode.h>
 #include <aws/sagemaker/model/Tag.h>
@@ -108,6 +109,28 @@ class CreateMlflowAppRequest : public SageMakerRequest {
   template <typename KmsKeyIdT = Aws::String>
   CreateMlflowAppRequest& WithKmsKeyId(KmsKeyIdT&& value) {
     SetKmsKeyId(std::forward<KmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow
+   * App, including whether FGAC is enabled and the Platform Admin. To enable FGAC
+   * when you create the app, set <code>Status</code> to <code>ENABLED</code> and
+   * specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter,
+   * the app doesn't use FGAC.</p>
+   */
+  inline const AccessControlConfiguration& GetAccessControlConfiguration() const { return m_accessControlConfiguration; }
+  inline bool AccessControlConfigurationHasBeenSet() const { return m_accessControlConfigurationHasBeenSet; }
+  template <typename AccessControlConfigurationT = AccessControlConfiguration>
+  void SetAccessControlConfiguration(AccessControlConfigurationT&& value) {
+    m_accessControlConfigurationHasBeenSet = true;
+    m_accessControlConfiguration = std::forward<AccessControlConfigurationT>(value);
+  }
+  template <typename AccessControlConfigurationT = AccessControlConfiguration>
+  CreateMlflowAppRequest& WithAccessControlConfiguration(AccessControlConfigurationT&& value) {
+    SetAccessControlConfiguration(std::forward<AccessControlConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -227,6 +250,8 @@ class CreateMlflowAppRequest : public SageMakerRequest {
 
   Aws::String m_kmsKeyId;
 
+  AccessControlConfiguration m_accessControlConfiguration;
+
   ModelRegistrationMode m_modelRegistrationMode{ModelRegistrationMode::NOT_SET};
 
   Aws::String m_weeklyMaintenanceWindowStart;
@@ -240,6 +265,7 @@ class CreateMlflowAppRequest : public SageMakerRequest {
   bool m_artifactStoreUriHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
   bool m_kmsKeyIdHasBeenSet = false;
+  bool m_accessControlConfigurationHasBeenSet = false;
   bool m_modelRegistrationModeHasBeenSet = false;
   bool m_weeklyMaintenanceWindowStartHasBeenSet = false;
   bool m_accountDefaultStatusHasBeenSet = false;

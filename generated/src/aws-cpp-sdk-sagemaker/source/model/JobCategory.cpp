@@ -19,6 +19,8 @@ static const int AgentRFT_HASH = HashingUtils::HashString("AgentRFT");
 static const int SyntheticDataGeneration_HASH = HashingUtils::HashString("SyntheticDataGeneration");
 static const int DataQualityEvaluation_HASH = HashingUtils::HashString("DataQualityEvaluation");
 static const int AgentRFTEvaluation_HASH = HashingUtils::HashString("AgentRFTEvaluation");
+static const int GenAIEvaluation_HASH = HashingUtils::HashString("GenAIEvaluation");
+static const int GapAnalysis_HASH = HashingUtils::HashString("GapAnalysis");
 static const int DataTransformation_HASH = HashingUtils::HashString("DataTransformation");
 
 JobCategory GetJobCategoryForName(const Aws::String& name) {
@@ -31,6 +33,10 @@ JobCategory GetJobCategoryForName(const Aws::String& name) {
     return JobCategory::DataQualityEvaluation;
   } else if (hashCode == AgentRFTEvaluation_HASH) {
     return JobCategory::AgentRFTEvaluation;
+  } else if (hashCode == GenAIEvaluation_HASH) {
+    return JobCategory::GenAIEvaluation;
+  } else if (hashCode == GapAnalysis_HASH) {
+    return JobCategory::GapAnalysis;
   } else if (hashCode == DataTransformation_HASH) {
     return JobCategory::DataTransformation;
   }
@@ -55,6 +61,10 @@ Aws::String GetNameForJobCategory(JobCategory enumValue) {
       return "DataQualityEvaluation";
     case JobCategory::AgentRFTEvaluation:
       return "AgentRFTEvaluation";
+    case JobCategory::GenAIEvaluation:
+      return "GenAIEvaluation";
+    case JobCategory::GapAnalysis:
+      return "GapAnalysis";
     case JobCategory::DataTransformation:
       return "DataTransformation";
     default:

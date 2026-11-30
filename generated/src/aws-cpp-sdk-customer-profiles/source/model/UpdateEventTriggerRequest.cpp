@@ -36,6 +36,10 @@ Aws::String UpdateEventTriggerRequest::SerializePayload() const {
     payload.WithString("SegmentFilter", m_segmentFilter);
   }
 
+  if (m_intentFilterDefinitionHasBeenSet) {
+    payload.WithObject("IntentFilterDefinition", m_intentFilterDefinition.Jsonize());
+  }
+
   if (m_eventTriggerLimitsHasBeenSet) {
     payload.WithObject("EventTriggerLimits", m_eventTriggerLimits.Jsonize());
   }

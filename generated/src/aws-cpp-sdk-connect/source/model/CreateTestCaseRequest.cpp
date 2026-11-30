@@ -36,6 +36,10 @@ Aws::String CreateTestCaseRequest::SerializePayload() const {
     payload.WithString("InitializationData", m_initializationData);
   }
 
+  if (m_syntheticCustomerConfigurationHasBeenSet) {
+    payload.WithObject("SyntheticCustomerConfiguration", m_syntheticCustomerConfiguration.Jsonize());
+  }
+
   if (m_statusHasBeenSet) {
     payload.WithString("Status", TestCaseStatusMapper::GetNameForTestCaseStatus(m_status));
   }

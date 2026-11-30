@@ -10,7 +10,7 @@
 namespace Aws {
 namespace BedrockAgentCoreControl {
 namespace Model {
-enum class PaymentCredentialProviderVendorType { NOT_SET, CoinbaseCDP, StripePrivy };
+enum class PaymentCredentialProviderVendorType { NOT_SET, CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay };
 
 namespace PaymentCredentialProviderVendorTypeMapper {
 AWS_BEDROCKAGENTCORECONTROL_API PaymentCredentialProviderVendorType GetPaymentCredentialProviderVendorTypeForName(const Aws::String& name);

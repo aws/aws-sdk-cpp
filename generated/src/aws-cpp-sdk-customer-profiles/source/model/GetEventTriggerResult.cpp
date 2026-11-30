@@ -46,6 +46,10 @@ GetEventTriggerResult& GetEventTriggerResult::operator=(const Aws::AmazonWebServ
     m_segmentFilter = jsonValue.GetString("SegmentFilter");
     m_segmentFilterHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("IntentFilterDefinition")) {
+    m_intentFilterDefinition = jsonValue.GetObject("IntentFilterDefinition");
+    m_intentFilterDefinitionHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("EventTriggerLimits")) {
     m_eventTriggerLimits = jsonValue.GetObject("EventTriggerLimits");
     m_eventTriggerLimitsHasBeenSet = true;

@@ -6,13 +6,18 @@
 #include <aws/bedrock-agentcore/BedrockAgentCoreClient.h>
 #include <aws/bedrock-agentcore/BedrockAgentCoreEndpointProvider.h>
 #include <aws/bedrock-agentcore/BedrockAgentCoreErrorMarshaller.h>
+#include <aws/bedrock-agentcore/model/AuthorizePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/BatchCreateMemoryRecordsRequest.h>
 #include <aws/bedrock-agentcore/model/BatchDeleteMemoryRecordsRequest.h>
 #include <aws/bedrock-agentcore/model/BatchUpdateMemoryRecordsRequest.h>
+#include <aws/bedrock-agentcore/model/CancelPaymentIntentRequest.h>
+#include <aws/bedrock-agentcore/model/CapturePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/CompleteResourceTokenAuthRequest.h>
 #include <aws/bedrock-agentcore/model/CreateABTestRequest.h>
+#include <aws/bedrock-agentcore/model/CreateBuyerApprovalUrlRequest.h>
 #include <aws/bedrock-agentcore/model/CreateEventRequest.h>
 #include <aws/bedrock-agentcore/model/CreatePaymentInstrumentRequest.h>
+#include <aws/bedrock-agentcore/model/CreatePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/CreatePaymentSessionRequest.h>
 #include <aws/bedrock-agentcore/model/DeleteABTestRequest.h>
 #include <aws/bedrock-agentcore/model/DeleteBatchEvaluationRequest.h>
@@ -35,6 +40,7 @@
 #include <aws/bedrock-agentcore/model/GetMemoryRecordRequest.h>
 #include <aws/bedrock-agentcore/model/GetPaymentInstrumentBalanceRequest.h>
 #include <aws/bedrock-agentcore/model/GetPaymentInstrumentRequest.h>
+#include <aws/bedrock-agentcore/model/GetPaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/GetPaymentSessionRequest.h>
 #include <aws/bedrock-agentcore/model/GetRecommendationRequest.h>
 #include <aws/bedrock-agentcore/model/GetResourceApiKeyRequest.h>
@@ -44,6 +50,7 @@
 #include <aws/bedrock-agentcore/model/GetWorkloadAccessTokenForUserIdRequest.h>
 #include <aws/bedrock-agentcore/model/GetWorkloadAccessTokenRequest.h>
 #include <aws/bedrock-agentcore/model/IngestDataRequest.h>
+#include <aws/bedrock-agentcore/model/InitiatePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeAgentRuntimeCommandRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeAgentRuntimeRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeBrowserRequest.h>
@@ -260,6 +267,17 @@ BedrockAgentCoreClient::InvokeOperationOutcome BedrockAgentCoreClient::InvokeSer
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+AuthorizePaymentIntentOutcome BedrockAgentCoreClient::AuthorizePaymentIntent(const AuthorizePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/authorizePaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AuthorizePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : AuthorizePaymentIntentOutcome(std::move(result.GetError()));
+}
+
 BatchCreateMemoryRecordsOutcome BedrockAgentCoreClient::BatchCreateMemoryRecords(const BatchCreateMemoryRecordsRequest& request) const {
   if (!request.MemoryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchCreateMemoryRecords", "Required field: MemoryId, is not set");
@@ -317,6 +335,28 @@ BatchUpdateMemoryRecordsOutcome BedrockAgentCoreClient::BatchUpdateMemoryRecords
                             : BatchUpdateMemoryRecordsOutcome(std::move(result.GetError()));
 }
 
+CancelPaymentIntentOutcome BedrockAgentCoreClient::CancelPaymentIntent(const CancelPaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/cancelPaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CancelPaymentIntentOutcome(result.GetResultWithOwnership())
+                            : CancelPaymentIntentOutcome(std::move(result.GetError()));
+}
+
+CapturePaymentIntentOutcome BedrockAgentCoreClient::CapturePaymentIntent(const CapturePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/capturePaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CapturePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : CapturePaymentIntentOutcome(std::move(result.GetError()));
+}
+
 CompleteResourceTokenAuthOutcome BedrockAgentCoreClient::CompleteResourceTokenAuth(const CompleteResourceTokenAuthRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -336,6 +376,17 @@ CreateABTestOutcome BedrockAgentCoreClient::CreateABTest(const CreateABTestReque
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateABTestOutcome(result.GetResultWithOwnership()) : CreateABTestOutcome(std::move(result.GetError()));
+}
+
+CreateBuyerApprovalUrlOutcome BedrockAgentCoreClient::CreateBuyerApprovalUrl(const CreateBuyerApprovalUrlRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/createBuyerApprovalUrl");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateBuyerApprovalUrlOutcome(result.GetResultWithOwnership())
+                            : CreateBuyerApprovalUrlOutcome(std::move(result.GetError()));
 }
 
 CreateEventOutcome BedrockAgentCoreClient::CreateEvent(const CreateEventRequest& request) const {
@@ -365,6 +416,17 @@ CreatePaymentInstrumentOutcome BedrockAgentCoreClient::CreatePaymentInstrument(c
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreatePaymentInstrumentOutcome(result.GetResultWithOwnership())
                             : CreatePaymentInstrumentOutcome(std::move(result.GetError()));
+}
+
+CreatePaymentIntentOutcome BedrockAgentCoreClient::CreatePaymentIntent(const CreatePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/createPaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreatePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : CreatePaymentIntentOutcome(std::move(result.GetError()));
 }
 
 CreatePaymentSessionOutcome BedrockAgentCoreClient::CreatePaymentSession(const CreatePaymentSessionRequest& request) const {
@@ -819,6 +881,17 @@ GetPaymentInstrumentBalanceOutcome BedrockAgentCoreClient::GetPaymentInstrumentB
                             : GetPaymentInstrumentBalanceOutcome(std::move(result.GetError()));
 }
 
+GetPaymentIntentOutcome BedrockAgentCoreClient::GetPaymentIntent(const GetPaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/getPaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetPaymentIntentOutcome(result.GetResultWithOwnership())
+                            : GetPaymentIntentOutcome(std::move(result.GetError()));
+}
+
 GetPaymentSessionOutcome BedrockAgentCoreClient::GetPaymentSession(const GetPaymentSessionRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -932,6 +1005,17 @@ IngestDataOutcome BedrockAgentCoreClient::IngestData(const IngestDataRequest& re
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? IngestDataOutcome(result.GetResultWithOwnership()) : IngestDataOutcome(std::move(result.GetError()));
+}
+
+InitiatePaymentIntentOutcome BedrockAgentCoreClient::InitiatePaymentIntent(const InitiatePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/initiatePaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? InitiatePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : InitiatePaymentIntentOutcome(std::move(result.GetError()));
 }
 
 InvokeAgentRuntimeOutcome BedrockAgentCoreClient::InvokeAgentRuntime(const InvokeAgentRuntimeRequest& request) const {
