@@ -15,10 +15,11 @@ import software.amazon.smithy.model.traits.UnitTypeTrait;
 import java.util.List;
 
 /**
- * CBOR (Smithy {@code rpcv2Cbor}) serde rendering. Distinct from the JSON family: it
- * uses {@code Aws::Utils::Cbor::CborValue} model/result types, includes the CRT and core
- * CBOR headers, and carries its protocol identity through content-type headers rather
- * than an {@code X-Amz-Target} header.
+ * CBOR (Smithy {@code rpcv2Cbor}) serde rendering. Requests and results go through schema-serde, like the JSON
+ * family: requests hand their schema-serde adapter to the client's {@code RpcV2CborProtocol}, and results take the
+ * raw response body and expose {@code GetSchemaSerdeOutput()}. CBOR uses member names verbatim on the wire, so no
+ * per-member wire-name traits are attached. Protocol identity travels in the {@code smithy-protocol} header rather
+ * than {@code X-Amz-Target}. Sub-object {@code CborDecoder} / {@code CborEncode} methods stay as legacy stubs.
  */
 public final class CborProtocolTraits implements ProtocolTraits {
 
@@ -59,6 +60,7 @@ public final class CborProtocolTraits implements ProtocolTraits {
         writer.write("class CborValue;");
         writer.writeNamespaceClose("Cbor");
         writer.writeNamespaceClose("Utils");
+        ProtocolTraits.writeSerializableStructForwardDeclaration(writer);
     }
 
     @Override
@@ -77,11 +79,13 @@ public final class CborProtocolTraits implements ProtocolTraits {
     }
 
     @Override
-    public void writeResultSerdeDecls(CppWriter writer, String exportMacro, String className) {
-        writer.write("$L $L(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);",
-            exportMacro, className);
-        writer.write("$L $L& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);",
-            exportMacro, className);
+    public void writeResultSerdeDecls(CppWriter writer, String exportMacro, String className,
+                                      StructureShape shape, Model model) {
+        writer.write("$L $L(const $L& result);", exportMacro, className, RAW_RESULT_TYPE);
+        writer.write("$L $L& operator=(const $L& result);", exportMacro, className, RAW_RESULT_TYPE);
+        if (SchemaSerdeRenderer.emitsSchemaSerdeOutput(this, shape, model)) {
+            SchemaSerdeRenderer.writeResultDeserMethodDecls(writer, exportMacro);
+        }
     }
 
     @Override
@@ -90,13 +94,38 @@ public final class CborProtocolTraits implements ProtocolTraits {
             // CborSubObjectHeader.vm / CborResultHeader.vm hard-include <aws/crt/cbor/Cbor.h>: the
             // header signatures reference Aws::Crt::Cbor::CborDecoder / CborEncoder directly.
             case SUBOBJECT_HEADER:
-            case RESULT_HEADER:
                 return List.of("aws/crt/cbor/Cbor.h");
-            // All source kinds share one include set. RPC CBOR request sources never run the shared
-            // @httpQuery/@httpHeader serializers, so REQUEST_SOURCE carries the same set as the rest.
+            // AWSMemory is needed for the Aws::UniquePtr return type of GetSchemaSerdeOutput().
+            case RESULT_HEADER:
+                return List.of("aws/crt/cbor/Cbor.h", "aws/core/utils/memory/AWSMemory.h");
+            // Request and result sources carry the schema-serde adapters and their schema cache.
             case REQUEST_SOURCE:
-            case SUBOBJECT_SOURCE:
             case RESULT_SOURCE:
+                return List.of(
+                    "aws/crt/cbor/Cbor.h",
+                    "aws/core/utils/cbor/CborValue.h",
+                    "aws/core/utils/UnreferencedParam.h",
+                    "aws/core/utils/memory/stl/AWSStringStream.h",
+                    "aws/core/utils/HashingUtils.h",
+                    "aws/core/utils/StringUtils.h",
+                    "aws/core/utils/memory/AWSMemory.h",
+                    "smithy/client/schema/Schema.h",
+                    "smithy/client/schema/SchemaBuilder.h",
+                    "aws/core/utils/component-registry/ComponentRegistry.h",
+                    "atomic",
+                    "mutex",
+                    "smithy/client/schema/SerializableStruct.h",
+                    "smithy/client/schema/MapSerializer.h",
+                    "smithy/client/schema/ShapeSerializer.h",
+                    "smithy/client/schema/ShapeDeserializer.h",
+                    "smithy/client/schema/SerdeTraits.h",
+                    "smithy/client/schema/ClientProtocol.h",
+                    "smithy/client/schema/HttpTraits.h",
+                    "smithy/client/schema/DocumentConversion.h",
+                    "numeric",
+                    "utility");
+            // The remaining source kinds keep the legacy CBOR set.
+            case SUBOBJECT_SOURCE:
             case STREAMING_RESULT_SOURCE:
             case EVENT_HANDLER_SOURCE:
             case INITIAL_RESPONSE_SOURCE:
@@ -153,14 +182,17 @@ public final class CborProtocolTraits implements ProtocolTraits {
     @Override
     public void writeResultSerdeImpls(CppWriter writer, String className, StructureShape shape, Model model,
                                       String namespace) {
-        writer.openBlock("$L::$L(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result) {", "}",
-            className, className, () -> writer.write("*this = result;"));
+        writer.openBlock("$L::$L(const $L& result) {", "}",
+            className, className, RAW_RESULT_TYPE, () -> writer.write("*this = result;"));
         writer.write("");
-        writer.openBlock("$L& $L::operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result) {",
-            "}", className, className, () -> {
-            writeResultStatusCodeMembers(writer, shape, model);
+        // The body is not read here: the client drives RpcV2CborProtocol over GetSchemaSerdeOutput().
+        writer.openBlock("$L& $L::operator=(const $L& result) {", "}",
+            className, className, RAW_RESULT_TYPE, () -> {
+            writeResultTransportMembers(writer, shape, model);
             writer.write("return *this;");
         });
+        SchemaSerdeRenderer.writeResultSchemaSerde(writer, this, className, shape, model,
+            SchemaSerdeRenderer::noMemberTraits, namespace);
     }
 
     @Override
@@ -188,6 +220,10 @@ public final class CborProtocolTraits implements ProtocolTraits {
                                         StructureShape shape, OperationShape operation, Model model) {
         if (RequestBindings.emitsSerializePayload(operation, model)) {
             writer.write("$L Aws::String SerializePayload() const override;", exportMacro);
+            SchemaSerdeRenderer.writeOperationContextDecl(writer, exportMacro);
+            if (SchemaSerdeRenderer.emitsSchemaSerdeInput(this, shape, operation, model)) {
+                SchemaSerdeRenderer.writeSchemaSerdeMethodDecls(writer, exportMacro);
+            }
         }
         // CBOR always emits GetRequestSpecificHeaders: it attaches protocol headers
         // (content-type / smithy-protocol / accept) regardless of member bindings.
@@ -203,25 +239,13 @@ public final class CborProtocolTraits implements ProtocolTraits {
     @Override
     public void writeRequestMethodImpls(CppWriter writer, String className,
                                         StructureShape shape, OperationShape operation,
-                                        ServiceShape service, Model model) {
+                                        ServiceShape service, Model model, String namespace) {
         boolean hasRequest = !operation.getInputShape().equals(UnitTypeTrait.UNIT);
+        // A request with body members hands them to the client's RpcV2CborProtocol. A request whose input has no
+        // serializable members keeps the legacy body: an empty CBOR map (0xA0), or nothing for a Unit input.
+        SchemaSerdeRenderer.writeRequestSchemaSerde(writer, this, className, shape, operation, service, model,
+            SchemaSerdeRenderer::noMemberTraits, hasRequest ? "Aws::String(\"\\xa0\", 1)" : "{}", namespace);
         if (RequestBindings.emitsSerializePayload(operation, model)) {
-            if (hasRequest) {
-                writer.openBlock("Aws::String $L::SerializePayload() const {", "}", className, () -> {
-                    writer.write("Aws::Crt::Cbor::CborEncoder encoder;");
-                    writer.write("");
-                    writer.write("// Calculate map size");
-                    writer.write("size_t mapSize = 0;");
-                    writer.write("");
-                    writer.write("encoder.WriteMapStart(mapSize);");
-                    writer.write("");
-                    writer.write("const auto str = Aws::String(reinterpret_cast<char*>("
-                        + "encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);");
-                    writer.write("return str;");
-                });
-            } else {
-                writer.write("Aws::String $L::SerializePayload() const { return {}; }", className);
-            }
             writer.write("");
         }
         writer.openBlock("Aws::Http::HeaderValueCollection $L::GetRequestSpecificHeaders() const {", "}",
