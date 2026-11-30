@@ -569,7 +569,34 @@ class GetObjectRequest : public S3CrtRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Zero-copy download: writes the response body straight into this caller-owned buffer
+   * instead of copying through the client's pooled buffer. Not supported together with
+   * <code>PartNumber</code>. <code>data</code> must stay valid, and must not overlap another
+   * request in flight, until the outcome handler fires; its contents are undefined on failure.
+   * <code>capacity</code> must cover the whole requested range.</p>
+   */
+  inline void* GetRecvBuffer() const { return m_recvBuffer; }
+  inline size_t GetRecvBufferCapacity() const { return m_recvBufferCapacity; }
+  inline bool RecvBufferHasBeenSet() const { return m_recvBufferHasBeenSet; }
+  inline void SetRecvBuffer(void* data, size_t capacity) {
+    m_recvBufferHasBeenSet = true;
+    m_recvBuffer = data;
+    m_recvBufferCapacity = capacity;
+  }
+  inline GetObjectRequest& WithRecvBuffer(void* data, size_t capacity) {
+    SetRecvBuffer(data, capacity);
+    return *this;
+  }
+  ///@}
+
  private:
+  void* m_recvBuffer = nullptr;
+  size_t m_recvBufferCapacity = 0;
+  bool m_recvBufferHasBeenSet = false;
+
   Aws::String m_bucket;
 
   Aws::String m_ifMatch;

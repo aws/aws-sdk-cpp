@@ -7,6 +7,7 @@
 #include <aws/s3-crt/ClientConfiguration.h>
 #include <aws/s3-crt/S3CrtClient.h>
 #include <aws/s3-crt/S3CrtEndpointProvider.h>
+#include <aws/s3-crt/model/GetObjectRequest.h>
 #include <aws/testing/MemoryTesting.h>
 #include <aws/testing/platform/PlatformTesting.h>
 #include <gtest/gtest.h>
@@ -154,4 +155,22 @@ TEST_F(S3CrtUnitTest, DisabledMultiRegionAccessPointsRejectsMrapArn) {
   const auto outcome = provider->ResolveEndpoint(requestParameters);
   EXPECT_TRUE(!outcome.IsSuccess());
   EXPECT_EQ("Invalid configuration: Multi-Region Access Point ARNs are disabled.", outcome.GetError().GetMessage());
+}
+
+TEST_F(S3CrtUnitTest, GetObjectRequestRecvBufferDefaultsUnset) {
+  Model::GetObjectRequest request;
+  EXPECT_FALSE(request.RecvBufferHasBeenSet());
+  EXPECT_EQ(nullptr, request.GetRecvBuffer());
+  EXPECT_EQ(0u, request.GetRecvBufferCapacity());
+}
+
+TEST_F(S3CrtUnitTest, GetObjectRequestRecvBufferRoundTrips) {
+  Model::GetObjectRequest request;
+  Aws::Vector<uint8_t> buffer(128);
+
+  request.SetRecvBuffer(buffer.data(), buffer.size());
+
+  EXPECT_TRUE(request.RecvBufferHasBeenSet());
+  EXPECT_EQ(static_cast<void*>(buffer.data()), request.GetRecvBuffer());
+  EXPECT_EQ(buffer.size(), request.GetRecvBufferCapacity());
 }

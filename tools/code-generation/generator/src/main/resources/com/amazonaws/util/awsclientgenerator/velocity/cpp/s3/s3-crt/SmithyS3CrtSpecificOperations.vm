@@ -696,6 +696,14 @@ void ${className}::${operation.name}Async(${constText}${operation.request.shape.
 #else
   options.type = AWS_S3_META_REQUEST_TYPE_DEFAULT;
 #end
+#if($operation.name == "GetObject")
+  if (request.RecvBufferHasBeenSet()) {
+    userData->recvBuffer = Aws::MakeUnique<struct aws_byte_buf>(ALLOCATION_TAG);
+    *userData->recvBuffer = aws_byte_buf_from_empty_array(request.GetRecvBuffer(), request.GetRecvBufferCapacity());
+    options.body_callback = nullptr;
+    options.recv_buffer = userData->recvBuffer.get();
+  }
+#end
   struct aws_signing_config_aws signing_config_override = m_s3CrtSigningConfig;
 #if($serviceModel.endpointRules)
   if (endpointResolutionOutcome.GetResult().GetAttributes() && endpointResolutionOutcome.GetResult().GetAttributes()->authScheme.GetSigningRegion()) {
@@ -848,6 +856,14 @@ void ${className}::${operation.name}Async(${constText}${operation.name}ResponseR
   options.type = AWS_S3_META_REQUEST_TYPE_COPY_OBJECT;
 #else
   options.type = AWS_S3_META_REQUEST_TYPE_DEFAULT;
+#end
+#if($operation.name == "GetObject")
+  if (request.RecvBufferHasBeenSet()) {
+    userData->recvBuffer = Aws::MakeUnique<struct aws_byte_buf>(ALLOCATION_TAG);
+    *userData->recvBuffer = aws_byte_buf_from_empty_array(request.GetRecvBuffer(), request.GetRecvBufferCapacity());
+    options.body_callback = nullptr;
+    options.recv_buffer = userData->recvBuffer.get();
+  }
 #end
   struct aws_signing_config_aws signing_config_override = m_s3CrtSigningConfig;
   signing_config_override.region = Aws::Crt::ByteCursorFromCString(computeEndpointOutcome.GetResult().signerRegion.c_str());

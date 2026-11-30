@@ -1327,6 +1327,12 @@ void S3CrtClient::GetObjectAsync(const GetObjectRequest& request, const GetObjec
   }
   options.shutdown_callback = GetObjectRequestShutdownCallback;
   options.type = AWS_S3_META_REQUEST_TYPE_GET_OBJECT;
+  if (request.RecvBufferHasBeenSet()) {
+    userData->recvBuffer = Aws::MakeUnique<struct aws_byte_buf>(ALLOCATION_TAG);
+    *userData->recvBuffer = aws_byte_buf_from_empty_array(request.GetRecvBuffer(), request.GetRecvBufferCapacity());
+    options.body_callback = nullptr;
+    options.recv_buffer = userData->recvBuffer.get();
+  }
   struct aws_signing_config_aws signing_config_override = m_s3CrtSigningConfig;
   if (endpointResolutionOutcome.GetResult().GetAttributes() &&
       endpointResolutionOutcome.GetResult().GetAttributes()->authScheme.GetSigningRegion()) {

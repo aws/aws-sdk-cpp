@@ -162,9 +162,38 @@ namespace Model
 
   public:
 #end
+#if($serviceNamespace == "S3Crt" && $operation.name == "GetObject")
+    ///@{
+    /**
+     * <p>Zero-copy download: writes the response body straight into this caller-owned buffer
+     * instead of copying through the client's pooled buffer. Not supported together with
+     * <code>PartNumber</code>. <code>data</code> must stay valid, and must not overlap another
+     * request in flight, until the outcome handler fires; its contents are undefined on failure.
+     * <code>capacity</code> must cover the whole requested range.</p>
+     */
+    inline void* GetRecvBuffer() const { return m_recvBuffer; }
+    inline size_t GetRecvBufferCapacity() const { return m_recvBufferCapacity; }
+    inline bool RecvBufferHasBeenSet() const { return m_recvBufferHasBeenSet; }
+    inline void SetRecvBuffer(void* data, size_t capacity) {
+      m_recvBufferHasBeenSet = true;
+      m_recvBuffer = data;
+      m_recvBufferCapacity = capacity;
+    }
+    inline ${operation.request.shape.name}& WithRecvBuffer(void* data, size_t capacity) {
+      SetRecvBuffer(data, capacity);
+      return *this;
+    }
+    ///@}
+
+#end
 #parse("com/amazonaws/util/awsclientgenerator/velocity/cpp/common/model/ModelGetEndpointRulesContextParamDeclaration.vm")
 #set($useRequiredField = true)
 #parse("com/amazonaws/util/awsclientgenerator/velocity/cpp/ModelClassMembersAndInlines.vm")
+#if($serviceNamespace == "S3Crt" && $operation.name == "GetObject")
+    void* m_recvBuffer = nullptr;
+    size_t m_recvBufferCapacity = 0;
+    bool m_recvBufferHasBeenSet = false;
+#end
   };
 
 } // namespace Model

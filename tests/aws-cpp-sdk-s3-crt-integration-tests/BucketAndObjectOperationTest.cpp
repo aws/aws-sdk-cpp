@@ -62,6 +62,7 @@
 #include <aws/testing/platform/PlatformTesting.h>
 #include <aws/testing/TestingEnvironment.h>
 #include <atomic>
+#include <cstring>
 #include <fstream>
 #include <functional>
 #include <future>
@@ -1763,6 +1764,66 @@ namespace
         getObjectRequest.SetKey("cpp/api/LATEST/index.html");
 
         AWS_ASSERT_SUCCESS(Client->GetObject(getObjectRequest));
+    }
+
+    TEST_F(BucketAndObjectOperationTest, NoAuthPublicBucketRecvBuffer) {
+        Aws::S3Crt::ClientConfiguration s3ClientConfig;
+        s3ClientConfig.region = Aws::Region::US_EAST_1;
+        s3ClientConfig.scheme = Scheme::HTTPS;
+        s3ClientConfig.executor = Aws::MakeShared<Aws::Utils::Threading::PooledThreadExecutor>(ALLOCATION_TAG, 4);
+        s3ClientConfig.throughputTargetGbps = 2.0;
+        s3ClientConfig.partSize = 5 * 1024 * 1024;
+
+        Client = Aws::MakeShared<S3CrtClient>(ALLOCATION_TAG,
+                                              Aws::Auth::AWSCredentials{"", ""},
+                                              s3ClientConfig,
+                                              Aws::Client::AWSAuthV4Signer::PayloadSigningPolicy::Never);
+
+        const char* bucket = "aws-sdk-cpp-docs";
+        const char* key = "cpp/api/LATEST/index.html";
+
+        HeadObjectRequest headObjectRequest;
+        headObjectRequest.SetBucket(bucket);
+        headObjectRequest.SetKey(key);
+        HeadObjectOutcome headObjectOutcome = Client->HeadObject(headObjectRequest);
+        AWS_ASSERT_SUCCESS(headObjectOutcome);
+        const size_t contentLength = static_cast<size_t>(headObjectOutcome.GetResult().GetContentLength());
+
+        // GET into a caller-owned buffer (recv_buffer): bytes must match a normal GET of the same
+        // object, and the response body stream must stay empty since the CRT wrote directly into it.
+        GetObjectRequest normalRequest;
+        normalRequest.SetBucket(bucket);
+        normalRequest.SetKey(key);
+        GetObjectOutcome normalOutcome = Client->GetObject(normalRequest);
+        AWS_ASSERT_SUCCESS(normalOutcome);
+        Aws::String normalBody((std::istreambuf_iterator<char>(normalOutcome.GetResult().GetBody())), std::istreambuf_iterator<char>());
+        ASSERT_EQ(contentLength, normalBody.size());
+
+        Aws::Vector<uint8_t> recvBuffer(contentLength);
+        GetObjectRequest recvBufferRequest;
+        recvBufferRequest.SetBucket(bucket);
+        recvBufferRequest.SetKey(key);
+        recvBufferRequest.SetRecvBuffer(recvBuffer.data(), recvBuffer.size());
+        GetObjectOutcome recvBufferOutcome = Client->GetObject(recvBufferRequest);
+        AWS_ASSERT_SUCCESS(recvBufferOutcome);
+        EXPECT_EQ(std::char_traits<char>::eof(), recvBufferOutcome.GetResult().GetBody().peek());
+        EXPECT_EQ(0, memcmp(normalBody.data(), recvBuffer.data(), recvBuffer.size()));
+
+        // recv_buffer is rejected for a part-number GET and for a buffer too small for the range;
+        // both must fail the outcome cleanly rather than corrupt memory or crash.
+        GetObjectRequest partNumberRequest;
+        partNumberRequest.SetBucket(bucket);
+        partNumberRequest.SetKey(key);
+        partNumberRequest.SetPartNumber(1);
+        partNumberRequest.SetRecvBuffer(recvBuffer.data(), recvBuffer.size());
+        EXPECT_FALSE(Client->GetObject(partNumberRequest).IsSuccess());
+
+        Aws::Vector<uint8_t> shortBuffer(1);
+        GetObjectRequest shortBufferRequest;
+        shortBufferRequest.SetBucket(bucket);
+        shortBufferRequest.SetKey(key);
+        shortBufferRequest.SetRecvBuffer(shortBuffer.data(), shortBuffer.size());
+        EXPECT_FALSE(Client->GetObject(shortBufferRequest).IsSuccess());
     }
 
     TEST_F(BucketAndObjectOperationTest, LocalHostCrtError) {
