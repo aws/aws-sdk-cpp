@@ -2,7 +2,32 @@
 #parse("com/amazonaws/util/awsclientgenerator/velocity/cpp/common/ServiceClientOperationRequestRequiredMemberValidate.vm")
 #set($emitGenericOperation = false)
 
+## Clients whose models the Smithy plugin generates (schema-serde shapes) let the client-owned ClientProtocol
+## place the URI and build the result; every other client keeps the legacy operation body unchanged.
+#if($serviceModel.skipModelGeneration)
 #if($metadata.protocol == "rest-json" || $metadata.protocol == "rest-xml")
+    auto result = InvokeServiceOperation(request, [&](Aws::Endpoint::AWSEndpoint& resolvedEndpoint) {
+      // An HTTP-binding ClientProtocol places the path, labels and constant query from the request's URI pattern.
+      if (GetClientProtocol() && !request.GetSchemaSerdeContext().uriPattern.empty()) {
+        return;
+      }
+#parse("com/amazonaws/util/awsclientgenerator/velocity/cpp/smithy/SmithyUriRequestQueryParams.vm")
+    }, Aws::Http::HttpMethod::HTTP_${operation.http.method});
+#else
+    auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_${operation.http.method});
+#end
+    if (!result.IsSuccess()) {
+        return ${operation.name}Outcome(std::move(result.GetError()));
+    }
+## The client's ClientProtocol reads every response, also of operations without output (Aws::NoResult).
+#if($operation.result && !$operation.result.shape.hasEventStreamMembers())
+    return ${operation.name}Outcome(BuildOperationResult<${operation.result.shape.name}>(result.GetResultWithOwnership(), request.GetSchemaSerdeContext()));
+#elseif(!$operation.result)
+    return ${operation.name}Outcome(BuildOperationResult<Aws::NoResult>(result.GetResultWithOwnership(), request.GetSchemaSerdeContext()));
+#else
+    return ${operation.name}Outcome(result.GetResultWithOwnership());
+#end
+#elseif($metadata.protocol == "rest-json" || $metadata.protocol == "rest-xml")
     auto result = InvokeServiceOperation(request, [&](Aws::Endpoint::AWSEndpoint& resolvedEndpoint) {
 #parse("com/amazonaws/util/awsclientgenerator/velocity/cpp/smithy/SmithyUriRequestQueryParams.vm")
     }, Aws::Http::HttpMethod::HTTP_${operation.http.method});
