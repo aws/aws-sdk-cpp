@@ -43,6 +43,23 @@ class GetObjectRequest : public S3CrtRequest {
 
   AWS_S3CRT_API Aws::Vector<Aws::String> GetResponseChecksumAlgorithmNames() const override;
 
+  ///@{
+  /**
+   * <p>Zero-copy download: writes the response body directly into this caller-owned buffer
+   * instead of copying through the client's pooled buffer. Not supported together with
+   * <code>PartNumber</code>. The buffer must stay valid and not shared with another
+   * in-flight request until the outcome handler fires; its contents are undefined on
+   * failure, and its capacity must cover the full requested range.</p>
+   */
+  inline const Aws::Crt::ByteBuf& GetRecvBuffer() const { return m_recvBuffer; }
+  inline bool RecvBufferHasBeenSet() const { return m_recvBuffer.buffer != nullptr; }
+  inline void SetRecvBuffer(Aws::Crt::ByteBuf buffer) { m_recvBuffer = buffer; }
+  inline GetObjectRequest& WithRecvBuffer(Aws::Crt::ByteBuf buffer) {
+    SetRecvBuffer(buffer);
+    return *this;
+  }
+  ///@}
+
   /**
    * Helper function to collect parameters (configurable and static hardcoded) required for endpoint computation.
    */
@@ -635,6 +652,7 @@ class GetObjectRequest : public S3CrtRequest {
   bool m_expectedBucketOwnerHasBeenSet = false;
   bool m_checksumModeHasBeenSet = false;
   bool m_customizedAccessLogTagHasBeenSet = false;
+  Aws::Crt::ByteBuf m_recvBuffer{};
 };
 
 }  // namespace Model
