@@ -108,8 +108,8 @@ class XmlProtocolTraitsTest {
     void restXml_serdeMethodImpls_emitAddToNodeBody() {
         String out = render(w -> restXml.writeSerdeMethodImpls(w, "Nested"));
         assertTrue(out.contains("Nested::Nested(const XmlNode& xmlNode) { *this = xmlNode; }"), out);
-        assertTrue(out.contains("Nested& Nested::operator=(const XmlNode& xmlNode) {"), out);
-        assertTrue(out.contains("void Nested::AddToNode(XmlNode& parentNode) const {"), out);
+        assertTrue(out.contains("Nested& Nested::operator=(const XmlNode&) {"), out);
+        assertTrue(out.contains("void Nested::AddToNode(XmlNode&) const {"), out);
     }
 
     @Test
@@ -173,10 +173,10 @@ class XmlProtocolTraitsTest {
         ProtocolTraits traits = new QueryXmlProtocolTraits(p);
         String out = render(w -> traits.writeSerdeMethodImpls(w, "Nested"));
         assertTrue(out.contains("Nested::Nested(const XmlNode& xmlNode) { *this = xmlNode; }"), out);
-        assertTrue(out.contains("void Nested::OutputToStream(Aws::OStream& ostream, const char* location, "
-            + "unsigned index, const char* locationValue) const {"), out);
-        assertTrue(out.contains("void Nested::OutputToStream(Aws::OStream& ostream, "
-            + "const char* location) const {"), out);
+        assertTrue(out.contains("void Nested::OutputToStream(Aws::OStream&, const char*, "
+            + "unsigned, const char*) const {"), out);
+        assertTrue(out.contains("void Nested::OutputToStream(Aws::OStream&, "
+            + "const char*) const {"), out);
     }
 
     @ParameterizedTest
@@ -218,19 +218,22 @@ class XmlProtocolTraitsTest {
 
     @Test
     void allXmlTraits_useXmlDocumentForResults() {
+        software.amazon.smithy.model.shapes.StructureShape emptyResult =
+            software.amazon.smithy.model.shapes.StructureShape.builder().id("com.example#DoThingResult").build();
+        software.amazon.smithy.model.Model emptyModel = software.amazon.smithy.model.Model.builder().addShape(emptyResult).build();
         for (ProtocolTraits traits : java.util.List.of(restXml, queryXml, ec2)) {
-            String decls = render(w -> traits.writeResultSerdeDecls(w, "AWS_EXAMPLE_API", "DoThingResult"));
+            String decls = render(w -> traits.writeResultSerdeDecls(w, "AWS_EXAMPLE_API", "DoThingResult", emptyResult, emptyModel));
             assertTrue(decls.contains("AWS_EXAMPLE_API DoThingResult(const "
-                + "Aws::AmazonWebServiceResult<Aws::Utils::Xml::XmlDocument>& result);"), decls);
+                + "Aws::AmazonWebServiceResult<Aws::String>& result);"), decls);
             assertTrue(decls.contains("AWS_EXAMPLE_API DoThingResult& operator=(const "
-                + "Aws::AmazonWebServiceResult<Aws::Utils::Xml::XmlDocument>& result);"), decls);
+                + "Aws::AmazonWebServiceResult<Aws::String>& result);"), decls);
 
             var req = reqWith(false, false); var model = modelWith(req);
             String impls = render(w -> traits.writeResultSerdeImpls(w, "DoThingResult", req, model, "Example"));
             assertTrue(impls.contains("DoThingResult::DoThingResult(const "
-                + "Aws::AmazonWebServiceResult<XmlDocument>& result) {"), impls);
+                + "Aws::AmazonWebServiceResult<Aws::String>& result) {"), impls);
             assertTrue(impls.contains("DoThingResult& DoThingResult::operator=(const "
-                + "Aws::AmazonWebServiceResult<XmlDocument>& result) {"), impls);
+                + "Aws::AmazonWebServiceResult<Aws::String>& result) {"), impls);
         }
     }
 
@@ -245,7 +248,7 @@ class XmlProtocolTraitsTest {
         assertFalse(d.contains("GetRequestSpecificHeaders"), d);
         assertFalse(d.contains("DumpBodyToUrl"), d);
         assertFalse(d.contains("AddQueryStringParameters"), d);
-        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model));
+        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model, "Example"));
         assertTrue(i.contains("Aws::String DoThingRequest::SerializePayload() const { return {}; }"), i);
     }
 
@@ -255,7 +258,7 @@ class XmlProtocolTraitsTest {
         ProtocolTraits xml = new RestXmlProtocolTraits();
         String d = render(w -> xml.writeRequestMethodDecls(w, "AWS_EX_API", req, opDoThing(), model));
         assertTrue(d.contains("GetRequestSpecificHeaders() const override;"), d);
-        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model));
+        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model, "Example"));
         assertFalse(i.contains("X-Amz-Target"), i);
     }
 
@@ -282,7 +285,7 @@ class XmlProtocolTraitsTest {
         String d = render(w -> xml.writeRequestMethodDecls(w, "AWS_EX_API", req, opDoThing(), model));
         assertTrue(d.contains("AWS_EX_API bool HasEmbeddedError(IOStream &body, "
             + "const Http::HeaderValueCollection &header) const override;"), d);
-        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model));
+        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model, "Example"));
         // The impl is the real constant XML error-sniff body (not a stub) — matches C2J's S3
         // request-source templates: parse the body and report true iff the root element is <Error>.
         assertTrue(i.contains("bool DoThingRequest::HasEmbeddedError("), i);
@@ -297,7 +300,7 @@ class XmlProtocolTraitsTest {
         ProtocolTraits xml = new RestXmlProtocolTraits();
         String d = render(w -> xml.writeRequestMethodDecls(w, "AWS_EX_API", req, opDoThing(), model));
         assertFalse(d.contains("HasEmbeddedError"), d);
-        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model));
+        String i = render(w -> xml.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model, "Example"));
         assertFalse(i.contains("HasEmbeddedError"), i);
     }
 
@@ -314,7 +317,7 @@ class XmlProtocolTraitsTest {
         assertFalse(d.contains("DumpBodyToUrl"),
             "DumpBodyToUrl decl moved to RequestRenderer; query traits must not emit it: " + d);
         assertFalse(d.contains("GetRequestSpecificHeaders"), d);
-        String i = render(w -> q.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThingPresigning(), svcAthena(), model));
+        String i = render(w -> q.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThingPresigning(), svcAthena(), model, "Example"));
         assertTrue(i.contains("Aws::String DoThingRequest::SerializePayload() const { return {}; }"), i);
         assertTrue(i.contains("void DoThingRequest::DumpBodyToUrl(Aws::Http::URI& uri) const { uri.SetQueryString(SerializePayload()); }"), i);
     }
@@ -325,31 +328,37 @@ class XmlProtocolTraitsTest {
         // Unit-input op that never got the operation trait doesn't emit an impl with no declaration.
         var req = reqWith(false, false); var model = modelWith(req);
         ProtocolTraits q = new QueryXmlProtocolTraits(Protocol.QUERY_XML);
-        String i = render(w -> q.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model));
+        String i = render(w -> q.writeRequestMethodImpls(w, "DoThingRequest", req, opDoThing(), svcAthena(), model, "Example"));
         assertTrue(i.contains("Aws::String DoThingRequest::SerializePayload() const { return {}; }"), i);
         assertFalse(i.contains("DumpBodyToUrl"),
             "operation without SupportsPresigningTrait must not emit the DumpBodyToUrl impl: " + i);
     }
 
     @Test
-    void queryXml_withHeaderMember_alsoEmitsHeaders() {
+    void queryXml_withHeaderMember_ignoresHttpBindings() {
+        // aws-query / ec2 are RPC protocols: a member's @httpHeader is ignored (C2J parity), so no header method.
         var req = reqWith(true, false); var model = modelWith(req);
         ProtocolTraits q = new QueryXmlProtocolTraits(Protocol.QUERY_XML);
         String d = renderInClassBody(w -> q.writeRequestMethodDecls(w, "AWS_EX_API", req, opDoThing(), model));
-        assertTrue(d.contains("GetRequestSpecificHeaders() const override;"), d);
+        assertFalse(d.contains("GetRequestSpecificHeaders() const override;"), d);
         assertFalse(d.contains("DumpBodyToUrl"),
             "DumpBodyToUrl decl moved to RequestRenderer; query traits must not emit it: " + d);
     }
 
-    // ---------- Query/EC2 result ResponseMetadata / requestId extraction ----------
+    // ---------- Query/EC2 result request id (from the x-amzn-requestid header) ----------
 
     @Test
-    void queryResult_extractsResponseMetadata() {
+    void queryResult_readsRequestIdHeaderIntoResponseMetadata() {
         var req = reqWith(false, false); var model = modelWith(req);
         String out = render(w -> new QueryXmlProtocolTraits(Protocol.QUERY_XML)
             .writeResultSerdeImpls(w, "GetThingResult", req, model, "IAM"));
-        assertTrue(out.contains("FirstChild(\"ResponseMetadata\")"), out);
-        assertTrue(out.contains("m_responseMetadata"), out);
+        // The body reaches the ClientProtocol unparsed, so the request id comes from the header first...
+        assertTrue(out.contains("headers.find(\"x-amzn-requestid\")"), out);
+        assertTrue(out.contains("m_responseMetadata.SetRequestId(requestIdIter->second);"), out);
+        // ...and only without the header from <ResponseMetadata><RequestId> in the body, as the legacy parser reads it.
+        assertTrue(out.indexOf("headers.find") < out.indexOf("FirstChild(\"ResponseMetadata\")"), out);
+        assertTrue(out.contains("metadataNode.FirstChild(\"RequestId\")"), out);
+        assertFalse(out.contains("FirstChild(\"requestId\")"), out);
     }
 
     @Test
@@ -362,11 +371,14 @@ class XmlProtocolTraitsTest {
     }
 
     @Test
-    void ec2Result_extractsRequestIdChild() {
+    void ec2Result_readsRequestIdHeader() {
         var req = reqWith(false, false); var model = modelWith(req);
         String out = render(w -> new QueryXmlProtocolTraits(Protocol.EC2)
             .writeResultSerdeImpls(w, "GetThingResult", req, model, "IAM"));
-        assertTrue(out.contains("FirstChild(\"requestId\")"), out);
+        assertTrue(out.contains("headers.find(\"x-amzn-requestid\")"), out);
         assertTrue(out.contains("SetRequestId"), out);
+        // Without the header, ec2 falls back to the top-level <requestId> in the body.
+        assertTrue(out.indexOf("headers.find") < out.indexOf("rootNode.FirstChild(\"requestId\")"), out);
+        assertFalse(out.contains("FirstChild(\"ResponseMetadata\")"), out);
     }
 }

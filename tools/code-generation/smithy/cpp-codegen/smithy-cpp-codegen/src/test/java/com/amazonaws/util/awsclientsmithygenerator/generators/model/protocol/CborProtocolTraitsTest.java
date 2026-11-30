@@ -151,25 +151,32 @@ class CborProtocolTraitsTest {
     }
 
     @Test
-    void resultSerdeDecls_useCborValuePayload() {
-        String out = render(w -> cbor.writeResultSerdeDecls(w, "AWS_EXAMPLE_API", "DoThingResult"));
-        assertTrue(out.contains("Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>"), out);
+    void resultSerdeDecls_useRawPayload() {
+        software.amazon.smithy.model.shapes.StructureShape emptyResult =
+            software.amazon.smithy.model.shapes.StructureShape.builder().id("com.example#DoThingResult").build();
+        software.amazon.smithy.model.Model emptyModel = software.amazon.smithy.model.Model.builder().addShape(emptyResult).build();
+        String out = render(w -> cbor.writeResultSerdeDecls(w, "AWS_EXAMPLE_API", "DoThingResult", emptyResult, emptyModel));
+        // Schema-serde results take the raw body; RpcV2CborProtocol reads it through GetSchemaSerdeOutput().
+        assertTrue(out.contains("Aws::AmazonWebServiceResult<Aws::String>"), out);
+        assertFalse(out.contains("CborValue>"), out);
     }
 
     @Test
     void requestImpls_noTargetHeaderAndEmptyBracesPayload() {
         var req = reqWith(false, false); var model = modelWith(req);
-        String i = render(w -> cbor.writeRequestMethodImpls(w, "PingRequest", unitStructure(), opNoInput(), svcAthena(), model));
+        String i = render(w -> cbor.writeRequestMethodImpls(w, "PingRequest", unitStructure(), opNoInput(), svcAthena(), model, "Example"));
         assertFalse(i.contains("X-Amz-Target"), i);
     }
 
-    // hasRequest()==true (input structure present): CONTENT_TYPE emitted, real encoder (not "{}").
+    // hasRequest()==true (input structure present): CONTENT_TYPE emitted; a member-less input keeps the legacy
+    // empty-CBOR-map body (0xA0), not "{}".
     @Test
-    void requestWithInput_emitsContentTypeAndEncoderPayload() {
+    void requestWithInput_emitsContentTypeAndEmptyMapPayload() {
         var req = reqWith(false, false); var model = modelWith(req);
         var op = opWithInput(req);
-        String i = render(w -> cbor.writeRequestMethodImpls(w, "DoThingRequest", req, op, svcAthena(), model));
-        assertTrue(i.contains("Aws::Crt::Cbor::CborEncoder encoder;"), i);
+        String i = render(w -> cbor.writeRequestMethodImpls(w, "DoThingRequest", req, op, svcAthena(), model, "Example"));
+        assertTrue(i.contains("SerializePayload() const { return Aws::String(\"\\xa0\", 1); }"), i);
+        assertTrue(i.contains("GetSchemaSerdeContext() const"), i);
         assertTrue(i.contains("headers.emplace(Aws::Http::CONTENT_TYPE_HEADER, Aws::CBOR_CONTENT_TYPE);"), i);
         assertTrue(i.contains("headers.emplace(Aws::Http::SMITHY_PROTOCOL_HEADER, Aws::RPC_V2_CBOR);"), i);
         assertTrue(i.contains("headers.emplace(Aws::Http::ACCEPT_HEADER, Aws::CBOR_CONTENT_TYPE);"), i);
@@ -182,7 +189,7 @@ class CborProtocolTraitsTest {
         var req = reqWith(false, true); var op = opWithInput(req); var model = modelWith(req);
         String d = render(w -> cbor.writeRequestMethodDecls(w, "AWS_EX_API", req, op, model));
         assertFalse(d.contains("AddQueryStringParameters"), d);
-        String i = render(w -> cbor.writeRequestMethodImpls(w, "DoThingRequest", req, op, svcAthena(), model));
+        String i = render(w -> cbor.writeRequestMethodImpls(w, "DoThingRequest", req, op, svcAthena(), model, "Example"));
         assertFalse(i.contains("AddQueryStringParameters"), i);
         assertTrue(i.contains("headers.emplace(Aws::Http::SMITHY_PROTOCOL_HEADER, Aws::RPC_V2_CBOR);"), i);
     }
@@ -190,7 +197,7 @@ class CborProtocolTraitsTest {
     @Test
     void cbor_headerMember_notWireSerialized_keepsProtocolHeaders() {
         var req = reqWith(true, false); var op = opWithInput(req); var model = modelWith(req);
-        String i = render(w -> cbor.writeRequestMethodImpls(w, "DoThingRequest", req, op, svcAthena(), model));
+        String i = render(w -> cbor.writeRequestMethodImpls(w, "DoThingRequest", req, op, svcAthena(), model, "Example"));
         assertFalse(i.contains("headers.emplace(\"x-h\""), i);
         assertFalse(i.contains("ss << m_h;"), i);
         assertTrue(i.contains("headers.emplace(Aws::Http::ACCEPT_HEADER, Aws::CBOR_CONTENT_TYPE);"), i);
@@ -202,7 +209,7 @@ class CborProtocolTraitsTest {
         var op = opNoInput();
         var unit = unitStructure();
         var model = modelWith(unit);
-        String i = render(w -> cbor.writeRequestMethodImpls(w, "PingRequest", unit, op, svcAthena(), model));
+        String i = render(w -> cbor.writeRequestMethodImpls(w, "PingRequest", unit, op, svcAthena(), model, "Example"));
         assertTrue(i.contains("Aws::String PingRequest::SerializePayload() const { return {}; }"), i);
         assertFalse(i.contains("CONTENT_TYPE_HEADER"), i);
         assertTrue(i.contains("headers.emplace(Aws::Http::SMITHY_PROTOCOL_HEADER, Aws::RPC_V2_CBOR);"), i);
