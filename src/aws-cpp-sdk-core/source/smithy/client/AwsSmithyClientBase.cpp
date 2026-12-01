@@ -175,7 +175,7 @@ void AwsSmithyClientBase::ApplyHttpRequestParts(const smithy::schema::HttpReques
         const Aws::String existing = requestUri.GetQueryString();
         requestUri.SetQueryString(existing.empty() || existing == "?" ? parts.query : existing + "&" + parts.query);
     }
-    if (!parts.hostPrefix.empty() && m_clientConfig->enableHostPrefixInjection) {
+    if (!parts.hostPrefix.empty() && IsHostPrefixInjectionEnabled()) {
         requestUri.SetAuthority(parts.hostPrefix + requestUri.GetAuthority());
     }
     bool modeledContentType = false;

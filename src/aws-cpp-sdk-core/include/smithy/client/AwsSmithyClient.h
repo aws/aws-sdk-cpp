@@ -164,6 +164,20 @@ namespace client
         template <typename OutcomeT, typename ClientT, typename RequestT, typename EncoderStreamT, typename HandlerT>
         friend class SmithyBidirectionalStreamingWriteDataTask;
 
+        template <typename ConfigT, typename = void>
+        struct HasHostPrefixInjectionSetting : std::false_type {};
+        template <typename ConfigT>
+        struct HasHostPrefixInjectionSetting<ConfigT, std::void_t<decltype(std::declval<const ConfigT&>().enableHostPrefixInjection)>>
+            : std::true_type {};
+
+        bool IsHostPrefixInjectionEnabled() const override {
+          if constexpr (HasHostPrefixInjectionSetting<ServiceClientConfigurationT>::value) {
+            return m_clientConfiguration.enableHostPrefixInjection;
+          } else {
+            return AwsSmithyClientBase::IsHostPrefixInjectionEnabled();
+          }
+        }
+
         void initClient() {
           if (m_endpointProvider && m_authSchemeResolver) {
             m_endpointProvider->InitBuiltInParameters(m_clientConfiguration, m_serviceName);

@@ -241,6 +241,12 @@ namespace client
             Aws::AmazonWebServiceRequest const * const request,
             const char* requestName,
             EndpointUpdateCallback&& endpointCallback) const;
+        /**
+         * Whether a protocol's host prefix (the Smithy endpoint trait) is added to the request host. The setting lives in
+         * the service's own client configuration, so AwsSmithyClientT reads it there. Services without the setting have
+         * no host prefixes, and the default leaves injection on, as C2J does.
+         */
+        virtual bool IsHostPrefixInjectionEnabled() const { return true; }
 
         /* AwsSmithyClientT class binds its config reference to this pointer, so don't remove const and don't re-allocate it.
          * This is done to avoid duplication of config object between this base and actual service template classes.
