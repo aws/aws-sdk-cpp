@@ -19,6 +19,8 @@ class CborValue;
 namespace RpcV2Protocol {
 namespace Model {
 
+/**
+ */
 class ComplexNestedErrorData {
  public:
   AWS_RPCV2PROTOCOL_API ComplexNestedErrorData() = default;

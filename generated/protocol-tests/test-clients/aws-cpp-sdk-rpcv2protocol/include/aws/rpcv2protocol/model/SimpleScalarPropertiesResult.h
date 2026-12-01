@@ -6,11 +6,13 @@
 #pragma once
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/Array.h>
+#include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/rpcv2protocol/RpcV2Protocol_EXPORTS.h>
 
 #include <utility>
+
 namespace Aws {
 template <typename RESULT_TYPE>
 class AmazonWebServiceResult;
@@ -20,13 +22,21 @@ namespace Cbor {
 class CborValue;
 }  // namespace Cbor
 }  // namespace Utils
+}  // namespace Aws
+namespace smithy {
+namespace schema {
+class SerializableStruct;
+}
+}  // namespace smithy
+namespace Aws {
 namespace RpcV2Protocol {
 namespace Model {
 class SimpleScalarPropertiesResult {
  public:
   AWS_RPCV2PROTOCOL_API SimpleScalarPropertiesResult() = default;
-  AWS_RPCV2PROTOCOL_API SimpleScalarPropertiesResult(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
-  AWS_RPCV2PROTOCOL_API SimpleScalarPropertiesResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
+  AWS_RPCV2PROTOCOL_API SimpleScalarPropertiesResult(const Aws::AmazonWebServiceResult<Aws::String>& result);
+  AWS_RPCV2PROTOCOL_API SimpleScalarPropertiesResult& operator=(const Aws::AmazonWebServiceResult<Aws::String>& result);
+  AWS_RPCV2PROTOCOL_API Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeOutput();
 
   ///@{
 

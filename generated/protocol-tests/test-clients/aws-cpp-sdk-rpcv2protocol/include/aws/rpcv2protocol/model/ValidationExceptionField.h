@@ -20,7 +20,7 @@ namespace RpcV2Protocol {
 namespace Model {
 
 /**
- * <p>Describes one specific validation failure for an input member.</p><p><h3>See
+ * Describes one specific validation failure for an input member.<p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/rpcv2protocol-2020-07-14/ValidationExceptionField">AWS
  * API Reference</a></p>
@@ -34,8 +34,8 @@ class ValidationExceptionField {
 
   ///@{
   /**
-   * <p>A JSONPointer expression to the structure member whose value failed to
-   * satisfy the modeled constraints.</p>
+   * A JSONPointer expression to the structure member whose value failed to satisfy
+   * the modeled constraints.
    */
   inline const Aws::String& GetPath() const { return m_path; }
   inline bool PathHasBeenSet() const { return m_pathHasBeenSet; }
@@ -53,7 +53,7 @@ class ValidationExceptionField {
 
   ///@{
   /**
-   * <p>A detailed description of the validation failure.</p>
+   * A detailed description of the validation failure.
    */
   inline const Aws::String& GetMessage() const { return m_message; }
   inline bool MessageHasBeenSet() const { return m_messageHasBeenSet; }

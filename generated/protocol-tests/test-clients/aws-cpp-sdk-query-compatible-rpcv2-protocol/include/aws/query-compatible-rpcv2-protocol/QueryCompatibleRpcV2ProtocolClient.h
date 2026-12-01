@@ -4,22 +4,30 @@
  */
 
 #pragma once
-#include <aws/core/client/AWSClient.h>
 #include <aws/core/client/AWSClientAsyncCRTP.h>
 #include <aws/core/client/ClientConfiguration.h>
-#include <aws/crt/cbor/Cbor.h>
+#include <aws/query-compatible-rpcv2-protocol/QueryCompatibleRpcV2ProtocolErrorMarshaller.h>
 #include <aws/query-compatible-rpcv2-protocol/QueryCompatibleRpcV2ProtocolServiceClientModel.h>
 #include <aws/query-compatible-rpcv2-protocol/QueryCompatibleRpcV2Protocol_EXPORTS.h>
+#include <smithy/client/AwsSmithyClient.h>
+#include <smithy/client/serializer/RawOutcomeSerializer.h>
+#include <smithy/identity/auth/built-in/GenericAuthSchemeResolver.h>
+#include <smithy/identity/auth/built-in/SigV4AuthScheme.h>
 
 namespace Aws {
 namespace QueryCompatibleRpcV2Protocol {
+AWS_QUERYCOMPATIBLERPCV2PROTOCOL_API extern const char SERVICE_NAME[];
 class AWS_QUERYCOMPATIBLERPCV2PROTOCOL_API QueryCompatibleRpcV2ProtocolClient
-    : public Aws::Client::AWSRpcV2CborClient,
-      public Aws::Client::ClientWithAsyncTemplateMethods<QueryCompatibleRpcV2ProtocolClient> {
+    : Aws::Client::ClientWithAsyncTemplateMethods<QueryCompatibleRpcV2ProtocolClient>,
+      public smithy::client::AwsSmithyClientT<Aws::QueryCompatibleRpcV2Protocol::SERVICE_NAME,
+                                              Aws::QueryCompatibleRpcV2Protocol::QueryCompatibleRpcV2ProtocolClientConfiguration,
+                                              smithy::AuthSchemeResolverBase<>, Aws::Crt::Variant<smithy::SigV4AuthScheme>,
+                                              QueryCompatibleRpcV2ProtocolEndpointProviderBase, smithy::client::RawOutcomeSerializer,
+                                              smithy::client::RawOutcome, Aws::Client::QueryCompatibleRpcV2ProtocolErrorMarshaller> {
  public:
-  typedef Aws::Client::AWSRpcV2CborClient BASECLASS;
   static const char* GetServiceName();
   static const char* GetAllocationTag();
+  inline const char* GetServiceClientName() const override { return "Query Compatible RpcV2 Protocol"; }
 
   typedef QueryCompatibleRpcV2ProtocolClientConfiguration ClientConfigurationType;
   typedef QueryCompatibleRpcV2ProtocolEndpointProvider EndpointProviderType;
@@ -85,14 +93,10 @@ class AWS_QUERYCOMPATIBLERPCV2PROTOCOL_API QueryCompatibleRpcV2ProtocolClient
 
  private:
   friend class Aws::Client::ClientWithAsyncTemplateMethods<QueryCompatibleRpcV2ProtocolClient>;
-  void init(const QueryCompatibleRpcV2ProtocolClientConfiguration& clientConfiguration);
 
-  typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<RESPONSE>, QueryCompatibleRpcV2ProtocolError> InvokeOperationOutcome;
+  typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<Aws::String>, QueryCompatibleRpcV2ProtocolError> InvokeOperationOutcome;
 
   InvokeOperationOutcome InvokeServiceOperation(const AmazonWebServiceRequest& request, Aws::Http::HttpMethod httpMethod) const;
-
-  QueryCompatibleRpcV2ProtocolClientConfiguration m_clientConfiguration;
-  std::shared_ptr<QueryCompatibleRpcV2ProtocolEndpointProviderBase> m_endpointProvider;
 };
 
 }  // namespace QueryCompatibleRpcV2Protocol

@@ -4,11 +4,8 @@
  */
 
 #pragma once
-#include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/rpcv2protocol/RpcV2ProtocolRequest.h>
 #include <aws/rpcv2protocol/RpcV2Protocol_EXPORTS.h>
-
-#include <utility>
 
 namespace Aws {
 namespace RpcV2Protocol {
@@ -27,27 +24,9 @@ class EmptyInputOutputRequest : public RpcV2ProtocolRequest {
   inline virtual const char* GetServiceRequestName() const override { return "EmptyInputOutput"; }
 
   AWS_RPCV2PROTOCOL_API Aws::String SerializePayload() const override;
+  AWS_RPCV2PROTOCOL_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
 
   AWS_RPCV2PROTOCOL_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
-  ///@{
-
-  inline const Aws::String& GetRequestId() const { return m_requestId; }
-  inline bool RequestIdHasBeenSet() const { return m_requestIdHasBeenSet; }
-  template <typename RequestIdT = Aws::String>
-  void SetRequestId(RequestIdT&& value) {
-    m_requestIdHasBeenSet = true;
-    m_requestId = std::forward<RequestIdT>(value);
-  }
-  template <typename RequestIdT = Aws::String>
-  EmptyInputOutputRequest& WithRequestId(RequestIdT&& value) {
-    SetRequestId(std::forward<RequestIdT>(value));
-    return *this;
-  }
-  ///@}
- private:
-  Aws::String m_requestId;
-  bool m_requestIdHasBeenSet = false;
 };
 
 }  // namespace Model
