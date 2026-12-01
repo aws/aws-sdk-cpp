@@ -40,7 +40,7 @@ public:
               typename std::enable_if<std::is_same<PAYLOAD_TYPE, Aws::Utils::Xml::XmlDocument>::value ||
                                       std::is_same<PAYLOAD_TYPE, Aws::Utils::Json::JsonValue>::value ||
                                       std::is_same<PAYLOAD_TYPE, Aws::Utils::Cbor::CborValue>::value, int>::type = 0>
-    NoResult(const Aws::AmazonWebServiceResult<PAYLOAD_TYPE>&) {};
+    NoResult(const Aws::AmazonWebServiceResult<PAYLOAD_TYPE>&) {}
 };
 
 } // namespace Aws
