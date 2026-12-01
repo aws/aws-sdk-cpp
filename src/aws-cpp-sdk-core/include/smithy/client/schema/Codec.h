@@ -1,8 +1,11 @@
 #pragma once
 
+#include <aws/core/AmazonWebServiceResult.h>
+#include <aws/core/NoResult.h>
 #include <aws/core/client/AWSError.h>
 #include <aws/core/client/CoreErrors.h>
 #include <aws/core/utils/Outcome.h>
+#include <aws/core/utils/cbor/CborValue.h>
 #include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/Types.h>
@@ -15,6 +18,10 @@ namespace smithy {
 namespace schema {
 
 class Schema;
+
+// Building this Outcome from an error checks NoResult's converting constructors, which need every
+// AmazonWebServiceResult payload type complete; CborValue.h is included for that.
+using DeserializerOutcome = Aws::Utils::Outcome<Aws::NoResult, DeserializerError>;
 
 // Per-protocol timestamp default threaded to a codec's serializer and deserializer. The format is the
 // fallback used when a member carries no @timestampFormat trait.
@@ -43,11 +50,7 @@ class SMITHY_API Codec {
 
   virtual Aws::UniquePtr<ShapeDeserializer> CreateDeserializer(Aws::Crt::ByteCursor data) const = 0;
 
-  Aws::Crt::Optional<DeserializerError> DeserializeShape(Aws::Crt::ByteCursor data, SerializableStruct& shape) const {
-    auto deserializer = CreateDeserializer(data);
-    shape.Deserialize(*deserializer);
-    return deserializer->GetError();
-  }
+  DeserializerOutcome DeserializeShape(Aws::Crt::ByteCursor data, SerializableStruct& shape) const;
 };
 
 class SMITHY_API JsonCodec final : public Codec {

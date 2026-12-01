@@ -80,6 +80,14 @@ Aws::Crt::Optional<Aws::Utils::DateTime> DeserializerState::EpochSecondsToTimest
   return parsed;
 }
 
+DeserializerOutcome smithy::schema::ToOutcome(const ShapeDeserializer& deserializer) {
+  auto error = deserializer.GetError();
+  if (error.has_value()) {
+    return std::move(*error);
+  }
+  return Aws::NoResult();
+}
+
 bool DeserializerState::EnterContainer() {
   if (HasFailed()) {
     return false;

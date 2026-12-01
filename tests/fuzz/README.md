@@ -114,7 +114,8 @@ domains cannot be built from a runtime `Schema`; the generator consumes the tape
 Deserializers never throw. Structural malformation (including trailing data after the root), exceeding
 `MAX_NESTING_DEPTH`, and a value the target type cannot represent (an out-of-range or non-integral number, a
 non-finite document number, an epoch timestamp beyond the system clock) come back as an error
-(`DeserializeShape` returns a non-empty `Optional<DeserializerError>`). A skipped value (an unmodeled member, or one of
+(`DeserializeShape` and `DeserializeResponse` return a failed `DeserializerOutcome`; the deserializer itself
+reports the first error through `GetError()`). A skipped value (an unmodeled member, or one of
 the wrong type) is held to the same grammar, so malformed JSON or XML anywhere in the payload is an error. A well-formed
 value of the wrong type leaves the member absent without an error. A union with more than one non-null modeled member set
 is an error; null and unmodeled members do not count. Every comparison also fails on a decoded union holding two members.

@@ -33,9 +33,9 @@ void ExpectReadBackUnchanged(const Codec& codec, const CodecTolerance& tolerance
                                    << " input(base64)=" << Base64(bytes);
   const std::string reserialized(payload.GetResult().data(), payload.GetResult().size());
   DynamicStruct second(schema, FuzzValue::Struct());
-  const auto error = codec.DeserializeShape(CursorOf(reserialized), second);
-  ASSERT_FALSE(error.has_value()) << schema->GetId() << ": own output rejected: " << error->GetMessage()
-                                  << " output=" << payload.GetResult();
+  const auto outcome = codec.DeserializeShape(CursorOf(reserialized), second);
+  ASSERT_TRUE(outcome.IsSuccess()) << schema->GetId() << ": own output rejected: " << outcome.GetError().GetMessage()
+                                   << " output=" << payload.GetResult();
   EXPECT_EQ(FindMismatch(first.GetValue(), second.GetValue(), *schema, tolerance), "")
       << schema->GetId() << " output=" << payload.GetResult() << " input(base64)=" << Base64(bytes);
 
@@ -44,7 +44,7 @@ void ExpectReadBackUnchanged(const Codec& codec, const CodecTolerance& tolerance
   ASSERT_TRUE(secondPayload.IsSuccess()) << schema->GetId() << ": " << secondPayload.GetError().GetMessage();
   const std::string secondBytes(secondPayload.GetResult().data(), secondPayload.GetResult().size());
   DynamicStruct third(schema, FuzzValue::Struct());
-  ASSERT_FALSE(codec.DeserializeShape(CursorOf(secondBytes), third).has_value()) << schema->GetId() << " output=" << secondBytes;
+  ASSERT_TRUE(codec.DeserializeShape(CursorOf(secondBytes), third).IsSuccess()) << schema->GetId() << " output=" << secondBytes;
   const auto thirdPayload = codec.Serialize(*schema, third);
   ASSERT_TRUE(thirdPayload.IsSuccess()) << schema->GetId() << ": " << thirdPayload.GetError().GetMessage();
   EXPECT_EQ(thirdPayload.GetResult(), secondPayload.GetResult()) << schema->GetId() << " input(base64)=" << Base64(bytes);
@@ -59,8 +59,8 @@ void ExpectRoundTrip(const Codec& codec, const CodecTolerance& tolerance, const 
   ASSERT_TRUE(payload.IsSuccess()) << schema->GetId() << ": " << payload.GetError().GetMessage() << " value=" << value.Describe();
   const std::string bytes(payload.GetResult().data(), payload.GetResult().size());
   DynamicStruct decoded(schema, FuzzValue::Struct());
-  const auto error = codec.DeserializeShape(CursorOf(bytes), decoded);
-  ASSERT_FALSE(error.has_value()) << schema->GetId() << ": " << error->GetMessage() << " payload=" << payload.GetResult();
+  const auto outcome = codec.DeserializeShape(CursorOf(bytes), decoded);
+  ASSERT_TRUE(outcome.IsSuccess()) << schema->GetId() << ": " << outcome.GetError().GetMessage() << " payload=" << payload.GetResult();
   EXPECT_EQ(FindMismatch(value, decoded.GetValue(), *schema, tolerance), "")
       << schema->GetId() << " payload=" << payload.GetResult() << " value=" << value.Describe();
 }
@@ -75,7 +75,7 @@ void DeserializeNeverCrashes(const Codec& codec, const std::string& bytes) {
 void ReserializeIsStable(const Codec& codec, const CodecTolerance& tolerance, const std::string& bytes) {
   for (const auto& schema : FuzzSchemas()) {
     DynamicStruct first(schema, FuzzValue::Struct());
-    if (!codec.DeserializeShape(CursorOf(bytes), first).has_value()) {
+    if (codec.DeserializeShape(CursorOf(bytes), first).IsSuccess()) {
       ExpectReadBackUnchanged(codec, tolerance, schema, first, bytes);
     }
   }

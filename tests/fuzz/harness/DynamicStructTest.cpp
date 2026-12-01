@@ -80,8 +80,8 @@ void ExpectRoundTrip(const Codec& codec, const CodecTolerance& tolerance) {
   auto payload = codec.Serialize(*schema, original);
   ASSERT_TRUE(payload.IsSuccess()) << payload.GetError().GetMessage();
   DynamicStruct decoded(schema);
-  const auto error = codec.DeserializeShape(CursorOf(payload.GetResult()), decoded);
-  ASSERT_FALSE(error.has_value()) << error->GetMessage();
+  const auto outcome = codec.DeserializeShape(CursorOf(payload.GetResult()), decoded);
+  ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError().GetMessage();
   EXPECT_EQ(FindMismatch(original.GetValue(), decoded.GetValue(), *schema, tolerance), "") << payload.GetResult();
 }
 
@@ -101,14 +101,14 @@ TEST(DynamicStruct, JsonDocumentMemberRoundTrip) {
   auto payload = codec.Serialize(*schema, original);
   ASSERT_TRUE(payload.IsSuccess());
   DynamicStruct decoded(schema);
-  ASSERT_FALSE(codec.DeserializeShape(CursorOf(payload.GetResult()), decoded).has_value());
+  ASSERT_TRUE(codec.DeserializeShape(CursorOf(payload.GetResult()), decoded).IsSuccess());
   EXPECT_EQ(FindMismatch(original.GetValue(), decoded.GetValue(), *schema, CodecTolerance::Json()), "");
 }
 
 TEST(DynamicStruct, OutOfRangeByteIsAbsent) {
   auto schema = Schema::StructureBuilder("B").PutMember("b", Schema::CreateByte("Byte")).Build();
   DynamicStruct decoded(schema);
-  ASSERT_FALSE(JsonCodec().DeserializeShape(CursorOf("{\"b\":300}"), decoded).has_value());
+  ASSERT_TRUE(JsonCodec().DeserializeShape(CursorOf("{\"b\":300}"), decoded).IsSuccess());
   EXPECT_TRUE(decoded.GetValue().GetMembers().empty());
 }
 
@@ -146,8 +146,8 @@ TEST(DynamicStruct, XmlRoundTripHonoursMemberTraits) {
   auto payload = codec.Serialize(*schema, original);
   ASSERT_TRUE(payload.IsSuccess()) << payload.GetError().GetMessage();
   DynamicStruct decoded(schema);
-  const auto error = codec.DeserializeShape(CursorOf(payload.GetResult()), decoded);
-  ASSERT_FALSE(error.has_value()) << error->GetMessage();
+  const auto outcome = codec.DeserializeShape(CursorOf(payload.GetResult()), decoded);
+  ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError().GetMessage();
   EXPECT_EQ(FindMismatch(original.GetValue(), decoded.GetValue(), *schema, CodecTolerance::Xml()), "") << payload.GetResult();
 
   const Aws::String& xml = payload.GetResult();

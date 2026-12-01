@@ -7,6 +7,7 @@
 #include <smithy/client/schema/QueryShapeSerializer.h>
 #include <smithy/client/schema/SerializableStruct.h>
 #include <smithy/client/schema/XmlShapeDeserializer.h>
+#include <smithy/client/schema/internal/DeserializerState.h>
 
 using namespace smithy::schema;
 
@@ -41,11 +42,11 @@ ClientProtocol::SerializerOutcome ClientProtocol::SerializeRequest(const Operati
   return SerializeInput(inputSchema, input);
 }
 
-Aws::Crt::Optional<DeserializerError> ClientProtocol::DeserializeResponse(const OperationRequestContext&, Aws::Crt::ByteCursor data,
-                                                                          SerializableStruct& output) const {
+DeserializerOutcome ClientProtocol::DeserializeResponse(const OperationRequestContext&, Aws::Crt::ByteCursor data,
+                                                        SerializableStruct& output) const {
   auto deserializer = CreateOutputDeserializer(data);
   output.Deserialize(*deserializer);
-  return deserializer->GetError();
+  return ToOutcome(*deserializer);
 }
 
 Aws::String RestJsonProtocol::GetProtocolId() const { return "aws.protocols#restJson1"; }
@@ -106,12 +107,12 @@ ClientProtocol::SerializerOutcome AwsQueryProtocol::SerializeRequest(const Opera
                                                                     const SerializableStruct& input) const {
   return WrapQueryEnvelope(operation, SerializeInput(inputSchema, input));
 }
-Aws::Crt::Optional<DeserializerError> AwsQueryProtocol::DeserializeResponse(const OperationRequestContext& operation,
-                                                                            Aws::Crt::ByteCursor data, SerializableStruct& output) const {
+DeserializerOutcome AwsQueryProtocol::DeserializeResponse(const OperationRequestContext& operation, Aws::Crt::ByteCursor data,
+                                                          SerializableStruct& output) const {
   XmlShapeDeserializer deserializer(data);
   deserializer.EnterWrapperElement(operation.action + "Result");
   output.Deserialize(deserializer);
-  return deserializer.GetError();
+  return ToOutcome(deserializer);
 }
 
 Aws::String Ec2QueryProtocol::GetProtocolId() const { return "aws.protocols#ec2Query"; }

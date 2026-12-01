@@ -771,8 +771,8 @@ Aws::String ReadMismatch(bool parsed, const char* referenceError, ReadCodec read
                          const CodecTolerance& tolerance, TextTest unjudged) {
   for (const auto& schema : FuzzSchemas()) {
     DynamicStruct shape(schema);
-    const auto error = readCodec(*schema, shape);
-    const bool accepted = !error.has_value();
+    const auto outcome = readCodec(*schema, shape);
+    const bool accepted = outcome.IsSuccess();
     Aws::String mismatch;
     if (!parsed) {
       mismatch = accepted ? Aws::String("accepted, the reference rejects: ") + referenceError : Aws::String();
@@ -780,7 +780,7 @@ Aws::String ReadMismatch(bool parsed, const char* referenceError, ReadCodec read
       const ReferenceReading reading = readReference(*schema);
       if (reading.acceptanceUnjudged.empty() && accepted != reading.mustReject.empty()) {
         mismatch = accepted ? "accepted, but the reference reading must fail: " + reading.mustReject
-                            : "rejected what the reference reads: " + error->GetMessage();
+                            : "rejected what the reference reads: " + outcome.GetError().GetMessage();
       } else if (accepted && reading.mustReject.empty() && reading.valueUnjudged.empty() &&
                  (unjudged == nullptr || !AnyText(shape.GetValue(), unjudged))) {
         mismatch = FindMismatch(reading.value, shape.GetValue(), *schema, tolerance);
@@ -794,7 +794,7 @@ Aws::String ReadMismatch(bool parsed, const char* referenceError, ReadCodec read
 }
 
 Aws::String XmlReadMismatch(const std::string& bytes, const Aws::String& resultWrapper,
-                            const std::function<Aws::Crt::Optional<DeserializerError>(const Schema&, DynamicStruct&)>& readCodec) {
+                            const std::function<DeserializerOutcome(const Schema&, DynamicStruct&)>& readCodec) {
   if (!ReferenceCanJudge(bytes)) {
     return {};
   }

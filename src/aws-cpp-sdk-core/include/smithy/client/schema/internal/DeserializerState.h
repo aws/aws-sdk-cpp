@@ -7,6 +7,7 @@
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/Optional.h>
+#include <smithy/client/schema/Codec.h>
 #include <smithy/client/schema/Schema.h>
 #include <smithy/client/schema/ShapeDeserializer.h>
 #include <smithy/client/schema/internal/NestingDepth.h>
@@ -59,6 +60,9 @@ class DeserializerState final {
   Aws::Crt::Optional<DeserializerError> m_error;
   int m_depth = 0;
 };
+
+// Success, or the deserializer's first error.
+DeserializerOutcome ToOutcome(const ShapeDeserializer& deserializer);
 
 }  // namespace schema
 }  // namespace smithy

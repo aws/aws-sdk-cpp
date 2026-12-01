@@ -53,8 +53,8 @@ void DocumentRoundTrips(const std::vector<uint64_t>& choices, const std::vector<
   ASSERT_TRUE(payload.IsSuccess()) << payload.GetError().GetMessage();
   const std::string bytes(payload.GetResult().data(), payload.GetResult().size());
   fuzz::DynamicStruct decoded(holder, fuzz::FuzzValue::Struct());
-  const auto error = codec.DeserializeShape(CursorOf(bytes), decoded);
-  ASSERT_FALSE(error.has_value()) << error->GetMessage() << " payload=" << payload.GetResult();
+  const auto outcome = codec.DeserializeShape(CursorOf(bytes), decoded);
+  ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError().GetMessage() << " payload=" << payload.GetResult();
 
   const auto& members = decoded.GetValue().GetMembers();
   const auto member = members.find(0);

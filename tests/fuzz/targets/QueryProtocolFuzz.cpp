@@ -349,9 +349,9 @@ void DeserializeResponseNeverCrashes(const std::string& bytes) {
 void ExpectStableReads(const ClientProtocol& protocol, const std::string& body) {
   for (const auto& schema : fuzz::FuzzSchemas()) {
     fuzz::DynamicStruct first(schema, fuzz::FuzzValue::Struct());
-    if (!protocol.DeserializeResponse(FuzzContext(), ResponseCursor(body), first).has_value()) {
+    if (protocol.DeserializeResponse(FuzzContext(), ResponseCursor(body), first).IsSuccess()) {
       fuzz::DynamicStruct second(schema, fuzz::FuzzValue::Struct());
-      EXPECT_FALSE(protocol.DeserializeResponse(FuzzContext(), ResponseCursor(body), second).has_value()) << body;
+      EXPECT_TRUE(protocol.DeserializeResponse(FuzzContext(), ResponseCursor(body), second).IsSuccess()) << body;
       EXPECT_EQ(fuzz::FindMismatch(first.GetValue(), second.GetValue(), *schema, fuzz::CodecTolerance::Xml()), "") << body;
     }
   }
