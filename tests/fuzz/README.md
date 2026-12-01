@@ -28,6 +28,11 @@ A run mode fails if its binary has not been built. `SCHEMA_FUZZ_BIN=<host-path>`
 CI artifact, instead of the one in the build volume; it must be built from this checkout with the matching mode, because
 the binary reads `corpus/` from the path it was built at (`/src`).
 
+`SCHEMA_FUZZ_HOST=1` runs the same build and run steps directly on a Linux host instead of in the container, for CI
+images that already carry the toolchain (the nightly CI job runs this way). The host must provide what the image does:
+Clang 18 as `CC`/`CXX` with its compiler-rt runtimes, CMake 3.25 or later, Ninja, and the `de_DE.UTF-8` locale. Build
+trees and campaign logs go under `build/schema-fuzz/`, or `SCHEMA_FUZZ_BUILD_ROOT` if set.
+
 `fuzz`, `campaign`, `repro` and `replay` pass `--stack_limit_kb=2304`; all but `repro` also pass
 `--time_limit_per_input=10s`. Durations are `<number><s|m|h>`; anything else is a usage error. Arguments
 reach the container as positional parameters, so spaces, globs and quotes in gtest filters survive. On a
