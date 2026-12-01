@@ -21,6 +21,8 @@ namespace RpcV2Protocol {
 namespace Model {
 class RecursiveShapesInputOutputNested2;
 
+/**
+ */
 class RecursiveShapesInputOutputNested1 {
  public:
   AWS_RPCV2PROTOCOL_API RecursiveShapesInputOutputNested1() = default;

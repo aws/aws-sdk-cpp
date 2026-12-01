@@ -28,6 +28,8 @@ class SimpleScalarPropertiesRequest : public RpcV2ProtocolRequest {
   inline virtual const char* GetServiceRequestName() const override { return "SimpleScalarProperties"; }
 
   AWS_RPCV2PROTOCOL_API Aws::String SerializePayload() const override;
+  AWS_RPCV2PROTOCOL_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
+  AWS_RPCV2PROTOCOL_API Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override;
 
   AWS_RPCV2PROTOCOL_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
 
@@ -174,22 +176,6 @@ class SimpleScalarPropertiesRequest : public RpcV2ProtocolRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-
-  inline const Aws::String& GetRequestId() const { return m_requestId; }
-  inline bool RequestIdHasBeenSet() const { return m_requestIdHasBeenSet; }
-  template <typename RequestIdT = Aws::String>
-  void SetRequestId(RequestIdT&& value) {
-    m_requestIdHasBeenSet = true;
-    m_requestId = std::forward<RequestIdT>(value);
-  }
-  template <typename RequestIdT = Aws::String>
-  SimpleScalarPropertiesRequest& WithRequestId(RequestIdT&& value) {
-    SetRequestId(std::forward<RequestIdT>(value));
-    return *this;
-  }
-  ///@}
  private:
   bool m_trueBooleanValue{false};
 
@@ -210,8 +196,6 @@ class SimpleScalarPropertiesRequest : public RpcV2ProtocolRequest {
   Aws::String m_stringValue;
 
   Aws::Utils::ByteBuffer m_blobValue{};
-
-  Aws::String m_requestId;
   bool m_trueBooleanValueHasBeenSet = false;
   bool m_falseBooleanValueHasBeenSet = false;
   bool m_byteValueHasBeenSet = false;
@@ -222,7 +206,6 @@ class SimpleScalarPropertiesRequest : public RpcV2ProtocolRequest {
   bool m_shortValueHasBeenSet = false;
   bool m_stringValueHasBeenSet = false;
   bool m_blobValueHasBeenSet = false;
-  bool m_requestIdHasBeenSet = false;
 };
 
 }  // namespace Model

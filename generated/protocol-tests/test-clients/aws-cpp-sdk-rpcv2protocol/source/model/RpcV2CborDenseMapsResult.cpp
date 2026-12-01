@@ -4,13 +4,29 @@
  */
 
 #include <aws/core/AmazonWebServiceResult.h>
+#include <aws/core/utils/HashingUtils.h>
 #include <aws/core/utils/StringUtils.h>
 #include <aws/core/utils/UnreferencedParam.h>
 #include <aws/core/utils/cbor/CborValue.h>
+#include <aws/core/utils/component-registry/ComponentRegistry.h>
+#include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/rpcv2protocol/model/RpcV2CborDenseMapsResult.h>
+#include <smithy/client/schema/ClientProtocol.h>
+#include <smithy/client/schema/DocumentConversion.h>
+#include <smithy/client/schema/HttpTraits.h>
+#include <smithy/client/schema/MapSerializer.h>
+#include <smithy/client/schema/Schema.h>
+#include <smithy/client/schema/SchemaBuilder.h>
+#include <smithy/client/schema/SerdeTraits.h>
+#include <smithy/client/schema/SerializableStruct.h>
+#include <smithy/client/schema/ShapeDeserializer.h>
+#include <smithy/client/schema/ShapeSerializer.h>
 
+#include <atomic>
+#include <mutex>
+#include <numeric>
 #include <utility>
 
 using namespace Aws::RpcV2Protocol::Model;
@@ -20,903 +36,10 @@ using namespace Aws::Utils;
 using namespace Aws::Utils::Cbor;
 using namespace Aws;
 
-RpcV2CborDenseMapsResult::RpcV2CborDenseMapsResult(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result) {
-  *this = result;
-}
+RpcV2CborDenseMapsResult::RpcV2CborDenseMapsResult(const Aws::AmazonWebServiceResult<Aws::String>& result) { *this = result; }
 
-RpcV2CborDenseMapsResult& RpcV2CborDenseMapsResult::operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result) {
+RpcV2CborDenseMapsResult& RpcV2CborDenseMapsResult::operator=(const Aws::AmazonWebServiceResult<Aws::String>& result) {
   m_HttpResponseCode = result.GetResponseCode();
-
-  const auto& cborValue = result.GetPayload();
-  const auto decoder = cborValue.GetDecoder();
-  if (decoder != nullptr) {
-    auto initialMapType = decoder->PeekType();
-    if (initialMapType.has_value() && (initialMapType.value() == CborType::MapStart || initialMapType.value() == CborType::IndefMapStart)) {
-      if (initialMapType.value() == CborType::MapStart) {
-        auto mapSize = decoder->PopNextMapStart();
-        if (mapSize.has_value()) {
-          for (size_t i = 0; i < mapSize.value(); ++i) {
-            auto initialKey = decoder->PopNextTextVal();
-            if (initialKey.has_value()) {
-              Aws::String initialKeyStr(reinterpret_cast<const char*>(initialKey.value().ptr), initialKey.value().len);
-
-              if (initialKeyStr == "denseStructMap") {
-                auto peekType_0 = decoder->PeekType();
-                if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                  if (peekType_0.value() == CborType::MapStart) {
-                    auto mapSize_0 = decoder->PopNextMapStart();
-                    if (mapSize_0.has_value()) {
-                      for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                        auto key_1 = decoder->PopNextTextVal();
-                        if (key_1.has_value()) {
-                          Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                          m_denseStructMap[keyStr_1] = GreetingStruct(decoder);
-                        }
-                      }
-                    }
-                  } else  // IndefMapStart
-                  {
-                    decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                      auto nextType_0 = decoder->PeekType();
-                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                        if (nextType_0.has_value()) {
-                          decoder->ConsumeNextSingleElement();  // consume the Break
-                        }
-                        break;
-                      }
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        m_denseStructMap[keyStr_1] = GreetingStruct(decoder);
-                      }
-                    }
-                  }
-                }
-                m_denseStructMapHasBeenSet = true;
-              }
-
-              else if (initialKeyStr == "denseNumberMap") {
-                auto peekType_0 = decoder->PeekType();
-                if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                  if (peekType_0.value() == CborType::MapStart) {
-                    auto mapSize_0 = decoder->PopNextMapStart();
-                    if (mapSize_0.has_value()) {
-                      for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                        auto key_1 = decoder->PopNextTextVal();
-                        if (key_1.has_value()) {
-                          Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                          auto peekType_1 = decoder->PeekType();
-                          if (peekType_1) {
-                            if (peekType_1.value() == Aws::Crt::Cbor::CborType::UInt) {
-                              auto val = decoder->PopNextUnsignedIntVal();
-                              if (val.has_value()) {
-                                m_denseNumberMap[keyStr_1] = static_cast<int64_t>(val.value());
-                              }
-                            } else {
-                              auto val = decoder->PopNextNegativeIntVal();
-                              if (val.has_value()) {
-                                m_denseNumberMap[keyStr_1] = static_cast<int64_t>(1 - val.value());
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  } else  // IndefMapStart
-                  {
-                    decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                      auto nextType_0 = decoder->PeekType();
-                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                        if (nextType_0.has_value()) {
-                          decoder->ConsumeNextSingleElement();  // consume the Break
-                        }
-                        break;
-                      }
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto peekType_1 = decoder->PeekType();
-                        if (peekType_1) {
-                          if (peekType_1.value() == Aws::Crt::Cbor::CborType::UInt) {
-                            auto val = decoder->PopNextUnsignedIntVal();
-                            if (val.has_value()) {
-                              m_denseNumberMap[keyStr_1] = static_cast<int64_t>(val.value());
-                            }
-                          } else {
-                            auto val = decoder->PopNextNegativeIntVal();
-                            if (val.has_value()) {
-                              m_denseNumberMap[keyStr_1] = static_cast<int64_t>(1 - val.value());
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-                m_denseNumberMapHasBeenSet = true;
-              }
-
-              else if (initialKeyStr == "denseBooleanMap") {
-                auto peekType_0 = decoder->PeekType();
-                if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                  if (peekType_0.value() == CborType::MapStart) {
-                    auto mapSize_0 = decoder->PopNextMapStart();
-                    if (mapSize_0.has_value()) {
-                      for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                        auto key_1 = decoder->PopNextTextVal();
-                        if (key_1.has_value()) {
-                          Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                          auto val = decoder->PopNextBooleanVal();
-                          if (val.has_value()) {
-                            m_denseBooleanMap[keyStr_1] = val.value();
-                          }
-                        }
-                      }
-                    }
-                  } else  // IndefMapStart
-                  {
-                    decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                      auto nextType_0 = decoder->PeekType();
-                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                        if (nextType_0.has_value()) {
-                          decoder->ConsumeNextSingleElement();  // consume the Break
-                        }
-                        break;
-                      }
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto val = decoder->PopNextBooleanVal();
-                        if (val.has_value()) {
-                          m_denseBooleanMap[keyStr_1] = val.value();
-                        }
-                      }
-                    }
-                  }
-                }
-                m_denseBooleanMapHasBeenSet = true;
-              }
-
-              else if (initialKeyStr == "denseStringMap") {
-                auto peekType_0 = decoder->PeekType();
-                if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                  if (peekType_0.value() == CborType::MapStart) {
-                    auto mapSize_0 = decoder->PopNextMapStart();
-                    if (mapSize_0.has_value()) {
-                      for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                        auto key_1 = decoder->PopNextTextVal();
-                        if (key_1.has_value()) {
-                          Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                          auto peekType_1 = decoder->PeekType();
-                          if (peekType_1) {
-                            if (peekType_1.value() == Aws::Crt::Cbor::CborType::Text) {
-                              auto val = decoder->PopNextTextVal();
-                              if (val.has_value()) {
-                                m_denseStringMap[keyStr_1] = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                              }
-                            } else {
-                              decoder->ConsumeNextSingleElement();
-                              Aws::StringStream ss_1;
-                              while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                auto nextType_1 = decoder->PeekType();
-                                if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                                  if (nextType_1.has_value()) {
-                                    decoder->ConsumeNextSingleElement();  // consume the Break
-                                  }
-                                  break;
-                                }
-                                auto val = decoder->PopNextTextVal();
-                                if (val.has_value()) {
-                                  ss_1 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                }
-                              }
-                              m_denseStringMap[keyStr_1] = ss_1.str();
-                              ss_1.clear();
-                            }
-                          }
-                        }
-                      }
-                    }
-                  } else  // IndefMapStart
-                  {
-                    decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                      auto nextType_0 = decoder->PeekType();
-                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                        if (nextType_0.has_value()) {
-                          decoder->ConsumeNextSingleElement();  // consume the Break
-                        }
-                        break;
-                      }
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto peekType_1 = decoder->PeekType();
-                        if (peekType_1) {
-                          if (peekType_1.value() == Aws::Crt::Cbor::CborType::Text) {
-                            auto val = decoder->PopNextTextVal();
-                            if (val.has_value()) {
-                              m_denseStringMap[keyStr_1] = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                            }
-                          } else {
-                            decoder->ConsumeNextSingleElement();
-                            Aws::StringStream ss_1;
-                            while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                              auto nextType_1 = decoder->PeekType();
-                              if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                                if (nextType_1.has_value()) {
-                                  decoder->ConsumeNextSingleElement();  // consume the Break
-                                }
-                                break;
-                              }
-                              auto val = decoder->PopNextTextVal();
-                              if (val.has_value()) {
-                                ss_1 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                              }
-                            }
-                            m_denseStringMap[keyStr_1] = ss_1.str();
-                            ss_1.clear();
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-                m_denseStringMapHasBeenSet = true;
-              }
-
-              else if (initialKeyStr == "denseSetMap") {
-                auto peekType_0 = decoder->PeekType();
-                if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                  if (peekType_0.value() == CborType::MapStart) {
-                    auto mapSize_0 = decoder->PopNextMapStart();
-                    if (mapSize_0.has_value()) {
-                      for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                        auto key_1 = decoder->PopNextTextVal();
-                        if (key_1.has_value()) {
-                          Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                          auto nestedList_1 = Vector<Aws::String>();
-                          auto peekType_1 = decoder->PeekType();
-                          if (peekType_1.has_value() &&
-                              (peekType_1.value() == CborType::ArrayStart || peekType_1.value() == CborType::IndefArrayStart)) {
-                            if (peekType_1.value() == CborType::ArrayStart) {
-                              auto listSize_1 = decoder->PopNextArrayStart();
-                              if (listSize_1.has_value()) {
-                                for (size_t j_1 = 0; j_1 < listSize_1.value(); j_1++) {
-                                  auto peekType_2 = decoder->PeekType();
-                                  if (peekType_2.has_value()) {
-                                    if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                      auto val = decoder->PopNextTextVal();
-                                      if (val.has_value()) {
-                                        nestedList_1.push_back(
-                                            Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                      }
-                                    } else {
-                                      decoder->ConsumeNextSingleElement();
-                                      Aws::StringStream ss_2;
-                                      while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                        auto nextType_2 = decoder->PeekType();
-                                        if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                          if (nextType_2.has_value()) {
-                                            decoder->ConsumeNextSingleElement();  // consume the Break
-                                          }
-                                          break;
-                                        }
-                                        auto val = decoder->PopNextTextVal();
-                                        if (val.has_value()) {
-                                          ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                        }
-                                      }
-                                      nestedList_1.push_back(ss_2.str());
-                                      ss_2.clear();
-                                    }
-                                  }
-                                }
-                              }
-                            } else  // IndefArrayStart
-                            {
-                              decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
-                              while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                auto nextType_1 = decoder->PeekType();
-                                if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                                  if (nextType_1.has_value()) {
-                                    decoder->ConsumeNextSingleElement();  // consume the Break
-                                  }
-                                  break;
-                                }
-                                auto peekType_2 = decoder->PeekType();
-                                if (peekType_2.has_value()) {
-                                  if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                    auto val = decoder->PopNextTextVal();
-                                    if (val.has_value()) {
-                                      nestedList_1.push_back(Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                    }
-                                  } else {
-                                    decoder->ConsumeNextSingleElement();
-                                    Aws::StringStream ss_2;
-                                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                      auto nextType_2 = decoder->PeekType();
-                                      if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                        if (nextType_2.has_value()) {
-                                          decoder->ConsumeNextSingleElement();  // consume the Break
-                                        }
-                                        break;
-                                      }
-                                      auto val = decoder->PopNextTextVal();
-                                      if (val.has_value()) {
-                                        ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                      }
-                                    }
-                                    nestedList_1.push_back(ss_2.str());
-                                    ss_2.clear();
-                                  }
-                                }
-                              }
-                            }
-                            m_denseSetMap[keyStr_1] = nestedList_1;
-                          }
-                        }
-                      }
-                    }
-                  } else  // IndefMapStart
-                  {
-                    decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                      auto nextType_0 = decoder->PeekType();
-                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                        if (nextType_0.has_value()) {
-                          decoder->ConsumeNextSingleElement();  // consume the Break
-                        }
-                        break;
-                      }
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto nestedList_1 = Vector<Aws::String>();
-                        auto peekType_1 = decoder->PeekType();
-                        if (peekType_1.has_value() &&
-                            (peekType_1.value() == CborType::ArrayStart || peekType_1.value() == CborType::IndefArrayStart)) {
-                          if (peekType_1.value() == CborType::ArrayStart) {
-                            auto listSize_1 = decoder->PopNextArrayStart();
-                            if (listSize_1.has_value()) {
-                              for (size_t j_1 = 0; j_1 < listSize_1.value(); j_1++) {
-                                auto peekType_2 = decoder->PeekType();
-                                if (peekType_2.has_value()) {
-                                  if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                    auto val = decoder->PopNextTextVal();
-                                    if (val.has_value()) {
-                                      nestedList_1.push_back(Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                    }
-                                  } else {
-                                    decoder->ConsumeNextSingleElement();
-                                    Aws::StringStream ss_2;
-                                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                      auto nextType_2 = decoder->PeekType();
-                                      if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                        if (nextType_2.has_value()) {
-                                          decoder->ConsumeNextSingleElement();  // consume the Break
-                                        }
-                                        break;
-                                      }
-                                      auto val = decoder->PopNextTextVal();
-                                      if (val.has_value()) {
-                                        ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                      }
-                                    }
-                                    nestedList_1.push_back(ss_2.str());
-                                    ss_2.clear();
-                                  }
-                                }
-                              }
-                            }
-                          } else  // IndefArrayStart
-                          {
-                            decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
-                            while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                              auto nextType_1 = decoder->PeekType();
-                              if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                                if (nextType_1.has_value()) {
-                                  decoder->ConsumeNextSingleElement();  // consume the Break
-                                }
-                                break;
-                              }
-                              auto peekType_2 = decoder->PeekType();
-                              if (peekType_2.has_value()) {
-                                if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                  auto val = decoder->PopNextTextVal();
-                                  if (val.has_value()) {
-                                    nestedList_1.push_back(Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                  }
-                                } else {
-                                  decoder->ConsumeNextSingleElement();
-                                  Aws::StringStream ss_2;
-                                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                    auto nextType_2 = decoder->PeekType();
-                                    if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                      if (nextType_2.has_value()) {
-                                        decoder->ConsumeNextSingleElement();  // consume the Break
-                                      }
-                                      break;
-                                    }
-                                    auto val = decoder->PopNextTextVal();
-                                    if (val.has_value()) {
-                                      ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                    }
-                                  }
-                                  nestedList_1.push_back(ss_2.str());
-                                  ss_2.clear();
-                                }
-                              }
-                            }
-                          }
-                          m_denseSetMap[keyStr_1] = nestedList_1;
-                        }
-                      }
-                    }
-                  }
-                }
-                m_denseSetMapHasBeenSet = true;
-              }
-
-              else {
-                // Unknown key, skip the value
-                decoder->ConsumeNextWholeDataItem();
-              }
-              if ((decoder->LastError() != AWS_ERROR_UNKNOWN)) {
-                AWS_LOG_ERROR("RpcV2CborDenseMapsResult", "Invalid data received for %s", initialKeyStr.c_str());
-                break;
-              }
-            }
-          }
-        }
-      } else  // IndefMapStart
-      {
-        decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-        while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-          auto outerMapNextType = decoder->PeekType();
-          if (!outerMapNextType.has_value() || outerMapNextType.value() == CborType::Break) {
-            if (outerMapNextType.has_value()) {
-              decoder->ConsumeNextSingleElement();  // consume the Break
-            }
-            break;
-          }
-
-          auto initialKey = decoder->PopNextTextVal();
-          if (initialKey.has_value()) {
-            Aws::String initialKeyStr(reinterpret_cast<const char*>(initialKey.value().ptr), initialKey.value().len);
-
-            if (initialKeyStr == "denseStructMap") {
-              auto peekType_0 = decoder->PeekType();
-              if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                if (peekType_0.value() == CborType::MapStart) {
-                  auto mapSize_0 = decoder->PopNextMapStart();
-                  if (mapSize_0.has_value()) {
-                    for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        m_denseStructMap[keyStr_1] = GreetingStruct(decoder);
-                      }
-                    }
-                  }
-                } else  // IndefMapStart
-                {
-                  decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                    auto nextType_0 = decoder->PeekType();
-                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                      if (nextType_0.has_value()) {
-                        decoder->ConsumeNextSingleElement();  // consume the Break
-                      }
-                      break;
-                    }
-                    auto key_1 = decoder->PopNextTextVal();
-                    if (key_1.has_value()) {
-                      Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                      m_denseStructMap[keyStr_1] = GreetingStruct(decoder);
-                    }
-                  }
-                }
-              }
-              m_denseStructMapHasBeenSet = true;
-            }
-
-            else if (initialKeyStr == "denseNumberMap") {
-              auto peekType_0 = decoder->PeekType();
-              if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                if (peekType_0.value() == CborType::MapStart) {
-                  auto mapSize_0 = decoder->PopNextMapStart();
-                  if (mapSize_0.has_value()) {
-                    for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto peekType_1 = decoder->PeekType();
-                        if (peekType_1) {
-                          if (peekType_1.value() == Aws::Crt::Cbor::CborType::UInt) {
-                            auto val = decoder->PopNextUnsignedIntVal();
-                            if (val.has_value()) {
-                              m_denseNumberMap[keyStr_1] = static_cast<int64_t>(val.value());
-                            }
-                          } else {
-                            auto val = decoder->PopNextNegativeIntVal();
-                            if (val.has_value()) {
-                              m_denseNumberMap[keyStr_1] = static_cast<int64_t>(1 - val.value());
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                } else  // IndefMapStart
-                {
-                  decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                    auto nextType_0 = decoder->PeekType();
-                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                      if (nextType_0.has_value()) {
-                        decoder->ConsumeNextSingleElement();  // consume the Break
-                      }
-                      break;
-                    }
-                    auto key_1 = decoder->PopNextTextVal();
-                    if (key_1.has_value()) {
-                      Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                      auto peekType_1 = decoder->PeekType();
-                      if (peekType_1) {
-                        if (peekType_1.value() == Aws::Crt::Cbor::CborType::UInt) {
-                          auto val = decoder->PopNextUnsignedIntVal();
-                          if (val.has_value()) {
-                            m_denseNumberMap[keyStr_1] = static_cast<int64_t>(val.value());
-                          }
-                        } else {
-                          auto val = decoder->PopNextNegativeIntVal();
-                          if (val.has_value()) {
-                            m_denseNumberMap[keyStr_1] = static_cast<int64_t>(1 - val.value());
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-              m_denseNumberMapHasBeenSet = true;
-            }
-
-            else if (initialKeyStr == "denseBooleanMap") {
-              auto peekType_0 = decoder->PeekType();
-              if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                if (peekType_0.value() == CborType::MapStart) {
-                  auto mapSize_0 = decoder->PopNextMapStart();
-                  if (mapSize_0.has_value()) {
-                    for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto val = decoder->PopNextBooleanVal();
-                        if (val.has_value()) {
-                          m_denseBooleanMap[keyStr_1] = val.value();
-                        }
-                      }
-                    }
-                  }
-                } else  // IndefMapStart
-                {
-                  decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                    auto nextType_0 = decoder->PeekType();
-                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                      if (nextType_0.has_value()) {
-                        decoder->ConsumeNextSingleElement();  // consume the Break
-                      }
-                      break;
-                    }
-                    auto key_1 = decoder->PopNextTextVal();
-                    if (key_1.has_value()) {
-                      Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                      auto val = decoder->PopNextBooleanVal();
-                      if (val.has_value()) {
-                        m_denseBooleanMap[keyStr_1] = val.value();
-                      }
-                    }
-                  }
-                }
-              }
-              m_denseBooleanMapHasBeenSet = true;
-            }
-
-            else if (initialKeyStr == "denseStringMap") {
-              auto peekType_0 = decoder->PeekType();
-              if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                if (peekType_0.value() == CborType::MapStart) {
-                  auto mapSize_0 = decoder->PopNextMapStart();
-                  if (mapSize_0.has_value()) {
-                    for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto peekType_1 = decoder->PeekType();
-                        if (peekType_1) {
-                          if (peekType_1.value() == Aws::Crt::Cbor::CborType::Text) {
-                            auto val = decoder->PopNextTextVal();
-                            if (val.has_value()) {
-                              m_denseStringMap[keyStr_1] = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                            }
-                          } else {
-                            decoder->ConsumeNextSingleElement();
-                            Aws::StringStream ss_1;
-                            while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                              auto nextType_1 = decoder->PeekType();
-                              if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                                if (nextType_1.has_value()) {
-                                  decoder->ConsumeNextSingleElement();  // consume the Break
-                                }
-                                break;
-                              }
-                              auto val = decoder->PopNextTextVal();
-                              if (val.has_value()) {
-                                ss_1 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                              }
-                            }
-                            m_denseStringMap[keyStr_1] = ss_1.str();
-                            ss_1.clear();
-                          }
-                        }
-                      }
-                    }
-                  }
-                } else  // IndefMapStart
-                {
-                  decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                    auto nextType_0 = decoder->PeekType();
-                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                      if (nextType_0.has_value()) {
-                        decoder->ConsumeNextSingleElement();  // consume the Break
-                      }
-                      break;
-                    }
-                    auto key_1 = decoder->PopNextTextVal();
-                    if (key_1.has_value()) {
-                      Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                      auto peekType_1 = decoder->PeekType();
-                      if (peekType_1) {
-                        if (peekType_1.value() == Aws::Crt::Cbor::CborType::Text) {
-                          auto val = decoder->PopNextTextVal();
-                          if (val.has_value()) {
-                            m_denseStringMap[keyStr_1] = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                          }
-                        } else {
-                          decoder->ConsumeNextSingleElement();
-                          Aws::StringStream ss_1;
-                          while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                            auto nextType_1 = decoder->PeekType();
-                            if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                              if (nextType_1.has_value()) {
-                                decoder->ConsumeNextSingleElement();  // consume the Break
-                              }
-                              break;
-                            }
-                            auto val = decoder->PopNextTextVal();
-                            if (val.has_value()) {
-                              ss_1 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                            }
-                          }
-                          m_denseStringMap[keyStr_1] = ss_1.str();
-                          ss_1.clear();
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-              m_denseStringMapHasBeenSet = true;
-            }
-
-            else if (initialKeyStr == "denseSetMap") {
-              auto peekType_0 = decoder->PeekType();
-              if (peekType_0.has_value() && (peekType_0.value() == CborType::MapStart || peekType_0.value() == CborType::IndefMapStart)) {
-                if (peekType_0.value() == CborType::MapStart) {
-                  auto mapSize_0 = decoder->PopNextMapStart();
-                  if (mapSize_0.has_value()) {
-                    for (size_t j_0 = 0; j_0 < mapSize_0.value(); j_0++) {
-                      auto key_1 = decoder->PopNextTextVal();
-                      if (key_1.has_value()) {
-                        Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                        auto nestedList_1 = Vector<Aws::String>();
-                        auto peekType_1 = decoder->PeekType();
-                        if (peekType_1.has_value() &&
-                            (peekType_1.value() == CborType::ArrayStart || peekType_1.value() == CborType::IndefArrayStart)) {
-                          if (peekType_1.value() == CborType::ArrayStart) {
-                            auto listSize_1 = decoder->PopNextArrayStart();
-                            if (listSize_1.has_value()) {
-                              for (size_t j_1 = 0; j_1 < listSize_1.value(); j_1++) {
-                                auto peekType_2 = decoder->PeekType();
-                                if (peekType_2.has_value()) {
-                                  if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                    auto val = decoder->PopNextTextVal();
-                                    if (val.has_value()) {
-                                      nestedList_1.push_back(Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                    }
-                                  } else {
-                                    decoder->ConsumeNextSingleElement();
-                                    Aws::StringStream ss_2;
-                                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                      auto nextType_2 = decoder->PeekType();
-                                      if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                        if (nextType_2.has_value()) {
-                                          decoder->ConsumeNextSingleElement();  // consume the Break
-                                        }
-                                        break;
-                                      }
-                                      auto val = decoder->PopNextTextVal();
-                                      if (val.has_value()) {
-                                        ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                      }
-                                    }
-                                    nestedList_1.push_back(ss_2.str());
-                                    ss_2.clear();
-                                  }
-                                }
-                              }
-                            }
-                          } else  // IndefArrayStart
-                          {
-                            decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
-                            while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                              auto nextType_1 = decoder->PeekType();
-                              if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                                if (nextType_1.has_value()) {
-                                  decoder->ConsumeNextSingleElement();  // consume the Break
-                                }
-                                break;
-                              }
-                              auto peekType_2 = decoder->PeekType();
-                              if (peekType_2.has_value()) {
-                                if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                  auto val = decoder->PopNextTextVal();
-                                  if (val.has_value()) {
-                                    nestedList_1.push_back(Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                  }
-                                } else {
-                                  decoder->ConsumeNextSingleElement();
-                                  Aws::StringStream ss_2;
-                                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                    auto nextType_2 = decoder->PeekType();
-                                    if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                      if (nextType_2.has_value()) {
-                                        decoder->ConsumeNextSingleElement();  // consume the Break
-                                      }
-                                      break;
-                                    }
-                                    auto val = decoder->PopNextTextVal();
-                                    if (val.has_value()) {
-                                      ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                    }
-                                  }
-                                  nestedList_1.push_back(ss_2.str());
-                                  ss_2.clear();
-                                }
-                              }
-                            }
-                          }
-                          m_denseSetMap[keyStr_1] = nestedList_1;
-                        }
-                      }
-                    }
-                  }
-                } else  // IndefMapStart
-                {
-                  decoder->ConsumeNextSingleElement();  // consume the IndefMapStart
-                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                    auto nextType_0 = decoder->PeekType();
-                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
-                      if (nextType_0.has_value()) {
-                        decoder->ConsumeNextSingleElement();  // consume the Break
-                      }
-                      break;
-                    }
-                    auto key_1 = decoder->PopNextTextVal();
-                    if (key_1.has_value()) {
-                      Aws::String keyStr_1 = Aws::String(reinterpret_cast<const char*>(key_1.value().ptr), key_1.value().len);
-                      auto nestedList_1 = Vector<Aws::String>();
-                      auto peekType_1 = decoder->PeekType();
-                      if (peekType_1.has_value() &&
-                          (peekType_1.value() == CborType::ArrayStart || peekType_1.value() == CborType::IndefArrayStart)) {
-                        if (peekType_1.value() == CborType::ArrayStart) {
-                          auto listSize_1 = decoder->PopNextArrayStart();
-                          if (listSize_1.has_value()) {
-                            for (size_t j_1 = 0; j_1 < listSize_1.value(); j_1++) {
-                              auto peekType_2 = decoder->PeekType();
-                              if (peekType_2.has_value()) {
-                                if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                  auto val = decoder->PopNextTextVal();
-                                  if (val.has_value()) {
-                                    nestedList_1.push_back(Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                  }
-                                } else {
-                                  decoder->ConsumeNextSingleElement();
-                                  Aws::StringStream ss_2;
-                                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                    auto nextType_2 = decoder->PeekType();
-                                    if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                      if (nextType_2.has_value()) {
-                                        decoder->ConsumeNextSingleElement();  // consume the Break
-                                      }
-                                      break;
-                                    }
-                                    auto val = decoder->PopNextTextVal();
-                                    if (val.has_value()) {
-                                      ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                    }
-                                  }
-                                  nestedList_1.push_back(ss_2.str());
-                                  ss_2.clear();
-                                }
-                              }
-                            }
-                          }
-                        } else  // IndefArrayStart
-                        {
-                          decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
-                          while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                            auto nextType_1 = decoder->PeekType();
-                            if (!nextType_1.has_value() || nextType_1.value() == CborType::Break) {
-                              if (nextType_1.has_value()) {
-                                decoder->ConsumeNextSingleElement();  // consume the Break
-                              }
-                              break;
-                            }
-                            auto peekType_2 = decoder->PeekType();
-                            if (peekType_2.has_value()) {
-                              if (peekType_2.value() == Aws::Crt::Cbor::CborType::Text) {
-                                auto val = decoder->PopNextTextVal();
-                                if (val.has_value()) {
-                                  nestedList_1.push_back(Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
-                                }
-                              } else {
-                                decoder->ConsumeNextSingleElement();
-                                Aws::StringStream ss_2;
-                                while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
-                                  auto nextType_2 = decoder->PeekType();
-                                  if (!nextType_2.has_value() || nextType_2.value() == CborType::Break) {
-                                    if (nextType_2.has_value()) {
-                                      decoder->ConsumeNextSingleElement();  // consume the Break
-                                    }
-                                    break;
-                                  }
-                                  auto val = decoder->PopNextTextVal();
-                                  if (val.has_value()) {
-                                    ss_2 << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
-                                  }
-                                }
-                                nestedList_1.push_back(ss_2.str());
-                                ss_2.clear();
-                              }
-                            }
-                          }
-                        }
-                        m_denseSetMap[keyStr_1] = nestedList_1;
-                      }
-                    }
-                  }
-                }
-              }
-              m_denseSetMapHasBeenSet = true;
-            }
-
-            else {
-              // Unknown key, skip the value
-              decoder->ConsumeNextWholeDataItem();
-            }
-          }
-        }
-      }
-    }
-  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");
@@ -926,4 +49,190 @@ RpcV2CborDenseMapsResult& RpcV2CborDenseMapsResult::operator=(const Aws::AmazonW
   }
 
   return *this;
+}
+
+namespace Aws {
+namespace RpcV2Protocol {
+namespace Model {
+namespace {
+template <typename Adapter>
+class RpcV2CborDenseMapsResultSchemaCache {
+ public:
+  static std::shared_ptr<const smithy::schema::Schema> Get() {
+    if (std::shared_ptr<const smithy::schema::Schema>* cached = s_schema.load(std::memory_order_acquire)) {
+      return *cached;
+    }
+    std::lock_guard<std::mutex> lock(s_mutex);
+    if (std::shared_ptr<const smithy::schema::Schema>* cached = s_schema.load(std::memory_order_relaxed)) {
+      return *cached;
+    }
+    std::shared_ptr<const smithy::schema::Schema>* built =
+        Aws::New<std::shared_ptr<const smithy::schema::Schema>>("RpcV2CborDenseMapsResultSchemaCache", Adapter::BuildSchema());
+    Aws::Utils::ComponentRegistry::RegisterComponent("RpcV2CborDenseMapsResultSchemaCache", built, &Release);
+    s_schema.store(built, std::memory_order_release);
+    return *built;
+  }
+
+ private:
+  static void Release(void* schema, int64_t) {
+    s_schema.store(nullptr, std::memory_order_release);
+    Aws::Delete(static_cast<std::shared_ptr<const smithy::schema::Schema>*>(schema));
+  }
+
+  static std::atomic<std::shared_ptr<const smithy::schema::Schema>*> s_schema;
+  static std::mutex s_mutex;
+};
+template <typename Adapter>
+std::atomic<std::shared_ptr<const smithy::schema::Schema>*> RpcV2CborDenseMapsResultSchemaCache<Adapter>::s_schema{nullptr};
+template <typename Adapter>
+std::mutex RpcV2CborDenseMapsResultSchemaCache<Adapter>::s_mutex;
+
+class RpcV2CborDenseMapsResult_GreetingStructSchemaSerdeDeser final : public smithy::schema::SerializableStruct {
+ public:
+  explicit RpcV2CborDenseMapsResult_GreetingStructSchemaSerdeDeser(GreetingStruct& obj)
+      : m_obj(obj), m_schema(RpcV2CborDenseMapsResultSchemaCache<RpcV2CborDenseMapsResult_GreetingStructSchemaSerdeDeser>::Get()) {}
+  const smithy::schema::Schema& GetSchema() const override { return *m_schema; }
+  void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
+  void From(const smithy::schema::Schema& memberSchema, smithy::schema::ShapeDeserializer& deserializer) override;
+  static std::shared_ptr<const smithy::schema::Schema> BuildSchema();
+
+ private:
+  GreetingStruct& m_obj;
+  const std::shared_ptr<const smithy::schema::Schema> m_schema;
+};
+
+class RpcV2CborDenseMapsResultDeserializable final : public smithy::schema::SerializableStruct {
+ public:
+  explicit RpcV2CborDenseMapsResultDeserializable(RpcV2CborDenseMapsResult& obj)
+      : m_obj(obj), m_schema(RpcV2CborDenseMapsResultSchemaCache<RpcV2CborDenseMapsResultDeserializable>::Get()) {}
+  const smithy::schema::Schema& GetSchema() const override { return *m_schema; }
+  void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
+  void From(const smithy::schema::Schema& memberSchema, smithy::schema::ShapeDeserializer& deserializer) override;
+  static std::shared_ptr<const smithy::schema::Schema> BuildSchema();
+
+ private:
+  RpcV2CborDenseMapsResult& m_obj;
+  const std::shared_ptr<const smithy::schema::Schema> m_schema;
+};
+
+void RpcV2CborDenseMapsResult_GreetingStructSchemaSerdeDeser::From(const smithy::schema::Schema& memberSchema,
+                                                                   smithy::schema::ShapeDeserializer& deserializer) {
+  const Aws::String memberName = memberSchema.GetMemberName();
+  if (memberName == "hi") {
+    auto value0 = deserializer.ReadString(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetHi(*value0);
+    }
+    return;
+  }
+}
+
+std::shared_ptr<const smithy::schema::Schema> RpcV2CborDenseMapsResult_GreetingStructSchemaSerdeDeser::BuildSchema() {
+  return smithy::schema::Schema::StructureBuilder("GreetingStruct").PutMember("hi", smithy::schema::Schema::CreateString("hi")).Build();
+}
+
+void RpcV2CborDenseMapsResultDeserializable::From(const smithy::schema::Schema& memberSchema,
+                                                  smithy::schema::ShapeDeserializer& deserializer) {
+  const Aws::String memberName = memberSchema.GetMemberName();
+  if (memberName == "denseStructMap") {
+    Aws::Map<Aws::String, GreetingStruct> map0;
+    deserializer.ReadMap(memberSchema, [&](const Aws::String& key0, smithy::schema::ShapeDeserializer& valueDeserializer0) {
+      GreetingStruct nested1;
+      RpcV2CborDenseMapsResult_GreetingStructSchemaSerdeDeser{nested1}.Deserialize(valueDeserializer0);
+      map0[key0] = std::move(nested1);
+    });
+    m_obj.SetDenseStructMap(std::move(map0));
+    return;
+  }
+  if (memberName == "denseNumberMap") {
+    Aws::Map<Aws::String, int64_t> map0;
+    deserializer.ReadMap(memberSchema, [&](const Aws::String& key0, smithy::schema::ShapeDeserializer& valueDeserializer0) {
+      const smithy::schema::Schema& valueSchema0 = *memberSchema.GetMemberTarget().value()->GetMember("value").value();
+      auto value1 = valueDeserializer0.ReadInteger(valueSchema0);
+      if (value1.has_value()) {
+        map0[key0] = *value1;
+      }
+    });
+    m_obj.SetDenseNumberMap(std::move(map0));
+    return;
+  }
+  if (memberName == "denseBooleanMap") {
+    Aws::Map<Aws::String, bool> map0;
+    deserializer.ReadMap(memberSchema, [&](const Aws::String& key0, smithy::schema::ShapeDeserializer& valueDeserializer0) {
+      const smithy::schema::Schema& valueSchema0 = *memberSchema.GetMemberTarget().value()->GetMember("value").value();
+      auto value1 = valueDeserializer0.ReadBoolean(valueSchema0);
+      if (value1.has_value()) {
+        map0[key0] = *value1;
+      }
+    });
+    m_obj.SetDenseBooleanMap(std::move(map0));
+    return;
+  }
+  if (memberName == "denseStringMap") {
+    Aws::Map<Aws::String, Aws::String> map0;
+    deserializer.ReadMap(memberSchema, [&](const Aws::String& key0, smithy::schema::ShapeDeserializer& valueDeserializer0) {
+      const smithy::schema::Schema& valueSchema0 = *memberSchema.GetMemberTarget().value()->GetMember("value").value();
+      auto value1 = valueDeserializer0.ReadString(valueSchema0);
+      if (value1.has_value()) {
+        map0[key0] = *value1;
+      }
+    });
+    m_obj.SetDenseStringMap(std::move(map0));
+    return;
+  }
+  if (memberName == "denseSetMap") {
+    Aws::Map<Aws::String, Aws::Vector<Aws::String>> map0;
+    deserializer.ReadMap(memberSchema, [&](const Aws::String& key0, smithy::schema::ShapeDeserializer& valueDeserializer0) {
+      const smithy::schema::Schema& valueSchema0 = *memberSchema.GetMemberTarget().value()->GetMember("value").value();
+      Aws::Vector<Aws::String> list1;
+      valueDeserializer0.ReadList(valueSchema0, [&](smithy::schema::ShapeDeserializer& itemDeserializer1) {
+        const smithy::schema::Schema& itemSchema1 = *valueSchema0.GetMemberTarget().value()->GetMember("member").value();
+        auto value2 = itemDeserializer1.ReadString(itemSchema1);
+        if (value2.has_value()) {
+          list1.push_back(*value2);
+        }
+      });
+      map0[key0] = std::move(list1);
+    });
+    m_obj.SetDenseSetMap(std::move(map0));
+    return;
+  }
+}
+
+std::shared_ptr<const smithy::schema::Schema> RpcV2CborDenseMapsResultDeserializable::BuildSchema() {
+  return smithy::schema::Schema::StructureBuilder("RpcV2CborDenseMapsResult")
+      .PutMember(
+          "denseStructMap",
+          smithy::schema::Schema::MapBuilder("DenseStructMap")
+              .PutMember("key", smithy::schema::Schema::CreateString("key"))
+              .PutMember("value", RpcV2CborDenseMapsResultSchemaCache<RpcV2CborDenseMapsResult_GreetingStructSchemaSerdeDeser>::Get())
+              .Build())
+      .PutMember("denseNumberMap", smithy::schema::Schema::MapBuilder("DenseNumberMap")
+                                       .PutMember("key", smithy::schema::Schema::CreateString("key"))
+                                       .PutMember("value", smithy::schema::Schema::CreateInteger("value"))
+                                       .Build())
+      .PutMember("denseBooleanMap", smithy::schema::Schema::MapBuilder("DenseBooleanMap")
+                                        .PutMember("key", smithy::schema::Schema::CreateString("key"))
+                                        .PutMember("value", smithy::schema::Schema::CreateBoolean("value"))
+                                        .Build())
+      .PutMember("denseStringMap", smithy::schema::Schema::MapBuilder("DenseStringMap")
+                                       .PutMember("key", smithy::schema::Schema::CreateString("key"))
+                                       .PutMember("value", smithy::schema::Schema::CreateString("value"))
+                                       .Build())
+      .PutMember("denseSetMap", smithy::schema::Schema::MapBuilder("DenseSetMap")
+                                    .PutMember("key", smithy::schema::Schema::CreateString("key"))
+                                    .PutMember("value", smithy::schema::Schema::ListBuilder("StringSet")
+                                                            .PutMember("member", smithy::schema::Schema::CreateString("member"))
+                                                            .Build())
+                                    .Build())
+      .Build();
+}
+
+}  // namespace
+}  // namespace Model
+}  // namespace RpcV2Protocol
+}  // namespace Aws
+
+Aws::UniquePtr<smithy::schema::SerializableStruct> RpcV2CborDenseMapsResult::GetSchemaSerdeOutput() {
+  return Aws::MakeUnique<RpcV2CborDenseMapsResultDeserializable>("RpcV2CborDenseMapsResultDeserializable", *this);
 }
