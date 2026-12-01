@@ -809,6 +809,8 @@
 #include <aws/ec2/model/ExportImageResponse.h>
 #include <aws/ec2/model/ExportTransitGatewayRoutesResponse.h>
 #include <aws/ec2/model/ExportVerifiedAccessInstanceClientConfigurationResponse.h>
+#include <aws/ec2/model/FailoverVolumesRequest.h>
+#include <aws/ec2/model/FailoverVolumesResponse.h>
 #include <aws/ec2/model/GetActiveVpnTunnelStatusResponse.h>
 #include <aws/ec2/model/GetAllowedImagesSettingsRequest.h>
 #include <aws/ec2/model/GetAllowedImagesSettingsResponse.h>
@@ -1713,6 +1715,7 @@ class ExportClientVpnClientConfigurationRequest;
 class ExportImageRequest;
 class ExportTransitGatewayRoutesRequest;
 class ExportVerifiedAccessInstanceClientConfigurationRequest;
+class FailoverVolumesRequest;
 class GetActiveVpnTunnelStatusRequest;
 class GetAllowedImagesSettingsRequest;
 class GetAssociatedEnclaveCertificateIamRolesRequest;
@@ -2619,6 +2622,7 @@ typedef Aws::Utils::Outcome<ExportImageResponse, EC2Error> ExportImageOutcome;
 typedef Aws::Utils::Outcome<ExportTransitGatewayRoutesResponse, EC2Error> ExportTransitGatewayRoutesOutcome;
 typedef Aws::Utils::Outcome<ExportVerifiedAccessInstanceClientConfigurationResponse, EC2Error>
     ExportVerifiedAccessInstanceClientConfigurationOutcome;
+typedef Aws::Utils::Outcome<FailoverVolumesResponse, EC2Error> FailoverVolumesOutcome;
 typedef Aws::Utils::Outcome<GetActiveVpnTunnelStatusResponse, EC2Error> GetActiveVpnTunnelStatusOutcome;
 typedef Aws::Utils::Outcome<GetAllowedImagesSettingsResponse, EC2Error> GetAllowedImagesSettingsOutcome;
 typedef Aws::Utils::Outcome<GetAssociatedEnclaveCertificateIamRolesResponse, EC2Error> GetAssociatedEnclaveCertificateIamRolesOutcome;
@@ -3516,6 +3520,7 @@ typedef std::future<ExportClientVpnClientConfigurationOutcome> ExportClientVpnCl
 typedef std::future<ExportImageOutcome> ExportImageOutcomeCallable;
 typedef std::future<ExportTransitGatewayRoutesOutcome> ExportTransitGatewayRoutesOutcomeCallable;
 typedef std::future<ExportVerifiedAccessInstanceClientConfigurationOutcome> ExportVerifiedAccessInstanceClientConfigurationOutcomeCallable;
+typedef std::future<FailoverVolumesOutcome> FailoverVolumesOutcomeCallable;
 typedef std::future<GetActiveVpnTunnelStatusOutcome> GetActiveVpnTunnelStatusOutcomeCallable;
 typedef std::future<GetAllowedImagesSettingsOutcome> GetAllowedImagesSettingsOutcomeCallable;
 typedef std::future<GetAssociatedEnclaveCertificateIamRolesOutcome> GetAssociatedEnclaveCertificateIamRolesOutcomeCallable;
@@ -5861,6 +5866,9 @@ typedef std::function<void(const EC2Client*, const Model::ExportVerifiedAccessIn
                            const Model::ExportVerifiedAccessInstanceClientConfigurationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ExportVerifiedAccessInstanceClientConfigurationResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::FailoverVolumesRequest&, const Model::FailoverVolumesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    FailoverVolumesResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::GetActiveVpnTunnelStatusRequest&, const Model::GetActiveVpnTunnelStatusOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetActiveVpnTunnelStatusResponseReceivedHandler;

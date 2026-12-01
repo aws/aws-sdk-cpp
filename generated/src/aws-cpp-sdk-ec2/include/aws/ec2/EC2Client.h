@@ -19989,6 +19989,47 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS
+   * volume, or fails over all Multi-AZ volumes that are attached to an instance and
+   * have their active replica in the instance's Availability Zone. During a
+   * failover, EBS promotes the standby replica to the active replica. After the
+   * failover, the volume's active and standby Availability Zones are swapped.</p>
+   * <p>Specify either a <code>VolumeId</code> or an <code>InstanceId</code>:</p>
+   * <ul> <li> <p> <code>VolumeId</code>: Fails over the specified volume.</p> </li>
+   * <li> <p> <code>InstanceId</code>: Fails over all Multi-AZ volumes that are
+   * attached to the instance and have their active replica in the instance's
+   * Availability Zone. The following attached volumes are not failed over:</p> <ul>
+   * <li> <p>Volumes that are not Multi-AZ volumes.</p> </li> <li> <p>Multi-AZ
+   * volumes whose standby replica is in the instance's Availability Zone.</p> </li>
+   * </ul> <p>When you specify <code>InstanceId</code>, all of the volumes fail over
+   * together, and the failover is crash-consistent across all of the volumes. The
+   * failover is atomic: either all of the volumes fail over, or none of them do.</p>
+   * </li> </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::FailoverVolumesOutcome FailoverVolumes(const Model::FailoverVolumesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for FailoverVolumes that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename FailoverVolumesRequestT = Model::FailoverVolumesRequest>
+  Model::FailoverVolumesOutcomeCallable FailoverVolumesCallable(const FailoverVolumesRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::FailoverVolumes, request);
+  }
+
+  /**
+   * An Async wrapper for FailoverVolumes that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename FailoverVolumesRequestT = Model::FailoverVolumesRequest>
+  void FailoverVolumesAsync(const FailoverVolumesResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                            const FailoverVolumesRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::FailoverVolumes, request, handler, context);
+  }
+
+  /**
    * <p>Returns the currently negotiated security parameters for an active VPN
    * tunnel, including IKE version, DH groups, encryption algorithms, and integrity
    * algorithms.</p><p><h3>See Also:</h3>   <a

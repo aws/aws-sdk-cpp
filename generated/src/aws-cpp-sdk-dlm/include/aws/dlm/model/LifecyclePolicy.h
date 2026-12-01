@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/dlm/DLM_EXPORTS.h>
 #include <aws/dlm/model/GettablePolicyStateValues.h>
+#include <aws/dlm/model/PolicyClassValues.h>
 #include <aws/dlm/model/PolicyDetails.h>
 
 #include <utility>
@@ -224,8 +225,8 @@ class LifecyclePolicy {
   /**
    * <p>Indicates whether the policy is a default lifecycle policy or a custom
    * lifecycle policy.</p> <ul> <li> <p> <code>true</code> - the policy is a default
-   * policy.</p> </li> <li> <p> <code>false</code> - the policy is a custom
-   * policy.</p> </li> </ul>
+   * policy.</p> </li> <li> <p> <code>false</code> - the policy is a custom policy or
+   * a MultiAvailabilityZone policy.</p> </li> </ul>
    */
   inline bool GetDefaultPolicy() const { return m_defaultPolicy; }
   inline bool DefaultPolicyHasBeenSet() const { return m_defaultPolicyHasBeenSet; }
@@ -235,6 +236,24 @@ class LifecyclePolicy {
   }
   inline LifecyclePolicy& WithDefaultPolicy(bool value) {
     SetDefaultPolicy(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The class of the lifecycle policy. Returned only for policies that have a
+   * class. Currently, the only value returned is
+   * <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+   */
+  inline PolicyClassValues GetPolicyClass() const { return m_policyClass; }
+  inline bool PolicyClassHasBeenSet() const { return m_policyClassHasBeenSet; }
+  inline void SetPolicyClass(PolicyClassValues value) {
+    m_policyClassHasBeenSet = true;
+    m_policyClass = value;
+  }
+  inline LifecyclePolicy& WithPolicyClass(PolicyClassValues value) {
+    SetPolicyClass(value);
     return *this;
   }
   ///@}
@@ -260,6 +279,8 @@ class LifecyclePolicy {
   Aws::String m_policyArn;
 
   bool m_defaultPolicy{false};
+
+  PolicyClassValues m_policyClass{PolicyClassValues::NOT_SET};
   bool m_policyIdHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_stateHasBeenSet = false;
@@ -271,6 +292,7 @@ class LifecyclePolicy {
   bool m_tagsHasBeenSet = false;
   bool m_policyArnHasBeenSet = false;
   bool m_defaultPolicyHasBeenSet = false;
+  bool m_policyClassHasBeenSet = false;
 };
 
 }  // namespace Model

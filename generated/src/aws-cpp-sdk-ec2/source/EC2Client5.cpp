@@ -116,10 +116,10 @@
 #include <aws/ec2/model/ExportImageRequest.h>
 #include <aws/ec2/model/ExportTransitGatewayRoutesRequest.h>
 #include <aws/ec2/model/ExportVerifiedAccessInstanceClientConfigurationRequest.h>
+#include <aws/ec2/model/FailoverVolumesRequest.h>
 #include <aws/ec2/model/GetActiveVpnTunnelStatusRequest.h>
 #include <aws/ec2/model/GetAllowedImagesSettingsRequest.h>
 #include <aws/ec2/model/GetAssociatedEnclaveCertificateIamRolesRequest.h>
-#include <aws/ec2/model/GetAssociatedIpv6PoolCidrsRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -742,6 +742,12 @@ ExportVerifiedAccessInstanceClientConfigurationOutcome EC2Client::ExportVerified
                             : ExportVerifiedAccessInstanceClientConfigurationOutcome(std::move(result.GetError()));
 }
 
+FailoverVolumesOutcome EC2Client::FailoverVolumes(const FailoverVolumesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? FailoverVolumesOutcome(result.GetResultWithOwnership())
+                            : FailoverVolumesOutcome(std::move(result.GetError()));
+}
+
 GetActiveVpnTunnelStatusOutcome EC2Client::GetActiveVpnTunnelStatus(const GetActiveVpnTunnelStatusRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetActiveVpnTunnelStatusOutcome(result.GetResultWithOwnership())
@@ -759,10 +765,4 @@ GetAssociatedEnclaveCertificateIamRolesOutcome EC2Client::GetAssociatedEnclaveCe
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetAssociatedEnclaveCertificateIamRolesOutcome(result.GetResultWithOwnership())
                             : GetAssociatedEnclaveCertificateIamRolesOutcome(std::move(result.GetError()));
-}
-
-GetAssociatedIpv6PoolCidrsOutcome EC2Client::GetAssociatedIpv6PoolCidrs(const GetAssociatedIpv6PoolCidrsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetAssociatedIpv6PoolCidrsOutcome(result.GetResultWithOwnership())
-                            : GetAssociatedIpv6PoolCidrsOutcome(std::move(result.GetError()));
 }

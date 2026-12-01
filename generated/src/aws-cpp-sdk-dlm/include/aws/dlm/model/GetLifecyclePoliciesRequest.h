@@ -10,6 +10,7 @@
 #include <aws/dlm/DLM_EXPORTS.h>
 #include <aws/dlm/model/DefaultPoliciesTypeValues.h>
 #include <aws/dlm/model/GettablePolicyStateValues.h>
+#include <aws/dlm/model/PolicyClassValues.h>
 #include <aws/dlm/model/ResourceTypeValues.h>
 
 #include <utility>
@@ -170,6 +171,26 @@ class GetLifecyclePoliciesRequest : public DLMRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the class of policies to get. A policy's class defines its overall
+   * behavior, including target selection, cadence, and retention. Currently, the
+   * only supported value is:</p> <ul> <li> <p>
+   * <code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the
+   * MultiAvailabilityZone policy.</p> </li> </ul>
+   */
+  inline PolicyClassValues GetPolicyClass() const { return m_policyClass; }
+  inline bool PolicyClassHasBeenSet() const { return m_policyClassHasBeenSet; }
+  inline void SetPolicyClass(PolicyClassValues value) {
+    m_policyClassHasBeenSet = true;
+    m_policyClass = value;
+  }
+  inline GetLifecyclePoliciesRequest& WithPolicyClass(PolicyClassValues value) {
+    SetPolicyClass(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Aws::String> m_policyIds;
 
@@ -182,12 +203,15 @@ class GetLifecyclePoliciesRequest : public DLMRequest {
   Aws::Vector<Aws::String> m_tagsToAdd;
 
   DefaultPoliciesTypeValues m_defaultPolicyType{DefaultPoliciesTypeValues::NOT_SET};
+
+  PolicyClassValues m_policyClass{PolicyClassValues::NOT_SET};
   bool m_policyIdsHasBeenSet = false;
   bool m_stateHasBeenSet = false;
   bool m_resourceTypesHasBeenSet = false;
   bool m_targetTagsHasBeenSet = false;
   bool m_tagsToAddHasBeenSet = false;
   bool m_defaultPolicyTypeHasBeenSet = false;
+  bool m_policyClassHasBeenSet = false;
 };
 
 }  // namespace Model

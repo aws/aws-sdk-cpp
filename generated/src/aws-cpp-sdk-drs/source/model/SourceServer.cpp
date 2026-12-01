@@ -78,6 +78,10 @@ SourceServer& SourceServer::operator=(JsonView jsonValue) {
     m_agentVersion = jsonValue.GetString("agentVersion");
     m_agentVersionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("multiAzEnabledType")) {
+    m_multiAzEnabledType = MultiAzEnabledTypeMapper::GetMultiAzEnabledTypeForName(jsonValue.GetString("multiAzEnabledType"));
+    m_multiAzEnabledTypeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -142,6 +146,10 @@ JsonValue SourceServer::Jsonize() const {
 
   if (m_agentVersionHasBeenSet) {
     payload.WithString("agentVersion", m_agentVersion);
+  }
+
+  if (m_multiAzEnabledTypeHasBeenSet) {
+    payload.WithString("multiAzEnabledType", MultiAzEnabledTypeMapper::GetNameForMultiAzEnabledType(m_multiAzEnabledType));
   }
 
   return payload;

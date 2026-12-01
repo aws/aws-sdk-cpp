@@ -20,6 +20,7 @@
 
 /* Service model headers required in LakeFormationClient header */
 #include <aws/lakeformation/model/AddLFTagsToResourceResult.h>
+#include <aws/lakeformation/model/AnalyzeAccessResult.h>
 #include <aws/lakeformation/model/AssumeDecoratedRoleWithSAMLResult.h>
 #include <aws/lakeformation/model/AttachRLSPolicyResult.h>
 #include <aws/lakeformation/model/BatchGrantPermissionsResult.h>
@@ -143,6 +144,7 @@ using LakeFormationEndpointProvider = Aws::LakeFormation::Endpoint::LakeFormatio
 namespace Model {
 /* Service model forward declarations required in LakeFormationClient header */
 class AddLFTagsToResourceRequest;
+class AnalyzeAccessRequest;
 class AssumeDecoratedRoleWithSAMLRequest;
 class AttachRLSPolicyRequest;
 class BatchGrantPermissionsRequest;
@@ -217,6 +219,7 @@ class UpdateTableStorageOptimizerRequest;
 
 /* Service model Outcome class definitions */
 typedef Aws::Utils::Outcome<AddLFTagsToResourceResult, LakeFormationError> AddLFTagsToResourceOutcome;
+typedef Aws::Utils::Outcome<AnalyzeAccessResult, LakeFormationError> AnalyzeAccessOutcome;
 typedef Aws::Utils::Outcome<AssumeDecoratedRoleWithSAMLResult, LakeFormationError> AssumeDecoratedRoleWithSAMLOutcome;
 typedef Aws::Utils::Outcome<AttachRLSPolicyResult, LakeFormationError> AttachRLSPolicyOutcome;
 typedef Aws::Utils::Outcome<BatchGrantPermissionsResult, LakeFormationError> BatchGrantPermissionsOutcome;
@@ -295,6 +298,7 @@ typedef Aws::Utils::Outcome<UpdateTableStorageOptimizerResult, LakeFormationErro
 
 /* Service model Outcome callable definitions */
 typedef std::future<AddLFTagsToResourceOutcome> AddLFTagsToResourceOutcomeCallable;
+typedef std::future<AnalyzeAccessOutcome> AnalyzeAccessOutcomeCallable;
 typedef std::future<AssumeDecoratedRoleWithSAMLOutcome> AssumeDecoratedRoleWithSAMLOutcomeCallable;
 typedef std::future<AttachRLSPolicyOutcome> AttachRLSPolicyOutcomeCallable;
 typedef std::future<BatchGrantPermissionsOutcome> BatchGrantPermissionsOutcomeCallable;
@@ -375,6 +379,9 @@ class LakeFormationClient;
 typedef std::function<void(const LakeFormationClient*, const Model::AddLFTagsToResourceRequest&, const Model::AddLFTagsToResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AddLFTagsToResourceResponseReceivedHandler;
+typedef std::function<void(const LakeFormationClient*, const Model::AnalyzeAccessRequest&, const Model::AnalyzeAccessOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AnalyzeAccessResponseReceivedHandler;
 typedef std::function<void(const LakeFormationClient*, const Model::AssumeDecoratedRoleWithSAMLRequest&,
                            const Model::AssumeDecoratedRoleWithSAMLOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AssumeDecoratedRoleWithSAMLResponseReceivedHandler;

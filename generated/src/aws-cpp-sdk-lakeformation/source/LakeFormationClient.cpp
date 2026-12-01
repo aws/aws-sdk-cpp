@@ -21,6 +21,7 @@
 #include <aws/lakeformation/LakeFormationEndpointProvider.h>
 #include <aws/lakeformation/LakeFormationErrorMarshaller.h>
 #include <aws/lakeformation/model/AddLFTagsToResourceRequest.h>
+#include <aws/lakeformation/model/AnalyzeAccessRequest.h>
 #include <aws/lakeformation/model/AssumeDecoratedRoleWithSAMLRequest.h>
 #include <aws/lakeformation/model/AttachRLSPolicyRequest.h>
 #include <aws/lakeformation/model/BatchGrantPermissionsRequest.h>
@@ -256,6 +257,16 @@ AddLFTagsToResourceOutcome LakeFormationClient::AddLFTagsToResource(const AddLFT
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AddLFTagsToResourceOutcome(result.GetResultWithOwnership())
                             : AddLFTagsToResourceOutcome(std::move(result.GetError()));
+}
+
+AnalyzeAccessOutcome LakeFormationClient::AnalyzeAccess(const AnalyzeAccessRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/AnalyzeAccess");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AnalyzeAccessOutcome(result.GetResultWithOwnership()) : AnalyzeAccessOutcome(std::move(result.GetError()));
 }
 
 AssumeDecoratedRoleWithSAMLOutcome LakeFormationClient::AssumeDecoratedRoleWithSAML(

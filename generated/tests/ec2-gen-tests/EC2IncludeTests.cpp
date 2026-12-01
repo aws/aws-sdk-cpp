@@ -1727,6 +1727,10 @@
 #include <aws/ec2/model/ExternalAuthorityConfiguration.h>
 #include <aws/ec2/model/FailedCapacityReservationFleetCancellationResponse.h>
 #include <aws/ec2/model/FailedQueuedPurchaseDeletion.h>
+#include <aws/ec2/model/FailoverAvailabilityZone.h>
+#include <aws/ec2/model/FailoverReadiness.h>
+#include <aws/ec2/model/FailoverVolumesRequest.h>
+#include <aws/ec2/model/FailoverVolumesResponse.h>
 #include <aws/ec2/model/FastLaunchLaunchTemplateSpecificationRequest.h>
 #include <aws/ec2/model/FastLaunchLaunchTemplateSpecificationResponse.h>
 #include <aws/ec2/model/FastLaunchResourceType.h>
@@ -2622,6 +2626,11 @@
 #include <aws/ec2/model/MoveCapacityReservationInstancesResponse.h>
 #include <aws/ec2/model/MoveStatus.h>
 #include <aws/ec2/model/MovingAddressStatus.h>
+#include <aws/ec2/model/MultiAvailabilityZoneStatusDetails.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfigurationModifyRequest.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfigurationRequest.h>
+#include <aws/ec2/model/MultiAzConfigurationType.h>
 #include <aws/ec2/model/MulticastSupportValue.h>
 #include <aws/ec2/model/MultipathResilienceMode.h>
 #include <aws/ec2/model/MultipathResilienceStatus.h>
@@ -2844,6 +2853,7 @@
 #include <aws/ec2/model/ReplaceVpnTunnelRequest.h>
 #include <aws/ec2/model/ReplaceVpnTunnelResponse.h>
 #include <aws/ec2/model/ReplacementStrategy.h>
+#include <aws/ec2/model/ReplicationDataState.h>
 #include <aws/ec2/model/ReportInstanceReasonCodes.h>
 #include <aws/ec2/model/ReportInstanceStatusRequest.h>
 #include <aws/ec2/model/ReportState.h>
@@ -3086,6 +3096,8 @@
 #include <aws/ec2/model/SqlServerLicenseUsage.h>
 #include <aws/ec2/model/StaleIpPermission.h>
 #include <aws/ec2/model/StaleSecurityGroup.h>
+#include <aws/ec2/model/StandbyVolumeAvailabilityZone.h>
+#include <aws/ec2/model/StandbyVolumeAvailabilityZoneRequest.h>
 #include <aws/ec2/model/StartDeclarativePoliciesReportRequest.h>
 #include <aws/ec2/model/StartDeclarativePoliciesReportResponse.h>
 #include <aws/ec2/model/StartInstancesRequest.h>
@@ -3253,6 +3265,8 @@
 #include <aws/ec2/model/TransitGatewayVpcAttachment.h>
 #include <aws/ec2/model/TransitGatewayVpcAttachmentOptions.h>
 #include <aws/ec2/model/TransportProtocol.h>
+#include <aws/ec2/model/TrimOnAttach.h>
+#include <aws/ec2/model/TrimState.h>
 #include <aws/ec2/model/TrunkInterfaceAssociation.h>
 #include <aws/ec2/model/TrustProviderType.h>
 #include <aws/ec2/model/TunnelInsideIpVersion.h>
@@ -3374,6 +3388,7 @@
 #include <aws/ec2/model/VolumeAttachmentState.h>
 #include <aws/ec2/model/VolumeAttributeName.h>
 #include <aws/ec2/model/VolumeDetail.h>
+#include <aws/ec2/model/VolumeFailoverInfo.h>
 #include <aws/ec2/model/VolumeModification.h>
 #include <aws/ec2/model/VolumeModificationState.h>
 #include <aws/ec2/model/VolumeRecycleBinInfo.h>

@@ -39,7 +39,8 @@ enum class IdleMetricName {
   GetTypeCmds,
   SetTypeCmds,
   ElastiCacheProcessingUnits,
-  CurrConnections
+  CurrConnections,
+  VolumeConsumedBytes
 };
 
 namespace IdleMetricNameMapper {

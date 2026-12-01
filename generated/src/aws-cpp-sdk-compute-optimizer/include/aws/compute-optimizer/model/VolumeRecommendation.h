@@ -99,13 +99,15 @@ class VolumeRecommendation {
   ///@{
   /**
    * <p>The finding classification of the volume.</p> <p>Findings for volumes
-   * include:</p> <ul> <li> <p> <b> <code>NotOptimized</code> </b>—A volume is
-   * considered not optimized when Compute Optimizer identifies a recommendation that
-   * can provide better performance for your workload.</p> </li> <li> <p> <b>
-   * <code>Optimized</code> </b>—An volume is considered optimized when Compute
-   * Optimizer determines that the volume is correctly provisioned to run your
-   * workload based on the chosen volume type. For optimized resources, Compute
-   * Optimizer might recommend a new generation volume type.</p> </li> </ul>
+   * include:</p> <ul> <li> <p> <code>NotOptimized</code> - A volume is considered
+   * not optimized when Compute Optimizer identifies a recommendation that can
+   * provide better performance or cost for your workload. If the top recommendation
+   * for a volume is <code>gp3a</code> or <code>io2a</code>, the finding is
+   * <code>NotOptimized</code>.</p> </li> <li> <p> <b> <code>Optimized</code> </b>—An
+   * volume is considered optimized when Compute Optimizer determines that the volume
+   * is correctly provisioned to run your workload based on the chosen volume type.
+   * For optimized resources, Compute Optimizer might recommend a new generation
+   * volume type.</p> </li> </ul>
    */
   inline EBSFinding GetFinding() const { return m_finding; }
   inline bool FindingHasBeenSet() const { return m_findingHasBeenSet; }

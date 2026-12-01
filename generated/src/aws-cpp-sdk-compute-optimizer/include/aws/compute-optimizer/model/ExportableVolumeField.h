@@ -49,7 +49,8 @@ enum class ExportableVolumeField {
   RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage,
   RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts,
   RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts,
-  EffectiveRecommendationPreferencesLookBackPeriod
+  EffectiveRecommendationPreferencesLookBackPeriod,
+  UtilizationMetricsVolumeConsumedBytesMaximum
 };
 
 namespace ExportableVolumeFieldMapper {

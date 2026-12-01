@@ -43,6 +43,7 @@ static const int GetTypeCmds_HASH = HashingUtils::HashString("GetTypeCmds");
 static const int SetTypeCmds_HASH = HashingUtils::HashString("SetTypeCmds");
 static const int ElastiCacheProcessingUnits_HASH = HashingUtils::HashString("ElastiCacheProcessingUnits");
 static const int CurrConnections_HASH = HashingUtils::HashString("CurrConnections");
+static const int VolumeConsumedBytes_HASH = HashingUtils::HashString("VolumeConsumedBytes");
 
 IdleMetricName GetIdleMetricNameForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -102,6 +103,8 @@ IdleMetricName GetIdleMetricNameForName(const Aws::String& name) {
     return IdleMetricName::ElastiCacheProcessingUnits;
   } else if (hashCode == CurrConnections_HASH) {
     return IdleMetricName::CurrConnections;
+  } else if (hashCode == VolumeConsumedBytes_HASH) {
+    return IdleMetricName::VolumeConsumedBytes;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -172,6 +175,8 @@ Aws::String GetNameForIdleMetricName(IdleMetricName enumValue) {
       return "ElastiCacheProcessingUnits";
     case IdleMetricName::CurrConnections:
       return "CurrConnections";
+    case IdleMetricName::VolumeConsumedBytes:
+      return "VolumeConsumedBytes";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

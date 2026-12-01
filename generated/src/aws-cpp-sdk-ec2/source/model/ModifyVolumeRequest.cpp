@@ -41,6 +41,14 @@ Aws::String ModifyVolumeRequest::SerializePayload() const {
     ss << "MultiAttachEnabled=" << std::boolalpha << m_multiAttachEnabled << "&";
   }
 
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    m_multiAvailabilityZoneConfiguration.OutputToStream(ss, "MultiAvailabilityZoneConfiguration");
+  }
+
+  if (m_trimOnAttachHasBeenSet) {
+    ss << "TrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_trimOnAttach)) << "&";
+  }
+
   ss << "Version=2016-11-15";
   return ss.str();
 }

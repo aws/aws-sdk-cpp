@@ -108,6 +108,33 @@ class AWS_LAKEFORMATION_API LakeFormationClient : public Aws::Client::AWSJsonCli
   }
 
   /**
+   * <p>Returns the effective access of a principal on a resource, and the Lake
+   * Formation permissions and row-level security policies that contributed to
+   * it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AnalyzeAccess">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AnalyzeAccessOutcome AnalyzeAccess(const Model::AnalyzeAccessRequest& request) const;
+
+  /**
+   * A Callable wrapper for AnalyzeAccess that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename AnalyzeAccessRequestT = Model::AnalyzeAccessRequest>
+  Model::AnalyzeAccessOutcomeCallable AnalyzeAccessCallable(const AnalyzeAccessRequestT& request) const {
+    return SubmitCallable(&LakeFormationClient::AnalyzeAccess, request);
+  }
+
+  /**
+   * An Async wrapper for AnalyzeAccess that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename AnalyzeAccessRequestT = Model::AnalyzeAccessRequest>
+  void AnalyzeAccessAsync(const AnalyzeAccessRequestT& request, const AnalyzeAccessResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LakeFormationClient::AnalyzeAccess, request, handler, context);
+  }
+
+  /**
    * <p>Allows a caller to assume an IAM role decorated as the SAML user specified in
    * the SAML assertion included in the request. This decoration allows Lake
    * Formation to enforce access policies against the SAML users and groups. This API

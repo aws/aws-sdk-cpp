@@ -35,11 +35,12 @@ class VolumeConfiguration {
   ///@{
   /**
    * <p>The volume type.</p> <p>The volume types can be the following:</p> <ul> <li>
-   * <p>General Purpose SSD <code>gp2</code> and <code>gp3</code> </p> </li> <li>
-   * <p>Provisioned IOPS SSD <code>io1</code>, <code>io2</code>, and <code>io2 Block
-   * Express</code> </p> </li> <li> <p>Throughput Optimized HDD <code>st1</code> </p>
-   * </li> <li> <p>Cold HDD <code>sc1</code> </p> </li> <li> <p>Magnetic volumes
-   * <code>standard</code> </p> </li> </ul>
+   * <p>General Purpose SSD <code>gp2</code>, <code>gp3</code>, and <code>gp3a</code>
+   * </p> </li> <li> <p>Provisioned IOPS SSD <code>io1</code>, <code>io2</code>,
+   * <code>io2 Block Express</code>, and <code>io2a</code> </p> </li> <li>
+   * <p>Throughput Optimized HDD <code>st1</code> </p> </li> <li> <p>Cold HDD
+   * <code>sc1</code> </p> </li> <li> <p>Magnetic volumes <code>standard</code> </p>
+   * </li> </ul>
    */
   inline const Aws::String& GetVolumeType() const { return m_volumeType; }
   inline bool VolumeTypeHasBeenSet() const { return m_volumeTypeHasBeenSet; }

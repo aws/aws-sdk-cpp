@@ -10,7 +10,7 @@
 namespace Aws {
 namespace drs {
 namespace Model {
-enum class ReplicationConfigurationReplicatedDiskStagingDiskType { NOT_SET, AUTO, GP2, GP3, IO1, SC1, ST1, STANDARD };
+enum class ReplicationConfigurationReplicatedDiskStagingDiskType { NOT_SET, AUTO, GP2, GP3, IO1, IO2, SC1, ST1, STANDARD };
 
 namespace ReplicationConfigurationReplicatedDiskStagingDiskTypeMapper {
 AWS_DRS_API ReplicationConfigurationReplicatedDiskStagingDiskType

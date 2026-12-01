@@ -32,15 +32,16 @@ namespace WAFV2 {
  * resource. Protected resource types include Amazon CloudFront distribution,
  * Amazon API Gateway REST API, Application Load Balancer, Elastic Load Balancing
  * for Envoy proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner
- * service, Amplify application, and Amazon Web Services Verified Access instance.
- * WAF also lets you control access to your content, to protect the Amazon Web
- * Services resource that WAF is monitoring. Based on conditions that you specify,
- * such as the IP addresses that requests originate from or the values of query
- * strings, the protected resource responds to requests with either the requested
- * content, an HTTP 403 status code (Forbidden), or with a custom response. </p>
- * <p>This API guide is for developers who need detailed information about WAF API
- * actions, data types, and errors. For detailed information about WAF features and
- * guidance for configuring and using WAF, see the <a
+ * service, Amplify application, Amazon Web Services Amplify Gen 3 application, and
+ * Amazon Web Services Verified Access instance. WAF also lets you control access
+ * to your content, to protect the Amazon Web Services resource that WAF is
+ * monitoring. Based on conditions that you specify, such as the IP addresses that
+ * requests originate from or the values of query strings, the protected resource
+ * responds to requests with either the requested content, an HTTP 403 status code
+ * (Forbidden), or with a custom response. </p> <p>This API guide is for developers
+ * who need detailed information about WAF API actions, data types, and errors. For
+ * detailed information about WAF features and guidance for configuring and using
+ * WAF, see the <a
  * href="https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html">WAF
  * Developer Guide</a>.</p> <p>You can make calls using the endpoints listed in <a
  * href="https://docs.aws.amazon.com/general/latest/gr/waf.html">WAF endpoints and
@@ -330,8 +331,9 @@ class AWS_WAFV2_API WAFV2Client : public Aws::Client::AWSJsonClient,
    * types include Amazon CloudFront distribution, Amazon API Gateway REST API,
    * Application Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync
    * GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application,
-   * Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-   * Gateway. </p><p><h3>See Also:</h3>   <a
+   * Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+   * Access instance, and Amazon Bedrock AgentCore Gateway. </p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/CreateWebACL">AWS
    * API Reference</a></p>
    */
@@ -2219,22 +2221,22 @@ class AWS_WAFV2_API WAFV2Client : public Aws::Client::AWSJsonClient,
    * resources to protect. The resource types include Amazon CloudFront distribution,
    * Amazon API Gateway REST API, Application Load Balancer, Elastic Load Balancing
    * for Envoy proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner
-   * service, Amplify application, Amazon Web Services Verified Access instance, and
-   * Amazon Bedrock AgentCore Gateway. </p> <p> <b>Temporary inconsistencies during
-   * updates</b> </p> <p>When you create or change a web ACL or other WAF resources,
-   * the changes take a small amount of time to propagate to all areas where the
-   * resources are stored. The propagation time can be from a few seconds to a number
-   * of minutes. </p> <p>The following are examples of the temporary inconsistencies
-   * that you might notice during change propagation: </p> <ul> <li> <p>After you
-   * create a web ACL, if you try to associate it with a resource, you might get an
-   * exception indicating that the web ACL is unavailable. </p> </li> <li> <p>After
-   * you add a rule group to a web ACL, the new rule group rules might be in effect
-   * in one area where the web ACL is used and not in another.</p> </li> <li>
-   * <p>After you change a rule action setting, you might see the old action in some
-   * places and the new action in others. </p> </li> <li> <p>After you add an IP
-   * address to an IP set that is in use in a blocking rule, the new address might be
-   * blocked in one area while still allowed in another.</p> </li> </ul><p><h3>See
-   * Also:</h3>   <a
+   * service, Amplify application, Amazon Web Services Amplify Gen 3 application,
+   * Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
+   * Gateway. </p> <p> <b>Temporary inconsistencies during updates</b> </p> <p>When
+   * you create or change a web ACL or other WAF resources, the changes take a small
+   * amount of time to propagate to all areas where the resources are stored. The
+   * propagation time can be from a few seconds to a number of minutes. </p> <p>The
+   * following are examples of the temporary inconsistencies that you might notice
+   * during change propagation: </p> <ul> <li> <p>After you create a web ACL, if you
+   * try to associate it with a resource, you might get an exception indicating that
+   * the web ACL is unavailable. </p> </li> <li> <p>After you add a rule group to a
+   * web ACL, the new rule group rules might be in effect in one area where the web
+   * ACL is used and not in another.</p> </li> <li> <p>After you change a rule action
+   * setting, you might see the old action in some places and the new action in
+   * others. </p> </li> <li> <p>After you add an IP address to an IP set that is in
+   * use in a blocking rule, the new address might be blocked in one area while still
+   * allowed in another.</p> </li> </ul><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/UpdateWebACL">AWS
    * API Reference</a></p>
    */

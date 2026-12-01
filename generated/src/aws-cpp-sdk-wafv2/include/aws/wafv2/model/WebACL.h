@@ -45,8 +45,9 @@ namespace Model {
  * protect. The resource types include Amazon CloudFront distribution, Amazon API
  * Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
  * proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service,
- * Amplify application, Amazon Web Services Verified Access instance, and Amazon
- * Bedrock AgentCore Gateway. </p><p><h3>See Also:</h3>   <a
+ * Amplify application, Amazon Web Services Amplify Gen 3 application, Amazon Web
+ * Services Verified Access instance, and Amazon Bedrock AgentCore Gateway.
+ * </p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/WebACL">AWS API
  * Reference</a></p>
  */

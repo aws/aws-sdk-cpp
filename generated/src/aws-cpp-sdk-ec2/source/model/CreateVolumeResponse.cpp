@@ -110,6 +110,17 @@ CreateVolumeResponse& CreateVolumeResponse::operator=(const Aws::AmazonWebServic
       m_ownerId = Aws::Utils::Xml::DecodeEscapedXmlText(ownerIdNode.GetText());
       m_ownerIdHasBeenSet = true;
     }
+    XmlNode multiAvailabilityZoneConfigurationNode = resultNode.FirstChild("multiAvailabilityZoneConfiguration");
+    if (!multiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_multiAvailabilityZoneConfiguration = multiAvailabilityZoneConfigurationNode;
+      m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
+    XmlNode trimOnAttachNode = resultNode.FirstChild("trimOnAttach");
+    if (!trimOnAttachNode.IsNull()) {
+      m_trimOnAttach = TrimOnAttachMapper::GetTrimOnAttachForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(trimOnAttachNode.GetText()).c_str()));
+      m_trimOnAttachHasBeenSet = true;
+    }
     XmlNode volumeIdNode = resultNode.FirstChild("volumeId");
     if (!volumeIdNode.IsNull()) {
       m_volumeId = Aws::Utils::Xml::DecodeEscapedXmlText(volumeIdNode.GetText());

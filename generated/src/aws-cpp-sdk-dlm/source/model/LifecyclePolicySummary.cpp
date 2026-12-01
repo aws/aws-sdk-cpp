@@ -45,6 +45,10 @@ LifecyclePolicySummary& LifecyclePolicySummary::operator=(JsonView jsonValue) {
     m_defaultPolicy = jsonValue.GetBool("DefaultPolicy");
     m_defaultPolicyHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("PolicyClass")) {
+    m_policyClass = PolicyClassValuesMapper::GetPolicyClassValuesForName(jsonValue.GetString("PolicyClass"));
+    m_policyClassHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -77,6 +81,10 @@ JsonValue LifecyclePolicySummary::Jsonize() const {
 
   if (m_defaultPolicyHasBeenSet) {
     payload.WithBool("DefaultPolicy", m_defaultPolicy);
+  }
+
+  if (m_policyClassHasBeenSet) {
+    payload.WithString("PolicyClass", PolicyClassValuesMapper::GetNameForPolicyClassValues(m_policyClass));
   }
 
   return payload;
