@@ -1,0 +1,149 @@
+### AssumeRole success=1
+### AssumeRole request: Action=AssumeRole DurationSeconds=1026 ExternalId=v-AssumeRole.ExternalId%20%26%3D%2B%2F%C3%BC MinimumSessionTokenSize=1034 Policy=v-AssumeRole.Policy%20%26%3D%2B%2F%C3%BC PolicyArns.member.1.arn=v-AssumeRole.PolicyArns.1.arn%20%26%3D%2B%2F%C3%BC PolicyArns.member.2.arn=v-AssumeRole.PolicyArns.2.arn%20%26%3D%2B%2F%C3%BC ProvidedContexts.member.1.ContextAssertion=v-AssumeRole.ProvidedContexts.1.ContextAssertion%20%26%3D%2B%2F%C3%BC ProvidedContexts.member.1.ProviderArn=v-AssumeRole.ProvidedContexts.1.ProviderArn%20%26%3D%2B%2F%C3%BC ProvidedContexts.member.2.ContextAssertion=v-AssumeRole.ProvidedContexts.2.ContextAssertion%20%26%3D%2B%2F%C3%BC ProvidedContexts.member.2.ProviderArn=v-AssumeRole.ProvidedContexts.2.ProviderArn%20%26%3D%2B%2F%C3%BC RoleArn=v-AssumeRole.RoleArn%20%26%3D%2B%2F%C3%BC RoleSessionName=v-AssumeRole.RoleSessionName%20%26%3D%2B%2F%C3%BC SerialNumber=v-AssumeRole.SerialNumber%20%26%3D%2B%2F%C3%BC SourceIdentity=v-AssumeRole.SourceIdentity%20%26%3D%2B%2F%C3%BC Tags.member.1.Key=v-AssumeRole.Tags.1.Key%20%26%3D%2B%2F%C3%BC Tags.member.1.Value=v-AssumeRole.Tags.1.Value%20%26%3D%2B%2F%C3%BC Tags.member.2.Key=v-AssumeRole.Tags.2.Key%20%26%3D%2B%2F%C3%BC Tags.member.2.Value=v-AssumeRole.Tags.2.Value%20%26%3D%2B%2F%C3%BC TokenCode=v-AssumeRole.TokenCode%20%26%3D%2B%2F%C3%BC TransitiveTagKeys.member.1=v-AssumeRole.TransitiveTagKeys.1%20%26%3D%2B%2F%C3%BC TransitiveTagKeys.member.2=v-AssumeRole.TransitiveTagKeys.2%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+AssumeRole.Credentials.AccessKeyId=[r-AssumeRole.Credentials.AccessKeyId&<x>]
+AssumeRole.Credentials.SecretAccessKey=[r-AssumeRole.Credentials.SecretAccessKey&<x>]
+AssumeRole.Credentials.SessionToken=[r-AssumeRole.Credentials.SessionToken&<x>]
+AssumeRole.Credentials.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+AssumeRole.AssumedRoleUser.AssumedRoleId=[r-AssumeRole.AssumedRoleUser.AssumedRoleId&<x>]
+AssumeRole.AssumedRoleUser.Arn=[r-AssumeRole.AssumedRoleUser.Arn&<x>]
+AssumeRole.SourceIdentity=[r-AssumeRole.SourceIdentity&<x>]
+AssumeRole.SessionTokenUtilization=[2034]
+AssumeRole.SessionTokenSize=[2027]
+AssumeRole.RequestId=[HEADER-REQ-ID]
+### AssumeRole empty-request: Action=AssumeRole Version=2011-06-15 
+### AssumeRoleWithSAML success=1
+### AssumeRoleWithSAML request: Action=AssumeRoleWithSAML DurationSeconds=1034 MinimumSessionTokenSize=1042 Policy=v-AssumeRoleWithSAML.Policy%20%26%3D%2B%2F%C3%BC PolicyArns.member.1.arn=v-AssumeRoleWithSAML.PolicyArns.1.arn%20%26%3D%2B%2F%C3%BC PolicyArns.member.2.arn=v-AssumeRoleWithSAML.PolicyArns.2.arn%20%26%3D%2B%2F%C3%BC PrincipalArn=v-AssumeRoleWithSAML.PrincipalArn%20%26%3D%2B%2F%C3%BC RoleArn=v-AssumeRoleWithSAML.RoleArn%20%26%3D%2B%2F%C3%BC SAMLAssertion=v-AssumeRoleWithSAML.SAMLAssertion%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+AssumeRoleWithSAML.Credentials.AccessKeyId=[r-AssumeRoleWithSAML.Credentials.AccessKeyId&<x>]
+AssumeRoleWithSAML.Credentials.SecretAccessKey=[r-AssumeRoleWithSAML.Credentials.SecretAccessKey&<x>]
+AssumeRoleWithSAML.Credentials.SessionToken=[r-AssumeRoleWithSAML.Credentials.SessionToken&<x>]
+AssumeRoleWithSAML.Credentials.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+AssumeRoleWithSAML.AssumedRoleUser.AssumedRoleId=[r-AssumeRoleWithSAML.AssumedRoleUser.AssumedRoleId&<x>]
+AssumeRoleWithSAML.AssumedRoleUser.Arn=[r-AssumeRoleWithSAML.AssumedRoleUser.Arn&<x>]
+AssumeRoleWithSAML.Subject=[r-AssumeRoleWithSAML.Subject&<x>]
+AssumeRoleWithSAML.SubjectType=[r-AssumeRoleWithSAML.SubjectType&<x>]
+AssumeRoleWithSAML.Issuer=[r-AssumeRoleWithSAML.Issuer&<x>]
+AssumeRoleWithSAML.Audience=[r-AssumeRoleWithSAML.Audience&<x>]
+AssumeRoleWithSAML.NameQualifier=[r-AssumeRoleWithSAML.NameQualifier&<x>]
+AssumeRoleWithSAML.SourceIdentity=[r-AssumeRoleWithSAML.SourceIdentity&<x>]
+AssumeRoleWithSAML.SessionTokenUtilization=[2042]
+AssumeRoleWithSAML.SessionTokenSize=[2035]
+AssumeRoleWithSAML.RequestId=[HEADER-REQ-ID]
+### AssumeRoleWithSAML empty-request: Action=AssumeRoleWithSAML Version=2011-06-15 
+### AssumeRoleWithWebIdentity success=1
+### AssumeRoleWithWebIdentity request: Action=AssumeRoleWithWebIdentity DurationSeconds=1041 MinimumSessionTokenSize=1049 Policy=v-AssumeRoleWithWebIdentity.Policy%20%26%3D%2B%2F%C3%BC PolicyArns.member.1.arn=v-AssumeRoleWithWebIdentity.PolicyArns.1.arn%20%26%3D%2B%2F%C3%BC PolicyArns.member.2.arn=v-AssumeRoleWithWebIdentity.PolicyArns.2.arn%20%26%3D%2B%2F%C3%BC ProviderId=v-AssumeRoleWithWebIdentity.ProviderId%20%26%3D%2B%2F%C3%BC RoleArn=v-AssumeRoleWithWebIdentity.RoleArn%20%26%3D%2B%2F%C3%BC RoleSessionName=v-AssumeRoleWithWebIdentity.RoleSessionName%20%26%3D%2B%2F%C3%BC Version=2011-06-15 WebIdentityToken=v-AssumeRoleWithWebIdentity.WebIdentityToken%20%26%3D%2B%2F%C3%BC 
+AssumeRoleWithWebIdentity.Credentials.AccessKeyId=[r-AssumeRoleWithWebIdentity.Credentials.AccessKeyId&<x>]
+AssumeRoleWithWebIdentity.Credentials.SecretAccessKey=[r-AssumeRoleWithWebIdentity.Credentials.SecretAccessKey&<x>]
+AssumeRoleWithWebIdentity.Credentials.SessionToken=[r-AssumeRoleWithWebIdentity.Credentials.SessionToken&<x>]
+AssumeRoleWithWebIdentity.Credentials.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+AssumeRoleWithWebIdentity.SubjectFromWebIdentityToken=[r-AssumeRoleWithWebIdentity.SubjectFromWebIdentityToken&<x>]
+AssumeRoleWithWebIdentity.AssumedRoleUser.AssumedRoleId=[r-AssumeRoleWithWebIdentity.AssumedRoleUser.AssumedRoleId&<x>]
+AssumeRoleWithWebIdentity.AssumedRoleUser.Arn=[r-AssumeRoleWithWebIdentity.AssumedRoleUser.Arn&<x>]
+AssumeRoleWithWebIdentity.Provider=[r-AssumeRoleWithWebIdentity.Provider&<x>]
+AssumeRoleWithWebIdentity.Audience=[r-AssumeRoleWithWebIdentity.Audience&<x>]
+AssumeRoleWithWebIdentity.SourceIdentity=[r-AssumeRoleWithWebIdentity.SourceIdentity&<x>]
+AssumeRoleWithWebIdentity.SessionTokenUtilization=[2049]
+AssumeRoleWithWebIdentity.SessionTokenSize=[2042]
+AssumeRoleWithWebIdentity.RequestId=[HEADER-REQ-ID]
+### AssumeRoleWithWebIdentity empty-request: Action=AssumeRoleWithWebIdentity Version=2011-06-15 
+### AssumeRoot success=1
+### AssumeRoot request: Action=AssumeRoot DurationSeconds=1026 MinimumSessionTokenSize=1034 TargetPrincipal=v-AssumeRoot.TargetPrincipal%20%26%3D%2B%2F%C3%BC TaskPolicyArn.arn=v-AssumeRoot.TaskPolicyArn.arn%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+AssumeRoot.Credentials.AccessKeyId=[r-AssumeRoot.Credentials.AccessKeyId&<x>]
+AssumeRoot.Credentials.SecretAccessKey=[r-AssumeRoot.Credentials.SecretAccessKey&<x>]
+AssumeRoot.Credentials.SessionToken=[r-AssumeRoot.Credentials.SessionToken&<x>]
+AssumeRoot.Credentials.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+AssumeRoot.SourceIdentity=[r-AssumeRoot.SourceIdentity&<x>]
+AssumeRoot.SessionTokenUtilization=[2034]
+AssumeRoot.SessionTokenSize=[2027]
+AssumeRoot.RequestId=[HEADER-REQ-ID]
+### AssumeRoot empty-request: Action=AssumeRoot Version=2011-06-15 
+### DecodeAuthorizationMessage success=1
+### DecodeAuthorizationMessage request: Action=DecodeAuthorizationMessage EncodedMessage=v-DecodeAuthorizationMessage.EncodedMessage%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+DecodeAuthorizationMessage.DecodedMessage=[r-DecodeAuthorizationMessage.DecodedMessage&<x>]
+DecodeAuthorizationMessage.RequestId=[HEADER-REQ-ID]
+### DecodeAuthorizationMessage empty-request: Action=DecodeAuthorizationMessage Version=2011-06-15 
+### GetAccessKeyInfo success=1
+### GetAccessKeyInfo request: AccessKeyId=v-GetAccessKeyInfo.AccessKeyId%20%26%3D%2B%2F%C3%BC Action=GetAccessKeyInfo Version=2011-06-15 
+GetAccessKeyInfo.Account=[r-GetAccessKeyInfo.Account&<x>]
+GetAccessKeyInfo.RequestId=[HEADER-REQ-ID]
+### GetAccessKeyInfo empty-request: Action=GetAccessKeyInfo Version=2011-06-15 
+### GetCallerIdentity success=1
+### GetCallerIdentity request: Action=GetCallerIdentity Version=2011-06-15 
+GetCallerIdentity.UserId=[r-GetCallerIdentity.UserId&<x>]
+GetCallerIdentity.Account=[r-GetCallerIdentity.Account&<x>]
+GetCallerIdentity.Arn=[r-GetCallerIdentity.Arn&<x>]
+GetCallerIdentity.RequestId=[HEADER-REQ-ID]
+### GetCallerIdentity empty-request: Action=GetCallerIdentity Version=2011-06-15 
+### GetDelegatedAccessToken success=1
+### GetDelegatedAccessToken request: Action=GetDelegatedAccessToken TradeInToken=v-GetDelegatedAccessToken.TradeInToken%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+GetDelegatedAccessToken.Credentials.AccessKeyId=[r-GetDelegatedAccessToken.Credentials.AccessKeyId&<x>]
+GetDelegatedAccessToken.Credentials.SecretAccessKey=[r-GetDelegatedAccessToken.Credentials.SecretAccessKey&<x>]
+GetDelegatedAccessToken.Credentials.SessionToken=[r-GetDelegatedAccessToken.Credentials.SessionToken&<x>]
+GetDelegatedAccessToken.Credentials.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+GetDelegatedAccessToken.AssumedPrincipal=[r-GetDelegatedAccessToken.AssumedPrincipal&<x>]
+GetDelegatedAccessToken.RequestId=[HEADER-REQ-ID]
+### GetDelegatedAccessToken empty-request: Action=GetDelegatedAccessToken Version=2011-06-15 
+### GetFederationToken success=1
+### GetFederationToken request: Action=GetFederationToken DurationSeconds=1034 MinimumSessionTokenSize=1042 Name=v-GetFederationToken.Name%20%26%3D%2B%2F%C3%BC Policy=v-GetFederationToken.Policy%20%26%3D%2B%2F%C3%BC PolicyArns.member.1.arn=v-GetFederationToken.PolicyArns.1.arn%20%26%3D%2B%2F%C3%BC PolicyArns.member.2.arn=v-GetFederationToken.PolicyArns.2.arn%20%26%3D%2B%2F%C3%BC Tags.member.1.Key=v-GetFederationToken.Tags.1.Key%20%26%3D%2B%2F%C3%BC Tags.member.1.Value=v-GetFederationToken.Tags.1.Value%20%26%3D%2B%2F%C3%BC Tags.member.2.Key=v-GetFederationToken.Tags.2.Key%20%26%3D%2B%2F%C3%BC Tags.member.2.Value=v-GetFederationToken.Tags.2.Value%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+GetFederationToken.Credentials.AccessKeyId=[r-GetFederationToken.Credentials.AccessKeyId&<x>]
+GetFederationToken.Credentials.SecretAccessKey=[r-GetFederationToken.Credentials.SecretAccessKey&<x>]
+GetFederationToken.Credentials.SessionToken=[r-GetFederationToken.Credentials.SessionToken&<x>]
+GetFederationToken.Credentials.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+GetFederationToken.FederatedUser.FederatedUserId=[r-GetFederationToken.FederatedUser.FederatedUserId&<x>]
+GetFederationToken.FederatedUser.Arn=[r-GetFederationToken.FederatedUser.Arn&<x>]
+GetFederationToken.SessionTokenUtilization=[2042]
+GetFederationToken.SessionTokenSize=[2035]
+GetFederationToken.RequestId=[HEADER-REQ-ID]
+### GetFederationToken empty-request: Action=GetFederationToken Version=2011-06-15 
+### GetSessionToken success=1
+### GetSessionToken request: Action=GetSessionToken DurationSeconds=1031 MinimumSessionTokenSize=1039 SerialNumber=v-GetSessionToken.SerialNumber%20%26%3D%2B%2F%C3%BC TokenCode=v-GetSessionToken.TokenCode%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+GetSessionToken.Credentials.AccessKeyId=[r-GetSessionToken.Credentials.AccessKeyId&<x>]
+GetSessionToken.Credentials.SecretAccessKey=[r-GetSessionToken.Credentials.SecretAccessKey&<x>]
+GetSessionToken.Credentials.SessionToken=[r-GetSessionToken.Credentials.SessionToken&<x>]
+GetSessionToken.Credentials.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+GetSessionToken.SessionTokenUtilization=[2039]
+GetSessionToken.SessionTokenSize=[2032]
+GetSessionToken.RequestId=[HEADER-REQ-ID]
+### GetSessionToken empty-request: Action=GetSessionToken Version=2011-06-15 
+### GetWebIdentityToken success=1
+### GetWebIdentityToken request: Action=GetWebIdentityToken Audience.member.1=v-GetWebIdentityToken.Audience.1%20%26%3D%2B%2F%C3%BC Audience.member.2=v-GetWebIdentityToken.Audience.2%20%26%3D%2B%2F%C3%BC DurationSeconds=1035 SigningAlgorithm=v-GetWebIdentityToken.SigningAlgorithm%20%26%3D%2B%2F%C3%BC Tags.member.1.Key=v-GetWebIdentityToken.Tags.1.Key%20%26%3D%2B%2F%C3%BC Tags.member.1.Value=v-GetWebIdentityToken.Tags.1.Value%20%26%3D%2B%2F%C3%BC Tags.member.2.Key=v-GetWebIdentityToken.Tags.2.Key%20%26%3D%2B%2F%C3%BC Tags.member.2.Value=v-GetWebIdentityToken.Tags.2.Value%20%26%3D%2B%2F%C3%BC Version=2011-06-15 
+GetWebIdentityToken.WebIdentityToken=[r-GetWebIdentityToken.WebIdentityToken&<x>]
+GetWebIdentityToken.Expiration=[2026-11-30T12:34:56Z ms=1796042096789]
+GetWebIdentityToken.RequestId=[HEADER-REQ-ID]
+### GetWebIdentityToken empty-request: Action=GetWebIdentityToken Version=2011-06-15 
+### error ExpiredTokenException: success=0 type=129 name=ExpiredTokenException msg=msg for ExpiredTokenException reqid=BODY-ERR-REQ-ID retry=0 http=400
+### error ExpiredTradeInTokenException: success=0 type=130 name=ExpiredTradeInTokenException msg=msg for ExpiredTradeInTokenException reqid=BODY-ERR-REQ-ID retry=0 http=400
+### error IDPCommunicationErrorException: success=0 type=133 name=IDPCommunicationError msg=msg for IDPCommunicationError reqid=BODY-ERR-REQ-ID retry=1 http=400
+### error IDPRejectedClaimException: success=0 type=134 name=IDPRejectedClaim msg=msg for IDPRejectedClaim reqid=BODY-ERR-REQ-ID retry=0 http=403
+### error InvalidAuthorizationMessageException: success=0 type=131 name=InvalidAuthorizationMessageException msg=msg for InvalidAuthorizationMessageException reqid=BODY-ERR-REQ-ID retry=0 http=400
+### error InvalidIdentityTokenException: success=0 type=132 name=InvalidIdentityToken msg=msg for InvalidIdentityToken reqid=BODY-ERR-REQ-ID retry=0 http=400
+### error JWTPayloadSizeExceededException: success=0 type=135 name=JWTPayloadSizeExceededException msg=msg for JWTPayloadSizeExceededException reqid=BODY-ERR-REQ-ID retry=0 http=400
+### error MalformedPolicyDocumentException: success=0 type=136 name=MalformedPolicyDocument msg=msg for MalformedPolicyDocument reqid=BODY-ERR-REQ-ID retry=0 http=400
+### error OutboundWebIdentityFederationDisabledException: success=0 type=137 name=OutboundWebIdentityFederationDisabledException msg=msg for OutboundWebIdentityFederationDisabledException reqid=BODY-ERR-REQ-ID retry=0 http=403
+### error PackedPolicyTooLargeException: success=0 type=138 name=PackedPolicyTooLarge msg=msg for PackedPolicyTooLarge reqid=BODY-ERR-REQ-ID retry=0 http=400
+### error RegionDisabledException: success=0 type=139 name=RegionDisabledException msg=msg for RegionDisabledException reqid=BODY-ERR-REQ-ID retry=0 http=403
+### error SessionDurationEscalationException: success=0 type=140 name=SessionDurationEscalationException msg=msg for SessionDurationEscalationException reqid=BODY-ERR-REQ-ID retry=0 http=403
+### edge E01 no request-id header: success=1 akid=[r-AssumeRole.Credentials.AccessKeyId&<x>] exp=[2026-11-30T12:34:56Z ms=1796042096789] util=[2034] src=[r-AssumeRole.SourceIdentity&<x>] arn=[r-AssumeRole.AssumedRoleUser.Arn&<x>] reqid=[]
+### edge E02 header only, no ResponseMetadata: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E03 neither header nor ResponseMetadata: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[0] src=[] arn=[] reqid=[]
+### edge E04 truncated XML: success=1 akid=[r-Assu] exp=[1970-01-01T00:00:00Z ms=0] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E05 not XML: success=1 akid=[] exp=[1970-01-01T00:00:00Z ms=0] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E06 empty body: success=1 akid=[] exp=[1970-01-01T00:00:00Z ms=0] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E07 unknown elements + whitespace: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[0] src=[] arn=[arn:x] reqid=[HEADER-REQ-ID]
+### edge E08a timestamp no fraction: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E08b timestamp microseconds: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096123] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E08c timestamp with offset: success=1 akid=[AKID] exp=[2026-11-30T18:34:56Z ms=1796063696000] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E08d bad timestamp: success=1 akid=[AKID] exp=[1970-01-01T00:00:00Z ms=0] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E09a int overflow: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[-2147483648] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E09b negative int: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[-5] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E09c non-numeric int: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E10 unicode: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[0] src=[üñí 中文 😀] arn=[] reqid=[HEADER-REQ-ID]
+### edge E11 CDATA: success=1 akid=[AKID] exp=[2026-11-30T12:34:56Z ms=1796042096000] util=[0] src=[<![CDATA[a<b>&c]]>] arn=[] reqid=[HEADER-REQ-ID]
+### edge E12 empty nested struct: success=1 akid=[] exp=[1970-01-01T00:00:00Z ms=0] util=[0] src=[] arn=[] reqid=[HEADER-REQ-ID]
+### edge E13 500 unmodeled error: success=0 name=[InternalFailure] msg=[boom] reqid=[]
+### edge E14 400 non-XML error: success=0 name=[] msg=[] reqid=[]
+### edge R1 empty lists request: Action=AssumeRole PolicyArns= RoleArn=a RoleSessionName=b Tags= TransitiveTagKeys= Version=2011-06-15 
+### edge R2 special chars request: Action=AssumeRole RoleArn=arn%3Aaws%3Aiam%3A%3A1%3Arole%2Fx%20y%2Bz RoleSessionName=~%21%2A%28%29%27.-_%20%2525 Version=2011-06-15  content-type=application/x-www-form-urlencoded
+### edge P1 presign AssumeRole: https://sts.us-east-1.amazonaws.com?= X-Amz-Algorithm=AWS4-HMAC-SHA256 X-Amz-Credential=* X-Amz-Date=* X-Amz-Expires=3600 X-Amz-Signature=* X-Amz-SignedHeaders=host 
+### edge P2 presign GetCallerIdentity: https://sts.us-east-1.amazonaws.com?= X-Amz-Algorithm=AWS4-HMAC-SHA256 X-Amz-Credential=* X-Amz-Date=* X-Amz-Expires=3600 X-Amz-Signature=* X-Amz-SignedHeaders=host 
+### edge A1 async callable: success=1 akid=[r-AssumeRole.Credentials.AccessKeyId&<x>]
+### edge T1 16 threads x 200: ok=3200 bad=0

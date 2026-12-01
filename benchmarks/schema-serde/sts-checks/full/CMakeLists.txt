@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.13)
+project(sts_all CXX)
+set(CMAKE_CXX_STANDARD 11)
+find_package(AWSSDK REQUIRED COMPONENTS sts)
+add_executable(sts-all main.cpp generated_cases.cpp)
+target_link_libraries(sts-all ${AWSSDK_LINK_LIBRARIES})

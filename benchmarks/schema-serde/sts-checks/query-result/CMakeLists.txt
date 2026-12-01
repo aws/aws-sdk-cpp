@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.13)
+project(sts_check CXX)
+set(CMAKE_CXX_STANDARD 11)
+find_package(AWSSDK REQUIRED COMPONENTS sts)
+add_executable(sts-check check.cpp)
+target_link_libraries(sts-check ${AWSSDK_LINK_LIBRARIES})
