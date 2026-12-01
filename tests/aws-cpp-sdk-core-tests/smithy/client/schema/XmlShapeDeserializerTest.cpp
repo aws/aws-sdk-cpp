@@ -1021,6 +1021,14 @@ TEST_F(XmlShapeDeserializerTest, CdataIsLiteral) {
 
 TEST_F(XmlShapeDeserializerTest, CommentsAreNotText) { EXPECT_EQ(ReadText("<Root><s>a<!--c-->b<!---->c</s></Root>"), Aws::String("abc")); }
 
+TEST_F(XmlShapeDeserializerTest, SiblingIsSkippedPastCloseTagLookalikesInItsSubtree) {
+  EXPECT_EQ(ReadText("<Root><x><s>no</s><!-- </x> --><![CDATA[</x>]]><y a=\"</x>\" b='/>'/></x><s>yes</s></Root>"), Aws::String("yes"));
+}
+
+TEST_F(XmlShapeDeserializerTest, NestedElementsWithTheSameNameMatchTheirOwnCloseTags) {
+  EXPECT_EQ(ReadText("<Root><x><x><x/><x></x></x></x><s>yes</s></Root>"), Aws::String("yes"));
+}
+
 TEST_F(XmlShapeDeserializerTest, LineEndsAreNormalizedAsTinyxml2Does) {
   EXPECT_EQ(ReadText("<Root><s>a\r\nb\rc\n\rd\n\ne</s></Root>"), Aws::String("a\nb\nc\nd\n\ne"));
   EXPECT_EQ(ReadText("<Root><s><![CDATA[a\r\nb]]></s></Root>"), Aws::String("a\nb"));

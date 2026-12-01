@@ -26,7 +26,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
  public:
   explicit Impl(Aws::Crt::ByteCursor data, CodecSettings settings)
       : m_xml(reinterpret_cast<const char*>(data.ptr), data.len), m_settings(settings) {
-    const auto malformed = CheckWellFormed();
+    const auto malformed = IndexElements();
     if (malformed.has_value()) {
       m_state.Fail(*malformed);
       return;
@@ -259,6 +259,11 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     size_t contentEnd = 0;
     size_t nodeEnd = 0;
   };
+  // Where an element's start tag and closing tag begin.
+  struct ElementSpan {
+    size_t openLt;
+    size_t closeLt;
+  };
   struct Cursor {
     size_t tagBegin, tagEnd, contentBegin, contentEnd;
     bool flattened;
@@ -349,35 +354,12 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     return m_xml.substr(nameStart, p - nameStart);
   }
 
-  size_t FindMatchingClose(size_t contentBegin, size_t limit) const {
-    size_t p = contentBegin;
-    int depth = 0;
-    while (p < limit) {
-      const size_t lt = m_xml.find('<', p);
-      if (lt == Aws::String::npos || lt >= limit) {
-        return limit;
-      }
-      const size_t skip = SkipNonElementMarkup(lt);
-      if (skip != lt) {
-        p = (skip == Npos()) ? limit : skip;
-        continue;
-      }
-      if (m_xml[lt + 1] == '/') {
-        if (depth == 0) {
-          return lt;
-        }
-        --depth;
-        const size_t gt = m_xml.find('>', lt);
-        p = (gt == Aws::String::npos) ? limit : gt + 1;
-        continue;
-      }
-      const size_t gt = FindTagEnd(lt);
-      if (gt == 0 || m_xml[gt - 1] != '/') {
-        ++depth;
-      }
-      p = gt + 1;
-    }
-    return limit;
+  // The closing tag of the element whose start tag is at lt, found in the index built once per document; limit if
+  // the element has none.
+  size_t CloseTagOf(size_t lt, size_t limit) const {
+    const auto span =
+        std::lower_bound(m_spans.begin(), m_spans.end(), lt, [](const ElementSpan& element, size_t pos) { return element.openLt < pos; });
+    return (span != m_spans.end() && span->openLt == lt) ? span->closeLt : limit;
   }
 
   Element FindChild(size_t begin, size_t end, const Aws::String& name, size_t from) const {
@@ -407,7 +389,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
         e.contentEnd = gt;
         e.nodeEnd = gt + 1;
       } else {
-        const size_t closeLt = FindMatchingClose(gt + 1, end);
+        const size_t closeLt = CloseTagOf(lt, end);
         e.contentEnd = closeLt;
         const size_t closeGt = m_xml.find('>', closeLt);
         e.nodeEnd = (closeGt == Aws::String::npos) ? end : closeGt + 1;
@@ -421,9 +403,13 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
     return Element{};
   }
 
-  // Navigation assumes the balanced, single-root tree this checks for.
-  Aws::Crt::Optional<Aws::String> CheckWellFormed() const {
-    Aws::Vector<Aws::String> open;
+  // Checks for the balanced, single-root tree navigation assumes, and records where each element's closing tag starts.
+  Aws::Crt::Optional<Aws::String> IndexElements() {
+    struct OpenElement {
+      Aws::String name;
+      size_t span;
+    };
+    Aws::Vector<OpenElement> open;
     bool rootSeen = false;
     bool instructionsOnly = true;
     size_t p = StartsWith(0, "\xEF\xBB\xBF") ? 3 : 0;
@@ -461,13 +447,14 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
       }
       if (m_xml[lt + 1] == '/') {
         const Aws::String name = ReadName(lt + 2);
-        if (open.empty() || open.back() != name) {
+        if (open.empty() || open.back().name != name) {
           return Aws::String("Malformed XML: mismatched closing tag");
         }
         // Navigation ends a closing tag at the first '>', so nothing but whitespace may follow the name.
         if (m_xml.find_first_not_of(" \t\r\n", lt + 2 + name.size()) != gt) {
           return Aws::String("Malformed XML: invalid closing tag");
         }
+        m_spans[open.back().span].closeLt = lt;
         open.pop_back();
       } else {
         if (open.empty() && rootSeen) {
@@ -486,7 +473,8 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
         }
         rootSeen = true;
         if (m_xml[gt - 1] != '/') {
-          open.push_back(std::move(name));
+          m_spans.push_back(ElementSpan{lt, Npos()});
+          open.push_back(OpenElement{std::move(name), m_spans.size() - 1});
         }
       }
       p = gt + 1;
@@ -555,7 +543,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
         e.contentEnd = gt;
         e.nodeEnd = gt + 1;
       } else {
-        const size_t closeLt = FindMatchingClose(gt + 1, m_xml.size());
+        const size_t closeLt = CloseTagOf(lt, m_xml.size());
         e.contentEnd = closeLt;
         const size_t closeGt = m_xml.find('>', closeLt);
         e.nodeEnd = (closeGt == Aws::String::npos) ? m_xml.size() : closeGt + 1;
@@ -759,6 +747,8 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   Aws::String m_xml;
+  // Every non-self-closing element in document order, so ordered by openLt.
+  Aws::Vector<ElementSpan> m_spans;
   size_t m_tagBegin = 0;
   size_t m_tagEnd = 0;
   size_t m_contentBegin = 0;
