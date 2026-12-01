@@ -20,8 +20,9 @@ namespace EFS {
 namespace Model {
 
 /**
- * <p>Returned if the request specified an <code>IpAddress</code> that is already
- * in use in the subnet.</p><p><h3>See Also:</h3>   <a
+ * <p>Returned if the request specified an IP address (<code>IpAddress</code> or
+ * <code>Ipv6Address</code>) that is already in use in the subnet.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/IpAddressInUse">AWS
  * API Reference</a></p>
  */

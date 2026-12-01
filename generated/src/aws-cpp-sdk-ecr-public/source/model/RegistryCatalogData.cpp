@@ -22,6 +22,14 @@ RegistryCatalogData& RegistryCatalogData::operator=(JsonView jsonValue) {
     m_displayName = jsonValue.GetString("displayName");
     m_displayNameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("description")) {
+    m_description = jsonValue.GetString("description");
+    m_descriptionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("logoUrl")) {
+    m_logoUrl = jsonValue.GetString("logoUrl");
+    m_logoUrlHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +38,14 @@ JsonValue RegistryCatalogData::Jsonize() const {
 
   if (m_displayNameHasBeenSet) {
     payload.WithString("displayName", m_displayName);
+  }
+
+  if (m_descriptionHasBeenSet) {
+    payload.WithString("description", m_description);
+  }
+
+  if (m_logoUrlHasBeenSet) {
+    payload.WithString("logoUrl", m_logoUrl);
   }
 
   return payload;

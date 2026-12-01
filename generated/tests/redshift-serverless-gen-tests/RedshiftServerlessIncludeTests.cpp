@@ -91,6 +91,9 @@
 #include <aws/redshift-serverless/model/GetUsageLimitResult.h>
 #include <aws/redshift-serverless/model/GetWorkgroupRequest.h>
 #include <aws/redshift-serverless/model/GetWorkgroupResult.h>
+#include <aws/redshift-serverless/model/IdentityConfiguration.h>
+#include <aws/redshift-serverless/model/IdentityFederationMode.h>
+#include <aws/redshift-serverless/model/IdentityFederationSetting.h>
 #include <aws/redshift-serverless/model/LakehouseIdcRegistration.h>
 #include <aws/redshift-serverless/model/LakehouseRegistration.h>
 #include <aws/redshift-serverless/model/ListCustomDomainAssociationsPaginationTraits.h>
@@ -173,6 +176,7 @@
 #include <aws/redshift-serverless/model/SnapshotCopyConfiguration.h>
 #include <aws/redshift-serverless/model/SnapshotStatus.h>
 #include <aws/redshift-serverless/model/State.h>
+#include <aws/redshift-serverless/model/SystemRolesFederationSetting.h>
 #include <aws/redshift-serverless/model/TableRestoreStatus.h>
 #include <aws/redshift-serverless/model/Tag.h>
 #include <aws/redshift-serverless/model/TagResourceRequest.h>

@@ -34,7 +34,8 @@ enum class MlTools {
   HyperPodClusters,
   RunningInstances,
   Datasets,
-  Evaluators
+  Evaluators,
+  Optimizer
 };
 
 namespace MlToolsMapper {

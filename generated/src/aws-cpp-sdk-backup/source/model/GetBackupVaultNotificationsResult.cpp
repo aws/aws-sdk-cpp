@@ -44,6 +44,10 @@ GetBackupVaultNotificationsResult& GetBackupVaultNotificationsResult::operator=(
     }
     m_backupVaultEventsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ReportsInS3")) {
+    m_reportsInS3 = jsonValue.GetObject("ReportsInS3");
+    m_reportsInS3HasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

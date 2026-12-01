@@ -32,19 +32,18 @@ class CreateSnapshotCopyConfigurationRequest : public RedshiftServerlessRequest 
 
   ///@{
   /**
-   * <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web
-   * Services Region.</p>
+   * <p>The name of the namespace to copy snapshots from.</p>
    */
-  inline const Aws::String& GetDestinationKmsKeyId() const { return m_destinationKmsKeyId; }
-  inline bool DestinationKmsKeyIdHasBeenSet() const { return m_destinationKmsKeyIdHasBeenSet; }
-  template <typename DestinationKmsKeyIdT = Aws::String>
-  void SetDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
-    m_destinationKmsKeyIdHasBeenSet = true;
-    m_destinationKmsKeyId = std::forward<DestinationKmsKeyIdT>(value);
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
   }
-  template <typename DestinationKmsKeyIdT = Aws::String>
-  CreateSnapshotCopyConfigurationRequest& WithDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
-    SetDestinationKmsKeyId(std::forward<DestinationKmsKeyIdT>(value));
+  template <typename NamespaceNameT = Aws::String>
+  CreateSnapshotCopyConfigurationRequest& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
     return *this;
   }
   ///@}
@@ -70,24 +69,6 @@ class CreateSnapshotCopyConfigurationRequest : public RedshiftServerlessRequest 
 
   ///@{
   /**
-   * <p>The name of the namespace to copy snapshots from.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
-  }
-  template <typename NamespaceNameT = Aws::String>
-  CreateSnapshotCopyConfigurationRequest& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The retention period of the snapshots that you copy to the destination Amazon
    * Web Services Region.</p>
    */
@@ -102,18 +83,37 @@ class CreateSnapshotCopyConfigurationRequest : public RedshiftServerlessRequest 
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web
+   * Services Region.</p>
+   */
+  inline const Aws::String& GetDestinationKmsKeyId() const { return m_destinationKmsKeyId; }
+  inline bool DestinationKmsKeyIdHasBeenSet() const { return m_destinationKmsKeyIdHasBeenSet; }
+  template <typename DestinationKmsKeyIdT = Aws::String>
+  void SetDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
+    m_destinationKmsKeyIdHasBeenSet = true;
+    m_destinationKmsKeyId = std::forward<DestinationKmsKeyIdT>(value);
+  }
+  template <typename DestinationKmsKeyIdT = Aws::String>
+  CreateSnapshotCopyConfigurationRequest& WithDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
+    SetDestinationKmsKeyId(std::forward<DestinationKmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
-  Aws::String m_destinationKmsKeyId;
+  Aws::String m_namespaceName;
 
   Aws::String m_destinationRegion;
 
-  Aws::String m_namespaceName;
-
   int m_snapshotRetentionPeriod{0};
-  bool m_destinationKmsKeyIdHasBeenSet = false;
-  bool m_destinationRegionHasBeenSet = false;
+
+  Aws::String m_destinationKmsKeyId;
   bool m_namespaceNameHasBeenSet = false;
+  bool m_destinationRegionHasBeenSet = false;
   bool m_snapshotRetentionPeriodHasBeenSet = false;
+  bool m_destinationKmsKeyIdHasBeenSet = false;
 };
 
 }  // namespace Model

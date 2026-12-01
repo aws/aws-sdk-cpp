@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/redshift-serverless/RedshiftServerlessRequest.h>
 #include <aws/redshift-serverless/RedshiftServerless_EXPORTS.h>
+#include <aws/redshift-serverless/model/IdentityConfiguration.h>
 #include <aws/redshift-serverless/model/LogDestinationType.h>
 #include <aws/redshift-serverless/model/LogExport.h>
 #include <aws/redshift-serverless/model/S3TableAction.h>
@@ -37,20 +38,19 @@ class UpdateNamespaceRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the
-   * namespace's admin credentials secret. You can only use this parameter if
-   * <code>manageAdminPassword</code> is true.</p>
+   * <p>The name of the namespace to update. You can't update the name of a namespace
+   * once it is created.</p>
    */
-  inline const Aws::String& GetAdminPasswordSecretKmsKeyId() const { return m_adminPasswordSecretKmsKeyId; }
-  inline bool AdminPasswordSecretKmsKeyIdHasBeenSet() const { return m_adminPasswordSecretKmsKeyIdHasBeenSet; }
-  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
-  void SetAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
-    m_adminPasswordSecretKmsKeyIdHasBeenSet = true;
-    m_adminPasswordSecretKmsKeyId = std::forward<AdminPasswordSecretKmsKeyIdT>(value);
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
   }
-  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
-  UpdateNamespaceRequest& WithAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
-    SetAdminPasswordSecretKmsKeyId(std::forward<AdminPasswordSecretKmsKeyIdT>(value));
+  template <typename NamespaceNameT = Aws::String>
+  UpdateNamespaceRequest& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
     return *this;
   }
   ///@}
@@ -95,6 +95,25 @@ class UpdateNamespaceRequest : public RedshiftServerlessRequest {
   template <typename AdminUsernameT = Aws::String>
   UpdateNamespaceRequest& WithAdminUsername(AdminUsernameT&& value) {
     SetAdminUsername(std::forward<AdminUsernameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the Amazon Web Services Key Management Service key used to encrypt
+   * your data.</p>
+   */
+  inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
+  inline bool KmsKeyIdHasBeenSet() const { return m_kmsKeyIdHasBeenSet; }
+  template <typename KmsKeyIdT = Aws::String>
+  void SetKmsKeyId(KmsKeyIdT&& value) {
+    m_kmsKeyIdHasBeenSet = true;
+    m_kmsKeyId = std::forward<KmsKeyIdT>(value);
+  }
+  template <typename KmsKeyIdT = Aws::String>
+  UpdateNamespaceRequest& WithKmsKeyId(KmsKeyIdT&& value) {
+    SetKmsKeyId(std::forward<KmsKeyIdT>(value));
     return *this;
   }
   ///@}
@@ -146,43 +165,6 @@ class UpdateNamespaceRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The ID of the Amazon Web Services Key Management Service key used to encrypt
-   * your data.</p>
-   */
-  inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
-  inline bool KmsKeyIdHasBeenSet() const { return m_kmsKeyIdHasBeenSet; }
-  template <typename KmsKeyIdT = Aws::String>
-  void SetKmsKeyId(KmsKeyIdT&& value) {
-    m_kmsKeyIdHasBeenSet = true;
-    m_kmsKeyId = std::forward<KmsKeyIdT>(value);
-  }
-  template <typename KmsKeyIdT = Aws::String>
-  UpdateNamespaceRequest& WithKmsKeyId(KmsKeyIdT&& value) {
-    SetKmsKeyId(std::forward<KmsKeyIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The destination for the log data. Valid values are <code>s3table</code> and
-   * <code>cloudwatch</code>.</p> <p>Set this to <code>s3table</code> to manage
-   * Amazon S3 Tables system-table publishing for the namespace.</p>
-   */
-  inline LogDestinationType GetLogDestinationType() const { return m_logDestinationType; }
-  inline bool LogDestinationTypeHasBeenSet() const { return m_logDestinationTypeHasBeenSet; }
-  inline void SetLogDestinationType(LogDestinationType value) {
-    m_logDestinationTypeHasBeenSet = true;
-    m_logDestinationType = value;
-  }
-  inline UpdateNamespaceRequest& WithLogDestinationType(LogDestinationType value) {
-    SetLogDestinationType(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The types of logs the namespace can export. The export types are
    * <code>userlog</code>, <code>connectionlog</code>, and
    * <code>useractivitylog</code>.</p>
@@ -228,19 +210,38 @@ class UpdateNamespaceRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The name of the namespace to update. You can't update the name of a namespace
-   * once it is created.</p>
+   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the
+   * namespace's admin credentials secret. You can only use this parameter if
+   * <code>manageAdminPassword</code> is true.</p>
    */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
+  inline const Aws::String& GetAdminPasswordSecretKmsKeyId() const { return m_adminPasswordSecretKmsKeyId; }
+  inline bool AdminPasswordSecretKmsKeyIdHasBeenSet() const { return m_adminPasswordSecretKmsKeyIdHasBeenSet; }
+  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
+  void SetAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
+    m_adminPasswordSecretKmsKeyIdHasBeenSet = true;
+    m_adminPasswordSecretKmsKeyId = std::forward<AdminPasswordSecretKmsKeyIdT>(value);
   }
-  template <typename NamespaceNameT = Aws::String>
-  UpdateNamespaceRequest& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
+  template <typename AdminPasswordSecretKmsKeyIdT = Aws::String>
+  UpdateNamespaceRequest& WithAdminPasswordSecretKmsKeyId(AdminPasswordSecretKmsKeyIdT&& value) {
+    SetAdminPasswordSecretKmsKeyId(std::forward<AdminPasswordSecretKmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The destination for the log data. Valid values are <code>s3table</code> and
+   * <code>cloudwatch</code>.</p> <p>Set this to <code>s3table</code> to manage
+   * Amazon S3 Tables system-table publishing for the namespace.</p>
+   */
+  inline LogDestinationType GetLogDestinationType() const { return m_logDestinationType; }
+  inline bool LogDestinationTypeHasBeenSet() const { return m_logDestinationTypeHasBeenSet; }
+  inline void SetLogDestinationType(LogDestinationType value) {
+    m_logDestinationTypeHasBeenSet = true;
+    m_logDestinationType = value;
+  }
+  inline UpdateNamespaceRequest& WithLogDestinationType(LogDestinationType value) {
+    SetLogDestinationType(value);
     return *this;
   }
   ///@}
@@ -260,49 +261,6 @@ class UpdateNamespaceRequest : public RedshiftServerlessRequest {
   }
   inline UpdateNamespaceRequest& WithS3TableAction(S3TableAction value) {
     SetS3TableAction(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The scope of the Amazon S3 Tables destination. Valid values are
-   * <code>namespace</code> and <code>account</code>, matched case-insensitively.
-   * <code>namespace</code> scopes the published tables to this namespace;
-   * <code>account</code> scopes them to the Amazon Web Services account.</p>
-   * <p>Required when enabling. Omitting this parameter or passing a blank value
-   * fails with <code>ValidationException</code>. Valid only when
-   * <code>logDestinationType</code> is <code>s3table</code>.</p>
-   */
-  inline S3TableGranularity GetS3TableGranularity() const { return m_s3TableGranularity; }
-  inline bool S3TableGranularityHasBeenSet() const { return m_s3TableGranularityHasBeenSet; }
-  inline void SetS3TableGranularity(S3TableGranularity value) {
-    m_s3TableGranularityHasBeenSet = true;
-    m_s3TableGranularity = value;
-  }
-  inline UpdateNamespaceRequest& WithS3TableGranularity(S3TableGranularity value) {
-    SetS3TableGranularity(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The identifier of the Key Management Service key used to encrypt the
-   * published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3
-   * (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code>
-   * is <code>s3table</code>.</p>
-   */
-  inline const Aws::String& GetS3TableKmsKeyId() const { return m_s3TableKmsKeyId; }
-  inline bool S3TableKmsKeyIdHasBeenSet() const { return m_s3TableKmsKeyIdHasBeenSet; }
-  template <typename S3TableKmsKeyIdT = Aws::String>
-  void SetS3TableKmsKeyId(S3TableKmsKeyIdT&& value) {
-    m_s3TableKmsKeyIdHasBeenSet = true;
-    m_s3TableKmsKeyId = std::forward<S3TableKmsKeyIdT>(value);
-  }
-  template <typename S3TableKmsKeyIdT = Aws::String>
-  UpdateNamespaceRequest& WithS3TableKmsKeyId(S3TableKmsKeyIdT&& value) {
-    SetS3TableKmsKeyId(std::forward<S3TableKmsKeyIdT>(value));
     return *this;
   }
   ///@}
@@ -336,48 +294,112 @@ class UpdateNamespaceRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The identifier of the Key Management Service key used to encrypt the
+   * published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3
+   * (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code>
+   * is <code>s3table</code>.</p>
+   */
+  inline const Aws::String& GetS3TableKmsKeyId() const { return m_s3TableKmsKeyId; }
+  inline bool S3TableKmsKeyIdHasBeenSet() const { return m_s3TableKmsKeyIdHasBeenSet; }
+  template <typename S3TableKmsKeyIdT = Aws::String>
+  void SetS3TableKmsKeyId(S3TableKmsKeyIdT&& value) {
+    m_s3TableKmsKeyIdHasBeenSet = true;
+    m_s3TableKmsKeyId = std::forward<S3TableKmsKeyIdT>(value);
+  }
+  template <typename S3TableKmsKeyIdT = Aws::String>
+  UpdateNamespaceRequest& WithS3TableKmsKeyId(S3TableKmsKeyIdT&& value) {
+    SetS3TableKmsKeyId(std::forward<S3TableKmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The scope of the Amazon S3 Tables destination. Valid values are
+   * <code>namespace</code> and <code>account</code>, matched case-insensitively.
+   * <code>namespace</code> scopes the published tables to this namespace;
+   * <code>account</code> scopes them to the Amazon Web Services account.</p>
+   * <p>Required when enabling. Omitting this parameter or passing a blank value
+   * fails with <code>ValidationException</code>. Valid only when
+   * <code>logDestinationType</code> is <code>s3table</code>.</p>
+   */
+  inline S3TableGranularity GetS3TableGranularity() const { return m_s3TableGranularity; }
+  inline bool S3TableGranularityHasBeenSet() const { return m_s3TableGranularityHasBeenSet; }
+  inline void SetS3TableGranularity(S3TableGranularity value) {
+    m_s3TableGranularityHasBeenSet = true;
+    m_s3TableGranularity = value;
+  }
+  inline UpdateNamespaceRequest& WithS3TableGranularity(S3TableGranularity value) {
+    SetS3TableGranularity(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identity configuration for the namespace.</p>
+   */
+  inline const IdentityConfiguration& GetIdentityConfiguration() const { return m_identityConfiguration; }
+  inline bool IdentityConfigurationHasBeenSet() const { return m_identityConfigurationHasBeenSet; }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  void SetIdentityConfiguration(IdentityConfigurationT&& value) {
+    m_identityConfigurationHasBeenSet = true;
+    m_identityConfiguration = std::forward<IdentityConfigurationT>(value);
+  }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  UpdateNamespaceRequest& WithIdentityConfiguration(IdentityConfigurationT&& value) {
+    SetIdentityConfiguration(std::forward<IdentityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
-  Aws::String m_adminPasswordSecretKmsKeyId;
+  Aws::String m_namespaceName;
 
   Aws::String m_adminUserPassword;
 
   Aws::String m_adminUsername;
 
+  Aws::String m_kmsKeyId;
+
   Aws::String m_defaultIamRoleArn;
 
   Aws::Vector<Aws::String> m_iamRoles;
-
-  Aws::String m_kmsKeyId;
-
-  LogDestinationType m_logDestinationType{LogDestinationType::NOT_SET};
 
   Aws::Vector<LogExport> m_logExports;
 
   bool m_manageAdminPassword{false};
 
-  Aws::String m_namespaceName;
+  Aws::String m_adminPasswordSecretKmsKeyId;
+
+  LogDestinationType m_logDestinationType{LogDestinationType::NOT_SET};
 
   S3TableAction m_s3TableAction{S3TableAction::NOT_SET};
 
-  S3TableGranularity m_s3TableGranularity{S3TableGranularity::NOT_SET};
+  Aws::Vector<Aws::String> m_s3TableNames;
 
   Aws::String m_s3TableKmsKeyId;
 
-  Aws::Vector<Aws::String> m_s3TableNames;
-  bool m_adminPasswordSecretKmsKeyIdHasBeenSet = false;
+  S3TableGranularity m_s3TableGranularity{S3TableGranularity::NOT_SET};
+
+  IdentityConfiguration m_identityConfiguration;
+  bool m_namespaceNameHasBeenSet = false;
   bool m_adminUserPasswordHasBeenSet = false;
   bool m_adminUsernameHasBeenSet = false;
+  bool m_kmsKeyIdHasBeenSet = false;
   bool m_defaultIamRoleArnHasBeenSet = false;
   bool m_iamRolesHasBeenSet = false;
-  bool m_kmsKeyIdHasBeenSet = false;
-  bool m_logDestinationTypeHasBeenSet = false;
   bool m_logExportsHasBeenSet = false;
   bool m_manageAdminPasswordHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
+  bool m_adminPasswordSecretKmsKeyIdHasBeenSet = false;
+  bool m_logDestinationTypeHasBeenSet = false;
   bool m_s3TableActionHasBeenSet = false;
-  bool m_s3TableGranularityHasBeenSet = false;
-  bool m_s3TableKmsKeyIdHasBeenSet = false;
   bool m_s3TableNamesHasBeenSet = false;
+  bool m_s3TableKmsKeyIdHasBeenSet = false;
+  bool m_s3TableGranularityHasBeenSet = false;
+  bool m_identityConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

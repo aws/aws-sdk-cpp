@@ -8,8 +8,10 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/LaunchTemplateSecondaryInterfaceIpv6Address.h>
 #include <aws/ec2/model/SecondaryInterfacePrivateIpAddressSpecification.h>
 #include <aws/ec2/model/SecondaryInterfaceType.h>
+#include <aws/ec2/model/SecondaryInterfaceVlanMode.h>
 
 #include <utility>
 
@@ -164,6 +166,85 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecification {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The IPv6 addresses to assign to the secondary interface. This value is
+   * returned only for secondary interfaces in <code>virtual-edge</code> secondary
+   * networks.</p>
+   */
+  inline const Aws::Vector<LaunchTemplateSecondaryInterfaceIpv6Address>& GetIpv6Addresses() const { return m_ipv6Addresses; }
+  inline bool Ipv6AddressesHasBeenSet() const { return m_ipv6AddressesHasBeenSet; }
+  template <typename Ipv6AddressesT = Aws::Vector<LaunchTemplateSecondaryInterfaceIpv6Address>>
+  void SetIpv6Addresses(Ipv6AddressesT&& value) {
+    m_ipv6AddressesHasBeenSet = true;
+    m_ipv6Addresses = std::forward<Ipv6AddressesT>(value);
+  }
+  template <typename Ipv6AddressesT = Aws::Vector<LaunchTemplateSecondaryInterfaceIpv6Address>>
+  LaunchTemplateInstanceSecondaryInterfaceSpecification& WithIpv6Addresses(Ipv6AddressesT&& value) {
+    SetIpv6Addresses(std::forward<Ipv6AddressesT>(value));
+    return *this;
+  }
+  template <typename Ipv6AddressesT = LaunchTemplateSecondaryInterfaceIpv6Address>
+  LaunchTemplateInstanceSecondaryInterfaceSpecification& AddIpv6Addresses(Ipv6AddressesT&& value) {
+    m_ipv6AddressesHasBeenSet = true;
+    m_ipv6Addresses.emplace_back(std::forward<Ipv6AddressesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The number of IPv6 addresses to assign to the secondary interface. This value
+   * is returned only for secondary interfaces in <code>virtual-edge</code> secondary
+   * networks.</p>
+   */
+  inline int GetIpv6AddressCount() const { return m_ipv6AddressCount; }
+  inline bool Ipv6AddressCountHasBeenSet() const { return m_ipv6AddressCountHasBeenSet; }
+  inline void SetIpv6AddressCount(int value) {
+    m_ipv6AddressCountHasBeenSet = true;
+    m_ipv6AddressCount = value;
+  }
+  inline LaunchTemplateInstanceSecondaryInterfaceSpecification& WithIpv6AddressCount(int value) {
+    SetIpv6AddressCount(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The number of ENA queues to create for the secondary interface. This value is
+   * returned only for secondary interfaces in <code>virtual-edge</code> secondary
+   * networks.</p>
+   */
+  inline int GetEnaQueueCount() const { return m_enaQueueCount; }
+  inline bool EnaQueueCountHasBeenSet() const { return m_enaQueueCountHasBeenSet; }
+  inline void SetEnaQueueCount(int value) {
+    m_enaQueueCountHasBeenSet = true;
+    m_enaQueueCount = value;
+  }
+  inline LaunchTemplateInstanceSecondaryInterfaceSpecification& WithEnaQueueCount(int value) {
+    SetEnaQueueCount(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The VLAN mode of the secondary interface. This value is returned only for
+   * secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline SecondaryInterfaceVlanMode GetVlanMode() const { return m_vlanMode; }
+  inline bool VlanModeHasBeenSet() const { return m_vlanModeHasBeenSet; }
+  inline void SetVlanMode(SecondaryInterfaceVlanMode value) {
+    m_vlanModeHasBeenSet = true;
+    m_vlanMode = value;
+  }
+  inline LaunchTemplateInstanceSecondaryInterfaceSpecification& WithVlanMode(SecondaryInterfaceVlanMode value) {
+    SetVlanMode(value);
+    return *this;
+  }
+  ///@}
  private:
   bool m_deleteOnTermination{false};
 
@@ -178,6 +259,14 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecification {
   SecondaryInterfaceType m_interfaceType{SecondaryInterfaceType::NOT_SET};
 
   int m_networkCardIndex{0};
+
+  Aws::Vector<LaunchTemplateSecondaryInterfaceIpv6Address> m_ipv6Addresses;
+
+  int m_ipv6AddressCount{0};
+
+  int m_enaQueueCount{0};
+
+  SecondaryInterfaceVlanMode m_vlanMode{SecondaryInterfaceVlanMode::NOT_SET};
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_deviceIndexHasBeenSet = false;
   bool m_privateIpAddressesHasBeenSet = false;
@@ -185,6 +274,10 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecification {
   bool m_secondarySubnetIdHasBeenSet = false;
   bool m_interfaceTypeHasBeenSet = false;
   bool m_networkCardIndexHasBeenSet = false;
+  bool m_ipv6AddressesHasBeenSet = false;
+  bool m_ipv6AddressCountHasBeenSet = false;
+  bool m_enaQueueCountHasBeenSet = false;
+  bool m_vlanModeHasBeenSet = false;
 };
 
 }  // namespace Model

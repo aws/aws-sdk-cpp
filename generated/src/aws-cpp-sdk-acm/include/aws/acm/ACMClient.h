@@ -354,6 +354,77 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Deletes an AWS Certificate Manager (ACM) certificate in a member account of
+   * the caller's organization. ACM applies the rules of its DeleteCertificate
+   * operation, including when it cannot delete a certificate. For details, see
+   * DeleteCertificate in the AWS Certificate Manager API Reference.</p> <p>The
+   * caller must be the organization's management account or its delegated
+   * administrator, Certificate actions for organizations must be on, and the call
+   * must be made in the organization's home Region. For every check and error, see
+   * RenewMemberCertificate.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteMemberCertificateOutcome DeleteMemberCertificate(const Model::DeleteMemberCertificateRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteMemberCertificate that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteMemberCertificateRequestT = Model::DeleteMemberCertificateRequest>
+  Model::DeleteMemberCertificateOutcomeCallable DeleteMemberCertificateCallable(const DeleteMemberCertificateRequestT& request) const {
+    return SubmitCallable(&ACMClient::DeleteMemberCertificate, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteMemberCertificate that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteMemberCertificateRequestT = Model::DeleteMemberCertificateRequest>
+  void DeleteMemberCertificateAsync(const DeleteMemberCertificateRequestT& request,
+                                    const DeleteMemberCertificateResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::DeleteMemberCertificate, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a private certificate authority (CA) in a member account of the
+   * caller's organization. AWS Private Certificate Authority (AWS Private CA)
+   * applies the rules of its DeleteCertificateAuthority operation, including which
+   * CA states can be deleted and how long a deleted CA can be restored. For details,
+   * see DeleteCertificateAuthority in the AWS Private CA API Reference.</p> <p>The
+   * caller must be the organization's management account or its delegated
+   * administrator, Certificate actions for organizations must be on, and the call
+   * must be made in the organization's home Region. For every check and error, see
+   * UpdateMemberCertificateAuthority.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificateAuthority">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteMemberCertificateAuthorityOutcome DeleteMemberCertificateAuthority(
+      const Model::DeleteMemberCertificateAuthorityRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteMemberCertificateAuthority that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DeleteMemberCertificateAuthorityRequestT = Model::DeleteMemberCertificateAuthorityRequest>
+  Model::DeleteMemberCertificateAuthorityOutcomeCallable DeleteMemberCertificateAuthorityCallable(
+      const DeleteMemberCertificateAuthorityRequestT& request) const {
+    return SubmitCallable(&ACMClient::DeleteMemberCertificateAuthority, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteMemberCertificateAuthority that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteMemberCertificateAuthorityRequestT = Model::DeleteMemberCertificateAuthorityRequest>
+  void DeleteMemberCertificateAuthorityAsync(const DeleteMemberCertificateAuthorityRequestT& request,
+                                             const DeleteMemberCertificateAuthorityResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::DeleteMemberCertificateAuthority, request, handler, context);
+  }
+
+  /**
    * <p>Returns detailed metadata about the specified ACME account, including its
    * status, public key thumbprint, and associated external account
    * binding.</p><p><h3>See Also:</h3>   <a
@@ -631,6 +702,97 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns the organization's configuration for Certificate inventory for
+   * organizations. The certificate inventory is the set of certificates observed in
+   * the organization's accounts. The configuration says which Regions and accounts
+   * are collected, how long data is kept, and whether collection is on. It also
+   * shows how far setup has progressed, the organization's AWS Certificate Manager
+   * (ACM) plan (Essentials or Pro), and whether Certificate actions for
+   * organizations are on. Certificate actions are the operations that act on
+   * certificates and certificate authorities in the organization's member
+   * accounts.</p> <p>The caller must be the organization's management account or its
+   * delegated administrator. If the caller's account is not in an organization, or
+   * the caller is neither of these accounts, the operation returns
+   * AccessDeniedException. The message names the unmet condition. Before the first
+   * PutInventoryConfiguration call, the operation returns
+   * ResourceNotFoundException.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetInventoryConfigurationOutcome GetInventoryConfiguration(
+      const Model::GetInventoryConfigurationRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetInventoryConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetInventoryConfigurationRequestT = Model::GetInventoryConfigurationRequest>
+  Model::GetInventoryConfigurationOutcomeCallable GetInventoryConfigurationCallable(
+      const GetInventoryConfigurationRequestT& request = {}) const {
+    return SubmitCallable(&ACMClient::GetInventoryConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for GetInventoryConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetInventoryConfigurationRequestT = Model::GetInventoryConfigurationRequest>
+  void GetInventoryConfigurationAsync(const GetInventoryConfigurationResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                      const GetInventoryConfigurationRequestT& request = {}) const {
+    return SubmitAsync(&ACMClient::GetInventoryConfiguration, request, handler, context);
+  }
+
+  /**
+   * <p>Returns certificate counts from Certificate inventory for organizations,
+   * broken down by the requested aggregates. The certificate inventory is the set of
+   * certificates observed in the organization's accounts. An aggregate groups the
+   * count by one property, such as Region or key algorithm. Every aggregate except
+   * EXPIRY_WINDOW is ranked: it lists groups largest first and omits empty
+   * groups.</p> <p>The counts are precomputed, so the response and each aggregate
+   * result carry their own UpdatedAt, which can be earlier than the request. For a
+   * count under any other filter, use SearchInventory, whose TotalCount is computed
+   * at query time.</p> <p>Each aggregate is computed on its own, so one aggregate
+   * can be FAILED while the others are COMPLETE. Before the first
+   * PutInventoryConfiguration call, and while ProvisioningStatus is ENABLING, the
+   * counts might not be computed yet. Until they are, CertificateCount is 0 and
+   * UpdatedAt is absent. Ranked aggregates are COMPLETE with an empty Groups list.
+   * EXPIRY_WINDOW is FAILED until the first daily EXPIRY_WINDOW computation has run.
+   * While Status is DISABLED, retained data is served until retention removes
+   * it.</p> <p>The caller must be the organization's management account or its
+   * delegated administrator. If the caller's account is not in an organization, or
+   * the caller is neither of these accounts, the operation returns
+   * AccessDeniedException. The message names the unmet condition.
+   * GetInventoryInsights does not return ResourceNotFoundException. Before the first
+   * PutInventoryConfiguration call, only the management account can call it; a
+   * delegated administrator receives AccessDeniedException.</p> <p>A repeated
+   * aggregate returns ValidationException. An entry that selects no aggregate, or
+   * more than one, also returns ValidationException.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryInsights">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetInventoryInsightsOutcome GetInventoryInsights(const Model::GetInventoryInsightsRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetInventoryInsights that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetInventoryInsightsRequestT = Model::GetInventoryInsightsRequest>
+  Model::GetInventoryInsightsOutcomeCallable GetInventoryInsightsCallable(const GetInventoryInsightsRequestT& request) const {
+    return SubmitCallable(&ACMClient::GetInventoryInsights, request);
+  }
+
+  /**
+   * An Async wrapper for GetInventoryInsights that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetInventoryInsightsRequestT = Model::GetInventoryInsightsRequest>
+  void GetInventoryInsightsAsync(const GetInventoryInsightsRequestT& request, const GetInventoryInsightsResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::GetInventoryInsights, request, handler, context);
+  }
+
+  /**
    * <p>Imports a certificate into Certificate Manager (ACM) to use with services
    * that are integrated with ACM. Note that <a
    * href="https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html">integrated
@@ -854,8 +1016,11 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
    * <a>Filters</a>.</p>  <p>By default, this action does not return
    * certificates with a <code>CertificateKeyPairOrigin</code> of <code>ACME</code>.
    * To include ACME certificates, specify <code>ACME</code> in the
-   * <code>CertificateKeyPairOrigins</code> filter.</p> <p><h3>See Also:</h3>
-   * <a
+   * <code>CertificateKeyPairOrigins</code> filter.</p>   <p>By default,
+   * this action does not return certificates with a <code>RootHierarchyType</code>
+   * of <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code>. To
+   * list only Amazon N2 certificates, specify one or both of these values in the
+   * <code>RootHierarchyTypes</code> filter.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListCertificates">AWS
    * API Reference</a></p>
    */
@@ -879,6 +1044,144 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                              const ListCertificatesRequestT& request = {}) const {
     return SubmitAsync(&ACMClient::ListCertificates, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the open findings for one certificate. Returns one page of findings and
+   * the total number of findings.</p> <p>A finding says that a certificate series
+   * has a problem you can fix, and how severe it is. A series is the set of
+   * certificates that one AWS Certificate Manager (ACM) certificate holds across
+   * renewals and reimports. A certificate's findings are the open findings of every
+   * series in which it is a current certificate. A rule that passes or does not
+   * apply produces no finding, so a certificate with no problems returns an empty
+   * list.</p> <p>Findings are sorted by severity, highest first, and then by RuleId
+   * in alphabetical order. Ties are broken in a fixed order that is unique to each
+   * finding, so paging returns every finding at least once. A finding can change
+   * while you page, for example when its severity rises. Then it is returned again,
+   * with its new values, at the top of a later page. Its FindingId does not change,
+   * so you can replace the copy you already have.</p> <p>To read the next page,
+   * repeat the request with the NextToken from the previous response. Keep the same
+   * CertificateIdentifier and Severity. A NextToken from a request with a different
+   * CertificateIdentifier or Severity returns ValidationException.</p> <p>Every
+   * response also reports the certificate's HighestFindingSeverity. It is
+   * NOT_EVALUATED until the certificate's findings have been evaluated.</p> <p>The
+   * caller must be the organization's management account or its delegated
+   * administrator. If the caller's account is not in an organization, or the caller
+   * is neither of these accounts, the operation returns AccessDeniedException. The
+   * message names the unmet condition.</p> <p>The operation returns
+   * ResourceNotFoundException in two cases, each with its own message:</p> <ul>
+   * <li>The inventory is not configured: no PutInventoryConfiguration call has
+   * run.</li> <li>The inventory has no certificate with the identifier.</li> </ul>
+   * <p>Do not match on the message to tell the cases apart.
+   * GetInventoryConfiguration says whether the inventory is configured.</p>
+   * <p>Before the first PutInventoryConfiguration call, only the management account
+   * can call it; a delegated administrator receives
+   * AccessDeniedException.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryFindings">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListInventoryFindingsOutcome ListInventoryFindings(const Model::ListInventoryFindingsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListInventoryFindings that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListInventoryFindingsRequestT = Model::ListInventoryFindingsRequest>
+  Model::ListInventoryFindingsOutcomeCallable ListInventoryFindingsCallable(const ListInventoryFindingsRequestT& request) const {
+    return SubmitCallable(&ACMClient::ListInventoryFindings, request);
+  }
+
+  /**
+   * An Async wrapper for ListInventoryFindings that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListInventoryFindingsRequestT = Model::ListInventoryFindingsRequest>
+  void ListInventoryFindingsAsync(const ListInventoryFindingsRequestT& request, const ListInventoryFindingsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::ListInventoryFindings, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the resources that one certificate maps to: AWS Certificate Manager
+   * certificates, AWS Private Certificate Authority (AWS Private CA) certificates,
+   * and AWS Private CA certificate authorities. Returns one page of related
+   * resources and the total number of related resources.</p> <p>Related resources
+   * are sorted by ResourceArn, in ascending order. To read the next page, repeat the
+   * request with the NextToken from the previous response and the same
+   * CertificateIdentifier. A NextToken from a request for a different certificate
+   * returns ValidationException.</p> <p>The caller must be the organization's
+   * management account or its delegated administrator. If the caller's account is
+   * not in an organization, or the caller is neither of these accounts, the
+   * operation returns AccessDeniedException. The message names the unmet
+   * condition.</p> <p>The operation returns ResourceNotFoundException before the
+   * first PutInventoryConfiguration call. Until then, only the management account
+   * can call it; a delegated administrator receives AccessDeniedException. It also
+   * returns ResourceNotFoundException when the inventory has no certificate with the
+   * identifier.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryRelatedResources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListInventoryRelatedResourcesOutcome ListInventoryRelatedResources(
+      const Model::ListInventoryRelatedResourcesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListInventoryRelatedResources that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListInventoryRelatedResourcesRequestT = Model::ListInventoryRelatedResourcesRequest>
+  Model::ListInventoryRelatedResourcesOutcomeCallable ListInventoryRelatedResourcesCallable(
+      const ListInventoryRelatedResourcesRequestT& request) const {
+    return SubmitCallable(&ACMClient::ListInventoryRelatedResources, request);
+  }
+
+  /**
+   * An Async wrapper for ListInventoryRelatedResources that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListInventoryRelatedResourcesRequestT = Model::ListInventoryRelatedResourcesRequest>
+  void ListInventoryRelatedResourcesAsync(const ListInventoryRelatedResourcesRequestT& request,
+                                          const ListInventoryRelatedResourcesResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::ListInventoryRelatedResources, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the places where one certificate was observed in use, such as load
+   * balancers and Amazon CloudFront distributions. Returns one page of usages and
+   * the total number of usages.</p> <p>Usages are sorted by target, in ascending
+   * order. To read the next page, repeat the request with the NextToken from the
+   * previous response and the same CertificateIdentifier. A NextToken from a request
+   * for a different certificate returns ValidationException.</p> <p>The caller must
+   * be the organization's management account or its delegated administrator. If the
+   * caller's account is not in an organization, or the caller is neither of these
+   * accounts, the operation returns AccessDeniedException. The message names the
+   * unmet condition.</p> <p>The operation returns ResourceNotFoundException before
+   * the first PutInventoryConfiguration call. Until then, only the management
+   * account can call it; a delegated administrator receives AccessDeniedException.
+   * It also returns ResourceNotFoundException when the inventory has no certificate
+   * with the identifier.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryUsages">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListInventoryUsagesOutcome ListInventoryUsages(const Model::ListInventoryUsagesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListInventoryUsages that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListInventoryUsagesRequestT = Model::ListInventoryUsagesRequest>
+  Model::ListInventoryUsagesOutcomeCallable ListInventoryUsagesCallable(const ListInventoryUsagesRequestT& request) const {
+    return SubmitCallable(&ACMClient::ListInventoryUsages, request);
+  }
+
+  /**
+   * An Async wrapper for ListInventoryUsages that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListInventoryUsagesRequestT = Model::ListInventoryUsagesRequest>
+  void ListInventoryUsagesAsync(const ListInventoryUsagesRequestT& request, const ListInventoryUsagesResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::ListInventoryUsages, request, handler, context);
   }
 
   /**
@@ -978,6 +1281,97 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Sets the organization's configuration for Certificate inventory for
+   * organizations, and returns it. The certificate inventory is the set of
+   * certificates observed in the organization's accounts.</p> <p>The first call with
+   * Status ENABLED creates the configuration. The Region of that call becomes the
+   * home Region, and later calls must be made there. Setup in the organization's
+   * accounts continues after the call returns. To follow it, read ProvisioningStatus
+   * with GetInventoryConfiguration.</p> <p>The caller must be the organization's
+   * management account or its delegated administrator in AWS Organizations.
+   * Otherwise, the operation returns AccessDeniedException. The first call starts
+   * the organization's AWS Certificate Manager (ACM) plan (Essentials or Pro), so
+   * only the management account can make it. A delegated administrator can make
+   * later calls as soon as it is registered.</p> <p>The call does not require that
+   * AWS Organizations trusted access is on, that all features are enabled in the
+   * organization, or that a delegated administrator is registered. Setup requires
+   * them. If a requirement is not met, GetInventoryConfiguration shows
+   * ProvisioningStatus FAILED, with a reason code and a message.</p> <p>The
+   * operation returns ConflictException for these calls:</p> <ul> <li>A first call
+   * with Status DISABLED.</li> <li>A call from a Region other than the home
+   * Region.</li> <li>A call while a previous change is still being set up, unless it
+   * repeats the stored configuration.</li> </ul> <p>DataRetentionDays is not kept
+   * when you omit it. A call without it sets retention to 90 days, even if a
+   * different value is stored.</p> <p>LifecycleManagement turns Certificate actions
+   * for organizations on or off. Certificate actions are the operations that act on
+   * certificates and certificate authorities in the organization's member accounts.
+   * Omit LifecycleManagement to keep the stored value. The first call can turn
+   * certificate actions on, and no registered delegated administrator is needed.
+   * Status DISABLED also turns certificate actions off. Turning them on while Status
+   * is DISABLED returns ValidationException. To follow setup in the member accounts,
+   * read LifecycleManagement.ProvisioningStatus with GetInventoryConfiguration.</p>
+   * <p>ExpiryNotification sets certificate expiry notifications. Omit it to keep the
+   * stored setting, or set Enabled to false to turn notifications off. With Enabled
+   * true, Channel and TopicArn are required. The topic must be a standard (non-FIFO)
+   * Amazon SNS topic in the management account and the home Region. It must also be
+   * in the partition of the endpoint you call. Otherwise, the operation returns
+   * ValidationException. Each save with Enabled true verifies the topic again after
+   * the call returns. To follow it, read LastDeliveryStatus with
+   * GetInventoryConfiguration.</p> <p>A call that repeats the stored configuration
+   * returns it, even while a previous change is still being set up. To retry a
+   * failed setup, repeat the call with Status ENABLED after ProvisioningStatus is
+   * FAILED. With ExpiryNotification Enabled true, a repeated call also verifies the
+   * topic again.</p> <p>InventoryTier names the organization's ACM plan: Essentials
+   * or Pro. It is optional. Omit it to keep the current plan. While the organization
+   * has no plan, such as on the first call, a call with Status ENABLED must name
+   * one. Otherwise, it returns ValidationException. With Status ENABLED, the named
+   * plan is the plan to subscribe to. The first plan and a higher plan take effect
+   * immediately. A lower plan takes effect at the end of the billing period.</p>
+   * <p>With Status DISABLED, InventoryTier is ignored. Certificate actions turn off
+   * immediately. The plan ends at the end of the billing period, and collection
+   * stays on until then. Repeating the DISABLED call before then does not change the
+   * plan again. If the organization has no plan, a DISABLED call turns collection
+   * off immediately.</p> <p>Until the plan ends, a Status ENABLED call that omits
+   * InventoryTier leaves the end in place. To read the scheduled end, use
+   * InventoryTierConfiguration.ScheduledChange in GetInventoryConfiguration. A call
+   * that names the ending plan returns ConflictException. A call that names the
+   * other plan replaces the scheduled end with that plan. A scheduled downgrade
+   * cannot be taken back either. While one is scheduled, a call that names the plan
+   * in effect returns ConflictException.</p> <p>Only the management account can
+   * start, change, or end the plan. A delegated administrator call that would do so
+   * returns AccessDeniedException. A delegated administrator call succeeds when it
+   * omits InventoryTier or names the plan last requested. While the plan is
+   * scheduled to end, there is no requested plan, so a delegated administrator call
+   * that names any plan returns AccessDeniedException. The response does not include
+   * the plan. Read InventoryTierConfiguration with GetInventoryConfiguration, which
+   * can take a few seconds to show a change.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/PutInventoryConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutInventoryConfigurationOutcome PutInventoryConfiguration(const Model::PutInventoryConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutInventoryConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutInventoryConfigurationRequestT = Model::PutInventoryConfigurationRequest>
+  Model::PutInventoryConfigurationOutcomeCallable PutInventoryConfigurationCallable(
+      const PutInventoryConfigurationRequestT& request) const {
+    return SubmitCallable(&ACMClient::PutInventoryConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for PutInventoryConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutInventoryConfigurationRequestT = Model::PutInventoryConfigurationRequest>
+  void PutInventoryConfigurationAsync(const PutInventoryConfigurationRequestT& request,
+                                      const PutInventoryConfigurationResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::PutInventoryConfiguration, request, handler, context);
+  }
+
+  /**
    * <p>Remove one or more tags from an ACM certificate. A tag consists of a
    * key-value pair. If you do not specify the value portion of the tag when calling
    * this function, the tag will be removed regardless of value. If you specify a
@@ -1045,6 +1439,70 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
   void RenewCertificateAsync(const RenewCertificateRequestT& request, const RenewCertificateResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ACMClient::RenewCertificate, request, handler, context);
+  }
+
+  /**
+   * <p>Renews an AWS Certificate Manager (ACM) certificate in a member account of
+   * the caller's organization. ACM applies the rules of its RenewCertificate
+   * operation, including which certificates it can renew. For details, see
+   * RenewCertificate in the AWS Certificate Manager API Reference.</p> <p>The caller
+   * must be the organization's management account or its delegated administrator.
+   * The operation acts in the member account and Region that the certificate ARN
+   * names. It returns AccessDeniedException in these cases, and, except where noted,
+   * the message names the unmet condition:</p> <ul> <li>The caller's account is not
+   * in an organization, or the organization is not active in AWS Certificate
+   * Manager.</li> <li>The caller is neither the management account nor the delegated
+   * administrator.</li> <li>The certificate is in the caller's own account. Call the
+   * ACM operation in that account instead.</li> <li>The organization has no
+   * certificate inventory configuration.</li> <li>Certificate actions for
+   * organizations are turned off. Certificate actions are the operations that act on
+   * certificates and certificate authorities in member accounts. Turn them on with
+   * LifecycleManagement in PutInventoryConfiguration.</li> <li>The certificate's
+   * Region is outside the RegionalScope of the configuration.</li> <li>The
+   * certificate's account is not an active member of the organization, or is outside
+   * the AccountScope of the configuration.</li> <li>The Regions enabled for the
+   * certificate's account are not recorded yet.</li> <li>AWS Certificate Manager is
+   * not authorized to act in the certificate's account, because the account is not
+   * in the organization or access setup there has not finished.</li> </ul> <p>If
+   * member operations are not available in the Region you call, the operation
+   * returns AccessDeniedException with the message Unauthorized, before any of the
+   * checks above. An ARN that is malformed, does not name an ACM certificate, is in
+   * another partition, or names an unknown Region also returns AccessDeniedException
+   * with the message Unauthorized. A call outside the organization's home Region
+   * returns ResourceNotFoundException, and the message names the home Region. A
+   * certificate ARN whose Region is not enabled for its account, or where ACM is not
+   * available, returns ValidationException. A certificate ARN that is too long for
+   * the operation to act on, even within the length limit of CertificateArn, also
+   * returns ValidationException.</p> <p>Errors that ACM returns in the member
+   * account are returned as these errors:</p> <ul> <li>ResourceNotFoundException:
+   * ACM did not find the certificate.</li> <li>ConflictException: ACM reports a
+   * conflict, such as a certificate state that does not allow the change.</li>
+   * <li>ValidationException: ACM rejects the request, or reports that a quota is
+   * reached.</li> <li>ThrottlingException: ACM throttles the call.</li> </ul> <p>Any
+   * other error returns InternalServerException.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RenewMemberCertificate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RenewMemberCertificateOutcome RenewMemberCertificate(const Model::RenewMemberCertificateRequest& request) const;
+
+  /**
+   * A Callable wrapper for RenewMemberCertificate that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename RenewMemberCertificateRequestT = Model::RenewMemberCertificateRequest>
+  Model::RenewMemberCertificateOutcomeCallable RenewMemberCertificateCallable(const RenewMemberCertificateRequestT& request) const {
+    return SubmitCallable(&ACMClient::RenewMemberCertificate, request);
+  }
+
+  /**
+   * An Async wrapper for RenewMemberCertificate that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename RenewMemberCertificateRequestT = Model::RenewMemberCertificateRequest>
+  void RenewMemberCertificateAsync(const RenewMemberCertificateRequestT& request,
+                                   const RenewMemberCertificateResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::RenewMemberCertificate, request, handler, context);
   }
 
   /**
@@ -1126,6 +1584,43 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
   void ResendValidationEmailAsync(const ResendValidationEmailRequestT& request, const ResendValidationEmailResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ACMClient::ResendValidationEmail, request, handler, context);
+  }
+
+  /**
+   * <p>Restores a deleted private certificate authority (CA) in a member account of
+   * the caller's organization. AWS Private Certificate Authority (AWS Private CA)
+   * applies the rules of its RestoreCertificateAuthority operation, including which
+   * CAs can be restored and until when. For details, see RestoreCertificateAuthority
+   * in the AWS Private CA API Reference.</p> <p>The caller must be the
+   * organization's management account or its delegated administrator, Certificate
+   * actions for organizations must be on, and the call must be made in the
+   * organization's home Region. For every check and error, see
+   * UpdateMemberCertificateAuthority.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RestoreMemberCertificateAuthority">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RestoreMemberCertificateAuthorityOutcome RestoreMemberCertificateAuthority(
+      const Model::RestoreMemberCertificateAuthorityRequest& request) const;
+
+  /**
+   * A Callable wrapper for RestoreMemberCertificateAuthority that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename RestoreMemberCertificateAuthorityRequestT = Model::RestoreMemberCertificateAuthorityRequest>
+  Model::RestoreMemberCertificateAuthorityOutcomeCallable RestoreMemberCertificateAuthorityCallable(
+      const RestoreMemberCertificateAuthorityRequestT& request) const {
+    return SubmitCallable(&ACMClient::RestoreMemberCertificateAuthority, request);
+  }
+
+  /**
+   * An Async wrapper for RestoreMemberCertificateAuthority that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename RestoreMemberCertificateAuthorityRequestT = Model::RestoreMemberCertificateAuthorityRequest>
+  void RestoreMemberCertificateAuthorityAsync(const RestoreMemberCertificateAuthorityRequestT& request,
+                                              const RestoreMemberCertificateAuthorityResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::RestoreMemberCertificateAuthority, request, handler, context);
   }
 
   /**
@@ -1217,6 +1712,78 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Revokes an AWS Certificate Manager (ACM) certificate in a member account of
+   * the caller's organization, and returns the ARN of the revoked certificate. ACM
+   * applies the rules of its RevokeCertificate operation, including which
+   * certificates it can revoke. For details, see RevokeCertificate in the AWS
+   * Certificate Manager API Reference.</p> <p>The caller must be the organization's
+   * management account or its delegated administrator, Certificate actions for
+   * organizations must be on, and the call must be made in the organization's home
+   * Region. For every check and error, see RenewMemberCertificate.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberCertificate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RevokeMemberCertificateOutcome RevokeMemberCertificate(const Model::RevokeMemberCertificateRequest& request) const;
+
+  /**
+   * A Callable wrapper for RevokeMemberCertificate that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename RevokeMemberCertificateRequestT = Model::RevokeMemberCertificateRequest>
+  Model::RevokeMemberCertificateOutcomeCallable RevokeMemberCertificateCallable(const RevokeMemberCertificateRequestT& request) const {
+    return SubmitCallable(&ACMClient::RevokeMemberCertificate, request);
+  }
+
+  /**
+   * An Async wrapper for RevokeMemberCertificate that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename RevokeMemberCertificateRequestT = Model::RevokeMemberCertificateRequest>
+  void RevokeMemberCertificateAsync(const RevokeMemberCertificateRequestT& request,
+                                    const RevokeMemberCertificateResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::RevokeMemberCertificate, request, handler, context);
+  }
+
+  /**
+   * <p>Revokes a certificate that a private certificate authority (CA) in a member
+   * account of the caller's organization issued. AWS Private Certificate Authority
+   * (AWS Private CA) applies the rules of its RevokeCertificate operation, including
+   * which certificates it can revoke. For details, see RevokeCertificate in the AWS
+   * Private CA API Reference.</p> <p>The caller must be the organization's
+   * management account or its delegated administrator, Certificate actions for
+   * organizations must be on, and the call must be made in the organization's home
+   * Region. For every check and error, see
+   * UpdateMemberCertificateAuthority.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberIssuedCertificate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RevokeMemberIssuedCertificateOutcome RevokeMemberIssuedCertificate(
+      const Model::RevokeMemberIssuedCertificateRequest& request) const;
+
+  /**
+   * A Callable wrapper for RevokeMemberIssuedCertificate that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename RevokeMemberIssuedCertificateRequestT = Model::RevokeMemberIssuedCertificateRequest>
+  Model::RevokeMemberIssuedCertificateOutcomeCallable RevokeMemberIssuedCertificateCallable(
+      const RevokeMemberIssuedCertificateRequestT& request) const {
+    return SubmitCallable(&ACMClient::RevokeMemberIssuedCertificate, request);
+  }
+
+  /**
+   * An Async wrapper for RevokeMemberIssuedCertificate that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename RevokeMemberIssuedCertificateRequestT = Model::RevokeMemberIssuedCertificateRequest>
+  void RevokeMemberIssuedCertificateAsync(const RevokeMemberIssuedCertificateRequestT& request,
+                                          const RevokeMemberIssuedCertificateResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::RevokeMemberIssuedCertificate, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves a list of certificates matching search criteria. You can filter
    * certificates by X.509 attributes and ACM specific properties like certificate
    * status, type and renewal eligibility. This operation provides more flexible
@@ -1245,6 +1812,51 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                const SearchCertificatesRequestT& request = {}) const {
     return SubmitAsync(&ACMClient::SearchCertificates, request, handler, context);
+  }
+
+  /**
+   * <p>Searches Certificate inventory for organizations and returns one page of
+   * certificates, with the number that match. The certificate inventory is the set
+   * of certificates observed in the organization's accounts.</p> <p>Filter combines
+   * typed predicates with And, Or, and Not. Omit it to search every certificate.
+   * These limits apply:</p> <ul> <li>An And or Or list holds 1 to 15
+   * statements.</li> <li>Statements nest at most 3 levels deep. Filter itself is
+   * level 1, and each statement inside an And, Or, or Not is one level deeper. For
+   * example, an And of Not statements that each hold a predicate is 3 levels
+   * deep.</li> <li>A filter holds at most 20 predicates in total.</li> </ul>
+   * <p>Results are sorted by NotAfter, latest first, unless SortBy and SortOrder say
+   * otherwise. To read the next page, repeat the request with the NextToken from the
+   * previous response. Keep the same Filter, SortBy, and SortOrder. A NextToken from
+   * a search with a different Filter, SortBy, or SortOrder returns
+   * ValidationException.</p> <p>The caller must be the organization's management
+   * account or its delegated administrator. If the caller's account is not in an
+   * organization, or the caller is neither of these accounts, the operation returns
+   * AccessDeniedException. The message names the unmet condition. Before the first
+   * PutInventoryConfiguration call, the operation returns ResourceNotFoundException.
+   * Until then, only the management account can call it; a delegated administrator
+   * receives AccessDeniedException.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/SearchInventory">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SearchInventoryOutcome SearchInventory(const Model::SearchInventoryRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for SearchInventory that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename SearchInventoryRequestT = Model::SearchInventoryRequest>
+  Model::SearchInventoryOutcomeCallable SearchInventoryCallable(const SearchInventoryRequestT& request = {}) const {
+    return SubmitCallable(&ACMClient::SearchInventory, request);
+  }
+
+  /**
+   * An Async wrapper for SearchInventory that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename SearchInventoryRequestT = Model::SearchInventoryRequest>
+  void SearchInventoryAsync(const SearchInventoryResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                            const SearchInventoryRequestT& request = {}) const {
+    return SubmitAsync(&ACMClient::SearchInventory, request, handler, context);
   }
 
   /**
@@ -1398,6 +2010,120 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
                                      const UpdateCertificateOptionsResponseReceivedHandler& handler,
                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ACMClient::UpdateCertificateOptions, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the status or the revocation configuration of a private certificate
+   * authority (CA) in a member account of the caller's organization. AWS Private
+   * Certificate Authority (AWS Private CA) applies the rules of its
+   * UpdateCertificateAuthority operation, including which status changes and
+   * revocation settings it accepts. For details, see UpdateCertificateAuthority in
+   * the AWS Private CA API Reference.</p> <p>A parameter you omit is not sent to AWS
+   * Private CA, so that setting is unchanged. AWS Private CA writes CRLs to the
+   * Amazon S3 bucket named by S3BucketName in its own CrlConfiguration, which you
+   * set with AWS Private CA in the member account.</p> <p>The caller must be the
+   * organization's management account or its delegated administrator. The operation
+   * acts in the member account and Region that the certificate authority ARN names.
+   * It returns AccessDeniedException in these cases, and, except where noted, the
+   * message names the unmet condition:</p> <ul> <li>The caller's account is not in
+   * an organization, or the organization is not active in AWS Certificate
+   * Manager.</li> <li>The caller is neither the management account nor the delegated
+   * administrator.</li> <li>The certificate authority is in the caller's own
+   * account. Call the AWS Private CA operation in that account instead.</li> <li>The
+   * organization has no certificate inventory configuration.</li> <li>Certificate
+   * actions for organizations are turned off. Certificate actions are the operations
+   * that act on certificates and certificate authorities in member accounts. Turn
+   * them on with LifecycleManagement in PutInventoryConfiguration.</li> <li>The
+   * certificate authority's Region is outside the RegionalScope of the
+   * configuration.</li> <li>The certificate authority's account is not an active
+   * member of the organization, or is outside the AccountScope of the
+   * configuration.</li> <li>The Regions enabled for the certificate authority's
+   * account are not recorded yet.</li> <li>AWS Certificate Manager is not authorized
+   * to act in the certificate authority's account, because the account is not in the
+   * organization or access setup there has not finished.</li> </ul> <p>If member
+   * operations are not available in the Region you call, the operation returns
+   * AccessDeniedException with the message Unauthorized, before any of the checks
+   * above. An ARN that is malformed, does not name an AWS Private CA certificate
+   * authority, is in another partition, or names an unknown Region also returns
+   * AccessDeniedException with the message Unauthorized. A call outside the
+   * organization's home Region returns ResourceNotFoundException, and the message
+   * names the home Region. A certificate authority ARN whose Region is not enabled
+   * for its account, or where AWS Private CA is not available, returns
+   * ValidationException. A certificate authority ARN that is too long for the
+   * operation to act on, even within the length limit of CertificateAuthorityArn,
+   * also returns ValidationException.</p> <p>Errors that AWS Private CA returns in
+   * the member account are returned as these errors:</p> <ul>
+   * <li>ResourceNotFoundException: AWS Private CA did not find the certificate
+   * authority.</li> <li>ConflictException: AWS Private CA reports a conflict, such
+   * as a certificate authority state that does not allow the change.</li>
+   * <li>ValidationException: AWS Private CA rejects the request, or reports that a
+   * quota is reached.</li> <li>ThrottlingException: AWS Private CA throttles the
+   * call.</li> </ul> <p>Any other error returns
+   * InternalServerException.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateAuthority">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateMemberCertificateAuthorityOutcome UpdateMemberCertificateAuthority(
+      const Model::UpdateMemberCertificateAuthorityRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateMemberCertificateAuthority that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename UpdateMemberCertificateAuthorityRequestT = Model::UpdateMemberCertificateAuthorityRequest>
+  Model::UpdateMemberCertificateAuthorityOutcomeCallable UpdateMemberCertificateAuthorityCallable(
+      const UpdateMemberCertificateAuthorityRequestT& request) const {
+    return SubmitCallable(&ACMClient::UpdateMemberCertificateAuthority, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateMemberCertificateAuthority that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdateMemberCertificateAuthorityRequestT = Model::UpdateMemberCertificateAuthorityRequest>
+  void UpdateMemberCertificateAuthorityAsync(const UpdateMemberCertificateAuthorityRequestT& request,
+                                             const UpdateMemberCertificateAuthorityResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::UpdateMemberCertificateAuthority, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the options of an AWS Certificate Manager (ACM) certificate in a
+   * member account of the caller's organization. ACM applies the rules of its
+   * UpdateCertificateOptions operation, including which options can change after a
+   * certificate is created. For details, see UpdateCertificateOptions in the AWS
+   * Certificate Manager API Reference.</p> <p>An option you omit is not sent to ACM,
+   * so it is unchanged. A request that sets neither Export nor ValidationMethod
+   * returns ValidationException.</p> <p>The caller must be the organization's
+   * management account or its delegated administrator, Certificate actions for
+   * organizations must be on, and the call must be made in the organization's home
+   * Region. For every check and error, see RenewMemberCertificate.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateOptions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateMemberCertificateOptionsOutcome UpdateMemberCertificateOptions(
+      const Model::UpdateMemberCertificateOptionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateMemberCertificateOptions that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateMemberCertificateOptionsRequestT = Model::UpdateMemberCertificateOptionsRequest>
+  Model::UpdateMemberCertificateOptionsOutcomeCallable UpdateMemberCertificateOptionsCallable(
+      const UpdateMemberCertificateOptionsRequestT& request) const {
+    return SubmitCallable(&ACMClient::UpdateMemberCertificateOptions, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateMemberCertificateOptions that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdateMemberCertificateOptionsRequestT = Model::UpdateMemberCertificateOptionsRequest>
+  void UpdateMemberCertificateOptionsAsync(const UpdateMemberCertificateOptionsRequestT& request,
+                                           const UpdateMemberCertificateOptionsResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMClient::UpdateMemberCertificateOptions, request, handler, context);
   }
 
   virtual void OverrideEndpoint(const Aws::String& endpoint);

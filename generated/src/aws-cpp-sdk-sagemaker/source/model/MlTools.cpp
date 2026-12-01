@@ -38,6 +38,7 @@ static const int HyperPodClusters_HASH = HashingUtils::HashString("HyperPodClust
 static const int RunningInstances_HASH = HashingUtils::HashString("RunningInstances");
 static const int Datasets_HASH = HashingUtils::HashString("Datasets");
 static const int Evaluators_HASH = HashingUtils::HashString("Evaluators");
+static const int Optimizer_HASH = HashingUtils::HashString("Optimizer");
 
 MlTools GetMlToolsForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -87,6 +88,8 @@ MlTools GetMlToolsForName(const Aws::String& name) {
     return MlTools::Datasets;
   } else if (hashCode == Evaluators_HASH) {
     return MlTools::Evaluators;
+  } else if (hashCode == Optimizer_HASH) {
+    return MlTools::Optimizer;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -147,6 +150,8 @@ Aws::String GetNameForMlTools(MlTools enumValue) {
       return "Datasets";
     case MlTools::Evaluators:
       return "Evaluators";
+    case MlTools::Optimizer:
+      return "Optimizer";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

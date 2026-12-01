@@ -55,6 +55,10 @@ Aws::String UpdateWorkflowRequest::SerializePayload() const {
     payload.WithString("TriggerMode", m_triggerMode);
   }
 
+  if (m_onBehalfOfHasBeenSet) {
+    payload.WithString("OnBehalfOf", OnBehalfOfIdentityMapper::GetNameForOnBehalfOfIdentity(m_onBehalfOf));
+  }
+
   return payload.View().WriteReadable();
 }
 

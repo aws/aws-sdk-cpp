@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
 #include <aws/ecr-public/model/ImageIdentifier.h>
+#include <aws/ecr-public/model/RepositoryType.h>
 
 #include <utility>
 
@@ -71,6 +72,22 @@ class Image {
 
   ///@{
   /**
+   * <p>The type of the repository.</p>
+   */
+  inline RepositoryType GetRepositoryType() const { return m_repositoryType; }
+  inline bool RepositoryTypeHasBeenSet() const { return m_repositoryTypeHasBeenSet; }
+  inline void SetRepositoryType(RepositoryType value) {
+    m_repositoryTypeHasBeenSet = true;
+    m_repositoryType = value;
+  }
+  inline Image& WithRepositoryType(RepositoryType value) {
+    SetRepositoryType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>An object that contains the image tag and image digest associated with an
    * image.</p>
    */
@@ -123,21 +140,45 @@ class Image {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The digest of the manifest that this image refers to as its subject.</p>
+   */
+  inline const Aws::String& GetSubjectManifestDigest() const { return m_subjectManifestDigest; }
+  inline bool SubjectManifestDigestHasBeenSet() const { return m_subjectManifestDigestHasBeenSet; }
+  template <typename SubjectManifestDigestT = Aws::String>
+  void SetSubjectManifestDigest(SubjectManifestDigestT&& value) {
+    m_subjectManifestDigestHasBeenSet = true;
+    m_subjectManifestDigest = std::forward<SubjectManifestDigestT>(value);
+  }
+  template <typename SubjectManifestDigestT = Aws::String>
+  Image& WithSubjectManifestDigest(SubjectManifestDigestT&& value) {
+    SetSubjectManifestDigest(std::forward<SubjectManifestDigestT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_registryId;
 
   Aws::String m_repositoryName;
+
+  RepositoryType m_repositoryType{RepositoryType::NOT_SET};
 
   ImageIdentifier m_imageId;
 
   Aws::String m_imageManifest;
 
   Aws::String m_imageManifestMediaType;
+
+  Aws::String m_subjectManifestDigest;
   bool m_registryIdHasBeenSet = false;
   bool m_repositoryNameHasBeenSet = false;
+  bool m_repositoryTypeHasBeenSet = false;
   bool m_imageIdHasBeenSet = false;
   bool m_imageManifestHasBeenSet = false;
   bool m_imageManifestMediaTypeHasBeenSet = false;
+  bool m_subjectManifestDigestHasBeenSet = false;
 };
 
 }  // namespace Model

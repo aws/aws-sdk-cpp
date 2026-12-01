@@ -8,9 +8,15 @@
 
 #include <aws/ecr-public/ECRPublicClientPagination.h>
 #include <aws/ecr-public/ECRPublicPaginationBase.h>
+#include <aws/ecr-public/model/DescribeEntitledImagesPaginationTraits.h>
+#include <aws/ecr-public/model/DescribeEntitledRepositoriesPaginationTraits.h>
+#include <aws/ecr-public/model/DescribeEntitledImageTagsPaginationTraits.h>
 #include <aws/ecr-public/model/DescribeImagesPaginationTraits.h>
+#include <aws/ecr-public/model/DescribeImageScanFindingsPaginationTraits.h>
+#include <aws/ecr-public/model/DescribePremiumRepositoriesPaginationTraits.h>
 #include <aws/ecr-public/model/DescribeRepositoriesPaginationTraits.h>
 #include <aws/ecr-public/model/DescribeImageTagsPaginationTraits.h>
+#include <aws/ecr-public/model/ListPublisherReportsPaginationTraits.h>
 #include <aws/ecr-public/model/DescribeRegistriesPaginationTraits.h>
 
 #include <aws/testing/AwsCppSdkGTestSuite.h>

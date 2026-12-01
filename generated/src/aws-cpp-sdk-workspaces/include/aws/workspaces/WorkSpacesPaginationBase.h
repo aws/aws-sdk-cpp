@@ -13,6 +13,13 @@
 #include <aws/workspaces/model/DescribeWorkspaceDirectoriesPaginationTraits.h>
 #include <aws/workspaces/model/DescribeWorkspacesPaginationTraits.h>
 #include <aws/workspaces/model/ListAccountLinksPaginationTraits.h>
+#include <aws/workspaces/model/ListAccountModelsPaginationTraits.h>
+#include <aws/workspaces/model/ListAgentEnforcedPoliciesPaginationTraits.h>
+#include <aws/workspaces/model/ListAgenticConnectorsPaginationTraits.h>
+#include <aws/workspaces/model/ListAgenticContextsPaginationTraits.h>
+#include <aws/workspaces/model/ListAgenticPersonaConfigurationsPaginationTraits.h>
+#include <aws/workspaces/model/ListSupportedModelsPaginationTraits.h>
+#include <aws/workspaces/model/ListWorkspaceEnforcedPoliciesPaginationTraits.h>
 
 #include <memory>
 
@@ -92,6 +99,90 @@ class WorkSpacesPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAccountLinksRequest,
                                              Pagination::ListAccountLinksPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                           request};
+  }
+
+  /**
+   * Create a paginator for ListAccountModels operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAccountModelsRequest,
+                                    Pagination::ListAccountModelsPaginationTraits<DerivedClient>>
+  ListAccountModelsPaginator(const Model::ListAccountModelsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAccountModelsRequest,
+                                             Pagination::ListAccountModelsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListAgentEnforcedPolicies operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgentEnforcedPoliciesRequest,
+                                    Pagination::ListAgentEnforcedPoliciesPaginationTraits<DerivedClient>>
+  ListAgentEnforcedPoliciesPaginator(const Model::ListAgentEnforcedPoliciesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgentEnforcedPoliciesRequest,
+                                             Pagination::ListAgentEnforcedPoliciesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListAgenticConnectors operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgenticConnectorsRequest,
+                                    Pagination::ListAgenticConnectorsPaginationTraits<DerivedClient>>
+  ListAgenticConnectorsPaginator(const Model::ListAgenticConnectorsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgenticConnectorsRequest,
+                                             Pagination::ListAgenticConnectorsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListAgenticContexts operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgenticContextsRequest,
+                                    Pagination::ListAgenticContextsPaginationTraits<DerivedClient>>
+  ListAgenticContextsPaginator(const Model::ListAgenticContextsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgenticContextsRequest,
+                                             Pagination::ListAgenticContextsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListAgenticPersonaConfigurations operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgenticPersonaConfigurationsRequest,
+                                    Pagination::ListAgenticPersonaConfigurationsPaginationTraits<DerivedClient>>
+  ListAgenticPersonaConfigurationsPaginator(const Model::ListAgenticPersonaConfigurationsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgenticPersonaConfigurationsRequest,
+                                             Pagination::ListAgenticPersonaConfigurationsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListSupportedModels operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupportedModelsRequest,
+                                    Pagination::ListSupportedModelsPaginationTraits<DerivedClient>>
+  ListSupportedModelsPaginator(const Model::ListSupportedModelsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupportedModelsRequest,
+                                             Pagination::ListSupportedModelsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListWorkspaceEnforcedPolicies operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkspaceEnforcedPoliciesRequest,
+                                    Pagination::ListWorkspaceEnforcedPoliciesPaginationTraits<DerivedClient>>
+  ListWorkspaceEnforcedPoliciesPaginator(const Model::ListWorkspaceEnforcedPoliciesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkspaceEnforcedPoliciesRequest,
+                                             Pagination::ListWorkspaceEnforcedPoliciesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 };
 }  // namespace WorkSpaces

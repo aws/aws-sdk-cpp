@@ -303,7 +303,14 @@ class UpdateUserPoolClientRequest : public CognitoIdentityProviderRequest {
    * request instead of using the SRP protocol to verify passwords.</p> </li> <li>
    * <p> <code>ALLOW_USER_SRP_AUTH</code>: Enable SRP-based authentication.</p> </li>
    * <li> <p> <code>ALLOW_REFRESH_TOKEN_AUTH</code>: Enable authflow to refresh
-   * tokens.</p> </li> </ul> <p>In some environments, you will see the values
+   * tokens.</p> </li> <li> <p> <code>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</code> – Use
+   * this flow to request <code>GetDerivedToken</code> token exchanges without an
+   * <code>ActorToken</code>. The issued token represents the subject user
+   * directly.</p> </li> <li> <p> <code>ALLOW_TOKEN_EXCHANGE_DELEGATION</code> – Use
+   * this flow to request <code>GetDerivedToken</code> token exchanges that include
+   * an <code>ActorToken</code>. The issued token carries an <code>act</code> claim
+   * that identifies the intermediary acting on the behalf of the subject.</p> </li>
+   * </ul> <p>In some environments, you will see the values
    * <code>ADMIN_NO_SRP_AUTH</code>, <code>CUSTOM_AUTH_FLOW_ONLY</code>, or
    * <code>USER_PASSWORD_AUTH</code>. You can't assign these legacy
    * <code>ExplicitAuthFlows</code> values to user pool clients at the same time as
@@ -678,6 +685,40 @@ class UpdateUserPoolClientRequest : public CognitoIdentityProviderRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether Amazon Cognito stores and manages this app client's secret
+   * in <a
+   * href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon
+   * Web Services Secrets Manager</a> instead of returning the plaintext value. When
+   * you set this parameter to <code>true</code>, the response returns
+   * <code>ClientSecretArn</code> instead of <code>ClientSecret</code>. By default,
+   * Amazon Cognito rotates the secret every 7 days. You can change the rotation
+   * schedule in Secrets Manager.</p> <p>Set to <code>true</code> to migrate an
+   * existing generated secret into Secrets Manager, or <code>false</code> to move it
+   * back to Amazon Cognito and delete the Secrets Manager secret. If you omit this
+   * parameter, Amazon Cognito doesn't change how it manages the existing secret.
+   * Applies only to app clients that already have a generated secret.</p> <p>When
+   * you set it to <code>true</code>, Amazon Cognito starts managing the app client's
+   * secret in Secrets Manager and rotates it right away. If the app client has two
+   * secrets, that first rotation deletes the older one.</p>  <p>When you
+   * set this parameter to <code>false</code>, Amazon Cognito immediately and
+   * permanently deletes the Secrets Manager secret. There's no recovery window.
+   * Applications that read the secret from Secrets Manager can no longer get it.</p>
+   *
+   */
+  inline bool GetPublishSecretsInAWSSecretsManager() const { return m_publishSecretsInAWSSecretsManager; }
+  inline bool PublishSecretsInAWSSecretsManagerHasBeenSet() const { return m_publishSecretsInAWSSecretsManagerHasBeenSet; }
+  inline void SetPublishSecretsInAWSSecretsManager(bool value) {
+    m_publishSecretsInAWSSecretsManagerHasBeenSet = true;
+    m_publishSecretsInAWSSecretsManager = value;
+  }
+  inline UpdateUserPoolClientRequest& WithPublishSecretsInAWSSecretsManager(bool value) {
+    SetPublishSecretsInAWSSecretsManager(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_userPoolId;
 
@@ -724,6 +765,8 @@ class UpdateUserPoolClientRequest : public CognitoIdentityProviderRequest {
   int m_authSessionValidity{0};
 
   RefreshTokenRotationType m_refreshTokenRotation;
+
+  bool m_publishSecretsInAWSSecretsManager{false};
   bool m_userPoolIdHasBeenSet = false;
   bool m_clientIdHasBeenSet = false;
   bool m_clientNameHasBeenSet = false;
@@ -747,6 +790,7 @@ class UpdateUserPoolClientRequest : public CognitoIdentityProviderRequest {
   bool m_enablePropagateAdditionalUserContextDataHasBeenSet = false;
   bool m_authSessionValidityHasBeenSet = false;
   bool m_refreshTokenRotationHasBeenSet = false;
+  bool m_publishSecretsInAWSSecretsManagerHasBeenSet = false;
 };
 
 }  // namespace Model

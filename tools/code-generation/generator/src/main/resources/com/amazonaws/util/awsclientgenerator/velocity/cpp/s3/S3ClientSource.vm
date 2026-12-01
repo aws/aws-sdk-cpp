@@ -84,6 +84,7 @@ void ${className}::Load${metadata.classNamePrefix}SpecificConfig(const Aws::Stri
 
 #set($clsWSpace = $className.replaceAll(".", " "))
 \#include<aws/core/utils/HashingUtils.h>
+\#include<aws/core/utils/StringUtils.h>
 Aws::String ${className}::GeneratePresignedUrl(const Aws::String& bucket,
             ${clsWSpace}                       const Aws::String& key,
             ${clsWSpace}                       Aws::Http::HttpMethod method,
@@ -205,6 +206,79 @@ Aws::String ${className}::GeneratePresignedUrlWithSSEC(const Aws::String& bucket
     customizedHeaders.emplace(Aws::${serviceNamespace}::SSEHeaders::SERVER_SIDE_ENCRYPTION_CUSTOMER_KEY_MD5, Aws::Utils::HashingUtils::Base64Encode(Aws::Utils::HashingUtils::CalculateMD5(strBuffer)));
     return GeneratePresignedUrl(bucket, key, method, customizedHeaders, expirationInSeconds);
 }
+
+#foreach($presigner in $serviceModel.presigners)
+#set($argTypes = {})
+#set($emptyChecks = [])
+#foreach($arg in $presigner.arguments)
+#set($ignore = $argTypes.put($arg.name, $arg.type))
+#if($arg.type == "const Aws::String&")
+#set($ignore = $emptyChecks.add("${arg.name}.empty()"))
+#end
+#end
+
+Aws::Utils::Outcome<Aws::String, ${metadata.classNamePrefix}Error> ${className}::${presigner.functionName}(
+#foreach($arg in $presigner.arguments)
+    ${arg.type} ${arg.name},
+#end
+    const Http::HeaderValueCollection& customizedHeaders,
+    uint64_t expirationInSeconds)
+{
+#if(!$emptyChecks.isEmpty())
+    if (#foreach($check in $emptyChecks)${check}#if($foreach.hasNext) || #end#end)
+    {
+      return AWSError<CoreErrors>{CoreErrors::INVALID_PARAMETER_VALUE, "InvalidParameterValue", "string arguments must be non-empty", false};
+    }
+#end
+    if (!m_endpointProvider)
+    {
+      return AWSError<CoreErrors>{CoreErrors::ENDPOINT_RESOLUTION_FAILURE, "EndpointResolutionFailure", "Endpoint provider is not initialized", false};
+    }
+    ResolveEndpointOutcome computeEndpointOutcome = m_endpointProvider->ResolveEndpoint({#foreach($param in $presigner.endpointParams){Aws::String("${param.paramterName}"), ${param.variableName}}#if($foreach.hasNext), #end#end});
+    if (!computeEndpointOutcome.IsSuccess())
+    {
+      return AWSError<CoreErrors>{CoreErrors::ENDPOINT_RESOLUTION_FAILURE, "EndpointResolutionFailure", computeEndpointOutcome.GetError().GetMessage(), false};
+    }
+    Aws::Endpoint::AWSEndpoint& endpoint = computeEndpointOutcome.GetResult();
+#foreach($param in $presigner.pathParams)
+    endpoint.AddPathSegments(${param.variableName});
+#end
+    Aws::Http::URI uri = endpoint.GetURI();
+#if($presigner.operation)
+#set($uriParts = $serviceModel.operations.get($presigner.operation).http.requestUriParts)
+#set($lastUriPartIndex = $uriParts.size() - 1)
+#set($queryPart = $uriParts.get($lastUriPartIndex))
+#if($queryPart.contains("?"))
+    uri.SetQueryString("${queryPart.substring($queryPart.indexOf('?'))}");
+#end
+#end
+#foreach($param in $presigner.queryParams)
+#if(!$param.variableName)
+    uri.AddQueryStringParameter("${param.paramterName}", "${param.hardcodedValue}");
+#elseif($argTypes.get($param.variableName) == "const Aws::String&")
+    uri.AddQueryStringParameter("${param.paramterName}", ${param.variableName});
+#else
+    uri.AddQueryStringParameter("${param.paramterName}", Aws::Utils::StringUtils::to_string(${param.variableName}));
+#end
+#end
+    endpoint.SetURI(uri);
+    Aws::Map<Aws::String, Aws::String> params;
+#foreach($param in $presigner.endpointParams)
+#if($param.paramterName == "Bucket")
+    params.emplace("bucketName", ${param.variableName});
+#end
+#end
+    auto serviceParams = Aws::MakeShared<ServiceSpecificParameters>(ALLOCATION_TAG, ServiceSpecificParameters{params});
+    auto url = AWSClient::GeneratePresignedUrl(endpoint, Aws::Http::HttpMethod::HTTP_GET, customizedHeaders, expirationInSeconds,
+        Aws::Auth::SIGV4_SIGNER, nullptr, nullptr, serviceParams);
+    if (url.empty())
+    {
+      return AWSError<CoreErrors>{CoreErrors::CLIENT_SIGNING_FAILURE, "ClientSigningFailure", "failed to generate presigned url", false};
+    }
+    return url;
+}
+#end
+
 #if(!$serviceModel.endpointRules)
 
 ComputeEndpointOutcome ${className}::ComputeEndpointString(const Aws::String& bucketOrArn) const

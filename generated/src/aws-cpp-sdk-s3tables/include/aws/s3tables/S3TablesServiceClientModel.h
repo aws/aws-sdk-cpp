@@ -23,7 +23,10 @@
 #include <aws/s3tables/model/CreateNamespaceResult.h>
 #include <aws/s3tables/model/CreateTableBucketResult.h>
 #include <aws/s3tables/model/CreateTableResult.h>
+#include <aws/s3tables/model/DisassociateTableReplicationResult.h>
+#include <aws/s3tables/model/GetChannelResult.h>
 #include <aws/s3tables/model/GetNamespaceResult.h>
+#include <aws/s3tables/model/GetStorageLensConfigurationResult.h>
 #include <aws/s3tables/model/GetTableBucketEncryptionResult.h>
 #include <aws/s3tables/model/GetTableBucketLoggingResult.h>
 #include <aws/s3tables/model/GetTableBucketMaintenanceConfigurationResult.h>
@@ -47,12 +50,16 @@
 #include <aws/s3tables/model/GetTableResult.h>
 #include <aws/s3tables/model/GetTableStorageClassResult.h>
 #include <aws/s3tables/model/ListNamespacesResult.h>
+#include <aws/s3tables/model/ListStorageLensConfigurationsRequest.h>
+#include <aws/s3tables/model/ListStorageLensConfigurationsResult.h>
 #include <aws/s3tables/model/ListTableBucketsRequest.h>
 #include <aws/s3tables/model/ListTableBucketsResult.h>
 #include <aws/s3tables/model/ListTableMigrationsRequest.h>
 #include <aws/s3tables/model/ListTableMigrationsResult.h>
 #include <aws/s3tables/model/ListTablesResult.h>
 #include <aws/s3tables/model/ListTagsForResourceResult.h>
+#include <aws/s3tables/model/PutRowsResult.h>
+#include <aws/s3tables/model/PutStorageLensConfigurationResult.h>
 #include <aws/s3tables/model/PutTableBucketReplicationResult.h>
 #include <aws/s3tables/model/PutTableReplicationResult.h>
 #include <aws/s3tables/model/StartTableMigrationResult.h>
@@ -99,6 +106,7 @@ class CreateNamespaceRequest;
 class CreateTableRequest;
 class CreateTableBucketRequest;
 class DeleteNamespaceRequest;
+class DeleteStorageLensConfigurationRequest;
 class DeleteTableRequest;
 class DeleteTableBucketRequest;
 class DeleteTableBucketEncryptionRequest;
@@ -107,7 +115,10 @@ class DeleteTableBucketPolicyRequest;
 class DeleteTableBucketReplicationRequest;
 class DeleteTablePolicyRequest;
 class DeleteTableReplicationRequest;
+class DisassociateTableReplicationRequest;
+class GetChannelRequest;
 class GetNamespaceRequest;
+class GetStorageLensConfigurationRequest;
 class GetTableRequest;
 class GetTableBucketRequest;
 class GetTableBucketEncryptionRequest;
@@ -129,10 +140,13 @@ class GetTableReplicationRequest;
 class GetTableReplicationStatusRequest;
 class GetTableStorageClassRequest;
 class ListNamespacesRequest;
+class ListStorageLensConfigurationsRequest;
 class ListTableBucketsRequest;
 class ListTableMigrationsRequest;
 class ListTablesRequest;
 class ListTagsForResourceRequest;
+class PutRowsRequest;
+class PutStorageLensConfigurationRequest;
 class PutTableBucketEncryptionRequest;
 class PutTableBucketLoggingRequest;
 class PutTableBucketMaintenanceConfigurationRequest;
@@ -159,6 +173,7 @@ typedef Aws::Utils::Outcome<CreateNamespaceResult, S3TablesError> CreateNamespac
 typedef Aws::Utils::Outcome<CreateTableResult, S3TablesError> CreateTableOutcome;
 typedef Aws::Utils::Outcome<CreateTableBucketResult, S3TablesError> CreateTableBucketOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteNamespaceOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteStorageLensConfigurationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteTableOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteTableBucketOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteTableBucketEncryptionOutcome;
@@ -167,7 +182,10 @@ typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteTableBucketPolic
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteTableBucketReplicationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteTablePolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> DeleteTableReplicationOutcome;
+typedef Aws::Utils::Outcome<DisassociateTableReplicationResult, S3TablesError> DisassociateTableReplicationOutcome;
+typedef Aws::Utils::Outcome<GetChannelResult, S3TablesError> GetChannelOutcome;
 typedef Aws::Utils::Outcome<GetNamespaceResult, S3TablesError> GetNamespaceOutcome;
+typedef Aws::Utils::Outcome<GetStorageLensConfigurationResult, S3TablesError> GetStorageLensConfigurationOutcome;
 typedef Aws::Utils::Outcome<GetTableResult, S3TablesError> GetTableOutcome;
 typedef Aws::Utils::Outcome<GetTableBucketResult, S3TablesError> GetTableBucketOutcome;
 typedef Aws::Utils::Outcome<GetTableBucketEncryptionResult, S3TablesError> GetTableBucketEncryptionOutcome;
@@ -189,10 +207,13 @@ typedef Aws::Utils::Outcome<GetTableReplicationResult, S3TablesError> GetTableRe
 typedef Aws::Utils::Outcome<GetTableReplicationStatusResult, S3TablesError> GetTableReplicationStatusOutcome;
 typedef Aws::Utils::Outcome<GetTableStorageClassResult, S3TablesError> GetTableStorageClassOutcome;
 typedef Aws::Utils::Outcome<ListNamespacesResult, S3TablesError> ListNamespacesOutcome;
+typedef Aws::Utils::Outcome<ListStorageLensConfigurationsResult, S3TablesError> ListStorageLensConfigurationsOutcome;
 typedef Aws::Utils::Outcome<ListTableBucketsResult, S3TablesError> ListTableBucketsOutcome;
 typedef Aws::Utils::Outcome<ListTableMigrationsResult, S3TablesError> ListTableMigrationsOutcome;
 typedef Aws::Utils::Outcome<ListTablesResult, S3TablesError> ListTablesOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, S3TablesError> ListTagsForResourceOutcome;
+typedef Aws::Utils::Outcome<PutRowsResult, S3TablesError> PutRowsOutcome;
+typedef Aws::Utils::Outcome<PutStorageLensConfigurationResult, S3TablesError> PutStorageLensConfigurationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> PutTableBucketEncryptionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> PutTableBucketLoggingOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3TablesError> PutTableBucketMaintenanceConfigurationOutcome;
@@ -219,6 +240,7 @@ typedef std::future<CreateNamespaceOutcome> CreateNamespaceOutcomeCallable;
 typedef std::future<CreateTableOutcome> CreateTableOutcomeCallable;
 typedef std::future<CreateTableBucketOutcome> CreateTableBucketOutcomeCallable;
 typedef std::future<DeleteNamespaceOutcome> DeleteNamespaceOutcomeCallable;
+typedef std::future<DeleteStorageLensConfigurationOutcome> DeleteStorageLensConfigurationOutcomeCallable;
 typedef std::future<DeleteTableOutcome> DeleteTableOutcomeCallable;
 typedef std::future<DeleteTableBucketOutcome> DeleteTableBucketOutcomeCallable;
 typedef std::future<DeleteTableBucketEncryptionOutcome> DeleteTableBucketEncryptionOutcomeCallable;
@@ -227,7 +249,10 @@ typedef std::future<DeleteTableBucketPolicyOutcome> DeleteTableBucketPolicyOutco
 typedef std::future<DeleteTableBucketReplicationOutcome> DeleteTableBucketReplicationOutcomeCallable;
 typedef std::future<DeleteTablePolicyOutcome> DeleteTablePolicyOutcomeCallable;
 typedef std::future<DeleteTableReplicationOutcome> DeleteTableReplicationOutcomeCallable;
+typedef std::future<DisassociateTableReplicationOutcome> DisassociateTableReplicationOutcomeCallable;
+typedef std::future<GetChannelOutcome> GetChannelOutcomeCallable;
 typedef std::future<GetNamespaceOutcome> GetNamespaceOutcomeCallable;
+typedef std::future<GetStorageLensConfigurationOutcome> GetStorageLensConfigurationOutcomeCallable;
 typedef std::future<GetTableOutcome> GetTableOutcomeCallable;
 typedef std::future<GetTableBucketOutcome> GetTableBucketOutcomeCallable;
 typedef std::future<GetTableBucketEncryptionOutcome> GetTableBucketEncryptionOutcomeCallable;
@@ -249,10 +274,13 @@ typedef std::future<GetTableReplicationOutcome> GetTableReplicationOutcomeCallab
 typedef std::future<GetTableReplicationStatusOutcome> GetTableReplicationStatusOutcomeCallable;
 typedef std::future<GetTableStorageClassOutcome> GetTableStorageClassOutcomeCallable;
 typedef std::future<ListNamespacesOutcome> ListNamespacesOutcomeCallable;
+typedef std::future<ListStorageLensConfigurationsOutcome> ListStorageLensConfigurationsOutcomeCallable;
 typedef std::future<ListTableBucketsOutcome> ListTableBucketsOutcomeCallable;
 typedef std::future<ListTableMigrationsOutcome> ListTableMigrationsOutcomeCallable;
 typedef std::future<ListTablesOutcome> ListTablesOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
+typedef std::future<PutRowsOutcome> PutRowsOutcomeCallable;
+typedef std::future<PutStorageLensConfigurationOutcome> PutStorageLensConfigurationOutcomeCallable;
 typedef std::future<PutTableBucketEncryptionOutcome> PutTableBucketEncryptionOutcomeCallable;
 typedef std::future<PutTableBucketLoggingOutcome> PutTableBucketLoggingOutcomeCallable;
 typedef std::future<PutTableBucketMaintenanceConfigurationOutcome> PutTableBucketMaintenanceConfigurationOutcomeCallable;
@@ -292,6 +320,10 @@ typedef std::function<void(const S3TablesClient*, const Model::CreateTableBucket
 typedef std::function<void(const S3TablesClient*, const Model::DeleteNamespaceRequest&, const Model::DeleteNamespaceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteNamespaceResponseReceivedHandler;
+typedef std::function<void(const S3TablesClient*, const Model::DeleteStorageLensConfigurationRequest&,
+                           const Model::DeleteStorageLensConfigurationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteStorageLensConfigurationResponseReceivedHandler;
 typedef std::function<void(const S3TablesClient*, const Model::DeleteTableRequest&, const Model::DeleteTableOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteTableResponseReceivedHandler;
@@ -318,9 +350,19 @@ typedef std::function<void(const S3TablesClient*, const Model::DeleteTablePolicy
 typedef std::function<void(const S3TablesClient*, const Model::DeleteTableReplicationRequest&, const Model::DeleteTableReplicationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteTableReplicationResponseReceivedHandler;
+typedef std::function<void(const S3TablesClient*, const Model::DisassociateTableReplicationRequest&,
+                           const Model::DisassociateTableReplicationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisassociateTableReplicationResponseReceivedHandler;
+typedef std::function<void(const S3TablesClient*, const Model::GetChannelRequest&, const Model::GetChannelOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetChannelResponseReceivedHandler;
 typedef std::function<void(const S3TablesClient*, const Model::GetNamespaceRequest&, const Model::GetNamespaceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetNamespaceResponseReceivedHandler;
+typedef std::function<void(const S3TablesClient*, const Model::GetStorageLensConfigurationRequest&,
+                           const Model::GetStorageLensConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetStorageLensConfigurationResponseReceivedHandler;
 typedef std::function<void(const S3TablesClient*, const Model::GetTableRequest&, const Model::GetTableOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetTableResponseReceivedHandler;
@@ -390,6 +432,10 @@ typedef std::function<void(const S3TablesClient*, const Model::GetTableStorageCl
 typedef std::function<void(const S3TablesClient*, const Model::ListNamespacesRequest&, const Model::ListNamespacesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListNamespacesResponseReceivedHandler;
+typedef std::function<void(const S3TablesClient*, const Model::ListStorageLensConfigurationsRequest&,
+                           const Model::ListStorageLensConfigurationsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListStorageLensConfigurationsResponseReceivedHandler;
 typedef std::function<void(const S3TablesClient*, const Model::ListTableBucketsRequest&, const Model::ListTableBucketsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTableBucketsResponseReceivedHandler;
@@ -402,6 +448,12 @@ typedef std::function<void(const S3TablesClient*, const Model::ListTablesRequest
 typedef std::function<void(const S3TablesClient*, const Model::ListTagsForResourceRequest&, const Model::ListTagsForResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTagsForResourceResponseReceivedHandler;
+typedef std::function<void(const S3TablesClient*, const Model::PutRowsRequest&, const Model::PutRowsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutRowsResponseReceivedHandler;
+typedef std::function<void(const S3TablesClient*, const Model::PutStorageLensConfigurationRequest&,
+                           const Model::PutStorageLensConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutStorageLensConfigurationResponseReceivedHandler;
 typedef std::function<void(const S3TablesClient*, const Model::PutTableBucketEncryptionRequest&,
                            const Model::PutTableBucketEncryptionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutTableBucketEncryptionResponseReceivedHandler;

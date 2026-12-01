@@ -134,8 +134,8 @@ class CreateRule {
   /**
    * <p>The schedule, as a Cron expression. The schedule interval must be between 1
    * hour and 1 year. For more information, see the <a
-   * href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cron-expressions.html">Cron
-   * expressions reference</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+   * href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html">Cron
+   * and rate expressions</a> in the <i>Amazon EventBridge User Guide</i>.</p>
    */
   inline const Aws::String& GetCronExpression() const { return m_cronExpression; }
   inline bool CronExpressionHasBeenSet() const { return m_cronExpressionHasBeenSet; }

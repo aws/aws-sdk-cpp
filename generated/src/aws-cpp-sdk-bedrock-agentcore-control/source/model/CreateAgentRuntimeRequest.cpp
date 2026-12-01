@@ -81,6 +81,14 @@ Aws::String CreateAgentRuntimeRequest::SerializePayload() const {
     payload.WithObject("capacityProviderConfiguration", m_capacityProviderConfiguration.Jsonize());
   }
 
+  if (m_cpuConfigurationsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> cpuConfigurationsJsonList(m_cpuConfigurations.size());
+    for (unsigned cpuConfigurationsIndex = 0; cpuConfigurationsIndex < cpuConfigurationsJsonList.GetLength(); ++cpuConfigurationsIndex) {
+      cpuConfigurationsJsonList[cpuConfigurationsIndex].AsObject(m_cpuConfigurations[cpuConfigurationsIndex].Jsonize());
+    }
+    payload.WithArray("cpuConfigurations", std::move(cpuConfigurationsJsonList));
+  }
+
   if (m_tagsHasBeenSet) {
     JsonValue tagsJsonMap;
     for (auto& tagsItem : m_tags) {

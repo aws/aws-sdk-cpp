@@ -9,7 +9,9 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
+#include <aws/sagemaker/model/ProjectConfigDetails.h>
 #include <aws/sagemaker/model/ProjectStatus.h>
+#include <aws/sagemaker/model/ProjectType.h>
 #include <aws/sagemaker/model/ServiceCatalogProvisionedProductDetails.h>
 #include <aws/sagemaker/model/ServiceCatalogProvisioningDetails.h>
 #include <aws/sagemaker/model/TemplateProviderDetail.h>
@@ -246,6 +248,40 @@ class DescribeProjectResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The type of the project. If this value is not returned, the project is a
+   * <code>CLASSIC</code> project.</p>
+   */
+  inline ProjectType GetProjectType() const { return m_projectType; }
+  inline void SetProjectType(ProjectType value) {
+    m_projectTypeHasBeenSet = true;
+    m_projectType = value;
+  }
+  inline DescribeProjectResult& WithProjectType(ProjectType value) {
+    SetProjectType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The configuration of a <code>STANDARD</code> project. Returned only for
+   * <code>STANDARD</code> projects.</p>
+   */
+  inline const ProjectConfigDetails& GetProjectConfigDetails() const { return m_projectConfigDetails; }
+  template <typename ProjectConfigDetailsT = ProjectConfigDetails>
+  void SetProjectConfigDetails(ProjectConfigDetailsT&& value) {
+    m_projectConfigDetailsHasBeenSet = true;
+    m_projectConfigDetails = std::forward<ProjectConfigDetailsT>(value);
+  }
+  template <typename ProjectConfigDetailsT = ProjectConfigDetails>
+  DescribeProjectResult& WithProjectConfigDetails(ProjectConfigDetailsT&& value) {
+    SetProjectConfigDetails(std::forward<ProjectConfigDetailsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -286,6 +322,10 @@ class DescribeProjectResult {
 
   UserContext m_lastModifiedBy;
 
+  ProjectType m_projectType{ProjectType::NOT_SET};
+
+  ProjectConfigDetails m_projectConfigDetails;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_projectArnHasBeenSet = false;
@@ -300,6 +340,8 @@ class DescribeProjectResult {
   bool m_creationTimeHasBeenSet = false;
   bool m_lastModifiedTimeHasBeenSet = false;
   bool m_lastModifiedByHasBeenSet = false;
+  bool m_projectTypeHasBeenSet = false;
+  bool m_projectConfigDetailsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

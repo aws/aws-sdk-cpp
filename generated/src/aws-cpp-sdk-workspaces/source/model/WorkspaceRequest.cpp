@@ -258,6 +258,36 @@ WorkspaceRequest& WorkspaceRequest::operator=(const std::shared_ptr<Aws::Crt::Cb
                   }
                 }
                 m_ipv6AddressHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "AgenticPersonaConfigurationId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_agenticPersonaConfigurationId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_agenticPersonaConfigurationId = ss.str();
+                  }
+                }
+                m_agenticPersonaConfigurationIdHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -513,6 +543,36 @@ WorkspaceRequest& WorkspaceRequest::operator=(const std::shared_ptr<Aws::Crt::Cb
                 }
               }
               m_ipv6AddressHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "AgenticPersonaConfigurationId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_agenticPersonaConfigurationId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_agenticPersonaConfigurationId = ss.str();
+                }
+              }
+              m_agenticPersonaConfigurationIdHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -557,6 +617,9 @@ void WorkspaceRequest::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_ipv6AddressHasBeenSet) {
+    mapSize++;
+  }
+  if (m_agenticPersonaConfigurationIdHasBeenSet) {
     mapSize++;
   }
 
@@ -613,6 +676,11 @@ void WorkspaceRequest::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_ipv6AddressHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("Ipv6Address"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_ipv6Address.c_str()));
+  }
+
+  if (m_agenticPersonaConfigurationIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgenticPersonaConfigurationId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_agenticPersonaConfigurationId.c_str()));
   }
 }
 

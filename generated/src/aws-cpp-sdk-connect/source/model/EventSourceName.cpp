@@ -34,6 +34,7 @@ static const int OnAlertUpdate_HASH = HashingUtils::HashString("OnAlertUpdate");
 static const int OnSchedulePublish_HASH = HashingUtils::HashString("OnSchedulePublish");
 static const int OnScheduleUpdate_HASH = HashingUtils::HashString("OnScheduleUpdate");
 static const int OnScheduleTimeOffRequestActivity_HASH = HashingUtils::HashString("OnScheduleTimeOffRequestActivity");
+static const int OnAIAgentLogAvailable_HASH = HashingUtils::HashString("OnAIAgentLogAvailable");
 
 EventSourceName GetEventSourceNameForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -75,6 +76,8 @@ EventSourceName GetEventSourceNameForName(const Aws::String& name) {
     return EventSourceName::OnScheduleUpdate;
   } else if (hashCode == OnScheduleTimeOffRequestActivity_HASH) {
     return EventSourceName::OnScheduleTimeOffRequestActivity;
+  } else if (hashCode == OnAIAgentLogAvailable_HASH) {
+    return EventSourceName::OnAIAgentLogAvailable;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -127,6 +130,8 @@ Aws::String GetNameForEventSourceName(EventSourceName enumValue) {
       return "OnScheduleUpdate";
     case EventSourceName::OnScheduleTimeOffRequestActivity:
       return "OnScheduleTimeOffRequestActivity";
+    case EventSourceName::OnAIAgentLogAvailable:
+      return "OnAIAgentLogAvailable";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -65,6 +65,14 @@ VirtualCluster& VirtualCluster::operator=(JsonView jsonValue) {
     m_schedulerStatus = jsonValue.GetObject("schedulerStatus");
     m_schedulerStatusHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("stateDetails")) {
+    m_stateDetails = jsonValue.GetString("stateDetails");
+    m_stateDetailsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("failureReason")) {
+    m_failureReason = FailureReasonMapper::GetFailureReasonForName(jsonValue.GetString("failureReason"));
+    m_failureReasonHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -117,6 +125,14 @@ JsonValue VirtualCluster::Jsonize() const {
 
   if (m_schedulerStatusHasBeenSet) {
     payload.WithObject("schedulerStatus", m_schedulerStatus.Jsonize());
+  }
+
+  if (m_stateDetailsHasBeenSet) {
+    payload.WithString("stateDetails", m_stateDetails);
+  }
+
+  if (m_failureReasonHasBeenSet) {
+    payload.WithString("failureReason", FailureReasonMapper::GetNameForFailureReason(m_failureReason));
   }
 
   return payload;

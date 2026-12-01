@@ -270,6 +270,45 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request
+   * to the configuration's home Region. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+   * visibility into your S3 Tables storage activity and usage with Amazon S3 Storage
+   * Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p>
+   * <dl> <dt>Permissions</dt> <dd> <p>You must have the
+   * <code>s3tables:DeleteStorageLensConfiguration</code> permission to use this
+   * operation. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+   * Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple
+   * Storage Service User Guide</i>.</p> </dd> </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/DeleteStorageLensConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteStorageLensConfigurationOutcome DeleteStorageLensConfiguration(
+      const Model::DeleteStorageLensConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteStorageLensConfiguration that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteStorageLensConfigurationRequestT = Model::DeleteStorageLensConfigurationRequest>
+  Model::DeleteStorageLensConfigurationOutcomeCallable DeleteStorageLensConfigurationCallable(
+      const DeleteStorageLensConfigurationRequestT& request) const {
+    return SubmitCallable(&S3TablesClient::DeleteStorageLensConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteStorageLensConfiguration that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteStorageLensConfigurationRequestT = Model::DeleteStorageLensConfigurationRequest>
+  void DeleteStorageLensConfigurationAsync(const DeleteStorageLensConfigurationRequestT& request,
+                                           const DeleteStorageLensConfigurationResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3TablesClient::DeleteStorageLensConfiguration, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a table. For more information, see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.html">Deleting
    * an Amazon S3 table</a> in the <i>Amazon Simple Storage Service User
@@ -524,6 +563,87 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Disassociates a replica table from replication, making it a standalone
+   * writable table. Any in-progress replication to the table stops, and in-flight
+   * commits fail without being committed to the table. Disassociating a table from
+   * replication is permanent and can't be reversed.</p> <p>You can only disassociate
+   * a replica table. If you call this operation on a table that isn't a replica
+   * table, including a table that you have already disassociated, the request
+   * fails.</p> <p>After you disassociate a table from replication, you can write to
+   * the table as you do any other table. <code>GetTable</code> no longer returns
+   * <code>managedByService</code> and <code>managedTableInformation</code> for the
+   * table, and <code>ListTables</code> no longer returns
+   * <code>managedByService</code> for it. On the source table,
+   * <code>GetTableReplicationStatus</code> reports a failure for this destination
+   * the next time replication to it is attempted.</p> <p>Disassociating a table from
+   * replication doesn't change its maintenance configuration. Review the maintenance
+   * settings of the table, such as compaction, after you disassociate it.</p> <dl>
+   * <dt>Permissions</dt> <dd> <p>You must have the
+   * <code>s3tables:DisassociateTableReplication</code> permission to use this
+   * operation.</p> </dd> </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/DisassociateTableReplication">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateTableReplicationOutcome DisassociateTableReplication(
+      const Model::DisassociateTableReplicationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateTableReplication that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DisassociateTableReplicationRequestT = Model::DisassociateTableReplicationRequest>
+  Model::DisassociateTableReplicationOutcomeCallable DisassociateTableReplicationCallable(
+      const DisassociateTableReplicationRequestT& request) const {
+    return SubmitCallable(&S3TablesClient::DisassociateTableReplication, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateTableReplication that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DisassociateTableReplicationRequestT = Model::DisassociateTableReplicationRequest>
+  void DisassociateTableReplicationAsync(const DisassociateTableReplicationRequestT& request,
+                                         const DisassociateTableReplicationResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3TablesClient::DisassociateTableReplication, request, handler, context);
+  }
+
+  /**
+   * <p>Gets the current state of a table's channel in Amazon S3 Tables.</p> <p>The
+   * operation returns the following information about the channel:</p> <ul> <li>
+   * <p>The state of the channel</p> </li> <li> <p>The approximate number of rows
+   * that the channel has buffered and not yet committed to the table</p> </li> <li>
+   * <p>An error code and a message that describe the error, if an error blocks
+   * commits</p> </li> </ul> <p>The default channel is created the first time that
+   * <code>PutRows</code> writes to the table. Until then, <code>GetChannel</code>
+   * fails with a <code>NotFoundException</code> error.</p> <dl> <dt>Permissions</dt>
+   * <dd> <p>To use this operation, you must have the
+   * <code>s3tables:GetChannel</code> permission on the table.</p> </dd>
+   * </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetChannel">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetChannelOutcome GetChannel(const Model::GetChannelRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetChannel that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetChannelRequestT = Model::GetChannelRequest>
+  Model::GetChannelOutcomeCallable GetChannelCallable(const GetChannelRequestT& request) const {
+    return SubmitCallable(&S3TablesClient::GetChannel, request);
+  }
+
+  /**
+   * An Async wrapper for GetChannel that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetChannelRequestT = Model::GetChannelRequest>
+  void GetChannelAsync(const GetChannelRequestT& request, const GetChannelResponseReceivedHandler& handler,
+                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3TablesClient::GetChannel, request, handler, context);
+  }
+
+  /**
    * <p>Gets details about a namespace. For more information, see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace.html">Table
    * namespaces</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl>
@@ -551,6 +671,48 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
   void GetNamespaceAsync(const GetNamespaceRequestT& request, const GetNamespaceResponseReceivedHandler& handler,
                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&S3TablesClient::GetNamespace, request, handler, context);
+  }
+
+  /**
+   * <p>Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to
+   * the configuration's home Region. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+   * visibility into your S3 Tables storage activity and usage with Amazon S3 Storage
+   * Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For
+   * a complete list of S3 Storage Lens for Tables metrics, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon
+   * S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage
+   * Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
+   * <code>s3tables:GetStorageLensConfiguration</code> permission to use this
+   * operation. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+   * Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple
+   * Storage Service User Guide</i>.</p> </dd> </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetStorageLensConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetStorageLensConfigurationOutcome GetStorageLensConfiguration(
+      const Model::GetStorageLensConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetStorageLensConfiguration that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetStorageLensConfigurationRequestT = Model::GetStorageLensConfigurationRequest>
+  Model::GetStorageLensConfigurationOutcomeCallable GetStorageLensConfigurationCallable(
+      const GetStorageLensConfigurationRequestT& request) const {
+    return SubmitCallable(&S3TablesClient::GetStorageLensConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for GetStorageLensConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetStorageLensConfigurationRequestT = Model::GetStorageLensConfigurationRequest>
+  void GetStorageLensConfigurationAsync(const GetStorageLensConfigurationRequestT& request,
+                                        const GetStorageLensConfigurationResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3TablesClient::GetStorageLensConfiguration, request, handler, context);
   }
 
   /**
@@ -1224,6 +1386,48 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists the Amazon S3 Storage Lens for Tables configurations in your account
+   * whose home Region is the Region that you send the request to. For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+   * visibility into your S3 Tables storage activity and usage with Amazon S3 Storage
+   * Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p>
+   * <p>Results are paginated. To get the next page of results, pass the
+   * <code>nextToken</code> from a response in your next request. Continue until a
+   * response has no <code>nextToken</code>.</p> <dl> <dt>Permissions</dt> <dd>
+   * <p>You must have the <code>s3tables:ListStorageLensConfigurations</code>
+   * permission to use this operation. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+   * Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple
+   * Storage Service User Guide</i>.</p> </dd> </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListStorageLensConfigurations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListStorageLensConfigurationsOutcome ListStorageLensConfigurations(
+      const Model::ListStorageLensConfigurationsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListStorageLensConfigurations that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListStorageLensConfigurationsRequestT = Model::ListStorageLensConfigurationsRequest>
+  Model::ListStorageLensConfigurationsOutcomeCallable ListStorageLensConfigurationsCallable(
+      const ListStorageLensConfigurationsRequestT& request = {}) const {
+    return SubmitCallable(&S3TablesClient::ListStorageLensConfigurations, request);
+  }
+
+  /**
+   * An Async wrapper for ListStorageLensConfigurations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListStorageLensConfigurationsRequestT = Model::ListStorageLensConfigurationsRequest>
+  void ListStorageLensConfigurationsAsync(const ListStorageLensConfigurationsResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                          const ListStorageLensConfigurationsRequestT& request = {}) const {
+    return SubmitAsync(&S3TablesClient::ListStorageLensConfigurations, request, handler, context);
+  }
+
+  /**
    * <p>Lists table buckets for your account. For more information, see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets.html">S3
    * Table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p>
@@ -1329,9 +1533,9 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * S3 resources that support tagging, see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing
    * tags for Amazon S3 resources</a>.</p>  <dl> <dt>Permissions</dt> <dd>
-   * <p>For tables and table buckets, you must have the
-   * <code>s3tables:ListTagsForResource</code> permission to use this operation.</p>
-   * </dd> </dl><p><h3>See Also:</h3>   <a
+   * <p>For tables, table buckets, and S3 Storage Lens for Tables configurations, you
+   * must have the <code>s3tables:ListTagsForResource</code> permission to use this
+   * operation.</p> </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListTagsForResource">AWS
    * API Reference</a></p>
    */
@@ -1354,6 +1558,117 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
   void ListTagsForResourceAsync(const ListTagsForResourceRequestT& request, const ListTagsForResourceResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&S3TablesClient::ListTagsForResource, request, handler, context);
+  }
+
+  /**
+   * <p>The <code>PutRows</code> operation writes rows to a channel of a table in
+   * Amazon S3 Tables, so that you can stream data into the table.</p> <p>The
+   * following limits apply to each request:</p> <ul> <li> <p>The maximum payload
+   * size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails
+   * with a <code>BadRequestException</code> error.</p> </li> <li> <p>The maximum
+   * number of rows in a payload is 500,000. If the payload contains more rows, the
+   * request fails with a <code>BadRequestException</code> error.</p> </li> <li>
+   * <p>Only the <code>default</code> channel is supported. If you specify any other
+   * <code>channelId</code>, the request fails with a
+   * <code>BadRequestException</code> error.</p> </li> </ul> <p>You can gzip-compress
+   * the request body and set <code>Content-Encoding: gzip</code>. The 50 MiB limit
+   * applies to the request body and, if the body is compressed, also to the
+   * decompressed body. The data decoded from the payload is also limited to 50
+   * MiB.</p> <p>To send Avro, set <code>payloadFormat</code> to <code>AVRO</code>.
+   * The payload of each request must be a single Apache Avro Object Container File
+   * (OCF) with at least one row. To write more files, send a separate request for
+   * each one. Each field of the writer schema must match a column of the table. The
+   * row limit counts the rows in the file.</p> <dl> <dt>Permissions</dt> <dd> <p>To
+   * use this operation, you must have all of the following permissions on the table.
+   * Amazon S3 Tables doesn't have a separate <code>s3tables:PutRows</code>
+   * permission.</p> <ul> <li> <p> <code>s3tables:GetTableData</code> </p> </li> <li>
+   * <p> <code>s3tables:PutTableData</code> </p> </li> <li> <p>
+   * <code>s3tables:GetTableMetadataLocation</code> </p> </li> <li> <p>
+   * <code>s3tables:UpdateTableMetadataLocation</code> </p> </li> </ul> </dd>
+   * </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutRows">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutRowsOutcome PutRows(const Model::PutRowsRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutRows that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename PutRowsRequestT = Model::PutRowsRequest>
+  Model::PutRowsOutcomeCallable PutRowsCallable(const PutRowsRequestT& request) const {
+    return SubmitCallable(&S3TablesClient::PutRows, request);
+  }
+
+  /**
+   * An Async wrapper for PutRows that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename PutRowsRequestT = Model::PutRowsRequest>
+  void PutRowsAsync(const PutRowsRequestT& request, const PutRowsResponseReceivedHandler& handler,
+                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3TablesClient::PutRows, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an
+   * existing configuration that has the same ID. A configuration reports daily
+   * metrics about how the data in your table buckets is stored, accessed, and
+   * maintained. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+   * visibility into your S3 Tables storage activity and usage with Amazon S3 Storage
+   * Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For
+   * a complete list of S3 Storage Lens for Tables metrics, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon
+   * S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage
+   * Service User Guide</i>.</p> <p>The Amazon Web Services Region that you send the
+   * request to becomes the configuration's home Region, and you can't change it
+   * later. You can create a configuration only in a supported home Region.</p> <dl>
+   * <dt>Permissions</dt> <dd> <p>To use this operation, you must have the following
+   * permissions:</p> <ul> <li> <p> <code>s3tables:PutStorageLensConfiguration</code>
+   * </p> </li> <li> <p> <code>s3tables:TagResource</code> – Required if you specify
+   * <code>tags</code>.</p> </li> <li> <p> <code>s3tables:UntagResource</code> –
+   * Required if the request removes tags from an existing configuration.</p> </li>
+   * <li> <p> <code>s3tables:CreateTableBucket</code> and
+   * <code>s3tables:PutTableBucketPolicy</code> – Required if you enable
+   * <code>storageLensTableDestination</code>. S3 Storage Lens uses them to create
+   * the Amazon Web Services managed table bucket <code>aws-s3</code> in your
+   * account.</p> </li> <li> <p> <code>organizations:DescribeOrganization</code> and
+   * <code>organizations:ListAWSServiceAccessForOrganization</code> – Required if you
+   * specify <code>awsOrg</code>.</p> </li> <li> <p>
+   * <code>organizations:ListDelegatedAdministrators</code> – Required if you specify
+   * <code>awsOrg</code> in a delegated administrator account.</p> </li> <li> <p>
+   * <code>iam:CreateServiceLinkedRole</code> – Required if you specify
+   * <code>awsOrg</code> and the service-linked role
+   * <code>AWSServiceRoleForS3StorageLens</code> doesn't exist in your account.</p>
+   * </li> </ul> <p>For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+   * Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple
+   * Storage Service User Guide</i>.</p> </dd> </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutStorageLensConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutStorageLensConfigurationOutcome PutStorageLensConfiguration(
+      const Model::PutStorageLensConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutStorageLensConfiguration that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename PutStorageLensConfigurationRequestT = Model::PutStorageLensConfigurationRequest>
+  Model::PutStorageLensConfigurationOutcomeCallable PutStorageLensConfigurationCallable(
+      const PutStorageLensConfigurationRequestT& request) const {
+    return SubmitCallable(&S3TablesClient::PutStorageLensConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for PutStorageLensConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutStorageLensConfigurationRequestT = Model::PutStorageLensConfigurationRequest>
+  void PutStorageLensConfigurationAsync(const PutStorageLensConfigurationRequestT& request,
+                                        const PutStorageLensConfigurationResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3TablesClient::PutStorageLensConfiguration, request, handler, context);
   }
 
   /**
@@ -1784,10 +2099,13 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * <p>Starts migrating an Amazon Web Services Glue Data Catalog table into a new
    * table in a table bucket. The migration runs asynchronously: this operation
    * returns the migration ID and its initial state, and you track progress with
-   * <code>GetTableMigration</code>.</p> <p>The namespace must already exist, and a
-   * table with the specified name must not. The migration creates the table during
-   * planning and commits data to it as it runs. Until you call
-   * <code>CompleteTableMigration</code>, you can read the table but you can't write
+   * <code>GetTableMigration</code>.</p> <p>The namespace must already exist. If a
+   * table with the specified name already exists, the request fails with a
+   * <code>ConflictException</code>. The request has no client token. If a request
+   * times out, call <code>ListTableMigrations</code> to check whether the migration
+   * started before you retry.</p> <p>The migration creates the table during planning
+   * and commits data to it as it runs. Until you call
+   * <code>CompleteTableMigration</code>, you can read the table, but you can't write
    * to it. If the migration fails or is cancelled, the table and the data already
    * committed to it remain.</p> <p>The migration first checks the source and the
    * destination, and writes the table compatibility and object compatibility reports
@@ -1795,17 +2113,17 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * <code>reviewMigrationPlan</code> to <code>true</code>, the migration waits in
    * the <code>pendingReview</code> state so that you can review the reports, and
    * continues only when you call <code>UpdateTableMigration</code> with
-   * <code>requestedState</code> set to <code>queued</code>. If you don't continue or
-   * cancel the migration within 30 days, the migration fails. Otherwise it continues
+   * <code>requestedState</code> set to <code>queued</code>. Otherwise, it continues
    * to migrate the data, and writes the object migration report when the migration
    * ends. If planning fails, the migration writes no object migration report.</p>
    * <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the
    * <code>s3tables:StartTableMigration</code> permission to use this operation.</p>
    * </li> <li> <p>You must have the <code>iam:PassRole</code> permission on the role
    * that you specify in <code>roleARN</code>, with a condition that allows passing
-   * it to <code>migration.s3tables.amazonaws.com</code>. The associated resource is
-   * the table bucket.</p> </li> <li> <p>If <code>destinationTable</code> specifies
-   * SSE-KMS encryption, you must have the <code>kms:DescribeKey</code> and
+   * it to <code>migration.s3tables.amazonaws.com</code>. Set the
+   * <code>iam:AssociatedResourceArn</code> condition key to the table bucket
+   * ARN.</p> </li> <li> <p>If <code>destinationTable</code> specifies SSE-KMS
+   * encryption, you must have the <code>kms:DescribeKey</code> and
    * <code>kms:GenerateDataKey</code> permissions on the KMS key. You must also grant
    * the S3 Tables maintenance principal access to the key. For more information, see
    * <a
@@ -1841,20 +2159,23 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * such as added and deleted source objects, into the destination table. The sync
    * runs asynchronously: this operation returns the migration ID of the sync and its
    * initial state, and you track progress with <code>GetTableMigration</code>.</p>
-   * <p>A sync uses the source, destination and data migration settings of the
+   * <p>A sync uses the source, destination, and data migration settings of the
    * table's migration, and plans the work and writes its reports in the same way as
    * <code>StartTableMigration</code>. You can sync after a start or sync that
-   * succeeded, failed or was cancelled, if an earlier start or sync of the table has
-   * a valid plan (<code>hasValidPlan</code>). You can't sync a table while a start
-   * or sync is in progress for it, and you can sync a table until you call
-   * <code>CompleteTableMigration</code> for it. If a source object that an earlier
-   * migration migrated has since been overwritten, the sync fails.</p> <dl>
-   * <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the
+   * succeeded, failed, or was cancelled, if an earlier start or sync of the table
+   * has a valid plan (<code>hasValidPlan</code>). You can't sync a table while a
+   * start or sync is in progress for it, and you can sync a table until you call
+   * <code>CompleteTableMigration</code> for it.</p> <p>If you overwrite a source
+   * object after an earlier migration migrated it, the sync fails. If no earlier
+   * start or sync of the table has a valid plan, you can't sync the table. To
+   * migrate it again, delete the destination table and start a new migration.</p>
+   * <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the
    * <code>s3tables:SyncTableMigration</code> permission to use this operation.</p>
    * </li> <li> <p>You must have the <code>iam:PassRole</code> permission on the role
    * that you specify in <code>roleARN</code>, with a condition that allows passing
-   * it to <code>migration.s3tables.amazonaws.com</code>. The associated resource is
-   * the table.</p> </li> </ul> </dd> </dl><p><h3>See Also:</h3>   <a
+   * it to <code>migration.s3tables.amazonaws.com</code>. Set the
+   * <code>iam:AssociatedResourceArn</code> condition key to the table ARN.</p> </li>
+   * </ul> </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/SyncTableMigration">AWS
    * API Reference</a></p>
    */
@@ -1887,9 +2208,9 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * list of S3 resources that support tagging, see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing
    * tags for Amazon S3 resources</a>.</p>  <dl> <dt>Permissions</dt> <dd>
-   * <p>For tables and table buckets, you must have the
-   * <code>s3tables:TagResource</code> permission to use this operation.</p> </dd>
-   * </dl><p><h3>See Also:</h3>   <a
+   * <p>For tables, table buckets, and S3 Storage Lens for Tables configurations, you
+   * must have the <code>s3tables:TagResource</code> permission to use this
+   * operation.</p> </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/TagResource">AWS
    * API Reference</a></p>
    */
@@ -1919,9 +2240,9 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * that support tagging, see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing
    * tags for Amazon S3 resources</a>.</p>  <dl> <dt>Permissions</dt> <dd>
-   * <p>For tables and table buckets, you must have the
-   * <code>s3tables:UntagResource</code> permission to use this operation.</p> </dd>
-   * </dl><p><h3>See Also:</h3>   <a
+   * <p>For tables, table buckets, and S3 Storage Lens for Tables configurations, you
+   * must have the <code>s3tables:UntagResource</code> permission to use this
+   * operation.</p> </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/UntagResource">AWS
    * API Reference</a></p>
    */
@@ -1984,17 +2305,22 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * <p>Requests a state change for a migration. Identify the migration by its
    * <code>migrationId</code> or by the <code>tableARN</code> of its destination
    * table.</p> <p>Set <code>requestedState</code> to <code>queued</code> to continue
-   * a migration in the <code>pendingReview</code> state; the migration moves to
+   * a migration in the <code>pendingReview</code> state. The migration then moves to
    * <code>queued</code> or <code>migrating</code>. Set it to <code>cancelled</code>
-   * to cancel a migration in the <code>new</code>, <code>planning</code>,
-   * <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state;
-   * the migration moves to <code>cancelling</code>, finishes the work in progress,
-   * and then ends in the <code>cancelled</code> state, or in the <code>failed</code>
-   * state if any objects failed to migrate. Data that the migration already
-   * committed stays in the destination table.</p> <dl> <dt>Permissions</dt> <dd>
-   * <ul> <li> <p>You must have the <code>s3tables:UpdateTableMigration</code>
-   * permission to use this operation.</p> </li> </ul> </dd> </dl><p><h3>See
-   * Also:</h3>   <a
+   * to cancel a migration that's <code>new</code>, <code>planning</code>,
+   * <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code>. A
+   * migration in the <code>new</code> state moves directly to
+   * <code>cancelled</code>. From the other states, the migration moves to
+   * <code>cancelling</code> and finishes the work in progress. It then ends in the
+   * <code>cancelled</code> state, or in the <code>failed</code> state if any objects
+   * failed to migrate. Data that the migration already committed stays in the
+   * destination table.</p> <p>If you request <code>queued</code> for a migration
+   * that's already <code>queued</code> or <code>migrating</code>, the request fails
+   * with a <code>ConflictException</code>. From any other state except
+   * <code>pendingReview</code>, it fails with a
+   * <code>BadRequestException</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li>
+   * <p>You must have the <code>s3tables:UpdateTableMigration</code> permission to
+   * use this operation.</p> </li> </ul> </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/UpdateTableMigration">AWS
    * API Reference</a></p>
    */

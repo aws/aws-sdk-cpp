@@ -22,10 +22,10 @@ namespace S3Tables {
 namespace Model {
 
 /**
- * <p>Contains details about the schema for an Iceberg table using the V2 format.
- * This schema format supports nested and complex data types such as
- * <code>struct</code>, <code>list</code>, and <code>map</code>, in addition to
- * primitive types.</p><p><h3>See Also:</h3>   <a
+ * <p>Contains details about the schema for an Iceberg table. This schema format
+ * supports nested and complex data types such as <code>struct</code>,
+ * <code>list</code>, and <code>map</code>, in addition to primitive
+ * types.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/IcebergSchemaV2">AWS
  * API Reference</a></p>
  */
@@ -82,8 +82,8 @@ class IcebergSchemaV2 {
 
   ///@{
   /**
-   * <p>An optional unique identifier for the schema. Schema IDs are used by Apache
-   * Iceberg to track schema evolution.</p>
+   * <p>An optional ID for the schema. Apache Iceberg uses schema IDs to track schema
+   * evolution.</p>
    */
   inline int GetSchemaId() const { return m_schemaId; }
   inline bool SchemaIdHasBeenSet() const { return m_schemaIdHasBeenSet; }
@@ -99,8 +99,7 @@ class IcebergSchemaV2 {
 
   ///@{
   /**
-   * <p>A list of field IDs that are used as the identifier fields for the table.
-   * Identifier fields uniquely identify a row in the table.</p>
+   * <p>The IDs of the fields that uniquely identify each row in the table.</p>
    */
   inline const Aws::Vector<int>& GetIdentifierFieldIds() const { return m_identifierFieldIds; }
   inline bool IdentifierFieldIdsHasBeenSet() const { return m_identifierFieldIdsHasBeenSet; }

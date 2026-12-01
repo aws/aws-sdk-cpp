@@ -58,9 +58,11 @@ class CreateSecondarySubnetRequest : public EC2Request {
 
   ///@{
   /**
-   * <p>The Availability Zone for the secondary subnet. You cannot specify both
-   * <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same
-   * request.</p>
+   * <p>The Availability Zone for the secondary subnet. You must specify either
+   * <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both.
+   * For a secondary subnet in a <code>virtual-edge</code> secondary network, specify
+   * the Availability Zone that you specified when you created the secondary
+   * network.</p>
    */
   inline const Aws::String& GetAvailabilityZone() const { return m_availabilityZone; }
   inline bool AvailabilityZoneHasBeenSet() const { return m_availabilityZoneHasBeenSet; }
@@ -78,11 +80,12 @@ class CreateSecondarySubnetRequest : public EC2Request {
 
   ///@{
   /**
-   * <p>The ID of the Availability Zone for the secondary subnet. This option is
-   * preferred over <code>AvailabilityZone</code> as it provides a consistent
-   * identifier across Amazon Web Services accounts. You cannot specify both
-   * <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same
-   * request.</p>
+   * <p>The ID of the Availability Zone for the secondary subnet. You must specify
+   * either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not
+   * both. For a secondary subnet in a <code>virtual-edge</code> secondary network,
+   * specify the Availability Zone that you specified when you created the secondary
+   * network. This option is preferred over <code>AvailabilityZone</code> because it
+   * provides a consistent identifier across Amazon Web Services accounts.</p>
    */
   inline const Aws::String& GetAvailabilityZoneId() const { return m_availabilityZoneId; }
   inline bool AvailabilityZoneIdHasBeenSet() const { return m_availabilityZoneIdHasBeenSet; }
@@ -119,8 +122,8 @@ class CreateSecondarySubnetRequest : public EC2Request {
 
   ///@{
   /**
-   * <p>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be
-   * between /12 and /28.</p>
+   * <p>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR
+   * block is between /28 netmask and /12 netmask.</p>
    */
   inline const Aws::String& GetIpv4CidrBlock() const { return m_ipv4CidrBlock; }
   inline bool Ipv4CidrBlockHasBeenSet() const { return m_ipv4CidrBlockHasBeenSet; }
@@ -177,6 +180,26 @@ class CreateSecondarySubnetRequest : public EC2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be
+   * between /44 and /64. Supported only for <code>virtual-edge</code> secondary
+   * networks.</p>
+   */
+  inline const Aws::String& GetIpv6CidrBlock() const { return m_ipv6CidrBlock; }
+  inline bool Ipv6CidrBlockHasBeenSet() const { return m_ipv6CidrBlockHasBeenSet; }
+  template <typename Ipv6CidrBlockT = Aws::String>
+  void SetIpv6CidrBlock(Ipv6CidrBlockT&& value) {
+    m_ipv6CidrBlockHasBeenSet = true;
+    m_ipv6CidrBlock = std::forward<Ipv6CidrBlockT>(value);
+  }
+  template <typename Ipv6CidrBlockT = Aws::String>
+  CreateSecondarySubnetRequest& WithIpv6CidrBlock(Ipv6CidrBlockT&& value) {
+    SetIpv6CidrBlock(std::forward<Ipv6CidrBlockT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
@@ -191,6 +214,8 @@ class CreateSecondarySubnetRequest : public EC2Request {
   Aws::String m_secondaryNetworkId;
 
   Aws::Vector<TagSpecification> m_tagSpecifications;
+
+  Aws::String m_ipv6CidrBlock;
   bool m_clientTokenHasBeenSet = true;
   bool m_availabilityZoneHasBeenSet = false;
   bool m_availabilityZoneIdHasBeenSet = false;
@@ -198,6 +223,7 @@ class CreateSecondarySubnetRequest : public EC2Request {
   bool m_ipv4CidrBlockHasBeenSet = false;
   bool m_secondaryNetworkIdHasBeenSet = false;
   bool m_tagSpecificationsHasBeenSet = false;
+  bool m_ipv6CidrBlockHasBeenSet = false;
 };
 
 }  // namespace Model

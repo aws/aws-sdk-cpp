@@ -26,6 +26,7 @@
 #include <aws/backup/model/CreateBackupVaultResult.h>
 #include <aws/backup/model/CreateFrameworkResult.h>
 #include <aws/backup/model/CreateLegalHoldResult.h>
+#include <aws/backup/model/CreateLocalBackupVaultResult.h>
 #include <aws/backup/model/CreateLogicallyAirGappedBackupVaultResult.h>
 #include <aws/backup/model/CreateReportPlanResult.h>
 #include <aws/backup/model/CreateRestoreAccessBackupVaultResult.h>
@@ -176,6 +177,7 @@ class CreateBackupSelectionRequest;
 class CreateBackupVaultRequest;
 class CreateFrameworkRequest;
 class CreateLegalHoldRequest;
+class CreateLocalBackupVaultRequest;
 class CreateLogicallyAirGappedBackupVaultRequest;
 class CreateReportPlanRequest;
 class CreateRestoreAccessBackupVaultRequest;
@@ -294,6 +296,7 @@ typedef Aws::Utils::Outcome<CreateBackupSelectionResult, BackupError> CreateBack
 typedef Aws::Utils::Outcome<CreateBackupVaultResult, BackupError> CreateBackupVaultOutcome;
 typedef Aws::Utils::Outcome<CreateFrameworkResult, BackupError> CreateFrameworkOutcome;
 typedef Aws::Utils::Outcome<CreateLegalHoldResult, BackupError> CreateLegalHoldOutcome;
+typedef Aws::Utils::Outcome<CreateLocalBackupVaultResult, BackupError> CreateLocalBackupVaultOutcome;
 typedef Aws::Utils::Outcome<CreateLogicallyAirGappedBackupVaultResult, BackupError> CreateLogicallyAirGappedBackupVaultOutcome;
 typedef Aws::Utils::Outcome<CreateReportPlanResult, BackupError> CreateReportPlanOutcome;
 typedef Aws::Utils::Outcome<CreateRestoreAccessBackupVaultResult, BackupError> CreateRestoreAccessBackupVaultOutcome;
@@ -412,6 +415,7 @@ typedef std::future<CreateBackupSelectionOutcome> CreateBackupSelectionOutcomeCa
 typedef std::future<CreateBackupVaultOutcome> CreateBackupVaultOutcomeCallable;
 typedef std::future<CreateFrameworkOutcome> CreateFrameworkOutcomeCallable;
 typedef std::future<CreateLegalHoldOutcome> CreateLegalHoldOutcomeCallable;
+typedef std::future<CreateLocalBackupVaultOutcome> CreateLocalBackupVaultOutcomeCallable;
 typedef std::future<CreateLogicallyAirGappedBackupVaultOutcome> CreateLogicallyAirGappedBackupVaultOutcomeCallable;
 typedef std::future<CreateReportPlanOutcome> CreateReportPlanOutcomeCallable;
 typedef std::future<CreateRestoreAccessBackupVaultOutcome> CreateRestoreAccessBackupVaultOutcomeCallable;
@@ -550,6 +554,9 @@ typedef std::function<void(const BackupClient*, const Model::CreateFrameworkRequ
 typedef std::function<void(const BackupClient*, const Model::CreateLegalHoldRequest&, const Model::CreateLegalHoldOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateLegalHoldResponseReceivedHandler;
+typedef std::function<void(const BackupClient*, const Model::CreateLocalBackupVaultRequest&, const Model::CreateLocalBackupVaultOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateLocalBackupVaultResponseReceivedHandler;
 typedef std::function<void(const BackupClient*, const Model::CreateLogicallyAirGappedBackupVaultRequest&,
                            const Model::CreateLogicallyAirGappedBackupVaultOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

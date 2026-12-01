@@ -8,6 +8,7 @@
 #include <aws/backup/model/CopyAction.h>
 #include <aws/backup/model/IndexAction.h>
 #include <aws/backup/model/Lifecycle.h>
+#include <aws/backup/model/LocalBackupConfiguration.h>
 #include <aws/backup/model/ScanAction.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -330,6 +331,32 @@ class BackupRuleInput {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Contains the backup settings for resources that you register with a backup
+   * appliance. These settings apply only to registered resources, which always back
+   * up to the local backup vault of their appliance. For other resources, Backup
+   * ignores this setting.</p> <p>If you don't specify this setting, local backups
+   * are copied to the target backup vault of the rule and are retained in the local
+   * backup vault for the number of days in the rule's <code>Lifecycle</code>. For
+   * snapshot backups, Backup also deletes a local backup earlier if a newer backup
+   * of the same resource exists in the local backup vault and the copy to the target
+   * backup vault has completed successfully.</p>
+   */
+  inline const LocalBackupConfiguration& GetLocalBackupConfiguration() const { return m_localBackupConfiguration; }
+  inline bool LocalBackupConfigurationHasBeenSet() const { return m_localBackupConfigurationHasBeenSet; }
+  template <typename LocalBackupConfigurationT = LocalBackupConfiguration>
+  void SetLocalBackupConfiguration(LocalBackupConfigurationT&& value) {
+    m_localBackupConfigurationHasBeenSet = true;
+    m_localBackupConfiguration = std::forward<LocalBackupConfigurationT>(value);
+  }
+  template <typename LocalBackupConfigurationT = LocalBackupConfiguration>
+  BackupRuleInput& WithLocalBackupConfiguration(LocalBackupConfigurationT&& value) {
+    SetLocalBackupConfiguration(std::forward<LocalBackupConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_ruleName;
 
@@ -356,6 +383,8 @@ class BackupRuleInput {
   Aws::Vector<IndexAction> m_indexActions;
 
   Aws::Vector<ScanAction> m_scanActions;
+
+  LocalBackupConfiguration m_localBackupConfiguration;
   bool m_ruleNameHasBeenSet = false;
   bool m_targetBackupVaultNameHasBeenSet = false;
   bool m_targetLogicallyAirGappedBackupVaultArnHasBeenSet = false;
@@ -369,6 +398,7 @@ class BackupRuleInput {
   bool m_scheduleExpressionTimezoneHasBeenSet = false;
   bool m_indexActionsHasBeenSet = false;
   bool m_scanActionsHasBeenSet = false;
+  bool m_localBackupConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

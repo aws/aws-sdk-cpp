@@ -34,6 +34,43 @@ class UpdateLakehouseConfigurationRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The name of the namespace whose lakehouse configuration you want to
+   * modify.</p>
+   */
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
+  }
+  template <typename NamespaceNameT = Aws::String>
+  UpdateLakehouseConfigurationRequest& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether to register or deregister the namespace with Amazon
+   * Redshift federated permissions. Valid values are <code>Register</code> or
+   * <code>Deregister</code>.</p>
+   */
+  inline LakehouseRegistration GetLakehouseRegistration() const { return m_lakehouseRegistration; }
+  inline bool LakehouseRegistrationHasBeenSet() const { return m_lakehouseRegistrationHasBeenSet; }
+  inline void SetLakehouseRegistration(LakehouseRegistration value) {
+    m_lakehouseRegistrationHasBeenSet = true;
+    m_lakehouseRegistration = value;
+  }
+  inline UpdateLakehouseConfigurationRequest& WithLakehouseRegistration(LakehouseRegistration value) {
+    SetLakehouseRegistration(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The name of the Glue Data Catalog that will be associated with the namespace
    * enabled with Amazon Redshift federated permissions.</p> <p>Pattern:
    * <code>^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$</code> </p>
@@ -54,18 +91,18 @@ class UpdateLakehouseConfigurationRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>A boolean value that, if <code>true</code>, validates the request without
-   * actually updating the lakehouse configuration. Use this to check for errors
-   * before making changes.</p>
+   * <p>Modifies the Amazon Web Services IAM Identity Center trusted identity
+   * propagation on a namespace enabled with Amazon Redshift federated permissions.
+   * Valid values are <code>Associate</code> or <code>Disassociate</code>.</p>
    */
-  inline bool GetDryRun() const { return m_dryRun; }
-  inline bool DryRunHasBeenSet() const { return m_dryRunHasBeenSet; }
-  inline void SetDryRun(bool value) {
-    m_dryRunHasBeenSet = true;
-    m_dryRun = value;
+  inline LakehouseIdcRegistration GetLakehouseIdcRegistration() const { return m_lakehouseIdcRegistration; }
+  inline bool LakehouseIdcRegistrationHasBeenSet() const { return m_lakehouseIdcRegistrationHasBeenSet; }
+  inline void SetLakehouseIdcRegistration(LakehouseIdcRegistration value) {
+    m_lakehouseIdcRegistrationHasBeenSet = true;
+    m_lakehouseIdcRegistration = value;
   }
-  inline UpdateLakehouseConfigurationRequest& WithDryRun(bool value) {
-    SetDryRun(value);
+  inline UpdateLakehouseConfigurationRequest& WithLakehouseIdcRegistration(LakehouseIdcRegistration value) {
+    SetLakehouseIdcRegistration(value);
     return *this;
   }
   ///@}
@@ -93,76 +130,39 @@ class UpdateLakehouseConfigurationRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>Modifies the Amazon Web Services IAM Identity Center trusted identity
-   * propagation on a namespace enabled with Amazon Redshift federated permissions.
-   * Valid values are <code>Associate</code> or <code>Disassociate</code>.</p>
+   * <p>A boolean value that, if <code>true</code>, validates the request without
+   * actually updating the lakehouse configuration. Use this to check for errors
+   * before making changes.</p>
    */
-  inline LakehouseIdcRegistration GetLakehouseIdcRegistration() const { return m_lakehouseIdcRegistration; }
-  inline bool LakehouseIdcRegistrationHasBeenSet() const { return m_lakehouseIdcRegistrationHasBeenSet; }
-  inline void SetLakehouseIdcRegistration(LakehouseIdcRegistration value) {
-    m_lakehouseIdcRegistrationHasBeenSet = true;
-    m_lakehouseIdcRegistration = value;
+  inline bool GetDryRun() const { return m_dryRun; }
+  inline bool DryRunHasBeenSet() const { return m_dryRunHasBeenSet; }
+  inline void SetDryRun(bool value) {
+    m_dryRunHasBeenSet = true;
+    m_dryRun = value;
   }
-  inline UpdateLakehouseConfigurationRequest& WithLakehouseIdcRegistration(LakehouseIdcRegistration value) {
-    SetLakehouseIdcRegistration(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Specifies whether to register or deregister the namespace with Amazon
-   * Redshift federated permissions. Valid values are <code>Register</code> or
-   * <code>Deregister</code>.</p>
-   */
-  inline LakehouseRegistration GetLakehouseRegistration() const { return m_lakehouseRegistration; }
-  inline bool LakehouseRegistrationHasBeenSet() const { return m_lakehouseRegistrationHasBeenSet; }
-  inline void SetLakehouseRegistration(LakehouseRegistration value) {
-    m_lakehouseRegistrationHasBeenSet = true;
-    m_lakehouseRegistration = value;
-  }
-  inline UpdateLakehouseConfigurationRequest& WithLakehouseRegistration(LakehouseRegistration value) {
-    SetLakehouseRegistration(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the namespace whose lakehouse configuration you want to
-   * modify.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
-  }
-  template <typename NamespaceNameT = Aws::String>
-  UpdateLakehouseConfigurationRequest& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
+  inline UpdateLakehouseConfigurationRequest& WithDryRun(bool value) {
+    SetDryRun(value);
     return *this;
   }
   ///@}
  private:
-  Aws::String m_catalogName;
-
-  bool m_dryRun{false};
-
-  Aws::String m_lakehouseIdcApplicationArn;
-
-  LakehouseIdcRegistration m_lakehouseIdcRegistration{LakehouseIdcRegistration::NOT_SET};
+  Aws::String m_namespaceName;
 
   LakehouseRegistration m_lakehouseRegistration{LakehouseRegistration::NOT_SET};
 
-  Aws::String m_namespaceName;
-  bool m_catalogNameHasBeenSet = false;
-  bool m_dryRunHasBeenSet = false;
-  bool m_lakehouseIdcApplicationArnHasBeenSet = false;
-  bool m_lakehouseIdcRegistrationHasBeenSet = false;
-  bool m_lakehouseRegistrationHasBeenSet = false;
+  Aws::String m_catalogName;
+
+  LakehouseIdcRegistration m_lakehouseIdcRegistration{LakehouseIdcRegistration::NOT_SET};
+
+  Aws::String m_lakehouseIdcApplicationArn;
+
+  bool m_dryRun{false};
   bool m_namespaceNameHasBeenSet = false;
+  bool m_lakehouseRegistrationHasBeenSet = false;
+  bool m_catalogNameHasBeenSet = false;
+  bool m_lakehouseIdcRegistrationHasBeenSet = false;
+  bool m_lakehouseIdcApplicationArnHasBeenSet = false;
+  bool m_dryRunHasBeenSet = false;
 };
 
 }  // namespace Model

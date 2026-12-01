@@ -10,6 +10,7 @@
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CapacityProviderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/CpuConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/FilesystemConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/LifecycleConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/NetworkConfiguration.h>
@@ -402,6 +403,31 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime. Immutable after creation.
+   * Supported only with Runtime platform version V2.</p>
+   */
+  inline const Aws::Vector<CpuConfiguration>& GetCpuConfigurations() const { return m_cpuConfigurations; }
+  inline bool CpuConfigurationsHasBeenSet() const { return m_cpuConfigurationsHasBeenSet; }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  void SetCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations = std::forward<CpuConfigurationsT>(value);
+  }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  UpdateAgentRuntimeRequest& WithCpuConfigurations(CpuConfigurationsT&& value) {
+    SetCpuConfigurations(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  template <typename CpuConfigurationsT = CpuConfiguration>
+  UpdateAgentRuntimeRequest& AddCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations.emplace_back(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_agentRuntimeId;
 
@@ -438,6 +464,8 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   Aws::Vector<ResourceConfiguration> m_resourceConfigurations;
 
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
+  Aws::Vector<CpuConfiguration> m_cpuConfigurations;
   bool m_agentRuntimeIdHasBeenSet = false;
   bool m_agentRuntimeArtifactHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
@@ -456,6 +484,7 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   bool m_allowedPortsHasBeenSet = false;
   bool m_resourceConfigurationsHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
+  bool m_cpuConfigurationsHasBeenSet = false;
 };
 
 }  // namespace Model

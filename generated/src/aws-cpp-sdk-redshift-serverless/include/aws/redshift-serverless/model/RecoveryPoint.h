@@ -35,37 +35,18 @@ class RecoveryPoint {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the namespace the recovery point is
-   * associated with.</p>
+   * <p>The unique identifier of the recovery point.</p>
    */
-  inline const Aws::String& GetNamespaceArn() const { return m_namespaceArn; }
-  inline bool NamespaceArnHasBeenSet() const { return m_namespaceArnHasBeenSet; }
-  template <typename NamespaceArnT = Aws::String>
-  void SetNamespaceArn(NamespaceArnT&& value) {
-    m_namespaceArnHasBeenSet = true;
-    m_namespaceArn = std::forward<NamespaceArnT>(value);
+  inline const Aws::String& GetRecoveryPointId() const { return m_recoveryPointId; }
+  inline bool RecoveryPointIdHasBeenSet() const { return m_recoveryPointIdHasBeenSet; }
+  template <typename RecoveryPointIdT = Aws::String>
+  void SetRecoveryPointId(RecoveryPointIdT&& value) {
+    m_recoveryPointIdHasBeenSet = true;
+    m_recoveryPointId = std::forward<RecoveryPointIdT>(value);
   }
-  template <typename NamespaceArnT = Aws::String>
-  RecoveryPoint& WithNamespaceArn(NamespaceArnT&& value) {
-    SetNamespaceArn(std::forward<NamespaceArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the namespace the recovery point is associated with.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
-  }
-  template <typename NamespaceNameT = Aws::String>
-  RecoveryPoint& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
+  template <typename RecoveryPointIdT = Aws::String>
+  RecoveryPoint& WithRecoveryPointId(RecoveryPointIdT&& value) {
+    SetRecoveryPointId(std::forward<RecoveryPointIdT>(value));
     return *this;
   }
   ///@}
@@ -90,24 +71,6 @@ class RecoveryPoint {
 
   ///@{
   /**
-   * <p>The unique identifier of the recovery point.</p>
-   */
-  inline const Aws::String& GetRecoveryPointId() const { return m_recoveryPointId; }
-  inline bool RecoveryPointIdHasBeenSet() const { return m_recoveryPointIdHasBeenSet; }
-  template <typename RecoveryPointIdT = Aws::String>
-  void SetRecoveryPointId(RecoveryPointIdT&& value) {
-    m_recoveryPointIdHasBeenSet = true;
-    m_recoveryPointId = std::forward<RecoveryPointIdT>(value);
-  }
-  template <typename RecoveryPointIdT = Aws::String>
-  RecoveryPoint& WithRecoveryPointId(RecoveryPointIdT&& value) {
-    SetRecoveryPointId(std::forward<RecoveryPointIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The total size of the data in the recovery point in megabytes.</p>
    */
   inline double GetTotalSizeInMegaBytes() const { return m_totalSizeInMegaBytes; }
@@ -118,6 +81,24 @@ class RecoveryPoint {
   }
   inline RecoveryPoint& WithTotalSizeInMegaBytes(double value) {
     SetTotalSizeInMegaBytes(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The name of the namespace the recovery point is associated with.</p>
+   */
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
+  }
+  template <typename NamespaceNameT = Aws::String>
+  RecoveryPoint& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
     return *this;
   }
   ///@}
@@ -139,24 +120,43 @@ class RecoveryPoint {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_namespaceArn;
 
-  Aws::String m_namespaceName;
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the namespace the recovery point is
+   * associated with.</p>
+   */
+  inline const Aws::String& GetNamespaceArn() const { return m_namespaceArn; }
+  inline bool NamespaceArnHasBeenSet() const { return m_namespaceArnHasBeenSet; }
+  template <typename NamespaceArnT = Aws::String>
+  void SetNamespaceArn(NamespaceArnT&& value) {
+    m_namespaceArnHasBeenSet = true;
+    m_namespaceArn = std::forward<NamespaceArnT>(value);
+  }
+  template <typename NamespaceArnT = Aws::String>
+  RecoveryPoint& WithNamespaceArn(NamespaceArnT&& value) {
+    SetNamespaceArn(std::forward<NamespaceArnT>(value));
+    return *this;
+  }
+  ///@}
+ private:
+  Aws::String m_recoveryPointId;
 
   Aws::Utils::DateTime m_recoveryPointCreateTime{};
 
-  Aws::String m_recoveryPointId;
-
   double m_totalSizeInMegaBytes{0.0};
 
+  Aws::String m_namespaceName;
+
   Aws::String m_workgroupName;
-  bool m_namespaceArnHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
-  bool m_recoveryPointCreateTimeHasBeenSet = false;
+
+  Aws::String m_namespaceArn;
   bool m_recoveryPointIdHasBeenSet = false;
+  bool m_recoveryPointCreateTimeHasBeenSet = false;
   bool m_totalSizeInMegaBytesHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
   bool m_workgroupNameHasBeenSet = false;
+  bool m_namespaceArnHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -30,18 +30,17 @@ class UpdateLakehouseConfigurationResult {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the
-   * lakehouse configuration.</p>
+   * <p>The name of the namespace.</p>
    */
-  inline const Aws::String& GetCatalogArn() const { return m_catalogArn; }
-  template <typename CatalogArnT = Aws::String>
-  void SetCatalogArn(CatalogArnT&& value) {
-    m_catalogArnHasBeenSet = true;
-    m_catalogArn = std::forward<CatalogArnT>(value);
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
   }
-  template <typename CatalogArnT = Aws::String>
-  UpdateLakehouseConfigurationResult& WithCatalogArn(CatalogArnT&& value) {
-    SetCatalogArn(std::forward<CatalogArnT>(value));
+  template <typename NamespaceNameT = Aws::String>
+  UpdateLakehouseConfigurationResult& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
     return *this;
   }
   ///@}
@@ -86,17 +85,18 @@ class UpdateLakehouseConfigurationResult {
 
   ///@{
   /**
-   * <p>The name of the namespace.</p>
+   * <p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the
+   * lakehouse configuration.</p>
    */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
+  inline const Aws::String& GetCatalogArn() const { return m_catalogArn; }
+  template <typename CatalogArnT = Aws::String>
+  void SetCatalogArn(CatalogArnT&& value) {
+    m_catalogArnHasBeenSet = true;
+    m_catalogArn = std::forward<CatalogArnT>(value);
   }
-  template <typename NamespaceNameT = Aws::String>
-  UpdateLakehouseConfigurationResult& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
+  template <typename CatalogArnT = Aws::String>
+  UpdateLakehouseConfigurationResult& WithCatalogArn(CatalogArnT&& value) {
+    SetCatalogArn(std::forward<CatalogArnT>(value));
     return *this;
   }
   ///@}
@@ -118,20 +118,20 @@ class UpdateLakehouseConfigurationResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::String m_catalogArn;
+  Aws::String m_namespaceName;
 
   Aws::String m_lakehouseIdcApplicationArn;
 
   Aws::String m_lakehouseRegistrationStatus;
 
-  Aws::String m_namespaceName;
+  Aws::String m_catalogArn;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_catalogArnHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
   bool m_lakehouseIdcApplicationArnHasBeenSet = false;
   bool m_lakehouseRegistrationStatusHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
+  bool m_catalogArnHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

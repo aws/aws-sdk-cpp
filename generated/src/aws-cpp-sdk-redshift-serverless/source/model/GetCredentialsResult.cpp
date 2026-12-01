@@ -22,13 +22,13 @@ GetCredentialsResult::GetCredentialsResult(const Aws::AmazonWebServiceResult<Jso
 GetCredentialsResult& GetCredentialsResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("dbPassword")) {
-    m_dbPassword = jsonValue.GetString("dbPassword");
-    m_dbPasswordHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("dbUser")) {
     m_dbUser = jsonValue.GetString("dbUser");
     m_dbUserHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("dbPassword")) {
+    m_dbPassword = jsonValue.GetString("dbPassword");
+    m_dbPasswordHasBeenSet = true;
   }
   if (jsonValue.ValueExists("expiration")) {
     m_expiration = jsonValue.GetDouble("expiration");

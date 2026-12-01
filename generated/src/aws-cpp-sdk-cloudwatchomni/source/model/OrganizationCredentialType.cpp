@@ -16,11 +16,14 @@ namespace Model {
 namespace OrganizationCredentialTypeMapper {
 
 static const int SPACE_OPERATION_HASH = HashingUtils::HashString("SPACE_OPERATION");
+static const int PROVISIONING_HASH = HashingUtils::HashString("PROVISIONING");
 
 OrganizationCredentialType GetOrganizationCredentialTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == SPACE_OPERATION_HASH) {
     return OrganizationCredentialType::SPACE_OPERATION;
+  } else if (hashCode == PROVISIONING_HASH) {
+    return OrganizationCredentialType::PROVISIONING;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForOrganizationCredentialType(OrganizationCredentialType enum
       return {};
     case OrganizationCredentialType::SPACE_OPERATION:
       return "SPACE_OPERATION";
+    case OrganizationCredentialType::PROVISIONING:
+      return "PROVISIONING";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

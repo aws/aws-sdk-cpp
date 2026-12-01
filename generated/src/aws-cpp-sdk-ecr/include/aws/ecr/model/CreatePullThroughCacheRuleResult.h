@@ -152,6 +152,24 @@ class CreatePullThroughCacheRuleResult {
 
   ///@{
   /**
+   * <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon
+   * ECR Public Premium upstream registry.</p>
+   */
+  inline const Aws::String& GetUpstreamRoleArn() const { return m_upstreamRoleArn; }
+  template <typename UpstreamRoleArnT = Aws::String>
+  void SetUpstreamRoleArn(UpstreamRoleArnT&& value) {
+    m_upstreamRoleArnHasBeenSet = true;
+    m_upstreamRoleArn = std::forward<UpstreamRoleArnT>(value);
+  }
+  template <typename UpstreamRoleArnT = Aws::String>
+  CreatePullThroughCacheRuleResult& WithUpstreamRoleArn(UpstreamRoleArnT&& value) {
+    SetUpstreamRoleArn(std::forward<UpstreamRoleArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The upstream repository prefix associated with the pull through cache
    * rule.</p>
    */
@@ -199,6 +217,8 @@ class CreatePullThroughCacheRuleResult {
 
   Aws::String m_customRoleArn;
 
+  Aws::String m_upstreamRoleArn;
+
   Aws::String m_upstreamRepositoryPrefix;
 
   Aws::String m_requestId;
@@ -210,6 +230,7 @@ class CreatePullThroughCacheRuleResult {
   bool m_upstreamRegistryHasBeenSet = false;
   bool m_credentialArnHasBeenSet = false;
   bool m_customRoleArnHasBeenSet = false;
+  bool m_upstreamRoleArnHasBeenSet = false;
   bool m_upstreamRepositoryPrefixHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

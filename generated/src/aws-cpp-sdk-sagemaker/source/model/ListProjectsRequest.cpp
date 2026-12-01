@@ -43,6 +43,10 @@ Aws::String ListProjectsRequest::SerializePayload() const {
     payload.WithString("SortOrder", ProjectSortOrderMapper::GetNameForProjectSortOrder(m_sortOrder));
   }
 
+  if (m_projectTypeHasBeenSet) {
+    payload.WithString("ProjectType", ProjectTypeMapper::GetNameForProjectType(m_projectType));
+  }
+
   return payload.View().WriteReadable();
 }
 

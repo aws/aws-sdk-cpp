@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/cloudwatchomni/CloudWatchOmni_EXPORTS.h>
+#include <aws/cloudwatchomni/model/SloRule.h>
 #include <aws/cloudwatchomni/model/TelemetryRule.h>
 #include <aws/crt/cbor/Cbor.h>
 
@@ -20,10 +21,11 @@ namespace CloudWatchOmni {
 namespace Model {
 
 /**
- * <p>Top-level rule definition.</p> <p>{@code telemetryRule} members are optional
- * at the Smithy level to support PATCH semantics on UpdateAlert (send only the
- * sub-blocks you want to change). On CreateAlert, presence is enforced by the
- * service-side validator.</p><p><h3>See Also:</h3>   <a
+ * <p>Top-level rule definition. Exactly one member is set.</p> <p>Rule members are
+ * optional at the Smithy level to support PATCH semantics on UpdateAlert. Both
+ * rule kinds apply only the sub-blocks supplied; a present block replaces that
+ * block whole. CreateAlert requires a complete rule through service-side
+ * validation.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/Rule">AWS
  * API Reference</a></p>
  */
@@ -51,9 +53,33 @@ class Rule {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>An alert on the burn rate or the error budget of a service level objective
+   * (SLO) in the same space. On UpdateAlert, omitted members stay unchanged and a
+   * supplied block replaces that block whole. An alert cannot switch between
+   * telemetryRule and sloRule.</p>
+   */
+  inline const SloRule& GetSloRule() const { return m_sloRule; }
+  inline bool SloRuleHasBeenSet() const { return m_sloRuleHasBeenSet; }
+  template <typename SloRuleT = SloRule>
+  void SetSloRule(SloRuleT&& value) {
+    m_sloRuleHasBeenSet = true;
+    m_sloRule = std::forward<SloRuleT>(value);
+  }
+  template <typename SloRuleT = SloRule>
+  Rule& WithSloRule(SloRuleT&& value) {
+    SetSloRule(std::forward<SloRuleT>(value));
+    return *this;
+  }
+  ///@}
  private:
   TelemetryRule m_telemetryRule;
+
+  SloRule m_sloRule;
   bool m_telemetryRuleHasBeenSet = false;
+  bool m_sloRuleHasBeenSet = false;
 };
 
 }  // namespace Model

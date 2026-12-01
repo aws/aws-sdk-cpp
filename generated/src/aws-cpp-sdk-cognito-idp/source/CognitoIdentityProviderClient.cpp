@@ -39,11 +39,13 @@
 #include <aws/cognito-idp/model/AdminUpdateUserAttributesRequest.h>
 #include <aws/cognito-idp/model/AdminUserGlobalSignOutRequest.h>
 #include <aws/cognito-idp/model/AssociateSoftwareTokenRequest.h>
+#include <aws/cognito-idp/model/CancelPointInTimeRecoveryRequest.h>
 #include <aws/cognito-idp/model/ChangePasswordRequest.h>
 #include <aws/cognito-idp/model/CompleteWebAuthnRegistrationRequest.h>
 #include <aws/cognito-idp/model/ConfirmDeviceRequest.h>
 #include <aws/cognito-idp/model/ConfirmForgotPasswordRequest.h>
 #include <aws/cognito-idp/model/ConfirmSignUpRequest.h>
+#include <aws/cognito-idp/model/CreateCIMDPolicyRequest.h>
 #include <aws/cognito-idp/model/CreateGroupRequest.h>
 #include <aws/cognito-idp/model/CreateIdentityProviderRequest.h>
 #include <aws/cognito-idp/model/CreateManagedLoginBrandingRequest.h>
@@ -54,6 +56,7 @@
 #include <aws/cognito-idp/model/CreateUserPoolDomainRequest.h>
 #include <aws/cognito-idp/model/CreateUserPoolReplicaRequest.h>
 #include <aws/cognito-idp/model/CreateUserPoolRequest.h>
+#include <aws/cognito-idp/model/DeleteCIMDPolicyRequest.h>
 #include <aws/cognito-idp/model/DeleteGroupRequest.h>
 #include <aws/cognito-idp/model/DeleteIdentityProviderRequest.h>
 #include <aws/cognito-idp/model/DeleteManagedLoginBrandingRequest.h>
@@ -67,9 +70,11 @@
 #include <aws/cognito-idp/model/DeleteUserPoolRequest.h>
 #include <aws/cognito-idp/model/DeleteUserRequest.h>
 #include <aws/cognito-idp/model/DeleteWebAuthnCredentialRequest.h>
+#include <aws/cognito-idp/model/DescribeCIMDPolicyRequest.h>
 #include <aws/cognito-idp/model/DescribeIdentityProviderRequest.h>
 #include <aws/cognito-idp/model/DescribeManagedLoginBrandingByClientRequest.h>
 #include <aws/cognito-idp/model/DescribeManagedLoginBrandingRequest.h>
+#include <aws/cognito-idp/model/DescribePointInTimeRecoveryRequest.h>
 #include <aws/cognito-idp/model/DescribeResourceServerRequest.h>
 #include <aws/cognito-idp/model/DescribeRiskConfigurationRequest.h>
 #include <aws/cognito-idp/model/DescribeTermsByClientRequest.h>
@@ -82,6 +87,7 @@
 #include <aws/cognito-idp/model/ForgotPasswordRequest.h>
 #include <aws/cognito-idp/model/GetCSVHeaderRequest.h>
 #include <aws/cognito-idp/model/GetClientTokenRequest.h>
+#include <aws/cognito-idp/model/GetDerivedTokenRequest.h>
 #include <aws/cognito-idp/model/GetDeviceRequest.h>
 #include <aws/cognito-idp/model/GetGroupRequest.h>
 #include <aws/cognito-idp/model/GetIdentityProviderByIdentifierRequest.h>
@@ -98,9 +104,13 @@
 #include <aws/cognito-idp/model/GetUserRequest.h>
 #include <aws/cognito-idp/model/GlobalSignOutRequest.h>
 #include <aws/cognito-idp/model/InitiateAuthRequest.h>
+#include <aws/cognito-idp/model/InitiatePointInTimeRecoveryRequest.h>
+#include <aws/cognito-idp/model/ListCIMDPoliciesRequest.h>
+#include <aws/cognito-idp/model/ListClientMetadataURLsRequest.h>
 #include <aws/cognito-idp/model/ListDevicesRequest.h>
 #include <aws/cognito-idp/model/ListGroupsRequest.h>
 #include <aws/cognito-idp/model/ListIdentityProvidersRequest.h>
+#include <aws/cognito-idp/model/ListPointInTimeRecoveriesRequest.h>
 #include <aws/cognito-idp/model/ListResourceServersRequest.h>
 #include <aws/cognito-idp/model/ListTagsForResourceRequest.h>
 #include <aws/cognito-idp/model/ListTermsRequest.h>
@@ -126,12 +136,15 @@
 #include <aws/cognito-idp/model/SetUserPoolSessionConfigurationRequest.h>
 #include <aws/cognito-idp/model/SetUserSettingsRequest.h>
 #include <aws/cognito-idp/model/SignUpRequest.h>
+#include <aws/cognito-idp/model/StartPointInTimeRecoveryRequest.h>
 #include <aws/cognito-idp/model/StartUserImportJobRequest.h>
 #include <aws/cognito-idp/model/StartWebAuthnRegistrationRequest.h>
 #include <aws/cognito-idp/model/StopUserImportJobRequest.h>
 #include <aws/cognito-idp/model/TagResourceRequest.h>
 #include <aws/cognito-idp/model/UntagResourceRequest.h>
 #include <aws/cognito-idp/model/UpdateAuthEventFeedbackRequest.h>
+#include <aws/cognito-idp/model/UpdateCIMDPolicyRequest.h>
+#include <aws/cognito-idp/model/UpdateClientMetadataURLStateRequest.h>
 #include <aws/cognito-idp/model/UpdateDeviceStatusRequest.h>
 #include <aws/cognito-idp/model/UpdateGroupRequest.h>
 #include <aws/cognito-idp/model/UpdateIdentityProviderRequest.h>
@@ -526,6 +539,13 @@ AssociateSoftwareTokenOutcome CognitoIdentityProviderClient::AssociateSoftwareTo
                             : AssociateSoftwareTokenOutcome(std::move(result.GetError()));
 }
 
+CancelPointInTimeRecoveryOutcome CognitoIdentityProviderClient::CancelPointInTimeRecovery(
+    const CancelPointInTimeRecoveryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CancelPointInTimeRecoveryOutcome(result.GetResultWithOwnership())
+                            : CancelPointInTimeRecoveryOutcome(std::move(result.GetError()));
+}
+
 ChangePasswordOutcome CognitoIdentityProviderClient::ChangePassword(const ChangePasswordRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST, Aws::Auth::NULL_SIGNER);
   return result.IsSuccess() ? ChangePasswordOutcome(result.GetResultWithOwnership()) : ChangePasswordOutcome(std::move(result.GetError()));
@@ -552,6 +572,12 @@ ConfirmForgotPasswordOutcome CognitoIdentityProviderClient::ConfirmForgotPasswor
 ConfirmSignUpOutcome CognitoIdentityProviderClient::ConfirmSignUp(const ConfirmSignUpRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST, Aws::Auth::NULL_SIGNER);
   return result.IsSuccess() ? ConfirmSignUpOutcome(result.GetResultWithOwnership()) : ConfirmSignUpOutcome(std::move(result.GetError()));
+}
+
+CreateCIMDPolicyOutcome CognitoIdentityProviderClient::CreateCIMDPolicy(const CreateCIMDPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateCIMDPolicyOutcome(result.GetResultWithOwnership())
+                            : CreateCIMDPolicyOutcome(std::move(result.GetError()));
 }
 
 CreateGroupOutcome CognitoIdentityProviderClient::CreateGroup(const CreateGroupRequest& request) const {
@@ -610,6 +636,12 @@ CreateUserPoolReplicaOutcome CognitoIdentityProviderClient::CreateUserPoolReplic
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateUserPoolReplicaOutcome(result.GetResultWithOwnership())
                             : CreateUserPoolReplicaOutcome(std::move(result.GetError()));
+}
+
+DeleteCIMDPolicyOutcome CognitoIdentityProviderClient::DeleteCIMDPolicy(const DeleteCIMDPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteCIMDPolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteCIMDPolicyOutcome(std::move(result.GetError()));
 }
 
 DeleteGroupOutcome CognitoIdentityProviderClient::DeleteGroup(const DeleteGroupRequest& request) const {
@@ -689,6 +721,12 @@ DeleteWebAuthnCredentialOutcome CognitoIdentityProviderClient::DeleteWebAuthnCre
                             : DeleteWebAuthnCredentialOutcome(std::move(result.GetError()));
 }
 
+DescribeCIMDPolicyOutcome CognitoIdentityProviderClient::DescribeCIMDPolicy(const DescribeCIMDPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeCIMDPolicyOutcome(result.GetResultWithOwnership())
+                            : DescribeCIMDPolicyOutcome(std::move(result.GetError()));
+}
+
 DescribeIdentityProviderOutcome CognitoIdentityProviderClient::DescribeIdentityProvider(
     const DescribeIdentityProviderRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -708,6 +746,13 @@ DescribeManagedLoginBrandingByClientOutcome CognitoIdentityProviderClient::Descr
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeManagedLoginBrandingByClientOutcome(result.GetResultWithOwnership())
                             : DescribeManagedLoginBrandingByClientOutcome(std::move(result.GetError()));
+}
+
+DescribePointInTimeRecoveryOutcome CognitoIdentityProviderClient::DescribePointInTimeRecovery(
+    const DescribePointInTimeRecoveryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribePointInTimeRecoveryOutcome(result.GetResultWithOwnership())
+                            : DescribePointInTimeRecoveryOutcome(std::move(result.GetError()));
 }
 
 DescribeResourceServerOutcome CognitoIdentityProviderClient::DescribeResourceServer(const DescribeResourceServerRequest& request) const {
@@ -776,6 +821,12 @@ GetCSVHeaderOutcome CognitoIdentityProviderClient::GetCSVHeader(const GetCSVHead
 GetClientTokenOutcome CognitoIdentityProviderClient::GetClientToken(const GetClientTokenRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetClientTokenOutcome(result.GetResultWithOwnership()) : GetClientTokenOutcome(std::move(result.GetError()));
+}
+
+GetDerivedTokenOutcome CognitoIdentityProviderClient::GetDerivedToken(const GetDerivedTokenRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetDerivedTokenOutcome(result.GetResultWithOwnership())
+                            : GetDerivedTokenOutcome(std::move(result.GetError()));
 }
 
 GetDeviceOutcome CognitoIdentityProviderClient::GetDevice(const GetDeviceRequest& request) const {
@@ -875,6 +926,25 @@ InitiateAuthOutcome CognitoIdentityProviderClient::InitiateAuth(const InitiateAu
   return result.IsSuccess() ? InitiateAuthOutcome(result.GetResultWithOwnership()) : InitiateAuthOutcome(std::move(result.GetError()));
 }
 
+InitiatePointInTimeRecoveryOutcome CognitoIdentityProviderClient::InitiatePointInTimeRecovery(
+    const InitiatePointInTimeRecoveryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? InitiatePointInTimeRecoveryOutcome(result.GetResultWithOwnership())
+                            : InitiatePointInTimeRecoveryOutcome(std::move(result.GetError()));
+}
+
+ListCIMDPoliciesOutcome CognitoIdentityProviderClient::ListCIMDPolicies(const ListCIMDPoliciesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListCIMDPoliciesOutcome(result.GetResultWithOwnership())
+                            : ListCIMDPoliciesOutcome(std::move(result.GetError()));
+}
+
+ListClientMetadataURLsOutcome CognitoIdentityProviderClient::ListClientMetadataURLs(const ListClientMetadataURLsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListClientMetadataURLsOutcome(result.GetResultWithOwnership())
+                            : ListClientMetadataURLsOutcome(std::move(result.GetError()));
+}
+
 ListDevicesOutcome CognitoIdentityProviderClient::ListDevices(const ListDevicesRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST, Aws::Auth::NULL_SIGNER);
   return result.IsSuccess() ? ListDevicesOutcome(result.GetResultWithOwnership()) : ListDevicesOutcome(std::move(result.GetError()));
@@ -889,6 +959,13 @@ ListIdentityProvidersOutcome CognitoIdentityProviderClient::ListIdentityProvider
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListIdentityProvidersOutcome(result.GetResultWithOwnership())
                             : ListIdentityProvidersOutcome(std::move(result.GetError()));
+}
+
+ListPointInTimeRecoveriesOutcome CognitoIdentityProviderClient::ListPointInTimeRecoveries(
+    const ListPointInTimeRecoveriesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListPointInTimeRecoveriesOutcome(result.GetResultWithOwnership())
+                            : ListPointInTimeRecoveriesOutcome(std::move(result.GetError()));
 }
 
 ListResourceServersOutcome CognitoIdentityProviderClient::ListResourceServers(const ListResourceServersRequest& request) const {
@@ -1040,6 +1117,13 @@ SignUpOutcome CognitoIdentityProviderClient::SignUp(const SignUpRequest& request
   return result.IsSuccess() ? SignUpOutcome(result.GetResultWithOwnership()) : SignUpOutcome(std::move(result.GetError()));
 }
 
+StartPointInTimeRecoveryOutcome CognitoIdentityProviderClient::StartPointInTimeRecovery(
+    const StartPointInTimeRecoveryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartPointInTimeRecoveryOutcome(result.GetResultWithOwnership())
+                            : StartPointInTimeRecoveryOutcome(std::move(result.GetError()));
+}
+
 StartUserImportJobOutcome CognitoIdentityProviderClient::StartUserImportJob(const StartUserImportJobRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StartUserImportJobOutcome(result.GetResultWithOwnership())
@@ -1073,6 +1157,19 @@ UpdateAuthEventFeedbackOutcome CognitoIdentityProviderClient::UpdateAuthEventFee
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST, Aws::Auth::NULL_SIGNER);
   return result.IsSuccess() ? UpdateAuthEventFeedbackOutcome(result.GetResultWithOwnership())
                             : UpdateAuthEventFeedbackOutcome(std::move(result.GetError()));
+}
+
+UpdateCIMDPolicyOutcome CognitoIdentityProviderClient::UpdateCIMDPolicy(const UpdateCIMDPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateCIMDPolicyOutcome(result.GetResultWithOwnership())
+                            : UpdateCIMDPolicyOutcome(std::move(result.GetError()));
+}
+
+UpdateClientMetadataURLStateOutcome CognitoIdentityProviderClient::UpdateClientMetadataURLState(
+    const UpdateClientMetadataURLStateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateClientMetadataURLStateOutcome(result.GetResultWithOwnership())
+                            : UpdateClientMetadataURLStateOutcome(std::move(result.GetError()));
 }
 
 UpdateDeviceStatusOutcome CognitoIdentityProviderClient::UpdateDeviceStatus(const UpdateDeviceStatusRequest& request) const {

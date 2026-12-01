@@ -12,6 +12,7 @@
 #include <aws/customer-profiles/CustomerProfiles_EXPORTS.h>
 #include <aws/customer-profiles/model/EventTriggerCondition.h>
 #include <aws/customer-profiles/model/EventTriggerLimits.h>
+#include <aws/customer-profiles/model/IntentFilterDefinition.h>
 
 #include <utility>
 
@@ -127,6 +128,24 @@ class UpdateEventTriggerResult {
 
   ///@{
   /**
+   * <p>The filter on the intents of a profile. The destination is triggered only for
+   * profiles whose intents meet this filter.</p>
+   */
+  inline const IntentFilterDefinition& GetIntentFilterDefinition() const { return m_intentFilterDefinition; }
+  template <typename IntentFilterDefinitionT = IntentFilterDefinition>
+  void SetIntentFilterDefinition(IntentFilterDefinitionT&& value) {
+    m_intentFilterDefinitionHasBeenSet = true;
+    m_intentFilterDefinition = std::forward<IntentFilterDefinitionT>(value);
+  }
+  template <typename IntentFilterDefinitionT = IntentFilterDefinition>
+  UpdateEventTriggerResult& WithIntentFilterDefinition(IntentFilterDefinitionT&& value) {
+    SetIntentFilterDefinition(std::forward<IntentFilterDefinitionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Defines limits controlling whether an event triggers the destination, based
    * on ingestion latency and the number of invocations per profile over specific
    * time periods.</p>
@@ -228,6 +247,8 @@ class UpdateEventTriggerResult {
 
   Aws::String m_segmentFilter;
 
+  IntentFilterDefinition m_intentFilterDefinition;
+
   EventTriggerLimits m_eventTriggerLimits;
 
   Aws::Utils::DateTime m_createdAt{};
@@ -243,6 +264,7 @@ class UpdateEventTriggerResult {
   bool m_descriptionHasBeenSet = false;
   bool m_eventTriggerConditionsHasBeenSet = false;
   bool m_segmentFilterHasBeenSet = false;
+  bool m_intentFilterDefinitionHasBeenSet = false;
   bool m_eventTriggerLimitsHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_lastUpdatedAtHasBeenSet = false;

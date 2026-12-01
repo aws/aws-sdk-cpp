@@ -20,6 +20,7 @@
 #include <aws/redshift/model/ElasticIpStatus.h>
 #include <aws/redshift/model/Endpoint.h>
 #include <aws/redshift/model/HsmStatus.h>
+#include <aws/redshift/model/IdentityConfiguration.h>
 #include <aws/redshift/model/LoggingPublishStatus.h>
 #include <aws/redshift/model/PendingModifiedValues.h>
 #include <aws/redshift/model/ReservedNodeExchangeStatus.h>
@@ -69,6 +70,24 @@ class Cluster {
   template <typename ClusterIdentifierT = Aws::String>
   Cluster& WithClusterIdentifier(ClusterIdentifierT&& value) {
     SetClusterIdentifier(std::forward<ClusterIdentifierT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identity configuration of the cluster.</p>
+   */
+  inline const IdentityConfiguration& GetIdentityConfiguration() const { return m_identityConfiguration; }
+  inline bool IdentityConfigurationHasBeenSet() const { return m_identityConfigurationHasBeenSet; }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  void SetIdentityConfiguration(IdentityConfigurationT&& value) {
+    m_identityConfigurationHasBeenSet = true;
+    m_identityConfiguration = std::forward<IdentityConfigurationT>(value);
+  }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  Cluster& WithIdentityConfiguration(IdentityConfigurationT&& value) {
+    SetIdentityConfiguration(std::forward<IdentityConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -1318,6 +1337,8 @@ class Cluster {
  private:
   Aws::String m_clusterIdentifier;
 
+  IdentityConfiguration m_identityConfiguration;
+
   Aws::String m_nodeType;
 
   Aws::String m_clusterStatus;
@@ -1444,6 +1465,7 @@ class Cluster {
 
   LoggingPublishStatus m_loggingPublishStatus;
   bool m_clusterIdentifierHasBeenSet = false;
+  bool m_identityConfigurationHasBeenSet = false;
   bool m_nodeTypeHasBeenSet = false;
   bool m_clusterStatusHasBeenSet = false;
   bool m_clusterAvailabilityStatusHasBeenSet = false;

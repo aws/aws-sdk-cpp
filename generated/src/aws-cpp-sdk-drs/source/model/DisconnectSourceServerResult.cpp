@@ -81,6 +81,10 @@ DisconnectSourceServerResult& DisconnectSourceServerResult::operator=(const Aws:
     m_agentVersion = jsonValue.GetString("agentVersion");
     m_agentVersionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("multiAzEnabledType")) {
+    m_multiAzEnabledType = MultiAzEnabledTypeMapper::GetMultiAzEnabledTypeForName(jsonValue.GetString("multiAzEnabledType"));
+    m_multiAzEnabledTypeHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

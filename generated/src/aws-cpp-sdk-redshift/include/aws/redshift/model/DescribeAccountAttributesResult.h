@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/redshift/Redshift_EXPORTS.h>
 #include <aws/redshift/model/AccountAttribute.h>
+#include <aws/redshift/model/AccountIdentityConfiguration.h>
 #include <aws/redshift/model/ResponseMetadata.h>
 
 #include <utility>
@@ -53,6 +54,25 @@ class DescribeAccountAttributesResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The account-level identity configuration. Account-level settings are the
+   * default for provisioned clusters and Redshift Serverless namespaces in the
+   * Region that don't override them.</p>
+   */
+  inline const AccountIdentityConfiguration& GetIdentityConfiguration() const { return m_identityConfiguration; }
+  template <typename IdentityConfigurationT = AccountIdentityConfiguration>
+  void SetIdentityConfiguration(IdentityConfigurationT&& value) {
+    m_identityConfigurationHasBeenSet = true;
+    m_identityConfiguration = std::forward<IdentityConfigurationT>(value);
+  }
+  template <typename IdentityConfigurationT = AccountIdentityConfiguration>
+  DescribeAccountAttributesResult& WithIdentityConfiguration(IdentityConfigurationT&& value) {
+    SetIdentityConfiguration(std::forward<IdentityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const ResponseMetadata& GetResponseMetadata() const { return m_responseMetadata; }
   template <typename ResponseMetadataT = ResponseMetadata>
@@ -71,9 +91,12 @@ class DescribeAccountAttributesResult {
  private:
   Aws::Vector<AccountAttribute> m_accountAttributes;
 
+  AccountIdentityConfiguration m_identityConfiguration;
+
   ResponseMetadata m_responseMetadata;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_accountAttributesHasBeenSet = false;
+  bool m_identityConfigurationHasBeenSet = false;
   bool m_responseMetadataHasBeenSet = false;
 };
 

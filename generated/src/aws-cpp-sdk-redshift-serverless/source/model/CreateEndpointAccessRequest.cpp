@@ -19,16 +19,16 @@ Aws::String CreateEndpointAccessRequest::SerializePayload() const {
     payload.WithString("endpointName", m_endpointName);
   }
 
-  if (m_ownerAccountHasBeenSet) {
-    payload.WithString("ownerAccount", m_ownerAccount);
-  }
-
   if (m_subnetIdsHasBeenSet) {
     Aws::Utils::Array<JsonValue> subnetIdsJsonList(m_subnetIds.size());
     for (unsigned subnetIdsIndex = 0; subnetIdsIndex < subnetIdsJsonList.GetLength(); ++subnetIdsIndex) {
       subnetIdsJsonList[subnetIdsIndex].AsString(m_subnetIds[subnetIdsIndex]);
     }
     payload.WithArray("subnetIds", std::move(subnetIdsJsonList));
+  }
+
+  if (m_workgroupNameHasBeenSet) {
+    payload.WithString("workgroupName", m_workgroupName);
   }
 
   if (m_vpcSecurityGroupIdsHasBeenSet) {
@@ -40,8 +40,8 @@ Aws::String CreateEndpointAccessRequest::SerializePayload() const {
     payload.WithArray("vpcSecurityGroupIds", std::move(vpcSecurityGroupIdsJsonList));
   }
 
-  if (m_workgroupNameHasBeenSet) {
-    payload.WithString("workgroupName", m_workgroupName);
+  if (m_ownerAccountHasBeenSet) {
+    payload.WithString("ownerAccount", m_ownerAccount);
   }
 
   return payload.View().WriteReadable();

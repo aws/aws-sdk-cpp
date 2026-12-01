@@ -89,6 +89,10 @@ DataLakeSettings& DataLakeSettings::operator=(JsonView jsonValue) {
     }
     m_authorizedSessionTagValueListHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("IdpSettings")) {
+    m_idpSettings = jsonValue.GetObject("IdpSettings");
+    m_idpSettingsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -175,6 +179,10 @@ JsonValue DataLakeSettings::Jsonize() const {
           m_authorizedSessionTagValueList[authorizedSessionTagValueListIndex]);
     }
     payload.WithArray("AuthorizedSessionTagValueList", std::move(authorizedSessionTagValueListJsonList));
+  }
+
+  if (m_idpSettingsHasBeenSet) {
+    payload.WithObject("IdpSettings", m_idpSettings.Jsonize());
   }
 
   return payload;

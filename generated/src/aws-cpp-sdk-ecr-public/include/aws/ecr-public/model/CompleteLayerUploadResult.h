@@ -7,6 +7,7 @@
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
+#include <aws/ecr-public/model/RepositoryType.h>
 
 #include <utility>
 
@@ -57,6 +58,21 @@ class CompleteLayerUploadResult {
   template <typename RepositoryNameT = Aws::String>
   CompleteLayerUploadResult& WithRepositoryName(RepositoryNameT&& value) {
     SetRepositoryName(std::forward<RepositoryNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The type of the repository.</p>
+   */
+  inline RepositoryType GetRepositoryType() const { return m_repositoryType; }
+  inline void SetRepositoryType(RepositoryType value) {
+    m_repositoryTypeHasBeenSet = true;
+    m_repositoryType = value;
+  }
+  inline CompleteLayerUploadResult& WithRepositoryType(RepositoryType value) {
+    SetRepositoryType(value);
     return *this;
   }
   ///@}
@@ -116,6 +132,8 @@ class CompleteLayerUploadResult {
 
   Aws::String m_repositoryName;
 
+  RepositoryType m_repositoryType{RepositoryType::NOT_SET};
+
   Aws::String m_uploadId;
 
   Aws::String m_layerDigest;
@@ -124,6 +142,7 @@ class CompleteLayerUploadResult {
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_registryIdHasBeenSet = false;
   bool m_repositoryNameHasBeenSet = false;
+  bool m_repositoryTypeHasBeenSet = false;
   bool m_uploadIdHasBeenSet = false;
   bool m_layerDigestHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;

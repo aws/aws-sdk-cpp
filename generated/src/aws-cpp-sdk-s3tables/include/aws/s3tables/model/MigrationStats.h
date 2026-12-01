@@ -18,9 +18,9 @@ namespace Model {
 
 /**
  * <p>The number of source objects that migrated, failed or are pending. For a
- * sync, the counts cover every object of the table after the sync, including
- * objects that earlier migrations migrated. The counts are set when planning
- * finishes and updated when the migration ends.</p><p><h3>See Also:</h3>   <a
+ * sync, the counts can include objects that earlier migrations migrated. The
+ * counts are set when planning finishes and updated when the migration
+ * ends.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/MigrationStats">AWS
  * API Reference</a></p>
  */

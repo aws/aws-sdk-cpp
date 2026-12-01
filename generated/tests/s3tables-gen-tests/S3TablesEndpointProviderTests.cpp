@@ -74,12 +74,33 @@ protected:
 };
 
 Aws::UniquePtrSafeDeleted<Aws::Vector<S3TablesEndpointProviderEndpointTestCase>> S3TablesEndpointProviderTests::TEST_CASES;
-const size_t S3TablesEndpointProviderTests::TEST_CASES_SZ = 21;
+const size_t S3TablesEndpointProviderTests::TEST_CASES_SZ = 45;
 
 Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTests::getTestCase() {
 
   Aws::Vector<S3TablesEndpointProviderEndpointTestCase> test_cases = {
   /*TEST CASE 0*/
+  {"For custom endpoint with region not set and fips disabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Endpoint", "https://example.com")}, // params
+    {}, // tags
+    {{/*epUrl*/"https://example.com",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 1*/
+  {"For custom endpoint with fips enabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Endpoint", "https://example.com")}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"Invalid Configuration: FIPS and custom endpoint are not supported"} // expect
+  },
+  /*TEST CASE 2*/
+  {"For custom endpoint with fips disabled and dualstack enabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Endpoint", "https://example.com"), EpParam("UseDualStack", true)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"Invalid Configuration: Dualstack and custom endpoint are not supported"} // expect
+  },
+  /*TEST CASE 3*/
   {"For region us-east-1 with FIPS enabled and DualStack enabled", // documentation
     {EpParam("UseFIPS", true), EpParam("Region", "us-east-1"), EpParam("UseDualStack", true)}, // params
     {}, // tags
@@ -88,7 +109,7 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 1*/
+  /*TEST CASE 4*/
   {"For region us-east-1 with FIPS enabled and DualStack disabled", // documentation
     {EpParam("UseFIPS", true), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
@@ -97,7 +118,7 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 2*/
+  /*TEST CASE 5*/
   {"For region us-east-1 with FIPS disabled and DualStack enabled", // documentation
     {EpParam("UseFIPS", false), EpParam("Region", "us-east-1"), EpParam("UseDualStack", true)}, // params
     {}, // tags
@@ -106,7 +127,7 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 3*/
+  /*TEST CASE 6*/
   {"For region us-east-1 with FIPS disabled and DualStack disabled", // documentation
     {EpParam("UseFIPS", false), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
@@ -115,79 +136,61 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 4*/
-  {"For region cn-north-1 with FIPS enabled and DualStack enabled", // documentation
-    {EpParam("UseFIPS", true), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", true)}, // params
-    {}, // tags
-    {{/*epUrl*/"https://s3tables-fips.cn-north-1.api.amazonwebservices.com.cn",
-       {/*authScheme*/}, 
-       {/*properties*/},
-       {/*headers*/}}, {/*No error*/}} // expect
-  },
-  /*TEST CASE 5*/
-  {"For region cn-north-1 with FIPS enabled and DualStack disabled", // documentation
-    {EpParam("UseFIPS", true), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", false)}, // params
-    {}, // tags
-    {{/*epUrl*/"https://s3tables-fips.cn-north-1.amazonaws.com.cn",
-       {/*authScheme*/}, 
-       {/*properties*/},
-       {/*headers*/}}, {/*No error*/}} // expect
-  },
-  /*TEST CASE 6*/
-  {"For region cn-north-1 with FIPS disabled and DualStack enabled", // documentation
-    {EpParam("UseFIPS", false), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", true)}, // params
-    {}, // tags
-    {{/*epUrl*/"https://s3tables.cn-north-1.api.amazonwebservices.com.cn",
-       {/*authScheme*/}, 
-       {/*properties*/},
-       {/*headers*/}}, {/*No error*/}} // expect
-  },
   /*TEST CASE 7*/
-  {"For region cn-north-1 with FIPS disabled and DualStack disabled", // documentation
-    {EpParam("UseFIPS", false), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", false)}, // params
+  {"For region cn-northwest-1 with FIPS enabled and DualStack enabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Region", "cn-northwest-1"), EpParam("UseDualStack", true)}, // params
     {}, // tags
-    {{/*epUrl*/"https://s3tables.cn-north-1.amazonaws.com.cn",
+    {{/*epUrl*/"https://s3tables-fips.cn-northwest-1.api.amazonwebservices.com.cn",
        {/*authScheme*/}, 
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 8*/
-  {"For region us-gov-east-1 with FIPS enabled and DualStack enabled", // documentation
-    {EpParam("UseFIPS", true), EpParam("Region", "us-gov-east-1"), EpParam("UseDualStack", true)}, // params
+  {"For region cn-northwest-1 with FIPS enabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Region", "cn-northwest-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*epUrl*/"https://s3tables-fips.us-gov-east-1.api.aws",
+    {{/*epUrl*/"https://s3tables-fips.cn-northwest-1.amazonaws.com.cn",
        {/*authScheme*/}, 
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 9*/
-  {"For region us-gov-east-1 with FIPS enabled and DualStack disabled", // documentation
-    {EpParam("UseFIPS", true), EpParam("Region", "us-gov-east-1"), EpParam("UseDualStack", false)}, // params
+  {"For region cn-northwest-1 with FIPS disabled and DualStack enabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "cn-northwest-1"), EpParam("UseDualStack", true)}, // params
     {}, // tags
-    {{/*epUrl*/"https://s3tables-fips.us-gov-east-1.amazonaws.com",
+    {{/*epUrl*/"https://s3tables.cn-northwest-1.api.amazonwebservices.com.cn",
        {/*authScheme*/}, 
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 10*/
-  {"For region us-gov-east-1 with FIPS disabled and DualStack enabled", // documentation
-    {EpParam("UseFIPS", false), EpParam("Region", "us-gov-east-1"), EpParam("UseDualStack", true)}, // params
+  {"For region cn-northwest-1 with FIPS disabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "cn-northwest-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*epUrl*/"https://s3tables.us-gov-east-1.api.aws",
+    {{/*epUrl*/"https://s3tables.cn-northwest-1.amazonaws.com.cn",
        {/*authScheme*/}, 
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 11*/
-  {"For region us-gov-east-1 with FIPS disabled and DualStack disabled", // documentation
-    {EpParam("UseFIPS", false), EpParam("Region", "us-gov-east-1"), EpParam("UseDualStack", false)}, // params
+  {"For region eusc-de-east-1 with FIPS enabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Region", "eusc-de-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*epUrl*/"https://s3tables.us-gov-east-1.amazonaws.com",
+    {{/*epUrl*/"https://s3tables-fips.eusc-de-east-1.amazonaws.eu",
        {/*authScheme*/}, 
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 12*/
+  {"For region eusc-de-east-1 with FIPS disabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "eusc-de-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables.eusc-de-east-1.amazonaws.eu",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 13*/
   {"For region us-iso-east-1 with FIPS enabled and DualStack disabled", // documentation
     {EpParam("UseFIPS", true), EpParam("Region", "us-iso-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
@@ -196,7 +199,7 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 13*/
+  /*TEST CASE 14*/
   {"For region us-iso-east-1 with FIPS disabled and DualStack disabled", // documentation
     {EpParam("UseFIPS", false), EpParam("Region", "us-iso-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
@@ -205,7 +208,7 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 14*/
+  /*TEST CASE 15*/
   {"For region us-isob-east-1 with FIPS enabled and DualStack disabled", // documentation
     {EpParam("UseFIPS", true), EpParam("Region", "us-isob-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
@@ -214,7 +217,7 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 15*/
+  /*TEST CASE 16*/
   {"For region us-isob-east-1 with FIPS disabled and DualStack disabled", // documentation
     {EpParam("UseFIPS", false), EpParam("Region", "us-isob-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
@@ -223,41 +226,245 @@ Aws::Vector<S3TablesEndpointProviderEndpointTestCase> S3TablesEndpointProviderTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 16*/
-  {"For custom endpoint with region set and fips disabled and dualstack disabled", // documentation
-    {EpParam("UseFIPS", false), EpParam("Endpoint", "https://example.com"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
-    {}, // tags
-    {{/*epUrl*/"https://example.com",
-       {/*authScheme*/}, 
-       {/*properties*/},
-       {/*headers*/}}, {/*No error*/}} // expect
-  },
   /*TEST CASE 17*/
-  {"For custom endpoint with region not set and fips disabled and dualstack disabled", // documentation
-    {EpParam("UseFIPS", false), EpParam("Endpoint", "https://example.com"), EpParam("UseDualStack", false)}, // params
+  {"For region eu-isoe-west-1 with FIPS enabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Region", "eu-isoe-west-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*epUrl*/"https://example.com",
+    {{/*epUrl*/"https://s3tables-fips.eu-isoe-west-1.cloud.adc-e.uk",
        {/*authScheme*/}, 
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 18*/
-  {"For custom endpoint with fips enabled and dualstack disabled", // documentation
-    {EpParam("UseFIPS", true), EpParam("Endpoint", "https://example.com"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+  {"For region eu-isoe-west-1 with FIPS disabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "eu-isoe-west-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*No endpoint expected*/}, /*error*/"Invalid Configuration: FIPS and custom endpoint are not supported"} // expect
+    {{/*epUrl*/"https://s3tables.eu-isoe-west-1.cloud.adc-e.uk",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 19*/
-  {"For custom endpoint with fips disabled and dualstack enabled", // documentation
-    {EpParam("UseFIPS", false), EpParam("Endpoint", "https://example.com"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", true)}, // params
+  {"For region us-isof-south-1 with FIPS enabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Region", "us-isof-south-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*No endpoint expected*/}, /*error*/"Invalid Configuration: Dualstack and custom endpoint are not supported"} // expect
+    {{/*epUrl*/"https://s3tables-fips.us-isof-south-1.csp.hci.ic.gov",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 20*/
+  {"For region us-isof-south-1 with FIPS disabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "us-isof-south-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables.us-isof-south-1.csp.hci.ic.gov",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 21*/
+  {"For region us-gov-west-1 with FIPS enabled and DualStack enabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", true)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables-fips.us-gov-west-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 22*/
+  {"For region us-gov-west-1 with FIPS enabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", true), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables-fips.us-gov-west-1.amazonaws.com",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 23*/
+  {"For region us-gov-west-1 with FIPS disabled and DualStack enabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", true)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables.us-gov-west-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 24*/
+  {"For region us-gov-west-1 with FIPS disabled and DualStack disabled", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables.us-gov-west-1.amazonaws.com",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 25*/
   {"Missing region", // documentation
     {}, // params
     {}, // tags
     {{/*No endpoint expected*/}, /*error*/"Invalid Configuration: Missing Region"} // expect
+  },
+  /*TEST CASE 26*/
+  {"A data-plane operation in us-east-1 takes the account label from the addressed ARN", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket/table/example-table"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 27*/
+  {"The data-plane namespace is dual-stack only, so UseDualStack=true resolves identically", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket/table/example-table"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-east-1"), EpParam("UseDualStack", true)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 28*/
+  {"PutRows data-plane operation in the aws-cn partition", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws-cn:s3tables:cn-north-1:111122223333:bucket/example-bucket/table/example-table"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "cn-north-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data.cn-north-1.api.amazonwebservices.com.cn",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 29*/
+  {"PutRows data-plane operation in the aws-us-gov partition (non-FIPS)", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws-us-gov:s3tables:us-gov-west-1:111122223333:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data.us-gov-west-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 30*/
+  {"PutRows data-plane operation with FIPS resolves to the -fips host (aws-us-gov)", // documentation
+    {EpParam("UseFIPS", true), EpParam("TableResourceArn", "arn:aws-us-gov:s3tables:us-gov-west-1:111122223333:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data-fips.us-gov-west-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 31*/
+  {"PutRows data-plane operation with FIPS resolves to the -fips host (commercial aws)", // documentation
+    {EpParam("UseFIPS", true), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket/table/example-table"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data-fips.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 32*/
+  {"With no ARN in the request there is no account label, so resolution fails", // documentation
+    {EpParam("UseFIPS", false), EpParam("IsPutRowsEndpoint", true), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"} // expect
+  },
+  /*TEST CASE 33*/
+  {"An ARN with no account fails rather than dropping the label", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1::bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true), EpParam("Region", "us-east-1"),
+     EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"} // expect
+  },
+  /*TEST CASE 34*/
+  {"An ARN from another service is not a source of account labels", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3:us-east-1:111122223333:accesspoint/example"), EpParam("IsPutRowsEndpoint", true), EpParam("Region", "us-east-1"),
+     EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"} // expect
+  },
+  /*TEST CASE 35*/
+  {"An unparseable ARN fails rather than dropping the label", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "example-bucket"), EpParam("IsPutRowsEndpoint", true), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"} // expect
+  },
+  /*TEST CASE 36*/
+  {"An ARN account that is not a single host label is rejected", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1:1111.2222:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"} // expect
+  },
+  /*TEST CASE 37*/
+  {"A cross-region ARN is rejected at resolution rather than by the service", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-west-2:111122223333:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The addressed ARN is in region us-west-2 but the client is configured for us-east-1"} // expect
+  },
+  /*TEST CASE 38*/
+  {"A cross-partition ARN names the partition mismatch, not the region", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws-cn:s3tables:cn-north-1:111122223333:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The addressed ARN is in partition aws-cn but the client resolves to aws"} // expect
+  },
+  /*TEST CASE 39*/
+  {"An endpoint override wins for a data-plane operation, which is how alpha and gamma are targeted", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Endpoint", "https://s3tables-alpha.us-east-1.amazonaws.com"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables-alpha.us-east-1.amazonaws.com",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 40*/
+  {"A gamma override keeps the account label, which its zone serves by wildcard", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Endpoint", "https://putrows.s3tables-data-gamma.us-east-1.api.aws"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data-gamma.us-east-1.api.aws",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 41*/
+  {"A path on the override is preserved after the account label", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true),
+     EpParam("Endpoint", "https://putrows.s3tables-data-gamma.us-east-1.api.aws/base"), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://111122223333.putrows.s3tables-data-gamma.us-east-1.api.aws/base",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 42*/
+  {"An override with no usable account fails rather than dropping the label", // documentation
+    {EpParam("UseFIPS", false), EpParam("TableResourceArn", "arn:aws:s3tables:us-east-1::bucket/example-bucket"), EpParam("IsPutRowsEndpoint", true), EpParam("Endpoint", "https://putrows.s3tables-data-gamma.us-east-1.api.aws"),
+     EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"} // expect
+  },
+  /*TEST CASE 43*/
+  {"IsPutRowsEndpoint explicitly false stays on the control plane", // documentation
+    {EpParam("UseFIPS", false), EpParam("IsPutRowsEndpoint", false), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables.us-east-1.amazonaws.com",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 44*/
+  {"An un-annotated operation leaves IsPutRowsEndpoint unset and stays on the control plane", // documentation
+    {EpParam("UseFIPS", false), EpParam("Region", "us-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://s3tables.us-east-1.amazonaws.com",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
   }
   };
   return test_cases;

@@ -31,23 +31,6 @@ class RestoreFromRecoveryPointResult {
 
   ///@{
   /**
-   * <p>The namespace that data was restored into.</p>
-   */
-  inline const Namespace& GetNamespace() const { return m_namespace; }
-  template <typename NamespaceT = Namespace>
-  void SetNamespace(NamespaceT&& value) {
-    m_namespaceHasBeenSet = true;
-    m_namespace = std::forward<NamespaceT>(value);
-  }
-  template <typename NamespaceT = Namespace>
-  RestoreFromRecoveryPointResult& WithNamespace(NamespaceT&& value) {
-    SetNamespace(std::forward<NamespaceT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The unique identifier of the recovery point used for the restore.</p>
    */
   inline const Aws::String& GetRecoveryPointId() const { return m_recoveryPointId; }
@@ -59,6 +42,23 @@ class RestoreFromRecoveryPointResult {
   template <typename RecoveryPointIdT = Aws::String>
   RestoreFromRecoveryPointResult& WithRecoveryPointId(RecoveryPointIdT&& value) {
     SetRecoveryPointId(std::forward<RecoveryPointIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The namespace that data was restored into.</p>
+   */
+  inline const Namespace& GetNamespace() const { return m_namespace; }
+  template <typename NamespaceT = Namespace>
+  void SetNamespace(NamespaceT&& value) {
+    m_namespaceHasBeenSet = true;
+    m_namespace = std::forward<NamespaceT>(value);
+  }
+  template <typename NamespaceT = Namespace>
+  RestoreFromRecoveryPointResult& WithNamespace(NamespaceT&& value) {
+    SetNamespace(std::forward<NamespaceT>(value));
     return *this;
   }
   ///@}
@@ -80,14 +80,14 @@ class RestoreFromRecoveryPointResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Namespace m_namespace;
-
   Aws::String m_recoveryPointId;
+
+  Namespace m_namespace;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_namespaceHasBeenSet = false;
   bool m_recoveryPointIdHasBeenSet = false;
+  bool m_namespaceHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

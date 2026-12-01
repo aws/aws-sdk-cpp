@@ -15,20 +15,20 @@ using namespace Aws::Utils;
 Aws::String ListCustomDomainAssociationsRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_customDomainCertificateArnHasBeenSet) {
-    payload.WithString("customDomainCertificateArn", m_customDomainCertificateArn);
-  }
-
-  if (m_customDomainNameHasBeenSet) {
-    payload.WithString("customDomainName", m_customDomainName);
+  if (m_nextTokenHasBeenSet) {
+    payload.WithString("nextToken", m_nextToken);
   }
 
   if (m_maxResultsHasBeenSet) {
     payload.WithInteger("maxResults", m_maxResults);
   }
 
-  if (m_nextTokenHasBeenSet) {
-    payload.WithString("nextToken", m_nextToken);
+  if (m_customDomainNameHasBeenSet) {
+    payload.WithString("customDomainName", m_customDomainName);
+  }
+
+  if (m_customDomainCertificateArnHasBeenSet) {
+    payload.WithString("customDomainCertificateArn", m_customDomainCertificateArn);
   }
 
   return payload.View().WriteReadable();

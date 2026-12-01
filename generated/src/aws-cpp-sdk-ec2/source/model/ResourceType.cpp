@@ -28,6 +28,7 @@ static const int elastic_ip_HASH = HashingUtils::HashString("elastic-ip");
 static const int elastic_gpu_HASH = HashingUtils::HashString("elastic-gpu");
 static const int export_image_task_HASH = HashingUtils::HashString("export-image-task");
 static const int export_instance_task_HASH = HashingUtils::HashString("export-instance-task");
+static const int fca_policy_HASH = HashingUtils::HashString("fca-policy");
 static const int fleet_HASH = HashingUtils::HashString("fleet");
 static const int fpga_image_HASH = HashingUtils::HashString("fpga-image");
 static const int host_reservation_HASH = HashingUtils::HashString("host-reservation");
@@ -128,7 +129,14 @@ static const int ipam_pool_allocation_HASH = HashingUtils::HashString("ipam-pool
 static const int capacity_reservation_cancellation_quote_HASH = HashingUtils::HashString("capacity-reservation-cancellation-quote");
 static const int application_status_check_HASH = HashingUtils::HashString("application-status-check");
 static const int capacity_reservation_modification_quote_HASH = HashingUtils::HashString("capacity-reservation-modification-quote");
+static const int secondary_network_acl_HASH = HashingUtils::HashString("secondary-network-acl");
+static const int secondary_network_acl_association_HASH = HashingUtils::HashString("secondary-network-acl-association");
 static const int metric_category_HASH = HashingUtils::HashString("metric-category");
+static const int virtual_edge_network_gateway_HASH = HashingUtils::HashString("virtual-edge-network-gateway");
+static const int virtual_edge_network_gateway_route_table_HASH = HashingUtils::HashString("virtual-edge-network-gateway-route-table");
+static const int virtual_edge_network_gateway_route_table_association_HASH =
+    HashingUtils::HashString("virtual-edge-network-gateway-route-table-association");
+static const int virtual_edge_network_route_server_peer_HASH = HashingUtils::HashString("virtual-edge-network-route-server-peer");
 
 ResourceType GetResourceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -158,6 +166,8 @@ ResourceType GetResourceTypeForName(const Aws::String& name) {
     return ResourceType::export_image_task;
   } else if (hashCode == export_instance_task_HASH) {
     return ResourceType::export_instance_task;
+  } else if (hashCode == fca_policy_HASH) {
+    return ResourceType::fca_policy;
   } else if (hashCode == fleet_HASH) {
     return ResourceType::fleet;
   } else if (hashCode == fpga_image_HASH) {
@@ -356,8 +366,20 @@ ResourceType GetResourceTypeForName(const Aws::String& name) {
     return ResourceType::application_status_check;
   } else if (hashCode == capacity_reservation_modification_quote_HASH) {
     return ResourceType::capacity_reservation_modification_quote;
+  } else if (hashCode == secondary_network_acl_HASH) {
+    return ResourceType::secondary_network_acl;
+  } else if (hashCode == secondary_network_acl_association_HASH) {
+    return ResourceType::secondary_network_acl_association;
   } else if (hashCode == metric_category_HASH) {
     return ResourceType::metric_category;
+  } else if (hashCode == virtual_edge_network_gateway_HASH) {
+    return ResourceType::virtual_edge_network_gateway;
+  } else if (hashCode == virtual_edge_network_gateway_route_table_HASH) {
+    return ResourceType::virtual_edge_network_gateway_route_table;
+  } else if (hashCode == virtual_edge_network_gateway_route_table_association_HASH) {
+    return ResourceType::virtual_edge_network_gateway_route_table_association;
+  } else if (hashCode == virtual_edge_network_route_server_peer_HASH) {
+    return ResourceType::virtual_edge_network_route_server_peer;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -398,6 +420,8 @@ Aws::String GetNameForResourceType(ResourceType enumValue) {
       return "export-image-task";
     case ResourceType::export_instance_task:
       return "export-instance-task";
+    case ResourceType::fca_policy:
+      return "fca-policy";
     case ResourceType::fleet:
       return "fleet";
     case ResourceType::fpga_image:
@@ -596,8 +620,20 @@ Aws::String GetNameForResourceType(ResourceType enumValue) {
       return "application-status-check";
     case ResourceType::capacity_reservation_modification_quote:
       return "capacity-reservation-modification-quote";
+    case ResourceType::secondary_network_acl:
+      return "secondary-network-acl";
+    case ResourceType::secondary_network_acl_association:
+      return "secondary-network-acl-association";
     case ResourceType::metric_category:
       return "metric-category";
+    case ResourceType::virtual_edge_network_gateway:
+      return "virtual-edge-network-gateway";
+    case ResourceType::virtual_edge_network_gateway_route_table:
+      return "virtual-edge-network-gateway-route-table";
+    case ResourceType::virtual_edge_network_gateway_route_table_association:
+      return "virtual-edge-network-gateway-route-table-association";
+    case ResourceType::virtual_edge_network_route_server_peer:
+      return "virtual-edge-network-route-server-peer";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

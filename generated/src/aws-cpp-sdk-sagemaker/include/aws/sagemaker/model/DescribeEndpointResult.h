@@ -10,6 +10,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/AsyncInferenceConfig.h>
+#include <aws/sagemaker/model/CrossRegionTrafficConfig.h>
 #include <aws/sagemaker/model/DataCaptureConfigSummary.h>
 #include <aws/sagemaker/model/DeploymentConfig.h>
 #include <aws/sagemaker/model/EndpointStatus.h>
@@ -17,6 +18,7 @@
 #include <aws/sagemaker/model/MetricsConfig.h>
 #include <aws/sagemaker/model/PendingDeploymentSummary.h>
 #include <aws/sagemaker/model/ProductionVariantSummary.h>
+#include <aws/sagemaker/model/TracingConfig.h>
 
 #include <utility>
 
@@ -348,6 +350,41 @@ class DescribeEndpointResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The tracing configuration of the endpoint, if its endpoint configuration sets
+   * one.</p>
+   */
+  inline const TracingConfig& GetTracingConfig() const { return m_tracingConfig; }
+  template <typename TracingConfigT = TracingConfig>
+  void SetTracingConfig(TracingConfigT&& value) {
+    m_tracingConfigHasBeenSet = true;
+    m_tracingConfig = std::forward<TracingConfigT>(value);
+  }
+  template <typename TracingConfigT = TracingConfig>
+  DescribeEndpointResult& WithTracingConfig(TracingConfigT&& value) {
+    SetTracingConfig(std::forward<TracingConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The cross-Region traffic cap, if the endpoint configuration sets one.</p>
+   */
+  inline const CrossRegionTrafficConfig& GetCrossRegionTrafficConfig() const { return m_crossRegionTrafficConfig; }
+  template <typename CrossRegionTrafficConfigT = CrossRegionTrafficConfig>
+  void SetCrossRegionTrafficConfig(CrossRegionTrafficConfigT&& value) {
+    m_crossRegionTrafficConfigHasBeenSet = true;
+    m_crossRegionTrafficConfig = std::forward<CrossRegionTrafficConfigT>(value);
+  }
+  template <typename CrossRegionTrafficConfigT = CrossRegionTrafficConfig>
+  DescribeEndpointResult& WithCrossRegionTrafficConfig(CrossRegionTrafficConfigT&& value) {
+    SetCrossRegionTrafficConfig(std::forward<CrossRegionTrafficConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -394,6 +431,10 @@ class DescribeEndpointResult {
 
   MetricsConfig m_metricsConfig;
 
+  TracingConfig m_tracingConfig;
+
+  CrossRegionTrafficConfig m_crossRegionTrafficConfig;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_endpointNameHasBeenSet = false;
@@ -411,6 +452,8 @@ class DescribeEndpointResult {
   bool m_explainerConfigHasBeenSet = false;
   bool m_shadowProductionVariantsHasBeenSet = false;
   bool m_metricsConfigHasBeenSet = false;
+  bool m_tracingConfigHasBeenSet = false;
+  bool m_crossRegionTrafficConfigHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

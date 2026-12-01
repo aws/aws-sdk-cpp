@@ -33,24 +33,6 @@ class VpcSecurityGroupMembership {
 
   ///@{
   /**
-   * <p>The status of the VPC security group.</p>
-   */
-  inline const Aws::String& GetStatus() const { return m_status; }
-  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
-  template <typename StatusT = Aws::String>
-  void SetStatus(StatusT&& value) {
-    m_statusHasBeenSet = true;
-    m_status = std::forward<StatusT>(value);
-  }
-  template <typename StatusT = Aws::String>
-  VpcSecurityGroupMembership& WithStatus(StatusT&& value) {
-    SetStatus(std::forward<StatusT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The unique identifier of the VPC security group.</p>
    */
   inline const Aws::String& GetVpcSecurityGroupId() const { return m_vpcSecurityGroupId; }
@@ -66,12 +48,30 @@ class VpcSecurityGroupMembership {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_status;
 
+  ///@{
+  /**
+   * <p>The status of the VPC security group.</p>
+   */
+  inline const Aws::String& GetStatus() const { return m_status; }
+  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
+  template <typename StatusT = Aws::String>
+  void SetStatus(StatusT&& value) {
+    m_statusHasBeenSet = true;
+    m_status = std::forward<StatusT>(value);
+  }
+  template <typename StatusT = Aws::String>
+  VpcSecurityGroupMembership& WithStatus(StatusT&& value) {
+    SetStatus(std::forward<StatusT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_vpcSecurityGroupId;
-  bool m_statusHasBeenSet = false;
+
+  Aws::String m_status;
   bool m_vpcSecurityGroupIdHasBeenSet = false;
+  bool m_statusHasBeenSet = false;
 };
 
 }  // namespace Model

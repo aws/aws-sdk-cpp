@@ -24,14 +24,6 @@ CreateCustomDomainAssociationResult::CreateCustomDomainAssociationResult(const A
 CreateCustomDomainAssociationResult& CreateCustomDomainAssociationResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("customDomainCertificateArn")) {
-    m_customDomainCertificateArn = jsonValue.GetString("customDomainCertificateArn");
-    m_customDomainCertificateArnHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("customDomainCertificateExpiryTime")) {
-    m_customDomainCertificateExpiryTime = jsonValue.GetString("customDomainCertificateExpiryTime");
-    m_customDomainCertificateExpiryTimeHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("customDomainName")) {
     m_customDomainName = jsonValue.GetString("customDomainName");
     m_customDomainNameHasBeenSet = true;
@@ -39,6 +31,14 @@ CreateCustomDomainAssociationResult& CreateCustomDomainAssociationResult::operat
   if (jsonValue.ValueExists("workgroupName")) {
     m_workgroupName = jsonValue.GetString("workgroupName");
     m_workgroupNameHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("customDomainCertificateArn")) {
+    m_customDomainCertificateArn = jsonValue.GetString("customDomainCertificateArn");
+    m_customDomainCertificateArnHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("customDomainCertificateExpiryTime")) {
+    m_customDomainCertificateExpiryTime = jsonValue.GetString("customDomainCertificateExpiryTime");
+    m_customDomainCertificateExpiryTimeHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

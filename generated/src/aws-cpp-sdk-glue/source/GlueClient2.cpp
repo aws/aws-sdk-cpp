@@ -20,6 +20,8 @@
 #include <aws/glue/GlueClient.h>
 #include <aws/glue/GlueEndpointProvider.h>
 #include <aws/glue/GlueErrorMarshaller.h>
+#include <aws/glue/model/ListAssetTypesRequest.h>
+#include <aws/glue/model/ListBlueprintsRequest.h>
 #include <aws/glue/model/ListColumnStatisticsTaskRunsRequest.h>
 #include <aws/glue/model/ListConnectionTypesRequest.h>
 #include <aws/glue/model/ListCrawlersRequest.h>
@@ -54,10 +56,11 @@
 #include <aws/glue/model/ListUsageProfilesRequest.h>
 #include <aws/glue/model/ListWorkflowsRequest.h>
 #include <aws/glue/model/ModifyIntegrationRequest.h>
+#include <aws/glue/model/PostLineageEventRequest.h>
 #include <aws/glue/model/PublishDataQualityResultV2Request.h>
 #include <aws/glue/model/PutAssetRequest.h>
-#include <aws/glue/model/PutAssetTypeRequest.h>
 #include <aws/glue/model/PutAttachmentRequest.h>
+#include <aws/glue/model/PutCatalogDiscoveryRequest.h>
 #include <aws/glue/model/PutDataCatalogEncryptionSettingsRequest.h>
 #include <aws/glue/model/PutDataCatalogExportConfigurationRequest.h>
 #include <aws/glue/model/PutDataQualityProfileAnnotationRequest.h>
@@ -117,9 +120,6 @@
 #include <aws/glue/model/UpdateDatabaseRequest.h>
 #include <aws/glue/model/UpdateDevEndpointRequest.h>
 #include <aws/glue/model/UpdateGlossaryRequest.h>
-#include <aws/glue/model/UpdateGlossaryTermRequest.h>
-#include <aws/glue/model/UpdateGlueIdentityCenterConfigurationRequest.h>
-#include <aws/glue/model/UpdateIntegrationResourcePropertyRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -131,6 +131,16 @@ using namespace Aws::Http;
 using namespace Aws::Utils::Json;
 using namespace smithy::components::tracing;
 using ResolveEndpointOutcome = Aws::Endpoint::ResolveEndpointOutcome;
+
+ListAssetTypesOutcome GlueClient::ListAssetTypes(const ListAssetTypesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAssetTypesOutcome(result.GetResultWithOwnership()) : ListAssetTypesOutcome(std::move(result.GetError()));
+}
+
+ListBlueprintsOutcome GlueClient::ListBlueprints(const ListBlueprintsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListBlueprintsOutcome(result.GetResultWithOwnership()) : ListBlueprintsOutcome(std::move(result.GetError()));
+}
 
 ListColumnStatisticsTaskRunsOutcome GlueClient::ListColumnStatisticsTaskRuns(const ListColumnStatisticsTaskRunsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -331,6 +341,12 @@ ModifyIntegrationOutcome GlueClient::ModifyIntegration(const ModifyIntegrationRe
                             : ModifyIntegrationOutcome(std::move(result.GetError()));
 }
 
+PostLineageEventOutcome GlueClient::PostLineageEvent(const PostLineageEventRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PostLineageEventOutcome(result.GetResultWithOwnership())
+                            : PostLineageEventOutcome(std::move(result.GetError()));
+}
+
 PublishDataQualityResultV2Outcome GlueClient::PublishDataQualityResultV2(const PublishDataQualityResultV2Request& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PublishDataQualityResultV2Outcome(result.GetResultWithOwnership())
@@ -342,14 +358,15 @@ PutAssetOutcome GlueClient::PutAsset(const PutAssetRequest& request) const {
   return result.IsSuccess() ? PutAssetOutcome(result.GetResultWithOwnership()) : PutAssetOutcome(std::move(result.GetError()));
 }
 
-PutAssetTypeOutcome GlueClient::PutAssetType(const PutAssetTypeRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? PutAssetTypeOutcome(result.GetResultWithOwnership()) : PutAssetTypeOutcome(std::move(result.GetError()));
-}
-
 PutAttachmentOutcome GlueClient::PutAttachment(const PutAttachmentRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PutAttachmentOutcome(result.GetResultWithOwnership()) : PutAttachmentOutcome(std::move(result.GetError()));
+}
+
+PutCatalogDiscoveryOutcome GlueClient::PutCatalogDiscovery(const PutCatalogDiscoveryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutCatalogDiscoveryOutcome(result.GetResultWithOwnership())
+                            : PutCatalogDiscoveryOutcome(std::move(result.GetError()));
 }
 
 PutDataCatalogEncryptionSettingsOutcome GlueClient::PutDataCatalogEncryptionSettings(
@@ -700,24 +717,4 @@ UpdateDevEndpointOutcome GlueClient::UpdateDevEndpoint(const UpdateDevEndpointRe
 UpdateGlossaryOutcome GlueClient::UpdateGlossary(const UpdateGlossaryRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateGlossaryOutcome(result.GetResultWithOwnership()) : UpdateGlossaryOutcome(std::move(result.GetError()));
-}
-
-UpdateGlossaryTermOutcome GlueClient::UpdateGlossaryTerm(const UpdateGlossaryTermRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateGlossaryTermOutcome(result.GetResultWithOwnership())
-                            : UpdateGlossaryTermOutcome(std::move(result.GetError()));
-}
-
-UpdateGlueIdentityCenterConfigurationOutcome GlueClient::UpdateGlueIdentityCenterConfiguration(
-    const UpdateGlueIdentityCenterConfigurationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateGlueIdentityCenterConfigurationOutcome(result.GetResultWithOwnership())
-                            : UpdateGlueIdentityCenterConfigurationOutcome(std::move(result.GetError()));
-}
-
-UpdateIntegrationResourcePropertyOutcome GlueClient::UpdateIntegrationResourceProperty(
-    const UpdateIntegrationResourcePropertyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateIntegrationResourcePropertyOutcome(result.GetResultWithOwnership())
-                            : UpdateIntegrationResourcePropertyOutcome(std::move(result.GetError()));
 }

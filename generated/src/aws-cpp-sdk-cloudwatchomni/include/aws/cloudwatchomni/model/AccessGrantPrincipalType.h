@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CloudWatchOmni {
 namespace Model {
-enum class AccessGrantPrincipalType { NOT_SET, IDC_USER, IDC_GROUP, IAM_USER, IAM_ROLE, IAM_ROOT, ACCESS_PROFILE, ALERT, AGENT };
+enum class AccessGrantPrincipalType { NOT_SET, IDC_USER, IDC_GROUP, IAM_USER, IAM_ROLE, IAM_ROOT, ACCESS_PROFILE, ALERT, AGENT, SLO };
 
 namespace AccessGrantPrincipalTypeMapper {
 AWS_CLOUDWATCHOMNI_API AccessGrantPrincipalType GetAccessGrantPrincipalTypeForName(const Aws::String& name);

@@ -1,0 +1,40 @@
+﻿/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#include <aws/amplifygen3/model/S3Configuration.h>
+#include <aws/core/utils/json/JsonSerializer.h>
+
+#include <utility>
+
+using namespace Aws::Utils::Json;
+using namespace Aws::Utils;
+
+namespace Aws {
+namespace AmplifyGen3 {
+namespace Model {
+
+S3Configuration::S3Configuration(JsonView jsonValue) { *this = jsonValue; }
+
+S3Configuration& S3Configuration::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("BucketArn")) {
+    m_bucketArn = jsonValue.GetString("BucketArn");
+    m_bucketArnHasBeenSet = true;
+  }
+  return *this;
+}
+
+JsonValue S3Configuration::Jsonize() const {
+  JsonValue payload;
+
+  if (m_bucketArnHasBeenSet) {
+    payload.WithString("BucketArn", m_bucketArn);
+  }
+
+  return payload;
+}
+
+}  // namespace Model
+}  // namespace AmplifyGen3
+}  // namespace Aws

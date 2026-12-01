@@ -80,7 +80,9 @@ class ListCallerAccessGrantsEntry {
    * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center
    * application associated with your Identity Center instance. If the grant includes
    * an application ARN, the grantee can only access the S3 data through this
-   * application. </p>
+   * application. </p> <p>Grants with an application ARN match only users who sign in
+   * through an IAM Identity Center instance that uses the legacy experience, not the
+   * simplified experience for trusted identity propagation.</p>
    */
   inline const Aws::String& GetApplicationArn() const { return m_applicationArn; }
   inline bool ApplicationArnHasBeenSet() const { return m_applicationArnHasBeenSet; }

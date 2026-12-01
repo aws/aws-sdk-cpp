@@ -20,8 +20,8 @@ namespace DLM {
 namespace Model {
 
 /**
- * <p> <b>[Default policies only]</b> Specifies a destination Region for
- * cross-Region copy actions.</p><p><h3>See Also:</h3>   <a
+ * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies a
+ * destination Region for cross-Region copy actions.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/CrossRegionCopyTarget">AWS
  * API Reference</a></p>
  */

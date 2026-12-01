@@ -8,7 +8,9 @@
 #include <aws/core/utils/memory/stl/AWSStreamFwd.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
 #include <aws/ec2/model/OperatorResponse.h>
+#include <aws/ec2/model/TrimOnAttach.h>
 #include <aws/ec2/model/VolumeModificationState.h>
 #include <aws/ec2/model/VolumeType.h>
 
@@ -319,6 +321,84 @@ class VolumeModification {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume before the
+   * modification.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetOriginalMultiAvailabilityZoneConfiguration() const {
+    return m_originalMultiAvailabilityZoneConfiguration;
+  }
+  inline bool OriginalMultiAvailabilityZoneConfigurationHasBeenSet() const {
+    return m_originalMultiAvailabilityZoneConfigurationHasBeenSet;
+  }
+  template <typename OriginalMultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetOriginalMultiAvailabilityZoneConfiguration(OriginalMultiAvailabilityZoneConfigurationT&& value) {
+    m_originalMultiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_originalMultiAvailabilityZoneConfiguration = std::forward<OriginalMultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename OriginalMultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  VolumeModification& WithOriginalMultiAvailabilityZoneConfiguration(OriginalMultiAvailabilityZoneConfigurationT&& value) {
+    SetOriginalMultiAvailabilityZoneConfiguration(std::forward<OriginalMultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration that the volume is being modified
+   * to.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetTargetMultiAvailabilityZoneConfiguration() const {
+    return m_targetMultiAvailabilityZoneConfiguration;
+  }
+  inline bool TargetMultiAvailabilityZoneConfigurationHasBeenSet() const { return m_targetMultiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename TargetMultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetTargetMultiAvailabilityZoneConfiguration(TargetMultiAvailabilityZoneConfigurationT&& value) {
+    m_targetMultiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_targetMultiAvailabilityZoneConfiguration = std::forward<TargetMultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename TargetMultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  VolumeModification& WithTargetMultiAvailabilityZoneConfiguration(TargetMultiAvailabilityZoneConfigurationT&& value) {
+    SetTargetMultiAvailabilityZoneConfiguration(std::forward<TargetMultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The <code>TrimOnAttach</code> setting that the volume is being modified
+   * to.</p>
+   */
+  inline TrimOnAttach GetTargetTrimOnAttach() const { return m_targetTrimOnAttach; }
+  inline bool TargetTrimOnAttachHasBeenSet() const { return m_targetTrimOnAttachHasBeenSet; }
+  inline void SetTargetTrimOnAttach(TrimOnAttach value) {
+    m_targetTrimOnAttachHasBeenSet = true;
+    m_targetTrimOnAttach = value;
+  }
+  inline VolumeModification& WithTargetTrimOnAttach(TrimOnAttach value) {
+    SetTargetTrimOnAttach(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The <code>TrimOnAttach</code> setting of the volume before the
+   * modification.</p>
+   */
+  inline TrimOnAttach GetOriginalTrimOnAttach() const { return m_originalTrimOnAttach; }
+  inline bool OriginalTrimOnAttachHasBeenSet() const { return m_originalTrimOnAttachHasBeenSet; }
+  inline void SetOriginalTrimOnAttach(TrimOnAttach value) {
+    m_originalTrimOnAttachHasBeenSet = true;
+    m_originalTrimOnAttach = value;
+  }
+  inline VolumeModification& WithOriginalTrimOnAttach(TrimOnAttach value) {
+    SetOriginalTrimOnAttach(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_volumeId;
 
@@ -353,6 +433,14 @@ class VolumeModification {
   Aws::Utils::DateTime m_endTime{};
 
   OperatorResponse m_operator;
+
+  MultiAvailabilityZoneVolumeConfiguration m_originalMultiAvailabilityZoneConfiguration;
+
+  MultiAvailabilityZoneVolumeConfiguration m_targetMultiAvailabilityZoneConfiguration;
+
+  TrimOnAttach m_targetTrimOnAttach{TrimOnAttach::NOT_SET};
+
+  TrimOnAttach m_originalTrimOnAttach{TrimOnAttach::NOT_SET};
   bool m_volumeIdHasBeenSet = false;
   bool m_modificationStateHasBeenSet = false;
   bool m_statusMessageHasBeenSet = false;
@@ -370,6 +458,10 @@ class VolumeModification {
   bool m_startTimeHasBeenSet = false;
   bool m_endTimeHasBeenSet = false;
   bool m_operatorHasBeenSet = false;
+  bool m_originalMultiAvailabilityZoneConfigurationHasBeenSet = false;
+  bool m_targetMultiAvailabilityZoneConfigurationHasBeenSet = false;
+  bool m_targetTrimOnAttachHasBeenSet = false;
+  bool m_originalTrimOnAttachHasBeenSet = false;
 };
 
 }  // namespace Model

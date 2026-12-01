@@ -30,6 +30,10 @@ FederatedCatalog& FederatedCatalog::operator=(JsonView jsonValue) {
     m_connectionType = jsonValue.GetString("ConnectionType");
     m_connectionTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("SyncConfiguration")) {
+    m_syncConfiguration = jsonValue.GetObject("SyncConfiguration");
+    m_syncConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue FederatedCatalog::Jsonize() const {
 
   if (m_connectionTypeHasBeenSet) {
     payload.WithString("ConnectionType", m_connectionType);
+  }
+
+  if (m_syncConfigurationHasBeenSet) {
+    payload.WithObject("SyncConfiguration", m_syncConfiguration.Jsonize());
   }
 
   return payload;

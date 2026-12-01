@@ -122,8 +122,7 @@ class MountTargetDescription {
 
   ///@{
   /**
-   * <p>Address at which the file system can be mounted by using the mount
-   * target.</p>
+   * <p>The IPv4 address for the mount target.</p>
    */
   inline const Aws::String& GetIpAddress() const { return m_ipAddress; }
   inline bool IpAddressHasBeenSet() const { return m_ipAddressHasBeenSet; }
@@ -239,6 +238,26 @@ class MountTargetDescription {
   ///@}
 
   ///@{
+  /**
+   * <p>Message that provides details about the current lifecycle state of the mount
+   * target, such as the reason a mount target is in the <code>error</code> state.
+   * This field is returned only when a message is available.</p>
+   */
+  inline const Aws::String& GetStatusMessage() const { return m_statusMessage; }
+  inline bool StatusMessageHasBeenSet() const { return m_statusMessageHasBeenSet; }
+  template <typename StatusMessageT = Aws::String>
+  void SetStatusMessage(StatusMessageT&& value) {
+    m_statusMessageHasBeenSet = true;
+    m_statusMessage = std::forward<StatusMessageT>(value);
+  }
+  template <typename StatusMessageT = Aws::String>
+  MountTargetDescription& WithStatusMessage(StatusMessageT&& value) {
+    SetStatusMessage(std::forward<StatusMessageT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   inline bool RequestIdHasBeenSet() const { return m_requestIdHasBeenSet; }
@@ -276,6 +295,8 @@ class MountTargetDescription {
 
   Aws::String m_vpcId;
 
+  Aws::String m_statusMessage;
+
   Aws::String m_requestId;
   bool m_ownerIdHasBeenSet = false;
   bool m_mountTargetIdHasBeenSet = false;
@@ -288,6 +309,7 @@ class MountTargetDescription {
   bool m_availabilityZoneIdHasBeenSet = false;
   bool m_availabilityZoneNameHasBeenSet = false;
   bool m_vpcIdHasBeenSet = false;
+  bool m_statusMessageHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

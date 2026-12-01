@@ -32,6 +32,24 @@ class DeleteNamespaceRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The name of the namespace to delete.</p>
+   */
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
+  }
+  template <typename NamespaceNameT = Aws::String>
+  DeleteNamespaceRequest& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The name of the snapshot to be created before the namespace is deleted.</p>
    */
   inline const Aws::String& GetFinalSnapshotName() const { return m_finalSnapshotName; }
@@ -63,33 +81,15 @@ class DeleteNamespaceRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The name of the namespace to delete.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
-  }
-  template <typename NamespaceNameT = Aws::String>
-  DeleteNamespaceRequest& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
-    return *this;
-  }
-  ///@}
  private:
+  Aws::String m_namespaceName;
+
   Aws::String m_finalSnapshotName;
 
   int m_finalSnapshotRetentionPeriod{0};
-
-  Aws::String m_namespaceName;
+  bool m_namespaceNameHasBeenSet = false;
   bool m_finalSnapshotNameHasBeenSet = false;
   bool m_finalSnapshotRetentionPeriodHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
 };
 
 }  // namespace Model

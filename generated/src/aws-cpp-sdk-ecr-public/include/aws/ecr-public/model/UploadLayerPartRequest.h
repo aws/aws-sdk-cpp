@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ecr-public/ECRPublicRequest.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
+#include <aws/ecr-public/model/RepositoryType.h>
 
 #include <utility>
 
@@ -71,7 +72,26 @@ class UploadLayerPartRequest : public ECRPublicRequest {
 
   ///@{
   /**
-   * <p>The upload ID from a previous <a>InitiateLayerUpload</a> operation to
+   * <p>The type of the repository. If you don't specify a type, Amazon ECR uses
+   * <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free
+   * repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that
+   * holds paid content.</p> </li> </ul>
+   */
+  inline RepositoryType GetRepositoryType() const { return m_repositoryType; }
+  inline bool RepositoryTypeHasBeenSet() const { return m_repositoryTypeHasBeenSet; }
+  inline void SetRepositoryType(RepositoryType value) {
+    m_repositoryTypeHasBeenSet = true;
+    m_repositoryType = value;
+  }
+  inline UploadLayerPartRequest& WithRepositoryType(RepositoryType value) {
+    SetRepositoryType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The upload ID from a previous <code>InitiateLayerUpload</code> operation to
    * associate with the layer part upload.</p>
    */
   inline const Aws::String& GetUploadId() const { return m_uploadId; }
@@ -144,6 +164,8 @@ class UploadLayerPartRequest : public ECRPublicRequest {
 
   Aws::String m_repositoryName;
 
+  RepositoryType m_repositoryType{RepositoryType::NOT_SET};
+
   Aws::String m_uploadId;
 
   long long m_partFirstByte{0};
@@ -153,6 +175,7 @@ class UploadLayerPartRequest : public ECRPublicRequest {
   Aws::Utils::ByteBuffer m_layerPartBlob{};
   bool m_registryIdHasBeenSet = false;
   bool m_repositoryNameHasBeenSet = false;
+  bool m_repositoryTypeHasBeenSet = false;
   bool m_uploadIdHasBeenSet = false;
   bool m_partFirstByteHasBeenSet = false;
   bool m_partLastByteHasBeenSet = false;

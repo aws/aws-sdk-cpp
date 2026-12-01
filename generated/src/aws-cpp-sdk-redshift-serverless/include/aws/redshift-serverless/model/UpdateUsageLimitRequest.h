@@ -33,6 +33,24 @@ class UpdateUsageLimitRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The identifier of the usage limit to update.</p>
+   */
+  inline const Aws::String& GetUsageLimitId() const { return m_usageLimitId; }
+  inline bool UsageLimitIdHasBeenSet() const { return m_usageLimitIdHasBeenSet; }
+  template <typename UsageLimitIdT = Aws::String>
+  void SetUsageLimitId(UsageLimitIdT&& value) {
+    m_usageLimitIdHasBeenSet = true;
+    m_usageLimitId = std::forward<UsageLimitIdT>(value);
+  }
+  template <typename UsageLimitIdT = Aws::String>
+  UpdateUsageLimitRequest& WithUsageLimitId(UsageLimitIdT&& value) {
+    SetUsageLimitId(std::forward<UsageLimitIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The new limit amount. If time-based, this amount is in Redshift Processing
    * Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB)
    * of data transferred between Regions in cross-account sharing. The value must be
@@ -66,33 +84,15 @@ class UpdateUsageLimitRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The identifier of the usage limit to update.</p>
-   */
-  inline const Aws::String& GetUsageLimitId() const { return m_usageLimitId; }
-  inline bool UsageLimitIdHasBeenSet() const { return m_usageLimitIdHasBeenSet; }
-  template <typename UsageLimitIdT = Aws::String>
-  void SetUsageLimitId(UsageLimitIdT&& value) {
-    m_usageLimitIdHasBeenSet = true;
-    m_usageLimitId = std::forward<UsageLimitIdT>(value);
-  }
-  template <typename UsageLimitIdT = Aws::String>
-  UpdateUsageLimitRequest& WithUsageLimitId(UsageLimitIdT&& value) {
-    SetUsageLimitId(std::forward<UsageLimitIdT>(value));
-    return *this;
-  }
-  ///@}
  private:
+  Aws::String m_usageLimitId;
+
   long long m_amount{0};
 
   UsageLimitBreachAction m_breachAction{UsageLimitBreachAction::NOT_SET};
-
-  Aws::String m_usageLimitId;
+  bool m_usageLimitIdHasBeenSet = false;
   bool m_amountHasBeenSet = false;
   bool m_breachActionHasBeenSet = false;
-  bool m_usageLimitIdHasBeenSet = false;
 };
 
 }  // namespace Model

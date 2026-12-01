@@ -106,6 +106,11 @@ VolumeRecycleBinInfo& VolumeRecycleBinInfo::operator=(const XmlNode& xmlNode) {
                    Aws::Utils::DateFormat::ISO_8601);
       m_recycleBinExitTimeHasBeenSet = true;
     }
+    XmlNode multiAvailabilityZoneConfigurationNode = resultNode.FirstChild("multiAvailabilityZoneConfiguration");
+    if (!multiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_multiAvailabilityZoneConfiguration = multiAvailabilityZoneConfigurationNode;
+      m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -179,6 +184,12 @@ void VolumeRecycleBinInfo::OutputToStream(Aws::OStream& oStream, const char* loc
             << ".RecycleBinExitTime=" << StringUtils::URLEncode(m_recycleBinExitTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601).c_str())
             << "&";
   }
+
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::StringStream multiAvailabilityZoneConfigurationLocationAndMemberSs;
+    multiAvailabilityZoneConfigurationLocationAndMemberSs << location << index << locationValue << ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMemberSs.str().c_str());
+  }
 }
 
 void VolumeRecycleBinInfo::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -232,6 +243,11 @@ void VolumeRecycleBinInfo::OutputToStream(Aws::OStream& oStream, const char* loc
     oStream << location
             << ".RecycleBinExitTime=" << StringUtils::URLEncode(m_recycleBinExitTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601).c_str())
             << "&";
+  }
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::String multiAvailabilityZoneConfigurationLocationAndMember(location);
+    multiAvailabilityZoneConfigurationLocationAndMember += ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMember.c_str());
   }
 }
 

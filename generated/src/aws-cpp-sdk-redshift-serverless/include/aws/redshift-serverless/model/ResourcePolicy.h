@@ -34,24 +34,6 @@ class ResourcePolicy {
 
   ///@{
   /**
-   * <p>The resource policy.</p>
-   */
-  inline const Aws::String& GetPolicy() const { return m_policy; }
-  inline bool PolicyHasBeenSet() const { return m_policyHasBeenSet; }
-  template <typename PolicyT = Aws::String>
-  void SetPolicy(PolicyT&& value) {
-    m_policyHasBeenSet = true;
-    m_policy = std::forward<PolicyT>(value);
-  }
-  template <typename PolicyT = Aws::String>
-  ResourcePolicy& WithPolicy(PolicyT&& value) {
-    SetPolicy(std::forward<PolicyT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The Amazon Resource Name (ARN) of the policy.</p>
    */
   inline const Aws::String& GetResourceArn() const { return m_resourceArn; }
@@ -67,12 +49,30 @@ class ResourcePolicy {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_policy;
 
+  ///@{
+  /**
+   * <p>The resource policy.</p>
+   */
+  inline const Aws::String& GetPolicy() const { return m_policy; }
+  inline bool PolicyHasBeenSet() const { return m_policyHasBeenSet; }
+  template <typename PolicyT = Aws::String>
+  void SetPolicy(PolicyT&& value) {
+    m_policyHasBeenSet = true;
+    m_policy = std::forward<PolicyT>(value);
+  }
+  template <typename PolicyT = Aws::String>
+  ResourcePolicy& WithPolicy(PolicyT&& value) {
+    SetPolicy(std::forward<PolicyT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_resourceArn;
-  bool m_policyHasBeenSet = false;
+
+  Aws::String m_policy;
   bool m_resourceArnHasBeenSet = false;
+  bool m_policyHasBeenSet = false;
 };
 
 }  // namespace Model

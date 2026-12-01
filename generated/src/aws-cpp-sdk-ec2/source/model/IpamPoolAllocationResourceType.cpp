@@ -22,6 +22,8 @@ static const int custom_HASH = HashingUtils::HashString("custom");
 static const int subnet_HASH = HashingUtils::HashString("subnet");
 static const int eip_HASH = HashingUtils::HashString("eip");
 static const int anycast_ip_list_HASH = HashingUtils::HashString("anycast-ip-list");
+static const int virtual_edge_network_gateway_allowed_advertisement_HASH =
+    HashingUtils::HashString("virtual-edge-network-gateway-allowed-advertisement");
 
 IpamPoolAllocationResourceType GetIpamPoolAllocationResourceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -39,6 +41,8 @@ IpamPoolAllocationResourceType GetIpamPoolAllocationResourceTypeForName(const Aw
     return IpamPoolAllocationResourceType::eip;
   } else if (hashCode == anycast_ip_list_HASH) {
     return IpamPoolAllocationResourceType::anycast_ip_list;
+  } else if (hashCode == virtual_edge_network_gateway_allowed_advertisement_HASH) {
+    return IpamPoolAllocationResourceType::virtual_edge_network_gateway_allowed_advertisement;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -67,6 +71,8 @@ Aws::String GetNameForIpamPoolAllocationResourceType(IpamPoolAllocationResourceT
       return "eip";
     case IpamPoolAllocationResourceType::anycast_ip_list:
       return "anycast-ip-list";
+    case IpamPoolAllocationResourceType::virtual_edge_network_gateway_allowed_advertisement:
+      return "virtual-edge-network-gateway-allowed-advertisement";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

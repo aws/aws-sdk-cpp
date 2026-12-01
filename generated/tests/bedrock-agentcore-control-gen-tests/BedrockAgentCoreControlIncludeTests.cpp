@@ -23,8 +23,14 @@
 #include <aws/bedrock-agentcore-control/model/AddDatasetExamplesRequest.h>
 #include <aws/bedrock-agentcore-control/model/AddDatasetExamplesResult.h>
 #include <aws/bedrock-agentcore-control/model/AgentCardDefinition.h>
+#include <aws/bedrock-agentcore-control/model/AgentInsightStoreEnablementStatus.h>
+#include <aws/bedrock-agentcore-control/model/AgentInsightStoreEncryptionConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/AgentInsightStoreEncryptionMode.h>
+#include <aws/bedrock-agentcore-control/model/AgentInsightStoreStatus.h>
+#include <aws/bedrock-agentcore-control/model/AgentInsightStoreSummary.h>
 #include <aws/bedrock-agentcore-control/model/AgentManagedRuntimeType.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntime.h>
+#include <aws/bedrock-agentcore-control/model/AgentRuntimeArchitecture.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeArtifact.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeEndpoint.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeEndpointStatus.h>
@@ -33,6 +39,10 @@
 #include <aws/bedrock-agentcore-control/model/AgentSkillsDescriptor.h>
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AllowedWorkloadConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayConfigurationOutput.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayEnvironmentType.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayRegionType.h>
 #include <aws/bedrock-agentcore-control/model/ApiGatewayTargetConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ApiGatewayToolConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ApiGatewayToolFilter.h>
@@ -48,6 +58,7 @@
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerType.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizingClaimMatchValueType.h>
+#include <aws/bedrock-agentcore-control/model/AwsBillingConnectorConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/BatchPutGatewayRateLimitsRequest.h>
 #include <aws/bedrock-agentcore-control/model/BatchPutGatewayRateLimitsResult.h>
 #include <aws/bedrock-agentcore-control/model/BatchPutLimitEntry.h>
@@ -119,6 +130,8 @@
 #include <aws/bedrock-agentcore-control/model/ContentConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ContentLevel.h>
 #include <aws/bedrock-agentcore-control/model/ContentType.h>
+#include <aws/bedrock-agentcore-control/model/CpuConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/CpuOptions.h>
 #include <aws/bedrock-agentcore-control/model/CreateAgentRuntimeEndpointRequest.h>
 #include <aws/bedrock-agentcore-control/model/CreateAgentRuntimeEndpointResult.h>
 #include <aws/bedrock-agentcore-control/model/CreateAgentRuntimeRequest.h>
@@ -297,6 +310,10 @@
 #include <aws/bedrock-agentcore-control/model/EvaluatorStatus.h>
 #include <aws/bedrock-agentcore-control/model/EvaluatorSummary.h>
 #include <aws/bedrock-agentcore-control/model/EvaluatorType.h>
+#include <aws/bedrock-agentcore-control/model/ExampleCountByField.h>
+#include <aws/bedrock-agentcore-control/model/ExampleCountByFieldCondition.h>
+#include <aws/bedrock-agentcore-control/model/ExampleField.h>
+#include <aws/bedrock-agentcore-control/model/ExampleFieldCondition.h>
 #include <aws/bedrock-agentcore-control/model/ExceptionLevel.h>
 #include <aws/bedrock-agentcore-control/model/ExtractionConfig.h>
 #include <aws/bedrock-agentcore-control/model/ExtractionConfiguration.h>
@@ -325,6 +342,8 @@
 #include <aws/bedrock-agentcore-control/model/GatewayStatus.h>
 #include <aws/bedrock-agentcore-control/model/GatewaySummary.h>
 #include <aws/bedrock-agentcore-control/model/GatewayTarget.h>
+#include <aws/bedrock-agentcore-control/model/GetAgentInsightStoreRequest.h>
+#include <aws/bedrock-agentcore-control/model/GetAgentInsightStoreResult.h>
 #include <aws/bedrock-agentcore-control/model/GetAgentRuntimeEndpointRequest.h>
 #include <aws/bedrock-agentcore-control/model/GetAgentRuntimeEndpointResult.h>
 #include <aws/bedrock-agentcore-control/model/GetAgentRuntimeRequest.h>
@@ -500,6 +519,10 @@
 #include <aws/bedrock-agentcore-control/model/LimitEntry.h>
 #include <aws/bedrock-agentcore-control/model/LinkedinOauth2ProviderConfigInput.h>
 #include <aws/bedrock-agentcore-control/model/LinkedinOauth2ProviderConfigOutput.h>
+#include <aws/bedrock-agentcore-control/model/LinuxOperatingSystemConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/ListAgentInsightStoresPaginationTraits.h>
+#include <aws/bedrock-agentcore-control/model/ListAgentInsightStoresRequest.h>
+#include <aws/bedrock-agentcore-control/model/ListAgentInsightStoresResult.h>
 #include <aws/bedrock-agentcore-control/model/ListAgentRuntimeEndpointsPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListAgentRuntimeEndpointsRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListAgentRuntimeEndpointsResult.h>
@@ -536,12 +559,15 @@
 #include <aws/bedrock-agentcore-control/model/ListConsentPortalsPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListConsentPortalsRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListConsentPortalsResult.h>
+#include <aws/bedrock-agentcore-control/model/ListDatasetExamplesFilter.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetExamplesPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetExamplesRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetExamplesResult.h>
+#include <aws/bedrock-agentcore-control/model/ListDatasetVersionsFilter.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetVersionsPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetVersionsRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetVersionsResult.h>
+#include <aws/bedrock-agentcore-control/model/ListDatasetsFilter.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetsPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetsRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListDatasetsResult.h>
@@ -665,6 +691,7 @@
 #include <aws/bedrock-agentcore-control/model/Monitoring.h>
 #include <aws/bedrock-agentcore-control/model/NamespaceKeyEntry.h>
 #include <aws/bedrock-agentcore-control/model/NamespaceKeyValidation.h>
+#include <aws/bedrock-agentcore-control/model/NestedVirtualization.h>
 #include <aws/bedrock-agentcore-control/model/NetworkConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/NetworkMode.h>
 #include <aws/bedrock-agentcore-control/model/NumberValidation.h>
@@ -686,10 +713,14 @@
 #include <aws/bedrock-agentcore-control/model/OnlineEvaluationExecutionStatus.h>
 #include <aws/bedrock-agentcore-control/model/OpenResponsesEvaluatorModelConfig.h>
 #include <aws/bedrock-agentcore-control/model/OperatingSystem.h>
+#include <aws/bedrock-agentcore-control/model/OperatingSystemConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/OutputConfig.h>
 #include <aws/bedrock-agentcore-control/model/OverrideType.h>
 #include <aws/bedrock-agentcore-control/model/PassthroughProtocolType.h>
 #include <aws/bedrock-agentcore-control/model/PassthroughTargetConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/PayPalConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/PayPalConfigurationOutput.h>
+#include <aws/bedrock-agentcore-control/model/PayPalEnvironmentType.h>
 #include <aws/bedrock-agentcore-control/model/PaymentConnectorProvisionMode.h>
 #include <aws/bedrock-agentcore-control/model/PaymentConnectorStatus.h>
 #include <aws/bedrock-agentcore-control/model/PaymentConnectorSummary.h>
@@ -724,6 +755,7 @@
 #include <aws/bedrock-agentcore-control/model/PrivateEndpointOverride.h>
 #include <aws/bedrock-agentcore-control/model/PrivateKeyJwtConfig.h>
 #include <aws/bedrock-agentcore-control/model/PrivateKeySource.h>
+#include <aws/bedrock-agentcore-control/model/PrivilegeMode.h>
 #include <aws/bedrock-agentcore-control/model/ProtocolConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/Provider.h>
 #include <aws/bedrock-agentcore-control/model/ProviderPrefix.h>
@@ -754,6 +786,8 @@
 #include <aws/bedrock-agentcore-control/model/ResourceConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ResourceLocation.h>
 #include <aws/bedrock-agentcore-control/model/ResourceType.h>
+#include <aws/bedrock-agentcore-control/model/ResponseInterceptionMode.h>
+#include <aws/bedrock-agentcore-control/model/ResponseStreamingConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/RestApiMethod.h>
 #include <aws/bedrock-agentcore-control/model/ResultDestination.h>
 #include <aws/bedrock-agentcore-control/model/RootVolumeConfiguration.h>
@@ -764,6 +798,7 @@
 #include <aws/bedrock-agentcore-control/model/RuntimeHooksConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/RuntimeMetadataConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/RuntimeTargetConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/S3BucketMountConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/S3CertificateConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/S3Configuration.h>
 #include <aws/bedrock-agentcore-control/model/S3FilesAccessPointConfiguration.h>
@@ -815,6 +850,8 @@
 #include <aws/bedrock-agentcore-control/model/StreamingConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/StringListValidation.h>
 #include <aws/bedrock-agentcore-control/model/StringValidation.h>
+#include <aws/bedrock-agentcore-control/model/StripeConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/StripeConfigurationOutput.h>
 #include <aws/bedrock-agentcore-control/model/StripePrivyConfigurationInput.h>
 #include <aws/bedrock-agentcore-control/model/StripePrivyConfigurationOutput.h>
 #include <aws/bedrock-agentcore-control/model/SubmitRegistryRecordForApprovalRequest.h>
@@ -852,6 +889,8 @@
 #include <aws/bedrock-agentcore-control/model/Unit.h>
 #include <aws/bedrock-agentcore-control/model/UntagResourceRequest.h>
 #include <aws/bedrock-agentcore-control/model/UntagResourceResult.h>
+#include <aws/bedrock-agentcore-control/model/UpdateAgentInsightStoreRequest.h>
+#include <aws/bedrock-agentcore-control/model/UpdateAgentInsightStoreResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdateAgentRuntimeEndpointRequest.h>
 #include <aws/bedrock-agentcore-control/model/UpdateAgentRuntimeEndpointResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdateAgentRuntimeRequest.h>

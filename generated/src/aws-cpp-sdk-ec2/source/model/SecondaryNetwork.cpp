@@ -44,6 +44,12 @@ SecondaryNetwork& SecondaryNetwork::operator=(const XmlNode& xmlNode) {
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(typeNode.GetText()).c_str()));
       m_typeHasBeenSet = true;
     }
+    XmlNode vlanModeNode = resultNode.FirstChild("vlanMode");
+    if (!vlanModeNode.IsNull()) {
+      m_vlanMode = SecondaryNetworkVlanModeMapper::GetSecondaryNetworkVlanModeForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(vlanModeNode.GetText()).c_str()));
+      m_vlanModeHasBeenSet = true;
+    }
     XmlNode stateNode = resultNode.FirstChild("state");
     if (!stateNode.IsNull()) {
       m_state = SecondaryNetworkStateMapper::GetSecondaryNetworkStateForName(
@@ -77,6 +83,22 @@ SecondaryNetwork& SecondaryNetwork::operator=(const XmlNode& xmlNode) {
 
       m_tagsHasBeenSet = true;
     }
+    XmlNode availabilityZoneNode = resultNode.FirstChild("availabilityZone");
+    if (!availabilityZoneNode.IsNull()) {
+      m_availabilityZone = Aws::Utils::Xml::DecodeEscapedXmlText(availabilityZoneNode.GetText());
+      m_availabilityZoneHasBeenSet = true;
+    }
+    XmlNode availabilityZoneIdNode = resultNode.FirstChild("availabilityZoneId");
+    if (!availabilityZoneIdNode.IsNull()) {
+      m_availabilityZoneId = Aws::Utils::Xml::DecodeEscapedXmlText(availabilityZoneIdNode.GetText());
+      m_availabilityZoneIdHasBeenSet = true;
+    }
+    XmlNode defaultNativeVlanNode = resultNode.FirstChild("defaultNativeVlan");
+    if (!defaultNativeVlanNode.IsNull()) {
+      m_defaultNativeVlan = StringUtils::ConvertToInt32(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(defaultNativeVlanNode.GetText()).c_str()).c_str());
+      m_defaultNativeVlanHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -99,6 +121,12 @@ void SecondaryNetwork::OutputToStream(Aws::OStream& oStream, const char* locatio
   if (m_typeHasBeenSet) {
     oStream << location << index << locationValue
             << ".Type=" << StringUtils::URLEncode(SecondaryNetworkTypeMapper::GetNameForSecondaryNetworkType(m_type)) << "&";
+  }
+
+  if (m_vlanModeHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".VlanMode=" << StringUtils::URLEncode(SecondaryNetworkVlanModeMapper::GetNameForSecondaryNetworkVlanMode(m_vlanMode))
+            << "&";
   }
 
   if (m_stateHasBeenSet) {
@@ -128,6 +156,18 @@ void SecondaryNetwork::OutputToStream(Aws::OStream& oStream, const char* locatio
       item.OutputToStream(oStream, tagsSs.str().c_str());
     }
   }
+
+  if (m_availabilityZoneHasBeenSet) {
+    oStream << location << index << locationValue << ".AvailabilityZone=" << StringUtils::URLEncode(m_availabilityZone.c_str()) << "&";
+  }
+
+  if (m_availabilityZoneIdHasBeenSet) {
+    oStream << location << index << locationValue << ".AvailabilityZoneId=" << StringUtils::URLEncode(m_availabilityZoneId.c_str()) << "&";
+  }
+
+  if (m_defaultNativeVlanHasBeenSet) {
+    oStream << location << index << locationValue << ".DefaultNativeVlan=" << m_defaultNativeVlan << "&";
+  }
 }
 
 void SecondaryNetwork::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -142,6 +182,11 @@ void SecondaryNetwork::OutputToStream(Aws::OStream& oStream, const char* locatio
   }
   if (m_typeHasBeenSet) {
     oStream << location << ".Type=" << StringUtils::URLEncode(SecondaryNetworkTypeMapper::GetNameForSecondaryNetworkType(m_type)) << "&";
+  }
+  if (m_vlanModeHasBeenSet) {
+    oStream << location
+            << ".VlanMode=" << StringUtils::URLEncode(SecondaryNetworkVlanModeMapper::GetNameForSecondaryNetworkVlanMode(m_vlanMode))
+            << "&";
   }
   if (m_stateHasBeenSet) {
     oStream << location << ".State=" << StringUtils::URLEncode(SecondaryNetworkStateMapper::GetNameForSecondaryNetworkState(m_state))
@@ -165,6 +210,15 @@ void SecondaryNetwork::OutputToStream(Aws::OStream& oStream, const char* locatio
       tagsSs << location << ".TagSet." << tagsIdx++;
       item.OutputToStream(oStream, tagsSs.str().c_str());
     }
+  }
+  if (m_availabilityZoneHasBeenSet) {
+    oStream << location << ".AvailabilityZone=" << StringUtils::URLEncode(m_availabilityZone.c_str()) << "&";
+  }
+  if (m_availabilityZoneIdHasBeenSet) {
+    oStream << location << ".AvailabilityZoneId=" << StringUtils::URLEncode(m_availabilityZoneId.c_str()) << "&";
+  }
+  if (m_defaultNativeVlanHasBeenSet) {
+    oStream << location << ".DefaultNativeVlan=" << m_defaultNativeVlan << "&";
   }
 }
 

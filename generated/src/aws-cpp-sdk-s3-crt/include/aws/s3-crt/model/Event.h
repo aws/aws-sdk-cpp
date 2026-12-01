@@ -42,7 +42,11 @@ enum class Event {
   s3_ObjectAnnotation,
   s3_ObjectAnnotation_Put,
   s3_ObjectAnnotation_Delete,
-  s3_ObjectRetention_Put
+  s3_ObjectRetention_Put,
+  s3_MultipartUpload,
+  s3_MultipartUpload_PartUploaded,
+  s3_MultipartUpload_PartCopied,
+  s3_MultipartUpload_Aborted
 };
 
 namespace EventMapper {

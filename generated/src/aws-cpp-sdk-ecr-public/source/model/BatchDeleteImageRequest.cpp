@@ -23,6 +23,10 @@ Aws::String BatchDeleteImageRequest::SerializePayload() const {
     payload.WithString("repositoryName", m_repositoryName);
   }
 
+  if (m_repositoryTypeHasBeenSet) {
+    payload.WithString("repositoryType", RepositoryTypeMapper::GetNameForRepositoryType(m_repositoryType));
+  }
+
   if (m_imageIdsHasBeenSet) {
     Aws::Utils::Array<JsonValue> imageIdsJsonList(m_imageIds.size());
     for (unsigned imageIdsIndex = 0; imageIdsIndex < imageIdsJsonList.GetLength(); ++imageIdsIndex) {

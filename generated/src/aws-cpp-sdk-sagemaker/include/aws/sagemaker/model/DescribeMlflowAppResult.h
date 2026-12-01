@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
+#include <aws/sagemaker/model/AccessControlConfiguration.h>
 #include <aws/sagemaker/model/AccountDefaultStatus.h>
 #include <aws/sagemaker/model/MaintenanceStatus.h>
 #include <aws/sagemaker/model/MlflowAppStatus.h>
@@ -136,6 +137,24 @@ class DescribeMlflowAppResult {
   template <typename KmsKeyIdT = Aws::String>
   DescribeMlflowAppResult& WithKmsKeyId(KmsKeyIdT&& value) {
     SetKmsKeyId(std::forward<KmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Contains the fine-grained access control (FGAC) configuration for the MLflow
+   * App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>
+   */
+  inline const AccessControlConfiguration& GetAccessControlConfiguration() const { return m_accessControlConfiguration; }
+  template <typename AccessControlConfigurationT = AccessControlConfiguration>
+  void SetAccessControlConfiguration(AccessControlConfigurationT&& value) {
+    m_accessControlConfigurationHasBeenSet = true;
+    m_accessControlConfiguration = std::forward<AccessControlConfigurationT>(value);
+  }
+  template <typename AccessControlConfigurationT = AccessControlConfiguration>
+  DescribeMlflowAppResult& WithAccessControlConfiguration(AccessControlConfigurationT&& value) {
+    SetAccessControlConfiguration(std::forward<AccessControlConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -334,6 +353,8 @@ class DescribeMlflowAppResult {
 
   Aws::String m_kmsKeyId;
 
+  AccessControlConfiguration m_accessControlConfiguration;
+
   MlflowAppStatus m_status{MlflowAppStatus::NOT_SET};
 
   ModelRegistrationMode m_modelRegistrationMode{ModelRegistrationMode::NOT_SET};
@@ -362,6 +383,7 @@ class DescribeMlflowAppResult {
   bool m_mlflowVersionHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
   bool m_kmsKeyIdHasBeenSet = false;
+  bool m_accessControlConfigurationHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_modelRegistrationModeHasBeenSet = false;
   bool m_accountDefaultStatusHasBeenSet = false;

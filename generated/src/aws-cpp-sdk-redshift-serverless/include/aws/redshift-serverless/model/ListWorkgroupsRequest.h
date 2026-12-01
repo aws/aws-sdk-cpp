@@ -32,23 +32,6 @@ class ListWorkgroupsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return.
-   * You can use <code>nextToken</code> to display the next page of results.</p>
-   */
-  inline int GetMaxResults() const { return m_maxResults; }
-  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
-  inline void SetMaxResults(int value) {
-    m_maxResultsHasBeenSet = true;
-    m_maxResults = value;
-  }
-  inline ListWorkgroupsRequest& WithMaxResults(int value) {
-    SetMaxResults(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>If your initial ListWorkgroups operation returns a <code>nextToken</code>,
    * you can include the returned <code>nextToken</code> in following ListNamespaces
    * operations, which returns results in the next page.</p>
@@ -63,6 +46,23 @@ class ListWorkgroupsRequest : public RedshiftServerlessRequest {
   template <typename NextTokenT = Aws::String>
   ListWorkgroupsRequest& WithNextToken(NextTokenT&& value) {
     SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>An optional parameter that specifies the maximum number of results to return.
+   * You can use <code>nextToken</code> to display the next page of results.</p>
+   */
+  inline int GetMaxResults() const { return m_maxResults; }
+  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
+  inline void SetMaxResults(int value) {
+    m_maxResultsHasBeenSet = true;
+    m_maxResults = value;
+  }
+  inline ListWorkgroupsRequest& WithMaxResults(int value) {
+    SetMaxResults(value);
     return *this;
   }
   ///@}
@@ -86,13 +86,13 @@ class ListWorkgroupsRequest : public RedshiftServerlessRequest {
   }
   ///@}
  private:
-  int m_maxResults{0};
-
   Aws::String m_nextToken;
 
+  int m_maxResults{0};
+
   Aws::String m_ownerAccount;
-  bool m_maxResultsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
   bool m_ownerAccountHasBeenSet = false;
 };
 

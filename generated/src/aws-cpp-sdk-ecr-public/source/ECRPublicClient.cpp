@@ -20,26 +20,45 @@
 #include <aws/ecr-public/ECRPublicClient.h>
 #include <aws/ecr-public/ECRPublicEndpointProvider.h>
 #include <aws/ecr-public/ECRPublicErrorMarshaller.h>
+#include <aws/ecr-public/model/AssociateRepositoriesRequest.h>
 #include <aws/ecr-public/model/BatchCheckLayerAvailabilityRequest.h>
 #include <aws/ecr-public/model/BatchDeleteImageRequest.h>
 #include <aws/ecr-public/model/CompleteLayerUploadRequest.h>
+#include <aws/ecr-public/model/CreatePremiumRepositoryRequest.h>
 #include <aws/ecr-public/model/CreateRepositoryRequest.h>
+#include <aws/ecr-public/model/DeletePremiumRepositoryPolicyRequest.h>
+#include <aws/ecr-public/model/DeletePremiumRepositoryRequest.h>
 #include <aws/ecr-public/model/DeleteRepositoryPolicyRequest.h>
 #include <aws/ecr-public/model/DeleteRepositoryRequest.h>
+#include <aws/ecr-public/model/DescribeEntitledImageTagsRequest.h>
+#include <aws/ecr-public/model/DescribeEntitledImagesRequest.h>
+#include <aws/ecr-public/model/DescribeEntitledRepositoriesRequest.h>
+#include <aws/ecr-public/model/DescribeImageScanFindingsRequest.h>
 #include <aws/ecr-public/model/DescribeImageTagsRequest.h>
 #include <aws/ecr-public/model/DescribeImagesRequest.h>
+#include <aws/ecr-public/model/DescribePremiumRepositoriesRequest.h>
 #include <aws/ecr-public/model/DescribeRegistriesRequest.h>
 #include <aws/ecr-public/model/DescribeRepositoriesRequest.h>
+#include <aws/ecr-public/model/DisassociateRepositoriesRequest.h>
 #include <aws/ecr-public/model/GetAuthorizationTokenRequest.h>
+#include <aws/ecr-public/model/GetDownloadUrlForPublisherReportRequest.h>
+#include <aws/ecr-public/model/GetPremiumRepositoryCatalogDataRequest.h>
+#include <aws/ecr-public/model/GetPremiumRepositoryPolicyRequest.h>
 #include <aws/ecr-public/model/GetRegistryCatalogDataRequest.h>
 #include <aws/ecr-public/model/GetRepositoryCatalogDataRequest.h>
 #include <aws/ecr-public/model/GetRepositoryPolicyRequest.h>
 #include <aws/ecr-public/model/InitiateLayerUploadRequest.h>
+#include <aws/ecr-public/model/ListPublisherReportsRequest.h>
 #include <aws/ecr-public/model/ListTagsForResourceRequest.h>
 #include <aws/ecr-public/model/PutImageRequest.h>
+#include <aws/ecr-public/model/PutPremiumRepositoryCatalogDataRequest.h>
+#include <aws/ecr-public/model/PutPremiumRepositoryProductsRequest.h>
 #include <aws/ecr-public/model/PutRegistryCatalogDataRequest.h>
 #include <aws/ecr-public/model/PutRepositoryCatalogDataRequest.h>
+#include <aws/ecr-public/model/SetImageStatusRequest.h>
+#include <aws/ecr-public/model/SetPremiumRepositoryPolicyRequest.h>
 #include <aws/ecr-public/model/SetRepositoryPolicyRequest.h>
+#include <aws/ecr-public/model/SetRepositoryStateRequest.h>
 #include <aws/ecr-public/model/TagResourceRequest.h>
 #include <aws/ecr-public/model/UntagResourceRequest.h>
 #include <aws/ecr-public/model/UploadLayerPartRequest.h>
@@ -195,6 +214,12 @@ ECRPublicClient::InvokeOperationOutcome ECRPublicClient::InvokeServiceOperation(
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+AssociateRepositoriesOutcome ECRPublicClient::AssociateRepositories(const AssociateRepositoriesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateRepositoriesOutcome(result.GetResultWithOwnership())
+                            : AssociateRepositoriesOutcome(std::move(result.GetError()));
+}
+
 BatchCheckLayerAvailabilityOutcome ECRPublicClient::BatchCheckLayerAvailability(const BatchCheckLayerAvailabilityRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? BatchCheckLayerAvailabilityOutcome(result.GetResultWithOwnership())
@@ -213,10 +238,29 @@ CompleteLayerUploadOutcome ECRPublicClient::CompleteLayerUpload(const CompleteLa
                             : CompleteLayerUploadOutcome(std::move(result.GetError()));
 }
 
+CreatePremiumRepositoryOutcome ECRPublicClient::CreatePremiumRepository(const CreatePremiumRepositoryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreatePremiumRepositoryOutcome(result.GetResultWithOwnership())
+                            : CreatePremiumRepositoryOutcome(std::move(result.GetError()));
+}
+
 CreateRepositoryOutcome ECRPublicClient::CreateRepository(const CreateRepositoryRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateRepositoryOutcome(result.GetResultWithOwnership())
                             : CreateRepositoryOutcome(std::move(result.GetError()));
+}
+
+DeletePremiumRepositoryOutcome ECRPublicClient::DeletePremiumRepository(const DeletePremiumRepositoryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeletePremiumRepositoryOutcome(result.GetResultWithOwnership())
+                            : DeletePremiumRepositoryOutcome(std::move(result.GetError()));
+}
+
+DeletePremiumRepositoryPolicyOutcome ECRPublicClient::DeletePremiumRepositoryPolicy(
+    const DeletePremiumRepositoryPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeletePremiumRepositoryPolicyOutcome(result.GetResultWithOwnership())
+                            : DeletePremiumRepositoryPolicyOutcome(std::move(result.GetError()));
 }
 
 DeleteRepositoryOutcome ECRPublicClient::DeleteRepository(const DeleteRepositoryRequest& request) const {
@@ -231,6 +275,31 @@ DeleteRepositoryPolicyOutcome ECRPublicClient::DeleteRepositoryPolicy(const Dele
                             : DeleteRepositoryPolicyOutcome(std::move(result.GetError()));
 }
 
+DescribeEntitledImageTagsOutcome ECRPublicClient::DescribeEntitledImageTags(const DescribeEntitledImageTagsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeEntitledImageTagsOutcome(result.GetResultWithOwnership())
+                            : DescribeEntitledImageTagsOutcome(std::move(result.GetError()));
+}
+
+DescribeEntitledImagesOutcome ECRPublicClient::DescribeEntitledImages(const DescribeEntitledImagesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeEntitledImagesOutcome(result.GetResultWithOwnership())
+                            : DescribeEntitledImagesOutcome(std::move(result.GetError()));
+}
+
+DescribeEntitledRepositoriesOutcome ECRPublicClient::DescribeEntitledRepositories(
+    const DescribeEntitledRepositoriesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeEntitledRepositoriesOutcome(result.GetResultWithOwnership())
+                            : DescribeEntitledRepositoriesOutcome(std::move(result.GetError()));
+}
+
+DescribeImageScanFindingsOutcome ECRPublicClient::DescribeImageScanFindings(const DescribeImageScanFindingsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeImageScanFindingsOutcome(result.GetResultWithOwnership())
+                            : DescribeImageScanFindingsOutcome(std::move(result.GetError()));
+}
+
 DescribeImageTagsOutcome ECRPublicClient::DescribeImageTags(const DescribeImageTagsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeImageTagsOutcome(result.GetResultWithOwnership())
@@ -240,6 +309,12 @@ DescribeImageTagsOutcome ECRPublicClient::DescribeImageTags(const DescribeImageT
 DescribeImagesOutcome ECRPublicClient::DescribeImages(const DescribeImagesRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeImagesOutcome(result.GetResultWithOwnership()) : DescribeImagesOutcome(std::move(result.GetError()));
+}
+
+DescribePremiumRepositoriesOutcome ECRPublicClient::DescribePremiumRepositories(const DescribePremiumRepositoriesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribePremiumRepositoriesOutcome(result.GetResultWithOwnership())
+                            : DescribePremiumRepositoriesOutcome(std::move(result.GetError()));
 }
 
 DescribeRegistriesOutcome ECRPublicClient::DescribeRegistries(const DescribeRegistriesRequest& request) const {
@@ -254,10 +329,36 @@ DescribeRepositoriesOutcome ECRPublicClient::DescribeRepositories(const Describe
                             : DescribeRepositoriesOutcome(std::move(result.GetError()));
 }
 
+DisassociateRepositoriesOutcome ECRPublicClient::DisassociateRepositories(const DisassociateRepositoriesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisassociateRepositoriesOutcome(result.GetResultWithOwnership())
+                            : DisassociateRepositoriesOutcome(std::move(result.GetError()));
+}
+
 GetAuthorizationTokenOutcome ECRPublicClient::GetAuthorizationToken(const GetAuthorizationTokenRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetAuthorizationTokenOutcome(result.GetResultWithOwnership())
                             : GetAuthorizationTokenOutcome(std::move(result.GetError()));
+}
+
+GetDownloadUrlForPublisherReportOutcome ECRPublicClient::GetDownloadUrlForPublisherReport(
+    const GetDownloadUrlForPublisherReportRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetDownloadUrlForPublisherReportOutcome(result.GetResultWithOwnership())
+                            : GetDownloadUrlForPublisherReportOutcome(std::move(result.GetError()));
+}
+
+GetPremiumRepositoryCatalogDataOutcome ECRPublicClient::GetPremiumRepositoryCatalogData(
+    const GetPremiumRepositoryCatalogDataRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetPremiumRepositoryCatalogDataOutcome(result.GetResultWithOwnership())
+                            : GetPremiumRepositoryCatalogDataOutcome(std::move(result.GetError()));
+}
+
+GetPremiumRepositoryPolicyOutcome ECRPublicClient::GetPremiumRepositoryPolicy(const GetPremiumRepositoryPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetPremiumRepositoryPolicyOutcome(result.GetResultWithOwnership())
+                            : GetPremiumRepositoryPolicyOutcome(std::move(result.GetError()));
 }
 
 GetRegistryCatalogDataOutcome ECRPublicClient::GetRegistryCatalogData(const GetRegistryCatalogDataRequest& request) const {
@@ -284,6 +385,12 @@ InitiateLayerUploadOutcome ECRPublicClient::InitiateLayerUpload(const InitiateLa
                             : InitiateLayerUploadOutcome(std::move(result.GetError()));
 }
 
+ListPublisherReportsOutcome ECRPublicClient::ListPublisherReports(const ListPublisherReportsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListPublisherReportsOutcome(result.GetResultWithOwnership())
+                            : ListPublisherReportsOutcome(std::move(result.GetError()));
+}
+
 ListTagsForResourceOutcome ECRPublicClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
@@ -293,6 +400,20 @@ ListTagsForResourceOutcome ECRPublicClient::ListTagsForResource(const ListTagsFo
 PutImageOutcome ECRPublicClient::PutImage(const PutImageRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PutImageOutcome(result.GetResultWithOwnership()) : PutImageOutcome(std::move(result.GetError()));
+}
+
+PutPremiumRepositoryCatalogDataOutcome ECRPublicClient::PutPremiumRepositoryCatalogData(
+    const PutPremiumRepositoryCatalogDataRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutPremiumRepositoryCatalogDataOutcome(result.GetResultWithOwnership())
+                            : PutPremiumRepositoryCatalogDataOutcome(std::move(result.GetError()));
+}
+
+PutPremiumRepositoryProductsOutcome ECRPublicClient::PutPremiumRepositoryProducts(
+    const PutPremiumRepositoryProductsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutPremiumRepositoryProductsOutcome(result.GetResultWithOwnership())
+                            : PutPremiumRepositoryProductsOutcome(std::move(result.GetError()));
 }
 
 PutRegistryCatalogDataOutcome ECRPublicClient::PutRegistryCatalogData(const PutRegistryCatalogDataRequest& request) const {
@@ -307,10 +428,27 @@ PutRepositoryCatalogDataOutcome ECRPublicClient::PutRepositoryCatalogData(const 
                             : PutRepositoryCatalogDataOutcome(std::move(result.GetError()));
 }
 
+SetImageStatusOutcome ECRPublicClient::SetImageStatus(const SetImageStatusRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SetImageStatusOutcome(result.GetResultWithOwnership()) : SetImageStatusOutcome(std::move(result.GetError()));
+}
+
+SetPremiumRepositoryPolicyOutcome ECRPublicClient::SetPremiumRepositoryPolicy(const SetPremiumRepositoryPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SetPremiumRepositoryPolicyOutcome(result.GetResultWithOwnership())
+                            : SetPremiumRepositoryPolicyOutcome(std::move(result.GetError()));
+}
+
 SetRepositoryPolicyOutcome ECRPublicClient::SetRepositoryPolicy(const SetRepositoryPolicyRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? SetRepositoryPolicyOutcome(result.GetResultWithOwnership())
                             : SetRepositoryPolicyOutcome(std::move(result.GetError()));
+}
+
+SetRepositoryStateOutcome ECRPublicClient::SetRepositoryState(const SetRepositoryStateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SetRepositoryStateOutcome(result.GetResultWithOwnership())
+                            : SetRepositoryStateOutcome(std::move(result.GetError()));
 }
 
 TagResourceOutcome ECRPublicClient::TagResource(const TagResourceRequest& request) const {

@@ -19,12 +19,12 @@ Aws::String CreateSnapshotRequest::SerializePayload() const {
     payload.WithString("namespaceName", m_namespaceName);
   }
 
-  if (m_retentionPeriodHasBeenSet) {
-    payload.WithInteger("retentionPeriod", m_retentionPeriod);
-  }
-
   if (m_snapshotNameHasBeenSet) {
     payload.WithString("snapshotName", m_snapshotName);
+  }
+
+  if (m_retentionPeriodHasBeenSet) {
+    payload.WithInteger("retentionPeriod", m_retentionPeriod);
   }
 
   if (m_tagsHasBeenSet) {

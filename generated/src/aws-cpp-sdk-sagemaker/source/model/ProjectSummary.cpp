@@ -42,6 +42,10 @@ ProjectSummary& ProjectSummary::operator=(JsonView jsonValue) {
     m_projectStatus = ProjectStatusMapper::GetProjectStatusForName(jsonValue.GetString("ProjectStatus"));
     m_projectStatusHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ProjectType")) {
+    m_projectType = ProjectTypeMapper::GetProjectTypeForName(jsonValue.GetString("ProjectType"));
+    m_projectTypeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -70,6 +74,10 @@ JsonValue ProjectSummary::Jsonize() const {
 
   if (m_projectStatusHasBeenSet) {
     payload.WithString("ProjectStatus", ProjectStatusMapper::GetNameForProjectStatus(m_projectStatus));
+  }
+
+  if (m_projectTypeHasBeenSet) {
+    payload.WithString("ProjectType", ProjectTypeMapper::GetNameForProjectType(m_projectType));
   }
 
   return payload;

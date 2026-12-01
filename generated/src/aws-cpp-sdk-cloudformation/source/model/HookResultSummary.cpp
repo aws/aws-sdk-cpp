@@ -93,6 +93,12 @@ HookResultSummary& HookResultSummary::operator=(const XmlNode& xmlNode) {
       m_hookExecutionTarget = Aws::Utils::Xml::DecodeEscapedXmlText(hookExecutionTargetNode.GetText());
       m_hookExecutionTargetHasBeenSet = true;
     }
+    XmlNode hookCategoryNode = resultNode.FirstChild("HookCategory");
+    if (!hookCategoryNode.IsNull()) {
+      m_hookCategory = HookCategoryMapper::GetHookCategoryForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(hookCategoryNode.GetText()).c_str()));
+      m_hookCategoryHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -159,6 +165,11 @@ void HookResultSummary::OutputToStream(Aws::OStream& oStream, const char* locati
     oStream << location << index << locationValue << ".HookExecutionTarget=" << StringUtils::URLEncode(m_hookExecutionTarget.c_str())
             << "&";
   }
+
+  if (m_hookCategoryHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".HookCategory=" << StringUtils::URLEncode(HookCategoryMapper::GetNameForHookCategory(m_hookCategory)) << "&";
+  }
 }
 
 void HookResultSummary::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -206,6 +217,9 @@ void HookResultSummary::OutputToStream(Aws::OStream& oStream, const char* locati
   }
   if (m_hookExecutionTargetHasBeenSet) {
     oStream << location << ".HookExecutionTarget=" << StringUtils::URLEncode(m_hookExecutionTarget.c_str()) << "&";
+  }
+  if (m_hookCategoryHasBeenSet) {
+    oStream << location << ".HookCategory=" << StringUtils::URLEncode(HookCategoryMapper::GetNameForHookCategory(m_hookCategory)) << "&";
   }
 }
 

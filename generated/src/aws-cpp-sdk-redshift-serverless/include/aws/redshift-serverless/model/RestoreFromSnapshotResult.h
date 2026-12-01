@@ -29,16 +29,18 @@ class RestoreFromSnapshotResult {
   AWS_REDSHIFTSERVERLESS_API RestoreFromSnapshotResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
 
   ///@{
-
-  inline const Namespace& GetNamespace() const { return m_namespace; }
-  template <typename NamespaceT = Namespace>
-  void SetNamespace(NamespaceT&& value) {
-    m_namespaceHasBeenSet = true;
-    m_namespace = std::forward<NamespaceT>(value);
+  /**
+   * <p>The name of the snapshot used to restore the namespace.</p>
+   */
+  inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
+  template <typename SnapshotNameT = Aws::String>
+  void SetSnapshotName(SnapshotNameT&& value) {
+    m_snapshotNameHasBeenSet = true;
+    m_snapshotName = std::forward<SnapshotNameT>(value);
   }
-  template <typename NamespaceT = Namespace>
-  RestoreFromSnapshotResult& WithNamespace(NamespaceT&& value) {
-    SetNamespace(std::forward<NamespaceT>(value));
+  template <typename SnapshotNameT = Aws::String>
+  RestoreFromSnapshotResult& WithSnapshotName(SnapshotNameT&& value) {
+    SetSnapshotName(std::forward<SnapshotNameT>(value));
     return *this;
   }
   ///@}
@@ -61,18 +63,16 @@ class RestoreFromSnapshotResult {
   ///@}
 
   ///@{
-  /**
-   * <p>The name of the snapshot used to restore the namespace.</p>
-   */
-  inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
-  template <typename SnapshotNameT = Aws::String>
-  void SetSnapshotName(SnapshotNameT&& value) {
-    m_snapshotNameHasBeenSet = true;
-    m_snapshotName = std::forward<SnapshotNameT>(value);
+
+  inline const Namespace& GetNamespace() const { return m_namespace; }
+  template <typename NamespaceT = Namespace>
+  void SetNamespace(NamespaceT&& value) {
+    m_namespaceHasBeenSet = true;
+    m_namespace = std::forward<NamespaceT>(value);
   }
-  template <typename SnapshotNameT = Aws::String>
-  RestoreFromSnapshotResult& WithSnapshotName(SnapshotNameT&& value) {
-    SetSnapshotName(std::forward<SnapshotNameT>(value));
+  template <typename NamespaceT = Namespace>
+  RestoreFromSnapshotResult& WithNamespace(NamespaceT&& value) {
+    SetNamespace(std::forward<NamespaceT>(value));
     return *this;
   }
   ///@}
@@ -94,17 +94,17 @@ class RestoreFromSnapshotResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Namespace m_namespace;
+  Aws::String m_snapshotName;
 
   Aws::String m_ownerAccount;
 
-  Aws::String m_snapshotName;
+  Namespace m_namespace;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_namespaceHasBeenSet = false;
-  bool m_ownerAccountHasBeenSet = false;
   bool m_snapshotNameHasBeenSet = false;
+  bool m_ownerAccountHasBeenSet = false;
+  bool m_namespaceHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -198,6 +198,14 @@ namespace ${rootNamespace}
                                                  const Aws::String& base64EncodedAES256Key,
                                                  uint64_t expirationInSeconds = MAX_EXPIRATION_SECONDS);
 
+#foreach($presigner in $serviceModel.presigners)
+        ${s3_virtual}Aws::Utils::Outcome<Aws::String, ${metadata.classNamePrefix}Error> ${presigner.functionName}(
+#foreach($arg in $presigner.arguments)
+                                                 ${arg.type} ${arg.name},
+#end
+                                                 const Http::HeaderValueCollection& customizedHeaders = {},
+                                                 uint64_t expirationInSeconds = MAX_EXPIRATION_SECONDS);
+#end
 
         ${s3_virtual}bool MultipartUploadSupported() const;
 

@@ -5,9 +5,12 @@
 
 #pragma once
 #include <aws/cloudwatchomni/CloudWatchOmni_EXPORTS.h>
+#include <aws/cloudwatchomni/model/AutoInvestigationEntry.h>
+#include <aws/cloudwatchomni/model/IntelligenceNotificationTargetEntry.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/crt/cbor/Cbor.h>
 
 #include <utility>
@@ -48,6 +51,24 @@ class GetIntelligenceConfigurationResult {
   template <typename AccountIdT = Aws::String>
   GetIntelligenceConfigurationResult& WithAccountId(AccountIdT&& value) {
     SetAccountId(std::forward<AccountIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Whether Observations, which detects anomalies and correlates them into
+   * observations, is enabled for the account. It is false when the account has not
+   * enabled it.</p> <p>Observations is in preview release and is subject to
+   * change.</p>
+   */
+  inline bool GetIntelligenceEnabled() const { return m_intelligenceEnabled; }
+  inline void SetIntelligenceEnabled(bool value) {
+    m_intelligenceEnabledHasBeenSet = true;
+    m_intelligenceEnabled = value;
+  }
+  inline GetIntelligenceConfigurationResult& WithIntelligenceEnabled(bool value) {
+    SetIntelligenceEnabled(value);
     return *this;
   }
   ///@}
@@ -105,6 +126,56 @@ class GetIntelligenceConfigurationResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The destinations Intelligence notifications are sent to. Every entry carries
+   * its service-assigned targetId.</p> <p>Observations is in preview release and is
+   * subject to change.</p>
+   */
+  inline const Aws::Vector<IntelligenceNotificationTargetEntry>& GetNotificationTargets() const { return m_notificationTargets; }
+  template <typename NotificationTargetsT = Aws::Vector<IntelligenceNotificationTargetEntry>>
+  void SetNotificationTargets(NotificationTargetsT&& value) {
+    m_notificationTargetsHasBeenSet = true;
+    m_notificationTargets = std::forward<NotificationTargetsT>(value);
+  }
+  template <typename NotificationTargetsT = Aws::Vector<IntelligenceNotificationTargetEntry>>
+  GetIntelligenceConfigurationResult& WithNotificationTargets(NotificationTargetsT&& value) {
+    SetNotificationTargets(std::forward<NotificationTargetsT>(value));
+    return *this;
+  }
+  template <typename NotificationTargetsT = IntelligenceNotificationTargetEntry>
+  GetIntelligenceConfigurationResult& AddNotificationTargets(NotificationTargetsT&& value) {
+    m_notificationTargetsHasBeenSet = true;
+    m_notificationTargets.emplace_back(std::forward<NotificationTargetsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The automatic-investigation entries for the account in this Region. Absent or
+   * empty means automatic investigations are off.</p> <p>Observations is in preview
+   * release and is subject to change.</p>
+   */
+  inline const Aws::Vector<AutoInvestigationEntry>& GetAutoInvestigations() const { return m_autoInvestigations; }
+  template <typename AutoInvestigationsT = Aws::Vector<AutoInvestigationEntry>>
+  void SetAutoInvestigations(AutoInvestigationsT&& value) {
+    m_autoInvestigationsHasBeenSet = true;
+    m_autoInvestigations = std::forward<AutoInvestigationsT>(value);
+  }
+  template <typename AutoInvestigationsT = Aws::Vector<AutoInvestigationEntry>>
+  GetIntelligenceConfigurationResult& WithAutoInvestigations(AutoInvestigationsT&& value) {
+    SetAutoInvestigations(std::forward<AutoInvestigationsT>(value));
+    return *this;
+  }
+  template <typename AutoInvestigationsT = AutoInvestigationEntry>
+  GetIntelligenceConfigurationResult& AddAutoInvestigations(AutoInvestigationsT&& value) {
+    m_autoInvestigationsHasBeenSet = true;
+    m_autoInvestigations.emplace_back(std::forward<AutoInvestigationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -123,18 +194,27 @@ class GetIntelligenceConfigurationResult {
  private:
   Aws::String m_accountId;
 
+  bool m_intelligenceEnabled{false};
+
   Aws::String m_kmsKeyArn;
 
   Aws::Utils::DateTime m_updatedAt{};
 
   Aws::Utils::DateTime m_createdAt{};
 
+  Aws::Vector<IntelligenceNotificationTargetEntry> m_notificationTargets;
+
+  Aws::Vector<AutoInvestigationEntry> m_autoInvestigations;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_accountIdHasBeenSet = false;
+  bool m_intelligenceEnabledHasBeenSet = false;
   bool m_kmsKeyArnHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
+  bool m_notificationTargetsHasBeenSet = false;
+  bool m_autoInvestigationsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

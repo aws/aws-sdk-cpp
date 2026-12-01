@@ -10,7 +10,7 @@
 namespace Aws {
 namespace LakeFormation {
 namespace Model {
-enum class AnyResourceSupportedTypes { NOT_SET, TABLE };
+enum class AnyResourceSupportedTypes { NOT_SET, TABLE, ALL };
 
 namespace AnyResourceSupportedTypesMapper {
 AWS_LAKEFORMATION_API AnyResourceSupportedTypes GetAnyResourceSupportedTypesForName(const Aws::String& name);

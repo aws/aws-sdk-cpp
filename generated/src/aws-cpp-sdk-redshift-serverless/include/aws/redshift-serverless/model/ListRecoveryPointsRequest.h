@@ -33,18 +33,21 @@ class ListRecoveryPointsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The time when creation of the recovery point finished.</p>
+   * <p>If your initial <code>ListRecoveryPoints</code> operation returns a
+   * <code>nextToken</code>, you can include the returned <code>nextToken</code> in
+   * following <code>ListRecoveryPoints</code> operations, which returns results in
+   * the next page.</p>
    */
-  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
-  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  void SetEndTime(EndTimeT&& value) {
-    m_endTimeHasBeenSet = true;
-    m_endTime = std::forward<EndTimeT>(value);
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
   }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  ListRecoveryPointsRequest& WithEndTime(EndTimeT&& value) {
-    SetEndTime(std::forward<EndTimeT>(value));
+  template <typename NextTokenT = Aws::String>
+  ListRecoveryPointsRequest& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
     return *this;
   }
   ///@}
@@ -68,19 +71,36 @@ class ListRecoveryPointsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the namespace from which to list recovery
-   * points.</p>
+   * <p>The time when the recovery point's creation was initiated.</p>
    */
-  inline const Aws::String& GetNamespaceArn() const { return m_namespaceArn; }
-  inline bool NamespaceArnHasBeenSet() const { return m_namespaceArnHasBeenSet; }
-  template <typename NamespaceArnT = Aws::String>
-  void SetNamespaceArn(NamespaceArnT&& value) {
-    m_namespaceArnHasBeenSet = true;
-    m_namespaceArn = std::forward<NamespaceArnT>(value);
+  inline const Aws::Utils::DateTime& GetStartTime() const { return m_startTime; }
+  inline bool StartTimeHasBeenSet() const { return m_startTimeHasBeenSet; }
+  template <typename StartTimeT = Aws::Utils::DateTime>
+  void SetStartTime(StartTimeT&& value) {
+    m_startTimeHasBeenSet = true;
+    m_startTime = std::forward<StartTimeT>(value);
   }
-  template <typename NamespaceArnT = Aws::String>
-  ListRecoveryPointsRequest& WithNamespaceArn(NamespaceArnT&& value) {
-    SetNamespaceArn(std::forward<NamespaceArnT>(value));
+  template <typename StartTimeT = Aws::Utils::DateTime>
+  ListRecoveryPointsRequest& WithStartTime(StartTimeT&& value) {
+    SetStartTime(std::forward<StartTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The time when creation of the recovery point finished.</p>
+   */
+  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
+  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  void SetEndTime(EndTimeT&& value) {
+    m_endTimeHasBeenSet = true;
+    m_endTime = std::forward<EndTimeT>(value);
+  }
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  ListRecoveryPointsRequest& WithEndTime(EndTimeT&& value) {
+    SetEndTime(std::forward<EndTimeT>(value));
     return *this;
   }
   ///@}
@@ -105,60 +125,40 @@ class ListRecoveryPointsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>If your initial <code>ListRecoveryPoints</code> operation returns a
-   * <code>nextToken</code>, you can include the returned <code>nextToken</code> in
-   * following <code>ListRecoveryPoints</code> operations, which returns results in
-   * the next page.</p>
+   * <p>The Amazon Resource Name (ARN) of the namespace from which to list recovery
+   * points.</p>
    */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
+  inline const Aws::String& GetNamespaceArn() const { return m_namespaceArn; }
+  inline bool NamespaceArnHasBeenSet() const { return m_namespaceArnHasBeenSet; }
+  template <typename NamespaceArnT = Aws::String>
+  void SetNamespaceArn(NamespaceArnT&& value) {
+    m_namespaceArnHasBeenSet = true;
+    m_namespaceArn = std::forward<NamespaceArnT>(value);
   }
-  template <typename NextTokenT = Aws::String>
-  ListRecoveryPointsRequest& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The time when the recovery point's creation was initiated.</p>
-   */
-  inline const Aws::Utils::DateTime& GetStartTime() const { return m_startTime; }
-  inline bool StartTimeHasBeenSet() const { return m_startTimeHasBeenSet; }
-  template <typename StartTimeT = Aws::Utils::DateTime>
-  void SetStartTime(StartTimeT&& value) {
-    m_startTimeHasBeenSet = true;
-    m_startTime = std::forward<StartTimeT>(value);
-  }
-  template <typename StartTimeT = Aws::Utils::DateTime>
-  ListRecoveryPointsRequest& WithStartTime(StartTimeT&& value) {
-    SetStartTime(std::forward<StartTimeT>(value));
+  template <typename NamespaceArnT = Aws::String>
+  ListRecoveryPointsRequest& WithNamespaceArn(NamespaceArnT&& value) {
+    SetNamespaceArn(std::forward<NamespaceArnT>(value));
     return *this;
   }
   ///@}
  private:
-  Aws::Utils::DateTime m_endTime{};
+  Aws::String m_nextToken;
 
   int m_maxResults{0};
 
-  Aws::String m_namespaceArn;
+  Aws::Utils::DateTime m_startTime{};
+
+  Aws::Utils::DateTime m_endTime{};
 
   Aws::String m_namespaceName;
 
-  Aws::String m_nextToken;
-
-  Aws::Utils::DateTime m_startTime{};
-  bool m_endTimeHasBeenSet = false;
-  bool m_maxResultsHasBeenSet = false;
-  bool m_namespaceArnHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
+  Aws::String m_namespaceArn;
   bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
   bool m_startTimeHasBeenSet = false;
+  bool m_endTimeHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
+  bool m_namespaceArnHasBeenSet = false;
 };
 
 }  // namespace Model

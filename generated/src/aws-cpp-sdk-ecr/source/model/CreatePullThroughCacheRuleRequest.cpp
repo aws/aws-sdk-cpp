@@ -39,6 +39,10 @@ Aws::String CreatePullThroughCacheRuleRequest::SerializePayload() const {
     payload.WithString("customRoleArn", m_customRoleArn);
   }
 
+  if (m_upstreamRoleArnHasBeenSet) {
+    payload.WithString("upstreamRoleArn", m_upstreamRoleArn);
+  }
+
   if (m_upstreamRepositoryPrefixHasBeenSet) {
     payload.WithString("upstreamRepositoryPrefix", m_upstreamRepositoryPrefix);
   }

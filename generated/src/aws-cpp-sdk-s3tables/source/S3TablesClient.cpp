@@ -25,6 +25,7 @@
 #include <aws/s3tables/model/CreateTableBucketRequest.h>
 #include <aws/s3tables/model/CreateTableRequest.h>
 #include <aws/s3tables/model/DeleteNamespaceRequest.h>
+#include <aws/s3tables/model/DeleteStorageLensConfigurationRequest.h>
 #include <aws/s3tables/model/DeleteTableBucketEncryptionRequest.h>
 #include <aws/s3tables/model/DeleteTableBucketMetricsConfigurationRequest.h>
 #include <aws/s3tables/model/DeleteTableBucketPolicyRequest.h>
@@ -33,7 +34,10 @@
 #include <aws/s3tables/model/DeleteTablePolicyRequest.h>
 #include <aws/s3tables/model/DeleteTableReplicationRequest.h>
 #include <aws/s3tables/model/DeleteTableRequest.h>
+#include <aws/s3tables/model/DisassociateTableReplicationRequest.h>
+#include <aws/s3tables/model/GetChannelRequest.h>
 #include <aws/s3tables/model/GetNamespaceRequest.h>
+#include <aws/s3tables/model/GetStorageLensConfigurationRequest.h>
 #include <aws/s3tables/model/GetTableBucketEncryptionRequest.h>
 #include <aws/s3tables/model/GetTableBucketLoggingRequest.h>
 #include <aws/s3tables/model/GetTableBucketMaintenanceConfigurationRequest.h>
@@ -55,10 +59,13 @@
 #include <aws/s3tables/model/GetTableRequest.h>
 #include <aws/s3tables/model/GetTableStorageClassRequest.h>
 #include <aws/s3tables/model/ListNamespacesRequest.h>
+#include <aws/s3tables/model/ListStorageLensConfigurationsRequest.h>
 #include <aws/s3tables/model/ListTableBucketsRequest.h>
 #include <aws/s3tables/model/ListTableMigrationsRequest.h>
 #include <aws/s3tables/model/ListTablesRequest.h>
 #include <aws/s3tables/model/ListTagsForResourceRequest.h>
+#include <aws/s3tables/model/PutRowsRequest.h>
+#include <aws/s3tables/model/PutStorageLensConfigurationRequest.h>
 #include <aws/s3tables/model/PutTableBucketEncryptionRequest.h>
 #include <aws/s3tables/model/PutTableBucketLoggingRequest.h>
 #include <aws/s3tables/model/PutTableBucketMaintenanceConfigurationRequest.h>
@@ -100,12 +107,13 @@ const char* S3TablesClient::GetAllocationTag() { return ALLOCATION_TAG; }
 
 S3TablesClient::S3TablesClient(const S3Tables::S3TablesClientConfiguration& clientConfiguration,
                                std::shared_ptr<S3TablesEndpointProviderBase> endpointProvider)
-    : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG,
-                                                 Aws::MakeShared<DefaultAWSCredentialsProviderChain>(
-                                                     ALLOCATION_TAG, clientConfiguration.ResolveCredentialProviderConfig()),
-                                                 SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
-                Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
+    : BASECLASS(
+          clientConfiguration,
+          Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
+              ALLOCATION_TAG,
+              Aws::MakeShared<DefaultAWSCredentialsProviderChain>(ALLOCATION_TAG, clientConfiguration.ResolveCredentialProviderConfig()),
+              SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+          Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(endpointProvider ? std::move(endpointProvider) : Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
   init(m_clientConfiguration);
@@ -114,8 +122,9 @@ S3TablesClient::S3TablesClient(const S3Tables::S3TablesClientConfiguration& clie
 S3TablesClient::S3TablesClient(const AWSCredentials& credentials, std::shared_ptr<S3TablesEndpointProviderBase> endpointProvider,
                                const S3Tables::S3TablesClientConfiguration& clientConfiguration)
     : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials),
-                                                 SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
+                    ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials), SERVICE_NAME,
+                    Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
                 Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(endpointProvider ? std::move(endpointProvider) : Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
@@ -126,8 +135,8 @@ S3TablesClient::S3TablesClient(const std::shared_ptr<AWSCredentialsProvider>& cr
                                std::shared_ptr<S3TablesEndpointProviderBase> endpointProvider,
                                const S3Tables::S3TablesClientConfiguration& clientConfiguration)
     : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG, credentialsProvider, SERVICE_NAME,
-                                                 Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(ALLOCATION_TAG, credentialsProvider, SERVICE_NAME,
+                                                                      Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
                 Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(endpointProvider ? std::move(endpointProvider) : Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
@@ -136,12 +145,13 @@ S3TablesClient::S3TablesClient(const std::shared_ptr<AWSCredentialsProvider>& cr
 
 /* Legacy constructors due deprecation */
 S3TablesClient::S3TablesClient(const Aws::Client::ClientConfiguration& clientConfiguration)
-    : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG,
-                                                 Aws::MakeShared<DefaultAWSCredentialsProviderChain>(
-                                                     ALLOCATION_TAG, clientConfiguration.ResolveCredentialProviderConfig()),
-                                                 SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
-                Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
+    : BASECLASS(
+          clientConfiguration,
+          Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
+              ALLOCATION_TAG,
+              Aws::MakeShared<DefaultAWSCredentialsProviderChain>(ALLOCATION_TAG, clientConfiguration.ResolveCredentialProviderConfig()),
+              SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+          Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
   init(m_clientConfiguration);
@@ -149,8 +159,9 @@ S3TablesClient::S3TablesClient(const Aws::Client::ClientConfiguration& clientCon
 
 S3TablesClient::S3TablesClient(const AWSCredentials& credentials, const Aws::Client::ClientConfiguration& clientConfiguration)
     : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials),
-                                                 SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
+                    ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials), SERVICE_NAME,
+                    Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
                 Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
@@ -160,8 +171,8 @@ S3TablesClient::S3TablesClient(const AWSCredentials& credentials, const Aws::Cli
 S3TablesClient::S3TablesClient(const std::shared_ptr<AWSCredentialsProvider>& credentialsProvider,
                                const Aws::Client::ClientConfiguration& clientConfiguration)
     : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG, credentialsProvider, SERVICE_NAME,
-                                                 Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(ALLOCATION_TAG, credentialsProvider, SERVICE_NAME,
+                                                                      Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
                 Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
@@ -323,6 +334,25 @@ DeleteNamespaceOutcome S3TablesClient::DeleteNamespace(const DeleteNamespaceRequ
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteNamespaceOutcome(result.GetResultWithOwnership())
                             : DeleteNamespaceOutcome(std::move(result.GetError()));
+}
+
+DeleteStorageLensConfigurationOutcome S3TablesClient::DeleteStorageLensConfiguration(
+    const DeleteStorageLensConfigurationRequest& request) const {
+  if (!request.StorageLensIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteStorageLensConfiguration", "Required field: StorageLensId, is not set");
+    return DeleteStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StorageLensId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStorageLensId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteStorageLensConfigurationOutcome(result.GetResultWithOwnership())
+                            : DeleteStorageLensConfigurationOutcome(std::move(result.GetError()));
 }
 
 DeleteTableOutcome S3TablesClient::DeleteTable(const DeleteTableRequest& request) const {
@@ -500,6 +530,39 @@ DeleteTableReplicationOutcome S3TablesClient::DeleteTableReplication(const Delet
                             : DeleteTableReplicationOutcome(std::move(result.GetError()));
 }
 
+DisassociateTableReplicationOutcome S3TablesClient::DisassociateTableReplication(const DisassociateTableReplicationRequest& request) const {
+  if (!request.TableArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DisassociateTableReplication", "Required field: TableArn, is not set");
+    return DisassociateTableReplicationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [TableArn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/table-replication/disassociate");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? DisassociateTableReplicationOutcome(result.GetResultWithOwnership())
+                            : DisassociateTableReplicationOutcome(std::move(result.GetError()));
+}
+
+GetChannelOutcome S3TablesClient::GetChannel(const GetChannelRequest& request) const {
+  if (!request.TableARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetChannel", "Required field: TableARN, is not set");
+    return GetChannelOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                   "Missing required field [TableARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tables/channel");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetChannelOutcome(result.GetResultWithOwnership()) : GetChannelOutcome(std::move(result.GetError()));
+}
+
 GetNamespaceOutcome S3TablesClient::GetNamespace(const GetNamespaceRequest& request) const {
   if (!request.TableBucketARNHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNamespace", "Required field: TableBucketARN, is not set");
@@ -521,6 +584,24 @@ GetNamespaceOutcome S3TablesClient::GetNamespace(const GetNamespaceRequest& requ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetNamespaceOutcome(result.GetResultWithOwnership()) : GetNamespaceOutcome(std::move(result.GetError()));
+}
+
+GetStorageLensConfigurationOutcome S3TablesClient::GetStorageLensConfiguration(const GetStorageLensConfigurationRequest& request) const {
+  if (!request.StorageLensIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetStorageLensConfiguration", "Required field: StorageLensId, is not set");
+    return GetStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                    "Missing required field [StorageLensId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStorageLensId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetStorageLensConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetStorageLensConfigurationOutcome(std::move(result.GetError()));
 }
 
 GetTableOutcome S3TablesClient::GetTable(const GetTableRequest& request) const {
@@ -967,6 +1048,18 @@ ListNamespacesOutcome S3TablesClient::ListNamespaces(const ListNamespacesRequest
   return result.IsSuccess() ? ListNamespacesOutcome(result.GetResultWithOwnership()) : ListNamespacesOutcome(std::move(result.GetError()));
 }
 
+ListStorageLensConfigurationsOutcome S3TablesClient::ListStorageLensConfigurations(
+    const ListStorageLensConfigurationsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListStorageLensConfigurationsOutcome(result.GetResultWithOwnership())
+                            : ListStorageLensConfigurationsOutcome(std::move(result.GetError()));
+}
+
 ListTableBucketsOutcome S3TablesClient::ListTableBuckets(const ListTableBucketsRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1022,6 +1115,45 @@ ListTagsForResourceOutcome S3TablesClient::ListTagsForResource(const ListTagsFor
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
                             : ListTagsForResourceOutcome(std::move(result.GetError()));
+}
+
+PutRowsOutcome S3TablesClient::PutRows(const PutRowsRequest& request) const {
+  if (!request.TableARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutRows", "Required field: TableARN, is not set");
+    return PutRowsOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                "Missing required field [TableARN]", false));
+  }
+  if (!request.PayloadFormatHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutRows", "Required field: PayloadFormat, is not set");
+    return PutRowsOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                "Missing required field [PayloadFormat]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tables/rows");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutRowsOutcome(result.GetResultWithOwnership()) : PutRowsOutcome(std::move(result.GetError()));
+}
+
+PutStorageLensConfigurationOutcome S3TablesClient::PutStorageLensConfiguration(const PutStorageLensConfigurationRequest& request) const {
+  if (!request.StorageLensIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutStorageLensConfiguration", "Required field: StorageLensId, is not set");
+    return PutStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                    "Missing required field [StorageLensId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStorageLensId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? PutStorageLensConfigurationOutcome(result.GetResultWithOwnership())
+                            : PutStorageLensConfigurationOutcome(std::move(result.GetError()));
 }
 
 PutTableBucketEncryptionOutcome S3TablesClient::PutTableBucketEncryption(const PutTableBucketEncryptionRequest& request) const {

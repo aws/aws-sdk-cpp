@@ -70,6 +70,10 @@ BackupVaultListMember& BackupVaultListMember::operator=(JsonView jsonValue) {
     m_encryptionKeyType = EncryptionKeyTypeMapper::GetEncryptionKeyTypeForName(jsonValue.GetString("EncryptionKeyType"));
     m_encryptionKeyTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ApplianceArn")) {
+    m_applianceArn = jsonValue.GetString("ApplianceArn");
+    m_applianceArnHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -126,6 +130,10 @@ JsonValue BackupVaultListMember::Jsonize() const {
 
   if (m_encryptionKeyTypeHasBeenSet) {
     payload.WithString("EncryptionKeyType", EncryptionKeyTypeMapper::GetNameForEncryptionKeyType(m_encryptionKeyType));
+  }
+
+  if (m_applianceArnHasBeenSet) {
+    payload.WithString("ApplianceArn", m_applianceArn);
   }
 
   return payload;

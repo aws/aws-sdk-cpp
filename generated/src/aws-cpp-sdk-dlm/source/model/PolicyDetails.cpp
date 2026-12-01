@@ -95,6 +95,10 @@ PolicyDetails& PolicyDetails::operator=(JsonView jsonValue) {
     }
     m_crossRegionCopyTargetsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("CrossRegionCopyConfiguration")) {
+    m_crossRegionCopyConfiguration = jsonValue.GetObject("CrossRegionCopyConfiguration");
+    m_crossRegionCopyConfigurationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("ExtendDeletion")) {
     m_extendDeletion = jsonValue.GetBool("ExtendDeletion");
     m_extendDeletionHasBeenSet = true;
@@ -190,6 +194,10 @@ JsonValue PolicyDetails::Jsonize() const {
       crossRegionCopyTargetsJsonList[crossRegionCopyTargetsIndex].AsObject(m_crossRegionCopyTargets[crossRegionCopyTargetsIndex].Jsonize());
     }
     payload.WithArray("CrossRegionCopyTargets", std::move(crossRegionCopyTargetsJsonList));
+  }
+
+  if (m_crossRegionCopyConfigurationHasBeenSet) {
+    payload.WithObject("CrossRegionCopyConfiguration", m_crossRegionCopyConfiguration.Jsonize());
   }
 
   if (m_extendDeletionHasBeenSet) {

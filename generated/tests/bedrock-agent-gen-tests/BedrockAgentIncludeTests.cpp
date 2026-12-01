@@ -494,6 +494,7 @@
 #include <aws/bedrock-agent/model/Transformation.h>
 #include <aws/bedrock-agent/model/TransformationFunction.h>
 #include <aws/bedrock-agent/model/TransformationLambdaConfiguration.h>
+#include <aws/bedrock-agent/model/TrustedIdentitySource.h>
 #include <aws/bedrock-agent/model/Type.h>
 #include <aws/bedrock-agent/model/UnfulfilledNodeInputFlowValidationDetails.h>
 #include <aws/bedrock-agent/model/UnknownConnectionConditionFlowValidationDetails.h>
@@ -531,6 +532,7 @@
 #include <aws/bedrock-agent/model/UpdateRetrievalInstructionRequest.h>
 #include <aws/bedrock-agent/model/UpdateRetrievalInstructionResult.h>
 #include <aws/bedrock-agent/model/UrlConfiguration.h>
+#include <aws/bedrock-agent/model/UserContextModeForRetrieval.h>
 #include <aws/bedrock-agent/model/ValidateFlowDefinitionRequest.h>
 #include <aws/bedrock-agent/model/ValidateFlowDefinitionResult.h>
 #include <aws/bedrock-agent/model/ValidationException.h>

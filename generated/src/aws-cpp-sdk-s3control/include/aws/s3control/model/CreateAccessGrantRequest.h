@@ -110,11 +110,16 @@ class CreateAccessGrantRequest : public S3ControlRequest {
 
   ///@{
   /**
-   * <p>The user, group, or role to which you are granting access. You can grant
-   * access to an IAM user or role. If you have added your corporate directory to
-   * Amazon Web Services IAM Identity Center and associated your Identity Center
-   * instance with your S3 Access Grants instance, the grantee can also be a
-   * corporate directory user or group.</p>
+   * <p>The user, group, role, or attribute to which you are granting access. The
+   * grantee can be an IAM user or role, a directory user or group, or an attribute.
+   * A directory user or group comes from your corporate directory. Your users can
+   * sign in through IAM Identity Center or through <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html">IAM
+   * federation with trusted identity propagation (TIP)</a>. IAM Identity Center
+   * instances use the legacy experience until you turn on the <a
+   * href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified
+   * experience for trusted identity propagation</a>. If your instance uses the
+   * legacy experience, associate it with your S3 Access Grants instance.</p>
    */
   inline const Grantee& GetGrantee() const { return m_grantee; }
   inline bool GranteeHasBeenSet() const { return m_granteeHasBeenSet; }
@@ -153,9 +158,13 @@ class CreateAccessGrantRequest : public S3ControlRequest {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center
-   * application associated with your Identity Center instance. If an application ARN
-   * is included in the request to create an access grant, the grantee can only
-   * access the S3 data through this application. </p>
+   * application associated with your Identity Center instance. If you include an
+   * application ARN in the request, the grantee can access the S3 data only through
+   * this application. This is an application-scoped grant. You can create one only
+   * for a directory user or group. Your S3 Access Grants instance must also be
+   * associated with an IAM Identity Center instance that uses the legacy experience,
+   * not the simplified experience for trusted identity propagation. Otherwise, the
+   * request fails with an <code>InvalidRequest</code> error.</p>
    */
   inline const Aws::String& GetApplicationArn() const { return m_applicationArn; }
   inline bool ApplicationArnHasBeenSet() const { return m_applicationArnHasBeenSet; }

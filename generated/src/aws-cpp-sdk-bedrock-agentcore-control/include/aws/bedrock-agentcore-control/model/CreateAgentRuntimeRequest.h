@@ -10,6 +10,7 @@
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CapacityProviderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/CpuConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/FilesystemConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/LifecycleConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/NetworkConfiguration.h>
@@ -316,6 +317,32 @@ class CreateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
 
   ///@{
   /**
+   * <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64
+   * configuration when omitted. At most one entry is permitted. Immutable after
+   * creation. Supported only with Runtime platform version V2.</p>
+   */
+  inline const Aws::Vector<CpuConfiguration>& GetCpuConfigurations() const { return m_cpuConfigurations; }
+  inline bool CpuConfigurationsHasBeenSet() const { return m_cpuConfigurationsHasBeenSet; }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  void SetCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations = std::forward<CpuConfigurationsT>(value);
+  }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  CreateAgentRuntimeRequest& WithCpuConfigurations(CpuConfigurationsT&& value) {
+    SetCpuConfigurations(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  template <typename CpuConfigurationsT = CpuConfiguration>
+  CreateAgentRuntimeRequest& AddCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations.emplace_back(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A map of tag keys and values to assign to the agent runtime. Tags enable you
    * to categorize your resources in different ways, for example, by purpose, owner,
    * or environment.</p>
@@ -440,6 +467,8 @@ class CreateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
 
   CapacityProviderConfiguration m_capacityProviderConfiguration;
 
+  Aws::Vector<CpuConfiguration> m_cpuConfigurations;
+
   Aws::Map<Aws::String, Aws::String> m_tags;
 
   Aws::String m_platformVersion;
@@ -461,6 +490,7 @@ class CreateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   bool m_environmentVariablesHasBeenSet = false;
   bool m_filesystemConfigurationsHasBeenSet = false;
   bool m_capacityProviderConfigurationHasBeenSet = false;
+  bool m_cpuConfigurationsHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_platformVersionHasBeenSet = false;
   bool m_allowedPortsHasBeenSet = false;

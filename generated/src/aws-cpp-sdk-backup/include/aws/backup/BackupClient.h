@@ -314,6 +314,43 @@ class AWS_BACKUP_API BackupClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates a local backup vault for a backup appliance. A local backup vault
+   * represents, in the Amazon Web Services Cloud, the backup storage on a backup
+   * appliance that runs in your own environment. Recovery points in a local backup
+   * vault are stored on the appliance.</p> <p>Resources that you register with a
+   * backup appliance always back up to the appliance's local backup vault. To store
+   * those recovery points in the Amazon Web Services Cloud, copy them to a backup
+   * vault or a logically air-gapped backup vault.</p> <p>Each backup appliance can
+   * have one local backup vault. A local backup vault must be encrypted with a
+   * customer managed KMS key, and you can't change the key after you create the
+   * vault.</p>  <p>Do not include sensitive data, such as passport numbers, in
+   * the name of a backup vault.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/CreateLocalBackupVault">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateLocalBackupVaultOutcome CreateLocalBackupVault(const Model::CreateLocalBackupVaultRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateLocalBackupVault that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateLocalBackupVaultRequestT = Model::CreateLocalBackupVaultRequest>
+  Model::CreateLocalBackupVaultOutcomeCallable CreateLocalBackupVaultCallable(const CreateLocalBackupVaultRequestT& request) const {
+    return SubmitCallable(&BackupClient::CreateLocalBackupVault, request);
+  }
+
+  /**
+   * An Async wrapper for CreateLocalBackupVault that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateLocalBackupVaultRequestT = Model::CreateLocalBackupVaultRequest>
+  void CreateLocalBackupVaultAsync(const CreateLocalBackupVaultRequestT& request,
+                                   const CreateLocalBackupVaultResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BackupClient::CreateLocalBackupVault, request, handler, context);
+  }
+
+  /**
    * <p>Creates a logical container to where backups may be copied.</p> <p>This
    * request includes a name, the Region, the maximum number of retention days, the
    * minimum number of retention days, and optionally can include tags and a creator

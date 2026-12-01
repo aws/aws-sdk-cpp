@@ -66,12 +66,34 @@ class ResourceNotFoundException {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The type of the resource that wasn't found. This field is present only when
+   * known.</p>
+   */
+  inline const Aws::String& GetResourceType() const { return m_resourceType; }
+  inline bool ResourceTypeHasBeenSet() const { return m_resourceTypeHasBeenSet; }
+  template <typename ResourceTypeT = Aws::String>
+  void SetResourceType(ResourceTypeT&& value) {
+    m_resourceTypeHasBeenSet = true;
+    m_resourceType = std::forward<ResourceTypeT>(value);
+  }
+  template <typename ResourceTypeT = Aws::String>
+  ResourceNotFoundException& WithResourceType(ResourceTypeT&& value) {
+    SetResourceType(std::forward<ResourceTypeT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_message;
 
   Aws::String m_resourceId;
+
+  Aws::String m_resourceType;
   bool m_messageHasBeenSet = false;
   bool m_resourceIdHasBeenSet = false;
+  bool m_resourceTypeHasBeenSet = false;
 };
 
 }  // namespace Model

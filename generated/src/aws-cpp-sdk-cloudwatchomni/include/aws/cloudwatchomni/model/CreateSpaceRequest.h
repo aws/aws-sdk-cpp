@@ -7,6 +7,7 @@
 #include <aws/cloudwatchomni/CloudWatchOmniRequest.h>
 #include <aws/cloudwatchomni/CloudWatchOmni_EXPORTS.h>
 #include <aws/cloudwatchomni/model/EncryptionConfiguration.h>
+#include <aws/cloudwatchomni/model/SpaceIdentityCenterConfiguration.h>
 #include <aws/core/utils/UUID.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -67,6 +68,24 @@ class CreateSpaceRequest : public CloudWatchOmniRequest {
   template <typename DomainIdT = Aws::String>
   CreateSpaceRequest& WithDomainId(DomainIdT&& value) {
     SetDomainId(std::forward<DomainIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Identity Center settings for this space. Omit to use the space's Region.</p>
+   */
+  inline const SpaceIdentityCenterConfiguration& GetIdentityCenterConfiguration() const { return m_identityCenterConfiguration; }
+  inline bool IdentityCenterConfigurationHasBeenSet() const { return m_identityCenterConfigurationHasBeenSet; }
+  template <typename IdentityCenterConfigurationT = SpaceIdentityCenterConfiguration>
+  void SetIdentityCenterConfiguration(IdentityCenterConfigurationT&& value) {
+    m_identityCenterConfigurationHasBeenSet = true;
+    m_identityCenterConfiguration = std::forward<IdentityCenterConfigurationT>(value);
+  }
+  template <typename IdentityCenterConfigurationT = SpaceIdentityCenterConfiguration>
+  CreateSpaceRequest& WithIdentityCenterConfiguration(IdentityCenterConfigurationT&& value) {
+    SetIdentityCenterConfiguration(std::forward<IdentityCenterConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -176,6 +195,8 @@ class CreateSpaceRequest : public CloudWatchOmniRequest {
 
   Aws::String m_domainId;
 
+  SpaceIdentityCenterConfiguration m_identityCenterConfiguration;
+
   Aws::String m_dataAccessRoleArn;
 
   Aws::String m_agentCoreEvaluationRoleArn;
@@ -187,6 +208,7 @@ class CreateSpaceRequest : public CloudWatchOmniRequest {
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
   bool m_nameHasBeenSet = false;
   bool m_domainIdHasBeenSet = false;
+  bool m_identityCenterConfigurationHasBeenSet = false;
   bool m_dataAccessRoleArnHasBeenSet = false;
   bool m_agentCoreEvaluationRoleArnHasBeenSet = false;
   bool m_encryptionConfigurationHasBeenSet = false;

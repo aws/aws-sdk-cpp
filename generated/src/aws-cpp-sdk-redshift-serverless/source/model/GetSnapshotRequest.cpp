@@ -15,16 +15,16 @@ using namespace Aws::Utils;
 Aws::String GetSnapshotRequest::SerializePayload() const {
   JsonValue payload;
 
+  if (m_snapshotNameHasBeenSet) {
+    payload.WithString("snapshotName", m_snapshotName);
+  }
+
   if (m_ownerAccountHasBeenSet) {
     payload.WithString("ownerAccount", m_ownerAccount);
   }
 
   if (m_snapshotArnHasBeenSet) {
     payload.WithString("snapshotArn", m_snapshotArn);
-  }
-
-  if (m_snapshotNameHasBeenSet) {
-    payload.WithString("snapshotName", m_snapshotName);
   }
 
   return payload.View().WriteReadable();

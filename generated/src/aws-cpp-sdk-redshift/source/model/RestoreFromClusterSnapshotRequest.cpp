@@ -195,6 +195,10 @@ Aws::String RestoreFromClusterSnapshotRequest::SerializePayload() const {
     ss << "RedshiftIdcApplicationArn=" << StringUtils::URLEncode(m_redshiftIdcApplicationArn.c_str()) << "&";
   }
 
+  if (m_identityConfigurationHasBeenSet) {
+    m_identityConfiguration.OutputToStream(ss, "IdentityConfiguration");
+  }
+
   ss << "Version=2012-12-01";
   return ss.str();
 }

@@ -34,6 +34,10 @@ Aws::String ListHookResultsRequest::SerializePayload() const {
     ss << "NextToken=" << StringUtils::URLEncode(m_nextToken.c_str()) << "&";
   }
 
+  if (m_hookCategoryHasBeenSet) {
+    ss << "HookCategory=" << StringUtils::URLEncode(HookCategoryMapper::GetNameForHookCategory(m_hookCategory)) << "&";
+  }
+
   ss << "Version=2010-05-15";
   return ss.str();
 }

@@ -18,13 +18,6 @@ namespace Model {
 VpcEndpoint::VpcEndpoint(JsonView jsonValue) { *this = jsonValue; }
 
 VpcEndpoint& VpcEndpoint::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("networkInterfaces")) {
-    Aws::Utils::Array<JsonView> networkInterfacesJsonList = jsonValue.GetArray("networkInterfaces");
-    for (unsigned networkInterfacesIndex = 0; networkInterfacesIndex < networkInterfacesJsonList.GetLength(); ++networkInterfacesIndex) {
-      m_networkInterfaces.push_back(networkInterfacesJsonList[networkInterfacesIndex].AsObject());
-    }
-    m_networkInterfacesHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("vpcEndpointId")) {
     m_vpcEndpointId = jsonValue.GetString("vpcEndpointId");
     m_vpcEndpointIdHasBeenSet = true;
@@ -33,19 +26,18 @@ VpcEndpoint& VpcEndpoint::operator=(JsonView jsonValue) {
     m_vpcId = jsonValue.GetString("vpcId");
     m_vpcIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("networkInterfaces")) {
+    Aws::Utils::Array<JsonView> networkInterfacesJsonList = jsonValue.GetArray("networkInterfaces");
+    for (unsigned networkInterfacesIndex = 0; networkInterfacesIndex < networkInterfacesJsonList.GetLength(); ++networkInterfacesIndex) {
+      m_networkInterfaces.push_back(networkInterfacesJsonList[networkInterfacesIndex].AsObject());
+    }
+    m_networkInterfacesHasBeenSet = true;
+  }
   return *this;
 }
 
 JsonValue VpcEndpoint::Jsonize() const {
   JsonValue payload;
-
-  if (m_networkInterfacesHasBeenSet) {
-    Aws::Utils::Array<JsonValue> networkInterfacesJsonList(m_networkInterfaces.size());
-    for (unsigned networkInterfacesIndex = 0; networkInterfacesIndex < networkInterfacesJsonList.GetLength(); ++networkInterfacesIndex) {
-      networkInterfacesJsonList[networkInterfacesIndex].AsObject(m_networkInterfaces[networkInterfacesIndex].Jsonize());
-    }
-    payload.WithArray("networkInterfaces", std::move(networkInterfacesJsonList));
-  }
 
   if (m_vpcEndpointIdHasBeenSet) {
     payload.WithString("vpcEndpointId", m_vpcEndpointId);
@@ -53,6 +45,14 @@ JsonValue VpcEndpoint::Jsonize() const {
 
   if (m_vpcIdHasBeenSet) {
     payload.WithString("vpcId", m_vpcId);
+  }
+
+  if (m_networkInterfacesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> networkInterfacesJsonList(m_networkInterfaces.size());
+    for (unsigned networkInterfacesIndex = 0; networkInterfacesIndex < networkInterfacesJsonList.GetLength(); ++networkInterfacesIndex) {
+      networkInterfacesJsonList[networkInterfacesIndex].AsObject(m_networkInterfaces[networkInterfacesIndex].Jsonize());
+    }
+    payload.WithArray("networkInterfaces", std::move(networkInterfacesJsonList));
   }
 
   return payload;

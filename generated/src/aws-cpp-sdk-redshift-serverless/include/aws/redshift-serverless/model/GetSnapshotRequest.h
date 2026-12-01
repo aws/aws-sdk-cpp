@@ -32,6 +32,24 @@ class GetSnapshotRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The name of the snapshot to return.</p>
+   */
+  inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
+  inline bool SnapshotNameHasBeenSet() const { return m_snapshotNameHasBeenSet; }
+  template <typename SnapshotNameT = Aws::String>
+  void SetSnapshotName(SnapshotNameT&& value) {
+    m_snapshotNameHasBeenSet = true;
+    m_snapshotName = std::forward<SnapshotNameT>(value);
+  }
+  template <typename SnapshotNameT = Aws::String>
+  GetSnapshotRequest& WithSnapshotName(SnapshotNameT&& value) {
+    SetSnapshotName(std::forward<SnapshotNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The owner Amazon Web Services account of a snapshot shared with another
    * user.</p>
    */
@@ -66,33 +84,15 @@ class GetSnapshotRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The name of the snapshot to return.</p>
-   */
-  inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
-  inline bool SnapshotNameHasBeenSet() const { return m_snapshotNameHasBeenSet; }
-  template <typename SnapshotNameT = Aws::String>
-  void SetSnapshotName(SnapshotNameT&& value) {
-    m_snapshotNameHasBeenSet = true;
-    m_snapshotName = std::forward<SnapshotNameT>(value);
-  }
-  template <typename SnapshotNameT = Aws::String>
-  GetSnapshotRequest& WithSnapshotName(SnapshotNameT&& value) {
-    SetSnapshotName(std::forward<SnapshotNameT>(value));
-    return *this;
-  }
-  ///@}
  private:
+  Aws::String m_snapshotName;
+
   Aws::String m_ownerAccount;
 
   Aws::String m_snapshotArn;
-
-  Aws::String m_snapshotName;
+  bool m_snapshotNameHasBeenSet = false;
   bool m_ownerAccountHasBeenSet = false;
   bool m_snapshotArnHasBeenSet = false;
-  bool m_snapshotNameHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -55,6 +55,8 @@ class AssociateWebACLRequest : public WAFV2Request {
    * </p> <p>The ARN must be in one of the following formats:</p> <ul> <li> <p>For an
    * Application Load Balancer:
    * <code>arn:<i>partition</i>:elasticloadbalancing:<i>region</i>:<i>account-id</i>:loadbalancer/app/<i>load-balancer-name</i>/<i>load-balancer-id</i>
+   * </code> </p> </li> <li> <p>For an Elastic Load Balancing for Envoy proxy:
+   * <code>arn:<i>partition</i>:elasticloadbalancing:<i>region</i>:<i>account-id</i>:proxy/<i>proxy-name</i>:<i>proxy-id</i>
    * </code> </p> </li> <li> <p>For an Amazon API Gateway REST API:
    * <code>arn:<i>partition</i>:apigateway:<i>region</i>::/restapis/<i>api-id</i>/stages/<i>stage-name</i>
    * </code> </p> </li> <li> <p>For an AppSync GraphQL API:
@@ -67,6 +69,8 @@ class AssociateWebACLRequest : public WAFV2Request {
    * <code>arn:<i>partition</i>:ec2:<i>region</i>:<i>account-id</i>:verified-access-instance/<i>instance-id</i>
    * </code> </p> </li> <li> <p>For an Amplify application:
    * <code>arn:<i>partition</i>:amplify:<i>region</i>:<i>account-id</i>:apps/<i>app-id</i>
+   * </code> </p> </li> <li> <p>For an Amazon Web Services Amplify Gen 3 application:
+   * <code>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i>
    * </code> </p> </li> <li> <p>For an Amazon Bedrock AgentCore Gateway:
    * <code>arn:<i>partition</i>:bedrock-agentcore:<i>region</i>:<i>account-id</i>:gateway/<i>gateway-id</i>
    * </code> </p> </li> </ul>

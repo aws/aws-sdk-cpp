@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/lakeformation/LakeFormation_EXPORTS.h>
 #include <aws/lakeformation/model/DataLakePrincipal.h>
+#include <aws/lakeformation/model/IdpSettings.h>
 #include <aws/lakeformation/model/PrincipalPermissions.h>
 
 #include <utility>
@@ -310,6 +311,27 @@ class DataLakeSettings {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Use these settings to control access for a session with a propagated identity
+   * from an external identity provider (IdP).</p> <p>If you omit
+   * <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake
+   * Formation preserves your stored IdP settings.</p>
+   */
+  inline const IdpSettings& GetIdpSettings() const { return m_idpSettings; }
+  inline bool IdpSettingsHasBeenSet() const { return m_idpSettingsHasBeenSet; }
+  template <typename IdpSettingsT = IdpSettings>
+  void SetIdpSettings(IdpSettingsT&& value) {
+    m_idpSettingsHasBeenSet = true;
+    m_idpSettings = std::forward<IdpSettingsT>(value);
+  }
+  template <typename IdpSettingsT = IdpSettings>
+  DataLakeSettings& WithIdpSettings(IdpSettingsT&& value) {
+    SetIdpSettings(std::forward<IdpSettingsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<DataLakePrincipal> m_dataLakeAdmins;
 
@@ -330,6 +352,8 @@ class DataLakeSettings {
   Aws::Vector<DataLakePrincipal> m_externalDataFilteringAllowList;
 
   Aws::Vector<Aws::String> m_authorizedSessionTagValueList;
+
+  IdpSettings m_idpSettings;
   bool m_dataLakeAdminsHasBeenSet = false;
   bool m_readOnlyAdminsHasBeenSet = false;
   bool m_createDatabaseDefaultPermissionsHasBeenSet = false;
@@ -340,6 +364,7 @@ class DataLakeSettings {
   bool m_allowFullTableExternalDataAccessHasBeenSet = false;
   bool m_externalDataFilteringAllowListHasBeenSet = false;
   bool m_authorizedSessionTagValueListHasBeenSet = false;
+  bool m_idpSettingsHasBeenSet = false;
 };
 
 }  // namespace Model

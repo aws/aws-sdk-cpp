@@ -58,6 +58,11 @@ IdentityCenterConfiguration& IdentityCenterConfiguration::operator=(const std::s
                   }
                 }
                 m_identityCenterInstanceArnHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "crossRegionConfiguration") {
+                m_crossRegionConfiguration = IdentityCenterCrossRegionConfiguration(decoder);
+                m_crossRegionConfigurationHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -113,6 +118,11 @@ IdentityCenterConfiguration& IdentityCenterConfiguration::operator=(const std::s
                 }
               }
               m_identityCenterInstanceArnHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "crossRegionConfiguration") {
+              m_crossRegionConfiguration = IdentityCenterCrossRegionConfiguration(decoder);
+              m_crossRegionConfigurationHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -132,12 +142,20 @@ void IdentityCenterConfiguration::CborEncode(Aws::Crt::Cbor::CborEncoder& encode
   if (m_identityCenterInstanceArnHasBeenSet) {
     mapSize++;
   }
+  if (m_crossRegionConfigurationHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
   if (m_identityCenterInstanceArnHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("identityCenterInstanceArn"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_identityCenterInstanceArn.c_str()));
+  }
+
+  if (m_crossRegionConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("crossRegionConfiguration"));
+    m_crossRegionConfiguration.CborEncode(encoder);
   }
 }
 

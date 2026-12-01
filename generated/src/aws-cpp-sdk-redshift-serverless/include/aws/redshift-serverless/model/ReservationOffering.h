@@ -35,18 +35,18 @@ class ReservationOffering {
 
   ///@{
   /**
-   * <p>The currency code for the offering.</p>
+   * <p>The offering identifier.</p>
    */
-  inline const Aws::String& GetCurrencyCode() const { return m_currencyCode; }
-  inline bool CurrencyCodeHasBeenSet() const { return m_currencyCodeHasBeenSet; }
-  template <typename CurrencyCodeT = Aws::String>
-  void SetCurrencyCode(CurrencyCodeT&& value) {
-    m_currencyCodeHasBeenSet = true;
-    m_currencyCode = std::forward<CurrencyCodeT>(value);
+  inline const Aws::String& GetOfferingId() const { return m_offeringId; }
+  inline bool OfferingIdHasBeenSet() const { return m_offeringIdHasBeenSet; }
+  template <typename OfferingIdT = Aws::String>
+  void SetOfferingId(OfferingIdT&& value) {
+    m_offeringIdHasBeenSet = true;
+    m_offeringId = std::forward<OfferingIdT>(value);
   }
-  template <typename CurrencyCodeT = Aws::String>
-  ReservationOffering& WithCurrencyCode(CurrencyCodeT&& value) {
-    SetCurrencyCode(std::forward<CurrencyCodeT>(value));
+  template <typename OfferingIdT = Aws::String>
+  ReservationOffering& WithOfferingId(OfferingIdT&& value) {
+    SetOfferingId(std::forward<OfferingIdT>(value));
     return *this;
   }
   ///@}
@@ -69,6 +69,22 @@ class ReservationOffering {
 
   ///@{
   /**
+   * <p>The up-front price you are charged for the reservation.</p>
+   */
+  inline double GetUpfrontCharge() const { return m_upfrontCharge; }
+  inline bool UpfrontChargeHasBeenSet() const { return m_upfrontChargeHasBeenSet; }
+  inline void SetUpfrontCharge(double value) {
+    m_upfrontChargeHasBeenSet = true;
+    m_upfrontCharge = value;
+  }
+  inline ReservationOffering& WithUpfrontCharge(double value) {
+    SetUpfrontCharge(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The rate you are charged for each hour the reservation is active.</p>
    */
   inline double GetHourlyCharge() const { return m_hourlyCharge; }
@@ -85,18 +101,18 @@ class ReservationOffering {
 
   ///@{
   /**
-   * <p>The offering identifier.</p>
+   * <p>The currency code for the offering.</p>
    */
-  inline const Aws::String& GetOfferingId() const { return m_offeringId; }
-  inline bool OfferingIdHasBeenSet() const { return m_offeringIdHasBeenSet; }
-  template <typename OfferingIdT = Aws::String>
-  void SetOfferingId(OfferingIdT&& value) {
-    m_offeringIdHasBeenSet = true;
-    m_offeringId = std::forward<OfferingIdT>(value);
+  inline const Aws::String& GetCurrencyCode() const { return m_currencyCode; }
+  inline bool CurrencyCodeHasBeenSet() const { return m_currencyCodeHasBeenSet; }
+  template <typename CurrencyCodeT = Aws::String>
+  void SetCurrencyCode(CurrencyCodeT&& value) {
+    m_currencyCodeHasBeenSet = true;
+    m_currencyCode = std::forward<CurrencyCodeT>(value);
   }
-  template <typename OfferingIdT = Aws::String>
-  ReservationOffering& WithOfferingId(OfferingIdT&& value) {
-    SetOfferingId(std::forward<OfferingIdT>(value));
+  template <typename CurrencyCodeT = Aws::String>
+  ReservationOffering& WithCurrencyCode(CurrencyCodeT&& value) {
+    SetCurrencyCode(std::forward<CurrencyCodeT>(value));
     return *this;
   }
   ///@}
@@ -116,40 +132,24 @@ class ReservationOffering {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The up-front price you are charged for the reservation.</p>
-   */
-  inline double GetUpfrontCharge() const { return m_upfrontCharge; }
-  inline bool UpfrontChargeHasBeenSet() const { return m_upfrontChargeHasBeenSet; }
-  inline void SetUpfrontCharge(double value) {
-    m_upfrontChargeHasBeenSet = true;
-    m_upfrontCharge = value;
-  }
-  inline ReservationOffering& WithUpfrontCharge(double value) {
-    SetUpfrontCharge(value);
-    return *this;
-  }
-  ///@}
  private:
-  Aws::String m_currencyCode;
+  Aws::String m_offeringId;
 
   int m_duration{0};
 
+  double m_upfrontCharge{0.0};
+
   double m_hourlyCharge{0.0};
 
-  Aws::String m_offeringId;
+  Aws::String m_currencyCode;
 
   OfferingType m_offeringType{OfferingType::NOT_SET};
-
-  double m_upfrontCharge{0.0};
-  bool m_currencyCodeHasBeenSet = false;
-  bool m_durationHasBeenSet = false;
-  bool m_hourlyChargeHasBeenSet = false;
   bool m_offeringIdHasBeenSet = false;
-  bool m_offeringTypeHasBeenSet = false;
+  bool m_durationHasBeenSet = false;
   bool m_upfrontChargeHasBeenSet = false;
+  bool m_hourlyChargeHasBeenSet = false;
+  bool m_currencyCodeHasBeenSet = false;
+  bool m_offeringTypeHasBeenSet = false;
 };
 
 }  // namespace Model

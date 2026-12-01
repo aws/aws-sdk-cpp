@@ -1726,8 +1726,8 @@ class AWS_REDSHIFT_API RedshiftClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
-   * <p>Returns a list of attributes attached to an account</p><p><h3>See Also:</h3>
-   * <a
+   * <p>Returns the attributes and account-level settings of your Amazon Redshift
+   * account, grouped by functional area.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/DescribeAccountAttributes">AWS
    * API Reference</a></p>
    */
@@ -3524,6 +3524,36 @@ class AWS_REDSHIFT_API RedshiftClient : public Aws::Client::AWSXMLClient,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                 const ListRecommendationsRequestT& request = {}) const {
     return SubmitAsync(&RedshiftClient::ListRecommendations, request, handler, context);
+  }
+
+  /**
+   * <p>Modifies the account-level settings for Amazon Redshift in the current Amazon
+   * Web Services Region. Account-level settings are the default for provisioned
+   * clusters and Redshift Serverless namespaces in the Region that don't override
+   * them.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ModifyAccountAttributes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ModifyAccountAttributesOutcome ModifyAccountAttributes(const Model::ModifyAccountAttributesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ModifyAccountAttributes that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ModifyAccountAttributesRequestT = Model::ModifyAccountAttributesRequest>
+  Model::ModifyAccountAttributesOutcomeCallable ModifyAccountAttributesCallable(const ModifyAccountAttributesRequestT& request = {}) const {
+    return SubmitCallable(&RedshiftClient::ModifyAccountAttributes, request);
+  }
+
+  /**
+   * An Async wrapper for ModifyAccountAttributes that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ModifyAccountAttributesRequestT = Model::ModifyAccountAttributesRequest>
+  void ModifyAccountAttributesAsync(const ModifyAccountAttributesResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                    const ModifyAccountAttributesRequestT& request = {}) const {
+    return SubmitAsync(&RedshiftClient::ModifyAccountAttributes, request, handler, context);
   }
 
   /**

@@ -40,7 +40,8 @@ class Workspace {
   /**
    * <p>Controls who can access the workspace. Valid values are: <code>ALL</code>
    * (all users), <code>ASSIGNED</code> (only assigned users and routing profiles),
-   * and <code>NONE</code> (not visible).</p>
+   * <code>PUBLIC</code> (end customers who sign in with a customer profile), and
+   * <code>NONE</code> (not visible).</p>
    */
   inline Visibility GetVisibility() const { return m_visibility; }
   inline bool VisibilityHasBeenSet() const { return m_visibilityHasBeenSet; }

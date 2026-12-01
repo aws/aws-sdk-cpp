@@ -10,6 +10,7 @@
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/SecondaryNetworkType.h>
 #include <aws/ec2/model/SecondarySubnetIpv4CidrBlockAssociation.h>
+#include <aws/ec2/model/SecondarySubnetIpv6CidrBlockAssociation.h>
 #include <aws/ec2/model/SecondarySubnetState.h>
 #include <aws/ec2/model/Tag.h>
 
@@ -246,6 +247,34 @@ class SecondarySubnet {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Information about the IPv6 CIDR blocks associated with the secondary subnet.
+   * This value is returned only for secondary subnets in <code>virtual-edge</code>
+   * secondary networks.</p>
+   */
+  inline const Aws::Vector<SecondarySubnetIpv6CidrBlockAssociation>& GetIpv6CidrBlockAssociations() const {
+    return m_ipv6CidrBlockAssociations;
+  }
+  inline bool Ipv6CidrBlockAssociationsHasBeenSet() const { return m_ipv6CidrBlockAssociationsHasBeenSet; }
+  template <typename Ipv6CidrBlockAssociationsT = Aws::Vector<SecondarySubnetIpv6CidrBlockAssociation>>
+  void SetIpv6CidrBlockAssociations(Ipv6CidrBlockAssociationsT&& value) {
+    m_ipv6CidrBlockAssociationsHasBeenSet = true;
+    m_ipv6CidrBlockAssociations = std::forward<Ipv6CidrBlockAssociationsT>(value);
+  }
+  template <typename Ipv6CidrBlockAssociationsT = Aws::Vector<SecondarySubnetIpv6CidrBlockAssociation>>
+  SecondarySubnet& WithIpv6CidrBlockAssociations(Ipv6CidrBlockAssociationsT&& value) {
+    SetIpv6CidrBlockAssociations(std::forward<Ipv6CidrBlockAssociationsT>(value));
+    return *this;
+  }
+  template <typename Ipv6CidrBlockAssociationsT = SecondarySubnetIpv6CidrBlockAssociation>
+  SecondarySubnet& AddIpv6CidrBlockAssociations(Ipv6CidrBlockAssociationsT&& value) {
+    m_ipv6CidrBlockAssociationsHasBeenSet = true;
+    m_ipv6CidrBlockAssociations.emplace_back(std::forward<Ipv6CidrBlockAssociationsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_secondarySubnetId;
 
@@ -268,6 +297,8 @@ class SecondarySubnet {
   Aws::String m_stateReason;
 
   Aws::Vector<Tag> m_tags;
+
+  Aws::Vector<SecondarySubnetIpv6CidrBlockAssociation> m_ipv6CidrBlockAssociations;
   bool m_secondarySubnetIdHasBeenSet = false;
   bool m_secondarySubnetArnHasBeenSet = false;
   bool m_secondaryNetworkIdHasBeenSet = false;
@@ -279,6 +310,7 @@ class SecondarySubnet {
   bool m_stateHasBeenSet = false;
   bool m_stateReasonHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_ipv6CidrBlockAssociationsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/ResponseMetadata.h>
+#include <aws/ec2/model/TrimState.h>
 #include <aws/ec2/model/VolumeAttachmentState.h>
 
 #include <utility>
@@ -105,6 +106,77 @@ class VolumeAttachment {
   }
   inline VolumeAttachment& WithEbsCardIndex(int value) {
     SetEbsCardIndex(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The name of the Availability Zone of the attachment. For a Multi-Availability
+   * Zone volume, compare this value with the volume's <code>AvailabilityZone</code>
+   * (the active Availability Zone) and the standby Availability Zone in its
+   * <code>MultiAvailabilityZoneConfiguration</code> to determine whether the
+   * instance is in the active or the standby Availability Zone.</p>
+   */
+  inline const Aws::String& GetAvailabilityZone() const { return m_availabilityZone; }
+  inline bool AvailabilityZoneHasBeenSet() const { return m_availabilityZoneHasBeenSet; }
+  template <typename AvailabilityZoneT = Aws::String>
+  void SetAvailabilityZone(AvailabilityZoneT&& value) {
+    m_availabilityZoneHasBeenSet = true;
+    m_availabilityZone = std::forward<AvailabilityZoneT>(value);
+  }
+  template <typename AvailabilityZoneT = Aws::String>
+  VolumeAttachment& WithAvailabilityZone(AvailabilityZoneT&& value) {
+    SetAvailabilityZone(std::forward<AvailabilityZoneT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the Availability Zone of the attachment. For a Multi-Availability
+   * Zone volume, compare this value with the volume's
+   * <code>AvailabilityZoneId</code> (the active Availability Zone) and the standby
+   * Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to
+   * determine whether the instance is in the active or the standby Availability
+   * Zone.</p>
+   */
+  inline const Aws::String& GetAvailabilityZoneId() const { return m_availabilityZoneId; }
+  inline bool AvailabilityZoneIdHasBeenSet() const { return m_availabilityZoneIdHasBeenSet; }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  void SetAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    m_availabilityZoneIdHasBeenSet = true;
+    m_availabilityZoneId = std::forward<AvailabilityZoneIdT>(value);
+  }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  VolumeAttachment& WithAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    SetAvailabilityZoneId(std::forward<AvailabilityZoneIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A read-only value that indicates whether the volume is reporting TRIM support
+   * to the operating system for this attachment. Amazon EBS sets this value from the
+   * volume's <code>TrimOnAttach</code> setting when the volume attaches, and the
+   * value doesn't change for the life of the attachment. You can't set
+   * <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>,
+   * then detach and reattach the volume. For volumes with Multi-Attach enabled, each
+   * attachment has its own <code>TrimState</code>. This value isn't returned for
+   * unattached volumes.</p> <p>Valid values:</p> <ul> <li> <p> <code>enabled</code>:
+   * The volume reports TRIM support to the operating system.</p> </li> <li> <p>
+   * <code>disabled</code>: The volume does not report TRIM support to the operating
+   * system.</p> </li> </ul>
+   */
+  inline TrimState GetTrimState() const { return m_trimState; }
+  inline bool TrimStateHasBeenSet() const { return m_trimStateHasBeenSet; }
+  inline void SetTrimState(TrimState value) {
+    m_trimStateHasBeenSet = true;
+    m_trimState = value;
+  }
+  inline VolumeAttachment& WithTrimState(TrimState value) {
+    SetTrimState(value);
     return *this;
   }
   ///@}
@@ -222,6 +294,12 @@ class VolumeAttachment {
 
   int m_ebsCardIndex{0};
 
+  Aws::String m_availabilityZone;
+
+  Aws::String m_availabilityZoneId;
+
+  TrimState m_trimState{TrimState::NOT_SET};
+
   Aws::String m_volumeId;
 
   Aws::String m_instanceId;
@@ -237,6 +315,9 @@ class VolumeAttachment {
   bool m_associatedResourceHasBeenSet = false;
   bool m_instanceOwningServiceHasBeenSet = false;
   bool m_ebsCardIndexHasBeenSet = false;
+  bool m_availabilityZoneHasBeenSet = false;
+  bool m_availabilityZoneIdHasBeenSet = false;
+  bool m_trimStateHasBeenSet = false;
   bool m_volumeIdHasBeenSet = false;
   bool m_instanceIdHasBeenSet = false;
   bool m_deviceHasBeenSet = false;

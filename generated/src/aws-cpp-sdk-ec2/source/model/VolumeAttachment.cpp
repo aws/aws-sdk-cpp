@@ -45,6 +45,22 @@ VolumeAttachment& VolumeAttachment::operator=(const XmlNode& xmlNode) {
           StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(ebsCardIndexNode.GetText()).c_str()).c_str());
       m_ebsCardIndexHasBeenSet = true;
     }
+    XmlNode availabilityZoneNode = resultNode.FirstChild("availabilityZone");
+    if (!availabilityZoneNode.IsNull()) {
+      m_availabilityZone = Aws::Utils::Xml::DecodeEscapedXmlText(availabilityZoneNode.GetText());
+      m_availabilityZoneHasBeenSet = true;
+    }
+    XmlNode availabilityZoneIdNode = resultNode.FirstChild("availabilityZoneId");
+    if (!availabilityZoneIdNode.IsNull()) {
+      m_availabilityZoneId = Aws::Utils::Xml::DecodeEscapedXmlText(availabilityZoneIdNode.GetText());
+      m_availabilityZoneIdHasBeenSet = true;
+    }
+    XmlNode trimStateNode = resultNode.FirstChild("trimState");
+    if (!trimStateNode.IsNull()) {
+      m_trimState =
+          TrimStateMapper::GetTrimStateForName(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(trimStateNode.GetText()).c_str()));
+      m_trimStateHasBeenSet = true;
+    }
     XmlNode volumeIdNode = resultNode.FirstChild("volumeId");
     if (!volumeIdNode.IsNull()) {
       m_volumeId = Aws::Utils::Xml::DecodeEscapedXmlText(volumeIdNode.GetText());
@@ -95,6 +111,19 @@ void VolumeAttachment::OutputToStream(Aws::OStream& oStream, const char* locatio
     oStream << location << index << locationValue << ".EbsCardIndex=" << m_ebsCardIndex << "&";
   }
 
+  if (m_availabilityZoneHasBeenSet) {
+    oStream << location << index << locationValue << ".AvailabilityZone=" << StringUtils::URLEncode(m_availabilityZone.c_str()) << "&";
+  }
+
+  if (m_availabilityZoneIdHasBeenSet) {
+    oStream << location << index << locationValue << ".AvailabilityZoneId=" << StringUtils::URLEncode(m_availabilityZoneId.c_str()) << "&";
+  }
+
+  if (m_trimStateHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".TrimState=" << StringUtils::URLEncode(TrimStateMapper::GetNameForTrimState(m_trimState)) << "&";
+  }
+
   if (m_volumeIdHasBeenSet) {
     oStream << location << index << locationValue << ".VolumeId=" << StringUtils::URLEncode(m_volumeId.c_str()) << "&";
   }
@@ -134,6 +163,15 @@ void VolumeAttachment::OutputToStream(Aws::OStream& oStream, const char* locatio
   }
   if (m_ebsCardIndexHasBeenSet) {
     oStream << location << ".EbsCardIndex=" << m_ebsCardIndex << "&";
+  }
+  if (m_availabilityZoneHasBeenSet) {
+    oStream << location << ".AvailabilityZone=" << StringUtils::URLEncode(m_availabilityZone.c_str()) << "&";
+  }
+  if (m_availabilityZoneIdHasBeenSet) {
+    oStream << location << ".AvailabilityZoneId=" << StringUtils::URLEncode(m_availabilityZoneId.c_str()) << "&";
+  }
+  if (m_trimStateHasBeenSet) {
+    oStream << location << ".TrimState=" << StringUtils::URLEncode(TrimStateMapper::GetNameForTrimState(m_trimState)) << "&";
   }
   if (m_volumeIdHasBeenSet) {
     oStream << location << ".VolumeId=" << StringUtils::URLEncode(m_volumeId.c_str()) << "&";

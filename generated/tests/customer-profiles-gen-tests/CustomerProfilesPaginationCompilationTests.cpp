@@ -15,6 +15,7 @@
 #include <aws/customer-profiles/model/ListSegmentDefinitionsPaginationTraits.h>
 #include <aws/customer-profiles/model/ListDomainObjectTypesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListRuleBasedMatchesPaginationTraits.h>
+#include <aws/customer-profiles/model/ListIntentTypesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListObjectTypeAttributesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListRecommenderRecipesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListDomainLayoutsPaginationTraits.h>

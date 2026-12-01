@@ -6,7 +6,9 @@
 #pragma once
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
+#include <aws/ecr-public/model/AssociatedRepository.h>
 
 #include <utility>
 
@@ -128,6 +130,30 @@ class Repository {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The repositories that are associated with this repository.</p>
+   */
+  inline const Aws::Vector<AssociatedRepository>& GetAssociatedRepositories() const { return m_associatedRepositories; }
+  inline bool AssociatedRepositoriesHasBeenSet() const { return m_associatedRepositoriesHasBeenSet; }
+  template <typename AssociatedRepositoriesT = Aws::Vector<AssociatedRepository>>
+  void SetAssociatedRepositories(AssociatedRepositoriesT&& value) {
+    m_associatedRepositoriesHasBeenSet = true;
+    m_associatedRepositories = std::forward<AssociatedRepositoriesT>(value);
+  }
+  template <typename AssociatedRepositoriesT = Aws::Vector<AssociatedRepository>>
+  Repository& WithAssociatedRepositories(AssociatedRepositoriesT&& value) {
+    SetAssociatedRepositories(std::forward<AssociatedRepositoriesT>(value));
+    return *this;
+  }
+  template <typename AssociatedRepositoriesT = AssociatedRepository>
+  Repository& AddAssociatedRepositories(AssociatedRepositoriesT&& value) {
+    m_associatedRepositoriesHasBeenSet = true;
+    m_associatedRepositories.emplace_back(std::forward<AssociatedRepositoriesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_repositoryArn;
 
@@ -138,11 +164,14 @@ class Repository {
   Aws::String m_repositoryUri;
 
   Aws::Utils::DateTime m_createdAt{};
+
+  Aws::Vector<AssociatedRepository> m_associatedRepositories;
   bool m_repositoryArnHasBeenSet = false;
   bool m_registryIdHasBeenSet = false;
   bool m_repositoryNameHasBeenSet = false;
   bool m_repositoryUriHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
+  bool m_associatedRepositoriesHasBeenSet = false;
 };
 
 }  // namespace Model

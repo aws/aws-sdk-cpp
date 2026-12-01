@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Connect {
 namespace Model {
-enum class Visibility { NOT_SET, ALL, ASSIGNED, NONE };
+enum class Visibility { NOT_SET, ALL, ASSIGNED, PUBLIC_, NONE };
 
 namespace VisibilityMapper {
 AWS_CONNECT_API Visibility GetVisibilityForName(const Aws::String& name);

@@ -10,10 +10,16 @@
 #include <aws/cloudwatchomni/model/ListAccessGrantsPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListAccessProfilesPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListAlertsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListAnomaliesPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListDomainAccessGrantsForOrganizationPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListDomainsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListExperimentRunsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListExperimentsPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListIntegrationsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListLookupsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListObservationsPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListOmniDashboardsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListOmniSlosPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListSpacesForOrganizationPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListSpacesPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListTelemetryFieldsPaginationTraits.h>
@@ -91,6 +97,17 @@ class CloudWatchOmniPaginationBase {
   }
 
   /**
+   * Create a paginator for ListAnomalies operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAnomaliesRequest, Pagination::ListAnomaliesPaginationTraits<DerivedClient>>
+  ListAnomaliesPaginator(const Model::ListAnomaliesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAnomaliesRequest,
+                                             Pagination::ListAnomaliesPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                       request};
+  }
+
+  /**
    * Create a paginator for ListDomainAccessGrantsForOrganization operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDomainAccessGrantsForOrganizationRequest,
@@ -114,6 +131,30 @@ class CloudWatchOmniPaginationBase {
   }
 
   /**
+   * Create a paginator for ListExperimentRuns operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListExperimentRunsRequest,
+                                    Pagination::ListExperimentRunsPaginationTraits<DerivedClient>>
+  ListExperimentRunsPaginator(const Model::ListExperimentRunsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListExperimentRunsRequest,
+                                             Pagination::ListExperimentRunsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListExperiments operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListExperimentsRequest,
+                                    Pagination::ListExperimentsPaginationTraits<DerivedClient>>
+  ListExperimentsPaginator(const Model::ListExperimentsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListExperimentsRequest,
+                                             Pagination::ListExperimentsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                         request};
+  }
+
+  /**
    * Create a paginator for ListIntegrations operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIntegrationsRequest,
@@ -122,6 +163,29 @@ class CloudWatchOmniPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIntegrationsRequest,
                                              Pagination::ListIntegrationsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                          request};
+  }
+
+  /**
+   * Create a paginator for ListLookups operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListLookupsRequest, Pagination::ListLookupsPaginationTraits<DerivedClient>>
+  ListLookupsPaginator(const Model::ListLookupsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListLookupsRequest,
+                                             Pagination::ListLookupsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                     request};
+  }
+
+  /**
+   * Create a paginator for ListObservations operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListObservationsRequest,
+                                    Pagination::ListObservationsPaginationTraits<DerivedClient>>
+  ListObservationsPaginator(const Model::ListObservationsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListObservationsRequest,
+                                             Pagination::ListObservationsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                           request};
   }
 
@@ -135,6 +199,17 @@ class CloudWatchOmniPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListOmniDashboardsRequest,
                                              Pagination::ListOmniDashboardsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListOmniSlos operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListOmniSlosRequest, Pagination::ListOmniSlosPaginationTraits<DerivedClient>>
+  ListOmniSlosPaginator(const Model::ListOmniSlosRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListOmniSlosRequest,
+                                             Pagination::ListOmniSlosPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                      request};
   }
 
   /**

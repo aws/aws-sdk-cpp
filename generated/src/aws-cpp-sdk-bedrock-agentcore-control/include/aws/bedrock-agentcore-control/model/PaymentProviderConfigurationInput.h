@@ -5,7 +5,10 @@
 
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
+#include <aws/bedrock-agentcore-control/model/AmazonPayConfigurationInput.h>
 #include <aws/bedrock-agentcore-control/model/CoinbaseCdpConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/PayPalConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/StripeConfigurationInput.h>
 #include <aws/bedrock-agentcore-control/model/StripePrivyConfigurationInput.h>
 
 #include <utility>
@@ -68,12 +71,75 @@ class PaymentProviderConfigurationInput {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Configuration for a Stripe payment credential provider.</p>
+   */
+  inline const StripeConfigurationInput& GetStripeConfiguration() const { return m_stripeConfiguration; }
+  inline bool StripeConfigurationHasBeenSet() const { return m_stripeConfigurationHasBeenSet; }
+  template <typename StripeConfigurationT = StripeConfigurationInput>
+  void SetStripeConfiguration(StripeConfigurationT&& value) {
+    m_stripeConfigurationHasBeenSet = true;
+    m_stripeConfiguration = std::forward<StripeConfigurationT>(value);
+  }
+  template <typename StripeConfigurationT = StripeConfigurationInput>
+  PaymentProviderConfigurationInput& WithStripeConfiguration(StripeConfigurationT&& value) {
+    SetStripeConfiguration(std::forward<StripeConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Configuration for a PayPal payment credential provider.</p>
+   */
+  inline const PayPalConfigurationInput& GetPayPalConfiguration() const { return m_payPalConfiguration; }
+  inline bool PayPalConfigurationHasBeenSet() const { return m_payPalConfigurationHasBeenSet; }
+  template <typename PayPalConfigurationT = PayPalConfigurationInput>
+  void SetPayPalConfiguration(PayPalConfigurationT&& value) {
+    m_payPalConfigurationHasBeenSet = true;
+    m_payPalConfiguration = std::forward<PayPalConfigurationT>(value);
+  }
+  template <typename PayPalConfigurationT = PayPalConfigurationInput>
+  PaymentProviderConfigurationInput& WithPayPalConfiguration(PayPalConfigurationT&& value) {
+    SetPayPalConfiguration(std::forward<PayPalConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Configuration for an Amazon Pay payment credential provider.</p>
+   */
+  inline const AmazonPayConfigurationInput& GetAmazonPayConfiguration() const { return m_amazonPayConfiguration; }
+  inline bool AmazonPayConfigurationHasBeenSet() const { return m_amazonPayConfigurationHasBeenSet; }
+  template <typename AmazonPayConfigurationT = AmazonPayConfigurationInput>
+  void SetAmazonPayConfiguration(AmazonPayConfigurationT&& value) {
+    m_amazonPayConfigurationHasBeenSet = true;
+    m_amazonPayConfiguration = std::forward<AmazonPayConfigurationT>(value);
+  }
+  template <typename AmazonPayConfigurationT = AmazonPayConfigurationInput>
+  PaymentProviderConfigurationInput& WithAmazonPayConfiguration(AmazonPayConfigurationT&& value) {
+    SetAmazonPayConfiguration(std::forward<AmazonPayConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   CoinbaseCdpConfigurationInput m_coinbaseCdpConfiguration;
 
   StripePrivyConfigurationInput m_stripePrivyConfiguration;
+
+  StripeConfigurationInput m_stripeConfiguration;
+
+  PayPalConfigurationInput m_payPalConfiguration;
+
+  AmazonPayConfigurationInput m_amazonPayConfiguration;
   bool m_coinbaseCdpConfigurationHasBeenSet = false;
   bool m_stripePrivyConfigurationHasBeenSet = false;
+  bool m_stripeConfigurationHasBeenSet = false;
+  bool m_payPalConfigurationHasBeenSet = false;
+  bool m_amazonPayConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

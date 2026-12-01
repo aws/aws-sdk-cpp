@@ -32,22 +32,6 @@ class UpdateSnapshotRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The new retention period of the snapshot.</p>
-   */
-  inline int GetRetentionPeriod() const { return m_retentionPeriod; }
-  inline bool RetentionPeriodHasBeenSet() const { return m_retentionPeriodHasBeenSet; }
-  inline void SetRetentionPeriod(int value) {
-    m_retentionPeriodHasBeenSet = true;
-    m_retentionPeriod = value;
-  }
-  inline UpdateSnapshotRequest& WithRetentionPeriod(int value) {
-    SetRetentionPeriod(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the snapshot.</p>
    */
   inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
@@ -63,12 +47,28 @@ class UpdateSnapshotRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
- private:
-  int m_retentionPeriod{0};
 
+  ///@{
+  /**
+   * <p>The new retention period of the snapshot.</p>
+   */
+  inline int GetRetentionPeriod() const { return m_retentionPeriod; }
+  inline bool RetentionPeriodHasBeenSet() const { return m_retentionPeriodHasBeenSet; }
+  inline void SetRetentionPeriod(int value) {
+    m_retentionPeriodHasBeenSet = true;
+    m_retentionPeriod = value;
+  }
+  inline UpdateSnapshotRequest& WithRetentionPeriod(int value) {
+    SetRetentionPeriod(value);
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_snapshotName;
-  bool m_retentionPeriodHasBeenSet = false;
+
+  int m_retentionPeriod{0};
   bool m_snapshotNameHasBeenSet = false;
+  bool m_retentionPeriodHasBeenSet = false;
 };
 
 }  // namespace Model

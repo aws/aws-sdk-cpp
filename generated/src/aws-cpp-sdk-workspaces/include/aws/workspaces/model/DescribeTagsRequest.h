@@ -34,7 +34,9 @@ class DescribeTagsRequest : public WorkSpacesRequest {
   /**
    * <p>The identifier of the WorkSpaces resource. The supported resource types are
    * WorkSpaces, registered directories, images, custom bundles, IP access control
-   * groups, and connection aliases.</p>
+   * groups, connection aliases, agentic persona configurations, agentic contexts
+   * (Markdown content files for agents), WorkSpace-enforced policies, and
+   * agent-enforced policies.</p>
    */
   inline const Aws::String& GetResourceId() const { return m_resourceId; }
   inline bool ResourceIdHasBeenSet() const { return m_resourceIdHasBeenSet; }

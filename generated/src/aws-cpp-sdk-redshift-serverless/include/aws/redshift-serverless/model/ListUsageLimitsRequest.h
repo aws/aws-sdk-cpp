@@ -33,45 +33,6 @@ class ListUsageLimitsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return.
-   * You can use <code>nextToken</code> to get the next page of results. The default
-   * is 100.</p>
-   */
-  inline int GetMaxResults() const { return m_maxResults; }
-  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
-  inline void SetMaxResults(int value) {
-    m_maxResultsHasBeenSet = true;
-    m_maxResults = value;
-  }
-  inline ListUsageLimitsRequest& WithMaxResults(int value) {
-    SetMaxResults(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>If your initial <code>ListUsageLimits</code> operation returns a
-   * <code>nextToken</code>, you can include the returned <code>nextToken</code> in
-   * following <code>ListUsageLimits</code> operations, which returns results in the
-   * next page. </p>
-   */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
-  }
-  template <typename NextTokenT = Aws::String>
-  ListUsageLimitsRequest& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The Amazon Resource Name (ARN) associated with the resource whose usage
    * limits you want to list.</p>
    */
@@ -104,18 +65,57 @@ class ListUsageLimitsRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>If your initial <code>ListUsageLimits</code> operation returns a
+   * <code>nextToken</code>, you can include the returned <code>nextToken</code> in
+   * following <code>ListUsageLimits</code> operations, which returns results in the
+   * next page. </p>
+   */
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
+  }
+  template <typename NextTokenT = Aws::String>
+  ListUsageLimitsRequest& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>An optional parameter that specifies the maximum number of results to return.
+   * You can use <code>nextToken</code> to get the next page of results. The default
+   * is 100.</p>
+   */
+  inline int GetMaxResults() const { return m_maxResults; }
+  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
+  inline void SetMaxResults(int value) {
+    m_maxResultsHasBeenSet = true;
+    m_maxResults = value;
+  }
+  inline ListUsageLimitsRequest& WithMaxResults(int value) {
+    SetMaxResults(value);
+    return *this;
+  }
+  ///@}
  private:
-  int m_maxResults{0};
-
-  Aws::String m_nextToken;
-
   Aws::String m_resourceArn;
 
   UsageLimitUsageType m_usageType{UsageLimitUsageType::NOT_SET};
-  bool m_maxResultsHasBeenSet = false;
-  bool m_nextTokenHasBeenSet = false;
+
+  Aws::String m_nextToken;
+
+  int m_maxResults{0};
   bool m_resourceArnHasBeenSet = false;
   bool m_usageTypeHasBeenSet = false;
+  bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
 };
 
 }  // namespace Model

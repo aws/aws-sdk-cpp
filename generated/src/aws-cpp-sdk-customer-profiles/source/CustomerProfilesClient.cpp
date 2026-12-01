@@ -23,6 +23,7 @@
 #include <aws/customer-profiles/model/AddProfileKeyRequest.h>
 #include <aws/customer-profiles/model/AssociateStreamForSegmentsRequest.h>
 #include <aws/customer-profiles/model/BatchGetCalculatedAttributeForProfileRequest.h>
+#include <aws/customer-profiles/model/BatchGetIntentForProfileRequest.h>
 #include <aws/customer-profiles/model/BatchGetProfileRequest.h>
 #include <aws/customer-profiles/model/BatchPutProfileObjectRequest.h>
 #include <aws/customer-profiles/model/CreateCalculatedAttributeDefinitionRequest.h>
@@ -46,6 +47,7 @@
 #include <aws/customer-profiles/model/DeleteEventStreamRequest.h>
 #include <aws/customer-profiles/model/DeleteEventTriggerRequest.h>
 #include <aws/customer-profiles/model/DeleteIntegrationRequest.h>
+#include <aws/customer-profiles/model/DeleteIntentDefinitionRequest.h>
 #include <aws/customer-profiles/model/DeleteProfileKeyRequest.h>
 #include <aws/customer-profiles/model/DeleteProfileObjectRequest.h>
 #include <aws/customer-profiles/model/DeleteProfileObjectTypeRequest.h>
@@ -68,6 +70,7 @@
 #include <aws/customer-profiles/model/GetEventTriggerRequest.h>
 #include <aws/customer-profiles/model/GetIdentityResolutionJobRequest.h>
 #include <aws/customer-profiles/model/GetIntegrationRequest.h>
+#include <aws/customer-profiles/model/GetIntentDefinitionRequest.h>
 #include <aws/customer-profiles/model/GetMatchesRequest.h>
 #include <aws/customer-profiles/model/GetObjectTypeAttributeStatisticsRequest.h>
 #include <aws/customer-profiles/model/GetProfileHistoryRecordRequest.h>
@@ -98,6 +101,7 @@
 #include <aws/customer-profiles/model/ListEventTriggersRequest.h>
 #include <aws/customer-profiles/model/ListIdentityResolutionJobsRequest.h>
 #include <aws/customer-profiles/model/ListIntegrationsRequest.h>
+#include <aws/customer-profiles/model/ListIntentTypesRequest.h>
 #include <aws/customer-profiles/model/ListObjectTypeAttributeValuesRequest.h>
 #include <aws/customer-profiles/model/ListObjectTypeAttributesRequest.h>
 #include <aws/customer-profiles/model/ListProfileAttributeValuesRequest.h>
@@ -118,6 +122,7 @@
 #include <aws/customer-profiles/model/MergeProfilesRequest.h>
 #include <aws/customer-profiles/model/PutDomainObjectTypeRequest.h>
 #include <aws/customer-profiles/model/PutIntegrationRequest.h>
+#include <aws/customer-profiles/model/PutIntentDefinitionRequest.h>
 #include <aws/customer-profiles/model/PutProfileObjectRequest.h>
 #include <aws/customer-profiles/model/PutProfileObjectTypeRequest.h>
 #include <aws/customer-profiles/model/PutSegmentSubscriptionRequest.h>
@@ -358,6 +363,32 @@ BatchGetCalculatedAttributeForProfileOutcome CustomerProfilesClient::BatchGetCal
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? BatchGetCalculatedAttributeForProfileOutcome(result.GetResultWithOwnership())
                             : BatchGetCalculatedAttributeForProfileOutcome(std::move(result.GetError()));
+}
+
+BatchGetIntentForProfileOutcome CustomerProfilesClient::BatchGetIntentForProfile(const BatchGetIntentForProfileRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("BatchGetIntentForProfile", "Required field: DomainName, is not set");
+    return BatchGetIntentForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IntentDomainHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("BatchGetIntentForProfile", "Required field: IntentDomain, is not set");
+    return BatchGetIntentForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntentDomain]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/intents/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(IntentDomainMapper::GetNameForIntentDomain(request.GetIntentDomain()));
+    endpointResolutionOutcome.GetResult().AddPathSegments("/batch-get-for-profile");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetIntentForProfileOutcome(result.GetResultWithOwnership())
+                            : BatchGetIntentForProfileOutcome(std::move(result.GetError()));
 }
 
 BatchGetProfileOutcome CustomerProfilesClient::BatchGetProfile(const BatchGetProfileRequest& request) const {
@@ -879,6 +910,31 @@ DeleteIntegrationOutcome CustomerProfilesClient::DeleteIntegration(const DeleteI
                             : DeleteIntegrationOutcome(std::move(result.GetError()));
 }
 
+DeleteIntentDefinitionOutcome CustomerProfilesClient::DeleteIntentDefinition(const DeleteIntentDefinitionRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntentDefinition", "Required field: DomainName, is not set");
+    return DeleteIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IntentDomainHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntentDefinition", "Required field: IntentDomain, is not set");
+    return DeleteIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntentDomain]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/intents/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(IntentDomainMapper::GetNameForIntentDomain(request.GetIntentDomain()));
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteIntentDefinitionOutcome(result.GetResultWithOwnership())
+                            : DeleteIntentDefinitionOutcome(std::move(result.GetError()));
+}
+
 DeleteProfileOutcome CustomerProfilesClient::DeleteProfile(const DeleteProfileRequest& request) const {
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProfile", "Required field: DomainName, is not set");
@@ -1384,6 +1440,31 @@ GetIntegrationOutcome CustomerProfilesClient::GetIntegration(const GetIntegratio
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetIntegrationOutcome(result.GetResultWithOwnership()) : GetIntegrationOutcome(std::move(result.GetError()));
+}
+
+GetIntentDefinitionOutcome CustomerProfilesClient::GetIntentDefinition(const GetIntentDefinitionRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetIntentDefinition", "Required field: DomainName, is not set");
+    return GetIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IntentDomainHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetIntentDefinition", "Required field: IntentDomain, is not set");
+    return GetIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntentDomain]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/intents/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(IntentDomainMapper::GetNameForIntentDomain(request.GetIntentDomain()));
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetIntentDefinitionOutcome(result.GetResultWithOwnership())
+                            : GetIntentDefinitionOutcome(std::move(result.GetError()));
 }
 
 GetMatchesOutcome CustomerProfilesClient::GetMatches(const GetMatchesRequest& request) const {
@@ -2069,6 +2150,17 @@ ListIntegrationsOutcome CustomerProfilesClient::ListIntegrations(const ListInteg
                             : ListIntegrationsOutcome(std::move(result.GetError()));
 }
 
+ListIntentTypesOutcome CustomerProfilesClient::ListIntentTypes(const ListIntentTypesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/intent-types");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListIntentTypesOutcome(result.GetResultWithOwnership())
+                            : ListIntentTypesOutcome(std::move(result.GetError()));
+}
+
 ListObjectTypeAttributeValuesOutcome CustomerProfilesClient::ListObjectTypeAttributeValues(
     const ListObjectTypeAttributeValuesRequest& request) const {
   if (!request.DomainNameHasBeenSet()) {
@@ -2471,6 +2563,31 @@ PutIntegrationOutcome CustomerProfilesClient::PutIntegration(const PutIntegratio
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? PutIntegrationOutcome(result.GetResultWithOwnership()) : PutIntegrationOutcome(std::move(result.GetError()));
+}
+
+PutIntentDefinitionOutcome CustomerProfilesClient::PutIntentDefinition(const PutIntentDefinitionRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutIntentDefinition", "Required field: DomainName, is not set");
+    return PutIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IntentDomainHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutIntentDefinition", "Required field: IntentDomain, is not set");
+    return PutIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntentDomain]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/intents/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(IntentDomainMapper::GetNameForIntentDomain(request.GetIntentDomain()));
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? PutIntentDefinitionOutcome(result.GetResultWithOwnership())
+                            : PutIntentDefinitionOutcome(std::move(result.GetError()));
 }
 
 PutProfileObjectOutcome CustomerProfilesClient::PutProfileObject(const PutProfileObjectRequest& request) const {

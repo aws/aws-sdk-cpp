@@ -449,7 +449,12 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                 m_availabilityZoneChangeProtectionHasBeenSet = true;
               }
 
-              else if (initialKeyStr == "NatGatewayMappings") {
+              else if (initialKeyStr == "IgwFirewallConfiguration") {
+                m_igwFirewallConfiguration = IgwFirewallConfiguration(decoder);
+                m_igwFirewallConfigurationHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "NatGatewayCreateMappings") {
                 auto peekType_0 = decoder->PeekType();
                 if (peekType_0.has_value() &&
                     (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
@@ -457,7 +462,7 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                     auto listSize_0 = decoder->PopNextArrayStart();
                     if (listSize_0.has_value()) {
                       for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
-                        m_natGatewayMappings.push_back(NatGatewayMapping(decoder));
+                        m_natGatewayCreateMappings.push_back(NatGatewayCreateMapping(decoder));
                       }
                     }
                   } else  // IndefArrayStart
@@ -471,11 +476,11 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                         }
                         break;
                       }
-                      m_natGatewayMappings.push_back(NatGatewayMapping(decoder));
+                      m_natGatewayCreateMappings.push_back(NatGatewayCreateMapping(decoder));
                     }
                   }
                 }
-                m_natGatewayMappingsHasBeenSet = true;
+                m_natGatewayCreateMappingsHasBeenSet = true;
               }
 
               else if (initialKeyStr == "ProxySettings") {
@@ -483,17 +488,78 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                 m_proxySettingsHasBeenSet = true;
               }
 
-              else if (initialKeyStr == "NoSourcePreservation") {
-                auto val = decoder->PopNextBooleanVal();
-                if (val.has_value()) {
-                  m_noSourcePreservation = val.value();
-                }
-                m_noSourcePreservationHasBeenSet = true;
-              }
-
               else if (initialKeyStr == "VpcEndpoint") {
                 m_vpcEndpoint = VpcEndpoint(decoder);
                 m_vpcEndpointHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "ContextStoreId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_contextStoreId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_contextStoreId = ss.str();
+                  }
+                }
+                m_contextStoreIdHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "ContextStoreOwnerAccountId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_contextStoreOwnerAccountId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_contextStoreOwnerAccountId = ss.str();
+                  }
+                }
+                m_contextStoreOwnerAccountIdHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "TransparentFilteringNatScope") {
+                auto val = decoder->PopNextTextVal();
+                if (val.has_value()) {
+                  m_transparentFilteringNatScope = TransparentFilteringNatScopeMapper::GetTransparentFilteringNatScopeForName(
+                      Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+                }
+                m_transparentFilteringNatScopeHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -940,7 +1006,12 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
               m_availabilityZoneChangeProtectionHasBeenSet = true;
             }
 
-            else if (initialKeyStr == "NatGatewayMappings") {
+            else if (initialKeyStr == "IgwFirewallConfiguration") {
+              m_igwFirewallConfiguration = IgwFirewallConfiguration(decoder);
+              m_igwFirewallConfigurationHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "NatGatewayCreateMappings") {
               auto peekType_0 = decoder->PeekType();
               if (peekType_0.has_value() &&
                   (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
@@ -948,7 +1019,7 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                   auto listSize_0 = decoder->PopNextArrayStart();
                   if (listSize_0.has_value()) {
                     for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
-                      m_natGatewayMappings.push_back(NatGatewayMapping(decoder));
+                      m_natGatewayCreateMappings.push_back(NatGatewayCreateMapping(decoder));
                     }
                   }
                 } else  // IndefArrayStart
@@ -962,11 +1033,11 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                       }
                       break;
                     }
-                    m_natGatewayMappings.push_back(NatGatewayMapping(decoder));
+                    m_natGatewayCreateMappings.push_back(NatGatewayCreateMapping(decoder));
                   }
                 }
               }
-              m_natGatewayMappingsHasBeenSet = true;
+              m_natGatewayCreateMappingsHasBeenSet = true;
             }
 
             else if (initialKeyStr == "ProxySettings") {
@@ -974,17 +1045,78 @@ Firewall& Firewall::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
               m_proxySettingsHasBeenSet = true;
             }
 
-            else if (initialKeyStr == "NoSourcePreservation") {
-              auto val = decoder->PopNextBooleanVal();
-              if (val.has_value()) {
-                m_noSourcePreservation = val.value();
-              }
-              m_noSourcePreservationHasBeenSet = true;
-            }
-
             else if (initialKeyStr == "VpcEndpoint") {
               m_vpcEndpoint = VpcEndpoint(decoder);
               m_vpcEndpointHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "ContextStoreId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_contextStoreId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_contextStoreId = ss.str();
+                }
+              }
+              m_contextStoreIdHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "ContextStoreOwnerAccountId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_contextStoreOwnerAccountId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_contextStoreOwnerAccountId = ss.str();
+                }
+              }
+              m_contextStoreOwnerAccountIdHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "TransparentFilteringNatScope") {
+              auto val = decoder->PopNextTextVal();
+              if (val.has_value()) {
+                m_transparentFilteringNatScope = TransparentFilteringNatScopeMapper::GetTransparentFilteringNatScopeForName(
+                    Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+              }
+              m_transparentFilteringNatScopeHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -1055,16 +1187,25 @@ void Firewall::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_availabilityZoneChangeProtectionHasBeenSet) {
     mapSize++;
   }
-  if (m_natGatewayMappingsHasBeenSet) {
+  if (m_igwFirewallConfigurationHasBeenSet) {
+    mapSize++;
+  }
+  if (m_natGatewayCreateMappingsHasBeenSet) {
     mapSize++;
   }
   if (m_proxySettingsHasBeenSet) {
     mapSize++;
   }
-  if (m_noSourcePreservationHasBeenSet) {
+  if (m_vpcEndpointHasBeenSet) {
     mapSize++;
   }
-  if (m_vpcEndpointHasBeenSet) {
+  if (m_contextStoreIdHasBeenSet) {
+    mapSize++;
+  }
+  if (m_contextStoreOwnerAccountIdHasBeenSet) {
+    mapSize++;
+  }
+  if (m_transparentFilteringNatScopeHasBeenSet) {
     mapSize++;
   }
 
@@ -1172,10 +1313,15 @@ void Firewall::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     encoder.WriteBool(m_availabilityZoneChangeProtection);
   }
 
-  if (m_natGatewayMappingsHasBeenSet) {
-    encoder.WriteText(Aws::Crt::ByteCursorFromCString("NatGatewayMappings"));
-    encoder.WriteArrayStart(m_natGatewayMappings.size());
-    for (const auto& item_0 : m_natGatewayMappings) {
+  if (m_igwFirewallConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("IgwFirewallConfiguration"));
+    m_igwFirewallConfiguration.CborEncode(encoder);
+  }
+
+  if (m_natGatewayCreateMappingsHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("NatGatewayCreateMappings"));
+    encoder.WriteArrayStart(m_natGatewayCreateMappings.size());
+    for (const auto& item_0 : m_natGatewayCreateMappings) {
       item_0.CborEncode(encoder);
     }
   }
@@ -1185,14 +1331,25 @@ void Firewall::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     m_proxySettings.CborEncode(encoder);
   }
 
-  if (m_noSourcePreservationHasBeenSet) {
-    encoder.WriteText(Aws::Crt::ByteCursorFromCString("NoSourcePreservation"));
-    encoder.WriteBool(m_noSourcePreservation);
-  }
-
   if (m_vpcEndpointHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("VpcEndpoint"));
     m_vpcEndpoint.CborEncode(encoder);
+  }
+
+  if (m_contextStoreIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ContextStoreId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_contextStoreId.c_str()));
+  }
+
+  if (m_contextStoreOwnerAccountIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ContextStoreOwnerAccountId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_contextStoreOwnerAccountId.c_str()));
+  }
+
+  if (m_transparentFilteringNatScopeHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("TransparentFilteringNatScope"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(
+        TransparentFilteringNatScopeMapper::GetNameForTransparentFilteringNatScope(m_transparentFilteringNatScope).c_str()));
   }
 }
 

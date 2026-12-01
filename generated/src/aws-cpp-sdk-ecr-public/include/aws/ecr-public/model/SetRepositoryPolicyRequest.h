@@ -72,9 +72,9 @@ class SetRepositoryPolicyRequest : public ECRPublicRequest {
   /**
    * <p>The JSON repository policy text to apply to the repository. For more
    * information, see <a
-   * href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html">Amazon
-   * ECR Repository Policies</a> in the <i>Amazon Elastic Container Registry User
-   * Guide</i>.</p>
+   * href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+   * ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public
+   * User Guide</i>.</p>
    */
   inline const Aws::String& GetPolicyText() const { return m_policyText; }
   inline bool PolicyTextHasBeenSet() const { return m_policyTextHasBeenSet; }
@@ -94,7 +94,7 @@ class SetRepositoryPolicyRequest : public ECRPublicRequest {
   /**
    * <p>If the policy that you want to set on a repository policy would prevent you
    * from setting another policy in the future, you must force the
-   * <a>SetRepositoryPolicy</a> operation. This prevents accidental repository
+   * <code>SetRepositoryPolicy</code> operation. This prevents accidental repository
    * lockouts.</p>
    */
   inline bool GetForce() const { return m_force; }

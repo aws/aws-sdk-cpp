@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/glue/Glue_EXPORTS.h>
+#include <aws/glue/model/SyncConfiguration.h>
 
 #include <utility>
 
@@ -87,15 +88,37 @@ class FederatedCatalog {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Configuration for synchronizing assets and lineage from the external data
+   * source into the federated catalog.</p>
+   */
+  inline const SyncConfiguration& GetSyncConfiguration() const { return m_syncConfiguration; }
+  inline bool SyncConfigurationHasBeenSet() const { return m_syncConfigurationHasBeenSet; }
+  template <typename SyncConfigurationT = SyncConfiguration>
+  void SetSyncConfiguration(SyncConfigurationT&& value) {
+    m_syncConfigurationHasBeenSet = true;
+    m_syncConfiguration = std::forward<SyncConfigurationT>(value);
+  }
+  template <typename SyncConfigurationT = SyncConfiguration>
+  FederatedCatalog& WithSyncConfiguration(SyncConfigurationT&& value) {
+    SetSyncConfiguration(std::forward<SyncConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_identifier;
 
   Aws::String m_connectionName;
 
   Aws::String m_connectionType;
+
+  SyncConfiguration m_syncConfiguration;
   bool m_identifierHasBeenSet = false;
   bool m_connectionNameHasBeenSet = false;
   bool m_connectionTypeHasBeenSet = false;
+  bool m_syncConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

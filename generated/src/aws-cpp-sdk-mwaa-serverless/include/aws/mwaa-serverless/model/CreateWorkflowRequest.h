@@ -15,6 +15,7 @@
 #include <aws/mwaa-serverless/model/Environment.h>
 #include <aws/mwaa-serverless/model/LoggingConfiguration.h>
 #include <aws/mwaa-serverless/model/NetworkConfiguration.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfIdentity.h>
 
 #include <utility>
 
@@ -317,6 +318,34 @@ class CreateWorkflowRequest : public MWAAServerlessRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether scheduled runs of the workflow carry your identity context
+   * in addition to the execution role. Identity context is information about your
+   * user identity that Amazon Web Services propagates with your credentials, for
+   * example when you sign in through IAM Identity Center. Specify one of the
+   * following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify
+   * this value, scheduled runs use only the execution role that you specify in
+   * <code>RoleArn</code>. This is the default value.</p> </li> <li> <p>
+   * <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the
+   * execution role that you specify in <code>RoleArn</code>, with your identity
+   * context attached. To use this value, the workflow definition must include a
+   * schedule. The credentials that you sign the request with must also include
+   * identity context.</p> </li> </ul> <p>If you don't specify this parameter,
+   * scheduled runs use <code>EXECUTION_ROLE</code>.</p>
+   */
+  inline OnBehalfOfIdentity GetOnBehalfOf() const { return m_onBehalfOf; }
+  inline bool OnBehalfOfHasBeenSet() const { return m_onBehalfOfHasBeenSet; }
+  inline void SetOnBehalfOf(OnBehalfOfIdentity value) {
+    m_onBehalfOfHasBeenSet = true;
+    m_onBehalfOf = value;
+  }
+  inline CreateWorkflowRequest& WithOnBehalfOf(OnBehalfOfIdentity value) {
+    SetOnBehalfOf(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -343,6 +372,8 @@ class CreateWorkflowRequest : public MWAAServerlessRequest {
   Aws::Map<Aws::String, Aws::String> m_tags;
 
   Aws::String m_triggerMode;
+
+  OnBehalfOfIdentity m_onBehalfOf{OnBehalfOfIdentity::NOT_SET};
   bool m_nameHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
   bool m_definitionS3LocationHasBeenSet = false;
@@ -356,6 +387,7 @@ class CreateWorkflowRequest : public MWAAServerlessRequest {
   bool m_environmentHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_triggerModeHasBeenSet = false;
+  bool m_onBehalfOfHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -79,7 +79,7 @@ class UpdateTableMigrationRequest : public S3TablesRequest {
    * <p>The state to move the migration to: <code>queued</code> to continue a
    * migration in the <code>pendingReview</code> state, or <code>cancelled</code> to
    * cancel a migration in the <code>new</code>, <code>planning</code>,
-   * <code>pendingReview</code>, <code>queued</code> or <code>migrating</code>
+   * <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code>
    * state.</p>
    */
   inline MigrationRequestedState GetRequestedState() const { return m_requestedState; }

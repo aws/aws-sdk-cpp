@@ -15,8 +15,16 @@ using namespace Aws::Utils;
 Aws::String UpdateWorkgroupRequest::SerializePayload() const {
   JsonValue payload;
 
+  if (m_workgroupNameHasBeenSet) {
+    payload.WithString("workgroupName", m_workgroupName);
+  }
+
   if (m_baseCapacityHasBeenSet) {
     payload.WithInteger("baseCapacity", m_baseCapacity);
+  }
+
+  if (m_enhancedVpcRoutingHasBeenSet) {
+    payload.WithBool("enhancedVpcRouting", m_enhancedVpcRouting);
   }
 
   if (m_configParametersHasBeenSet) {
@@ -27,40 +35,8 @@ Aws::String UpdateWorkgroupRequest::SerializePayload() const {
     payload.WithArray("configParameters", std::move(configParametersJsonList));
   }
 
-  if (m_enhancedVpcRoutingHasBeenSet) {
-    payload.WithBool("enhancedVpcRouting", m_enhancedVpcRouting);
-  }
-
-  if (m_extraComputeForAutomaticOptimizationHasBeenSet) {
-    payload.WithBool("extraComputeForAutomaticOptimization", m_extraComputeForAutomaticOptimization);
-  }
-
-  if (m_ipAddressTypeHasBeenSet) {
-    payload.WithString("ipAddressType", m_ipAddressType);
-  }
-
-  if (m_maxCapacityHasBeenSet) {
-    payload.WithInteger("maxCapacity", m_maxCapacity);
-  }
-
-  if (m_portHasBeenSet) {
-    payload.WithInteger("port", m_port);
-  }
-
-  if (m_pricePerformanceTargetHasBeenSet) {
-    payload.WithObject("pricePerformanceTarget", m_pricePerformanceTarget.Jsonize());
-  }
-
   if (m_publiclyAccessibleHasBeenSet) {
     payload.WithBool("publiclyAccessible", m_publiclyAccessible);
-  }
-
-  if (m_securityGroupIdsHasBeenSet) {
-    Aws::Utils::Array<JsonValue> securityGroupIdsJsonList(m_securityGroupIds.size());
-    for (unsigned securityGroupIdsIndex = 0; securityGroupIdsIndex < securityGroupIdsJsonList.GetLength(); ++securityGroupIdsIndex) {
-      securityGroupIdsJsonList[securityGroupIdsIndex].AsString(m_securityGroupIds[securityGroupIdsIndex]);
-    }
-    payload.WithArray("securityGroupIds", std::move(securityGroupIdsJsonList));
   }
 
   if (m_subnetIdsHasBeenSet) {
@@ -71,12 +47,36 @@ Aws::String UpdateWorkgroupRequest::SerializePayload() const {
     payload.WithArray("subnetIds", std::move(subnetIdsJsonList));
   }
 
+  if (m_securityGroupIdsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> securityGroupIdsJsonList(m_securityGroupIds.size());
+    for (unsigned securityGroupIdsIndex = 0; securityGroupIdsIndex < securityGroupIdsJsonList.GetLength(); ++securityGroupIdsIndex) {
+      securityGroupIdsJsonList[securityGroupIdsIndex].AsString(m_securityGroupIds[securityGroupIdsIndex]);
+    }
+    payload.WithArray("securityGroupIds", std::move(securityGroupIdsJsonList));
+  }
+
+  if (m_portHasBeenSet) {
+    payload.WithInteger("port", m_port);
+  }
+
+  if (m_maxCapacityHasBeenSet) {
+    payload.WithInteger("maxCapacity", m_maxCapacity);
+  }
+
+  if (m_ipAddressTypeHasBeenSet) {
+    payload.WithString("ipAddressType", m_ipAddressType);
+  }
+
+  if (m_pricePerformanceTargetHasBeenSet) {
+    payload.WithObject("pricePerformanceTarget", m_pricePerformanceTarget.Jsonize());
+  }
+
   if (m_trackNameHasBeenSet) {
     payload.WithString("trackName", m_trackName);
   }
 
-  if (m_workgroupNameHasBeenSet) {
-    payload.WithString("workgroupName", m_workgroupName);
+  if (m_extraComputeForAutomaticOptimizationHasBeenSet) {
+    payload.WithBool("extraComputeForAutomaticOptimization", m_extraComputeForAutomaticOptimization);
   }
 
   return payload.View().WriteReadable();

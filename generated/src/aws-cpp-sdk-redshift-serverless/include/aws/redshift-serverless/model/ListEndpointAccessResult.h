@@ -31,6 +31,25 @@ class ListEndpointAccessResult {
 
   ///@{
   /**
+   * <p>When <code>nextToken</code> is returned, there are more results available.
+   * The value of <code>nextToken</code> is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.</p>
+   */
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
+  }
+  template <typename NextTokenT = Aws::String>
+  ListEndpointAccessResult& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The returned VPC endpoints.</p>
    */
   inline const Aws::Vector<EndpointAccess>& GetEndpoints() const { return m_endpoints; }
@@ -53,25 +72,6 @@ class ListEndpointAccessResult {
   ///@}
 
   ///@{
-  /**
-   * <p>When <code>nextToken</code> is returned, there are more results available.
-   * The value of <code>nextToken</code> is a unique pagination token for each page.
-   * Make the call again using the returned token to retrieve the next page.</p>
-   */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
-  }
-  template <typename NextTokenT = Aws::String>
-  ListEndpointAccessResult& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -88,14 +88,14 @@ class ListEndpointAccessResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::Vector<EndpointAccess> m_endpoints;
-
   Aws::String m_nextToken;
+
+  Aws::Vector<EndpointAccess> m_endpoints;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_endpointsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_endpointsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

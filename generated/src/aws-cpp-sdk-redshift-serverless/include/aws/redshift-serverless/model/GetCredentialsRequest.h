@@ -32,25 +32,6 @@ class GetCredentialsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The custom domain name associated with the workgroup. The custom domain name
-   * or the workgroup name must be included in the request.</p>
-   */
-  inline const Aws::String& GetCustomDomainName() const { return m_customDomainName; }
-  inline bool CustomDomainNameHasBeenSet() const { return m_customDomainNameHasBeenSet; }
-  template <typename CustomDomainNameT = Aws::String>
-  void SetCustomDomainName(CustomDomainNameT&& value) {
-    m_customDomainNameHasBeenSet = true;
-    m_customDomainName = std::forward<CustomDomainNameT>(value);
-  }
-  template <typename CustomDomainNameT = Aws::String>
-  GetCredentialsRequest& WithCustomDomainName(CustomDomainNameT&& value) {
-    SetCustomDomainName(std::forward<CustomDomainNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the database to get temporary authorization to log on to.</p>
    * <p>Constraints:</p> <ul> <li> <p>Must be 1 to 64 alphanumeric characters or
    * hyphens.</p> </li> <li> <p>Must contain only uppercase or lowercase letters,
@@ -109,18 +90,37 @@ class GetCredentialsRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_customDomainName;
 
+  ///@{
+  /**
+   * <p>The custom domain name associated with the workgroup. The custom domain name
+   * or the workgroup name must be included in the request.</p>
+   */
+  inline const Aws::String& GetCustomDomainName() const { return m_customDomainName; }
+  inline bool CustomDomainNameHasBeenSet() const { return m_customDomainNameHasBeenSet; }
+  template <typename CustomDomainNameT = Aws::String>
+  void SetCustomDomainName(CustomDomainNameT&& value) {
+    m_customDomainNameHasBeenSet = true;
+    m_customDomainName = std::forward<CustomDomainNameT>(value);
+  }
+  template <typename CustomDomainNameT = Aws::String>
+  GetCredentialsRequest& WithCustomDomainName(CustomDomainNameT&& value) {
+    SetCustomDomainName(std::forward<CustomDomainNameT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_dbName;
 
   int m_durationSeconds{0};
 
   Aws::String m_workgroupName;
-  bool m_customDomainNameHasBeenSet = false;
+
+  Aws::String m_customDomainName;
   bool m_dbNameHasBeenSet = false;
   bool m_durationSecondsHasBeenSet = false;
   bool m_workgroupNameHasBeenSet = false;
+  bool m_customDomainNameHasBeenSet = false;
 };
 
 }  // namespace Model

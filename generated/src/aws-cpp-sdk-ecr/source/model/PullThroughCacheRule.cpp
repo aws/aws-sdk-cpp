@@ -42,6 +42,10 @@ PullThroughCacheRule& PullThroughCacheRule::operator=(JsonView jsonValue) {
     m_customRoleArn = jsonValue.GetString("customRoleArn");
     m_customRoleArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("upstreamRoleArn")) {
+    m_upstreamRoleArn = jsonValue.GetString("upstreamRoleArn");
+    m_upstreamRoleArnHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("upstreamRepositoryPrefix")) {
     m_upstreamRepositoryPrefix = jsonValue.GetString("upstreamRepositoryPrefix");
     m_upstreamRepositoryPrefixHasBeenSet = true;
@@ -82,6 +86,10 @@ JsonValue PullThroughCacheRule::Jsonize() const {
 
   if (m_customRoleArnHasBeenSet) {
     payload.WithString("customRoleArn", m_customRoleArn);
+  }
+
+  if (m_upstreamRoleArnHasBeenSet) {
+    payload.WithString("upstreamRoleArn", m_upstreamRoleArn);
   }
 
   if (m_upstreamRepositoryPrefixHasBeenSet) {

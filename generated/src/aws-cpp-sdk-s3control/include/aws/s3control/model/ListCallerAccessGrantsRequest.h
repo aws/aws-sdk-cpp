@@ -86,7 +86,10 @@ class ListCallerAccessGrantsRequest : public S3ControlRequest {
   /**
    * <p>A pagination token to request the next page of results. Pass this value into
    * a subsequent <code>List Caller Access Grants</code> request in order to retrieve
-   * the next page of results.</p>
+   * the next page of results.</p> <p>If the caller's identity changes between
+   * requests, the request fails with an <code>InvalidNextToken</code> error. For
+   * example, this happens when the user is renamed. Start a new request without
+   * <code>NextToken</code>.</p>
    */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
@@ -126,7 +129,10 @@ class ListCallerAccessGrantsRequest : public S3ControlRequest {
    * <p>If this optional parameter is passed in the request, a filter is applied to
    * the results. The results will include only the access grants for the caller's
    * Identity Center application or for any other applications
-   * (<code>ALL</code>).</p>
+   * (<code>ALL</code>).</p> <p>Some sessions come from IAM federation or from an IAM
+   * Identity Center instance that uses the simplified experience for trusted
+   * identity propagation. The results for these sessions never include grants with
+   * an application ARN, so this filter doesn't change them.</p>
    */
   inline bool GetAllowedByApplication() const { return m_allowedByApplication; }
   inline bool AllowedByApplicationHasBeenSet() const { return m_allowedByApplicationHasBeenSet; }

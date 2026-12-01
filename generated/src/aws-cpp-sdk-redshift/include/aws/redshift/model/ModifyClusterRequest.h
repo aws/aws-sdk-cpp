@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/redshift/RedshiftRequest.h>
 #include <aws/redshift/Redshift_EXPORTS.h>
+#include <aws/redshift/model/IdentityConfiguration.h>
 
 #include <utility>
 
@@ -189,15 +190,18 @@ class ModifyClusterRequest : public RedshiftRequest {
    * of the request, the <code>MasterUserPassword</code> element exists in the
    * <code>PendingModifiedValues</code> element of the operation response. </p>
    * <p>You can't use <code>MasterUserPassword</code> if
-   * <code>ManageMasterPassword</code> is <code>true</code>.</p>  <p>Operations
-   * never return the password, so this operation provides a way to regain access to
-   * the admin user account for a cluster if the password is lost.</p>
-   * <p>Default: Uses existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be
-   * between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least
-   * one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase
-   * letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any
-   * printable ASCII character (ASCII code 33-126) except <code>'</code> (single
-   * quote), <code>"</code> (double quote), <code>\</code>, <code>/</code>, or
+   * <code>ManageMasterPassword</code> is <code>true</code>.</p> <p>If your admin
+   * user account is locked, this operation also unlocks your account and resets the
+   * failed-login counter. This option is available only when account lockout
+   * security is enabled for the cluster.</p>  <p>Operations never return the
+   * password, so this operation provides a way to regain access to the admin user
+   * account for a cluster if the password is lost.</p>  <p>Default: Uses
+   * existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64
+   * characters in length.</p> </li> <li> <p>Must contain at least one uppercase
+   * letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li>
+   * <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII
+   * character (ASCII code 33-126) except <code>'</code> (single quote),
+   * <code>"</code> (double quote), <code>\</code>, <code>/</code>, or
    * <code>@</code>.</p> </li> </ul>
    */
   inline const Aws::String& GetMasterUserPassword() const { return m_masterUserPassword; }
@@ -685,6 +689,24 @@ class ModifyClusterRequest : public RedshiftRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The identity configuration for the cluster.</p>
+   */
+  inline const IdentityConfiguration& GetIdentityConfiguration() const { return m_identityConfiguration; }
+  inline bool IdentityConfigurationHasBeenSet() const { return m_identityConfigurationHasBeenSet; }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  void SetIdentityConfiguration(IdentityConfigurationT&& value) {
+    m_identityConfigurationHasBeenSet = true;
+    m_identityConfiguration = std::forward<IdentityConfigurationT>(value);
+  }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  ModifyClusterRequest& WithIdentityConfiguration(IdentityConfigurationT&& value) {
+    SetIdentityConfiguration(std::forward<IdentityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clusterIdentifier;
 
@@ -745,6 +767,8 @@ class ModifyClusterRequest : public RedshiftRequest {
   bool m_multiAZ{false};
 
   bool m_extraComputeForAutomaticOptimization{false};
+
+  IdentityConfiguration m_identityConfiguration;
   bool m_clusterIdentifierHasBeenSet = false;
   bool m_clusterTypeHasBeenSet = false;
   bool m_nodeTypeHasBeenSet = false;
@@ -775,6 +799,7 @@ class ModifyClusterRequest : public RedshiftRequest {
   bool m_ipAddressTypeHasBeenSet = false;
   bool m_multiAZHasBeenSet = false;
   bool m_extraComputeForAutomaticOptimizationHasBeenSet = false;
+  bool m_identityConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

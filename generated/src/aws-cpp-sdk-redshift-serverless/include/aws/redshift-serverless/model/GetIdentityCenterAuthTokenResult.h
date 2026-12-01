@@ -31,24 +31,6 @@ class GetIdentityCenterAuthTokenResult {
 
   ///@{
   /**
-   * <p>The date and time when the Identity Center authentication token expires.</p>
-   * <p>After this time, a new token must be requested for continued access.</p>
-   */
-  inline const Aws::Utils::DateTime& GetExpirationTime() const { return m_expirationTime; }
-  template <typename ExpirationTimeT = Aws::Utils::DateTime>
-  void SetExpirationTime(ExpirationTimeT&& value) {
-    m_expirationTimeHasBeenSet = true;
-    m_expirationTime = std::forward<ExpirationTimeT>(value);
-  }
-  template <typename ExpirationTimeT = Aws::Utils::DateTime>
-  GetIdentityCenterAuthTokenResult& WithExpirationTime(ExpirationTimeT&& value) {
-    SetExpirationTime(std::forward<ExpirationTimeT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The Identity Center authentication token that can be used to access data in
    * the specified workgroups.</p> <p>This token contains the Identity Center
    * identity information and is encrypted for secure transmission.</p>
@@ -62,6 +44,24 @@ class GetIdentityCenterAuthTokenResult {
   template <typename TokenT = Aws::String>
   GetIdentityCenterAuthTokenResult& WithToken(TokenT&& value) {
     SetToken(std::forward<TokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The date and time when the Identity Center authentication token expires.</p>
+   * <p>After this time, a new token must be requested for continued access.</p>
+   */
+  inline const Aws::Utils::DateTime& GetExpirationTime() const { return m_expirationTime; }
+  template <typename ExpirationTimeT = Aws::Utils::DateTime>
+  void SetExpirationTime(ExpirationTimeT&& value) {
+    m_expirationTimeHasBeenSet = true;
+    m_expirationTime = std::forward<ExpirationTimeT>(value);
+  }
+  template <typename ExpirationTimeT = Aws::Utils::DateTime>
+  GetIdentityCenterAuthTokenResult& WithExpirationTime(ExpirationTimeT&& value) {
+    SetExpirationTime(std::forward<ExpirationTimeT>(value));
     return *this;
   }
   ///@}
@@ -83,14 +83,14 @@ class GetIdentityCenterAuthTokenResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::Utils::DateTime m_expirationTime{};
-
   Aws::String m_token;
+
+  Aws::Utils::DateTime m_expirationTime{};
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_expirationTimeHasBeenSet = false;
   bool m_tokenHasBeenSet = false;
+  bool m_expirationTimeHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

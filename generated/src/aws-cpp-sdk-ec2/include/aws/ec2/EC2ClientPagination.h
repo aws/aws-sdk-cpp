@@ -86,6 +86,8 @@
 #include <aws/ec2/model/DescribeNetworkInsightsPathsPaginationTraits.h>
 #include <aws/ec2/model/DescribeNetworkInterfacePermissionsPaginationTraits.h>
 #include <aws/ec2/model/DescribeNetworkInterfacesPaginationTraits.h>
+#include <aws/ec2/model/DescribeNetworkingFlexCostAllocationPoliciesPaginationTraits.h>
+#include <aws/ec2/model/DescribeNetworkingFlexCostAllocationPolicyAssociationsPaginationTraits.h>
 #include <aws/ec2/model/DescribePrefixListsPaginationTraits.h>
 #include <aws/ec2/model/DescribePrincipalIdFormatPaginationTraits.h>
 #include <aws/ec2/model/DescribePublicIpv4PoolsPaginationTraits.h>
@@ -99,6 +101,9 @@
 #include <aws/ec2/model/DescribeScheduledInstanceAvailabilityPaginationTraits.h>
 #include <aws/ec2/model/DescribeScheduledInstancesPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecondaryInterfacesPaginationTraits.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclAssociationsPaginationTraits.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclEntriesPaginationTraits.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclsPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecondaryNetworksPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecondarySubnetsPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecurityGroupRulesPaginationTraits.h>
@@ -132,6 +137,14 @@
 #include <aws/ec2/model/DescribeVerifiedAccessInstanceLoggingConfigurationsPaginationTraits.h>
 #include <aws/ec2/model/DescribeVerifiedAccessInstancesPaginationTraits.h>
 #include <aws/ec2/model/DescribeVerifiedAccessTrustProvidersPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTablesPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRoutesPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewaysPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkRouteServerPeersPaginationTraits.h>
 #include <aws/ec2/model/DescribeVolumeStatusPaginationTraits.h>
 #include <aws/ec2/model/DescribeVolumesModificationsPaginationTraits.h>
 #include <aws/ec2/model/DescribeVolumesPaginationTraits.h>
@@ -380,6 +393,12 @@ using DescribeNatGatewaysPaginator = Aws::Utils::Pagination::Paginator<EC2Client
                                                                        Pagination::DescribeNatGatewaysPaginationTraits<EC2Client>>;
 using DescribeNetworkAclsPaginator = Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeNetworkAclsRequest,
                                                                        Pagination::DescribeNetworkAclsPaginationTraits<EC2Client>>;
+using DescribeNetworkingFlexCostAllocationPoliciesPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeNetworkingFlexCostAllocationPoliciesRequest,
+                                      Pagination::DescribeNetworkingFlexCostAllocationPoliciesPaginationTraits<EC2Client>>;
+using DescribeNetworkingFlexCostAllocationPolicyAssociationsPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest,
+                                      Pagination::DescribeNetworkingFlexCostAllocationPolicyAssociationsPaginationTraits<EC2Client>>;
 using DescribeNetworkInsightsAccessScopeAnalysesPaginator =
     Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeNetworkInsightsAccessScopeAnalysesRequest,
                                       Pagination::DescribeNetworkInsightsAccessScopeAnalysesPaginationTraits<EC2Client>>;
@@ -433,6 +452,15 @@ using DescribeScheduledInstancesPaginator =
 using DescribeSecondaryInterfacesPaginator =
     Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeSecondaryInterfacesRequest,
                                       Pagination::DescribeSecondaryInterfacesPaginationTraits<EC2Client>>;
+using DescribeSecondaryNetworkAclAssociationsPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeSecondaryNetworkAclAssociationsRequest,
+                                      Pagination::DescribeSecondaryNetworkAclAssociationsPaginationTraits<EC2Client>>;
+using DescribeSecondaryNetworkAclEntriesPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeSecondaryNetworkAclEntriesRequest,
+                                      Pagination::DescribeSecondaryNetworkAclEntriesPaginationTraits<EC2Client>>;
+using DescribeSecondaryNetworkAclsPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeSecondaryNetworkAclsRequest,
+                                      Pagination::DescribeSecondaryNetworkAclsPaginationTraits<EC2Client>>;
 using DescribeSecondaryNetworksPaginator =
     Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeSecondaryNetworksRequest,
                                       Pagination::DescribeSecondaryNetworksPaginationTraits<EC2Client>>;
@@ -526,6 +554,30 @@ using DescribeVerifiedAccessInstancesPaginator =
 using DescribeVerifiedAccessTrustProvidersPaginator =
     Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVerifiedAccessTrustProvidersRequest,
                                       Pagination::DescribeVerifiedAccessTrustProvidersPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkGatewayRoutesPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkGatewayRoutesPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkGatewayRouteTablesPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkGatewayRouteTablesPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkGatewaysPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkGatewaysRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkGatewaysPaginationTraits<EC2Client>>;
+using DescribeVirtualEdgeNetworkRouteServerPeersPaginator =
+    Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest,
+                                      Pagination::DescribeVirtualEdgeNetworkRouteServerPeersPaginationTraits<EC2Client>>;
 using DescribeVolumesPaginator =
     Aws::Utils::Pagination::Paginator<EC2Client, Model::DescribeVolumesRequest, Pagination::DescribeVolumesPaginationTraits<EC2Client>>;
 using DescribeVolumesModificationsPaginator =

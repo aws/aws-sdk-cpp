@@ -10,7 +10,7 @@
 namespace Aws {
 namespace mgn {
 namespace Model {
-enum class VolumeType { NOT_SET, io1, io2, gp3, gp2, st1, sc1, standard };
+enum class VolumeType { NOT_SET, io1, io2, gp3, gp2, st1, sc1, standard, gp3a, io2a };
 
 namespace VolumeTypeMapper {
 AWS_MGN_API VolumeType GetVolumeTypeForName(const Aws::String& name);

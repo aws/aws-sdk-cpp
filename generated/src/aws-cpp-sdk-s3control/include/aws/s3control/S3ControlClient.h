@@ -77,12 +77,14 @@ class AWS_S3CONTROL_API S3ControlClient : public Aws::Client::AWSXMLClient,
 
   /**
    * <p>Associate your S3 Access Grants instance with an Amazon Web Services IAM
-   * Identity Center instance. Use this action if you want to create access grants
-   * for users or groups from your corporate identity directory. First, you must add
-   * your corporate identity directory to Amazon Web Services IAM Identity Center.
-   * Then, you can associate this IAM Identity Center instance with your S3 Access
-   * Grants instance.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
-   * <code>s3:AssociateAccessGrantsIdentityCenter</code> permission to use this
+   * Identity Center instance. IAM Identity Center instances, including new ones, use
+   * the legacy experience until you turn on the <a
+   * href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified
+   * experience for trusted identity propagation</a>. You need this association only
+   * if your instance uses the legacy experience. If your instance uses the
+   * simplified experience, or if your users sign in through IAM federation, you
+   * don't need an association.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have
+   * the <code>s3:AssociateAccessGrantsIdentityCenter</code> permission to use this
    * operation. </p> </dd> <dt>Additional Permissions</dt> <dd> <p>You must also have
    * the following permissions: <code>sso:CreateApplication</code>,
    * <code>sso:PutApplicationGrant</code>, and
@@ -117,20 +119,20 @@ class AWS_S3CONTROL_API S3ControlClient : public Aws::Client::AWSXMLClient,
 
   /**
    * <p>Creates an access grant that gives a grantee access to your S3 data. The
-   * grantee can be an IAM user or role or a directory user, or group. Before you can
-   * create a grant, you must have an S3 Access Grants instance in the same Region as
-   * the S3 data. You can create an S3 Access Grants instance using the <a
+   * grantee can be an IAM user or role, a directory user or group, or an attribute.
+   * Before you can create a grant, you must have an S3 Access Grants instance in the
+   * same Region as the S3 data. You can create an S3 Access Grants instance using
+   * the <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>.
    * You must also have registered at least one S3 data location in your S3 Access
    * Grants instance using <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html">CreateAccessGrantsLocation</a>.
    * </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
    * <code>s3:CreateAccessGrant</code> permission to use this operation. </p> </dd>
-   * <dt>Additional Permissions</dt> <dd> <p>For any directory identity -
-   * <code>sso:DescribeInstance</code> and <code>sso:DescribeApplication</code> </p>
-   * <p>For directory users - <code>identitystore:DescribeUser</code> </p> <p>For
-   * directory groups - <code>identitystore:DescribeGroup</code> </p> </dd>
-   * </dl><p><h3>See Also:</h3>   <a
+   * <dt>Additional Permissions</dt> <dd> <p>To create a grant with an
+   * <code>ApplicationArn</code>, you must also have the
+   * <code>sso:DescribeInstance</code> permission. Other grants don't require
+   * additional permissions.</p> </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3control-2018-08-20/CreateAccessGrant">AWS
    * API Reference</a></p>
    */
@@ -1468,11 +1470,16 @@ class AWS_S3CONTROL_API S3ControlClient : public Aws::Client::AWSXMLClient,
 
   /**
    * <p>Dissociates the Amazon Web Services IAM Identity Center instance from the S3
-   * Access Grants instance. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
-   * <code>s3:DissociateAccessGrantsIdentityCenter</code> permission to use this
-   * operation. </p> </dd> <dt>Additional Permissions</dt> <dd> <p>You must have the
-   * <code>sso:DeleteApplication</code> permission to use this operation. </p> </dd>
-   * </dl><p><h3>See Also:</h3>   <a
+   * Access Grants instance. </p> <p>If your IAM Identity Center instance uses the
+   * simplified experience for trusted identity propagation, you can dissociate it.
+   * Your grants that use IAM Identity Center user and group IDs keep working. Grants
+   * with an application ARN stop giving access. To keep access for those users,
+   * create grants without an application ARN. Before you dissociate, confirm that
+   * your users can still access their data.</p> <dl> <dt>Permissions</dt> <dd>
+   * <p>You must have the <code>s3:DissociateAccessGrantsIdentityCenter</code>
+   * permission to use this operation. </p> </dd> <dt>Additional Permissions</dt>
+   * <dd> <p>You must have the <code>sso:DeleteApplication</code> permission to use
+   * this operation. </p> </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3control-2018-08-20/DissociateAccessGrantsIdentityCenter">AWS
    * API Reference</a></p>
    */
@@ -2296,7 +2303,26 @@ class AWS_S3CONTROL_API S3ControlClient : public Aws::Client::AWSXMLClient,
    * instance of the Amazon Web Services account ID in the request. To also search
    * instances shared with the caller through Amazon Web Services Resource Access
    * Manager (RAM), set the <code>InstanceScope</code> parameter to
-   * <code>ALL</code>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
+   * <code>ALL</code>.</p> <p>S3 Access Grants considers every identity in a request
+   * when it matches grants. It matches grants for the IAM role used for the session,
+   * the directory user, and the user's groups. For users who sign in through IAM
+   * federation, it also matches grants for the user's attributes. A user's grants
+   * can use the user's name or IAM Identity Center ID, and S3 Access Grants matches
+   * both. A group's grants can use the group's display name or ID, and S3 Access
+   * Grants matches both. Group grants and grants that use an IAM Identity Center ID
+   * match federated users only when your IAM identity provider is configured for <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based
+   * access</a>.</p> <p>If more than one grant matches, S3 Access Grants returns
+   * credentials for the grant whose location most closely matches the requested
+   * target. If two grants match the target equally closely, a user grant takes
+   * priority over a group grant. A group grant takes priority over an attribute
+   * grant, and an attribute grant over an IAM grant.</p> <p>In some cases, S3 Access
+   * Grants looks up the user in IAM Identity Center. This happens when your IAM
+   * identity provider is configured for group-based access, or when your IAM
+   * Identity Center instance uses the simplified experience. If S3 Access Grants
+   * can't find the user, it denies the request. No grant applies, including grants
+   * for the IAM role. Each user needs an IAM Identity Center username that matches
+   * their subject.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
    * <code>s3:GetDataAccess</code> permission to use this operation. </p> </dd>
    * <dt>Additional Permissions</dt> <dd> <p>The IAM role that S3 Access Grants
    * assumes must have the following permissions specified in the trust policy when
@@ -2897,12 +2923,12 @@ class AWS_S3CONTROL_API S3ControlClient : public Aws::Client::AWSXMLClient,
   /**
    * <p>Use this API to list the access grants that grant the caller access to Amazon
    * S3 data through S3 Access Grants. The caller (grantee) can be an Identity and
-   * Access Management (IAM) identity or Amazon Web Services Identity Center
-   * corporate directory identity. You must pass the Amazon Web Services account of
-   * the S3 data owner (grantor) in the request. By default, S3 Access Grants returns
-   * grants from the instance of the Amazon Web Services account ID in the request.
-   * To return grants from all instances shared with the caller's account through
-   * Amazon Web Services Resource Access Manager (RAM), set the
+   * Access Management (IAM) identity or a corporate directory identity from IAM
+   * Identity Center or IAM federation. You must pass the Amazon Web Services account
+   * of the S3 data owner (grantor) in the request. By default, S3 Access Grants
+   * returns grants from the instance of the Amazon Web Services account ID in the
+   * request. To return grants from all instances shared with the caller's account
+   * through Amazon Web Services Resource Access Manager (RAM), set the
    * <code>InstanceScope</code> parameter to <code>ALL</code>. You can, optionally,
    * narrow the results by <code>GrantScope</code>, using a fragment of the data's S3
    * path, and S3 Access Grants will return only the grants with a path that contains
@@ -2912,8 +2938,20 @@ class AWS_S3CONTROL_API S3ControlClient : public Aws::Client::AWSXMLClient,
    * application or any other application (<code>ALL</code>). For more information,
    * see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html">List
-   * the caller's access grants</a> in the <i>Amazon S3 User Guide</i>.</p> <dl>
-   * <dt>Permissions</dt> <dd> <p>You must have the
+   * the caller's access grants</a> in the <i>Amazon S3 User Guide</i>.</p> <p>For a
+   * corporate user, the results include grants for the IAM role, the user, and the
+   * user's groups. For users who sign in through IAM federation, they also include
+   * grants for the user's attributes. S3 Access Grants denies the request if it
+   * can't find the user in IAM Identity Center. This applies when your IAM identity
+   * provider is configured for <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based
+   * access</a>, or when your IAM Identity Center instance uses the simplified
+   * experience.</p> <p>Some sessions come from IAM federation or from an IAM
+   * Identity Center instance that uses the simplified experience for trusted
+   * identity propagation. The results for these sessions don't include grants with
+   * an application ARN, because those grants don't match them. For these sessions,
+   * the <code>AllowedByApplication</code> filter doesn't change the results.</p>
+   * <dl> <dt>Permissions</dt> <dd> <p>You must have the
    * <code>s3:ListCallerAccessGrants</code> permission to use this operation. </p>
    * </dd> </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/s3control-2018-08-20/ListCallerAccessGrants">AWS

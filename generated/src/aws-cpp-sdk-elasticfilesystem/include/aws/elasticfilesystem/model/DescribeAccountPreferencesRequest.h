@@ -11,6 +11,9 @@
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace EFS {
 namespace Model {
 
@@ -27,6 +30,8 @@ class DescribeAccountPreferencesRequest : public EFSRequest {
   inline virtual const char* GetServiceRequestName() const override { return "DescribeAccountPreferences"; }
 
   AWS_EFS_API Aws::String SerializePayload() const override;
+
+  AWS_EFS_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**

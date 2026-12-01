@@ -10,8 +10,10 @@
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/SecondaryInterfaceAttachment.h>
 #include <aws/ec2/model/SecondaryInterfaceIpv4Address.h>
+#include <aws/ec2/model/SecondaryInterfaceIpv6Address.h>
 #include <aws/ec2/model/SecondaryInterfaceStatus.h>
 #include <aws/ec2/model/SecondaryInterfaceType.h>
+#include <aws/ec2/model/SecondaryInterfaceVlanMode.h>
 #include <aws/ec2/model/SecondaryNetworkType.h>
 #include <aws/ec2/model/Tag.h>
 
@@ -314,6 +316,50 @@ class SecondaryInterface {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The IPv6 addresses associated with the secondary interface. This value is
+   * returned only for secondary interfaces in <code>virtual-edge</code> secondary
+   * networks. A secondary interface in an IPv6 secondary subnet has only IPv6
+   * addresses.</p>
+   */
+  inline const Aws::Vector<SecondaryInterfaceIpv6Address>& GetIpv6Addresses() const { return m_ipv6Addresses; }
+  inline bool Ipv6AddressesHasBeenSet() const { return m_ipv6AddressesHasBeenSet; }
+  template <typename Ipv6AddressesT = Aws::Vector<SecondaryInterfaceIpv6Address>>
+  void SetIpv6Addresses(Ipv6AddressesT&& value) {
+    m_ipv6AddressesHasBeenSet = true;
+    m_ipv6Addresses = std::forward<Ipv6AddressesT>(value);
+  }
+  template <typename Ipv6AddressesT = Aws::Vector<SecondaryInterfaceIpv6Address>>
+  SecondaryInterface& WithIpv6Addresses(Ipv6AddressesT&& value) {
+    SetIpv6Addresses(std::forward<Ipv6AddressesT>(value));
+    return *this;
+  }
+  template <typename Ipv6AddressesT = SecondaryInterfaceIpv6Address>
+  SecondaryInterface& AddIpv6Addresses(Ipv6AddressesT&& value) {
+    m_ipv6AddressesHasBeenSet = true;
+    m_ipv6Addresses.emplace_back(std::forward<Ipv6AddressesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The VLAN mode of the secondary interface. This value is returned only for
+   * secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline SecondaryInterfaceVlanMode GetVlanMode() const { return m_vlanMode; }
+  inline bool VlanModeHasBeenSet() const { return m_vlanModeHasBeenSet; }
+  inline void SetVlanMode(SecondaryInterfaceVlanMode value) {
+    m_vlanModeHasBeenSet = true;
+    m_vlanMode = value;
+  }
+  inline SecondaryInterface& WithVlanMode(SecondaryInterfaceVlanMode value) {
+    SetVlanMode(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_availabilityZone;
 
@@ -344,6 +390,10 @@ class SecondaryInterface {
   SecondaryInterfaceStatus m_status{SecondaryInterfaceStatus::NOT_SET};
 
   Aws::Vector<Tag> m_tags;
+
+  Aws::Vector<SecondaryInterfaceIpv6Address> m_ipv6Addresses;
+
+  SecondaryInterfaceVlanMode m_vlanMode{SecondaryInterfaceVlanMode::NOT_SET};
   bool m_availabilityZoneHasBeenSet = false;
   bool m_availabilityZoneIdHasBeenSet = false;
   bool m_attachmentHasBeenSet = false;
@@ -359,6 +409,8 @@ class SecondaryInterface {
   bool m_sourceDestCheckHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_ipv6AddressesHasBeenSet = false;
+  bool m_vlanModeHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -15,36 +15,36 @@ using namespace Aws::Utils;
 Aws::String RestoreFromSnapshotRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_adminPasswordSecretKmsKeyIdHasBeenSet) {
-    payload.WithString("adminPasswordSecretKmsKeyId", m_adminPasswordSecretKmsKeyId);
-  }
-
-  if (m_maintainIntegrationHasBeenSet) {
-    payload.WithBool("maintainIntegration", m_maintainIntegration);
-  }
-
-  if (m_manageAdminPasswordHasBeenSet) {
-    payload.WithBool("manageAdminPassword", m_manageAdminPassword);
-  }
-
   if (m_namespaceNameHasBeenSet) {
     payload.WithString("namespaceName", m_namespaceName);
   }
 
-  if (m_ownerAccountHasBeenSet) {
-    payload.WithString("ownerAccount", m_ownerAccount);
-  }
-
-  if (m_snapshotArnHasBeenSet) {
-    payload.WithString("snapshotArn", m_snapshotArn);
+  if (m_workgroupNameHasBeenSet) {
+    payload.WithString("workgroupName", m_workgroupName);
   }
 
   if (m_snapshotNameHasBeenSet) {
     payload.WithString("snapshotName", m_snapshotName);
   }
 
-  if (m_workgroupNameHasBeenSet) {
-    payload.WithString("workgroupName", m_workgroupName);
+  if (m_snapshotArnHasBeenSet) {
+    payload.WithString("snapshotArn", m_snapshotArn);
+  }
+
+  if (m_ownerAccountHasBeenSet) {
+    payload.WithString("ownerAccount", m_ownerAccount);
+  }
+
+  if (m_manageAdminPasswordHasBeenSet) {
+    payload.WithBool("manageAdminPassword", m_manageAdminPassword);
+  }
+
+  if (m_adminPasswordSecretKmsKeyIdHasBeenSet) {
+    payload.WithString("adminPasswordSecretKmsKeyId", m_adminPasswordSecretKmsKeyId);
+  }
+
+  if (m_maintainIntegrationHasBeenSet) {
+    payload.WithBool("maintainIntegration", m_maintainIntegration);
   }
 
   return payload.View().WriteReadable();

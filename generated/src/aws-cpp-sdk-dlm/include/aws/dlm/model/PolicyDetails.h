@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/dlm/DLM_EXPORTS.h>
 #include <aws/dlm/model/Action.h>
+#include <aws/dlm/model/CrossRegionCopyConfiguration.h>
 #include <aws/dlm/model/CrossRegionCopyTarget.h>
 #include <aws/dlm/model/EventSource.h>
 #include <aws/dlm/model/Exclusions.h>
@@ -247,8 +248,8 @@ class PolicyDetails {
   ///@{
   /**
    * <p>The type of policy to create. Specify one of the following:</p> <ul> <li> <p>
-   * <code>SIMPLIFIED</code> To create a default policy.</p> </li> <li> <p>
-   * <code>STANDARD</code> To create a custom policy.</p> </li> </ul>
+   * <code>SIMPLIFIED</code> To create a default or MultiAvailabilityZone policy.</p>
+   * </li> <li> <p> <code>STANDARD</code> To create a custom policy.</p> </li> </ul>
    */
   inline PolicyLanguageValues GetPolicyLanguage() const { return m_policyLanguage; }
   inline bool PolicyLanguageHasBeenSet() const { return m_policyLanguageHasBeenSet; }
@@ -270,6 +271,8 @@ class PolicyDetails {
    * specify <code>VOLUME</code>.</p> </li> <li> <p>To create a default policy for
    * EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region
    * that do not have recent backups, specify <code>INSTANCE</code>.</p> </li> </ul>
+   * <p> <b>[MultiAvailabilityZone policies only]</b> For MultiAvailabilityZone
+   * policies, this value is always <code>VOLUME</code>.</p>
    */
   inline ResourceTypeValues GetResourceType() const { return m_resourceType; }
   inline bool ResourceTypeHasBeenSet() const { return m_resourceTypeHasBeenSet; }
@@ -323,9 +326,10 @@ class PolicyDetails {
 
   ///@{
   /**
-   * <p> <b>[Default policies only]</b> Indicates whether the policy should copy tags
-   * from the source resource to the snapshot or AMI. If you do not specify a value,
-   * the default is <code>false</code>.</p> <p>Default: false</p>
+   * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether
+   * the policy should copy tags from the source resource to the snapshot or AMI. If
+   * you do not specify a value, the default is <code>false</code>.</p> <p>Default:
+   * false</p>
    */
   inline bool GetCopyTags() const { return m_copyTags; }
   inline bool CopyTagsHasBeenSet() const { return m_copyTagsHasBeenSet; }
@@ -343,7 +347,9 @@ class PolicyDetails {
   /**
    * <p> <b>[Default policies only]</b> Specifies destination Regions for snapshot or
    * AMI copies. You can specify up to 3 destination Regions. If you do not want to
-   * create cross-Region copies, omit this parameter.</p>
+   * create cross-Region copies, omit this parameter.</p> <p>
+   * <b>[MultiAvailabilityZone policies only]</b> Use
+   * <code>CrossRegionCopyConfiguration</code> instead.</p>
    */
   inline const Aws::Vector<CrossRegionCopyTarget>& GetCrossRegionCopyTargets() const { return m_crossRegionCopyTargets; }
   inline bool CrossRegionCopyTargetsHasBeenSet() const { return m_crossRegionCopyTargetsHasBeenSet; }
@@ -361,6 +367,26 @@ class PolicyDetails {
   PolicyDetails& AddCrossRegionCopyTargets(CrossRegionCopyTargetsT&& value) {
     m_crossRegionCopyTargetsHasBeenSet = true;
     m_crossRegionCopyTargets.emplace_back(std::forward<CrossRegionCopyTargetsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p> <b>[MultiAvailabilityZone policies only]</b> Specifies the cross-Region copy
+   * settings for the policy, including the copy interval and destination
+   * Regions.</p>
+   */
+  inline const CrossRegionCopyConfiguration& GetCrossRegionCopyConfiguration() const { return m_crossRegionCopyConfiguration; }
+  inline bool CrossRegionCopyConfigurationHasBeenSet() const { return m_crossRegionCopyConfigurationHasBeenSet; }
+  template <typename CrossRegionCopyConfigurationT = CrossRegionCopyConfiguration>
+  void SetCrossRegionCopyConfiguration(CrossRegionCopyConfigurationT&& value) {
+    m_crossRegionCopyConfigurationHasBeenSet = true;
+    m_crossRegionCopyConfiguration = std::forward<CrossRegionCopyConfigurationT>(value);
+  }
+  template <typename CrossRegionCopyConfigurationT = CrossRegionCopyConfiguration>
+  PolicyDetails& WithCrossRegionCopyConfiguration(CrossRegionCopyConfigurationT&& value) {
+    SetCrossRegionCopyConfiguration(std::forward<CrossRegionCopyConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -397,10 +423,10 @@ class PolicyDetails {
 
   ///@{
   /**
-   * <p> <b>[Default policies only]</b> Specifies exclusion parameters for volumes or
-   * instances for which you do not want to create snapshots or AMIs. The policy will
-   * not create snapshots or AMIs for target resources that match any of the
-   * specified exclusion parameters.</p>
+   * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion
+   * parameters for volumes or instances for which you do not want to create
+   * snapshots or AMIs. The policy will not create snapshots or AMIs for target
+   * resources that match any of the specified exclusion parameters.</p>
    */
   inline const Exclusions& GetExclusions() const { return m_exclusions; }
   inline bool ExclusionsHasBeenSet() const { return m_exclusionsHasBeenSet; }
@@ -444,6 +470,8 @@ class PolicyDetails {
 
   Aws::Vector<CrossRegionCopyTarget> m_crossRegionCopyTargets;
 
+  CrossRegionCopyConfiguration m_crossRegionCopyConfiguration;
+
   bool m_extendDeletion{false};
 
   Exclusions m_exclusions;
@@ -461,6 +489,7 @@ class PolicyDetails {
   bool m_retainIntervalHasBeenSet = false;
   bool m_copyTagsHasBeenSet = false;
   bool m_crossRegionCopyTargetsHasBeenSet = false;
+  bool m_crossRegionCopyConfigurationHasBeenSet = false;
   bool m_extendDeletionHasBeenSet = false;
   bool m_exclusionsHasBeenSet = false;
 };

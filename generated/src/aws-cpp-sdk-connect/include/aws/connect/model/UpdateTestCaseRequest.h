@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/ConnectRequest.h>
 #include <aws/connect/Connect_EXPORTS.h>
+#include <aws/connect/model/SyntheticCustomerConfiguration.h>
 #include <aws/connect/model/TestCaseEntryPoint.h>
 #include <aws/connect/model/TestCaseStatus.h>
 #include <aws/core/utils/DateTime.h>
@@ -125,6 +126,30 @@ class UpdateTestCaseRequest : public ConnectRequest {
 
   ///@{
   /**
+   * <p>The configuration of an AI-driven synthetic customer that you use to simulate
+   * the customer side of the test. If you specify this parameter, it replaces your
+   * entire existing configuration. If you omit it, Amazon Connect keeps your
+   * existing configuration. If you set <code>Enabled</code> to <code>true</code> and
+   * the test case status to <code>PUBLISHED</code>, you must provide a
+   * <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with
+   * a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+   */
+  inline const SyntheticCustomerConfiguration& GetSyntheticCustomerConfiguration() const { return m_syntheticCustomerConfiguration; }
+  inline bool SyntheticCustomerConfigurationHasBeenSet() const { return m_syntheticCustomerConfigurationHasBeenSet; }
+  template <typename SyntheticCustomerConfigurationT = SyntheticCustomerConfiguration>
+  void SetSyntheticCustomerConfiguration(SyntheticCustomerConfigurationT&& value) {
+    m_syntheticCustomerConfigurationHasBeenSet = true;
+    m_syntheticCustomerConfiguration = std::forward<SyntheticCustomerConfigurationT>(value);
+  }
+  template <typename SyntheticCustomerConfigurationT = SyntheticCustomerConfiguration>
+  UpdateTestCaseRequest& WithSyntheticCustomerConfiguration(SyntheticCustomerConfigurationT&& value) {
+    SetSyntheticCustomerConfiguration(std::forward<SyntheticCustomerConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The name of the test case.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
@@ -223,6 +248,8 @@ class UpdateTestCaseRequest : public ConnectRequest {
 
   Aws::String m_initializationData;
 
+  SyntheticCustomerConfiguration m_syntheticCustomerConfiguration;
+
   Aws::String m_name;
 
   Aws::String m_description;
@@ -237,6 +264,7 @@ class UpdateTestCaseRequest : public ConnectRequest {
   bool m_contentHasBeenSet = false;
   bool m_entryPointHasBeenSet = false;
   bool m_initializationDataHasBeenSet = false;
+  bool m_syntheticCustomerConfigurationHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_statusHasBeenSet = false;

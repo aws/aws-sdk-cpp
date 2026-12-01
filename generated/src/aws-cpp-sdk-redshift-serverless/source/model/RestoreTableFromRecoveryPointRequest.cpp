@@ -15,16 +15,12 @@ using namespace Aws::Utils;
 Aws::String RestoreTableFromRecoveryPointRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_activateCaseSensitiveIdentifierHasBeenSet) {
-    payload.WithBool("activateCaseSensitiveIdentifier", m_activateCaseSensitiveIdentifier);
-  }
-
   if (m_namespaceNameHasBeenSet) {
     payload.WithString("namespaceName", m_namespaceName);
   }
 
-  if (m_newTableNameHasBeenSet) {
-    payload.WithString("newTableName", m_newTableName);
+  if (m_workgroupNameHasBeenSet) {
+    payload.WithString("workgroupName", m_workgroupName);
   }
 
   if (m_recoveryPointIdHasBeenSet) {
@@ -51,8 +47,12 @@ Aws::String RestoreTableFromRecoveryPointRequest::SerializePayload() const {
     payload.WithString("targetSchemaName", m_targetSchemaName);
   }
 
-  if (m_workgroupNameHasBeenSet) {
-    payload.WithString("workgroupName", m_workgroupName);
+  if (m_newTableNameHasBeenSet) {
+    payload.WithString("newTableName", m_newTableName);
+  }
+
+  if (m_activateCaseSensitiveIdentifierHasBeenSet) {
+    payload.WithBool("activateCaseSensitiveIdentifier", m_activateCaseSensitiveIdentifier);
   }
 
   return payload.View().WriteReadable();

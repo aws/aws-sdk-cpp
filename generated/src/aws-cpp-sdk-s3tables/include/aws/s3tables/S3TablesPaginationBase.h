@@ -8,6 +8,7 @@
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/utils/pagination/Paginator.h>
 #include <aws/s3tables/model/ListNamespacesPaginationTraits.h>
+#include <aws/s3tables/model/ListStorageLensConfigurationsPaginationTraits.h>
 #include <aws/s3tables/model/ListTableBucketsPaginationTraits.h>
 #include <aws/s3tables/model/ListTableMigrationsPaginationTraits.h>
 #include <aws/s3tables/model/ListTablesPaginationTraits.h>
@@ -29,6 +30,18 @@ class S3TablesPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListNamespacesRequest,
                                              Pagination::ListNamespacesPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                         request};
+  }
+
+  /**
+   * Create a paginator for ListStorageLensConfigurations operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListStorageLensConfigurationsRequest,
+                                    Pagination::ListStorageLensConfigurationsPaginationTraits<DerivedClient>>
+  ListStorageLensConfigurationsPaginator(const Model::ListStorageLensConfigurationsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListStorageLensConfigurationsRequest,
+                                             Pagination::ListStorageLensConfigurationsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 
   /**

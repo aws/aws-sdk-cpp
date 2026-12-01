@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/cloudwatchomni/CloudWatchOmni_EXPORTS.h>
 #include <aws/cloudwatchomni/model/EncryptionConfiguration.h>
+#include <aws/cloudwatchomni/model/SpaceIdentityCenterConfiguration.h>
 #include <aws/cloudwatchomni/model/SpaceStatus.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -122,6 +123,24 @@ class Space {
   template <typename RegionT = Aws::String>
   Space& WithRegion(RegionT&& value) {
     SetRegion(std::forward<RegionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Identity Center settings for this space. Absent for IAM-only spaces.</p>
+   */
+  inline const SpaceIdentityCenterConfiguration& GetIdentityCenterConfiguration() const { return m_identityCenterConfiguration; }
+  inline bool IdentityCenterConfigurationHasBeenSet() const { return m_identityCenterConfigurationHasBeenSet; }
+  template <typename IdentityCenterConfigurationT = SpaceIdentityCenterConfiguration>
+  void SetIdentityCenterConfiguration(IdentityCenterConfigurationT&& value) {
+    m_identityCenterConfigurationHasBeenSet = true;
+    m_identityCenterConfiguration = std::forward<IdentityCenterConfigurationT>(value);
+  }
+  template <typename IdentityCenterConfigurationT = SpaceIdentityCenterConfiguration>
+  Space& WithIdentityCenterConfiguration(IdentityCenterConfigurationT&& value) {
+    SetIdentityCenterConfiguration(std::forward<IdentityCenterConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -281,6 +300,8 @@ class Space {
 
   Aws::String m_region;
 
+  SpaceIdentityCenterConfiguration m_identityCenterConfiguration;
+
   Aws::String m_ownerAccountId;
 
   Aws::String m_dataAccessRoleArn;
@@ -301,6 +322,7 @@ class Space {
   bool m_spaceArnHasBeenSet = false;
   bool m_domainArnHasBeenSet = false;
   bool m_regionHasBeenSet = false;
+  bool m_identityCenterConfigurationHasBeenSet = false;
   bool m_ownerAccountIdHasBeenSet = false;
   bool m_dataAccessRoleArnHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;

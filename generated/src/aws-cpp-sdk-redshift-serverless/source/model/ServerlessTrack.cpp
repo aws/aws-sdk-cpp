@@ -22,16 +22,16 @@ ServerlessTrack& ServerlessTrack::operator=(JsonView jsonValue) {
     m_trackName = jsonValue.GetString("trackName");
     m_trackNameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("workgroupVersion")) {
+    m_workgroupVersion = jsonValue.GetString("workgroupVersion");
+    m_workgroupVersionHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("updateTargets")) {
     Aws::Utils::Array<JsonView> updateTargetsJsonList = jsonValue.GetArray("updateTargets");
     for (unsigned updateTargetsIndex = 0; updateTargetsIndex < updateTargetsJsonList.GetLength(); ++updateTargetsIndex) {
       m_updateTargets.push_back(updateTargetsJsonList[updateTargetsIndex].AsObject());
     }
     m_updateTargetsHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("workgroupVersion")) {
-    m_workgroupVersion = jsonValue.GetString("workgroupVersion");
-    m_workgroupVersionHasBeenSet = true;
   }
   return *this;
 }
@@ -43,16 +43,16 @@ JsonValue ServerlessTrack::Jsonize() const {
     payload.WithString("trackName", m_trackName);
   }
 
+  if (m_workgroupVersionHasBeenSet) {
+    payload.WithString("workgroupVersion", m_workgroupVersion);
+  }
+
   if (m_updateTargetsHasBeenSet) {
     Aws::Utils::Array<JsonValue> updateTargetsJsonList(m_updateTargets.size());
     for (unsigned updateTargetsIndex = 0; updateTargetsIndex < updateTargetsJsonList.GetLength(); ++updateTargetsIndex) {
       updateTargetsJsonList[updateTargetsIndex].AsObject(m_updateTargets[updateTargetsIndex].Jsonize());
     }
     payload.WithArray("updateTargets", std::move(updateTargetsJsonList));
-  }
-
-  if (m_workgroupVersionHasBeenSet) {
-    payload.WithString("workgroupVersion", m_workgroupVersion);
   }
 
   return payload;

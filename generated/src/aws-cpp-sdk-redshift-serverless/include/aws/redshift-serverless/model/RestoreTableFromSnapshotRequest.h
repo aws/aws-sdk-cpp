@@ -32,24 +32,6 @@ class RestoreTableFromSnapshotRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>Indicates whether name identifiers for database, schema, and table are case
-   * sensitive. If true, the names are case sensitive. If false, the names are not
-   * case sensitive. The default is false.</p>
-   */
-  inline bool GetActivateCaseSensitiveIdentifier() const { return m_activateCaseSensitiveIdentifier; }
-  inline bool ActivateCaseSensitiveIdentifierHasBeenSet() const { return m_activateCaseSensitiveIdentifierHasBeenSet; }
-  inline void SetActivateCaseSensitiveIdentifier(bool value) {
-    m_activateCaseSensitiveIdentifierHasBeenSet = true;
-    m_activateCaseSensitiveIdentifier = value;
-  }
-  inline RestoreTableFromSnapshotRequest& WithActivateCaseSensitiveIdentifier(bool value) {
-    SetActivateCaseSensitiveIdentifier(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The namespace of the snapshot to restore from.</p>
    */
   inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
@@ -68,18 +50,18 @@ class RestoreTableFromSnapshotRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The name of the table to create from the restore operation.</p>
+   * <p>The workgroup to restore the table to.</p>
    */
-  inline const Aws::String& GetNewTableName() const { return m_newTableName; }
-  inline bool NewTableNameHasBeenSet() const { return m_newTableNameHasBeenSet; }
-  template <typename NewTableNameT = Aws::String>
-  void SetNewTableName(NewTableNameT&& value) {
-    m_newTableNameHasBeenSet = true;
-    m_newTableName = std::forward<NewTableNameT>(value);
+  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
+  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
+  template <typename WorkgroupNameT = Aws::String>
+  void SetWorkgroupName(WorkgroupNameT&& value) {
+    m_workgroupNameHasBeenSet = true;
+    m_workgroupName = std::forward<WorkgroupNameT>(value);
   }
-  template <typename NewTableNameT = Aws::String>
-  RestoreTableFromSnapshotRequest& WithNewTableName(NewTableNameT&& value) {
-    SetNewTableName(std::forward<NewTableNameT>(value));
+  template <typename WorkgroupNameT = Aws::String>
+  RestoreTableFromSnapshotRequest& WithWorkgroupName(WorkgroupNameT&& value) {
+    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
     return *this;
   }
   ///@}
@@ -194,27 +176,43 @@ class RestoreTableFromSnapshotRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The workgroup to restore the table to.</p>
+   * <p>The name of the table to create from the restore operation.</p>
    */
-  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
-  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
-  template <typename WorkgroupNameT = Aws::String>
-  void SetWorkgroupName(WorkgroupNameT&& value) {
-    m_workgroupNameHasBeenSet = true;
-    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  inline const Aws::String& GetNewTableName() const { return m_newTableName; }
+  inline bool NewTableNameHasBeenSet() const { return m_newTableNameHasBeenSet; }
+  template <typename NewTableNameT = Aws::String>
+  void SetNewTableName(NewTableNameT&& value) {
+    m_newTableNameHasBeenSet = true;
+    m_newTableName = std::forward<NewTableNameT>(value);
   }
-  template <typename WorkgroupNameT = Aws::String>
-  RestoreTableFromSnapshotRequest& WithWorkgroupName(WorkgroupNameT&& value) {
-    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+  template <typename NewTableNameT = Aws::String>
+  RestoreTableFromSnapshotRequest& WithNewTableName(NewTableNameT&& value) {
+    SetNewTableName(std::forward<NewTableNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether name identifiers for database, schema, and table are case
+   * sensitive. If true, the names are case sensitive. If false, the names are not
+   * case sensitive. The default is false.</p>
+   */
+  inline bool GetActivateCaseSensitiveIdentifier() const { return m_activateCaseSensitiveIdentifier; }
+  inline bool ActivateCaseSensitiveIdentifierHasBeenSet() const { return m_activateCaseSensitiveIdentifierHasBeenSet; }
+  inline void SetActivateCaseSensitiveIdentifier(bool value) {
+    m_activateCaseSensitiveIdentifierHasBeenSet = true;
+    m_activateCaseSensitiveIdentifier = value;
+  }
+  inline RestoreTableFromSnapshotRequest& WithActivateCaseSensitiveIdentifier(bool value) {
+    SetActivateCaseSensitiveIdentifier(value);
     return *this;
   }
   ///@}
  private:
-  bool m_activateCaseSensitiveIdentifier{false};
-
   Aws::String m_namespaceName;
 
-  Aws::String m_newTableName;
+  Aws::String m_workgroupName;
 
   Aws::String m_snapshotName;
 
@@ -228,17 +226,19 @@ class RestoreTableFromSnapshotRequest : public RedshiftServerlessRequest {
 
   Aws::String m_targetSchemaName;
 
-  Aws::String m_workgroupName;
-  bool m_activateCaseSensitiveIdentifierHasBeenSet = false;
+  Aws::String m_newTableName;
+
+  bool m_activateCaseSensitiveIdentifier{false};
   bool m_namespaceNameHasBeenSet = false;
-  bool m_newTableNameHasBeenSet = false;
+  bool m_workgroupNameHasBeenSet = false;
   bool m_snapshotNameHasBeenSet = false;
   bool m_sourceDatabaseNameHasBeenSet = false;
   bool m_sourceSchemaNameHasBeenSet = false;
   bool m_sourceTableNameHasBeenSet = false;
   bool m_targetDatabaseNameHasBeenSet = false;
   bool m_targetSchemaNameHasBeenSet = false;
-  bool m_workgroupNameHasBeenSet = false;
+  bool m_newTableNameHasBeenSet = false;
+  bool m_activateCaseSensitiveIdentifierHasBeenSet = false;
 };
 
 }  // namespace Model

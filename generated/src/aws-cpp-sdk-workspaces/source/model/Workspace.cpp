@@ -510,6 +510,15 @@ Workspace& Workspace::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecode
                   }
                 }
                 m_standbyWorkspacesPropertiesHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "WorkspaceCategory") {
+                auto val = decoder->PopNextTextVal();
+                if (val.has_value()) {
+                  m_workspaceCategory = WorkspaceCategoryMapper::GetWorkspaceCategoryForName(
+                      Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+                }
+                m_workspaceCategoryHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -1017,6 +1026,15 @@ Workspace& Workspace::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecode
                 }
               }
               m_standbyWorkspacesPropertiesHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "WorkspaceCategory") {
+              auto val = decoder->PopNextTextVal();
+              if (val.has_value()) {
+                m_workspaceCategory = WorkspaceCategoryMapper::GetWorkspaceCategoryForName(
+                    Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+              }
+              m_workspaceCategoryHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -1091,6 +1109,9 @@ void Workspace::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_standbyWorkspacesPropertiesHasBeenSet) {
+    mapSize++;
+  }
+  if (m_workspaceCategoryHasBeenSet) {
     mapSize++;
   }
 
@@ -1203,6 +1224,11 @@ void Workspace::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     for (const auto& item_0 : m_standbyWorkspacesProperties) {
       item_0.CborEncode(encoder);
     }
+  }
+
+  if (m_workspaceCategoryHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("WorkspaceCategory"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(WorkspaceCategoryMapper::GetNameForWorkspaceCategory(m_workspaceCategory).c_str()));
   }
 }
 

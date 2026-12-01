@@ -10,7 +10,17 @@
 namespace Aws {
 namespace EC2 {
 namespace Model {
-enum class IpamPoolAllocationResourceType { NOT_SET, ipam_pool, vpc, ec2_public_ipv4_pool, custom, subnet, eip, anycast_ip_list };
+enum class IpamPoolAllocationResourceType {
+  NOT_SET,
+  ipam_pool,
+  vpc,
+  ec2_public_ipv4_pool,
+  custom,
+  subnet,
+  eip,
+  anycast_ip_list,
+  virtual_edge_network_gateway_allowed_advertisement
+};
 
 namespace IpamPoolAllocationResourceTypeMapper {
 AWS_EC2_API IpamPoolAllocationResourceType GetIpamPoolAllocationResourceTypeForName(const Aws::String& name);

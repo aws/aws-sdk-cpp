@@ -20,6 +20,9 @@ Aws::String UpdateSpaceRequest::SerializePayload() const {
   if (m_spaceIdHasBeenSet) {
     mapSize++;
   }
+  if (m_identityCenterConfigurationHasBeenSet) {
+    mapSize++;
+  }
   if (m_nameHasBeenSet) {
     mapSize++;
   }
@@ -35,6 +38,11 @@ Aws::String UpdateSpaceRequest::SerializePayload() const {
   if (m_spaceIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("spaceId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_spaceId.c_str()));
+  }
+
+  if (m_identityCenterConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("identityCenterConfiguration"));
+    m_identityCenterConfiguration.CborEncode(encoder);
   }
 
   if (m_nameHasBeenSet) {

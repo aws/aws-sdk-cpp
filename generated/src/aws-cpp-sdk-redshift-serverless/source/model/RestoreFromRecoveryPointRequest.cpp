@@ -15,20 +15,20 @@ using namespace Aws::Utils;
 Aws::String RestoreFromRecoveryPointRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_maintainIntegrationHasBeenSet) {
-    payload.WithBool("maintainIntegration", m_maintainIntegration);
+  if (m_recoveryPointIdHasBeenSet) {
+    payload.WithString("recoveryPointId", m_recoveryPointId);
   }
 
   if (m_namespaceNameHasBeenSet) {
     payload.WithString("namespaceName", m_namespaceName);
   }
 
-  if (m_recoveryPointIdHasBeenSet) {
-    payload.WithString("recoveryPointId", m_recoveryPointId);
-  }
-
   if (m_workgroupNameHasBeenSet) {
     payload.WithString("workgroupName", m_workgroupName);
+  }
+
+  if (m_maintainIntegrationHasBeenSet) {
+    payload.WithBool("maintainIntegration", m_maintainIntegration);
   }
 
   return payload.View().WriteReadable();

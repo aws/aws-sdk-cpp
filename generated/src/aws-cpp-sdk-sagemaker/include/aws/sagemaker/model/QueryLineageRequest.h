@@ -97,6 +97,23 @@ class QueryLineageRequest : public SageMakerRequest {
 
   ///@{
   /**
+   * <p>Set to <code>True</code> to include the <code>Source</code> of each lineage
+   * entity in the response. The default is <code>False</code>.</p>
+   */
+  inline bool GetIncludeSource() const { return m_includeSource; }
+  inline bool IncludeSourceHasBeenSet() const { return m_includeSourceHasBeenSet; }
+  inline void SetIncludeSource(bool value) {
+    m_includeSourceHasBeenSet = true;
+    m_includeSource = value;
+  }
+  inline QueryLineageRequest& WithIncludeSource(bool value) {
+    SetIncludeSource(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A set of filtering parameters that allow you to specify which entities should
    * be returned.</p> <ul> <li> <p>Properties - Key-value pairs to match on the
    * lineage entities' properties.</p> </li> <li> <p>LineageTypes - A set of lineage
@@ -181,6 +198,8 @@ class QueryLineageRequest : public SageMakerRequest {
 
   bool m_includeEdges{false};
 
+  bool m_includeSource{false};
+
   QueryFilters m_filters;
 
   int m_maxDepth{0};
@@ -191,6 +210,7 @@ class QueryLineageRequest : public SageMakerRequest {
   bool m_startArnsHasBeenSet = false;
   bool m_directionHasBeenSet = false;
   bool m_includeEdgesHasBeenSet = false;
+  bool m_includeSourceHasBeenSet = false;
   bool m_filtersHasBeenSet = false;
   bool m_maxDepthHasBeenSet = false;
   bool m_maxResultsHasBeenSet = false;

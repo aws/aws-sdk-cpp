@@ -41,6 +41,14 @@ Registry& Registry::operator=(JsonView jsonValue) {
     }
     m_aliasesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("premiumStatus")) {
+    m_premiumStatus = RegistryPremiumStatusMapper::GetRegistryPremiumStatusForName(jsonValue.GetString("premiumStatus"));
+    m_premiumStatusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("premiumRegistryUri")) {
+    m_premiumRegistryUri = jsonValue.GetString("premiumRegistryUri");
+    m_premiumRegistryUriHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -69,6 +77,14 @@ JsonValue Registry::Jsonize() const {
       aliasesJsonList[aliasesIndex].AsObject(m_aliases[aliasesIndex].Jsonize());
     }
     payload.WithArray("aliases", std::move(aliasesJsonList));
+  }
+
+  if (m_premiumStatusHasBeenSet) {
+    payload.WithString("premiumStatus", RegistryPremiumStatusMapper::GetNameForRegistryPremiumStatus(m_premiumStatus));
+  }
+
+  if (m_premiumRegistryUriHasBeenSet) {
+    payload.WithString("premiumRegistryUri", m_premiumRegistryUri);
   }
 
   return payload;

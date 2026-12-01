@@ -15,16 +15,16 @@ using namespace Aws::Utils;
 Aws::String DeleteNamespaceRequest::SerializePayload() const {
   JsonValue payload;
 
+  if (m_namespaceNameHasBeenSet) {
+    payload.WithString("namespaceName", m_namespaceName);
+  }
+
   if (m_finalSnapshotNameHasBeenSet) {
     payload.WithString("finalSnapshotName", m_finalSnapshotName);
   }
 
   if (m_finalSnapshotRetentionPeriodHasBeenSet) {
     payload.WithInteger("finalSnapshotRetentionPeriod", m_finalSnapshotRetentionPeriod);
-  }
-
-  if (m_namespaceNameHasBeenSet) {
-    payload.WithString("namespaceName", m_namespaceName);
   }
 
   return payload.View().WriteReadable();

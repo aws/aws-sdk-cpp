@@ -22,17 +22,17 @@ RestoreFromSnapshotResult::RestoreFromSnapshotResult(const Aws::AmazonWebService
 RestoreFromSnapshotResult& RestoreFromSnapshotResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("namespace")) {
-    m_namespace = jsonValue.GetObject("namespace");
-    m_namespaceHasBeenSet = true;
+  if (jsonValue.ValueExists("snapshotName")) {
+    m_snapshotName = jsonValue.GetString("snapshotName");
+    m_snapshotNameHasBeenSet = true;
   }
   if (jsonValue.ValueExists("ownerAccount")) {
     m_ownerAccount = jsonValue.GetString("ownerAccount");
     m_ownerAccountHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("snapshotName")) {
-    m_snapshotName = jsonValue.GetString("snapshotName");
-    m_snapshotNameHasBeenSet = true;
+  if (jsonValue.ValueExists("namespace")) {
+    m_namespace = jsonValue.GetObject("namespace");
+    m_namespaceHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

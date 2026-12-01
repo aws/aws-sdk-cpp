@@ -22,6 +22,10 @@ SubmitAutoEvaluationActionDefinition& SubmitAutoEvaluationActionDefinition::oper
     m_evaluationFormId = jsonValue.GetString("EvaluationFormId");
     m_evaluationFormIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ParticipantSelection")) {
+    m_participantSelection = jsonValue.GetObject("ParticipantSelection");
+    m_participantSelectionHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue SubmitAutoEvaluationActionDefinition::Jsonize() const {
 
   if (m_evaluationFormIdHasBeenSet) {
     payload.WithString("EvaluationFormId", m_evaluationFormId);
+  }
+
+  if (m_participantSelectionHasBeenSet) {
+    payload.WithObject("ParticipantSelection", m_participantSelection.Jsonize());
   }
 
   return payload;

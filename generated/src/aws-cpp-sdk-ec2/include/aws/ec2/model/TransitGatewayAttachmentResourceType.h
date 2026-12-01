@@ -20,7 +20,8 @@ enum class TransitGatewayAttachmentResourceType {
   peering,
   tgw_peering,
   network_function,
-  client_vpn
+  client_vpn,
+  sse_connect
 };
 
 namespace TransitGatewayAttachmentResourceTypeMapper {

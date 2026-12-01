@@ -49,6 +49,10 @@ GetWorkflowRunResult& GetWorkflowRunResult::operator=(const Aws::AmazonWebServic
     m_runDetail = jsonValue.GetObject("RunDetail");
     m_runDetailHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("OnBehalfOf")) {
+    m_onBehalfOf = jsonValue.GetObject("OnBehalfOf");
+    m_onBehalfOfHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

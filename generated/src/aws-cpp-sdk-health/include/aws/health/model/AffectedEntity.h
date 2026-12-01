@@ -173,25 +173,50 @@ class AffectedEntity {
 
   ///@{
   /**
-   * <p>A map of entity tags attached to the affected entity.</p>
-   * <p>Currently, the <code>tags</code> property isn't supported.</p>
+   * <p>A map of resource tag key-value pairs attached to the affected entity.</p>
    */
-  inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
-  inline bool TagsHasBeenSet() const { return m_tagsHasBeenSet; }
-  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
-  void SetTags(TagsT&& value) {
-    m_tagsHasBeenSet = true;
-    m_tags = std::forward<TagsT>(value);
+  inline const Aws::Map<Aws::String, Aws::String>& GetResourceTags() const { return m_resourceTags; }
+  inline bool ResourceTagsHasBeenSet() const { return m_resourceTagsHasBeenSet; }
+  template <typename ResourceTagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetResourceTags(ResourceTagsT&& value) {
+    m_resourceTagsHasBeenSet = true;
+    m_resourceTags = std::forward<ResourceTagsT>(value);
   }
-  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
-  AffectedEntity& WithTags(TagsT&& value) {
-    SetTags(std::forward<TagsT>(value));
+  template <typename ResourceTagsT = Aws::Map<Aws::String, Aws::String>>
+  AffectedEntity& WithResourceTags(ResourceTagsT&& value) {
+    SetResourceTags(std::forward<ResourceTagsT>(value));
     return *this;
   }
-  template <typename TagsKeyT = Aws::String, typename TagsValueT = Aws::String>
-  AffectedEntity& AddTags(TagsKeyT&& key, TagsValueT&& value) {
-    m_tagsHasBeenSet = true;
-    m_tags.emplace(std::forward<TagsKeyT>(key), std::forward<TagsValueT>(value));
+  template <typename ResourceTagsKeyT = Aws::String, typename ResourceTagsValueT = Aws::String>
+  AffectedEntity& AddResourceTags(ResourceTagsKeyT&& key, ResourceTagsValueT&& value) {
+    m_resourceTagsHasBeenSet = true;
+    m_resourceTags.emplace(std::forward<ResourceTagsKeyT>(key), std::forward<ResourceTagsValueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A map of account tag key-value pairs for the account that owns the affected
+   * entity. This field is returned only by DescribeAffectedEntitiesForOrganization
+   * and is not populated by DescribeAffectedEntities.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetAccountTags() const { return m_accountTags; }
+  inline bool AccountTagsHasBeenSet() const { return m_accountTagsHasBeenSet; }
+  template <typename AccountTagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetAccountTags(AccountTagsT&& value) {
+    m_accountTagsHasBeenSet = true;
+    m_accountTags = std::forward<AccountTagsT>(value);
+  }
+  template <typename AccountTagsT = Aws::Map<Aws::String, Aws::String>>
+  AffectedEntity& WithAccountTags(AccountTagsT&& value) {
+    SetAccountTags(std::forward<AccountTagsT>(value));
+    return *this;
+  }
+  template <typename AccountTagsKeyT = Aws::String, typename AccountTagsValueT = Aws::String>
+  AffectedEntity& AddAccountTags(AccountTagsKeyT&& key, AccountTagsValueT&& value) {
+    m_accountTagsHasBeenSet = true;
+    m_accountTags.emplace(std::forward<AccountTagsKeyT>(key), std::forward<AccountTagsValueT>(value));
     return *this;
   }
   ///@}
@@ -234,7 +259,9 @@ class AffectedEntity {
 
   EntityStatusCode m_statusCode{EntityStatusCode::NOT_SET};
 
-  Aws::Map<Aws::String, Aws::String> m_tags;
+  Aws::Map<Aws::String, Aws::String> m_resourceTags;
+
+  Aws::Map<Aws::String, Aws::String> m_accountTags;
 
   Aws::Map<Aws::String, Aws::String> m_entityMetadata;
   bool m_entityArnHasBeenSet = false;
@@ -244,7 +271,8 @@ class AffectedEntity {
   bool m_awsAccountIdHasBeenSet = false;
   bool m_lastUpdatedTimeHasBeenSet = false;
   bool m_statusCodeHasBeenSet = false;
-  bool m_tagsHasBeenSet = false;
+  bool m_resourceTagsHasBeenSet = false;
+  bool m_accountTagsHasBeenSet = false;
   bool m_entityMetadataHasBeenSet = false;
 };
 

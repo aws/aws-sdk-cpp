@@ -72,6 +72,35 @@ LaunchTemplateInstanceSecondaryInterfaceSpecification& LaunchTemplateInstanceSec
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(networkCardIndexNode.GetText()).c_str()).c_str());
       m_networkCardIndexHasBeenSet = true;
     }
+    XmlNode ipv6AddressesNode = resultNode.FirstChild("ipv6AddressSet");
+    if (!ipv6AddressesNode.IsNull()) {
+      XmlNode ipv6AddressesMember = ipv6AddressesNode.FirstChild("item");
+      m_ipv6AddressesHasBeenSet = !ipv6AddressesMember.IsNull();
+      while (!ipv6AddressesMember.IsNull()) {
+        m_ipv6Addresses.push_back(ipv6AddressesMember);
+        ipv6AddressesMember = ipv6AddressesMember.NextNode("item");
+      }
+
+      m_ipv6AddressesHasBeenSet = true;
+    }
+    XmlNode ipv6AddressCountNode = resultNode.FirstChild("ipv6AddressCount");
+    if (!ipv6AddressCountNode.IsNull()) {
+      m_ipv6AddressCount = StringUtils::ConvertToInt32(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(ipv6AddressCountNode.GetText()).c_str()).c_str());
+      m_ipv6AddressCountHasBeenSet = true;
+    }
+    XmlNode enaQueueCountNode = resultNode.FirstChild("enaQueueCount");
+    if (!enaQueueCountNode.IsNull()) {
+      m_enaQueueCount = StringUtils::ConvertToInt32(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(enaQueueCountNode.GetText()).c_str()).c_str());
+      m_enaQueueCountHasBeenSet = true;
+    }
+    XmlNode vlanModeNode = resultNode.FirstChild("vlanMode");
+    if (!vlanModeNode.IsNull()) {
+      m_vlanMode = SecondaryInterfaceVlanModeMapper::GetSecondaryInterfaceVlanModeForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(vlanModeNode.GetText()).c_str()));
+      m_vlanModeHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -113,6 +142,29 @@ void LaunchTemplateInstanceSecondaryInterfaceSpecification::OutputToStream(Aws::
   if (m_networkCardIndexHasBeenSet) {
     oStream << location << index << locationValue << ".NetworkCardIndex=" << m_networkCardIndex << "&";
   }
+
+  if (m_ipv6AddressesHasBeenSet) {
+    unsigned ipv6AddressesIdx = 1;
+    for (auto& item : m_ipv6Addresses) {
+      Aws::StringStream ipv6AddressesSs;
+      ipv6AddressesSs << location << index << locationValue << ".Ipv6AddressSet." << ipv6AddressesIdx++;
+      item.OutputToStream(oStream, ipv6AddressesSs.str().c_str());
+    }
+  }
+
+  if (m_ipv6AddressCountHasBeenSet) {
+    oStream << location << index << locationValue << ".Ipv6AddressCount=" << m_ipv6AddressCount << "&";
+  }
+
+  if (m_enaQueueCountHasBeenSet) {
+    oStream << location << index << locationValue << ".EnaQueueCount=" << m_enaQueueCount << "&";
+  }
+
+  if (m_vlanModeHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".VlanMode=" << StringUtils::URLEncode(SecondaryInterfaceVlanModeMapper::GetNameForSecondaryInterfaceVlanMode(m_vlanMode))
+            << "&";
+  }
 }
 
 void LaunchTemplateInstanceSecondaryInterfaceSpecification::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -143,6 +195,25 @@ void LaunchTemplateInstanceSecondaryInterfaceSpecification::OutputToStream(Aws::
   }
   if (m_networkCardIndexHasBeenSet) {
     oStream << location << ".NetworkCardIndex=" << m_networkCardIndex << "&";
+  }
+  if (m_ipv6AddressesHasBeenSet) {
+    unsigned ipv6AddressesIdx = 1;
+    for (auto& item : m_ipv6Addresses) {
+      Aws::StringStream ipv6AddressesSs;
+      ipv6AddressesSs << location << ".Ipv6AddressSet." << ipv6AddressesIdx++;
+      item.OutputToStream(oStream, ipv6AddressesSs.str().c_str());
+    }
+  }
+  if (m_ipv6AddressCountHasBeenSet) {
+    oStream << location << ".Ipv6AddressCount=" << m_ipv6AddressCount << "&";
+  }
+  if (m_enaQueueCountHasBeenSet) {
+    oStream << location << ".EnaQueueCount=" << m_enaQueueCount << "&";
+  }
+  if (m_vlanModeHasBeenSet) {
+    oStream << location
+            << ".VlanMode=" << StringUtils::URLEncode(SecondaryInterfaceVlanModeMapper::GetNameForSecondaryInterfaceVlanMode(m_vlanMode))
+            << "&";
   }
 }
 

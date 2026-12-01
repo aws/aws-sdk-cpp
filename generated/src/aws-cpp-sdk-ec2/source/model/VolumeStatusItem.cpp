@@ -91,6 +91,11 @@ VolumeStatusItem& VolumeStatusItem::operator=(const XmlNode& xmlNode) {
       m_operator = operatorNode;
       m_operatorHasBeenSet = true;
     }
+    XmlNode multiAvailabilityZoneStatusDetailsNode = resultNode.FirstChild("multiAvailabilityZoneStatusDetails");
+    if (!multiAvailabilityZoneStatusDetailsNode.IsNull()) {
+      m_multiAvailabilityZoneStatusDetails = multiAvailabilityZoneStatusDetailsNode;
+      m_multiAvailabilityZoneStatusDetailsHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -157,6 +162,12 @@ void VolumeStatusItem::OutputToStream(Aws::OStream& oStream, const char* locatio
     operatorLocationAndMemberSs << location << index << locationValue << ".Operator";
     m_operator.OutputToStream(oStream, operatorLocationAndMemberSs.str().c_str());
   }
+
+  if (m_multiAvailabilityZoneStatusDetailsHasBeenSet) {
+    Aws::StringStream multiAvailabilityZoneStatusDetailsLocationAndMemberSs;
+    multiAvailabilityZoneStatusDetailsLocationAndMemberSs << location << index << locationValue << ".MultiAvailabilityZoneStatusDetails";
+    m_multiAvailabilityZoneStatusDetails.OutputToStream(oStream, multiAvailabilityZoneStatusDetailsLocationAndMemberSs.str().c_str());
+  }
 }
 
 void VolumeStatusItem::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -210,6 +221,11 @@ void VolumeStatusItem::OutputToStream(Aws::OStream& oStream, const char* locatio
     Aws::String operatorLocationAndMember(location);
     operatorLocationAndMember += ".Operator";
     m_operator.OutputToStream(oStream, operatorLocationAndMember.c_str());
+  }
+  if (m_multiAvailabilityZoneStatusDetailsHasBeenSet) {
+    Aws::String multiAvailabilityZoneStatusDetailsLocationAndMember(location);
+    multiAvailabilityZoneStatusDetailsLocationAndMember += ".MultiAvailabilityZoneStatusDetails";
+    m_multiAvailabilityZoneStatusDetails.OutputToStream(oStream, multiAvailabilityZoneStatusDetailsLocationAndMember.c_str());
   }
 }
 

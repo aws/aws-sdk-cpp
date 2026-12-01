@@ -102,5 +102,13 @@ Aws::String UpdateAgentRuntimeRequest::SerializePayload() const {
     payload.WithString("clientToken", m_clientToken);
   }
 
+  if (m_cpuConfigurationsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> cpuConfigurationsJsonList(m_cpuConfigurations.size());
+    for (unsigned cpuConfigurationsIndex = 0; cpuConfigurationsIndex < cpuConfigurationsJsonList.GetLength(); ++cpuConfigurationsIndex) {
+      cpuConfigurationsJsonList[cpuConfigurationsIndex].AsObject(m_cpuConfigurations[cpuConfigurationsIndex].Jsonize());
+    }
+    payload.WithArray("cpuConfigurations", std::move(cpuConfigurationsJsonList));
+  }
+
   return payload.View().WriteReadable();
 }

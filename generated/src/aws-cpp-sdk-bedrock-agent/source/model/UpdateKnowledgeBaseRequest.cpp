@@ -44,5 +44,19 @@ Aws::String UpdateKnowledgeBaseRequest::SerializePayload() const {
     payload.WithArray("metadataConfigurations", std::move(metadataConfigurationsJsonList));
   }
 
+  if (m_userContextModeForRetrievalHasBeenSet) {
+    payload.WithString("userContextModeForRetrieval",
+                       UserContextModeForRetrievalMapper::GetNameForUserContextModeForRetrieval(m_userContextModeForRetrieval));
+  }
+
+  if (m_trustedIdentitySourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> trustedIdentitySourcesJsonList(m_trustedIdentitySources.size());
+    for (unsigned trustedIdentitySourcesIndex = 0; trustedIdentitySourcesIndex < trustedIdentitySourcesJsonList.GetLength();
+         ++trustedIdentitySourcesIndex) {
+      trustedIdentitySourcesJsonList[trustedIdentitySourcesIndex].AsObject(m_trustedIdentitySources[trustedIdentitySourcesIndex].Jsonize());
+    }
+    payload.WithArray("trustedIdentitySources", std::move(trustedIdentitySourcesJsonList));
+  }
+
   return payload.View().WriteReadable();
 }

@@ -19,10 +19,13 @@
 #include <aws/dlm/model/Action.h>
 #include <aws/dlm/model/ArchiveRetainRule.h>
 #include <aws/dlm/model/ArchiveRule.h>
+#include <aws/dlm/model/CopyInterval.h>
+#include <aws/dlm/model/CopyIntervalUnitValues.h>
 #include <aws/dlm/model/CreateLifecyclePolicyRequest.h>
 #include <aws/dlm/model/CreateLifecyclePolicyResult.h>
 #include <aws/dlm/model/CreateRule.h>
 #include <aws/dlm/model/CrossRegionCopyAction.h>
+#include <aws/dlm/model/CrossRegionCopyConfiguration.h>
 #include <aws/dlm/model/CrossRegionCopyDeprecateRule.h>
 #include <aws/dlm/model/CrossRegionCopyRetainRule.h>
 #include <aws/dlm/model/CrossRegionCopyRule.h>
@@ -55,6 +58,7 @@
 #include <aws/dlm/model/ListTagsForResourceResult.h>
 #include <aws/dlm/model/LocationValues.h>
 #include <aws/dlm/model/Parameters.h>
+#include <aws/dlm/model/PolicyClassValues.h>
 #include <aws/dlm/model/PolicyDetails.h>
 #include <aws/dlm/model/PolicyLanguageValues.h>
 #include <aws/dlm/model/PolicyTypeValues.h>

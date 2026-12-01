@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSStreamFwd.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -57,19 +58,22 @@ class EbsBlockDevice {
   ///@{
   /**
    * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>,
-   * <code>io1</code>, and <code>io2</code> volumes, this represents the number of
-   * IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this
-   * represents the baseline performance of the volume and the rate at which the
-   * volume accumulates I/O credits for bursting.</p> <p>The following are the
-   * supported values for each volume type:</p> <ul> <li> <p> <code>gp3</code>: 3,000
-   * - 80,000 IOPS</p> </li> <li> <p> <code>io1</code>: 100 - 64,000 IOPS</p> </li>
-   * <li> <p> <code>io2</code>: 100 - 256,000 IOPS</p> </li> </ul> <p>For
-   * <code>io2</code> volumes, you can achieve up to 256,000 IOPS on <a
+   * <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   * volumes, this represents the number of IOPS that are provisioned for the volume.
+   * For <code>gp2</code> volumes, this represents the baseline performance of the
+   * volume and the rate at which the volume accumulates I/O credits for
+   * bursting.</p> <p>The following are the supported values for each volume
+   * type:</p> <ul> <li> <p> <code>gp3</code>: 3,000 - 80,000 IOPS</p> </li> <li> <p>
+   * <code>gp3a</code>: 1,000 - 80,000 IOPS</p> </li> <li> <p> <code>io1</code>: 100
+   * - 64,000 IOPS</p> </li> <li> <p> <code>io2</code>: 100 - 256,000 IOPS</p> </li>
+   * <li> <p> <code>io2a</code>: 100 - 256,000 IOPS</p> </li> </ul> <p>For
+   * <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000
+   * IOPS on <a
    * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances
    * built on the Nitro System</a>. On other instances, you can achieve performance
-   * up to 32,000 IOPS.</p> <p>This parameter is required for <code>io1</code> and
-   * <code>io2</code> volumes. The default for <code>gp3</code> volumes is 3,000
-   * IOPS.</p>
+   * up to 32,000 IOPS.</p> <p>This parameter is required for <code>io1</code>,
+   * <code>io2</code>, and <code>io2a</code> volumes. The default for
+   * <code>gp3</code> and <code>gp3a</code> volumes is 3,000 IOPS.</p>
    */
   inline int GetIops() const { return m_iops; }
   inline bool IopsHasBeenSet() const { return m_iopsHasBeenSet; }
@@ -108,10 +112,11 @@ class EbsBlockDevice {
    * can specify a volume size that is equal to or larger than the snapshot size.</p>
    * <p>The following are the supported sizes for each volume type:</p> <ul> <li> <p>
    * <code>gp2</code>: 1 - 16,384 GiB</p> </li> <li> <p> <code>gp3</code>: 1 - 65,536
-   * GiB</p> </li> <li> <p> <code>io1</code>: 4 - 16,384 GiB</p> </li> <li> <p>
-   * <code>io2</code>: 4 - 65,536 GiB</p> </li> <li> <p> <code>st1</code> and
-   * <code>sc1</code>: 125 - 16,384 GiB</p> </li> <li> <p> <code>standard</code>: 1 -
-   * 1024 GiB</p> </li> </ul>
+   * GiB</p> </li> <li> <p> <code>gp3a</code>: 1 - 65,536 GiB</p> </li> <li> <p>
+   * <code>io1</code>: 4 - 16,384 GiB</p> </li> <li> <p> <code>io2</code>: 4 - 65,536
+   * GiB</p> </li> <li> <p> <code>io2a</code>: 4 - 65,536 GiB</p> </li> <li> <p>
+   * <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p> </li> <li> <p>
+   * <code>standard</code>: 1 - 1024 GiB</p> </li> </ul>
    */
   inline int GetVolumeSize() const { return m_volumeSize; }
   inline bool VolumeSizeHasBeenSet() const { return m_volumeSizeHasBeenSet; }
@@ -171,8 +176,8 @@ class EbsBlockDevice {
   ///@{
   /**
    * <p>The throughput that the volume supports, in MiB/s.</p> <p>This parameter is
-   * valid only for <code>gp3</code> volumes.</p> <p>Valid Range: Minimum value of
-   * 125. Maximum value of 2,000.</p>
+   * valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p> <p>Valid
+   * Range: Minimum value of 125. Maximum value of 2,000.</p>
    */
   inline int GetThroughput() const { return m_throughput; }
   inline bool ThroughputHasBeenSet() const { return m_throughputHasBeenSet; }
@@ -235,6 +240,28 @@ class EbsBlockDevice {
   template <typename AvailabilityZoneT = Aws::String>
   EbsBlockDevice& WithAvailabilityZone(AvailabilityZoneT&& value) {
     SetAvailabilityZone(std::forward<AvailabilityZoneT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration for the volume. To create a
+   * Multi-Availability Zone volume, specify the configuration type and the standby
+   * Availability Zone.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  EbsBlockDevice& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -390,6 +417,8 @@ class EbsBlockDevice {
 
   Aws::String m_availabilityZone;
 
+  MultiAvailabilityZoneVolumeConfiguration m_multiAvailabilityZoneConfiguration;
+
   bool m_encrypted{false};
 
   int m_volumeInitializationRate{0};
@@ -406,6 +435,7 @@ class EbsBlockDevice {
   bool m_throughputHasBeenSet = false;
   bool m_outpostArnHasBeenSet = false;
   bool m_availabilityZoneHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
   bool m_encryptedHasBeenSet = false;
   bool m_volumeInitializationRateHasBeenSet = false;
   bool m_availabilityZoneIdHasBeenSet = false;

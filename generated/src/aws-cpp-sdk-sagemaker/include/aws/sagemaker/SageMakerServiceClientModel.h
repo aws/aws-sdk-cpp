@@ -21,6 +21,8 @@
 /* Service model headers required in SageMakerClient header */
 #include <aws/core/NoResult.h>
 #include <aws/sagemaker/model/AddAssociationResult.h>
+#include <aws/sagemaker/model/AddCandidateResult.h>
+#include <aws/sagemaker/model/AddInferenceGatewayResult.h>
 #include <aws/sagemaker/model/AddTagsResult.h>
 #include <aws/sagemaker/model/AssociateTrialComponentResult.h>
 #include <aws/sagemaker/model/AttachClusterNodeNetworkInterfaceResult.h>
@@ -55,6 +57,7 @@
 #include <aws/sagemaker/model/CreateExperimentResult.h>
 #include <aws/sagemaker/model/CreateFeatureGroupResult.h>
 #include <aws/sagemaker/model/CreateFlowDefinitionResult.h>
+#include <aws/sagemaker/model/CreateGlobalInferenceGatewayResult.h>
 #include <aws/sagemaker/model/CreateHubContentPresignedUrlsResult.h>
 #include <aws/sagemaker/model/CreateHubContentReferenceResult.h>
 #include <aws/sagemaker/model/CreateHubResult.h>
@@ -65,14 +68,17 @@
 #include <aws/sagemaker/model/CreateInferenceComponentResult.h>
 #include <aws/sagemaker/model/CreateInferenceExperimentResult.h>
 #include <aws/sagemaker/model/CreateInferenceRecommendationsJobResult.h>
+#include <aws/sagemaker/model/CreateInferenceRouterResult.h>
 #include <aws/sagemaker/model/CreateJobResult.h>
 #include <aws/sagemaker/model/CreateLabelingJobResult.h>
+#include <aws/sagemaker/model/CreateLeaderboardResult.h>
 #include <aws/sagemaker/model/CreateMlflowAppResult.h>
 #include <aws/sagemaker/model/CreateMlflowTrackingServerResult.h>
 #include <aws/sagemaker/model/CreateModelBiasJobDefinitionResult.h>
 #include <aws/sagemaker/model/CreateModelCardExportJobResult.h>
 #include <aws/sagemaker/model/CreateModelCardResult.h>
 #include <aws/sagemaker/model/CreateModelExplainabilityJobDefinitionResult.h>
+#include <aws/sagemaker/model/CreateModelMonitorConfigResult.h>
 #include <aws/sagemaker/model/CreateModelPackageGroupResult.h>
 #include <aws/sagemaker/model/CreateModelPackageRequest.h>
 #include <aws/sagemaker/model/CreateModelPackageResult.h>
@@ -109,18 +115,23 @@
 #include <aws/sagemaker/model/DeleteArtifactRequest.h>
 #include <aws/sagemaker/model/DeleteArtifactResult.h>
 #include <aws/sagemaker/model/DeleteAssociationResult.h>
+#include <aws/sagemaker/model/DeleteCandidateResult.h>
 #include <aws/sagemaker/model/DeleteClusterExtensionResult.h>
 #include <aws/sagemaker/model/DeleteClusterResult.h>
 #include <aws/sagemaker/model/DeleteContextResult.h>
+#include <aws/sagemaker/model/DeleteEndpointPolicyResult.h>
 #include <aws/sagemaker/model/DeleteExperimentResult.h>
 #include <aws/sagemaker/model/DeleteFlowDefinitionResult.h>
+#include <aws/sagemaker/model/DeleteGlobalInferenceGatewayResult.h>
 #include <aws/sagemaker/model/DeleteHumanTaskUiResult.h>
 #include <aws/sagemaker/model/DeleteImageResult.h>
 #include <aws/sagemaker/model/DeleteImageVersionResult.h>
 #include <aws/sagemaker/model/DeleteInferenceExperimentResult.h>
 #include <aws/sagemaker/model/DeleteJobResult.h>
+#include <aws/sagemaker/model/DeleteLeaderboardResult.h>
 #include <aws/sagemaker/model/DeleteMlflowAppResult.h>
 #include <aws/sagemaker/model/DeleteMlflowTrackingServerResult.h>
+#include <aws/sagemaker/model/DeleteModelMonitorConfigResult.h>
 #include <aws/sagemaker/model/DeletePartnerAppResult.h>
 #include <aws/sagemaker/model/DeletePipelineResult.h>
 #include <aws/sagemaker/model/DeleteTagsResult.h>
@@ -139,9 +150,11 @@
 #include <aws/sagemaker/model/DescribeArtifactResult.h>
 #include <aws/sagemaker/model/DescribeAutoMLJobResult.h>
 #include <aws/sagemaker/model/DescribeAutoMLJobV2Result.h>
+#include <aws/sagemaker/model/DescribeCapacityReservationResult.h>
 #include <aws/sagemaker/model/DescribeClusterEventResult.h>
 #include <aws/sagemaker/model/DescribeClusterExtensionResult.h>
 #include <aws/sagemaker/model/DescribeClusterNodeResult.h>
+#include <aws/sagemaker/model/DescribeClusterOperationResult.h>
 #include <aws/sagemaker/model/DescribeClusterResult.h>
 #include <aws/sagemaker/model/DescribeClusterSchedulerConfigResult.h>
 #include <aws/sagemaker/model/DescribeCodeRepositoryResult.h>
@@ -160,6 +173,7 @@
 #include <aws/sagemaker/model/DescribeFeatureGroupResult.h>
 #include <aws/sagemaker/model/DescribeFeatureMetadataResult.h>
 #include <aws/sagemaker/model/DescribeFlowDefinitionResult.h>
+#include <aws/sagemaker/model/DescribeGlobalInferenceGatewayResult.h>
 #include <aws/sagemaker/model/DescribeHubContentResult.h>
 #include <aws/sagemaker/model/DescribeHubResult.h>
 #include <aws/sagemaker/model/DescribeHumanTaskUiResult.h>
@@ -169,6 +183,7 @@
 #include <aws/sagemaker/model/DescribeInferenceComponentResult.h>
 #include <aws/sagemaker/model/DescribeInferenceExperimentResult.h>
 #include <aws/sagemaker/model/DescribeInferenceRecommendationsJobResult.h>
+#include <aws/sagemaker/model/DescribeInferenceRouterResult.h>
 #include <aws/sagemaker/model/DescribeJobResult.h>
 #include <aws/sagemaker/model/DescribeJobSchemaVersionResult.h>
 #include <aws/sagemaker/model/DescribeLabelingJobResult.h>
@@ -194,6 +209,7 @@
 #include <aws/sagemaker/model/DescribeProcessingJobResult.h>
 #include <aws/sagemaker/model/DescribeProjectResult.h>
 #include <aws/sagemaker/model/DescribeReservedCapacityResult.h>
+#include <aws/sagemaker/model/DescribeResourceAssociationsResult.h>
 #include <aws/sagemaker/model/DescribeSpaceResult.h>
 #include <aws/sagemaker/model/DescribeStudioLifecycleConfigResult.h>
 #include <aws/sagemaker/model/DescribeSubscribedWorkteamResult.h>
@@ -214,8 +230,14 @@
 #include <aws/sagemaker/model/EnableSagemakerServicecatalogPortfolioRequest.h>
 #include <aws/sagemaker/model/EnableSagemakerServicecatalogPortfolioResult.h>
 #include <aws/sagemaker/model/ExtendTrainingPlanResult.h>
+#include <aws/sagemaker/model/GetCandidateResult.h>
+#include <aws/sagemaker/model/GetCapacityReservationUsageResult.h>
 #include <aws/sagemaker/model/GetDeviceFleetReportResult.h>
+#include <aws/sagemaker/model/GetEndpointPolicyResult.h>
+#include <aws/sagemaker/model/GetLeaderboardResult.h>
 #include <aws/sagemaker/model/GetLineageGroupPolicyResult.h>
+#include <aws/sagemaker/model/GetModelMonitorConfigResult.h>
+#include <aws/sagemaker/model/GetModelMonitorExecutionResult.h>
 #include <aws/sagemaker/model/GetModelPackageGroupPolicyResult.h>
 #include <aws/sagemaker/model/GetSagemakerServicecatalogPortfolioStatusRequest.h>
 #include <aws/sagemaker/model/GetSagemakerServicecatalogPortfolioStatusResult.h>
@@ -244,9 +266,14 @@
 #include <aws/sagemaker/model/ListAutoMLJobsRequest.h>
 #include <aws/sagemaker/model/ListAutoMLJobsResult.h>
 #include <aws/sagemaker/model/ListCandidatesForAutoMLJobResult.h>
+#include <aws/sagemaker/model/ListCandidatesResult.h>
+#include <aws/sagemaker/model/ListCapacityReservationsRequest.h>
+#include <aws/sagemaker/model/ListCapacityReservationsResult.h>
 #include <aws/sagemaker/model/ListClusterEventsResult.h>
+#include <aws/sagemaker/model/ListClusterExtensionVersionsResult.h>
 #include <aws/sagemaker/model/ListClusterExtensionsResult.h>
 #include <aws/sagemaker/model/ListClusterNodesResult.h>
+#include <aws/sagemaker/model/ListClusterOperationsResult.h>
 #include <aws/sagemaker/model/ListClusterSchedulerConfigsRequest.h>
 #include <aws/sagemaker/model/ListClusterSchedulerConfigsResult.h>
 #include <aws/sagemaker/model/ListClustersRequest.h>
@@ -281,6 +308,8 @@
 #include <aws/sagemaker/model/ListFeatureGroupsResult.h>
 #include <aws/sagemaker/model/ListFlowDefinitionsRequest.h>
 #include <aws/sagemaker/model/ListFlowDefinitionsResult.h>
+#include <aws/sagemaker/model/ListGlobalInferenceGatewaysRequest.h>
+#include <aws/sagemaker/model/ListGlobalInferenceGatewaysResult.h>
 #include <aws/sagemaker/model/ListHubContentVersionsResult.h>
 #include <aws/sagemaker/model/ListHubContentsResult.h>
 #include <aws/sagemaker/model/ListHubsRequest.h>
@@ -296,14 +325,19 @@
 #include <aws/sagemaker/model/ListInferenceComponentsResult.h>
 #include <aws/sagemaker/model/ListInferenceExperimentsRequest.h>
 #include <aws/sagemaker/model/ListInferenceExperimentsResult.h>
+#include <aws/sagemaker/model/ListInferenceGatewaysResult.h>
 #include <aws/sagemaker/model/ListInferenceRecommendationsJobStepsResult.h>
 #include <aws/sagemaker/model/ListInferenceRecommendationsJobsRequest.h>
 #include <aws/sagemaker/model/ListInferenceRecommendationsJobsResult.h>
+#include <aws/sagemaker/model/ListInferenceRoutersRequest.h>
+#include <aws/sagemaker/model/ListInferenceRoutersResult.h>
 #include <aws/sagemaker/model/ListJobSchemaVersionsResult.h>
 #include <aws/sagemaker/model/ListJobsResult.h>
 #include <aws/sagemaker/model/ListLabelingJobsForWorkteamResult.h>
 #include <aws/sagemaker/model/ListLabelingJobsRequest.h>
 #include <aws/sagemaker/model/ListLabelingJobsResult.h>
+#include <aws/sagemaker/model/ListLeaderboardsRequest.h>
+#include <aws/sagemaker/model/ListLeaderboardsResult.h>
 #include <aws/sagemaker/model/ListLineageGroupsRequest.h>
 #include <aws/sagemaker/model/ListLineageGroupsResult.h>
 #include <aws/sagemaker/model/ListMlflowAppsRequest.h>
@@ -320,6 +354,8 @@
 #include <aws/sagemaker/model/ListModelExplainabilityJobDefinitionsResult.h>
 #include <aws/sagemaker/model/ListModelMetadataRequest.h>
 #include <aws/sagemaker/model/ListModelMetadataResult.h>
+#include <aws/sagemaker/model/ListModelMonitorConfigsResult.h>
+#include <aws/sagemaker/model/ListModelMonitorExecutionsResult.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsRequest.h>
 #include <aws/sagemaker/model/ListModelPackageGroupsResult.h>
 #include <aws/sagemaker/model/ListModelPackagesRequest.h>
@@ -384,9 +420,12 @@
 #include <aws/sagemaker/model/ListWorkforcesResult.h>
 #include <aws/sagemaker/model/ListWorkteamsRequest.h>
 #include <aws/sagemaker/model/ListWorkteamsResult.h>
+#include <aws/sagemaker/model/MoveClusterNodesResult.h>
+#include <aws/sagemaker/model/PutEndpointPolicyResult.h>
 #include <aws/sagemaker/model/PutModelPackageGroupPolicyResult.h>
 #include <aws/sagemaker/model/QueryLineageRequest.h>
 #include <aws/sagemaker/model/QueryLineageResult.h>
+#include <aws/sagemaker/model/RemoveInferenceGatewayResult.h>
 #include <aws/sagemaker/model/RenderUiTemplateResult.h>
 #include <aws/sagemaker/model/RetryPipelineExecutionResult.h>
 #include <aws/sagemaker/model/SearchResult.h>
@@ -421,6 +460,7 @@
 #include <aws/sagemaker/model/UpdateEndpointWeightsAndCapacitiesResult.h>
 #include <aws/sagemaker/model/UpdateExperimentResult.h>
 #include <aws/sagemaker/model/UpdateFeatureGroupResult.h>
+#include <aws/sagemaker/model/UpdateGlobalInferenceGatewayResult.h>
 #include <aws/sagemaker/model/UpdateHubContentReferenceResult.h>
 #include <aws/sagemaker/model/UpdateHubContentResult.h>
 #include <aws/sagemaker/model/UpdateHubResult.h>
@@ -429,9 +469,11 @@
 #include <aws/sagemaker/model/UpdateInferenceComponentResult.h>
 #include <aws/sagemaker/model/UpdateInferenceComponentRuntimeConfigResult.h>
 #include <aws/sagemaker/model/UpdateInferenceExperimentResult.h>
+#include <aws/sagemaker/model/UpdateInferenceRouterResult.h>
 #include <aws/sagemaker/model/UpdateMlflowAppResult.h>
 #include <aws/sagemaker/model/UpdateMlflowTrackingServerResult.h>
 #include <aws/sagemaker/model/UpdateModelCardResult.h>
+#include <aws/sagemaker/model/UpdateModelMonitorConfigResult.h>
 #include <aws/sagemaker/model/UpdateModelPackageResult.h>
 #include <aws/sagemaker/model/UpdateMonitoringAlertResult.h>
 #include <aws/sagemaker/model/UpdateMonitoringScheduleResult.h>
@@ -483,6 +525,8 @@ using SageMakerEndpointProvider = Aws::SageMaker::Endpoint::SageMakerEndpointPro
 namespace Model {
 /* Service model forward declarations required in SageMakerClient header */
 class AddAssociationRequest;
+class AddCandidateRequest;
+class AddInferenceGatewayRequest;
 class AddTagsRequest;
 class AssociateTrialComponentRequest;
 class AttachClusterNodeNetworkInterfaceRequest;
@@ -520,6 +564,7 @@ class CreateEndpointConfigRequest;
 class CreateExperimentRequest;
 class CreateFeatureGroupRequest;
 class CreateFlowDefinitionRequest;
+class CreateGlobalInferenceGatewayRequest;
 class CreateHubRequest;
 class CreateHubContentPresignedUrlsRequest;
 class CreateHubContentReferenceRequest;
@@ -530,8 +575,10 @@ class CreateImageVersionRequest;
 class CreateInferenceComponentRequest;
 class CreateInferenceExperimentRequest;
 class CreateInferenceRecommendationsJobRequest;
+class CreateInferenceRouterRequest;
 class CreateJobRequest;
 class CreateLabelingJobRequest;
+class CreateLeaderboardRequest;
 class CreateMlflowAppRequest;
 class CreateMlflowTrackingServerRequest;
 class CreateModelRequest;
@@ -539,6 +586,7 @@ class CreateModelBiasJobDefinitionRequest;
 class CreateModelCardRequest;
 class CreateModelCardExportJobRequest;
 class CreateModelExplainabilityJobDefinitionRequest;
+class CreateModelMonitorConfigRequest;
 class CreateModelPackageRequest;
 class CreateModelPackageGroupRequest;
 class CreateModelQualityJobDefinitionRequest;
@@ -575,6 +623,7 @@ class DeleteAppRequest;
 class DeleteAppImageConfigRequest;
 class DeleteArtifactRequest;
 class DeleteAssociationRequest;
+class DeleteCandidateRequest;
 class DeleteClusterRequest;
 class DeleteClusterExtensionRequest;
 class DeleteClusterSchedulerConfigRequest;
@@ -589,9 +638,11 @@ class DeleteEdgeDeploymentPlanRequest;
 class DeleteEdgeDeploymentStageRequest;
 class DeleteEndpointRequest;
 class DeleteEndpointConfigRequest;
+class DeleteEndpointPolicyRequest;
 class DeleteExperimentRequest;
 class DeleteFeatureGroupRequest;
 class DeleteFlowDefinitionRequest;
+class DeleteGlobalInferenceGatewayRequest;
 class DeleteHubRequest;
 class DeleteHubContentRequest;
 class DeleteHubContentReferenceRequest;
@@ -601,13 +652,16 @@ class DeleteImageRequest;
 class DeleteImageVersionRequest;
 class DeleteInferenceComponentRequest;
 class DeleteInferenceExperimentRequest;
+class DeleteInferenceRouterRequest;
 class DeleteJobRequest;
+class DeleteLeaderboardRequest;
 class DeleteMlflowAppRequest;
 class DeleteMlflowTrackingServerRequest;
 class DeleteModelRequest;
 class DeleteModelBiasJobDefinitionRequest;
 class DeleteModelCardRequest;
 class DeleteModelExplainabilityJobDefinitionRequest;
+class DeleteModelMonitorConfigRequest;
 class DeleteModelPackageRequest;
 class DeleteModelPackageGroupRequest;
 class DeleteModelPackageGroupPolicyRequest;
@@ -641,10 +695,12 @@ class DescribeAppImageConfigRequest;
 class DescribeArtifactRequest;
 class DescribeAutoMLJobRequest;
 class DescribeAutoMLJobV2Request;
+class DescribeCapacityReservationRequest;
 class DescribeClusterRequest;
 class DescribeClusterEventRequest;
 class DescribeClusterExtensionRequest;
 class DescribeClusterNodeRequest;
+class DescribeClusterOperationRequest;
 class DescribeClusterSchedulerConfigRequest;
 class DescribeCodeRepositoryRequest;
 class DescribeCompilationJobRequest;
@@ -662,6 +718,7 @@ class DescribeExperimentRequest;
 class DescribeFeatureGroupRequest;
 class DescribeFeatureMetadataRequest;
 class DescribeFlowDefinitionRequest;
+class DescribeGlobalInferenceGatewayRequest;
 class DescribeHubRequest;
 class DescribeHubContentRequest;
 class DescribeHumanTaskUiRequest;
@@ -671,6 +728,7 @@ class DescribeImageVersionRequest;
 class DescribeInferenceComponentRequest;
 class DescribeInferenceExperimentRequest;
 class DescribeInferenceRecommendationsJobRequest;
+class DescribeInferenceRouterRequest;
 class DescribeJobRequest;
 class DescribeJobSchemaVersionRequest;
 class DescribeLabelingJobRequest;
@@ -696,6 +754,7 @@ class DescribePipelineExecutionRequest;
 class DescribeProcessingJobRequest;
 class DescribeProjectRequest;
 class DescribeReservedCapacityRequest;
+class DescribeResourceAssociationsRequest;
 class DescribeSpaceRequest;
 class DescribeStudioLifecycleConfigRequest;
 class DescribeSubscribedWorkteamRequest;
@@ -714,8 +773,14 @@ class DisableSagemakerServicecatalogPortfolioRequest;
 class DisassociateTrialComponentRequest;
 class EnableSagemakerServicecatalogPortfolioRequest;
 class ExtendTrainingPlanRequest;
+class GetCandidateRequest;
+class GetCapacityReservationUsageRequest;
 class GetDeviceFleetReportRequest;
+class GetEndpointPolicyRequest;
+class GetLeaderboardRequest;
 class GetLineageGroupPolicyRequest;
+class GetModelMonitorConfigRequest;
+class GetModelMonitorExecutionRequest;
 class GetModelPackageGroupPolicyRequest;
 class GetSagemakerServicecatalogPortfolioStatusRequest;
 class GetScalingConfigurationRecommendationRequest;
@@ -732,10 +797,14 @@ class ListAppsRequest;
 class ListArtifactsRequest;
 class ListAssociationsRequest;
 class ListAutoMLJobsRequest;
+class ListCandidatesRequest;
 class ListCandidatesForAutoMLJobRequest;
+class ListCapacityReservationsRequest;
 class ListClusterEventsRequest;
+class ListClusterExtensionVersionsRequest;
 class ListClusterExtensionsRequest;
 class ListClusterNodesRequest;
+class ListClusterOperationsRequest;
 class ListClusterSchedulerConfigsRequest;
 class ListClustersRequest;
 class ListCodeRepositoriesRequest;
@@ -753,6 +822,7 @@ class ListEndpointsRequest;
 class ListExperimentsRequest;
 class ListFeatureGroupsRequest;
 class ListFlowDefinitionsRequest;
+class ListGlobalInferenceGatewaysRequest;
 class ListHubContentVersionsRequest;
 class ListHubContentsRequest;
 class ListHubsRequest;
@@ -762,12 +832,15 @@ class ListImageVersionsRequest;
 class ListImagesRequest;
 class ListInferenceComponentsRequest;
 class ListInferenceExperimentsRequest;
+class ListInferenceGatewaysRequest;
 class ListInferenceRecommendationsJobStepsRequest;
 class ListInferenceRecommendationsJobsRequest;
+class ListInferenceRoutersRequest;
 class ListJobSchemaVersionsRequest;
 class ListJobsRequest;
 class ListLabelingJobsRequest;
 class ListLabelingJobsForWorkteamRequest;
+class ListLeaderboardsRequest;
 class ListLineageGroupsRequest;
 class ListMlflowAppsRequest;
 class ListMlflowTrackingServersRequest;
@@ -777,6 +850,8 @@ class ListModelCardVersionsRequest;
 class ListModelCardsRequest;
 class ListModelExplainabilityJobDefinitionsRequest;
 class ListModelMetadataRequest;
+class ListModelMonitorConfigsRequest;
+class ListModelMonitorExecutionsRequest;
 class ListModelPackageGroupsRequest;
 class ListModelPackagesRequest;
 class ListModelQualityJobDefinitionsRequest;
@@ -813,9 +888,12 @@ class ListUltraServersByReservedCapacityRequest;
 class ListUserProfilesRequest;
 class ListWorkforcesRequest;
 class ListWorkteamsRequest;
+class MoveClusterNodesRequest;
+class PutEndpointPolicyRequest;
 class PutModelPackageGroupPolicyRequest;
 class QueryLineageRequest;
 class RegisterDevicesRequest;
+class RemoveInferenceGatewayRequest;
 class RenderUiTemplateRequest;
 class RetryPipelineExecutionRequest;
 class SearchRequest;
@@ -868,6 +946,7 @@ class UpdateEndpointWeightsAndCapacitiesRequest;
 class UpdateExperimentRequest;
 class UpdateFeatureGroupRequest;
 class UpdateFeatureMetadataRequest;
+class UpdateGlobalInferenceGatewayRequest;
 class UpdateHubRequest;
 class UpdateHubContentRequest;
 class UpdateHubContentReferenceRequest;
@@ -876,9 +955,11 @@ class UpdateImageVersionRequest;
 class UpdateInferenceComponentRequest;
 class UpdateInferenceComponentRuntimeConfigRequest;
 class UpdateInferenceExperimentRequest;
+class UpdateInferenceRouterRequest;
 class UpdateMlflowAppRequest;
 class UpdateMlflowTrackingServerRequest;
 class UpdateModelCardRequest;
+class UpdateModelMonitorConfigRequest;
 class UpdateModelPackageRequest;
 class UpdateMonitoringAlertRequest;
 class UpdateMonitoringScheduleRequest;
@@ -900,6 +981,8 @@ class UpdateWorkteamRequest;
 
 /* Service model Outcome class definitions */
 typedef Aws::Utils::Outcome<AddAssociationResult, SageMakerError> AddAssociationOutcome;
+typedef Aws::Utils::Outcome<AddCandidateResult, SageMakerError> AddCandidateOutcome;
+typedef Aws::Utils::Outcome<AddInferenceGatewayResult, SageMakerError> AddInferenceGatewayOutcome;
 typedef Aws::Utils::Outcome<AddTagsResult, SageMakerError> AddTagsOutcome;
 typedef Aws::Utils::Outcome<AssociateTrialComponentResult, SageMakerError> AssociateTrialComponentOutcome;
 typedef Aws::Utils::Outcome<AttachClusterNodeNetworkInterfaceResult, SageMakerError> AttachClusterNodeNetworkInterfaceOutcome;
@@ -937,6 +1020,7 @@ typedef Aws::Utils::Outcome<CreateEndpointConfigResult, SageMakerError> CreateEn
 typedef Aws::Utils::Outcome<CreateExperimentResult, SageMakerError> CreateExperimentOutcome;
 typedef Aws::Utils::Outcome<CreateFeatureGroupResult, SageMakerError> CreateFeatureGroupOutcome;
 typedef Aws::Utils::Outcome<CreateFlowDefinitionResult, SageMakerError> CreateFlowDefinitionOutcome;
+typedef Aws::Utils::Outcome<CreateGlobalInferenceGatewayResult, SageMakerError> CreateGlobalInferenceGatewayOutcome;
 typedef Aws::Utils::Outcome<CreateHubResult, SageMakerError> CreateHubOutcome;
 typedef Aws::Utils::Outcome<CreateHubContentPresignedUrlsResult, SageMakerError> CreateHubContentPresignedUrlsOutcome;
 typedef Aws::Utils::Outcome<CreateHubContentReferenceResult, SageMakerError> CreateHubContentReferenceOutcome;
@@ -947,8 +1031,10 @@ typedef Aws::Utils::Outcome<CreateImageVersionResult, SageMakerError> CreateImag
 typedef Aws::Utils::Outcome<CreateInferenceComponentResult, SageMakerError> CreateInferenceComponentOutcome;
 typedef Aws::Utils::Outcome<CreateInferenceExperimentResult, SageMakerError> CreateInferenceExperimentOutcome;
 typedef Aws::Utils::Outcome<CreateInferenceRecommendationsJobResult, SageMakerError> CreateInferenceRecommendationsJobOutcome;
+typedef Aws::Utils::Outcome<CreateInferenceRouterResult, SageMakerError> CreateInferenceRouterOutcome;
 typedef Aws::Utils::Outcome<CreateJobResult, SageMakerError> CreateJobOutcome;
 typedef Aws::Utils::Outcome<CreateLabelingJobResult, SageMakerError> CreateLabelingJobOutcome;
+typedef Aws::Utils::Outcome<CreateLeaderboardResult, SageMakerError> CreateLeaderboardOutcome;
 typedef Aws::Utils::Outcome<CreateMlflowAppResult, SageMakerError> CreateMlflowAppOutcome;
 typedef Aws::Utils::Outcome<CreateMlflowTrackingServerResult, SageMakerError> CreateMlflowTrackingServerOutcome;
 typedef Aws::Utils::Outcome<CreateModelResult, SageMakerError> CreateModelOutcome;
@@ -956,6 +1042,7 @@ typedef Aws::Utils::Outcome<CreateModelBiasJobDefinitionResult, SageMakerError> 
 typedef Aws::Utils::Outcome<CreateModelCardResult, SageMakerError> CreateModelCardOutcome;
 typedef Aws::Utils::Outcome<CreateModelCardExportJobResult, SageMakerError> CreateModelCardExportJobOutcome;
 typedef Aws::Utils::Outcome<CreateModelExplainabilityJobDefinitionResult, SageMakerError> CreateModelExplainabilityJobDefinitionOutcome;
+typedef Aws::Utils::Outcome<CreateModelMonitorConfigResult, SageMakerError> CreateModelMonitorConfigOutcome;
 typedef Aws::Utils::Outcome<CreateModelPackageResult, SageMakerError> CreateModelPackageOutcome;
 typedef Aws::Utils::Outcome<CreateModelPackageGroupResult, SageMakerError> CreateModelPackageGroupOutcome;
 typedef Aws::Utils::Outcome<CreateModelQualityJobDefinitionResult, SageMakerError> CreateModelQualityJobDefinitionOutcome;
@@ -992,6 +1079,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteAppOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteAppImageConfigOutcome;
 typedef Aws::Utils::Outcome<DeleteArtifactResult, SageMakerError> DeleteArtifactOutcome;
 typedef Aws::Utils::Outcome<DeleteAssociationResult, SageMakerError> DeleteAssociationOutcome;
+typedef Aws::Utils::Outcome<DeleteCandidateResult, SageMakerError> DeleteCandidateOutcome;
 typedef Aws::Utils::Outcome<DeleteClusterResult, SageMakerError> DeleteClusterOutcome;
 typedef Aws::Utils::Outcome<DeleteClusterExtensionResult, SageMakerError> DeleteClusterExtensionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteClusterSchedulerConfigOutcome;
@@ -1006,9 +1094,11 @@ typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteEdgeDeploymentP
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteEdgeDeploymentStageOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteEndpointOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteEndpointConfigOutcome;
+typedef Aws::Utils::Outcome<DeleteEndpointPolicyResult, SageMakerError> DeleteEndpointPolicyOutcome;
 typedef Aws::Utils::Outcome<DeleteExperimentResult, SageMakerError> DeleteExperimentOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteFeatureGroupOutcome;
 typedef Aws::Utils::Outcome<DeleteFlowDefinitionResult, SageMakerError> DeleteFlowDefinitionOutcome;
+typedef Aws::Utils::Outcome<DeleteGlobalInferenceGatewayResult, SageMakerError> DeleteGlobalInferenceGatewayOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteHubOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteHubContentOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteHubContentReferenceOutcome;
@@ -1018,13 +1108,16 @@ typedef Aws::Utils::Outcome<DeleteImageResult, SageMakerError> DeleteImageOutcom
 typedef Aws::Utils::Outcome<DeleteImageVersionResult, SageMakerError> DeleteImageVersionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteInferenceComponentOutcome;
 typedef Aws::Utils::Outcome<DeleteInferenceExperimentResult, SageMakerError> DeleteInferenceExperimentOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteInferenceRouterOutcome;
 typedef Aws::Utils::Outcome<DeleteJobResult, SageMakerError> DeleteJobOutcome;
+typedef Aws::Utils::Outcome<DeleteLeaderboardResult, SageMakerError> DeleteLeaderboardOutcome;
 typedef Aws::Utils::Outcome<DeleteMlflowAppResult, SageMakerError> DeleteMlflowAppOutcome;
 typedef Aws::Utils::Outcome<DeleteMlflowTrackingServerResult, SageMakerError> DeleteMlflowTrackingServerOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteModelOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteModelBiasJobDefinitionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteModelCardOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteModelExplainabilityJobDefinitionOutcome;
+typedef Aws::Utils::Outcome<DeleteModelMonitorConfigResult, SageMakerError> DeleteModelMonitorConfigOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteModelPackageOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteModelPackageGroupOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> DeleteModelPackageGroupPolicyOutcome;
@@ -1058,10 +1151,12 @@ typedef Aws::Utils::Outcome<DescribeAppImageConfigResult, SageMakerError> Descri
 typedef Aws::Utils::Outcome<DescribeArtifactResult, SageMakerError> DescribeArtifactOutcome;
 typedef Aws::Utils::Outcome<DescribeAutoMLJobResult, SageMakerError> DescribeAutoMLJobOutcome;
 typedef Aws::Utils::Outcome<DescribeAutoMLJobV2Result, SageMakerError> DescribeAutoMLJobV2Outcome;
+typedef Aws::Utils::Outcome<DescribeCapacityReservationResult, SageMakerError> DescribeCapacityReservationOutcome;
 typedef Aws::Utils::Outcome<DescribeClusterResult, SageMakerError> DescribeClusterOutcome;
 typedef Aws::Utils::Outcome<DescribeClusterEventResult, SageMakerError> DescribeClusterEventOutcome;
 typedef Aws::Utils::Outcome<DescribeClusterExtensionResult, SageMakerError> DescribeClusterExtensionOutcome;
 typedef Aws::Utils::Outcome<DescribeClusterNodeResult, SageMakerError> DescribeClusterNodeOutcome;
+typedef Aws::Utils::Outcome<DescribeClusterOperationResult, SageMakerError> DescribeClusterOperationOutcome;
 typedef Aws::Utils::Outcome<DescribeClusterSchedulerConfigResult, SageMakerError> DescribeClusterSchedulerConfigOutcome;
 typedef Aws::Utils::Outcome<DescribeCodeRepositoryResult, SageMakerError> DescribeCodeRepositoryOutcome;
 typedef Aws::Utils::Outcome<DescribeCompilationJobResult, SageMakerError> DescribeCompilationJobOutcome;
@@ -1079,6 +1174,7 @@ typedef Aws::Utils::Outcome<DescribeExperimentResult, SageMakerError> DescribeEx
 typedef Aws::Utils::Outcome<DescribeFeatureGroupResult, SageMakerError> DescribeFeatureGroupOutcome;
 typedef Aws::Utils::Outcome<DescribeFeatureMetadataResult, SageMakerError> DescribeFeatureMetadataOutcome;
 typedef Aws::Utils::Outcome<DescribeFlowDefinitionResult, SageMakerError> DescribeFlowDefinitionOutcome;
+typedef Aws::Utils::Outcome<DescribeGlobalInferenceGatewayResult, SageMakerError> DescribeGlobalInferenceGatewayOutcome;
 typedef Aws::Utils::Outcome<DescribeHubResult, SageMakerError> DescribeHubOutcome;
 typedef Aws::Utils::Outcome<DescribeHubContentResult, SageMakerError> DescribeHubContentOutcome;
 typedef Aws::Utils::Outcome<DescribeHumanTaskUiResult, SageMakerError> DescribeHumanTaskUiOutcome;
@@ -1088,6 +1184,7 @@ typedef Aws::Utils::Outcome<DescribeImageVersionResult, SageMakerError> Describe
 typedef Aws::Utils::Outcome<DescribeInferenceComponentResult, SageMakerError> DescribeInferenceComponentOutcome;
 typedef Aws::Utils::Outcome<DescribeInferenceExperimentResult, SageMakerError> DescribeInferenceExperimentOutcome;
 typedef Aws::Utils::Outcome<DescribeInferenceRecommendationsJobResult, SageMakerError> DescribeInferenceRecommendationsJobOutcome;
+typedef Aws::Utils::Outcome<DescribeInferenceRouterResult, SageMakerError> DescribeInferenceRouterOutcome;
 typedef Aws::Utils::Outcome<DescribeJobResult, SageMakerError> DescribeJobOutcome;
 typedef Aws::Utils::Outcome<DescribeJobSchemaVersionResult, SageMakerError> DescribeJobSchemaVersionOutcome;
 typedef Aws::Utils::Outcome<DescribeLabelingJobResult, SageMakerError> DescribeLabelingJobOutcome;
@@ -1113,6 +1210,7 @@ typedef Aws::Utils::Outcome<DescribePipelineExecutionResult, SageMakerError> Des
 typedef Aws::Utils::Outcome<DescribeProcessingJobResult, SageMakerError> DescribeProcessingJobOutcome;
 typedef Aws::Utils::Outcome<DescribeProjectResult, SageMakerError> DescribeProjectOutcome;
 typedef Aws::Utils::Outcome<DescribeReservedCapacityResult, SageMakerError> DescribeReservedCapacityOutcome;
+typedef Aws::Utils::Outcome<DescribeResourceAssociationsResult, SageMakerError> DescribeResourceAssociationsOutcome;
 typedef Aws::Utils::Outcome<DescribeSpaceResult, SageMakerError> DescribeSpaceOutcome;
 typedef Aws::Utils::Outcome<DescribeStudioLifecycleConfigResult, SageMakerError> DescribeStudioLifecycleConfigOutcome;
 typedef Aws::Utils::Outcome<DescribeSubscribedWorkteamResult, SageMakerError> DescribeSubscribedWorkteamOutcome;
@@ -1131,8 +1229,14 @@ typedef Aws::Utils::Outcome<DisableSagemakerServicecatalogPortfolioResult, SageM
 typedef Aws::Utils::Outcome<DisassociateTrialComponentResult, SageMakerError> DisassociateTrialComponentOutcome;
 typedef Aws::Utils::Outcome<EnableSagemakerServicecatalogPortfolioResult, SageMakerError> EnableSagemakerServicecatalogPortfolioOutcome;
 typedef Aws::Utils::Outcome<ExtendTrainingPlanResult, SageMakerError> ExtendTrainingPlanOutcome;
+typedef Aws::Utils::Outcome<GetCandidateResult, SageMakerError> GetCandidateOutcome;
+typedef Aws::Utils::Outcome<GetCapacityReservationUsageResult, SageMakerError> GetCapacityReservationUsageOutcome;
 typedef Aws::Utils::Outcome<GetDeviceFleetReportResult, SageMakerError> GetDeviceFleetReportOutcome;
+typedef Aws::Utils::Outcome<GetEndpointPolicyResult, SageMakerError> GetEndpointPolicyOutcome;
+typedef Aws::Utils::Outcome<GetLeaderboardResult, SageMakerError> GetLeaderboardOutcome;
 typedef Aws::Utils::Outcome<GetLineageGroupPolicyResult, SageMakerError> GetLineageGroupPolicyOutcome;
+typedef Aws::Utils::Outcome<GetModelMonitorConfigResult, SageMakerError> GetModelMonitorConfigOutcome;
+typedef Aws::Utils::Outcome<GetModelMonitorExecutionResult, SageMakerError> GetModelMonitorExecutionOutcome;
 typedef Aws::Utils::Outcome<GetModelPackageGroupPolicyResult, SageMakerError> GetModelPackageGroupPolicyOutcome;
 typedef Aws::Utils::Outcome<GetSagemakerServicecatalogPortfolioStatusResult, SageMakerError>
     GetSagemakerServicecatalogPortfolioStatusOutcome;
@@ -1150,10 +1254,14 @@ typedef Aws::Utils::Outcome<ListAppsResult, SageMakerError> ListAppsOutcome;
 typedef Aws::Utils::Outcome<ListArtifactsResult, SageMakerError> ListArtifactsOutcome;
 typedef Aws::Utils::Outcome<ListAssociationsResult, SageMakerError> ListAssociationsOutcome;
 typedef Aws::Utils::Outcome<ListAutoMLJobsResult, SageMakerError> ListAutoMLJobsOutcome;
+typedef Aws::Utils::Outcome<ListCandidatesResult, SageMakerError> ListCandidatesOutcome;
 typedef Aws::Utils::Outcome<ListCandidatesForAutoMLJobResult, SageMakerError> ListCandidatesForAutoMLJobOutcome;
+typedef Aws::Utils::Outcome<ListCapacityReservationsResult, SageMakerError> ListCapacityReservationsOutcome;
 typedef Aws::Utils::Outcome<ListClusterEventsResult, SageMakerError> ListClusterEventsOutcome;
+typedef Aws::Utils::Outcome<ListClusterExtensionVersionsResult, SageMakerError> ListClusterExtensionVersionsOutcome;
 typedef Aws::Utils::Outcome<ListClusterExtensionsResult, SageMakerError> ListClusterExtensionsOutcome;
 typedef Aws::Utils::Outcome<ListClusterNodesResult, SageMakerError> ListClusterNodesOutcome;
+typedef Aws::Utils::Outcome<ListClusterOperationsResult, SageMakerError> ListClusterOperationsOutcome;
 typedef Aws::Utils::Outcome<ListClusterSchedulerConfigsResult, SageMakerError> ListClusterSchedulerConfigsOutcome;
 typedef Aws::Utils::Outcome<ListClustersResult, SageMakerError> ListClustersOutcome;
 typedef Aws::Utils::Outcome<ListCodeRepositoriesResult, SageMakerError> ListCodeRepositoriesOutcome;
@@ -1171,6 +1279,7 @@ typedef Aws::Utils::Outcome<ListEndpointsResult, SageMakerError> ListEndpointsOu
 typedef Aws::Utils::Outcome<ListExperimentsResult, SageMakerError> ListExperimentsOutcome;
 typedef Aws::Utils::Outcome<ListFeatureGroupsResult, SageMakerError> ListFeatureGroupsOutcome;
 typedef Aws::Utils::Outcome<ListFlowDefinitionsResult, SageMakerError> ListFlowDefinitionsOutcome;
+typedef Aws::Utils::Outcome<ListGlobalInferenceGatewaysResult, SageMakerError> ListGlobalInferenceGatewaysOutcome;
 typedef Aws::Utils::Outcome<ListHubContentVersionsResult, SageMakerError> ListHubContentVersionsOutcome;
 typedef Aws::Utils::Outcome<ListHubContentsResult, SageMakerError> ListHubContentsOutcome;
 typedef Aws::Utils::Outcome<ListHubsResult, SageMakerError> ListHubsOutcome;
@@ -1180,12 +1289,15 @@ typedef Aws::Utils::Outcome<ListImageVersionsResult, SageMakerError> ListImageVe
 typedef Aws::Utils::Outcome<ListImagesResult, SageMakerError> ListImagesOutcome;
 typedef Aws::Utils::Outcome<ListInferenceComponentsResult, SageMakerError> ListInferenceComponentsOutcome;
 typedef Aws::Utils::Outcome<ListInferenceExperimentsResult, SageMakerError> ListInferenceExperimentsOutcome;
+typedef Aws::Utils::Outcome<ListInferenceGatewaysResult, SageMakerError> ListInferenceGatewaysOutcome;
 typedef Aws::Utils::Outcome<ListInferenceRecommendationsJobStepsResult, SageMakerError> ListInferenceRecommendationsJobStepsOutcome;
 typedef Aws::Utils::Outcome<ListInferenceRecommendationsJobsResult, SageMakerError> ListInferenceRecommendationsJobsOutcome;
+typedef Aws::Utils::Outcome<ListInferenceRoutersResult, SageMakerError> ListInferenceRoutersOutcome;
 typedef Aws::Utils::Outcome<ListJobSchemaVersionsResult, SageMakerError> ListJobSchemaVersionsOutcome;
 typedef Aws::Utils::Outcome<ListJobsResult, SageMakerError> ListJobsOutcome;
 typedef Aws::Utils::Outcome<ListLabelingJobsResult, SageMakerError> ListLabelingJobsOutcome;
 typedef Aws::Utils::Outcome<ListLabelingJobsForWorkteamResult, SageMakerError> ListLabelingJobsForWorkteamOutcome;
+typedef Aws::Utils::Outcome<ListLeaderboardsResult, SageMakerError> ListLeaderboardsOutcome;
 typedef Aws::Utils::Outcome<ListLineageGroupsResult, SageMakerError> ListLineageGroupsOutcome;
 typedef Aws::Utils::Outcome<ListMlflowAppsResult, SageMakerError> ListMlflowAppsOutcome;
 typedef Aws::Utils::Outcome<ListMlflowTrackingServersResult, SageMakerError> ListMlflowTrackingServersOutcome;
@@ -1195,6 +1307,8 @@ typedef Aws::Utils::Outcome<ListModelCardVersionsResult, SageMakerError> ListMod
 typedef Aws::Utils::Outcome<ListModelCardsResult, SageMakerError> ListModelCardsOutcome;
 typedef Aws::Utils::Outcome<ListModelExplainabilityJobDefinitionsResult, SageMakerError> ListModelExplainabilityJobDefinitionsOutcome;
 typedef Aws::Utils::Outcome<ListModelMetadataResult, SageMakerError> ListModelMetadataOutcome;
+typedef Aws::Utils::Outcome<ListModelMonitorConfigsResult, SageMakerError> ListModelMonitorConfigsOutcome;
+typedef Aws::Utils::Outcome<ListModelMonitorExecutionsResult, SageMakerError> ListModelMonitorExecutionsOutcome;
 typedef Aws::Utils::Outcome<ListModelPackageGroupsResult, SageMakerError> ListModelPackageGroupsOutcome;
 typedef Aws::Utils::Outcome<ListModelPackagesResult, SageMakerError> ListModelPackagesOutcome;
 typedef Aws::Utils::Outcome<ListModelQualityJobDefinitionsResult, SageMakerError> ListModelQualityJobDefinitionsOutcome;
@@ -1232,9 +1346,12 @@ typedef Aws::Utils::Outcome<ListUltraServersByReservedCapacityResult, SageMakerE
 typedef Aws::Utils::Outcome<ListUserProfilesResult, SageMakerError> ListUserProfilesOutcome;
 typedef Aws::Utils::Outcome<ListWorkforcesResult, SageMakerError> ListWorkforcesOutcome;
 typedef Aws::Utils::Outcome<ListWorkteamsResult, SageMakerError> ListWorkteamsOutcome;
+typedef Aws::Utils::Outcome<MoveClusterNodesResult, SageMakerError> MoveClusterNodesOutcome;
+typedef Aws::Utils::Outcome<PutEndpointPolicyResult, SageMakerError> PutEndpointPolicyOutcome;
 typedef Aws::Utils::Outcome<PutModelPackageGroupPolicyResult, SageMakerError> PutModelPackageGroupPolicyOutcome;
 typedef Aws::Utils::Outcome<QueryLineageResult, SageMakerError> QueryLineageOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> RegisterDevicesOutcome;
+typedef Aws::Utils::Outcome<RemoveInferenceGatewayResult, SageMakerError> RemoveInferenceGatewayOutcome;
 typedef Aws::Utils::Outcome<RenderUiTemplateResult, SageMakerError> RenderUiTemplateOutcome;
 typedef Aws::Utils::Outcome<RetryPipelineExecutionResult, SageMakerError> RetryPipelineExecutionOutcome;
 typedef Aws::Utils::Outcome<SearchResult, SageMakerError> SearchOutcome;
@@ -1287,6 +1404,7 @@ typedef Aws::Utils::Outcome<UpdateEndpointWeightsAndCapacitiesResult, SageMakerE
 typedef Aws::Utils::Outcome<UpdateExperimentResult, SageMakerError> UpdateExperimentOutcome;
 typedef Aws::Utils::Outcome<UpdateFeatureGroupResult, SageMakerError> UpdateFeatureGroupOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, SageMakerError> UpdateFeatureMetadataOutcome;
+typedef Aws::Utils::Outcome<UpdateGlobalInferenceGatewayResult, SageMakerError> UpdateGlobalInferenceGatewayOutcome;
 typedef Aws::Utils::Outcome<UpdateHubResult, SageMakerError> UpdateHubOutcome;
 typedef Aws::Utils::Outcome<UpdateHubContentResult, SageMakerError> UpdateHubContentOutcome;
 typedef Aws::Utils::Outcome<UpdateHubContentReferenceResult, SageMakerError> UpdateHubContentReferenceOutcome;
@@ -1295,9 +1413,11 @@ typedef Aws::Utils::Outcome<UpdateImageVersionResult, SageMakerError> UpdateImag
 typedef Aws::Utils::Outcome<UpdateInferenceComponentResult, SageMakerError> UpdateInferenceComponentOutcome;
 typedef Aws::Utils::Outcome<UpdateInferenceComponentRuntimeConfigResult, SageMakerError> UpdateInferenceComponentRuntimeConfigOutcome;
 typedef Aws::Utils::Outcome<UpdateInferenceExperimentResult, SageMakerError> UpdateInferenceExperimentOutcome;
+typedef Aws::Utils::Outcome<UpdateInferenceRouterResult, SageMakerError> UpdateInferenceRouterOutcome;
 typedef Aws::Utils::Outcome<UpdateMlflowAppResult, SageMakerError> UpdateMlflowAppOutcome;
 typedef Aws::Utils::Outcome<UpdateMlflowTrackingServerResult, SageMakerError> UpdateMlflowTrackingServerOutcome;
 typedef Aws::Utils::Outcome<UpdateModelCardResult, SageMakerError> UpdateModelCardOutcome;
+typedef Aws::Utils::Outcome<UpdateModelMonitorConfigResult, SageMakerError> UpdateModelMonitorConfigOutcome;
 typedef Aws::Utils::Outcome<UpdateModelPackageResult, SageMakerError> UpdateModelPackageOutcome;
 typedef Aws::Utils::Outcome<UpdateMonitoringAlertResult, SageMakerError> UpdateMonitoringAlertOutcome;
 typedef Aws::Utils::Outcome<UpdateMonitoringScheduleResult, SageMakerError> UpdateMonitoringScheduleOutcome;
@@ -1319,6 +1439,8 @@ typedef Aws::Utils::Outcome<UpdateWorkteamResult, SageMakerError> UpdateWorkteam
 
 /* Service model Outcome callable definitions */
 typedef std::future<AddAssociationOutcome> AddAssociationOutcomeCallable;
+typedef std::future<AddCandidateOutcome> AddCandidateOutcomeCallable;
+typedef std::future<AddInferenceGatewayOutcome> AddInferenceGatewayOutcomeCallable;
 typedef std::future<AddTagsOutcome> AddTagsOutcomeCallable;
 typedef std::future<AssociateTrialComponentOutcome> AssociateTrialComponentOutcomeCallable;
 typedef std::future<AttachClusterNodeNetworkInterfaceOutcome> AttachClusterNodeNetworkInterfaceOutcomeCallable;
@@ -1356,6 +1478,7 @@ typedef std::future<CreateEndpointConfigOutcome> CreateEndpointConfigOutcomeCall
 typedef std::future<CreateExperimentOutcome> CreateExperimentOutcomeCallable;
 typedef std::future<CreateFeatureGroupOutcome> CreateFeatureGroupOutcomeCallable;
 typedef std::future<CreateFlowDefinitionOutcome> CreateFlowDefinitionOutcomeCallable;
+typedef std::future<CreateGlobalInferenceGatewayOutcome> CreateGlobalInferenceGatewayOutcomeCallable;
 typedef std::future<CreateHubOutcome> CreateHubOutcomeCallable;
 typedef std::future<CreateHubContentPresignedUrlsOutcome> CreateHubContentPresignedUrlsOutcomeCallable;
 typedef std::future<CreateHubContentReferenceOutcome> CreateHubContentReferenceOutcomeCallable;
@@ -1366,8 +1489,10 @@ typedef std::future<CreateImageVersionOutcome> CreateImageVersionOutcomeCallable
 typedef std::future<CreateInferenceComponentOutcome> CreateInferenceComponentOutcomeCallable;
 typedef std::future<CreateInferenceExperimentOutcome> CreateInferenceExperimentOutcomeCallable;
 typedef std::future<CreateInferenceRecommendationsJobOutcome> CreateInferenceRecommendationsJobOutcomeCallable;
+typedef std::future<CreateInferenceRouterOutcome> CreateInferenceRouterOutcomeCallable;
 typedef std::future<CreateJobOutcome> CreateJobOutcomeCallable;
 typedef std::future<CreateLabelingJobOutcome> CreateLabelingJobOutcomeCallable;
+typedef std::future<CreateLeaderboardOutcome> CreateLeaderboardOutcomeCallable;
 typedef std::future<CreateMlflowAppOutcome> CreateMlflowAppOutcomeCallable;
 typedef std::future<CreateMlflowTrackingServerOutcome> CreateMlflowTrackingServerOutcomeCallable;
 typedef std::future<CreateModelOutcome> CreateModelOutcomeCallable;
@@ -1375,6 +1500,7 @@ typedef std::future<CreateModelBiasJobDefinitionOutcome> CreateModelBiasJobDefin
 typedef std::future<CreateModelCardOutcome> CreateModelCardOutcomeCallable;
 typedef std::future<CreateModelCardExportJobOutcome> CreateModelCardExportJobOutcomeCallable;
 typedef std::future<CreateModelExplainabilityJobDefinitionOutcome> CreateModelExplainabilityJobDefinitionOutcomeCallable;
+typedef std::future<CreateModelMonitorConfigOutcome> CreateModelMonitorConfigOutcomeCallable;
 typedef std::future<CreateModelPackageOutcome> CreateModelPackageOutcomeCallable;
 typedef std::future<CreateModelPackageGroupOutcome> CreateModelPackageGroupOutcomeCallable;
 typedef std::future<CreateModelQualityJobDefinitionOutcome> CreateModelQualityJobDefinitionOutcomeCallable;
@@ -1411,6 +1537,7 @@ typedef std::future<DeleteAppOutcome> DeleteAppOutcomeCallable;
 typedef std::future<DeleteAppImageConfigOutcome> DeleteAppImageConfigOutcomeCallable;
 typedef std::future<DeleteArtifactOutcome> DeleteArtifactOutcomeCallable;
 typedef std::future<DeleteAssociationOutcome> DeleteAssociationOutcomeCallable;
+typedef std::future<DeleteCandidateOutcome> DeleteCandidateOutcomeCallable;
 typedef std::future<DeleteClusterOutcome> DeleteClusterOutcomeCallable;
 typedef std::future<DeleteClusterExtensionOutcome> DeleteClusterExtensionOutcomeCallable;
 typedef std::future<DeleteClusterSchedulerConfigOutcome> DeleteClusterSchedulerConfigOutcomeCallable;
@@ -1425,9 +1552,11 @@ typedef std::future<DeleteEdgeDeploymentPlanOutcome> DeleteEdgeDeploymentPlanOut
 typedef std::future<DeleteEdgeDeploymentStageOutcome> DeleteEdgeDeploymentStageOutcomeCallable;
 typedef std::future<DeleteEndpointOutcome> DeleteEndpointOutcomeCallable;
 typedef std::future<DeleteEndpointConfigOutcome> DeleteEndpointConfigOutcomeCallable;
+typedef std::future<DeleteEndpointPolicyOutcome> DeleteEndpointPolicyOutcomeCallable;
 typedef std::future<DeleteExperimentOutcome> DeleteExperimentOutcomeCallable;
 typedef std::future<DeleteFeatureGroupOutcome> DeleteFeatureGroupOutcomeCallable;
 typedef std::future<DeleteFlowDefinitionOutcome> DeleteFlowDefinitionOutcomeCallable;
+typedef std::future<DeleteGlobalInferenceGatewayOutcome> DeleteGlobalInferenceGatewayOutcomeCallable;
 typedef std::future<DeleteHubOutcome> DeleteHubOutcomeCallable;
 typedef std::future<DeleteHubContentOutcome> DeleteHubContentOutcomeCallable;
 typedef std::future<DeleteHubContentReferenceOutcome> DeleteHubContentReferenceOutcomeCallable;
@@ -1437,13 +1566,16 @@ typedef std::future<DeleteImageOutcome> DeleteImageOutcomeCallable;
 typedef std::future<DeleteImageVersionOutcome> DeleteImageVersionOutcomeCallable;
 typedef std::future<DeleteInferenceComponentOutcome> DeleteInferenceComponentOutcomeCallable;
 typedef std::future<DeleteInferenceExperimentOutcome> DeleteInferenceExperimentOutcomeCallable;
+typedef std::future<DeleteInferenceRouterOutcome> DeleteInferenceRouterOutcomeCallable;
 typedef std::future<DeleteJobOutcome> DeleteJobOutcomeCallable;
+typedef std::future<DeleteLeaderboardOutcome> DeleteLeaderboardOutcomeCallable;
 typedef std::future<DeleteMlflowAppOutcome> DeleteMlflowAppOutcomeCallable;
 typedef std::future<DeleteMlflowTrackingServerOutcome> DeleteMlflowTrackingServerOutcomeCallable;
 typedef std::future<DeleteModelOutcome> DeleteModelOutcomeCallable;
 typedef std::future<DeleteModelBiasJobDefinitionOutcome> DeleteModelBiasJobDefinitionOutcomeCallable;
 typedef std::future<DeleteModelCardOutcome> DeleteModelCardOutcomeCallable;
 typedef std::future<DeleteModelExplainabilityJobDefinitionOutcome> DeleteModelExplainabilityJobDefinitionOutcomeCallable;
+typedef std::future<DeleteModelMonitorConfigOutcome> DeleteModelMonitorConfigOutcomeCallable;
 typedef std::future<DeleteModelPackageOutcome> DeleteModelPackageOutcomeCallable;
 typedef std::future<DeleteModelPackageGroupOutcome> DeleteModelPackageGroupOutcomeCallable;
 typedef std::future<DeleteModelPackageGroupPolicyOutcome> DeleteModelPackageGroupPolicyOutcomeCallable;
@@ -1477,10 +1609,12 @@ typedef std::future<DescribeAppImageConfigOutcome> DescribeAppImageConfigOutcome
 typedef std::future<DescribeArtifactOutcome> DescribeArtifactOutcomeCallable;
 typedef std::future<DescribeAutoMLJobOutcome> DescribeAutoMLJobOutcomeCallable;
 typedef std::future<DescribeAutoMLJobV2Outcome> DescribeAutoMLJobV2OutcomeCallable;
+typedef std::future<DescribeCapacityReservationOutcome> DescribeCapacityReservationOutcomeCallable;
 typedef std::future<DescribeClusterOutcome> DescribeClusterOutcomeCallable;
 typedef std::future<DescribeClusterEventOutcome> DescribeClusterEventOutcomeCallable;
 typedef std::future<DescribeClusterExtensionOutcome> DescribeClusterExtensionOutcomeCallable;
 typedef std::future<DescribeClusterNodeOutcome> DescribeClusterNodeOutcomeCallable;
+typedef std::future<DescribeClusterOperationOutcome> DescribeClusterOperationOutcomeCallable;
 typedef std::future<DescribeClusterSchedulerConfigOutcome> DescribeClusterSchedulerConfigOutcomeCallable;
 typedef std::future<DescribeCodeRepositoryOutcome> DescribeCodeRepositoryOutcomeCallable;
 typedef std::future<DescribeCompilationJobOutcome> DescribeCompilationJobOutcomeCallable;
@@ -1498,6 +1632,7 @@ typedef std::future<DescribeExperimentOutcome> DescribeExperimentOutcomeCallable
 typedef std::future<DescribeFeatureGroupOutcome> DescribeFeatureGroupOutcomeCallable;
 typedef std::future<DescribeFeatureMetadataOutcome> DescribeFeatureMetadataOutcomeCallable;
 typedef std::future<DescribeFlowDefinitionOutcome> DescribeFlowDefinitionOutcomeCallable;
+typedef std::future<DescribeGlobalInferenceGatewayOutcome> DescribeGlobalInferenceGatewayOutcomeCallable;
 typedef std::future<DescribeHubOutcome> DescribeHubOutcomeCallable;
 typedef std::future<DescribeHubContentOutcome> DescribeHubContentOutcomeCallable;
 typedef std::future<DescribeHumanTaskUiOutcome> DescribeHumanTaskUiOutcomeCallable;
@@ -1507,6 +1642,7 @@ typedef std::future<DescribeImageVersionOutcome> DescribeImageVersionOutcomeCall
 typedef std::future<DescribeInferenceComponentOutcome> DescribeInferenceComponentOutcomeCallable;
 typedef std::future<DescribeInferenceExperimentOutcome> DescribeInferenceExperimentOutcomeCallable;
 typedef std::future<DescribeInferenceRecommendationsJobOutcome> DescribeInferenceRecommendationsJobOutcomeCallable;
+typedef std::future<DescribeInferenceRouterOutcome> DescribeInferenceRouterOutcomeCallable;
 typedef std::future<DescribeJobOutcome> DescribeJobOutcomeCallable;
 typedef std::future<DescribeJobSchemaVersionOutcome> DescribeJobSchemaVersionOutcomeCallable;
 typedef std::future<DescribeLabelingJobOutcome> DescribeLabelingJobOutcomeCallable;
@@ -1532,6 +1668,7 @@ typedef std::future<DescribePipelineExecutionOutcome> DescribePipelineExecutionO
 typedef std::future<DescribeProcessingJobOutcome> DescribeProcessingJobOutcomeCallable;
 typedef std::future<DescribeProjectOutcome> DescribeProjectOutcomeCallable;
 typedef std::future<DescribeReservedCapacityOutcome> DescribeReservedCapacityOutcomeCallable;
+typedef std::future<DescribeResourceAssociationsOutcome> DescribeResourceAssociationsOutcomeCallable;
 typedef std::future<DescribeSpaceOutcome> DescribeSpaceOutcomeCallable;
 typedef std::future<DescribeStudioLifecycleConfigOutcome> DescribeStudioLifecycleConfigOutcomeCallable;
 typedef std::future<DescribeSubscribedWorkteamOutcome> DescribeSubscribedWorkteamOutcomeCallable;
@@ -1550,8 +1687,14 @@ typedef std::future<DisableSagemakerServicecatalogPortfolioOutcome> DisableSagem
 typedef std::future<DisassociateTrialComponentOutcome> DisassociateTrialComponentOutcomeCallable;
 typedef std::future<EnableSagemakerServicecatalogPortfolioOutcome> EnableSagemakerServicecatalogPortfolioOutcomeCallable;
 typedef std::future<ExtendTrainingPlanOutcome> ExtendTrainingPlanOutcomeCallable;
+typedef std::future<GetCandidateOutcome> GetCandidateOutcomeCallable;
+typedef std::future<GetCapacityReservationUsageOutcome> GetCapacityReservationUsageOutcomeCallable;
 typedef std::future<GetDeviceFleetReportOutcome> GetDeviceFleetReportOutcomeCallable;
+typedef std::future<GetEndpointPolicyOutcome> GetEndpointPolicyOutcomeCallable;
+typedef std::future<GetLeaderboardOutcome> GetLeaderboardOutcomeCallable;
 typedef std::future<GetLineageGroupPolicyOutcome> GetLineageGroupPolicyOutcomeCallable;
+typedef std::future<GetModelMonitorConfigOutcome> GetModelMonitorConfigOutcomeCallable;
+typedef std::future<GetModelMonitorExecutionOutcome> GetModelMonitorExecutionOutcomeCallable;
 typedef std::future<GetModelPackageGroupPolicyOutcome> GetModelPackageGroupPolicyOutcomeCallable;
 typedef std::future<GetSagemakerServicecatalogPortfolioStatusOutcome> GetSagemakerServicecatalogPortfolioStatusOutcomeCallable;
 typedef std::future<GetScalingConfigurationRecommendationOutcome> GetScalingConfigurationRecommendationOutcomeCallable;
@@ -1568,10 +1711,14 @@ typedef std::future<ListAppsOutcome> ListAppsOutcomeCallable;
 typedef std::future<ListArtifactsOutcome> ListArtifactsOutcomeCallable;
 typedef std::future<ListAssociationsOutcome> ListAssociationsOutcomeCallable;
 typedef std::future<ListAutoMLJobsOutcome> ListAutoMLJobsOutcomeCallable;
+typedef std::future<ListCandidatesOutcome> ListCandidatesOutcomeCallable;
 typedef std::future<ListCandidatesForAutoMLJobOutcome> ListCandidatesForAutoMLJobOutcomeCallable;
+typedef std::future<ListCapacityReservationsOutcome> ListCapacityReservationsOutcomeCallable;
 typedef std::future<ListClusterEventsOutcome> ListClusterEventsOutcomeCallable;
+typedef std::future<ListClusterExtensionVersionsOutcome> ListClusterExtensionVersionsOutcomeCallable;
 typedef std::future<ListClusterExtensionsOutcome> ListClusterExtensionsOutcomeCallable;
 typedef std::future<ListClusterNodesOutcome> ListClusterNodesOutcomeCallable;
+typedef std::future<ListClusterOperationsOutcome> ListClusterOperationsOutcomeCallable;
 typedef std::future<ListClusterSchedulerConfigsOutcome> ListClusterSchedulerConfigsOutcomeCallable;
 typedef std::future<ListClustersOutcome> ListClustersOutcomeCallable;
 typedef std::future<ListCodeRepositoriesOutcome> ListCodeRepositoriesOutcomeCallable;
@@ -1589,6 +1736,7 @@ typedef std::future<ListEndpointsOutcome> ListEndpointsOutcomeCallable;
 typedef std::future<ListExperimentsOutcome> ListExperimentsOutcomeCallable;
 typedef std::future<ListFeatureGroupsOutcome> ListFeatureGroupsOutcomeCallable;
 typedef std::future<ListFlowDefinitionsOutcome> ListFlowDefinitionsOutcomeCallable;
+typedef std::future<ListGlobalInferenceGatewaysOutcome> ListGlobalInferenceGatewaysOutcomeCallable;
 typedef std::future<ListHubContentVersionsOutcome> ListHubContentVersionsOutcomeCallable;
 typedef std::future<ListHubContentsOutcome> ListHubContentsOutcomeCallable;
 typedef std::future<ListHubsOutcome> ListHubsOutcomeCallable;
@@ -1598,12 +1746,15 @@ typedef std::future<ListImageVersionsOutcome> ListImageVersionsOutcomeCallable;
 typedef std::future<ListImagesOutcome> ListImagesOutcomeCallable;
 typedef std::future<ListInferenceComponentsOutcome> ListInferenceComponentsOutcomeCallable;
 typedef std::future<ListInferenceExperimentsOutcome> ListInferenceExperimentsOutcomeCallable;
+typedef std::future<ListInferenceGatewaysOutcome> ListInferenceGatewaysOutcomeCallable;
 typedef std::future<ListInferenceRecommendationsJobStepsOutcome> ListInferenceRecommendationsJobStepsOutcomeCallable;
 typedef std::future<ListInferenceRecommendationsJobsOutcome> ListInferenceRecommendationsJobsOutcomeCallable;
+typedef std::future<ListInferenceRoutersOutcome> ListInferenceRoutersOutcomeCallable;
 typedef std::future<ListJobSchemaVersionsOutcome> ListJobSchemaVersionsOutcomeCallable;
 typedef std::future<ListJobsOutcome> ListJobsOutcomeCallable;
 typedef std::future<ListLabelingJobsOutcome> ListLabelingJobsOutcomeCallable;
 typedef std::future<ListLabelingJobsForWorkteamOutcome> ListLabelingJobsForWorkteamOutcomeCallable;
+typedef std::future<ListLeaderboardsOutcome> ListLeaderboardsOutcomeCallable;
 typedef std::future<ListLineageGroupsOutcome> ListLineageGroupsOutcomeCallable;
 typedef std::future<ListMlflowAppsOutcome> ListMlflowAppsOutcomeCallable;
 typedef std::future<ListMlflowTrackingServersOutcome> ListMlflowTrackingServersOutcomeCallable;
@@ -1613,6 +1764,8 @@ typedef std::future<ListModelCardVersionsOutcome> ListModelCardVersionsOutcomeCa
 typedef std::future<ListModelCardsOutcome> ListModelCardsOutcomeCallable;
 typedef std::future<ListModelExplainabilityJobDefinitionsOutcome> ListModelExplainabilityJobDefinitionsOutcomeCallable;
 typedef std::future<ListModelMetadataOutcome> ListModelMetadataOutcomeCallable;
+typedef std::future<ListModelMonitorConfigsOutcome> ListModelMonitorConfigsOutcomeCallable;
+typedef std::future<ListModelMonitorExecutionsOutcome> ListModelMonitorExecutionsOutcomeCallable;
 typedef std::future<ListModelPackageGroupsOutcome> ListModelPackageGroupsOutcomeCallable;
 typedef std::future<ListModelPackagesOutcome> ListModelPackagesOutcomeCallable;
 typedef std::future<ListModelQualityJobDefinitionsOutcome> ListModelQualityJobDefinitionsOutcomeCallable;
@@ -1649,9 +1802,12 @@ typedef std::future<ListUltraServersByReservedCapacityOutcome> ListUltraServersB
 typedef std::future<ListUserProfilesOutcome> ListUserProfilesOutcomeCallable;
 typedef std::future<ListWorkforcesOutcome> ListWorkforcesOutcomeCallable;
 typedef std::future<ListWorkteamsOutcome> ListWorkteamsOutcomeCallable;
+typedef std::future<MoveClusterNodesOutcome> MoveClusterNodesOutcomeCallable;
+typedef std::future<PutEndpointPolicyOutcome> PutEndpointPolicyOutcomeCallable;
 typedef std::future<PutModelPackageGroupPolicyOutcome> PutModelPackageGroupPolicyOutcomeCallable;
 typedef std::future<QueryLineageOutcome> QueryLineageOutcomeCallable;
 typedef std::future<RegisterDevicesOutcome> RegisterDevicesOutcomeCallable;
+typedef std::future<RemoveInferenceGatewayOutcome> RemoveInferenceGatewayOutcomeCallable;
 typedef std::future<RenderUiTemplateOutcome> RenderUiTemplateOutcomeCallable;
 typedef std::future<RetryPipelineExecutionOutcome> RetryPipelineExecutionOutcomeCallable;
 typedef std::future<SearchOutcome> SearchOutcomeCallable;
@@ -1704,6 +1860,7 @@ typedef std::future<UpdateEndpointWeightsAndCapacitiesOutcome> UpdateEndpointWei
 typedef std::future<UpdateExperimentOutcome> UpdateExperimentOutcomeCallable;
 typedef std::future<UpdateFeatureGroupOutcome> UpdateFeatureGroupOutcomeCallable;
 typedef std::future<UpdateFeatureMetadataOutcome> UpdateFeatureMetadataOutcomeCallable;
+typedef std::future<UpdateGlobalInferenceGatewayOutcome> UpdateGlobalInferenceGatewayOutcomeCallable;
 typedef std::future<UpdateHubOutcome> UpdateHubOutcomeCallable;
 typedef std::future<UpdateHubContentOutcome> UpdateHubContentOutcomeCallable;
 typedef std::future<UpdateHubContentReferenceOutcome> UpdateHubContentReferenceOutcomeCallable;
@@ -1712,9 +1869,11 @@ typedef std::future<UpdateImageVersionOutcome> UpdateImageVersionOutcomeCallable
 typedef std::future<UpdateInferenceComponentOutcome> UpdateInferenceComponentOutcomeCallable;
 typedef std::future<UpdateInferenceComponentRuntimeConfigOutcome> UpdateInferenceComponentRuntimeConfigOutcomeCallable;
 typedef std::future<UpdateInferenceExperimentOutcome> UpdateInferenceExperimentOutcomeCallable;
+typedef std::future<UpdateInferenceRouterOutcome> UpdateInferenceRouterOutcomeCallable;
 typedef std::future<UpdateMlflowAppOutcome> UpdateMlflowAppOutcomeCallable;
 typedef std::future<UpdateMlflowTrackingServerOutcome> UpdateMlflowTrackingServerOutcomeCallable;
 typedef std::future<UpdateModelCardOutcome> UpdateModelCardOutcomeCallable;
+typedef std::future<UpdateModelMonitorConfigOutcome> UpdateModelMonitorConfigOutcomeCallable;
 typedef std::future<UpdateModelPackageOutcome> UpdateModelPackageOutcomeCallable;
 typedef std::future<UpdateMonitoringAlertOutcome> UpdateMonitoringAlertOutcomeCallable;
 typedef std::future<UpdateMonitoringScheduleOutcome> UpdateMonitoringScheduleOutcomeCallable;
@@ -1741,6 +1900,12 @@ class SageMakerClient;
 typedef std::function<void(const SageMakerClient*, const Model::AddAssociationRequest&, const Model::AddAssociationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AddAssociationResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::AddCandidateRequest&, const Model::AddCandidateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AddCandidateResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::AddInferenceGatewayRequest&, const Model::AddInferenceGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AddInferenceGatewayResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::AddTagsRequest&, const Model::AddTagsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AddTagsResponseReceivedHandler;
@@ -1855,6 +2020,10 @@ typedef std::function<void(const SageMakerClient*, const Model::CreateFeatureGro
 typedef std::function<void(const SageMakerClient*, const Model::CreateFlowDefinitionRequest&, const Model::CreateFlowDefinitionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateFlowDefinitionResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::CreateGlobalInferenceGatewayRequest&,
+                           const Model::CreateGlobalInferenceGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateGlobalInferenceGatewayResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::CreateHubRequest&, const Model::CreateHubOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateHubResponseReceivedHandler;
@@ -1888,12 +2057,18 @@ typedef std::function<void(const SageMakerClient*, const Model::CreateInferenceR
                            const Model::CreateInferenceRecommendationsJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateInferenceRecommendationsJobResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::CreateInferenceRouterRequest&, const Model::CreateInferenceRouterOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateInferenceRouterResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::CreateJobRequest&, const Model::CreateJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateJobResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::CreateLabelingJobRequest&, const Model::CreateLabelingJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateLabelingJobResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::CreateLeaderboardRequest&, const Model::CreateLeaderboardOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateLeaderboardResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::CreateMlflowAppRequest&, const Model::CreateMlflowAppOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateMlflowAppResponseReceivedHandler;
@@ -1917,6 +2092,9 @@ typedef std::function<void(const SageMakerClient*, const Model::CreateModelExpla
                            const Model::CreateModelExplainabilityJobDefinitionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateModelExplainabilityJobDefinitionResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::CreateModelMonitorConfigRequest&,
+                           const Model::CreateModelMonitorConfigOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateModelMonitorConfigResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::CreateModelPackageRequest&, const Model::CreateModelPackageOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateModelPackageResponseReceivedHandler;
@@ -2030,6 +2208,9 @@ typedef std::function<void(const SageMakerClient*, const Model::DeleteArtifactRe
 typedef std::function<void(const SageMakerClient*, const Model::DeleteAssociationRequest&, const Model::DeleteAssociationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteAssociationResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DeleteCandidateRequest&, const Model::DeleteCandidateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteCandidateResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DeleteClusterRequest&, const Model::DeleteClusterOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteClusterResponseReceivedHandler;
@@ -2074,6 +2255,9 @@ typedef std::function<void(const SageMakerClient*, const Model::DeleteEndpointRe
 typedef std::function<void(const SageMakerClient*, const Model::DeleteEndpointConfigRequest&, const Model::DeleteEndpointConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteEndpointConfigResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DeleteEndpointPolicyRequest&, const Model::DeleteEndpointPolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteEndpointPolicyResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DeleteExperimentRequest&, const Model::DeleteExperimentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteExperimentResponseReceivedHandler;
@@ -2083,6 +2267,10 @@ typedef std::function<void(const SageMakerClient*, const Model::DeleteFeatureGro
 typedef std::function<void(const SageMakerClient*, const Model::DeleteFlowDefinitionRequest&, const Model::DeleteFlowDefinitionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteFlowDefinitionResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DeleteGlobalInferenceGatewayRequest&,
+                           const Model::DeleteGlobalInferenceGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteGlobalInferenceGatewayResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DeleteHubRequest&, const Model::DeleteHubOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteHubResponseReceivedHandler;
@@ -2111,9 +2299,15 @@ typedef std::function<void(const SageMakerClient*, const Model::DeleteInferenceC
 typedef std::function<void(const SageMakerClient*, const Model::DeleteInferenceExperimentRequest&,
                            const Model::DeleteInferenceExperimentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteInferenceExperimentResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DeleteInferenceRouterRequest&, const Model::DeleteInferenceRouterOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteInferenceRouterResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DeleteJobRequest&, const Model::DeleteJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteJobResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DeleteLeaderboardRequest&, const Model::DeleteLeaderboardOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteLeaderboardResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DeleteMlflowAppRequest&, const Model::DeleteMlflowAppOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteMlflowAppResponseReceivedHandler;
@@ -2134,6 +2328,9 @@ typedef std::function<void(const SageMakerClient*, const Model::DeleteModelExpla
                            const Model::DeleteModelExplainabilityJobDefinitionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteModelExplainabilityJobDefinitionResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DeleteModelMonitorConfigRequest&,
+                           const Model::DeleteModelMonitorConfigOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteModelMonitorConfigResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DeleteModelPackageRequest&, const Model::DeleteModelPackageOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteModelPackageResponseReceivedHandler;
@@ -2236,6 +2433,9 @@ typedef std::function<void(const SageMakerClient*, const Model::DescribeAutoMLJo
 typedef std::function<void(const SageMakerClient*, const Model::DescribeAutoMLJobV2Request&, const Model::DescribeAutoMLJobV2Outcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeAutoMLJobV2ResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DescribeCapacityReservationRequest&,
+                           const Model::DescribeCapacityReservationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeCapacityReservationResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DescribeClusterRequest&, const Model::DescribeClusterOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeClusterResponseReceivedHandler;
@@ -2248,6 +2448,9 @@ typedef std::function<void(const SageMakerClient*, const Model::DescribeClusterE
 typedef std::function<void(const SageMakerClient*, const Model::DescribeClusterNodeRequest&, const Model::DescribeClusterNodeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeClusterNodeResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DescribeClusterOperationRequest&,
+                           const Model::DescribeClusterOperationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeClusterOperationResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DescribeClusterSchedulerConfigRequest&,
                            const Model::DescribeClusterSchedulerConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -2301,6 +2504,10 @@ typedef std::function<void(const SageMakerClient*, const Model::DescribeFeatureM
 typedef std::function<void(const SageMakerClient*, const Model::DescribeFlowDefinitionRequest&, const Model::DescribeFlowDefinitionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeFlowDefinitionResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DescribeGlobalInferenceGatewayRequest&,
+                           const Model::DescribeGlobalInferenceGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeGlobalInferenceGatewayResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DescribeHubRequest&, const Model::DescribeHubOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeHubResponseReceivedHandler;
@@ -2330,6 +2537,9 @@ typedef std::function<void(const SageMakerClient*, const Model::DescribeInferenc
                            const Model::DescribeInferenceRecommendationsJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeInferenceRecommendationsJobResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DescribeInferenceRouterRequest&,
+                           const Model::DescribeInferenceRouterOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeInferenceRouterResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DescribeJobRequest&, const Model::DescribeJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeJobResponseReceivedHandler;
@@ -2411,6 +2621,10 @@ typedef std::function<void(const SageMakerClient*, const Model::DescribeProjectR
 typedef std::function<void(const SageMakerClient*, const Model::DescribeReservedCapacityRequest&,
                            const Model::DescribeReservedCapacityOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeReservedCapacityResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::DescribeResourceAssociationsRequest&,
+                           const Model::DescribeResourceAssociationsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeResourceAssociationsResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::DescribeSpaceRequest&, const Model::DescribeSpaceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeSpaceResponseReceivedHandler;
@@ -2469,12 +2683,30 @@ typedef std::function<void(const SageMakerClient*, const Model::EnableSagemakerS
 typedef std::function<void(const SageMakerClient*, const Model::ExtendTrainingPlanRequest&, const Model::ExtendTrainingPlanOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ExtendTrainingPlanResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::GetCandidateRequest&, const Model::GetCandidateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetCandidateResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::GetCapacityReservationUsageRequest&,
+                           const Model::GetCapacityReservationUsageOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetCapacityReservationUsageResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::GetDeviceFleetReportRequest&, const Model::GetDeviceFleetReportOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetDeviceFleetReportResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::GetEndpointPolicyRequest&, const Model::GetEndpointPolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetEndpointPolicyResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::GetLeaderboardRequest&, const Model::GetLeaderboardOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetLeaderboardResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::GetLineageGroupPolicyRequest&, const Model::GetLineageGroupPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetLineageGroupPolicyResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::GetModelMonitorConfigRequest&, const Model::GetModelMonitorConfigOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetModelMonitorConfigResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::GetModelMonitorExecutionRequest&,
+                           const Model::GetModelMonitorExecutionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetModelMonitorExecutionResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::GetModelPackageGroupPolicyRequest&,
                            const Model::GetModelPackageGroupPolicyOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetModelPackageGroupPolicyResponseReceivedHandler;
@@ -2525,18 +2757,31 @@ typedef std::function<void(const SageMakerClient*, const Model::ListAssociations
 typedef std::function<void(const SageMakerClient*, const Model::ListAutoMLJobsRequest&, const Model::ListAutoMLJobsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListAutoMLJobsResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListCandidatesRequest&, const Model::ListCandidatesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListCandidatesResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListCandidatesForAutoMLJobRequest&,
                            const Model::ListCandidatesForAutoMLJobOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListCandidatesForAutoMLJobResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListCapacityReservationsRequest&,
+                           const Model::ListCapacityReservationsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListCapacityReservationsResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListClusterEventsRequest&, const Model::ListClusterEventsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListClusterEventsResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListClusterExtensionVersionsRequest&,
+                           const Model::ListClusterExtensionVersionsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListClusterExtensionVersionsResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListClusterExtensionsRequest&, const Model::ListClusterExtensionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListClusterExtensionsResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListClusterNodesRequest&, const Model::ListClusterNodesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListClusterNodesResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListClusterOperationsRequest&, const Model::ListClusterOperationsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListClusterOperationsResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListClusterSchedulerConfigsRequest&,
                            const Model::ListClusterSchedulerConfigsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListClusterSchedulerConfigsResponseReceivedHandler;
@@ -2589,6 +2834,9 @@ typedef std::function<void(const SageMakerClient*, const Model::ListFeatureGroup
 typedef std::function<void(const SageMakerClient*, const Model::ListFlowDefinitionsRequest&, const Model::ListFlowDefinitionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListFlowDefinitionsResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListGlobalInferenceGatewaysRequest&,
+                           const Model::ListGlobalInferenceGatewaysOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListGlobalInferenceGatewaysResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListHubContentVersionsRequest&, const Model::ListHubContentVersionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListHubContentVersionsResponseReceivedHandler;
@@ -2617,6 +2865,9 @@ typedef std::function<void(const SageMakerClient*, const Model::ListInferenceCom
 typedef std::function<void(const SageMakerClient*, const Model::ListInferenceExperimentsRequest&,
                            const Model::ListInferenceExperimentsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListInferenceExperimentsResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListInferenceGatewaysRequest&, const Model::ListInferenceGatewaysOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListInferenceGatewaysResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListInferenceRecommendationsJobStepsRequest&,
                            const Model::ListInferenceRecommendationsJobStepsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -2625,6 +2876,9 @@ typedef std::function<void(const SageMakerClient*, const Model::ListInferenceRec
                            const Model::ListInferenceRecommendationsJobsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListInferenceRecommendationsJobsResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListInferenceRoutersRequest&, const Model::ListInferenceRoutersOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListInferenceRoutersResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListJobSchemaVersionsRequest&, const Model::ListJobSchemaVersionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListJobSchemaVersionsResponseReceivedHandler;
@@ -2637,6 +2891,9 @@ typedef std::function<void(const SageMakerClient*, const Model::ListLabelingJobs
 typedef std::function<void(const SageMakerClient*, const Model::ListLabelingJobsForWorkteamRequest&,
                            const Model::ListLabelingJobsForWorkteamOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListLabelingJobsForWorkteamResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListLeaderboardsRequest&, const Model::ListLeaderboardsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListLeaderboardsResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListLineageGroupsRequest&, const Model::ListLineageGroupsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListLineageGroupsResponseReceivedHandler;
@@ -2665,6 +2922,12 @@ typedef std::function<void(const SageMakerClient*, const Model::ListModelExplain
 typedef std::function<void(const SageMakerClient*, const Model::ListModelMetadataRequest&, const Model::ListModelMetadataOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListModelMetadataResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListModelMonitorConfigsRequest&,
+                           const Model::ListModelMonitorConfigsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListModelMonitorConfigsResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::ListModelMonitorExecutionsRequest&,
+                           const Model::ListModelMonitorExecutionsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListModelMonitorExecutionsResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::ListModelPackageGroupsRequest&, const Model::ListModelPackageGroupsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListModelPackageGroupsResponseReceivedHandler;
@@ -2778,6 +3041,12 @@ typedef std::function<void(const SageMakerClient*, const Model::ListWorkforcesRe
 typedef std::function<void(const SageMakerClient*, const Model::ListWorkteamsRequest&, const Model::ListWorkteamsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListWorkteamsResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::MoveClusterNodesRequest&, const Model::MoveClusterNodesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    MoveClusterNodesResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::PutEndpointPolicyRequest&, const Model::PutEndpointPolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutEndpointPolicyResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::PutModelPackageGroupPolicyRequest&,
                            const Model::PutModelPackageGroupPolicyOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutModelPackageGroupPolicyResponseReceivedHandler;
@@ -2787,6 +3056,9 @@ typedef std::function<void(const SageMakerClient*, const Model::QueryLineageRequ
 typedef std::function<void(const SageMakerClient*, const Model::RegisterDevicesRequest&, const Model::RegisterDevicesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RegisterDevicesResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::RemoveInferenceGatewayRequest&, const Model::RemoveInferenceGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    RemoveInferenceGatewayResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::RenderUiTemplateRequest&, const Model::RenderUiTemplateOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RenderUiTemplateResponseReceivedHandler;
@@ -2948,6 +3220,10 @@ typedef std::function<void(const SageMakerClient*, const Model::UpdateFeatureGro
 typedef std::function<void(const SageMakerClient*, const Model::UpdateFeatureMetadataRequest&, const Model::UpdateFeatureMetadataOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateFeatureMetadataResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::UpdateGlobalInferenceGatewayRequest&,
+                           const Model::UpdateGlobalInferenceGatewayOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateGlobalInferenceGatewayResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::UpdateHubRequest&, const Model::UpdateHubOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateHubResponseReceivedHandler;
@@ -2973,6 +3249,9 @@ typedef std::function<void(const SageMakerClient*, const Model::UpdateInferenceC
 typedef std::function<void(const SageMakerClient*, const Model::UpdateInferenceExperimentRequest&,
                            const Model::UpdateInferenceExperimentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateInferenceExperimentResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::UpdateInferenceRouterRequest&, const Model::UpdateInferenceRouterOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateInferenceRouterResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::UpdateMlflowAppRequest&, const Model::UpdateMlflowAppOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateMlflowAppResponseReceivedHandler;
@@ -2982,6 +3261,9 @@ typedef std::function<void(const SageMakerClient*, const Model::UpdateMlflowTrac
 typedef std::function<void(const SageMakerClient*, const Model::UpdateModelCardRequest&, const Model::UpdateModelCardOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateModelCardResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::UpdateModelMonitorConfigRequest&,
+                           const Model::UpdateModelMonitorConfigOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateModelMonitorConfigResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::UpdateModelPackageRequest&, const Model::UpdateModelPackageOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateModelPackageResponseReceivedHandler;

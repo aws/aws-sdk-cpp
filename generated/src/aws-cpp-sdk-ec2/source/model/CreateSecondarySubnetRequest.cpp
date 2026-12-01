@@ -45,6 +45,10 @@ Aws::String CreateSecondarySubnetRequest::SerializePayload() const {
     }
   }
 
+  if (m_ipv6CidrBlockHasBeenSet) {
+    ss << "Ipv6CidrBlock=" << StringUtils::URLEncode(m_ipv6CidrBlock.c_str()) << "&";
+  }
+
   ss << "Version=2016-11-15";
   return ss.str();
 }

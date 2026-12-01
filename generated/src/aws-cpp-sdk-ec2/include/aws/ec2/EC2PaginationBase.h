@@ -87,6 +87,8 @@
 #include <aws/ec2/model/DescribeNetworkInsightsPathsPaginationTraits.h>
 #include <aws/ec2/model/DescribeNetworkInterfacePermissionsPaginationTraits.h>
 #include <aws/ec2/model/DescribeNetworkInterfacesPaginationTraits.h>
+#include <aws/ec2/model/DescribeNetworkingFlexCostAllocationPoliciesPaginationTraits.h>
+#include <aws/ec2/model/DescribeNetworkingFlexCostAllocationPolicyAssociationsPaginationTraits.h>
 #include <aws/ec2/model/DescribePrefixListsPaginationTraits.h>
 #include <aws/ec2/model/DescribePrincipalIdFormatPaginationTraits.h>
 #include <aws/ec2/model/DescribePublicIpv4PoolsPaginationTraits.h>
@@ -100,6 +102,9 @@
 #include <aws/ec2/model/DescribeScheduledInstanceAvailabilityPaginationTraits.h>
 #include <aws/ec2/model/DescribeScheduledInstancesPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecondaryInterfacesPaginationTraits.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclAssociationsPaginationTraits.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclEntriesPaginationTraits.h>
+#include <aws/ec2/model/DescribeSecondaryNetworkAclsPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecondaryNetworksPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecondarySubnetsPaginationTraits.h>
 #include <aws/ec2/model/DescribeSecurityGroupRulesPaginationTraits.h>
@@ -133,6 +138,14 @@
 #include <aws/ec2/model/DescribeVerifiedAccessInstanceLoggingConfigurationsPaginationTraits.h>
 #include <aws/ec2/model/DescribeVerifiedAccessInstancesPaginationTraits.h>
 #include <aws/ec2/model/DescribeVerifiedAccessTrustProvidersPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRouteTablesPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewayRoutesPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkGatewaysPaginationTraits.h>
+#include <aws/ec2/model/DescribeVirtualEdgeNetworkRouteServerPeersPaginationTraits.h>
 #include <aws/ec2/model/DescribeVolumeStatusPaginationTraits.h>
 #include <aws/ec2/model/DescribeVolumesModificationsPaginationTraits.h>
 #include <aws/ec2/model/DescribeVolumesPaginationTraits.h>
@@ -1077,6 +1090,32 @@ class EC2PaginationBase {
   }
 
   /**
+   * Create a paginator for DescribeNetworkingFlexCostAllocationPolicies operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeNetworkingFlexCostAllocationPoliciesRequest,
+                                    Pagination::DescribeNetworkingFlexCostAllocationPoliciesPaginationTraits<DerivedClient>>
+  DescribeNetworkingFlexCostAllocationPoliciesPaginator(const Model::DescribeNetworkingFlexCostAllocationPoliciesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeNetworkingFlexCostAllocationPoliciesRequest,
+                                             Pagination::DescribeNetworkingFlexCostAllocationPoliciesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeNetworkingFlexCostAllocationPolicyAssociations operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest,
+                                    Pagination::DescribeNetworkingFlexCostAllocationPolicyAssociationsPaginationTraits<DerivedClient>>
+  DescribeNetworkingFlexCostAllocationPolicyAssociationsPaginator(
+      const Model::DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<
+        DerivedClient, Model::DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest,
+        Pagination::DescribeNetworkingFlexCostAllocationPolicyAssociationsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
    * Create a paginator for DescribeNetworkInsightsAccessScopeAnalyses operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeNetworkInsightsAccessScopeAnalysesRequest,
@@ -1301,6 +1340,42 @@ class EC2PaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeSecondaryInterfacesRequest,
                                              Pagination::DescribeSecondaryInterfacesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeSecondaryNetworkAclAssociations operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeSecondaryNetworkAclAssociationsRequest,
+                                    Pagination::DescribeSecondaryNetworkAclAssociationsPaginationTraits<DerivedClient>>
+  DescribeSecondaryNetworkAclAssociationsPaginator(const Model::DescribeSecondaryNetworkAclAssociationsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeSecondaryNetworkAclAssociationsRequest,
+                                             Pagination::DescribeSecondaryNetworkAclAssociationsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeSecondaryNetworkAclEntries operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeSecondaryNetworkAclEntriesRequest,
+                                    Pagination::DescribeSecondaryNetworkAclEntriesPaginationTraits<DerivedClient>>
+  DescribeSecondaryNetworkAclEntriesPaginator(const Model::DescribeSecondaryNetworkAclEntriesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeSecondaryNetworkAclEntriesRequest,
+                                             Pagination::DescribeSecondaryNetworkAclEntriesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeSecondaryNetworkAcls operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeSecondaryNetworkAclsRequest,
+                                    Pagination::DescribeSecondaryNetworkAclsPaginationTraits<DerivedClient>>
+  DescribeSecondaryNetworkAclsPaginator(const Model::DescribeSecondaryNetworkAclsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeSecondaryNetworkAclsRequest,
+                                             Pagination::DescribeSecondaryNetworkAclsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 
@@ -1698,6 +1773,106 @@ class EC2PaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVerifiedAccessTrustProvidersRequest,
                                              Pagination::DescribeVerifiedAccessTrustProvidersPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator(
+      const Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<
+        DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest,
+        Pagination::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkGatewayRoutes operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkGatewayRoutesPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkGatewayRoutesPaginator(const Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRoutesRequest,
+                                             Pagination::DescribeVirtualEdgeNetworkGatewayRoutesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator(
+      const Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<
+        DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest,
+        Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkGatewayRouteTableFib operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginator(const Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest,
+                                             Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkGatewayRouteTableRib operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginator(const Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest,
+                                             Pagination::DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkGatewayRouteTables operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkGatewayRouteTablesPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkGatewayRouteTablesPaginator(const Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest,
+                                             Pagination::DescribeVirtualEdgeNetworkGatewayRouteTablesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkGateways operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewaysRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkGatewaysPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkGatewaysPaginator(const Model::DescribeVirtualEdgeNetworkGatewaysRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkGatewaysRequest,
+                                             Pagination::DescribeVirtualEdgeNetworkGatewaysPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeVirtualEdgeNetworkRouteServerPeers operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest,
+                                    Pagination::DescribeVirtualEdgeNetworkRouteServerPeersPaginationTraits<DerivedClient>>
+  DescribeVirtualEdgeNetworkRouteServerPeersPaginator(const Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeVirtualEdgeNetworkRouteServerPeersRequest,
+                                             Pagination::DescribeVirtualEdgeNetworkRouteServerPeersPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

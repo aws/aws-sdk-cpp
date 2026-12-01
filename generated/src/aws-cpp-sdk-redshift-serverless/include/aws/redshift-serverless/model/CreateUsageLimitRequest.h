@@ -35,59 +35,6 @@ class CreateUsageLimitRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The limit amount. If time-based, this amount is in Redshift Processing Units
-   * (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data
-   * transferred between Regions in cross-account sharing. The value must be a
-   * positive number.</p>
-   */
-  inline long long GetAmount() const { return m_amount; }
-  inline bool AmountHasBeenSet() const { return m_amountHasBeenSet; }
-  inline void SetAmount(long long value) {
-    m_amountHasBeenSet = true;
-    m_amount = value;
-  }
-  inline CreateUsageLimitRequest& WithAmount(long long value) {
-    SetAmount(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The action that Amazon Redshift Serverless takes when the limit is reached.
-   * The default is log.</p>
-   */
-  inline UsageLimitBreachAction GetBreachAction() const { return m_breachAction; }
-  inline bool BreachActionHasBeenSet() const { return m_breachActionHasBeenSet; }
-  inline void SetBreachAction(UsageLimitBreachAction value) {
-    m_breachActionHasBeenSet = true;
-    m_breachAction = value;
-  }
-  inline CreateUsageLimitRequest& WithBreachAction(UsageLimitBreachAction value) {
-    SetBreachAction(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The time period that the amount applies to. A weekly period begins on Sunday.
-   * The default is monthly.</p>
-   */
-  inline UsageLimitPeriod GetPeriod() const { return m_period; }
-  inline bool PeriodHasBeenSet() const { return m_periodHasBeenSet; }
-  inline void SetPeriod(UsageLimitPeriod value) {
-    m_periodHasBeenSet = true;
-    m_period = value;
-  }
-  inline CreateUsageLimitRequest& WithPeriod(UsageLimitPeriod value) {
-    SetPeriod(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to
    * create the usage limit for.</p>
    */
@@ -120,21 +67,74 @@ class CreateUsageLimitRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The limit amount. If time-based, this amount is in Redshift Processing Units
+   * (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data
+   * transferred between Regions in cross-account sharing. The value must be a
+   * positive number.</p>
+   */
+  inline long long GetAmount() const { return m_amount; }
+  inline bool AmountHasBeenSet() const { return m_amountHasBeenSet; }
+  inline void SetAmount(long long value) {
+    m_amountHasBeenSet = true;
+    m_amount = value;
+  }
+  inline CreateUsageLimitRequest& WithAmount(long long value) {
+    SetAmount(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The time period that the amount applies to. A weekly period begins on Sunday.
+   * The default is monthly.</p>
+   */
+  inline UsageLimitPeriod GetPeriod() const { return m_period; }
+  inline bool PeriodHasBeenSet() const { return m_periodHasBeenSet; }
+  inline void SetPeriod(UsageLimitPeriod value) {
+    m_periodHasBeenSet = true;
+    m_period = value;
+  }
+  inline CreateUsageLimitRequest& WithPeriod(UsageLimitPeriod value) {
+    SetPeriod(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The action that Amazon Redshift Serverless takes when the limit is reached.
+   * The default is log.</p>
+   */
+  inline UsageLimitBreachAction GetBreachAction() const { return m_breachAction; }
+  inline bool BreachActionHasBeenSet() const { return m_breachActionHasBeenSet; }
+  inline void SetBreachAction(UsageLimitBreachAction value) {
+    m_breachActionHasBeenSet = true;
+    m_breachAction = value;
+  }
+  inline CreateUsageLimitRequest& WithBreachAction(UsageLimitBreachAction value) {
+    SetBreachAction(value);
+    return *this;
+  }
+  ///@}
  private:
-  long long m_amount{0};
-
-  UsageLimitBreachAction m_breachAction{UsageLimitBreachAction::NOT_SET};
-
-  UsageLimitPeriod m_period{UsageLimitPeriod::NOT_SET};
-
   Aws::String m_resourceArn;
 
   UsageLimitUsageType m_usageType{UsageLimitUsageType::NOT_SET};
-  bool m_amountHasBeenSet = false;
-  bool m_breachActionHasBeenSet = false;
-  bool m_periodHasBeenSet = false;
+
+  long long m_amount{0};
+
+  UsageLimitPeriod m_period{UsageLimitPeriod::NOT_SET};
+
+  UsageLimitBreachAction m_breachAction{UsageLimitBreachAction::NOT_SET};
   bool m_resourceArnHasBeenSet = false;
   bool m_usageTypeHasBeenSet = false;
+  bool m_amountHasBeenSet = false;
+  bool m_periodHasBeenSet = false;
+  bool m_breachActionHasBeenSet = false;
 };
 
 }  // namespace Model

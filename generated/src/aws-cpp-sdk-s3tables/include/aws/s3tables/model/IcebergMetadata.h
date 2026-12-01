@@ -60,11 +60,11 @@ class IcebergMetadata {
 
   ///@{
   /**
-   * <p>The schema for an Iceberg table using the V2 format. Use this property to
-   * define table schemas that include nested or complex data types such as
-   * <code>struct</code>, <code>list</code>, or <code>map</code>, in addition to
-   * primitive types. For schemas with only primitive types, you can use either
-   * <code>schema</code> or <code>schemaV2</code>.</p>
+   * <p>The schema for an Iceberg table. Use this property to define table schemas
+   * that include nested or complex data types such as <code>struct</code>,
+   * <code>list</code>, or <code>map</code>, in addition to primitive types. For
+   * schemas with only primitive types, you can use either <code>schema</code> or
+   * <code>schemaV2</code>.</p>
    */
   inline const IcebergSchemaV2& GetSchemaV2() const { return m_schemaV2; }
   inline bool SchemaV2HasBeenSet() const { return m_schemaV2HasBeenSet; }

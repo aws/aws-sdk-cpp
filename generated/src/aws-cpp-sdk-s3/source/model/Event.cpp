@@ -47,6 +47,10 @@ static const int s3_ObjectAnnotation_HASH = HashingUtils::HashString("s3:ObjectA
 static const int s3_ObjectAnnotation_Put_HASH = HashingUtils::HashString("s3:ObjectAnnotation:Put");
 static const int s3_ObjectAnnotation_Delete_HASH = HashingUtils::HashString("s3:ObjectAnnotation:Delete");
 static const int s3_ObjectRetention_Put_HASH = HashingUtils::HashString("s3:ObjectRetention:Put");
+static const int s3_MultipartUpload_HASH = HashingUtils::HashString("s3:MultipartUpload:*");
+static const int s3_MultipartUpload_PartUploaded_HASH = HashingUtils::HashString("s3:MultipartUpload:PartUploaded");
+static const int s3_MultipartUpload_PartCopied_HASH = HashingUtils::HashString("s3:MultipartUpload:PartCopied");
+static const int s3_MultipartUpload_Aborted_HASH = HashingUtils::HashString("s3:MultipartUpload:Aborted");
 
 Event GetEventForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -112,6 +116,14 @@ Event GetEventForName(const Aws::String& name) {
     return Event::s3_ObjectAnnotation_Delete;
   } else if (hashCode == s3_ObjectRetention_Put_HASH) {
     return Event::s3_ObjectRetention_Put;
+  } else if (hashCode == s3_MultipartUpload_HASH) {
+    return Event::s3_MultipartUpload;
+  } else if (hashCode == s3_MultipartUpload_PartUploaded_HASH) {
+    return Event::s3_MultipartUpload_PartUploaded;
+  } else if (hashCode == s3_MultipartUpload_PartCopied_HASH) {
+    return Event::s3_MultipartUpload_PartCopied;
+  } else if (hashCode == s3_MultipartUpload_Aborted_HASH) {
+    return Event::s3_MultipartUpload_Aborted;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -188,6 +200,14 @@ Aws::String GetNameForEvent(Event enumValue) {
       return "s3:ObjectAnnotation:Delete";
     case Event::s3_ObjectRetention_Put:
       return "s3:ObjectRetention:Put";
+    case Event::s3_MultipartUpload:
+      return "s3:MultipartUpload:*";
+    case Event::s3_MultipartUpload_PartUploaded:
+      return "s3:MultipartUpload:PartUploaded";
+    case Event::s3_MultipartUpload_PartCopied:
+      return "s3:MultipartUpload:PartCopied";
+    case Event::s3_MultipartUpload_Aborted:
+      return "s3:MultipartUpload:Aborted";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

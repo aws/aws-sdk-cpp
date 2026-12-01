@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/cloudformation/CloudFormationRequest.h>
 #include <aws/cloudformation/CloudFormation_EXPORTS.h>
+#include <aws/cloudformation/model/HookCategory.h>
 #include <aws/cloudformation/model/HookStatus.h>
 #include <aws/cloudformation/model/ListHookResultsTargetType.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -136,6 +137,27 @@ class ListHookResultsRequest : public CloudFormationRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Filters results by Hook category. Can be used alone or with a
+   * <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or
+   * <code>Status</code>. Valid values are:</p> <dl> <dt> MANAGED </dt> <dd>
+   * <p>Results from Hooks managed by Amazon Web Services.</p> </dd> <dt> CUSTOM
+   * </dt> <dd> <p>Results from all other Hooks, including Amazon Web Services
+   * published Hooks that you activate.</p> </dd> </dl>
+   */
+  inline HookCategory GetHookCategory() const { return m_hookCategory; }
+  inline bool HookCategoryHasBeenSet() const { return m_hookCategoryHasBeenSet; }
+  inline void SetHookCategory(HookCategory value) {
+    m_hookCategoryHasBeenSet = true;
+    m_hookCategory = value;
+  }
+  inline ListHookResultsRequest& WithHookCategory(HookCategory value) {
+    SetHookCategory(value);
+    return *this;
+  }
+  ///@}
  private:
   ListHookResultsTargetType m_targetType{ListHookResultsTargetType::NOT_SET};
 
@@ -146,11 +168,14 @@ class ListHookResultsRequest : public CloudFormationRequest {
   HookStatus m_status{HookStatus::NOT_SET};
 
   Aws::String m_nextToken;
+
+  HookCategory m_hookCategory{HookCategory::NOT_SET};
   bool m_targetTypeHasBeenSet = false;
   bool m_targetIdHasBeenSet = false;
   bool m_typeArnHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_hookCategoryHasBeenSet = false;
 };
 
 }  // namespace Model

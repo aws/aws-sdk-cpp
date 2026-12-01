@@ -75,11 +75,13 @@ class SyncTableMigrationRequest : public S3TablesRequest {
   ///@{
   /**
    * <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so
-   * that you can review the compatibility reports before it migrates any data. If
-   * <code>true</code>, the migration continues when you call
-   * <code>UpdateTableMigration</code> with <code>requestedState</code> set to
-   * <code>queued</code>. If you don't continue or cancel the migration within 30
-   * days, the migration fails. The default is <code>false</code>.</p>
+   * that you can review the compatibility reports before it migrates any data. Valid
+   * values:</p> <ul> <li> <p> <code>true</code> - The sync waits in
+   * <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with
+   * <code>requestedState</code> set to <code>queued</code>. If you don't continue or
+   * cancel the sync within 30 days, the sync fails with
+   * <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The sync
+   * continues without waiting for review. This is the default.</p> </li> </ul>
    */
   inline bool GetReviewMigrationPlan() const { return m_reviewMigrationPlan; }
   inline bool ReviewMigrationPlanHasBeenSet() const { return m_reviewMigrationPlanHasBeenSet; }

@@ -41,6 +41,11 @@ static const int EKS_RESTORE_OBJECT_SKIPPED_HASH = HashingUtils::HashString("EKS
 static const int EKS_BACKUP_OBJECT_FAILED_HASH = HashingUtils::HashString("EKS_BACKUP_OBJECT_FAILED");
 static const int EKS_RESTORE_MODIFICATION_SUCCESS_HASH = HashingUtils::HashString("EKS_RESTORE_MODIFICATION_SUCCESS");
 static const int EKS_RESTORE_MODIFICATION_FAILED_HASH = HashingUtils::HashString("EKS_RESTORE_MODIFICATION_FAILED");
+static const int LOG_BACKUP_PENDING_HASH = HashingUtils::HashString("LOG_BACKUP_PENDING");
+static const int LOG_BACKUP_CAPTURING_HASH = HashingUtils::HashString("LOG_BACKUP_CAPTURING");
+static const int LOG_BACKUP_NOT_CAPTURING_HASH = HashingUtils::HashString("LOG_BACKUP_NOT_CAPTURING");
+static const int LOG_BACKUP_UNKNOWN_HASH = HashingUtils::HashString("LOG_BACKUP_UNKNOWN");
+static const int LOG_BACKUP_RANGE_BREAK_HASH = HashingUtils::HashString("LOG_BACKUP_RANGE_BREAK");
 static const int ACCESS_POINT_AVAILABLE_HASH = HashingUtils::HashString("ACCESS_POINT_AVAILABLE");
 static const int ACCESS_POINT_CREATION_FAILED_HASH = HashingUtils::HashString("ACCESS_POINT_CREATION_FAILED");
 static const int ACCESS_POINT_DELETED_HASH = HashingUtils::HashString("ACCESS_POINT_DELETED");
@@ -102,6 +107,16 @@ BackupVaultEvent GetBackupVaultEventForName(const Aws::String& name) {
     return BackupVaultEvent::EKS_RESTORE_MODIFICATION_SUCCESS;
   } else if (hashCode == EKS_RESTORE_MODIFICATION_FAILED_HASH) {
     return BackupVaultEvent::EKS_RESTORE_MODIFICATION_FAILED;
+  } else if (hashCode == LOG_BACKUP_PENDING_HASH) {
+    return BackupVaultEvent::LOG_BACKUP_PENDING;
+  } else if (hashCode == LOG_BACKUP_CAPTURING_HASH) {
+    return BackupVaultEvent::LOG_BACKUP_CAPTURING;
+  } else if (hashCode == LOG_BACKUP_NOT_CAPTURING_HASH) {
+    return BackupVaultEvent::LOG_BACKUP_NOT_CAPTURING;
+  } else if (hashCode == LOG_BACKUP_UNKNOWN_HASH) {
+    return BackupVaultEvent::LOG_BACKUP_UNKNOWN;
+  } else if (hashCode == LOG_BACKUP_RANGE_BREAK_HASH) {
+    return BackupVaultEvent::LOG_BACKUP_RANGE_BREAK;
   } else if (hashCode == ACCESS_POINT_AVAILABLE_HASH) {
     return BackupVaultEvent::ACCESS_POINT_AVAILABLE;
   } else if (hashCode == ACCESS_POINT_CREATION_FAILED_HASH) {
@@ -180,6 +195,16 @@ Aws::String GetNameForBackupVaultEvent(BackupVaultEvent enumValue) {
       return "EKS_RESTORE_MODIFICATION_SUCCESS";
     case BackupVaultEvent::EKS_RESTORE_MODIFICATION_FAILED:
       return "EKS_RESTORE_MODIFICATION_FAILED";
+    case BackupVaultEvent::LOG_BACKUP_PENDING:
+      return "LOG_BACKUP_PENDING";
+    case BackupVaultEvent::LOG_BACKUP_CAPTURING:
+      return "LOG_BACKUP_CAPTURING";
+    case BackupVaultEvent::LOG_BACKUP_NOT_CAPTURING:
+      return "LOG_BACKUP_NOT_CAPTURING";
+    case BackupVaultEvent::LOG_BACKUP_UNKNOWN:
+      return "LOG_BACKUP_UNKNOWN";
+    case BackupVaultEvent::LOG_BACKUP_RANGE_BREAK:
+      return "LOG_BACKUP_RANGE_BREAK";
     case BackupVaultEvent::ACCESS_POINT_AVAILABLE:
       return "ACCESS_POINT_AVAILABLE";
     case BackupVaultEvent::ACCESS_POINT_CREATION_FAILED:

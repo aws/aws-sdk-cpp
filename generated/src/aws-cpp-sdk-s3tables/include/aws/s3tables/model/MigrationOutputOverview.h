@@ -35,7 +35,8 @@ class MigrationOutputOverview {
 
   ///@{
   /**
-   * <p>The general purpose bucket that the migration writes every report to.</p>
+   * <p>The Amazon Resource Name (ARN) of the general purpose bucket that the
+   * migration writes every report to.</p>
    */
   inline const Aws::String& GetBucket() const { return m_bucket; }
   inline bool BucketHasBeenSet() const { return m_bucketHasBeenSet; }

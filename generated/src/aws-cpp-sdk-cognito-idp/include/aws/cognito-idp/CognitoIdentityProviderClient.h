@@ -1578,6 +1578,49 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
+   * <p>Cancels a point-in-time recovery of a user pool before Amazon Cognito applies
+   * any changes. You can cancel a recovery when its status is
+   * <code>PREVIEW_GENERATING</code> or <code>PREVIEW_GENERATED</code>. When you
+   * cancel a recovery, Amazon Cognito discards the recovery preview, resumes write
+   * operations in the user pool, and sets the status of the recovery to
+   * <code>PREVIEW_CANCELLED</code>. Your user pool data doesn't change.</p> <p>You
+   * can't cancel a recovery after you start it with a request.</p>  <p>Amazon
+   * Cognito evaluates Identity and Access Management (IAM) policies in requests for
+   * this API operation. For this operation, you must use IAM credentials to
+   * authorize requests, and you must grant yourself the corresponding IAM permission
+   * in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/CancelPointInTimeRecovery">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CancelPointInTimeRecoveryOutcome CancelPointInTimeRecovery(const Model::CancelPointInTimeRecoveryRequest& request) const;
+
+  /**
+   * A Callable wrapper for CancelPointInTimeRecovery that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CancelPointInTimeRecoveryRequestT = Model::CancelPointInTimeRecoveryRequest>
+  Model::CancelPointInTimeRecoveryOutcomeCallable CancelPointInTimeRecoveryCallable(
+      const CancelPointInTimeRecoveryRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::CancelPointInTimeRecovery, request);
+  }
+
+  /**
+   * An Async wrapper for CancelPointInTimeRecovery that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CancelPointInTimeRecoveryRequestT = Model::CancelPointInTimeRecoveryRequest>
+  void CancelPointInTimeRecoveryAsync(const CancelPointInTimeRecoveryRequestT& request,
+                                      const CancelPointInTimeRecoveryResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::CancelPointInTimeRecovery, request, handler, context);
+  }
+
+  /**
    * <p>Changes the password for the currently signed-in user.</p> <p>Authorize this
    * action with a signed-in user's access token. It must include the scope
    * <code>aws.cognito.signin.user.admin</code>.</p>  <p>Amazon Cognito doesn't
@@ -1755,6 +1798,45 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   void ConfirmSignUpAsync(const ConfirmSignUpRequestT& request, const ConfirmSignUpResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::ConfirmSignUp, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD
+   * policy lets OAuth clients identify themselves to your user pool with an HTTPS
+   * URL as their client ID. Amazon Cognito retrieves the client metadata document
+   * from that URL and accepts the client only when the URL matches one of the URL
+   * patterns in the policy.</p>  <p>Amazon Cognito evaluates Identity and
+   * Access Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/CreateCIMDPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateCIMDPolicyOutcome CreateCIMDPolicy(const Model::CreateCIMDPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateCIMDPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateCIMDPolicyRequestT = Model::CreateCIMDPolicyRequest>
+  Model::CreateCIMDPolicyOutcomeCallable CreateCIMDPolicyCallable(const CreateCIMDPolicyRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::CreateCIMDPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for CreateCIMDPolicy that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateCIMDPolicyRequestT = Model::CreateCIMDPolicyRequest>
+  void CreateCIMDPolicyAsync(const CreateCIMDPolicyRequestT& request, const CreateCIMDPolicyResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::CreateCIMDPolicy, request, handler, context);
   }
 
   /**
@@ -2187,6 +2269,41 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   void CreateUserPoolReplicaAsync(const CreateUserPoolReplicaRequestT& request, const CreateUserPoolReplicaResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::CreateUserPoolReplica, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a Client ID Metadata Document (CIMD) policy.</p>  <p>Amazon
+   * Cognito evaluates Identity and Access Management (IAM) policies in requests for
+   * this API operation. For this operation, you must use IAM credentials to
+   * authorize requests, and you must grant yourself the corresponding IAM permission
+   * in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DeleteCIMDPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteCIMDPolicyOutcome DeleteCIMDPolicy(const Model::DeleteCIMDPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteCIMDPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteCIMDPolicyRequestT = Model::DeleteCIMDPolicyRequest>
+  Model::DeleteCIMDPolicyOutcomeCallable DeleteCIMDPolicyCallable(const DeleteCIMDPolicyRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::DeleteCIMDPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteCIMDPolicy that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteCIMDPolicyRequestT = Model::DeleteCIMDPolicyRequest>
+  void DeleteCIMDPolicyAsync(const DeleteCIMDPolicyRequestT& request, const DeleteCIMDPolicyResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::DeleteCIMDPolicy, request, handler, context);
   }
 
   /**
@@ -2653,6 +2770,42 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
+   * <p>Returns the configuration of a Client ID Metadata Document (CIMD) policy.</p>
+   *  <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies
+   * in requests for this API operation. For this operation, you must use IAM
+   * credentials to authorize requests, and you must grant yourself the corresponding
+   * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
+   * <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DescribeCIMDPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeCIMDPolicyOutcome DescribeCIMDPolicy(const Model::DescribeCIMDPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeCIMDPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeCIMDPolicyRequestT = Model::DescribeCIMDPolicyRequest>
+  Model::DescribeCIMDPolicyOutcomeCallable DescribeCIMDPolicyCallable(const DescribeCIMDPolicyRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::DescribeCIMDPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeCIMDPolicy that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DescribeCIMDPolicyRequestT = Model::DescribeCIMDPolicyRequest>
+  void DescribeCIMDPolicyAsync(const DescribeCIMDPolicyRequestT& request, const DescribeCIMDPolicyResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::DescribeCIMDPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Given a user pool ID and identity provider (IdP) name, returns details about
    * the IdP.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DescribeIdentityProvider">AWS
@@ -2738,6 +2891,49 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
                                                  const DescribeManagedLoginBrandingByClientResponseReceivedHandler& handler,
                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::DescribeManagedLoginBrandingByClient, request, handler, context);
+  }
+
+  /**
+   * <p>Returns details about a point-in-time recovery of a user pool, including its
+   * status and the point in time that it restores the user pool to. After Amazon
+   * Cognito generates the recovery preview, the response also includes the number of
+   * entities that the recovery creates, updates, and deletes. Review the preview
+   * before you apply the recovery with a request or discard it with a request.</p>
+   *  <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies
+   * in requests for this API operation. For this operation, you must use IAM
+   * credentials to authorize requests, and you must grant yourself the corresponding
+   * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
+   * <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DescribePointInTimeRecovery">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribePointInTimeRecoveryOutcome DescribePointInTimeRecovery(
+      const Model::DescribePointInTimeRecoveryRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribePointInTimeRecovery that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribePointInTimeRecoveryRequestT = Model::DescribePointInTimeRecoveryRequest>
+  Model::DescribePointInTimeRecoveryOutcomeCallable DescribePointInTimeRecoveryCallable(
+      const DescribePointInTimeRecoveryRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::DescribePointInTimeRecovery, request);
+  }
+
+  /**
+   * An Async wrapper for DescribePointInTimeRecovery that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribePointInTimeRecoveryRequestT = Model::DescribePointInTimeRecoveryRequest>
+  void DescribePointInTimeRecoveryAsync(const DescribePointInTimeRecoveryRequestT& request,
+                                        const DescribePointInTimeRecoveryResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::DescribePointInTimeRecovery, request, handler, context);
   }
 
   /**
@@ -3205,6 +3401,49 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   void GetClientTokenAsync(const GetClientTokenRequestT& request, const GetClientTokenResponseReceivedHandler& handler,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::GetClientToken, request, handler, context);
+  }
+
+  /**
+   * <p>Exchanges an existing token for a new token that is scoped and audience-bound
+   * for a specific downstream service, following the OAuth 2.0 Token Exchange grant
+   * type. For more information about the OAuth 2.0 Token Exchange grant type, see <a
+   * href="https://tools.ietf.org/html/rfc8693">RFC 8693 - OAuth 2.0 Token
+   * Exchange</a> on the IETF website. Present a <code>SubjectToken</code>, the
+   * credential that you already hold, to receive a new token appropriate for calling
+   * a specific resource server or audience.</p> <p>If you also present an
+   * <code>ActorToken</code> that identifies an intermediary service, the issued
+   * token carries an <code>act</code> claim that identifies the intermediary, and
+   * downstream services can distinguish a user acting directly from an intermediary
+   * acting on the user's behalf. If you don't present an <code>ActorToken</code>,
+   * the issued token appears as if the user acted directly.</p> <p>To use this
+   * operation, you must have IAM credentials, or you must present the requesting app
+   * client's <code>ClientId</code> and, if the client has a secret,
+   * <code>ClientSecret</code>, in the request.</p> <p>The requesting app client must
+   * have <code>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</code> or
+   * <code>ALLOW_TOKEN_EXCHANGE_DELEGATION</code> in its
+   * <code>ExplicitAuthFlows</code> (depending on whether you include an
+   * <code>ActorToken</code>), or the request fails.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/GetDerivedToken">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetDerivedTokenOutcome GetDerivedToken(const Model::GetDerivedTokenRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetDerivedToken that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetDerivedTokenRequestT = Model::GetDerivedTokenRequest>
+  Model::GetDerivedTokenOutcomeCallable GetDerivedTokenCallable(const GetDerivedTokenRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::GetDerivedToken, request);
+  }
+
+  /**
+   * An Async wrapper for GetDerivedToken that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetDerivedTokenRequestT = Model::GetDerivedTokenRequest>
+  void GetDerivedTokenAsync(const GetDerivedTokenRequestT& request, const GetDerivedTokenResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::GetDerivedToken, request, handler, context);
   }
 
   /**
@@ -3846,6 +4085,184 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
+   * <p>Initiates a point-in-time recovery of a user pool to a time in the past that
+   * you specify. This operation is the first step of a recovery and doesn't change
+   * your user pool data. Amazon Cognito pauses write operations in the user pool and
+   * generates a recovery preview, which might not be available immediately. The
+   * preview shows the number of entities that the recovery creates, updates, and
+   * deletes. To check the status of the recovery and review the preview, make a
+   * request. When the status is <code>PREVIEW_GENERATED</code>, apply the recovery
+   * with a request or discard it with a request. The time that it takes to generate
+   * the recovery preview doesn't depend on the size of your user pool.</p>
+   *  <p>Point-in-time recovery is a disaster recovery feature. Use it to
+   * recover from accidental or unauthorized changes that affect your user data, for
+   * example the deletion or corruption of many users. Don't use point-in-time
+   * recovery to remove users that were created recently or to revert changes to
+   * individual users. To delete or update individual users, use operations like and
+   * .</p>  <p>While a recovery is in progress, Amazon Cognito blocks
+   * operations that write to the user pool, for example user sign-up, user creation,
+   * and attribute updates. Sign-in and read operations continue to work, with the
+   * following exceptions:</p> <ul> <li> <p>Users who must set a new password, set up
+   * MFA, or respond to a TOTP MFA challenge can't complete sign-in. Sign-in with the
+   * <code>NEW_PASSWORD_REQUIRED</code>, <code>MFA_SETUP</code>, and
+   * <code>SOFTWARE_TOKEN_MFA</code> challenges fails until the recovery ends.</p>
+   * </li> <li> <p>Federated users can sign in only if they have previously signed in
+   * to the user pool and their attributes from the external identity provider
+   * haven't changed.</p> </li> <li> <p>You can't create or start user import jobs.
+   * Start your import jobs after the recovery ends.</p> </li> </ul> <p>If you don't
+   * start or cancel the recovery within 24 hours after you initiate it, the recovery
+   * preview expires. Amazon Cognito then resumes write operations and doesn't change
+   * your user pool data. The 24-hour period includes the time that Amazon Cognito
+   * takes to generate the recovery preview.</p> <p>A point-in-time recovery restores
+   * user data, including user profiles and attributes, group memberships, passwords,
+   * MFA settings, and passkeys. It doesn't restore user pool configuration, for
+   * example app clients, the attribute schema, encryption settings, or multi-Region
+   * replication settings. Users who changed their password after the recovery point
+   * keep their current password.</p> <p>The following requirements and limits apply
+   * to point-in-time recovery:</p> <ul> <li> <p>Your user pool must be on the
+   * Essentials or Plus <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html">feature
+   * plan</a>. With the Essentials feature plan, you can recover your user pool to a
+   * point in time up to 1 day in the past. With the Plus feature plan, you can
+   * recover up to 14 days in the past. Your user pool must have been on the required
+   * feature plan at the recovery point. For example, to recover to a point in time
+   * 14 days ago, your user pool must have been on the Plus feature plan for the past
+   * 14 days.</p> </li> <li> <p>The recovery point must be at least 15 minutes in the
+   * past and can't be earlier than the creation time of the user pool.</p> </li>
+   * <li> <p>A user pool can have only one active recovery at a time.</p> </li> <li>
+   * <p>An Amazon Web Services account can have up to five active recoveries at a
+   * time across all of its user pools. An organization in Amazon Web Services
+   * Organizations can have up to ten active recoveries at a time across all of its
+   * accounts.</p> </li> <li> <p>You can complete one recovery of a user pool in a
+   * 24-hour period.</p> </li> <li> <p>You can create up to three recovery previews
+   * of a user pool, ten recovery previews in an Amazon Web Services account, and 15
+   * recovery previews in an organization in Amazon Web Services Organizations in a
+   * 24-hour period. You can create up to ten recovery previews of a user pool in a
+   * 30-day period.</p> </li> <li> <p>You can't initiate a recovery while a user
+   * import job is in progress in your user pool. Wait for the import job to
+   * complete, or stop it with a request, and then initiate the recovery.</p> </li>
+   * <li> <p>In a user pool with multi-Region replication, you can initiate a
+   * recovery only in the primary Amazon Web Services Region, and only after
+   * replication is complete.</p> </li> <li> <p>If your user pool uses a customer
+   * managed key in KMS for encryption, the key must remain enabled and accessible to
+   * Amazon Cognito for the duration of the recovery.</p> </li> <li> <p>Some user
+   * pools don't support point-in-time recovery, for example some older user pools
+   * and user pools that contain user data with characters or formats that
+   * point-in-time recovery doesn't support. If your user pool doesn't support it,
+   * Amazon Cognito returns an error when you initiate a recovery. To get help with
+   * this limitation, contact Amazon Web Services Support.</p> </li> </ul>
+   * <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+   * requests for this API operation. For this operation, you must use IAM
+   * credentials to authorize requests, and you must grant yourself the corresponding
+   * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
+   * <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/InitiatePointInTimeRecovery">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::InitiatePointInTimeRecoveryOutcome InitiatePointInTimeRecovery(
+      const Model::InitiatePointInTimeRecoveryRequest& request) const;
+
+  /**
+   * A Callable wrapper for InitiatePointInTimeRecovery that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename InitiatePointInTimeRecoveryRequestT = Model::InitiatePointInTimeRecoveryRequest>
+  Model::InitiatePointInTimeRecoveryOutcomeCallable InitiatePointInTimeRecoveryCallable(
+      const InitiatePointInTimeRecoveryRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::InitiatePointInTimeRecovery, request);
+  }
+
+  /**
+   * An Async wrapper for InitiatePointInTimeRecovery that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename InitiatePointInTimeRecoveryRequestT = Model::InitiatePointInTimeRecoveryRequest>
+  void InitiatePointInTimeRecoveryAsync(const InitiatePointInTimeRecoveryRequestT& request,
+                                        const InitiatePointInTimeRecoveryResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::InitiatePointInTimeRecovery, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the Client ID Metadata Document (CIMD) policies in a user pool.</p>
+   *  <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies
+   * in requests for this API operation. For this operation, you must use IAM
+   * credentials to authorize requests, and you must grant yourself the corresponding
+   * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
+   * <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListCIMDPolicies">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListCIMDPoliciesOutcome ListCIMDPolicies(const Model::ListCIMDPoliciesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListCIMDPolicies that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListCIMDPoliciesRequestT = Model::ListCIMDPoliciesRequest>
+  Model::ListCIMDPoliciesOutcomeCallable ListCIMDPoliciesCallable(const ListCIMDPoliciesRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::ListCIMDPolicies, request);
+  }
+
+  /**
+   * An Async wrapper for ListCIMDPolicies that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListCIMDPoliciesRequestT = Model::ListCIMDPoliciesRequest>
+  void ListCIMDPoliciesAsync(const ListCIMDPoliciesRequestT& request, const ListCIMDPoliciesResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::ListCIMDPolicies, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the client ID metadata document URLs that Amazon Cognito has received
+   * for a Client ID Metadata Document (CIMD) policy, with the cache state of each
+   * URL.</p>  <p>Amazon Cognito evaluates Identity and Access Management (IAM)
+   * policies in requests for this API operation. For this operation, you must use
+   * IAM credentials to authorize requests, and you must grant yourself the
+   * corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn
+   * more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListClientMetadataURLs">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListClientMetadataURLsOutcome ListClientMetadataURLs(const Model::ListClientMetadataURLsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListClientMetadataURLs that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListClientMetadataURLsRequestT = Model::ListClientMetadataURLsRequest>
+  Model::ListClientMetadataURLsOutcomeCallable ListClientMetadataURLsCallable(const ListClientMetadataURLsRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::ListClientMetadataURLs, request);
+  }
+
+  /**
+   * An Async wrapper for ListClientMetadataURLs that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListClientMetadataURLsRequestT = Model::ListClientMetadataURLsRequest>
+  void ListClientMetadataURLsAsync(const ListClientMetadataURLsRequestT& request,
+                                   const ListClientMetadataURLsResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::ListClientMetadataURLs, request, handler, context);
+  }
+
+  /**
    * <p>Lists the devices that Amazon Cognito has registered to the currently
    * signed-in user. For more information about device authentication, see <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html">Working
@@ -3953,6 +4370,46 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   void ListIdentityProvidersAsync(const ListIdentityProvidersRequestT& request, const ListIdentityProvidersResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::ListIdentityProviders, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the point-in-time recoveries of a user pool, including the active
+   * recovery and past recoveries. The response lists the most recent recoveries
+   * first and doesn't include recovery previews. To get the recovery preview of a
+   * recovery, make a request.</p>  <p>Amazon Cognito evaluates Identity and
+   * Access Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListPointInTimeRecoveries">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPointInTimeRecoveriesOutcome ListPointInTimeRecoveries(const Model::ListPointInTimeRecoveriesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPointInTimeRecoveries that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPointInTimeRecoveriesRequestT = Model::ListPointInTimeRecoveriesRequest>
+  Model::ListPointInTimeRecoveriesOutcomeCallable ListPointInTimeRecoveriesCallable(
+      const ListPointInTimeRecoveriesRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::ListPointInTimeRecoveries, request);
+  }
+
+  /**
+   * An Async wrapper for ListPointInTimeRecoveries that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListPointInTimeRecoveriesRequestT = Model::ListPointInTimeRecoveriesRequest>
+  void ListPointInTimeRecoveriesAsync(const ListPointInTimeRecoveriesRequestT& request,
+                                      const ListPointInTimeRecoveriesResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::ListPointInTimeRecoveries, request, handler, context);
   }
 
   /**
@@ -4930,6 +5387,51 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
+   * <p>Applies a point-in-time recovery to a user pool. Before you start a recovery,
+   * review the recovery preview in the response to a request. You can start a
+   * recovery when its status is <code>PREVIEW_GENERATED</code>.</p> <p>When you
+   * start a recovery, Amazon Cognito sets its status to <code>RESTORING</code> and
+   * restores user data in the user pool to its state at the recovery point. Write
+   * operations in the user pool remain paused until the recovery is complete.
+   * Sign-in and read operations continue to work. When the status of the recovery
+   * changes to <code>RESTORE_COMPLETED</code>, Amazon Cognito resumes write
+   * operations.</p> <p>You can't cancel a recovery after you start it.</p>
+   * <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+   * requests for this API operation. For this operation, you must use IAM
+   * credentials to authorize requests, and you must grant yourself the corresponding
+   * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
+   * <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/StartPointInTimeRecovery">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartPointInTimeRecoveryOutcome StartPointInTimeRecovery(const Model::StartPointInTimeRecoveryRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartPointInTimeRecovery that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StartPointInTimeRecoveryRequestT = Model::StartPointInTimeRecoveryRequest>
+  Model::StartPointInTimeRecoveryOutcomeCallable StartPointInTimeRecoveryCallable(const StartPointInTimeRecoveryRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::StartPointInTimeRecovery, request);
+  }
+
+  /**
+   * An Async wrapper for StartPointInTimeRecovery that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartPointInTimeRecoveryRequestT = Model::StartPointInTimeRecoveryRequest>
+  void StartPointInTimeRecoveryAsync(const StartPointInTimeRecoveryRequestT& request,
+                                     const StartPointInTimeRecoveryResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::StartPointInTimeRecovery, request, handler, context);
+  }
+
+  /**
    * <p>Instructs your user pool to start importing users from a CSV file that
    * contains their usernames and attributes. For more information about importing
    * users from a CSV file, see <a
@@ -5132,6 +5634,83 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
                                     const UpdateAuthEventFeedbackResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::UpdateAuthEventFeedback, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the configuration of a Client ID Metadata Document (CIMD) policy.</p>
+   *  <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies
+   * in requests for this API operation. For this operation, you must use IAM
+   * credentials to authorize requests, and you must grant yourself the corresponding
+   * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
+   * <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/UpdateCIMDPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateCIMDPolicyOutcome UpdateCIMDPolicy(const Model::UpdateCIMDPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateCIMDPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateCIMDPolicyRequestT = Model::UpdateCIMDPolicyRequest>
+  Model::UpdateCIMDPolicyOutcomeCallable UpdateCIMDPolicyCallable(const UpdateCIMDPolicyRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::UpdateCIMDPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateCIMDPolicy that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateCIMDPolicyRequestT = Model::UpdateCIMDPolicyRequest>
+  void UpdateCIMDPolicyAsync(const UpdateCIMDPolicyRequestT& request, const UpdateCIMDPolicyResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::UpdateCIMDPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Changes the cache state of a client metadata document URL for a client ID
+   * metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve
+   * the client metadata document again, or invalidate it to remove the cached
+   * document.</p>  <p>Amazon Cognito evaluates Identity and Access Management
+   * (IAM) policies in requests for this API operation. For this operation, you must
+   * use IAM credentials to authorize requests, and you must grant yourself the
+   * corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn
+   * more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/UpdateClientMetadataURLState">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateClientMetadataURLStateOutcome UpdateClientMetadataURLState(
+      const Model::UpdateClientMetadataURLStateRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateClientMetadataURLState that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateClientMetadataURLStateRequestT = Model::UpdateClientMetadataURLStateRequest>
+  Model::UpdateClientMetadataURLStateOutcomeCallable UpdateClientMetadataURLStateCallable(
+      const UpdateClientMetadataURLStateRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::UpdateClientMetadataURLState, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateClientMetadataURLState that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateClientMetadataURLStateRequestT = Model::UpdateClientMetadataURLStateRequest>
+  void UpdateClientMetadataURLStateAsync(const UpdateClientMetadataURLStateRequestT& request,
+                                         const UpdateClientMetadataURLStateResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::UpdateClientMetadataURLState, request, handler, context);
   }
 
   /**
