@@ -1,11 +1,9 @@
 #pragma once
 
-#include <aws/core/AmazonWebServiceResult.h>
 #include <aws/core/NoResult.h>
 #include <aws/core/client/AWSError.h>
 #include <aws/core/client/CoreErrors.h>
 #include <aws/core/utils/Outcome.h>
-#include <aws/core/utils/cbor/CborValue.h>
 #include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/Types.h>
@@ -19,8 +17,6 @@ namespace schema {
 
 class Schema;
 
-// Building this Outcome from an error checks NoResult's converting constructors, which need every
-// AmazonWebServiceResult payload type complete; CborValue.h is included for that.
 using DeserializerOutcome = Aws::Utils::Outcome<Aws::NoResult, DeserializerError>;
 
 // Per-protocol timestamp default threaded to a codec's serializer and deserializer. The format is the
