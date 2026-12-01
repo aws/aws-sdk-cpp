@@ -13,6 +13,8 @@ This branch exists to share evidence. It contains the schema-serde work, DynamoD
   identical output.
 - The 2 slower cases are decoding large blobs (base64 in the JSON reader): 2.5x on deserialize, 1.4x end to end.
   Building schemas once does not help there; it needs a separate core fix.
+- Rerun on `release/1.12` (2026-12-01), with the C2J SDK also built from `release/1.12`: the same result, faster
+  in 13 of 17 cases, the same in 2 and slower in the same 2 (`results/release-1.12/`).
 
 ## STS correctness checks
 
@@ -150,16 +152,16 @@ schema-serde.
 ## Caveats
 
 - One machine, one run; not the reference m7i / m7g environment. The gaps (2x and more) are well beyond run-to-run noise.
-- awsJson 1.0 only. XML, query and rest-json are not measured here; CBOR is not supported by schema-serde yet.
+- awsJson 1.0 only. XML, query, rest-json and CBOR are not measured here.
 - Measured before the codec changes in aws/aws-sdk-cpp#3973.
 
 ## Reproducing
 
-1. Build and install two SDKs (Release, `-DBUILD_ONLY=dynamodb`): one from `main`, one from this branch.
-   On macOS with Homebrew OpenSSL 4.x also pass `-DUSE_OPENSSL=OFF`.
+1. Build and install two SDKs (Release, `-DBUILD_ONLY=dynamodb`): one from `release/1.12` (C2J), one from this
+   branch (schema-serde).
 2. Build the benchmark against each install:
    ```
-   cmake -S benchmarks/schema-serde -B build-c2j -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<main install>
+   cmake -S benchmarks/schema-serde -B build-c2j -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<release/1.12 install>
    cmake -S benchmarks/schema-serde -B build-ss -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<branch install> -DSCHEMA_SERDE=ON
    cmake --build build-c2j && cmake --build build-ss
    ```

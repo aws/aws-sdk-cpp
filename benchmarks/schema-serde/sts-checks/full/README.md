@@ -1,6 +1,6 @@
-# STS full check: C2J (main) vs schema-serde (perf-proof)
+# STS full check: C2J vs schema-serde
 
-Scratch suite, not in the repo. `gen.py` reads the STS C2J model and generates `generated_cases.cpp`: for each of the
+`gen.py` reads the STS C2J model and generates `generated_cases.cpp`: for each of the
 11 operations, a request with **every** member set (strings with `&=+/ü` so they need URL-encoding, two-element lists,
 nested structures) and a response with **every** member (strings with `&amp;&lt;`, ints, timestamps). `main.cpp` adds
 edge cases. A fake HTTP client records the request body and returns the canned response. The whole suite runs twice
@@ -9,7 +9,17 @@ with `InitAPI`/`ShutdownAPI` in between.
 Regenerate cases: `python3 gen.py <sts-2011-06-15.normal.json> generated_cases.cpp`.
 Build: `cmake -S . -B build -DCMAKE_PREFIX_PATH=<sts install>` then `cmake --build build`. Run: `build/sts-all <outdir>`.
 
-## Results (2026-11-30)
+## Results on `release/1.12` (2026-12-01)
+
+Both builds from `release/1.12`: C2J from `release/1.12` itself, schema-serde from this branch.
+`results/c2j-release-1.12.txt` and `results/schema-serde-release-1.12.txt`.
+
+- Schema-serde's output is identical to `results/schema-serde-after-fixes.txt` below, from the run on main.
+- C2J and schema-serde differ in only 2 ways, both described below: the request ID source (every operation, and the
+  edge cases that send both a header and a body request ID) and the truncated / non-XML body (E04, E05).
+  The error enum numbers match, because both builds use the same STS model.
+
+## Results on main (2026-11-30)
 
 `results/`: `c2j-main.txt` (main), `schema-serde-before-fixes.txt` and `schema-serde-after-fixes.txt`.
 

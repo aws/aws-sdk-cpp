@@ -1,0 +1,18 @@
+c2j	serialize	PutItem/Item_S	1796	1791	2208	200000
+c2j	deserialize	GetItem/Item_S	2759	2750	2959	200000
+c2j	serialize	PutItem/Item_M	19978	19917	21375	49920
+c2j	deserialize	GetItem/Item_M	31718	31667	32959	31476
+c2j	serialize	PutItem/Item_ShallowMap_L	1885185	1884542	1965500	531
+c2j	deserialize	GetItem/Item_ShallowMap_L	627451	621959	674792	1594
+c2j	serialize	PutItem/Item_Binary_L	197385	196917	205250	5065
+c2j	deserialize	GetItem/Item_Binary_L	223480	222583	236583	4474
+c2j	deserialize	Query/100xItem_M	3473755	3461458	3607875	576
+c2j	e2e	PutItem/Item_S	31746	31584	34125	31447
+c2j	e2e	GetItem/Item_S	32919	32833	35584	30328
+c2j	e2e	PutItem/Item_M	51390	51250	54541	19439
+c2j	e2e	GetItem/Item_M	59446	59333	62375	16807
+c2j	e2e	PutItem/Item_ShallowMap_L	1878626	1876917	1906458	533
+c2j	e2e	GetItem/Item_ShallowMap_L	602437	601875	614375	1660
+c2j	e2e	PutItem/Item_Binary_L	321275	317584	353125	3113
+c2j	e2e	GetItem/Item_Binary_L	679678	674417	735209	1472
+c2j	cpu	serde-section-cpu-seconds	10.23			

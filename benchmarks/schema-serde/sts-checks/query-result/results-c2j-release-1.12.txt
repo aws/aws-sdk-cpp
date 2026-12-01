@@ -1,0 +1,6 @@
+1 escaped + header     : success=1 account=[a&b<c>d"e'f] requestId=[BODY-REQ-ID]
+2 escaped, no header   : success=1 account=[a&b<c>d"e'f] requestId=[BODY-REQ-ID]
+3 truncated XML        : success=0 error=[Xml Parse Error] message=[XML_ERROR_PARSING_TEXT] requestId=[]
+4 not XML at all       : success=0 error=[Xml Parse Error] message=[XML_ERROR_PARSING_TEXT] requestId=[]
+5 error, no header     : success=0 error=[AccessDenied] message=[nope] requestId=[BODY-ERR-REQ-ID]
+6 presigned URL        : https://sts.us-east-1.amazonaws.com?AccessKeyId=AKIA1&Action=GetAccessKeyInfo&Version=2011-06-15&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F<d>%2Fus-east-1%2Fsts%2Faws4_request&X-Amz-Date=<t>&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=<sig>

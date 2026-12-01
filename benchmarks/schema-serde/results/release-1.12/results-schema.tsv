@@ -1,0 +1,18 @@
+schema-serde	serialize	PutItem/Item_S	1133	1125	1458	200000
+schema-serde	deserialize	GetItem/Item_S	1409	1375	1709	200000
+schema-serde	serialize	PutItem/Item_M	8181	8166	8625	121438
+schema-serde	deserialize	GetItem/Item_M	14961	14958	15500	66602
+schema-serde	serialize	PutItem/Item_ShallowMap_L	109269	108916	117042	9148
+schema-serde	deserialize	GetItem/Item_ShallowMap_L	253746	251542	277542	3941
+schema-serde	serialize	PutItem/Item_Binary_L	79986	78875	90084	12494
+schema-serde	deserialize	GetItem/Item_Binary_L	564611	563000	590209	1771
+schema-serde	deserialize	Query/100xItem_M	1514666	1512083	1564417	1321
+schema-serde	e2e	PutItem/Item_S	31357	31250	33292	31837
+schema-serde	e2e	GetItem/Item_S	32884	32750	35834	30360
+schema-serde	e2e	PutItem/Item_M	39150	39042	41958	25508
+schema-serde	e2e	GetItem/Item_M	51522	51375	54792	19389
+schema-serde	e2e	PutItem/Item_ShallowMap_L	155379	155125	161334	6434
+schema-serde	e2e	GetItem/Item_ShallowMap_L	376235	375333	388333	2658
+schema-serde	e2e	PutItem/Item_Binary_L	192637	192166	200292	5190
+schema-serde	e2e	GetItem/Item_Binary_L	1085302	1083916	1106083	922
+schema-serde	cpu	serde-section-cpu-seconds	9.06			
