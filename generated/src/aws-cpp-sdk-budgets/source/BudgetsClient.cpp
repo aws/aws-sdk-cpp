@@ -21,6 +21,8 @@
 #include <aws/budgets/model/DescribeBudgetNotificationsForAccountRequest.h>
 #include <aws/budgets/model/DescribeBudgetPerformanceHistoryRequest.h>
 #include <aws/budgets/model/DescribeBudgetRequest.h>
+#include <aws/budgets/model/DescribeBudgetSpendForPrincipalRequest.h>
+#include <aws/budgets/model/DescribeBudgetSpendRequest.h>
 #include <aws/budgets/model/DescribeBudgetsRequest.h>
 #include <aws/budgets/model/DescribeNotificationsForBudgetRequest.h>
 #include <aws/budgets/model/DescribeSubscribersForNotificationRequest.h>
@@ -288,6 +290,19 @@ DescribeBudgetPerformanceHistoryOutcome BudgetsClient::DescribeBudgetPerformance
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeBudgetPerformanceHistoryOutcome(result.GetResultWithOwnership())
                             : DescribeBudgetPerformanceHistoryOutcome(std::move(result.GetError()));
+}
+
+DescribeBudgetSpendOutcome BudgetsClient::DescribeBudgetSpend(const DescribeBudgetSpendRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeBudgetSpendOutcome(result.GetResultWithOwnership())
+                            : DescribeBudgetSpendOutcome(std::move(result.GetError()));
+}
+
+DescribeBudgetSpendForPrincipalOutcome BudgetsClient::DescribeBudgetSpendForPrincipal(
+    const DescribeBudgetSpendForPrincipalRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeBudgetSpendForPrincipalOutcome(result.GetResultWithOwnership())
+                            : DescribeBudgetSpendForPrincipalOutcome(std::move(result.GetError()));
 }
 
 DescribeBudgetsOutcome BudgetsClient::DescribeBudgets(const DescribeBudgetsRequest& request) const {

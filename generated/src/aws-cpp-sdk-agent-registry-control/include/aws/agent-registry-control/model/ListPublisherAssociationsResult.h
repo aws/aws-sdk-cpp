@@ -54,7 +54,10 @@ class ListPublisherAssociationsResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The token to use to get the next page of results. Absent when there are no
+   * more results.</p>
+   */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   template <typename NextTokenT = Aws::String>
   void SetNextToken(NextTokenT&& value) {

@@ -78,6 +78,10 @@ GetAgentRuntimeResult& GetAgentRuntimeResult::operator=(const Aws::AmazonWebServ
     m_workloadIdentityDetails = jsonValue.GetObject("workloadIdentityDetails");
     m_workloadIdentityDetailsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("workloadIdentityTemplateArn")) {
+    m_workloadIdentityTemplateArn = jsonValue.GetString("workloadIdentityTemplateArn");
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("agentRuntimeArtifact")) {
     m_agentRuntimeArtifact = jsonValue.GetObject("agentRuntimeArtifact");
     m_agentRuntimeArtifactHasBeenSet = true;
@@ -142,6 +146,11 @@ GetAgentRuntimeResult& GetAgentRuntimeResult::operator=(const Aws::AmazonWebServ
       m_cpuConfigurations.push_back(cpuConfigurationsJsonList[cpuConfigurationsIndex].AsObject());
     }
     m_cpuConfigurationsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("quarantineStatus")) {
+    m_quarantineStatus =
+        AgentRuntimeQuarantineStatusMapper::GetAgentRuntimeQuarantineStatusForName(jsonValue.GetString("quarantineStatus"));
+    m_quarantineStatusHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

@@ -19,7 +19,9 @@ enum class Metric {
   NetAmortizedCost,
   UsageQuantity,
   NormalizedUsageAmount,
-  Hours
+  Hours,
+  PublicOnDemandCost,
+  EstimatedContractedCost
 };
 
 namespace MetricMapper {

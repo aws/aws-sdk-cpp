@@ -32,7 +32,9 @@ class CreatePublisherRequest : public AgentRegistryControlRequest {
   AWS_AGENTREGISTRYCONTROL_API Aws::String SerializePayload() const override;
 
   ///@{
-
+  /**
+   * <p>The domain that the publisher represents.</p>
+   */
   inline const Identifier& GetValue() const { return m_value; }
   inline bool ValueHasBeenSet() const { return m_valueHasBeenSet; }
   template <typename ValueT = Identifier>
@@ -74,10 +76,10 @@ class CreatePublisherRequest : public AgentRegistryControlRequest {
 
   ///@{
   /**
-   * <p>Optional client-provided idempotency token. Retries of the same Create
-   * request carrying the same token return the originally-created resource instead
-   * of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and
-   * backward-compatible.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the
+   * operation completes no more than one time. If you retry a request with the same
+   * client token, the service returns the existing publisher instead of creating a
+   * new one.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

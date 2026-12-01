@@ -438,6 +438,29 @@ class CreateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of a workload identity template that gives the
+   * AgentCore Runtime an identity, so that the agent's AWS calls carry that
+   * identity. The template must be in your own account or owned by your
+   * organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code>
+   * permission to pass it. Supported only on a runtime that uses platform version V2
+   * or the Instances compute type. Agent and workload identity is in preview.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  inline bool WorkloadIdentityTemplateArnHasBeenSet() const { return m_workloadIdentityTemplateArnHasBeenSet; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  CreateAgentRuntimeRequest& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_agentRuntimeName;
 
@@ -476,6 +499,8 @@ class CreateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   Aws::Vector<AllowedPort> m_allowedPorts;
 
   Aws::Vector<ResourceConfiguration> m_resourceConfigurations;
+
+  Aws::String m_workloadIdentityTemplateArn;
   bool m_agentRuntimeNameHasBeenSet = false;
   bool m_agentRuntimeArtifactHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
@@ -495,6 +520,7 @@ class CreateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   bool m_platformVersionHasBeenSet = false;
   bool m_allowedPortsHasBeenSet = false;
   bool m_resourceConfigurationsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
 };
 
 }  // namespace Model

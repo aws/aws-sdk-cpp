@@ -30,6 +30,14 @@ EnvironmentConfiguration& EnvironmentConfiguration::operator=(JsonView jsonValue
     m_patchCreationPolicy = PatchCreationPolicyMapper::GetPatchCreationPolicyForName(jsonValue.GetString("patchCreationPolicy"));
     m_patchCreationPolicyHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("focusMode")) {
+    m_focusMode = FocusModeMapper::GetFocusModeForName(jsonValue.GetString("focusMode"));
+    m_focusModeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("issueBudget")) {
+    m_issueBudget = jsonValue.GetObject("issueBudget");
+    m_issueBudgetHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +54,14 @@ JsonValue EnvironmentConfiguration::Jsonize() const {
 
   if (m_patchCreationPolicyHasBeenSet) {
     payload.WithString("patchCreationPolicy", PatchCreationPolicyMapper::GetNameForPatchCreationPolicy(m_patchCreationPolicy));
+  }
+
+  if (m_focusModeHasBeenSet) {
+    payload.WithString("focusMode", FocusModeMapper::GetNameForFocusMode(m_focusMode));
+  }
+
+  if (m_issueBudgetHasBeenSet) {
+    payload.WithObject("issueBudget", m_issueBudget.Jsonize());
   }
 
   return payload;

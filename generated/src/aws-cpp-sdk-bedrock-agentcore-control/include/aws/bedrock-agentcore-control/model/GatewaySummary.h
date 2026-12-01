@@ -172,6 +172,26 @@ class GatewaySummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the
+   * gateway. The template defines the workload identity format of the gateway and
+   * grants permission for the gateway to render the workload identity.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  inline bool WorkloadIdentityTemplateArnHasBeenSet() const { return m_workloadIdentityTemplateArnHasBeenSet; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  GatewaySummary& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_gatewayId;
 
@@ -188,6 +208,8 @@ class GatewaySummary {
   AuthorizerType m_authorizerType{AuthorizerType::NOT_SET};
 
   GatewayProtocolType m_protocolType{GatewayProtocolType::NOT_SET};
+
+  Aws::String m_workloadIdentityTemplateArn;
   bool m_gatewayIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_statusHasBeenSet = false;
@@ -196,6 +218,7 @@ class GatewaySummary {
   bool m_updatedAtHasBeenSet = false;
   bool m_authorizerTypeHasBeenSet = false;
   bool m_protocolTypeHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
 };
 
 }  // namespace Model

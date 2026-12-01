@@ -17,6 +17,7 @@ namespace CertificateAuthorityUsageModeMapper {
 
 static const int GENERAL_PURPOSE_HASH = HashingUtils::HashString("GENERAL_PURPOSE");
 static const int SHORT_LIVED_CERTIFICATE_HASH = HashingUtils::HashString("SHORT_LIVED_CERTIFICATE");
+static const int SERVICE_AFFILIATED_HASH = HashingUtils::HashString("SERVICE_AFFILIATED");
 
 CertificateAuthorityUsageMode GetCertificateAuthorityUsageModeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ CertificateAuthorityUsageMode GetCertificateAuthorityUsageModeForName(const Aws:
     return CertificateAuthorityUsageMode::GENERAL_PURPOSE;
   } else if (hashCode == SHORT_LIVED_CERTIFICATE_HASH) {
     return CertificateAuthorityUsageMode::SHORT_LIVED_CERTIFICATE;
+  } else if (hashCode == SERVICE_AFFILIATED_HASH) {
+    return CertificateAuthorityUsageMode::SERVICE_AFFILIATED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForCertificateAuthorityUsageMode(CertificateAuthorityUsageMod
       return "GENERAL_PURPOSE";
     case CertificateAuthorityUsageMode::SHORT_LIVED_CERTIFICATE:
       return "SHORT_LIVED_CERTIFICATE";
+    case CertificateAuthorityUsageMode::SERVICE_AFFILIATED:
+      return "SERVICE_AFFILIATED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

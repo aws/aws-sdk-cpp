@@ -33,6 +33,8 @@
 #include <aws/sts/model/GetAccessKeyInfoResult.h>
 #include <aws/sts/model/GetCallerIdentityRequest.h>
 #include <aws/sts/model/GetCallerIdentityResult.h>
+#include <aws/sts/model/GetCertificateRequest.h>
+#include <aws/sts/model/GetCertificateResult.h>
 #include <aws/sts/model/GetDelegatedAccessTokenRequest.h>
 #include <aws/sts/model/GetDelegatedAccessTokenResult.h>
 #include <aws/sts/model/GetFederationTokenRequest.h>
@@ -41,17 +43,28 @@
 #include <aws/sts/model/GetScopedCredentialsResult.h>
 #include <aws/sts/model/GetSessionTokenRequest.h>
 #include <aws/sts/model/GetSessionTokenResult.h>
+#include <aws/sts/model/GetTrustBundlesRequest.h>
+#include <aws/sts/model/GetTrustBundlesResult.h>
 #include <aws/sts/model/GetWebIdentityTokenRequest.h>
 #include <aws/sts/model/GetWebIdentityTokenResult.h>
+#include <aws/sts/model/InvalidAttestationDocumentException.h>
+#include <aws/sts/model/InvalidAttestationDocumentReason.h>
+#include <aws/sts/model/InvalidWorkloadIdentityConfigurationException.h>
+#include <aws/sts/model/InvalidWorkloadIdentityConfigurationReason.h>
+#include <aws/sts/model/IssueWorkloadIdentityContextRequest.h>
+#include <aws/sts/model/IssueWorkloadIdentityContextResult.h>
 #include <aws/sts/model/OriginIdentity.h>
 #include <aws/sts/model/PolicyDescriptorType.h>
 #include <aws/sts/model/ProvidedContext.h>
+#include <aws/sts/model/ResourceNotFoundException.h>
 #include <aws/sts/model/ResponseMetadata.h>
 #include <aws/sts/model/ScopedSession.h>
 #include <aws/sts/model/Tag.h>
 #include <aws/sts/model/TransactionContext.h>
+#include <aws/sts/model/TrustBundleEntry.h>
 #include <aws/sts/model/TrustedIdentityPropagationContext.h>
 #include <aws/sts/model/WebIdentityTokenSubjectModeType.h>
+#include <aws/sts/model/WebIdentityTokenTypeType.h>
 
 using STSIncludeTest = ::testing::Test;
 

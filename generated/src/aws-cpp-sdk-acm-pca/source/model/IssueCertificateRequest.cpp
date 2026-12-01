@@ -42,6 +42,9 @@ Aws::String IssueCertificateRequest::SerializePayload() const {
   if (m_idempotencyTokenHasBeenSet) {
     mapSize++;
   }
+  if (m_returnValuesHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -83,6 +86,12 @@ Aws::String IssueCertificateRequest::SerializePayload() const {
   if (m_idempotencyTokenHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("IdempotencyToken"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_idempotencyToken.c_str()));
+  }
+
+  if (m_returnValuesHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ReturnValues"));
+    encoder.WriteText(
+        Aws::Crt::ByteCursorFromCString(IssueCertificateReturnValueMapper::GetNameForIssueCertificateReturnValue(m_returnValues).c_str()));
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

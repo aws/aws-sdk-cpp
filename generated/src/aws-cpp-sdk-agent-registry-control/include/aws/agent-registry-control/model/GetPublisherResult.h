@@ -40,7 +40,9 @@ class GetPublisherResult {
   AWS_AGENTREGISTRYCONTROL_API GetPublisherResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
 
   ///@{
-
+  /**
+   * <p>The domain that the publisher represents.</p>
+   */
   inline const Identifier& GetValue() const { return m_value; }
   template <typename ValueT = Identifier>
   void SetValue(ValueT&& value) {
@@ -56,7 +58,8 @@ class GetPublisherResult {
 
   ///@{
   /**
-   * <p>The identifier type. <code>DOMAIN</code> is the only supported value.</p>
+   * <p>The type of the publisher's identifier. <code>DOMAIN</code> is the only
+   * supported value.</p>
    */
   inline IdentifierType GetIdentifierType() const { return m_identifierType; }
   inline void SetIdentifierType(IdentifierType value) {
@@ -71,18 +74,20 @@ class GetPublisherResult {
 
   ///@{
   /**
-   * <p>The domain verification status of the publisher:</p> <ul>
-   * <li><code>ACTION_REQUIRED</code>: The registry is waiting to find the DNS TXT
-   * record described by <code>domainChallenge</code>.</li> <li><code>ACTIVE</code>:
-   * The domain is verified. You can associate registry records with the
-   * publisher.</li> <li><code>SUSPENDED</code>: The domain was verified, but a later
-   * check found the TXT record missing or changed. The publisher returns to
-   * <code>ACTIVE</code> when the record is found again, and becomes
-   * <code>FAILED</code> if the record stays missing.</li> <li><code>FAILED</code>:
-   * Verification didn't succeed, for example because the TXT record wasn't found in
-   * time or another account verified the domain first. Call
-   * <code>ValidatePublisher</code> to try again.</li> <li><code>DELETING</code>: A
-   * delete is in progress.</li> </ul>
+   * <p>The domain verification status of the publisher:</p> <ul> <li> <p>
+   * <code>ACTION_REQUIRED</code> - The registry is waiting to find the DNS TXT
+   * record described by <code>domainChallenge</code>.</p> </li> <li> <p>
+   * <code>ACTIVE</code> - The domain is verified. You can associate registry records
+   * with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was
+   * verified, but a later check found the TXT record missing or changed. The
+   * publisher returns to <code>ACTIVE</code> when the record is found again, and
+   * becomes <code>FAILED</code> if the record stays missing. If you can't restore
+   * the record, call <code>ValidatePublisher</code> to restart verification with a
+   * new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't
+   * succeed, for example because the TXT record wasn't found in time or another
+   * account verified the domain first. Call <code>ValidatePublisher</code> to try
+   * again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You
+   * can't associate registry records with the publisher.</p> </li> </ul>
    */
   inline VerificationStatus GetStatus() const { return m_status; }
   inline void SetStatus(VerificationStatus value) {
@@ -114,7 +119,10 @@ class GetPublisherResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The DNS TXT record to create to verify that you control the publisher's
+   * domain.</p>
+   */
   inline const DomainChallenge& GetDomainChallenge() const { return m_domainChallenge; }
   template <typename DomainChallengeT = DomainChallenge>
   void SetDomainChallenge(DomainChallengeT&& value) {
@@ -186,7 +194,9 @@ class GetPublisherResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the publisher.</p>
+   */
   inline const Aws::String& GetPublisherArn() const { return m_publisherArn; }
   template <typename PublisherArnT = Aws::String>
   void SetPublisherArn(PublisherArnT&& value) {

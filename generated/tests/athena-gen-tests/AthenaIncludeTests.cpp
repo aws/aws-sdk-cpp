@@ -45,6 +45,10 @@
 #include <aws/athena/model/Column.h>
 #include <aws/athena/model/ColumnInfo.h>
 #include <aws/athena/model/ColumnNullable.h>
+#include <aws/athena/model/CompatibilityConfidence.h>
+#include <aws/athena/model/CompatibilityContext.h>
+#include <aws/athena/model/CompatibilityResult.h>
+#include <aws/athena/model/CompatibilityStatus.h>
 #include <aws/athena/model/ConnectionType.h>
 #include <aws/athena/model/CreateCapacityReservationRequest.h>
 #include <aws/athena/model/CreateCapacityReservationResult.h>
@@ -116,6 +120,8 @@
 #include <aws/athena/model/GetPreparedStatementResult.h>
 #include <aws/athena/model/GetQueryExecutionRequest.h>
 #include <aws/athena/model/GetQueryExecutionResult.h>
+#include <aws/athena/model/GetQueryResultStreamRequest.h>
+#include <aws/athena/model/GetQueryResultStreamResult.h>
 #include <aws/athena/model/GetQueryResultsPaginationTraits.h>
 #include <aws/athena/model/GetQueryResultsRequest.h>
 #include <aws/athena/model/GetQueryResultsResult.h>
@@ -194,6 +200,7 @@
 #include <aws/athena/model/ManagedQueryResultsEncryptionConfiguration.h>
 #include <aws/athena/model/MonitoringConfiguration.h>
 #include <aws/athena/model/NamedQuery.h>
+#include <aws/athena/model/NamedQueryCompatibilityResult.h>
 #include <aws/athena/model/NotebookMetadata.h>
 #include <aws/athena/model/NotebookSessionSummary.h>
 #include <aws/athena/model/NotebookType.h>

@@ -34,7 +34,16 @@ class CostCategoryResourceAssociation {
 
   ///@{
   /**
-   * <p> The unique identifier for an associated resource. </p>
+   * <p> The unique identifier for an associated resource. For benefit level sharing,
+   * the ARN is
+   * <code>arn:aws:billing::&lt;accountId&gt;:benefitlevelsharing/&lt;ri|sp&gt;/&lt;benefitId&gt;/&lt;prioritized|restricted&gt;</code>
+   * or
+   * <code>arn:aws:billing::&lt;payerAccountId&gt;:benefitlevelsharing/credit/&lt;creditId&gt;</code>.
+   * For a Reserved Instance, <code>&lt;accountId&gt;</code> is the management
+   * account. For a Savings Plan, it's the account that owns the Savings Plan. For
+   * benefit group sharing, the ARN is
+   * <code>arn:aws:billing::&lt;payerAccountId&gt;:benefitgroupsharing/&lt;risp|credit&gt;/&lt;payerAccountId&gt;</code>.
+   * </p>
    */
   inline const Aws::String& GetResourceArn() const { return m_resourceArn; }
   inline bool ResourceArnHasBeenSet() const { return m_resourceArnHasBeenSet; }

@@ -4,34 +4,30 @@
  */
 
 #include <aws/athena/model/ListTagsForResourceRequest.h>
+#include <aws/core/http/URI.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 
 #include <utility>
 
 using namespace Aws::Athena::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
+using namespace Aws::Http;
 
-Aws::String ListTagsForResourceRequest::SerializePayload() const {
-  JsonValue payload;
+Aws::String ListTagsForResourceRequest::SerializePayload() const { return {}; }
 
-  if (m_resourceARNHasBeenSet) {
-    payload.WithString("ResourceARN", m_resourceARN);
-  }
-
+void ListTagsForResourceRequest::AddQueryStringParameters(URI& uri) const {
+  Aws::StringStream ss;
   if (m_nextTokenHasBeenSet) {
-    payload.WithString("NextToken", m_nextToken);
+    ss << m_nextToken;
+    uri.AddQueryStringParameter("NextToken", ss.str());
+    ss.str("");
   }
 
   if (m_maxResultsHasBeenSet) {
-    payload.WithInteger("MaxResults", m_maxResults);
+    ss << m_maxResults;
+    uri.AddQueryStringParameter("MaxResults", ss.str());
+    ss.str("");
   }
-
-  return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection ListTagsForResourceRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.ListTagsForResource"));
-  return headers;
 }

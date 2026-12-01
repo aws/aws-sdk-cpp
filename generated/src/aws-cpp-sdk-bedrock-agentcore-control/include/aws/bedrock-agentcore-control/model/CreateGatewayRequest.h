@@ -319,6 +319,26 @@ class CreateGatewayRequest : public BedrockAgentCoreControlRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the
+   * gateway. The template defines the workload identity format of the gateway and
+   * grants permission for the gateway to render the workload identity.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  inline bool WorkloadIdentityTemplateArnHasBeenSet() const { return m_workloadIdentityTemplateArnHasBeenSet; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  CreateGatewayRequest& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -347,6 +367,8 @@ class CreateGatewayRequest : public BedrockAgentCoreControlRequest {
   Aws::Map<Aws::String, Aws::String> m_tags;
 
   DomainOverride m_domainOverride;
+
+  Aws::String m_workloadIdentityTemplateArn;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
@@ -361,6 +383,7 @@ class CreateGatewayRequest : public BedrockAgentCoreControlRequest {
   bool m_exceptionLevelHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_domainOverrideHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
 };
 
 }  // namespace Model

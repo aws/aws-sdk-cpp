@@ -166,12 +166,15 @@ class CreateRoleRequest : public IAMRequest {
 
   ///@{
   /**
-   * <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session
-   * for users who sign in with this role. This setting can have a value from 1 hour
-   * (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a
-   * value, the setting remains unset and the existing sign-in session behavior
-   * applies.</p> <p>This setting is independent of
-   * <code>MaxSessionDuration</code>.</p>
+   * <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+   * authenticate with the specified role through OAuth-based flows
+   * (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws
+   * login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not
+   * affect Amazon Web Services Management Console browser sessions or traditional
+   * STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90
+   * days (7776000 seconds), inclusive. This setting is independent of
+   * <code>MaxSessionDuration</code>. If this parameter is not set, the default
+   * session duration equals the role's <code>MaxSessionDuration</code>.</p>
    */
   inline int GetMaxSigninSessionDuration() const { return m_maxSigninSessionDuration; }
   inline bool MaxSigninSessionDurationHasBeenSet() const { return m_maxSigninSessionDurationHasBeenSet; }

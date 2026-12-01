@@ -442,6 +442,25 @@ class GetGatewayResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the
+   * gateway. The template defines the workload identity format of the gateway and
+   * grants permission for the gateway to render the workload identity.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  GetGatewayResult& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -504,6 +523,8 @@ class GetGatewayResult {
 
   DomainOverride m_domainOverride;
 
+  Aws::String m_workloadIdentityTemplateArn;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_gatewayArnHasBeenSet = false;
@@ -529,6 +550,7 @@ class GetGatewayResult {
   bool m_webAclArnHasBeenSet = false;
   bool m_wafConfigurationHasBeenSet = false;
   bool m_domainOverrideHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

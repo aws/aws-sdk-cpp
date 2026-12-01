@@ -87,7 +87,11 @@ class GetTagsResult {
 
   ///@{
   /**
-   * <p>The total number of query results.</p>
+   * <p>The total number of query results. When you specify <code>SortBy</code>,
+   * <code>TotalSize</code> equals <code>ReturnSize</code>: the number of values that
+   * Cost Explorer returns after it applies the <code>MaxResults</code> limit, not
+   * the number of values that match the request. Without <code>SortBy</code>,
+   * <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
    */
   inline int GetTotalSize() const { return m_totalSize; }
   inline void SetTotalSize(int value) {

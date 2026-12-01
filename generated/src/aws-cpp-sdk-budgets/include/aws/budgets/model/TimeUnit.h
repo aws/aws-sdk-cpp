@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Budgets {
 namespace Model {
-enum class TimeUnit { NOT_SET, DAILY, MONTHLY, QUARTERLY, ANNUALLY, CUSTOM };
+enum class TimeUnit { NOT_SET, DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUALLY, CUSTOM };
 
 namespace TimeUnitMapper {
 AWS_BUDGETS_API TimeUnit GetTimeUnitForName(const Aws::String& name);

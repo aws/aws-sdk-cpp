@@ -102,6 +102,10 @@ FindingSummary& FindingSummary::operator=(JsonView jsonValue) {
     m_filePath = jsonValue.GetString("filePath");
     m_filePathHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("notPursuedReason")) {
+    m_notPursuedReason = NotPursuedReasonMapper::GetNotPursuedReasonForName(jsonValue.GetString("notPursuedReason"));
+    m_notPursuedReasonHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -190,6 +194,10 @@ JsonValue FindingSummary::Jsonize() const {
 
   if (m_filePathHasBeenSet) {
     payload.WithString("filePath", m_filePath);
+  }
+
+  if (m_notPursuedReasonHasBeenSet) {
+    payload.WithString("notPursuedReason", NotPursuedReasonMapper::GetNameForNotPursuedReason(m_notPursuedReason));
   }
 
   return payload;

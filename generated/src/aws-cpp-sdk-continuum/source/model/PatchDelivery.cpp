@@ -30,6 +30,10 @@ PatchDelivery& PatchDelivery::operator=(JsonView jsonValue) {
     m_updatedAt = jsonValue.GetString("updatedAt");
     m_updatedAtHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("changeRequest")) {
+    m_changeRequest = jsonValue.GetObject("changeRequest");
+    m_changeRequestHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue PatchDelivery::Jsonize() const {
 
   if (m_updatedAtHasBeenSet) {
     payload.WithString("updatedAt", m_updatedAt.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
+  }
+
+  if (m_changeRequestHasBeenSet) {
+    payload.WithObject("changeRequest", m_changeRequest.Jsonize());
   }
 
   return payload;

@@ -31,8 +31,6 @@ class CreateWorkGroupRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
   ///@{
   /**
    * <p>The workgroup name.</p>

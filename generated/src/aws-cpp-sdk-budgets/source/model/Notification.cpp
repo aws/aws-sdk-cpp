@@ -38,6 +38,10 @@ Notification& Notification::operator=(JsonView jsonValue) {
     m_notificationState = NotificationStateMapper::GetNotificationStateForName(jsonValue.GetString("NotificationState"));
     m_notificationStateHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("InAlarmCount")) {
+    m_inAlarmCount = jsonValue.GetInteger("InAlarmCount");
+    m_inAlarmCountHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -62,6 +66,10 @@ JsonValue Notification::Jsonize() const {
 
   if (m_notificationStateHasBeenSet) {
     payload.WithString("NotificationState", NotificationStateMapper::GetNameForNotificationState(m_notificationState));
+  }
+
+  if (m_inAlarmCountHasBeenSet) {
+    payload.WithInteger("InAlarmCount", m_inAlarmCount);
   }
 
   return payload;

@@ -121,6 +121,10 @@ GetGatewayResult& GetGatewayResult::operator=(const Aws::AmazonWebServiceResult<
     m_domainOverride = jsonValue.GetObject("domainOverride");
     m_domainOverrideHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("workloadIdentityTemplateArn")) {
+    m_workloadIdentityTemplateArn = jsonValue.GetString("workloadIdentityTemplateArn");
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

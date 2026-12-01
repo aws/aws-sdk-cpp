@@ -388,6 +388,8 @@
 #include <aws/eks/model/VpcConfigResponse.h>
 #include <aws/eks/model/WarmPoolConfig.h>
 #include <aws/eks/model/WarmPoolState.h>
+#include <aws/eks/model/WorkloadIdentityConfigRequest.h>
+#include <aws/eks/model/WorkloadIdentityConfigResponse.h>
 #include <aws/eks/model/ZonalShiftConfigRequest.h>
 #include <aws/eks/model/ZonalShiftConfigResponse.h>
 

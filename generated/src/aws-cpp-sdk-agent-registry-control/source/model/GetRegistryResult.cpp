@@ -66,6 +66,10 @@ GetRegistryResult& GetRegistryResult::operator=(const Aws::AmazonWebServiceResul
     m_autoDetection = jsonValue.GetObject("autoDetection");
     m_autoDetectionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("recordVisibilityConfigurationState")) {
+    m_recordVisibilityConfigurationState = jsonValue.GetObject("recordVisibilityConfigurationState");
+    m_recordVisibilityConfigurationStateHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("createdAt")) {
     m_createdAt = jsonValue.GetString("createdAt");
     m_createdAtHasBeenSet = true;

@@ -36,8 +36,10 @@
 #include <aws/agent-registry-control/model/ListRegistriesResult.h>
 #include <aws/agent-registry-control/model/ListRegistryRecordsResult.h>
 #include <aws/agent-registry-control/model/ListTagsForResourceResult.h>
+#include <aws/agent-registry-control/model/QuarantineRegisteredWorkloadResult.h>
 #include <aws/agent-registry-control/model/SubmitRegistryRecordForApprovalResult.h>
 #include <aws/agent-registry-control/model/TagResourceResult.h>
+#include <aws/agent-registry-control/model/UnquarantineRegisteredWorkloadResult.h>
 #include <aws/agent-registry-control/model/UntagResourceResult.h>
 #include <aws/agent-registry-control/model/UpdatePublisherAssociationApprovalStatusResult.h>
 #include <aws/agent-registry-control/model/UpdateRegistryRecordResult.h>
@@ -94,8 +96,10 @@ class ListPublishersRequest;
 class ListRegistriesRequest;
 class ListRegistryRecordsRequest;
 class ListTagsForResourceRequest;
+class QuarantineRegisteredWorkloadRequest;
 class SubmitRegistryRecordForApprovalRequest;
 class TagResourceRequest;
+class UnquarantineRegisteredWorkloadRequest;
 class UntagResourceRequest;
 class UpdatePublisherAssociationApprovalStatusRequest;
 class UpdateRegistryRequest;
@@ -121,8 +125,10 @@ typedef Aws::Utils::Outcome<ListPublishersResult, AgentRegistryControlError> Lis
 typedef Aws::Utils::Outcome<ListRegistriesResult, AgentRegistryControlError> ListRegistriesOutcome;
 typedef Aws::Utils::Outcome<ListRegistryRecordsResult, AgentRegistryControlError> ListRegistryRecordsOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, AgentRegistryControlError> ListTagsForResourceOutcome;
+typedef Aws::Utils::Outcome<QuarantineRegisteredWorkloadResult, AgentRegistryControlError> QuarantineRegisteredWorkloadOutcome;
 typedef Aws::Utils::Outcome<SubmitRegistryRecordForApprovalResult, AgentRegistryControlError> SubmitRegistryRecordForApprovalOutcome;
 typedef Aws::Utils::Outcome<TagResourceResult, AgentRegistryControlError> TagResourceOutcome;
+typedef Aws::Utils::Outcome<UnquarantineRegisteredWorkloadResult, AgentRegistryControlError> UnquarantineRegisteredWorkloadOutcome;
 typedef Aws::Utils::Outcome<UntagResourceResult, AgentRegistryControlError> UntagResourceOutcome;
 typedef Aws::Utils::Outcome<UpdatePublisherAssociationApprovalStatusResult, AgentRegistryControlError>
     UpdatePublisherAssociationApprovalStatusOutcome;
@@ -149,8 +155,10 @@ typedef std::future<ListPublishersOutcome> ListPublishersOutcomeCallable;
 typedef std::future<ListRegistriesOutcome> ListRegistriesOutcomeCallable;
 typedef std::future<ListRegistryRecordsOutcome> ListRegistryRecordsOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
+typedef std::future<QuarantineRegisteredWorkloadOutcome> QuarantineRegisteredWorkloadOutcomeCallable;
 typedef std::future<SubmitRegistryRecordForApprovalOutcome> SubmitRegistryRecordForApprovalOutcomeCallable;
 typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
+typedef std::future<UnquarantineRegisteredWorkloadOutcome> UnquarantineRegisteredWorkloadOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdatePublisherAssociationApprovalStatusOutcome> UpdatePublisherAssociationApprovalStatusOutcomeCallable;
 typedef std::future<UpdateRegistryOutcome> UpdateRegistryOutcomeCallable;
@@ -211,6 +219,10 @@ typedef std::function<void(const AgentRegistryControlClient*, const Model::ListR
 typedef std::function<void(const AgentRegistryControlClient*, const Model::ListTagsForResourceRequest&,
                            const Model::ListTagsForResourceOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTagsForResourceResponseReceivedHandler;
+typedef std::function<void(const AgentRegistryControlClient*, const Model::QuarantineRegisteredWorkloadRequest&,
+                           const Model::QuarantineRegisteredWorkloadOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    QuarantineRegisteredWorkloadResponseReceivedHandler;
 typedef std::function<void(const AgentRegistryControlClient*, const Model::SubmitRegistryRecordForApprovalRequest&,
                            const Model::SubmitRegistryRecordForApprovalOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -218,6 +230,10 @@ typedef std::function<void(const AgentRegistryControlClient*, const Model::Submi
 typedef std::function<void(const AgentRegistryControlClient*, const Model::TagResourceRequest&, const Model::TagResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     TagResourceResponseReceivedHandler;
+typedef std::function<void(const AgentRegistryControlClient*, const Model::UnquarantineRegisteredWorkloadRequest&,
+                           const Model::UnquarantineRegisteredWorkloadOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UnquarantineRegisteredWorkloadResponseReceivedHandler;
 typedef std::function<void(const AgentRegistryControlClient*, const Model::UntagResourceRequest&, const Model::UntagResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UntagResourceResponseReceivedHandler;

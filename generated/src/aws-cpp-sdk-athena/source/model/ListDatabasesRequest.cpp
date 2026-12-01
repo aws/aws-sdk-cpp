@@ -4,47 +4,44 @@
  */
 
 #include <aws/athena/model/ListDatabasesRequest.h>
+#include <aws/core/http/URI.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 
 #include <utility>
 
 using namespace Aws::Athena::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
+using namespace Aws::Http;
 
-Aws::String ListDatabasesRequest::SerializePayload() const {
-  JsonValue payload;
+Aws::String ListDatabasesRequest::SerializePayload() const { return {}; }
 
-  if (m_catalogNameHasBeenSet) {
-    payload.WithString("CatalogName", m_catalogName);
-  }
-
+void ListDatabasesRequest::AddQueryStringParameters(URI& uri) const {
+  Aws::StringStream ss;
   if (m_nextTokenHasBeenSet) {
-    payload.WithString("NextToken", m_nextToken);
+    ss << m_nextToken;
+    uri.AddQueryStringParameter("NextToken", ss.str());
+    ss.str("");
   }
 
   if (m_maxResultsHasBeenSet) {
-    payload.WithInteger("MaxResults", m_maxResults);
+    ss << m_maxResults;
+    uri.AddQueryStringParameter("MaxResults", ss.str());
+    ss.str("");
   }
 
   if (m_workGroupHasBeenSet) {
-    payload.WithString("WorkGroup", m_workGroup);
+    ss << m_workGroup;
+    uri.AddQueryStringParameter("WorkGroup", ss.str());
+    ss.str("");
   }
 
   if (m_attributesToGetHasBeenSet) {
-    Aws::Utils::Array<JsonValue> attributesToGetJsonList(m_attributesToGet.size());
-    for (unsigned attributesToGetIndex = 0; attributesToGetIndex < attributesToGetJsonList.GetLength(); ++attributesToGetIndex) {
-      attributesToGetJsonList[attributesToGetIndex].AsString(
-          DatabaseAttributesMapper::GetNameForDatabaseAttributes(m_attributesToGet[attributesToGetIndex]));
+    for (const auto& item : m_attributesToGet) {
+      ss << DatabaseAttributesMapper::GetNameForDatabaseAttributes(item);
+      uri.AddQueryStringParameter("AttributesToGet", ss.str());
+      ss.str("");
     }
-    payload.WithArray("AttributesToGet", std::move(attributesToGetJsonList));
   }
-
-  return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection ListDatabasesRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.ListDatabases"));
-  return headers;
 }

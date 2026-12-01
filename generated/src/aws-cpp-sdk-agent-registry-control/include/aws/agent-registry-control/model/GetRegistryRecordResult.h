@@ -8,8 +8,10 @@
 #include <aws/agent-registry-control/model/CustomMetadataSchemaComplianceStatus.h>
 #include <aws/agent-registry-control/model/Descriptors.h>
 #include <aws/agent-registry-control/model/Provenance.h>
+#include <aws/agent-registry-control/model/QuarantineStatus.h>
 #include <aws/agent-registry-control/model/RecordType.h>
 #include <aws/agent-registry-control/model/RegistryRecordArtifactDownload.h>
+#include <aws/agent-registry-control/model/RegistryRecordPublisherAssociation.h>
 #include <aws/agent-registry-control/model/RegistryRecordStatus.h>
 #include <aws/agent-registry-control/model/RegistryRecordSynchronizedSource.h>
 #include <aws/core/http/HttpResponse.h>
@@ -365,6 +367,92 @@ class GetRegistryRecordResult {
 
   ///@{
   /**
+   * <p>The quarantine status of the workload that the record describes. Absent when
+   * the workload is not quarantined.</p>
+   */
+  inline QuarantineStatus GetQuarantineStatus() const { return m_quarantineStatus; }
+  inline void SetQuarantineStatus(QuarantineStatus value) {
+    m_quarantineStatusHasBeenSet = true;
+    m_quarantineStatus = value;
+  }
+  inline GetRegistryRecordResult& WithQuarantineStatus(QuarantineStatus value) {
+    SetQuarantineStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Web Services account ID that quarantined the workload.</p>
+   */
+  inline const Aws::String& GetQuarantinedBy() const { return m_quarantinedBy; }
+  template <typename QuarantinedByT = Aws::String>
+  void SetQuarantinedBy(QuarantinedByT&& value) {
+    m_quarantinedByHasBeenSet = true;
+    m_quarantinedBy = std::forward<QuarantinedByT>(value);
+  }
+  template <typename QuarantinedByT = Aws::String>
+  GetRegistryRecordResult& WithQuarantinedBy(QuarantinedByT&& value) {
+    SetQuarantinedBy(std::forward<QuarantinedByT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The timestamp when the workload was quarantined.</p>
+   */
+  inline const Aws::Utils::DateTime& GetQuarantinedAt() const { return m_quarantinedAt; }
+  template <typename QuarantinedAtT = Aws::Utils::DateTime>
+  void SetQuarantinedAt(QuarantinedAtT&& value) {
+    m_quarantinedAtHasBeenSet = true;
+    m_quarantinedAt = std::forward<QuarantinedAtT>(value);
+  }
+  template <typename QuarantinedAtT = Aws::Utils::DateTime>
+  GetRegistryRecordResult& WithQuarantinedAt(QuarantinedAtT&& value) {
+    SetQuarantinedAt(std::forward<QuarantinedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The reason that the account in <code>quarantinedBy</code> gave for the
+   * quarantine.</p>
+   */
+  inline const Aws::String& GetQuarantineReason() const { return m_quarantineReason; }
+  template <typename QuarantineReasonT = Aws::String>
+  void SetQuarantineReason(QuarantineReasonT&& value) {
+    m_quarantineReasonHasBeenSet = true;
+    m_quarantineReason = std::forward<QuarantineReasonT>(value);
+  }
+  template <typename QuarantineReasonT = Aws::String>
+  GetRegistryRecordResult& WithQuarantineReason(QuarantineReasonT&& value) {
+    SetQuarantineReason(std::forward<QuarantineReasonT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The association between the registry record and a publisher. Present only
+   * when the registry record is associated with a publisher.</p>
+   */
+  inline const RegistryRecordPublisherAssociation& GetPublisherAssociation() const { return m_publisherAssociation; }
+  template <typename PublisherAssociationT = RegistryRecordPublisherAssociation>
+  void SetPublisherAssociation(PublisherAssociationT&& value) {
+    m_publisherAssociationHasBeenSet = true;
+    m_publisherAssociation = std::forward<PublisherAssociationT>(value);
+  }
+  template <typename PublisherAssociationT = RegistryRecordPublisherAssociation>
+  GetRegistryRecordResult& WithPublisherAssociation(PublisherAssociationT&& value) {
+    SetPublisherAssociation(std::forward<PublisherAssociationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The skill package of the record's latest revision, including a revision in
    * <code>DRAFT</code> or <code>PENDING_APPROVAL</code> status, as a download URL
    * and a SHA-256 checksum. While an update of the record is in progress or after it
@@ -463,6 +551,16 @@ class GetRegistryRecordResult {
 
   CustomMetadataSchemaComplianceStatus m_customMetadataSchemaComplianceStatus{CustomMetadataSchemaComplianceStatus::NOT_SET};
 
+  QuarantineStatus m_quarantineStatus{QuarantineStatus::NOT_SET};
+
+  Aws::String m_quarantinedBy;
+
+  Aws::Utils::DateTime m_quarantinedAt{};
+
+  Aws::String m_quarantineReason;
+
+  RegistryRecordPublisherAssociation m_publisherAssociation;
+
   RegistryRecordArtifactDownload m_artifact;
 
   RegistryRecordSynchronizedSource m_synchronizedSource;
@@ -487,6 +585,11 @@ class GetRegistryRecordResult {
   bool m_createdByHasBeenSet = false;
   bool m_customMetadataHasBeenSet = false;
   bool m_customMetadataSchemaComplianceStatusHasBeenSet = false;
+  bool m_quarantineStatusHasBeenSet = false;
+  bool m_quarantinedByHasBeenSet = false;
+  bool m_quarantinedAtHasBeenSet = false;
+  bool m_quarantineReasonHasBeenSet = false;
+  bool m_publisherAssociationHasBeenSet = false;
   bool m_artifactHasBeenSet = false;
   bool m_synchronizedSourceHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;

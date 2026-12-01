@@ -51,5 +51,9 @@ Aws::String CreatePodIdentityAssociationRequest::SerializePayload() const {
     payload.WithString("policy", m_policy);
   }
 
+  if (m_workloadIdentityConfigHasBeenSet) {
+    payload.WithObject("workloadIdentityConfig", m_workloadIdentityConfig.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

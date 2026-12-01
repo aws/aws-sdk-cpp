@@ -34,9 +34,12 @@ class AutoDetectionConfiguration {
 
   ///@{
   /**
-   * <p>The source from which resources are detected. For example,
-   * <code>ORGANIZATION</code> sources resources from all member accounts of an
-   * Amazon Web Services organization.</p>
+   * <p>The registry detects resources from this source. Valid values are:</p> <ul>
+   * <li> <p> <code>ORGANIZATION</code> – Sources resources from the management
+   * account and all member accounts of an Amazon Web Services organization.</p>
+   * </li> <li> <p> <code>ACCOUNT</code> – Sources resources from only the Amazon Web
+   * Services account that owns the registry, and doesn't require an
+   * organization.</p> </li> </ul>
    */
   inline AutoDetectionScope GetScope() const { return m_scope; }
   inline bool ScopeHasBeenSet() const { return m_scopeHasBeenSet; }

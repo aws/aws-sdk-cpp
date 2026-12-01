@@ -7,6 +7,7 @@
 #include <aws/acm-pca/ACMPCARequest.h>
 #include <aws/acm-pca/ACMPCA_EXPORTS.h>
 #include <aws/acm-pca/model/ApiPassthrough.h>
+#include <aws/acm-pca/model/IssueCertificateReturnValue.h>
 #include <aws/acm-pca/model/SigningAlgorithm.h>
 #include <aws/acm-pca/model/Validity.h>
 #include <aws/core/utils/Array.h>
@@ -248,6 +249,26 @@ class IssueCertificateRequest : public ACMPCARequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies what the response contains. With <code>ARN</code>, the default, the
+   * response contains only the ARN of the issued certificate. With
+   * <code>CERTIFICATE</code>, the response also contains the issued certificate and
+   * its certificate chain. To use <code>CERTIFICATE</code>, you must have the
+   * <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+   */
+  inline IssueCertificateReturnValue GetReturnValues() const { return m_returnValues; }
+  inline bool ReturnValuesHasBeenSet() const { return m_returnValuesHasBeenSet; }
+  inline void SetReturnValues(IssueCertificateReturnValue value) {
+    m_returnValuesHasBeenSet = true;
+    m_returnValues = value;
+  }
+  inline IssueCertificateRequest& WithReturnValues(IssueCertificateReturnValue value) {
+    SetReturnValues(value);
+    return *this;
+  }
+  ///@}
  private:
   ApiPassthrough m_apiPassthrough;
 
@@ -264,6 +285,8 @@ class IssueCertificateRequest : public ACMPCARequest {
   Validity m_validityNotBefore;
 
   Aws::String m_idempotencyToken;
+
+  IssueCertificateReturnValue m_returnValues{IssueCertificateReturnValue::NOT_SET};
   bool m_apiPassthroughHasBeenSet = false;
   bool m_certificateAuthorityArnHasBeenSet = false;
   bool m_csrHasBeenSet = false;
@@ -272,6 +295,7 @@ class IssueCertificateRequest : public ACMPCARequest {
   bool m_validityHasBeenSet = false;
   bool m_validityNotBeforeHasBeenSet = false;
   bool m_idempotencyTokenHasBeenSet = false;
+  bool m_returnValuesHasBeenSet = false;
 };
 
 }  // namespace Model

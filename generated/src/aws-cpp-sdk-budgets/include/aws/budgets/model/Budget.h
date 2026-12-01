@@ -6,12 +6,15 @@
 #pragma once
 #include <aws/budgets/Budgets_EXPORTS.h>
 #include <aws/budgets/model/AutoAdjustData.h>
+#include <aws/budgets/model/BudgetLimitDimension.h>
 #include <aws/budgets/model/BudgetType.h>
 #include <aws/budgets/model/CalculatedSpend.h>
 #include <aws/budgets/model/Expression.h>
 #include <aws/budgets/model/HealthStatus.h>
 #include <aws/budgets/model/Metric.h>
 #include <aws/budgets/model/Spend.h>
+#include <aws/budgets/model/SpendAttribution.h>
+#include <aws/budgets/model/SpendSummary.h>
 #include <aws/budgets/model/TimePeriod.h>
 #include <aws/budgets/model/TimeUnit.h>
 #include <aws/core/utils/DateTime.h>
@@ -91,6 +94,61 @@ class Budget {
   template <typename BudgetLimitT = Spend>
   Budget& WithBudgetLimit(BudgetLimitT&& value) {
     SetBudgetLimit(std::forward<BudgetLimitT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The dimension that the budget limit applies to. When you set a dimension, the
+   * <code>BudgetLimit</code> applies to each value of that dimension separately
+   * instead of to the budget as a whole. For example, with the
+   * <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their
+   * own limit of <code>BudgetLimit</code>.</p> <p>If you don't set
+   * <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the
+   * budget. You can specify at most one dimension. The dimension key must be the
+   * same value as the budget's <code>SpendAttributions</code>.</p>
+   */
+  inline const Aws::Vector<BudgetLimitDimension>& GetBudgetLimitDimensions() const { return m_budgetLimitDimensions; }
+  inline bool BudgetLimitDimensionsHasBeenSet() const { return m_budgetLimitDimensionsHasBeenSet; }
+  template <typename BudgetLimitDimensionsT = Aws::Vector<BudgetLimitDimension>>
+  void SetBudgetLimitDimensions(BudgetLimitDimensionsT&& value) {
+    m_budgetLimitDimensionsHasBeenSet = true;
+    m_budgetLimitDimensions = std::forward<BudgetLimitDimensionsT>(value);
+  }
+  template <typename BudgetLimitDimensionsT = Aws::Vector<BudgetLimitDimension>>
+  Budget& WithBudgetLimitDimensions(BudgetLimitDimensionsT&& value) {
+    SetBudgetLimitDimensions(std::forward<BudgetLimitDimensionsT>(value));
+    return *this;
+  }
+  template <typename BudgetLimitDimensionsT = BudgetLimitDimension>
+  Budget& AddBudgetLimitDimensions(BudgetLimitDimensionsT&& value) {
+    m_budgetLimitDimensionsHasBeenSet = true;
+    m_budgetLimitDimensions.emplace_back(std::forward<BudgetLimitDimensionsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The kind of principal whose spend counts toward the budget. You can specify
+   * exactly one value.</p>
+   */
+  inline const Aws::Vector<SpendAttribution>& GetSpendAttributions() const { return m_spendAttributions; }
+  inline bool SpendAttributionsHasBeenSet() const { return m_spendAttributionsHasBeenSet; }
+  template <typename SpendAttributionsT = Aws::Vector<SpendAttribution>>
+  void SetSpendAttributions(SpendAttributionsT&& value) {
+    m_spendAttributionsHasBeenSet = true;
+    m_spendAttributions = std::forward<SpendAttributionsT>(value);
+  }
+  template <typename SpendAttributionsT = Aws::Vector<SpendAttribution>>
+  Budget& WithSpendAttributions(SpendAttributionsT&& value) {
+    SetSpendAttributions(std::forward<SpendAttributionsT>(value));
+    return *this;
+  }
+  inline Budget& AddSpendAttributions(SpendAttribution value) {
+    m_spendAttributionsHasBeenSet = true;
+    m_spendAttributions.push_back(value);
     return *this;
   }
   ///@}
@@ -344,10 +402,36 @@ class Budget {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>A read-only summary of the budget's spend for the current period.
+   * <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field
+   * for budgets that use the <code>PublicOnDemandCost</code> or
+   * <code>EstimatedContractedCost</code> metric. You can't set it in
+   * <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>
+   */
+  inline const SpendSummary& GetSpendSummary() const { return m_spendSummary; }
+  inline bool SpendSummaryHasBeenSet() const { return m_spendSummaryHasBeenSet; }
+  template <typename SpendSummaryT = SpendSummary>
+  void SetSpendSummary(SpendSummaryT&& value) {
+    m_spendSummaryHasBeenSet = true;
+    m_spendSummary = std::forward<SpendSummaryT>(value);
+  }
+  template <typename SpendSummaryT = SpendSummary>
+  Budget& WithSpendSummary(SpendSummaryT&& value) {
+    SetSpendSummary(std::forward<SpendSummaryT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_budgetName;
 
   Spend m_budgetLimit;
+
+  Aws::Vector<BudgetLimitDimension> m_budgetLimitDimensions;
+
+  Aws::Vector<SpendAttribution> m_spendAttributions;
 
   Aws::Map<Aws::String, Spend> m_plannedBudgetLimits;
 
@@ -370,8 +454,12 @@ class Budget {
   Aws::String m_billingViewArn;
 
   HealthStatus m_healthStatus;
+
+  SpendSummary m_spendSummary;
   bool m_budgetNameHasBeenSet = false;
   bool m_budgetLimitHasBeenSet = false;
+  bool m_budgetLimitDimensionsHasBeenSet = false;
+  bool m_spendAttributionsHasBeenSet = false;
   bool m_plannedBudgetLimitsHasBeenSet = false;
   bool m_timeUnitHasBeenSet = false;
   bool m_timePeriodHasBeenSet = false;
@@ -383,6 +471,7 @@ class Budget {
   bool m_metricsHasBeenSet = false;
   bool m_billingViewArnHasBeenSet = false;
   bool m_healthStatusHasBeenSet = false;
+  bool m_spendSummaryHasBeenSet = false;
 };
 
 }  // namespace Model

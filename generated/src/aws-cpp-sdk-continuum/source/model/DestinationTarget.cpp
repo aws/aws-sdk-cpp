@@ -26,6 +26,10 @@ DestinationTarget& DestinationTarget::operator=(JsonView jsonValue) {
     m_github = jsonValue.GetObject("github");
     m_githubHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("gitlab")) {
+    m_gitlab = jsonValue.GetObject("gitlab");
+    m_gitlabHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue DestinationTarget::Jsonize() const {
 
   if (m_githubHasBeenSet) {
     payload.WithObject("github", m_github.Jsonize());
+  }
+
+  if (m_gitlabHasBeenSet) {
+    payload.WithObject("gitlab", m_gitlab.Jsonize());
   }
 
   return payload;

@@ -78,10 +78,18 @@ RegistryRecordSummary& RegistryRecordSummary::operator=(JsonView jsonValue) {
     }
     m_provenanceSummaryListHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("publisherAssociation")) {
+    m_publisherAssociation = jsonValue.GetObject("publisherAssociation");
+    m_publisherAssociationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("customMetadataSchemaComplianceStatus")) {
     m_customMetadataSchemaComplianceStatus = CustomMetadataSchemaComplianceStatusMapper::GetCustomMetadataSchemaComplianceStatusForName(
         jsonValue.GetString("customMetadataSchemaComplianceStatus"));
     m_customMetadataSchemaComplianceStatusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("quarantineStatus")) {
+    m_quarantineStatus = QuarantineStatusMapper::GetQuarantineStatusForName(jsonValue.GetString("quarantineStatus"));
+    m_quarantineStatusHasBeenSet = true;
   }
   return *this;
 }
@@ -150,10 +158,18 @@ JsonValue RegistryRecordSummary::Jsonize() const {
     payload.WithArray("provenanceSummaryList", std::move(provenanceSummaryListJsonList));
   }
 
+  if (m_publisherAssociationHasBeenSet) {
+    payload.WithObject("publisherAssociation", m_publisherAssociation.Jsonize());
+  }
+
   if (m_customMetadataSchemaComplianceStatusHasBeenSet) {
     payload.WithString(
         "customMetadataSchemaComplianceStatus",
         CustomMetadataSchemaComplianceStatusMapper::GetNameForCustomMetadataSchemaComplianceStatus(m_customMetadataSchemaComplianceStatus));
+  }
+
+  if (m_quarantineStatusHasBeenSet) {
+    payload.WithString("quarantineStatus", QuarantineStatusMapper::GetNameForQuarantineStatus(m_quarantineStatus));
   }
 
   return payload;

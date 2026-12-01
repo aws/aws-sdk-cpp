@@ -35,7 +35,7 @@ class StartIntegrationAuthorizationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The provider to authorize. Only GITHUB is supported.</p>
+   * <p>Provider to authorize.</p>
    */
   inline IntegrationAuthorizationProviderType GetProviderType() const { return m_providerType; }
   inline bool ProviderTypeHasBeenSet() const { return m_providerTypeHasBeenSet; }
@@ -51,11 +51,8 @@ class StartIntegrationAuthorizationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The name the integration will be created with. When specified, the request
-   * fails with ConflictException if an integration with this name already exists in
-   * the account, before the caller leaves for the provider. The name is only
-   * checked: it is not reserved, stored, or authorized. CreateIntegration requires
-   * its own name, checks it again, and may use a different one.</p>
+   * <p>Optional name the resulting integration will be created with. When set, the
+   * service pre-reserves the name against the forwarded customer account.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }

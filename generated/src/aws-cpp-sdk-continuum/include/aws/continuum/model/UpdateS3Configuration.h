@@ -34,8 +34,7 @@ class UpdateS3Configuration {
 
   ///@{
   /**
-   * <p>The role to use. Supply the current role when rotating only the external ID.
-   * The caller must be allowed to pass this exact role to Continuum.</p>
+   * <p>Role to use. Supply the current role when rotating only the external ID.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
@@ -53,9 +52,8 @@ class UpdateS3Configuration {
 
   ///@{
   /**
-   * <p>The replacement external ID used when assuming the supplied role. If omitted,
-   * the existing external ID is preserved. This value is sensitive and is never
-   * included in the public integration response.</p>
+   * <p>If omitted, the existing external ID is preserved. Sensitive; never included
+   * on read.</p>
    */
   inline const Aws::String& GetExternalId() const { return m_externalId; }
   inline bool ExternalIdHasBeenSet() const { return m_externalIdHasBeenSet; }

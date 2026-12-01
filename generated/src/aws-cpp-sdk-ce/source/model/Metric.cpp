@@ -27,6 +27,7 @@ static const int CONTRACTED_COST_HASH = HashingUtils::HashString("CONTRACTED_COS
 static const int BILLED_COST_HASH = HashingUtils::HashString("BILLED_COST");
 static const int PUBLIC_EQUIVALENT_BILLED_COST_HASH = HashingUtils::HashString("PUBLIC_EQUIVALENT_BILLED_COST");
 static const int PUBLIC_ON_DEMAND_COST_HASH = HashingUtils::HashString("PUBLIC_ON_DEMAND_COST");
+static const int ESTIMATED_CONTRACTED_COST_HASH = HashingUtils::HashString("ESTIMATED_CONTRACTED_COST");
 
 Metric GetMetricForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -54,6 +55,8 @@ Metric GetMetricForName(const Aws::String& name) {
     return Metric::PUBLIC_EQUIVALENT_BILLED_COST;
   } else if (hashCode == PUBLIC_ON_DEMAND_COST_HASH) {
     return Metric::PUBLIC_ON_DEMAND_COST;
+  } else if (hashCode == ESTIMATED_CONTRACTED_COST_HASH) {
+    return Metric::ESTIMATED_CONTRACTED_COST;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -92,6 +95,8 @@ Aws::String GetNameForMetric(Metric enumValue) {
       return "PUBLIC_EQUIVALENT_BILLED_COST";
     case Metric::PUBLIC_ON_DEMAND_COST:
       return "PUBLIC_ON_DEMAND_COST";
+    case Metric::ESTIMATED_CONTRACTED_COST:
+      return "ESTIMATED_CONTRACTED_COST";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -38,6 +38,9 @@ Aws::String CreateCertificateAuthorityRequest::SerializePayload() const {
   if (m_usageModeHasBeenSet) {
     mapSize++;
   }
+  if (m_serviceAffiliationHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -80,6 +83,11 @@ Aws::String CreateCertificateAuthorityRequest::SerializePayload() const {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("UsageMode"));
     encoder.WriteText(
         Aws::Crt::ByteCursorFromCString(CertificateAuthorityUsageModeMapper::GetNameForCertificateAuthorityUsageMode(m_usageMode).c_str()));
+  }
+
+  if (m_serviceAffiliationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ServiceAffiliation"));
+    m_serviceAffiliation.CborEncode(encoder);
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

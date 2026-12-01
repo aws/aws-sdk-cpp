@@ -87,17 +87,29 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   virtual ~AgentRegistryControlClient();
 
   /**
-   * <p>Associate a registry record with a publisher and assign the record a public
-   * identifier under the publisher's domain. The registry record must be APPROVED
-   * and the publisher must be ACTIVE. A registry record can have only one publisher
-   * association. The new association starts in PENDING_APPROVAL until a curator
-   * approves or rejects it. A ConflictException (HTTP 409) means the publisher is
-   * not ACTIVE yet, the registry record already has an association, or another
-   * registry record already holds the public identifier. To retry safely, repeat the
-   * request with the same clientToken; a retry returns the original association. If
-   * the publisher has reached its association quota, the request fails with
-   * ServiceQuotaExceededException (HTTP 402). Remove an unused association or
-   * request a quota increase.</p><p><h3>See Also:</h3>   <a
+   * <p>Associates a registry record in Amazon Web Services Agent Registry with a
+   * publisher and assigns the record a public identifier under the publisher's
+   * verified domain. The registry record must be <code>APPROVED</code>, and the
+   * publisher must be <code>ACTIVE</code>. A registry record supports only one
+   * publisher association. The new association starts in
+   * <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling
+   * <code>UpdatePublisherAssociationApprovalStatus</code>.</p> <p>The request fails
+   * with <code>ConflictException</code> in these cases:</p> <ul> <li> <p>The
+   * publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its
+   * status.</p> </li> <li> <p>The registry record already has an association. To
+   * change it, call <code>DisassociatePublisher</code> first.</p> </li> <li>
+   * <p>Another registry record already uses the same public identifier. Specify a
+   * different <code>subdomain</code> or different <code>categories</code>.</p> </li>
+   * </ul> <p>To retry safely, repeat the request with the same
+   * <code>clientToken</code>. A retry returns the original association instead of
+   * failing.</p> <p>If the publisher has reached its association quota, the request
+   * fails with <code>ServiceQuotaExceededException</code>. You can remove an unused
+   * association or request a quota increase.</p> <p>If your account doesn't own the
+   * registry record, the request fails with <code>AccessDeniedException</code>. Call
+   * the operation from the account that owns the registry record.</p> <p>If a
+   * service that the request depends on is temporarily unavailable, the request
+   * fails with <code>DependencyException</code>. Retry the request.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/AssociatePublisher">AWS
    * API Reference</a></p>
    */
@@ -123,18 +135,18 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Create a publisher for a domain you control. The publisher starts in
-   * ACTION_REQUIRED, and the response includes a domainChallenge. To verify the
-   * domain, create a DNS TXT record with the challenge's recordName and recordValue.
-   * When the registry finds the record, the publisher becomes ACTIVE and you can
-   * associate registry records with it. Your account can have one publisher per
-   * domain. Creating a second publisher for the same domain fails with
-   * ConflictException unless the request repeats the original clientToken, which
-   * returns the existing publisher. The request also fails with ConflictException
-   * when another account has already verified the domain. If your account has
-   * reached its Publisher quota, the request fails with
-   * ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request
-   * a quota increase.</p><p><h3>See Also:</h3>   <a
+   * <p>Creates a publisher for a domain that you control. With a publisher, you can
+   * assign public identifiers under your domain to registry records. The publisher
+   * starts in <code>ACTION_REQUIRED</code> and becomes <code>ACTIVE</code> after you
+   * complete the <code>domainChallenge</code> in the response.</p> <p>Your account
+   * can have one publisher for each domain. Creating a second publisher for the same
+   * domain fails with <code>ConflictException</code>, unless the request repeats the
+   * original <code>clientToken</code>, which returns the existing publisher. The
+   * request also fails with <code>ConflictException</code> if another account has
+   * already verified the domain. If your account has reached its publisher quota,
+   * the request fails with <code>ServiceQuotaExceededException</code>. You can
+   * delete an unused publisher or request a quota increase.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreatePublisher">AWS
    * API Reference</a></p>
    */
@@ -221,14 +233,15 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Delete a publisher. A successful call returns an empty response. You can't
-   * delete a publisher that has registry record associations; disassociate every
-   * registry record from it first. The request fails with ConflictException while
-   * the publisher has associations or another delete is in progress. Association
-   * removals can take a few seconds to be reflected, so a delete that follows a
-   * disassociation can briefly fail with ConflictException; retry after a short
-   * wait. If the publisher ARN names your account and the publisher doesn't exist,
-   * the request fails with ResourceNotFoundException.</p><p><h3>See Also:</h3>   <a
+   * <p>Deletes a publisher. You can't delete a publisher that has registry record
+   * associations. Call <code>DisassociatePublisher</code> for each associated
+   * registry record first. The request fails with <code>ConflictException</code>
+   * while the publisher has associations or while another delete of the publisher is
+   * in progress. Association removals can take a few seconds to take effect, so a
+   * delete that follows a disassociation can briefly fail with
+   * <code>ConflictException</code>. Retry after a short wait. If the publisher ARN
+   * is in your account and the publisher doesn't exist, the request fails with
+   * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DeletePublisher">AWS
    * API Reference</a></p>
    */
@@ -306,11 +319,10 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Remove a registry record's publisher association and release its public
-   * identifier. A successful call returns an empty response. Disassociating a
-   * registry record that has no association succeeds. If another account created the
-   * association, the request fails with AccessDeniedException.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Removes the publisher association from a registry record and releases the
+   * record's public identifier. Disassociating a registry record that has no
+   * association succeeds. If another account created the association, the request
+   * fails with <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DisassociatePublisher">AWS
    * API Reference</a></p>
    */
@@ -336,10 +348,10 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Get a publisher, including its verification status and the DNS challenge for
-   * its domain. If the publisher ARN names your account and the publisher doesn't
-   * exist, the request fails with ResourceNotFoundException.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Gets a publisher, including its domain verification status and the Domain
+   * Name System (DNS) challenge for its domain. If the publisher ARN is in your
+   * account and the publisher doesn't exist, the request fails with
+   * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/GetPublisher">AWS
    * API Reference</a></p>
    */
@@ -419,11 +431,12 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>List the registry record associations your account created. Pass publisherArn
-   * to list only the associations for that publisher; omit it to list associations
-   * across all publishers. Results are eventually consistent, so an association you
-   * just created or removed can take a few seconds to appear in or disappear from
-   * the list.</p><p><h3>See Also:</h3>   <a
+   * <p>Lists the registry record associations that your account created. Specify
+   * <code>publisherArn</code> to list only the associations for that publisher, or
+   * omit it to list associations across all of your publishers. Results are
+   * eventually consistent, so an association that you just created or removed can
+   * take a few seconds to appear in or disappear from the list.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublisherAssociations">AWS
    * API Reference</a></p>
    */
@@ -452,8 +465,9 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>List the publishers your account owns, followed by the ACTIVE publishers
-   * shared with your account.</p><p><h3>See Also:</h3>   <a
+   * <p>Lists the publishers that your account owns, followed by the
+   * <code>ACTIVE</code> publishers that are shared with your account.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublishers">AWS
    * API Reference</a></p>
    */
@@ -561,6 +575,38 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
+   * <p>Quarantines the workload that a registry record describes. The service denies
+   * invocations of the workload and stops its active sessions. The operation is
+   * asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine
+   * status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkload">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::QuarantineRegisteredWorkloadOutcome QuarantineRegisteredWorkload(
+      const Model::QuarantineRegisteredWorkloadRequest& request) const;
+
+  /**
+   * A Callable wrapper for QuarantineRegisteredWorkload that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename QuarantineRegisteredWorkloadRequestT = Model::QuarantineRegisteredWorkloadRequest>
+  Model::QuarantineRegisteredWorkloadOutcomeCallable QuarantineRegisteredWorkloadCallable(
+      const QuarantineRegisteredWorkloadRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::QuarantineRegisteredWorkload, request);
+  }
+
+  /**
+   * An Async wrapper for QuarantineRegisteredWorkload that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename QuarantineRegisteredWorkloadRequestT = Model::QuarantineRegisteredWorkloadRequest>
+  void QuarantineRegisteredWorkloadAsync(const QuarantineRegisteredWorkloadRequestT& request,
+                                         const QuarantineRegisteredWorkloadResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::QuarantineRegisteredWorkload, request, handler, context);
+  }
+
+  /**
    * <p>Submits a DRAFT registry record for approval, moving it into the registry's
    * approval workflow. Depending on the registry's approval configuration, the
    * record is either auto-approved or set to PENDING_APPROVAL for a curator to
@@ -622,6 +668,39 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
+   * <p>Lifts the quarantine on the workload that a registry record describes. You
+   * can call this operation from any registry that has auto-detection enabled and
+   * whose auto-detected record comes from the quarantined workload. This operation
+   * is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record
+   * no longer has a quarantine status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkload">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UnquarantineRegisteredWorkloadOutcome UnquarantineRegisteredWorkload(
+      const Model::UnquarantineRegisteredWorkloadRequest& request) const;
+
+  /**
+   * A Callable wrapper for UnquarantineRegisteredWorkload that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UnquarantineRegisteredWorkloadRequestT = Model::UnquarantineRegisteredWorkloadRequest>
+  Model::UnquarantineRegisteredWorkloadOutcomeCallable UnquarantineRegisteredWorkloadCallable(
+      const UnquarantineRegisteredWorkloadRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::UnquarantineRegisteredWorkload, request);
+  }
+
+  /**
+   * An Async wrapper for UnquarantineRegisteredWorkload that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UnquarantineRegisteredWorkloadRequestT = Model::UnquarantineRegisteredWorkloadRequest>
+  void UnquarantineRegisteredWorkloadAsync(const UnquarantineRegisteredWorkloadRequestT& request,
+                                           const UnquarantineRegisteredWorkloadResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::UnquarantineRegisteredWorkload, request, handler, context);
+  }
+
+  /**
    * <p>Removes one or more tags from the specified Amazon Web Services Agent
    * Registry resource. The operation removes only the tags whose keys you supply;
    * other tags on the resource remain unchanged.</p><p><h3>See Also:</h3>   <a
@@ -649,16 +728,16 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Record the curator's decision (APPROVED or REJECTED) on a registry record's
-   * publisher association. A successful call returns an empty response. Repeating
-   * the decision the association already holds changes nothing; the same
-   * approvalStatus with a different approvalStatusReason updates the reason. If the
-   * caller has no publisher association for the registry record, the request fails
-   * with AccessDeniedException. A ConflictException (HTTP 409) means the association
-   * is not in a state that accepts the decision (e.g. not
-   * PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the request was being
-   * applied; read it again before deciding whether to resubmit.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>,
+   * on the publisher association of a registry record. Repeating the decision that
+   * the association already has changes nothing. The same
+   * <code>approvalStatus</code> with a different <code>approvalStatusReason</code>
+   * updates the reason. If you have no access to a publisher association for the
+   * registry record, the request fails with <code>AccessDeniedException</code>. The
+   * request fails with <code>ConflictException</code> if the association isn't in a
+   * status that accepts the decision, such as <code>SUSPENDED</code>, or if it
+   * changed while the request was being applied. Get the association again before
+   * you decide whether to resubmit.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UpdatePublisherAssociationApprovalStatus">AWS
    * API Reference</a></p>
    */
@@ -779,13 +858,14 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Restart domain verification for a publisher in FAILED or SUSPENDED. The
-   * publisher returns to ACTION_REQUIRED with a new domainChallenge, which the
-   * response includes. Update the DNS TXT record with the new recordValue; the
+   * <p>Restarts domain verification for a publisher that is <code>FAILED</code> or
+   * <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code>
+   * with a new <code>domainChallenge</code>, which the response includes. Update the
+   * Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The
    * previous value no longer verifies the domain. The request fails with
-   * ConflictException when the publisher is ACTIVE, verification is already in
-   * progress (ACTION_REQUIRED), or the publisher is being deleted.</p><p><h3>See
-   * Also:</h3>   <a
+   * <code>ConflictException</code> if the publisher is <code>ACTIVE</code>,
+   * verification is already in progress (<code>ACTION_REQUIRED</code>), or the
+   * publisher is being deleted.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ValidatePublisher">AWS
    * API Reference</a></p>
    */

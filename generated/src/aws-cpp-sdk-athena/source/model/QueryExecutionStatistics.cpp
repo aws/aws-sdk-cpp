@@ -58,6 +58,10 @@ QueryExecutionStatistics& QueryExecutionStatistics::operator=(JsonView jsonValue
     m_dpuCount = jsonValue.GetDouble("DpuCount");
     m_dpuCountHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("DpuConsumedInMillis")) {
+    m_dpuConsumedInMillis = jsonValue.GetInt64("DpuConsumedInMillis");
+    m_dpuConsumedInMillisHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -102,6 +106,10 @@ JsonValue QueryExecutionStatistics::Jsonize() const {
 
   if (m_dpuCountHasBeenSet) {
     payload.WithDouble("DpuCount", m_dpuCount);
+  }
+
+  if (m_dpuConsumedInMillisHasBeenSet) {
+    payload.WithInt64("DpuConsumedInMillis", m_dpuConsumedInMillis);
   }
 
   return payload;

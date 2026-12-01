@@ -98,6 +98,26 @@ GetRegistryRecordResult& GetRegistryRecordResult::operator=(const Aws::AmazonWeb
         jsonValue.GetString("customMetadataSchemaComplianceStatus"));
     m_customMetadataSchemaComplianceStatusHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("quarantineStatus")) {
+    m_quarantineStatus = QuarantineStatusMapper::GetQuarantineStatusForName(jsonValue.GetString("quarantineStatus"));
+    m_quarantineStatusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("quarantinedBy")) {
+    m_quarantinedBy = jsonValue.GetString("quarantinedBy");
+    m_quarantinedByHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("quarantinedAt")) {
+    m_quarantinedAt = jsonValue.GetString("quarantinedAt");
+    m_quarantinedAtHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("quarantineReason")) {
+    m_quarantineReason = jsonValue.GetString("quarantineReason");
+    m_quarantineReasonHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("publisherAssociation")) {
+    m_publisherAssociation = jsonValue.GetObject("publisherAssociation");
+    m_publisherAssociationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("artifact")) {
     m_artifact = jsonValue.GetObject("artifact");
     m_artifactHasBeenSet = true;

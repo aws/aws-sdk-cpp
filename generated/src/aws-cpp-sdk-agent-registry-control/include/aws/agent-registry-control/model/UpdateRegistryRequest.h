@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/agent-registry-control/AgentRegistryControlRequest.h>
 #include <aws/agent-registry-control/AgentRegistryControl_EXPORTS.h>
+#include <aws/agent-registry-control/model/RecordVisibilityConfigurationUpdate.h>
 #include <aws/agent-registry-control/model/UpdatedApprovalConfiguration.h>
 #include <aws/agent-registry-control/model/UpdatedAutoDetectionConfiguration.h>
 #include <aws/agent-registry-control/model/UpdatedCustomMetadataSchemaConfiguration.h>
@@ -171,6 +172,28 @@ class UpdateRegistryRequest : public AgentRegistryControlRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The change to the registry's record visibility configuration. Omit this field
+   * to leave the configuration unchanged, unless a failed update left a
+   * <code>pending</code> change. To use this field, you must also have the
+   * <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the
+   * registry.</p>
+   */
+  inline const RecordVisibilityConfigurationUpdate& GetRecordVisibilityConfiguration() const { return m_recordVisibilityConfiguration; }
+  inline bool RecordVisibilityConfigurationHasBeenSet() const { return m_recordVisibilityConfigurationHasBeenSet; }
+  template <typename RecordVisibilityConfigurationT = RecordVisibilityConfigurationUpdate>
+  void SetRecordVisibilityConfiguration(RecordVisibilityConfigurationT&& value) {
+    m_recordVisibilityConfigurationHasBeenSet = true;
+    m_recordVisibilityConfiguration = std::forward<RecordVisibilityConfigurationT>(value);
+  }
+  template <typename RecordVisibilityConfigurationT = RecordVisibilityConfigurationUpdate>
+  UpdateRegistryRequest& WithRecordVisibilityConfiguration(RecordVisibilityConfigurationT&& value) {
+    SetRecordVisibilityConfiguration(std::forward<RecordVisibilityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_registryId;
 
@@ -185,6 +208,8 @@ class UpdateRegistryRequest : public AgentRegistryControlRequest {
   UpdatedCustomMetadataSchemaConfiguration m_customMetadataSchemaConfiguration;
 
   UpdatedAutoDetectionConfiguration m_autoDetectionConfiguration;
+
+  RecordVisibilityConfigurationUpdate m_recordVisibilityConfiguration;
   bool m_registryIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
@@ -192,6 +217,7 @@ class UpdateRegistryRequest : public AgentRegistryControlRequest {
   bool m_approvalConfigurationHasBeenSet = false;
   bool m_customMetadataSchemaConfigurationHasBeenSet = false;
   bool m_autoDetectionConfigurationHasBeenSet = false;
+  bool m_recordVisibilityConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

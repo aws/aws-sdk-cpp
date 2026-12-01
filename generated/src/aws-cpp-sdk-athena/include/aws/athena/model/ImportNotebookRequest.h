@@ -29,8 +29,6 @@ class ImportNotebookRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
   ///@{
   /**
    * <p>The name of the Spark enabled workgroup to import the notebook to.</p>

@@ -52,6 +52,7 @@
 #include <aws/agent-registry-control/model/CreateRegistryRecordResult.h>
 #include <aws/agent-registry-control/model/CreateRegistryRequest.h>
 #include <aws/agent-registry-control/model/CreateRegistryResult.h>
+#include <aws/agent-registry-control/model/CurrentRecordVisibilityConfiguration.h>
 #include <aws/agent-registry-control/model/CustomClaimValidationType.h>
 #include <aws/agent-registry-control/model/CustomDescriptor.h>
 #include <aws/agent-registry-control/model/CustomJWTAuthorizerConfiguration.h>
@@ -65,9 +66,11 @@
 #include <aws/agent-registry-control/model/DescriptorSource.h>
 #include <aws/agent-registry-control/model/DescriptorSourceFromUrl.h>
 #include <aws/agent-registry-control/model/Descriptors.h>
+#include <aws/agent-registry-control/model/DevOpsAgentAgentSpaceSourceDetails.h>
 #include <aws/agent-registry-control/model/DisassociatePublisherRequest.h>
 #include <aws/agent-registry-control/model/DiscoveryConfiguration.h>
 #include <aws/agent-registry-control/model/DomainChallenge.h>
+#include <aws/agent-registry-control/model/EksDeploymentSourceDetails.h>
 #include <aws/agent-registry-control/model/EncryptionConfiguration.h>
 #include <aws/agent-registry-control/model/EndpointIpAddressType.h>
 #include <aws/agent-registry-control/model/GetPublisherRequest.h>
@@ -100,6 +103,7 @@
 #include <aws/agent-registry-control/model/McpServerDescriptor.h>
 #include <aws/agent-registry-control/model/McpToolsDescriptor.h>
 #include <aws/agent-registry-control/model/OAuth2AuthorizationData.h>
+#include <aws/agent-registry-control/model/PendingRecordVisibilityConfiguration.h>
 #include <aws/agent-registry-control/model/PrivateEndpoint.h>
 #include <aws/agent-registry-control/model/PrivateEndpointOverride.h>
 #include <aws/agent-registry-control/model/Provenance.h>
@@ -107,8 +111,17 @@
 #include <aws/agent-registry-control/model/ProvenanceSummary.h>
 #include <aws/agent-registry-control/model/PublisherAssociation.h>
 #include <aws/agent-registry-control/model/PublisherSummary.h>
+#include <aws/agent-registry-control/model/QuarantineRegisteredWorkloadRequest.h>
+#include <aws/agent-registry-control/model/QuarantineRegisteredWorkloadResult.h>
+#include <aws/agent-registry-control/model/QuarantineStatus.h>
+#include <aws/agent-registry-control/model/QuickAgentSourceDetails.h>
 #include <aws/agent-registry-control/model/RecordType.h>
 #include <aws/agent-registry-control/model/RecordTypeSchemaOverride.h>
+#include <aws/agent-registry-control/model/RecordVisibilityConfigurationChange.h>
+#include <aws/agent-registry-control/model/RecordVisibilityConfigurationDelete.h>
+#include <aws/agent-registry-control/model/RecordVisibilityConfigurationPut.h>
+#include <aws/agent-registry-control/model/RecordVisibilityConfigurationState.h>
+#include <aws/agent-registry-control/model/RecordVisibilityConfigurationUpdate.h>
 #include <aws/agent-registry-control/model/RegistryAuthorizerType.h>
 #include <aws/agent-registry-control/model/RegistryFilter.h>
 #include <aws/agent-registry-control/model/RegistryFilterName.h>
@@ -122,6 +135,7 @@
 #include <aws/agent-registry-control/model/RegistryRecordIamCredentialProvider.h>
 #include <aws/agent-registry-control/model/RegistryRecordOAuthCredentialProvider.h>
 #include <aws/agent-registry-control/model/RegistryRecordOAuthGrantType.h>
+#include <aws/agent-registry-control/model/RegistryRecordPublisherAssociation.h>
 #include <aws/agent-registry-control/model/RegistryRecordStatus.h>
 #include <aws/agent-registry-control/model/RegistryRecordSummary.h>
 #include <aws/agent-registry-control/model/RegistryRecordSynchronizedSource.h>
@@ -138,6 +152,8 @@
 #include <aws/agent-registry-control/model/SubmitRegistryRecordForApprovalResult.h>
 #include <aws/agent-registry-control/model/TagResourceRequest.h>
 #include <aws/agent-registry-control/model/TagResourceResult.h>
+#include <aws/agent-registry-control/model/UnquarantineRegisteredWorkloadRequest.h>
+#include <aws/agent-registry-control/model/UnquarantineRegisteredWorkloadResult.h>
 #include <aws/agent-registry-control/model/UntagResourceRequest.h>
 #include <aws/agent-registry-control/model/UntagResourceResult.h>
 #include <aws/agent-registry-control/model/UpdatePublisherAssociationApprovalStatusRequest.h>

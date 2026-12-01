@@ -42,6 +42,7 @@
 #include <aws/arc-region-switch/ARCRegionswitchClient.h>
 #include <aws/arc-zonal-shift/ARCZonalShiftClient.h>
 #include <aws/artifact/ArtifactClient.h>
+#include <aws/assurance/AssuranceClient.h>
 #include <aws/athena/AthenaClient.h>
 #include <aws/auditmanager/AuditManagerClient.h>
 #include <aws/autoscaling-plans/AutoScalingPlansClient.h>
@@ -121,6 +122,7 @@
 #include <aws/connecthealth/ConnectHealthClient.h>
 #include <aws/connectparticipant/ConnectParticipantClient.h>
 #include <aws/connectscheduling/ConnectSchedulingClient.h>
+#include <aws/context/ContextClient.h>
 #include <aws/continuum/ContinuumClient.h>
 #include <aws/controlcatalog/ControlCatalogClient.h>
 #include <aws/controltower/ControlTowerClient.h>

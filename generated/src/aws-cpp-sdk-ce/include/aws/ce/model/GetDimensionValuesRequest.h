@@ -87,7 +87,10 @@ class GetDimensionValuesRequest : public CostExplorerRequest {
    * </p> <p> <code>PRODUCT_ATTRIBUTE</code> returns the product attribute keys that
    * are available for your costs of supported services, or the values of the key
    * that you specify in <code>DimensionKey</code>. <code>PRODUCT_ATTRIBUTE</code> is
-   * supported only in the <code>COST_AND_USAGE</code> context.</p>
+   * supported only in the <code>COST_AND_USAGE</code> context.</p> <p>
+   * <code>IAM_PRINCIPAL</code>, <code>IDENTITY_CENTER_GROUP</code>, and
+   * <code>IDENTITY_CENTER_USER</code> return values from your artificial
+   * intelligence (AI) usage only.</p>
    */
   inline Dimension GetDimension() const { return m_dimension; }
   inline bool DimensionHasBeenSet() const { return m_dimensionHasBeenSet; }
@@ -133,12 +136,17 @@ class GetDimensionValuesRequest : public CostExplorerRequest {
   ///@{
   /**
    * <p>The context for the call to <code>GetDimensionValues</code>. This can be
-   * <code>RESERVATIONS</code> or <code>COST_AND_USAGE</code>. The default value is
-   * <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>,
-   * the resulting dimension values can be used in the
-   * <code>GetReservationUtilization</code> operation. If the context is set to
-   * <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the
-   * <code>GetCostAndUsage</code> operation.</p> <p>If you set the context to
+   * <code>COST_AND_USAGE</code>, <code>RESERVATIONS</code>, or
+   * <code>SAVINGS_PLANS</code>. The default value is <code>COST_AND_USAGE</code>. If
+   * the context is set to <code>RESERVATIONS</code>, the resulting dimension values
+   * can be used in the <code>GetReservationUtilization</code> operation.
+   * <code>GetReservationCoverage</code> filters match cost and usage data, so use
+   * <code>COST_AND_USAGE</code> values for them. If the context is set to
+   * <code>SAVINGS_PLANS</code>, the resulting dimension values can be used in the
+   * <code>GetSavingsPlansUtilization</code> and
+   * <code>GetSavingsPlansUtilizationDetails</code> operations. If the context is set
+   * to <code>COST_AND_USAGE</code>, the resulting dimension values can be used in
+   * the <code>GetCostAndUsage</code> operation.</p> <p>If you set the context to
    * <code>COST_AND_USAGE</code>, you can use the following dimensions for
    * searching:</p> <ul> <li> <p>AZ - The Availability Zone. An example is
    * <code>us-east-1a</code>.</p> </li> <li> <p>BILLING_ENTITY - The Amazon Web
@@ -149,38 +157,44 @@ class GetDimensionValuesRequest : public CostExplorerRequest {
    * Services services in India.</p> <p>- Amazon Web Services Marketplace: The entity
    * that supports the sale of solutions that are built on Amazon Web Services by
    * third-party software providers.</p> </li> <li> <p>CACHE_ENGINE - The Amazon
-   * ElastiCache operating system. Examples are Windows or Linux.</p> </li> <li>
-   * <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service
-   * deployments. Valid values are <code>SingleAZ</code> and
-   * <code>MultiAZ</code>.</p> </li> <li> <p>DATABASE_ENGINE - The Amazon Relational
-   * Database Service database. Examples are Aurora or MySQL.</p> </li> <li>
-   * <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
-   * <code>m4.xlarge</code>.</p> </li> <li> <p>INSTANCE_TYPE_FAMILY - A family of
-   * instance types optimized to fit different use cases. Examples are <code>Compute
-   * Optimized</code> (for example, <code>C4</code>, <code>C5</code>,
-   * <code>C6g</code>, and <code>C7g</code>), <code>Memory Optimization</code> (for
-   * example, <code>R4</code>, <code>R5n</code>, <code>R5b</code>, and
-   * <code>R6g</code>).</p> </li> <li> <p>INVOICING_ENTITY - The name of the entity
-   * that issues the Amazon Web Services invoice.</p> </li> <li> <p>LEGAL_ENTITY_NAME
-   * - The name of the organization that sells you Amazon Web Services services, such
-   * as Amazon Web Services.</p> </li> <li> <p>LINKED_ACCOUNT - The description in
-   * the attribute map that includes the full name of the member account. The value
-   * field contains the Amazon Web Services ID of the member account.</p> </li> <li>
-   * <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p>
-   * </li> <li> <p>OPERATION - The action performed. Examples include
-   * <code>RunInstance</code> and <code>CreateBucket</code>.</p> </li> <li>
-   * <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or
-   * Linux.</p> </li> <li> <p>PRODUCT_ATTRIBUTE - The product attributes of supported
-   * services, such as the model provider or the model for Amazon Bedrock.</p> </li>
-   * <li> <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is
-   * related to. Examples include On-Demand Instances and Standard Reserved
-   * Instances.</p> </li> <li> <p>RESERVATION_ID - The unique identifier for an
-   * Amazon Web Services Reservation Instance.</p> </li> <li> <p>SAVINGS_PLAN_ARN -
-   * The unique identifier for your Savings Plans.</p> </li> <li>
-   * <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute).</p>
-   * </li> <li> <p>SERVICE - The Amazon Web Services service such as Amazon
-   * DynamoDB.</p> </li> <li> <p>TENANCY - The tenancy of a resource. Examples are
-   * shared or dedicated.</p> </li> <li> <p>USAGE_TYPE - The type of usage. An
+   * ElastiCache engine. Examples are <code>Redis</code>, <code>Valkey</code>, and
+   * <code>Memcached</code>.</p> </li> <li> <p>DEPLOYMENT_OPTION - The scope of
+   * Amazon Relational Database Service deployments. Examples are
+   * <code>Single-AZ</code> and <code>Multi-AZ</code>.</p> </li> <li>
+   * <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine.
+   * Examples are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and
+   * <code>MySQL</code>.</p> </li> <li> <p>INSTANCE_TYPE - The type of Amazon EC2
+   * instance. An example is <code>m4.xlarge</code>.</p> </li> <li>
+   * <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different
+   * use cases. The value is the family code, such as <code>m5</code> or
+   * <code>c6g</code> for Amazon EC2. The casing of the code follows each service's
+   * product catalog, for example <code>R6G</code> for Amazon Relational Database
+   * Service.</p> </li> <li> <p>INVOICING_ENTITY - The name of the entity that issues
+   * the Amazon Web Services invoice.</p> </li> <li> <p>LEGAL_ENTITY_NAME - The name
+   * of the organization that sells you Amazon Web Services services, such as Amazon
+   * Web Services.</p> </li> <li> <p>LINKED_ACCOUNT - The description in the
+   * attribute map that includes the full name of the member account. The value field
+   * contains the Amazon Web Services ID of the member account.</p> </li> <li>
+   * <p>OPERATING_SYSTEM - The operating system. Examples are
+   * <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat
+   * Enterprise Linux</code>.</p> </li> <li> <p>OPERATION - The action performed.
+   * Examples include <code>RunInstance</code> and <code>CreateBucket</code>.</p>
+   * </li> <li> <p>PLATFORM - The operating system or platform of the usage. Examples
+   * are <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red
+   * Hat Enterprise Linux</code>.</p> </li> <li> <p>PRODUCT_ATTRIBUTE - The product
+   * attributes of supported services, such as the model provider or the model for
+   * Amazon Bedrock.</p> </li> <li> <p>PURCHASE_TYPE - The reservation type of the
+   * purchase that this usage is related to. Examples include <code>On Demand
+   * Instances</code>, <code>Standard Reserved Instances</code>, <code>Spot
+   * Instances</code>, and <code>Savings Plans</code>.</p> </li> <li>
+   * <p>RESERVATION_ID - The unique identifier for an Amazon Web Services Reservation
+   * Instance.</p> </li> <li> <p>SAVINGS_PLAN_ARN - The unique identifier for your
+   * Savings Plans.</p> </li> <li> <p>SAVINGS_PLANS_TYPE - Type of Savings Plans.
+   * Examples are <code>ComputeSavingsPlans</code> and
+   * <code>EC2InstanceSavingsPlans</code>.</p> </li> <li> <p>SERVICE - The Amazon Web
+   * Services service such as Amazon DynamoDB.</p> </li> <li> <p>TENANCY - The
+   * tenancy of a resource. Examples are <code>Shared</code>, <code>Dedicated</code>,
+   * and <code>Host</code>.</p> </li> <li> <p>USAGE_TYPE - The type of usage. An
    * example is DataTransfer-In-Bytes. The response for the
    * <code>GetDimensionValues</code> operation includes a unit attribute. Examples
    * include GB and Hrs.</p> </li> <li> <p>USAGE_TYPE_GROUP - The grouping of common
@@ -188,34 +202,50 @@ class GetDimensionValuesRequest : public CostExplorerRequest {
    * this operation includes a unit attribute.</p> </li> <li> <p>REGION - The Amazon
    * Web Services Region.</p> </li> <li> <p>RECORD_TYPE - The different types of
    * charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and
-   * credits.</p> </li> <li> <p>RESOURCE_ID - The unique identifier of the resource.
-   * ResourceId is an opt-in feature only available for last 14 days for EC2-Compute
-   * Service.</p> </li> </ul> <p>If you set the context to <code>RESERVATIONS</code>,
-   * you can use the following dimensions for searching:</p> <ul> <li> <p>AZ - The
-   * Availability Zone. An example is <code>us-east-1a</code>.</p> </li> <li>
-   * <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows
-   * or Linux.</p> </li> <li> <p>DEPLOYMENT_OPTION - The scope of Amazon Relational
-   * Database Service deployments. Valid values are <code>SingleAZ</code> and
-   * <code>MultiAZ</code>.</p> </li> <li> <p>INSTANCE_TYPE - The type of Amazon EC2
-   * instance. An example is <code>m4.xlarge</code>.</p> </li> <li> <p>LINKED_ACCOUNT
-   * - The description in the attribute map that includes the full name of the member
-   * account. The value field contains the Amazon Web Services ID of the member
-   * account.</p> </li> <li> <p>PLATFORM - The Amazon EC2 operating system. Examples
-   * are Windows or Linux.</p> </li> <li> <p>REGION - The Amazon Web Services
-   * Region.</p> </li> <li> <p>SCOPE (Utilization only) - The scope of a Reserved
-   * Instance (RI). Values are regional or a single Availability Zone.</p> </li> <li>
-   * <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance
-   * (RI).</p> </li> <li> <p>TENANCY - The tenancy of a resource. Examples are shared
-   * or dedicated.</p> </li> </ul> <p>If you set the context to
+   * credits. Examples include <code>Usage</code>, <code>Credit</code>,
+   * <code>Tax</code>, <code>Recurring</code>, <code>Upfront</code>, and
+   * <code>Support</code>.</p> </li> <li> <p>RESOURCE_ID - The unique identifier of
+   * the resource. ResourceId is an opt-in feature that is available for the last 14
+   * days, for the services that you opt in to in Cost Management Console
+   * preferences.</p> </li> <li> <p>IAM_PRINCIPAL – The IAM principal that made your
+   * AI requests. Cost Explorer removes the session name from an assumed role, and
+   * keeps it for an IAM Identity Center session.</p> </li> <li>
+   * <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.
+   * Your usage counts under every group that its IAM Identity Center user belongs
+   * to.</p> </li> <li> <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on
+   * your AI usage.</p> </li> </ul> <p>Dimension values are case-sensitive and must
+   * match exactly when you use them in a filter. Use <code>GetDimensionValues</code>
+   * to list the values that are available for your account.</p> <p>If you set the
+   * context to <code>RESERVATIONS</code>, you can use the following dimensions for
+   * searching:</p> <ul> <li> <p>AZ - The Availability Zone. An example is
+   * <code>us-east-1a</code>.</p> </li> <li> <p>INSTANCE_TYPE - The type of Amazon
+   * EC2 instance. An example is <code>m4.xlarge</code>.</p> </li> <li>
+   * <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is
+   * <code>m5</code>.</p> </li> <li> <p>LINKED_ACCOUNT - The Amazon Web Services ID
+   * of the member account. The <code>name</code> attribute contains the full name of
+   * the member account.</p> </li> <li> <p>PLATFORM - The platform of the
+   * reservation. For Amazon EC2, examples are <code>Linux/UNIX</code>,
+   * <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>. For Amazon
+   * Relational Database Service and Amazon ElastiCache, the value is the engine,
+   * such as <code>MySQL</code> or <code>Redis</code>. These values can differ from
+   * the <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead
+   * of <code>Windows (Amazon VPC)</code>.</p> </li> <li> <p>REGION - The Amazon Web
+   * Services Region.</p> </li> <li> <p>SCOPE (Utilization only) - The scope of a
+   * Reserved Instance (RI). Values are <code>Region</code> and <code>Availability
+   * Zone</code>.</p> </li> <li> <p>SERVICE - The Amazon Web Services service of the
+   * reservation, such as Amazon Relational Database Service.</p> </li> <li>
+   * <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and
+   * <code>Dedicated</code>.</p> </li> </ul> <p>If you set the context to
    * <code>SAVINGS_PLANS</code>, you can use the following dimensions for
-   * searching:</p> <ul> <li> <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2
-   * Instance or Compute)</p> </li> <li> <p>PAYMENT_OPTION - The payment option for
-   * the given Savings Plans (for example, All Upfront)</p> </li> <li> <p>REGION -
-   * The Amazon Web Services Region.</p> </li> <li> <p>INSTANCE_TYPE_FAMILY - The
-   * family of instances (For example, <code>m5</code>)</p> </li> <li>
-   * <p>LINKED_ACCOUNT - The description in the attribute map that includes the full
-   * name of the member account. The value field contains the Amazon Web Services ID
-   * of the member account.</p> </li> <li> <p>SAVINGS_PLAN_ARN - The unique
+   * searching:</p> <ul> <li> <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples
+   * are <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>,
+   * <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p>
+   * </li> <li> <p>PAYMENT_OPTION - The payment option for the given Savings Plans
+   * (for example, All Upfront)</p> </li> <li> <p>REGION - The Amazon Web Services
+   * Region.</p> </li> <li> <p>INSTANCE_TYPE_FAMILY - The family of instances (For
+   * example, <code>m5</code>)</p> </li> <li> <p>LINKED_ACCOUNT - The Amazon Web
+   * Services ID of the member account. The <code>name</code> attribute contains the
+   * full name of the member account.</p> </li> <li> <p>SAVINGS_PLAN_ARN - The unique
    * identifier for your Savings Plans.</p> </li> </ul>
    */
   inline Context GetContext() const { return m_context; }
@@ -231,7 +261,29 @@ class GetDimensionValuesRequest : public CostExplorerRequest {
   ///@}
 
   ///@{
-
+  /**
+   * <p>To filter your results, use an <a
+   * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
+   * object.</p> <p>The supported filter shapes depend on <code>Context</code> and on
+   * whether you specify <code>SortBy</code>:</p> <ul> <li> <p>
+   * <code>COST_AND_USAGE</code> without <code>SortBy</code>: a single
+   * <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code>
+   * expression, or one <code>And</code> of such expressions. <code>Or</code>,
+   * <code>Not</code>, and an <code>And</code> inside another <code>And</code> aren't
+   * supported.</p> </li> <li> <p> <code>COST_AND_USAGE</code> with
+   * <code>SortBy</code>: <code>And</code>, <code>Or</code>, and <code>Not</code> are
+   * supported, nested up to four levels.</p> </li> <li> <p>
+   * <code>RESERVATIONS</code> and <code>SAVINGS_PLANS</code>: a single
+   * <code>Dimensions</code> expression, a <code>Not</code> expression that contains
+   * one <code>Dimensions</code> expression, or one <code>And</code> of such
+   * expressions. Each dimension can appear only once. <code>Or</code>,
+   * <code>Tags</code>, <code>CostCategories</code>, and an <code>And</code> inside
+   * another <code>And</code> aren't supported. For <code>RESERVATIONS</code>, don't
+   * specify <code>MatchOptions</code>. For <code>SAVINGS_PLANS</code>,
+   * <code>MatchOptions</code> can be only <code>EQUALS</code>, or
+   * <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. <code>SortBy</code> isn't
+   * supported in these contexts.</p> </li> </ul>
+   */
   inline const Expression& GetFilter() const { return m_filter; }
   inline bool FilterHasBeenSet() const { return m_filterHasBeenSet; }
   template <typename FilterT = Expression>
@@ -309,11 +361,12 @@ class GetDimensionValuesRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>This field is only used when SortBy is provided in the request. The maximum
-   * number of objects that are returned for this request. If MaxResults isn't
-   * specified with SortBy, the request returns 1000 results as the default value for
-   * this parameter.</p> <p>For <code>GetDimensionValues</code>, MaxResults has an
-   * upper limit of 1000.</p>
+   * <p>The maximum number of objects that are returned for this request. If
+   * MaxResults isn't specified with SortBy, the request returns 1000 results as the
+   * default value for this parameter. This field takes effect only when you specify
+   * SortBy in the request. If you don't specify SortBy, Cost Explorer ignores
+   * MaxResults.</p> <p>For <code>GetDimensionValues</code>, MaxResults has an upper
+   * limit of 1000.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }

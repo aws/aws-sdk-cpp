@@ -10,7 +10,7 @@
 namespace Aws {
 namespace AgentRegistryControl {
 namespace Model {
-enum class AutoDetectionScope { NOT_SET, ORGANIZATION };
+enum class AutoDetectionScope { NOT_SET, ORGANIZATION, ACCOUNT };
 
 namespace AutoDetectionScopeMapper {
 AWS_AGENTREGISTRYCONTROL_API AutoDetectionScope GetAutoDetectionScopeForName(const Aws::String& name);

@@ -6,7 +6,9 @@
 #pragma once
 #include <aws/continuum/Continuum_EXPORTS.h>
 #include <aws/continuum/model/ExploitEffect.h>
+#include <aws/continuum/model/ValidationSourceReference.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
@@ -71,12 +73,60 @@ class ValidationSourceAnalysis {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Mermaid flowchart of the entry-to-sink path. Absent: none produced.</p>
+   */
+  inline const Aws::String& GetDiagram() const { return m_diagram; }
+  inline bool DiagramHasBeenSet() const { return m_diagramHasBeenSet; }
+  template <typename DiagramT = Aws::String>
+  void SetDiagram(DiagramT&& value) {
+    m_diagramHasBeenSet = true;
+    m_diagram = std::forward<DiagramT>(value);
+  }
+  template <typename DiagramT = Aws::String>
+  ValidationSourceAnalysis& WithDiagram(DiagramT&& value) {
+    SetDiagram(std::forward<DiagramT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Exact source lines cited by diagram nodes. Absent: none retained.</p>
+   */
+  inline const Aws::Vector<ValidationSourceReference>& GetReferences() const { return m_references; }
+  inline bool ReferencesHasBeenSet() const { return m_referencesHasBeenSet; }
+  template <typename ReferencesT = Aws::Vector<ValidationSourceReference>>
+  void SetReferences(ReferencesT&& value) {
+    m_referencesHasBeenSet = true;
+    m_references = std::forward<ReferencesT>(value);
+  }
+  template <typename ReferencesT = Aws::Vector<ValidationSourceReference>>
+  ValidationSourceAnalysis& WithReferences(ReferencesT&& value) {
+    SetReferences(std::forward<ReferencesT>(value));
+    return *this;
+  }
+  template <typename ReferencesT = ValidationSourceReference>
+  ValidationSourceAnalysis& AddReferences(ReferencesT&& value) {
+    m_referencesHasBeenSet = true;
+    m_references.emplace_back(std::forward<ReferencesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_summary;
 
   ExploitEffect m_inferredEffect{ExploitEffect::NOT_SET};
+
+  Aws::String m_diagram;
+
+  Aws::Vector<ValidationSourceReference> m_references;
   bool m_summaryHasBeenSet = false;
   bool m_inferredEffectHasBeenSet = false;
+  bool m_diagramHasBeenSet = false;
+  bool m_referencesHasBeenSet = false;
 };
 
 }  // namespace Model

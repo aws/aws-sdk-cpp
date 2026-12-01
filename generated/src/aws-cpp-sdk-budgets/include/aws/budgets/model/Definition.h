@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/budgets/Budgets_EXPORTS.h>
+#include <aws/budgets/model/BlockServiceActionDefinition.h>
 #include <aws/budgets/model/IamActionDefinition.h>
 #include <aws/budgets/model/ScpActionDefinition.h>
 #include <aws/budgets/model/SsmActionDefinition.h>
@@ -86,15 +87,36 @@ class Definition {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The block service action definition details. </p>
+   */
+  inline const BlockServiceActionDefinition& GetBlockServiceActionDefinition() const { return m_blockServiceActionDefinition; }
+  inline bool BlockServiceActionDefinitionHasBeenSet() const { return m_blockServiceActionDefinitionHasBeenSet; }
+  template <typename BlockServiceActionDefinitionT = BlockServiceActionDefinition>
+  void SetBlockServiceActionDefinition(BlockServiceActionDefinitionT&& value) {
+    m_blockServiceActionDefinitionHasBeenSet = true;
+    m_blockServiceActionDefinition = std::forward<BlockServiceActionDefinitionT>(value);
+  }
+  template <typename BlockServiceActionDefinitionT = BlockServiceActionDefinition>
+  Definition& WithBlockServiceActionDefinition(BlockServiceActionDefinitionT&& value) {
+    SetBlockServiceActionDefinition(std::forward<BlockServiceActionDefinitionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   IamActionDefinition m_iamActionDefinition;
 
   ScpActionDefinition m_scpActionDefinition;
 
   SsmActionDefinition m_ssmActionDefinition;
+
+  BlockServiceActionDefinition m_blockServiceActionDefinition;
   bool m_iamActionDefinitionHasBeenSet = false;
   bool m_scpActionDefinitionHasBeenSet = false;
   bool m_ssmActionDefinitionHasBeenSet = false;
+  bool m_blockServiceActionDefinitionHasBeenSet = false;
 };
 
 }  // namespace Model

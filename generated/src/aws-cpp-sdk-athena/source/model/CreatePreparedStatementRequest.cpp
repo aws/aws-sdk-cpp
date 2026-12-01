@@ -19,10 +19,6 @@ Aws::String CreatePreparedStatementRequest::SerializePayload() const {
     payload.WithString("StatementName", m_statementName);
   }
 
-  if (m_workGroupHasBeenSet) {
-    payload.WithString("WorkGroup", m_workGroup);
-  }
-
   if (m_queryStatementHasBeenSet) {
     payload.WithString("QueryStatement", m_queryStatement);
   }
@@ -32,10 +28,4 @@ Aws::String CreatePreparedStatementRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection CreatePreparedStatementRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.CreatePreparedStatement"));
-  return headers;
 }

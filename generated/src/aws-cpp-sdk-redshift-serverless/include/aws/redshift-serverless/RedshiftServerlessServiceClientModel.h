@@ -24,6 +24,7 @@
 #include <aws/redshift-serverless/model/CreateEndpointAccessResult.h>
 #include <aws/redshift-serverless/model/CreateNamespaceResult.h>
 #include <aws/redshift-serverless/model/CreateReservationResult.h>
+#include <aws/redshift-serverless/model/CreateRoleAssociationResult.h>
 #include <aws/redshift-serverless/model/CreateScheduledActionResult.h>
 #include <aws/redshift-serverless/model/CreateSnapshotCopyConfigurationResult.h>
 #include <aws/redshift-serverless/model/CreateSnapshotResult.h>
@@ -33,6 +34,7 @@
 #include <aws/redshift-serverless/model/DeleteEndpointAccessResult.h>
 #include <aws/redshift-serverless/model/DeleteNamespaceResult.h>
 #include <aws/redshift-serverless/model/DeleteResourcePolicyResult.h>
+#include <aws/redshift-serverless/model/DeleteRoleAssociationResult.h>
 #include <aws/redshift-serverless/model/DeleteScheduledActionResult.h>
 #include <aws/redshift-serverless/model/DeleteSnapshotCopyConfigurationResult.h>
 #include <aws/redshift-serverless/model/DeleteSnapshotResult.h>
@@ -42,6 +44,8 @@
 #include <aws/redshift-serverless/model/GetCredentialsResult.h>
 #include <aws/redshift-serverless/model/GetCustomDomainAssociationResult.h>
 #include <aws/redshift-serverless/model/GetEndpointAccessResult.h>
+#include <aws/redshift-serverless/model/GetExpressConfigurationRequest.h>
+#include <aws/redshift-serverless/model/GetExpressConfigurationResult.h>
 #include <aws/redshift-serverless/model/GetIdentityCenterAuthTokenResult.h>
 #include <aws/redshift-serverless/model/GetNamespaceResult.h>
 #include <aws/redshift-serverless/model/GetRecoveryPointResult.h>
@@ -69,6 +73,7 @@
 #include <aws/redshift-serverless/model/ListReservationOfferingsResult.h>
 #include <aws/redshift-serverless/model/ListReservationsRequest.h>
 #include <aws/redshift-serverless/model/ListReservationsResult.h>
+#include <aws/redshift-serverless/model/ListRoleAssociationsResult.h>
 #include <aws/redshift-serverless/model/ListScheduledActionsRequest.h>
 #include <aws/redshift-serverless/model/ListScheduledActionsResult.h>
 #include <aws/redshift-serverless/model/ListSnapshotCopyConfigurationsRequest.h>
@@ -93,6 +98,8 @@
 #include <aws/redshift-serverless/model/UntagResourceResult.h>
 #include <aws/redshift-serverless/model/UpdateCustomDomainAssociationResult.h>
 #include <aws/redshift-serverless/model/UpdateEndpointAccessResult.h>
+#include <aws/redshift-serverless/model/UpdateExpressConfigurationRequest.h>
+#include <aws/redshift-serverless/model/UpdateExpressConfigurationResult.h>
 #include <aws/redshift-serverless/model/UpdateLakehouseConfigurationResult.h>
 #include <aws/redshift-serverless/model/UpdateNamespaceResult.h>
 #include <aws/redshift-serverless/model/UpdateScheduledActionResult.h>
@@ -138,6 +145,7 @@ class CreateCustomDomainAssociationRequest;
 class CreateEndpointAccessRequest;
 class CreateNamespaceRequest;
 class CreateReservationRequest;
+class CreateRoleAssociationRequest;
 class CreateScheduledActionRequest;
 class CreateSnapshotRequest;
 class CreateSnapshotCopyConfigurationRequest;
@@ -147,6 +155,7 @@ class DeleteCustomDomainAssociationRequest;
 class DeleteEndpointAccessRequest;
 class DeleteNamespaceRequest;
 class DeleteResourcePolicyRequest;
+class DeleteRoleAssociationRequest;
 class DeleteScheduledActionRequest;
 class DeleteSnapshotRequest;
 class DeleteSnapshotCopyConfigurationRequest;
@@ -155,6 +164,7 @@ class DeleteWorkgroupRequest;
 class GetCredentialsRequest;
 class GetCustomDomainAssociationRequest;
 class GetEndpointAccessRequest;
+class GetExpressConfigurationRequest;
 class GetIdentityCenterAuthTokenRequest;
 class GetNamespaceRequest;
 class GetRecoveryPointRequest;
@@ -174,6 +184,7 @@ class ListNamespacesRequest;
 class ListRecoveryPointsRequest;
 class ListReservationOfferingsRequest;
 class ListReservationsRequest;
+class ListRoleAssociationsRequest;
 class ListScheduledActionsRequest;
 class ListSnapshotCopyConfigurationsRequest;
 class ListSnapshotsRequest;
@@ -191,6 +202,7 @@ class TagResourceRequest;
 class UntagResourceRequest;
 class UpdateCustomDomainAssociationRequest;
 class UpdateEndpointAccessRequest;
+class UpdateExpressConfigurationRequest;
 class UpdateLakehouseConfigurationRequest;
 class UpdateNamespaceRequest;
 class UpdateScheduledActionRequest;
@@ -206,6 +218,7 @@ typedef Aws::Utils::Outcome<CreateCustomDomainAssociationResult, RedshiftServerl
 typedef Aws::Utils::Outcome<CreateEndpointAccessResult, RedshiftServerlessError> CreateEndpointAccessOutcome;
 typedef Aws::Utils::Outcome<CreateNamespaceResult, RedshiftServerlessError> CreateNamespaceOutcome;
 typedef Aws::Utils::Outcome<CreateReservationResult, RedshiftServerlessError> CreateReservationOutcome;
+typedef Aws::Utils::Outcome<CreateRoleAssociationResult, RedshiftServerlessError> CreateRoleAssociationOutcome;
 typedef Aws::Utils::Outcome<CreateScheduledActionResult, RedshiftServerlessError> CreateScheduledActionOutcome;
 typedef Aws::Utils::Outcome<CreateSnapshotResult, RedshiftServerlessError> CreateSnapshotOutcome;
 typedef Aws::Utils::Outcome<CreateSnapshotCopyConfigurationResult, RedshiftServerlessError> CreateSnapshotCopyConfigurationOutcome;
@@ -215,6 +228,7 @@ typedef Aws::Utils::Outcome<DeleteCustomDomainAssociationResult, RedshiftServerl
 typedef Aws::Utils::Outcome<DeleteEndpointAccessResult, RedshiftServerlessError> DeleteEndpointAccessOutcome;
 typedef Aws::Utils::Outcome<DeleteNamespaceResult, RedshiftServerlessError> DeleteNamespaceOutcome;
 typedef Aws::Utils::Outcome<DeleteResourcePolicyResult, RedshiftServerlessError> DeleteResourcePolicyOutcome;
+typedef Aws::Utils::Outcome<DeleteRoleAssociationResult, RedshiftServerlessError> DeleteRoleAssociationOutcome;
 typedef Aws::Utils::Outcome<DeleteScheduledActionResult, RedshiftServerlessError> DeleteScheduledActionOutcome;
 typedef Aws::Utils::Outcome<DeleteSnapshotResult, RedshiftServerlessError> DeleteSnapshotOutcome;
 typedef Aws::Utils::Outcome<DeleteSnapshotCopyConfigurationResult, RedshiftServerlessError> DeleteSnapshotCopyConfigurationOutcome;
@@ -223,6 +237,7 @@ typedef Aws::Utils::Outcome<DeleteWorkgroupResult, RedshiftServerlessError> Dele
 typedef Aws::Utils::Outcome<GetCredentialsResult, RedshiftServerlessError> GetCredentialsOutcome;
 typedef Aws::Utils::Outcome<GetCustomDomainAssociationResult, RedshiftServerlessError> GetCustomDomainAssociationOutcome;
 typedef Aws::Utils::Outcome<GetEndpointAccessResult, RedshiftServerlessError> GetEndpointAccessOutcome;
+typedef Aws::Utils::Outcome<GetExpressConfigurationResult, RedshiftServerlessError> GetExpressConfigurationOutcome;
 typedef Aws::Utils::Outcome<GetIdentityCenterAuthTokenResult, RedshiftServerlessError> GetIdentityCenterAuthTokenOutcome;
 typedef Aws::Utils::Outcome<GetNamespaceResult, RedshiftServerlessError> GetNamespaceOutcome;
 typedef Aws::Utils::Outcome<GetRecoveryPointResult, RedshiftServerlessError> GetRecoveryPointOutcome;
@@ -242,6 +257,7 @@ typedef Aws::Utils::Outcome<ListNamespacesResult, RedshiftServerlessError> ListN
 typedef Aws::Utils::Outcome<ListRecoveryPointsResult, RedshiftServerlessError> ListRecoveryPointsOutcome;
 typedef Aws::Utils::Outcome<ListReservationOfferingsResult, RedshiftServerlessError> ListReservationOfferingsOutcome;
 typedef Aws::Utils::Outcome<ListReservationsResult, RedshiftServerlessError> ListReservationsOutcome;
+typedef Aws::Utils::Outcome<ListRoleAssociationsResult, RedshiftServerlessError> ListRoleAssociationsOutcome;
 typedef Aws::Utils::Outcome<ListScheduledActionsResult, RedshiftServerlessError> ListScheduledActionsOutcome;
 typedef Aws::Utils::Outcome<ListSnapshotCopyConfigurationsResult, RedshiftServerlessError> ListSnapshotCopyConfigurationsOutcome;
 typedef Aws::Utils::Outcome<ListSnapshotsResult, RedshiftServerlessError> ListSnapshotsOutcome;
@@ -259,6 +275,7 @@ typedef Aws::Utils::Outcome<TagResourceResult, RedshiftServerlessError> TagResou
 typedef Aws::Utils::Outcome<UntagResourceResult, RedshiftServerlessError> UntagResourceOutcome;
 typedef Aws::Utils::Outcome<UpdateCustomDomainAssociationResult, RedshiftServerlessError> UpdateCustomDomainAssociationOutcome;
 typedef Aws::Utils::Outcome<UpdateEndpointAccessResult, RedshiftServerlessError> UpdateEndpointAccessOutcome;
+typedef Aws::Utils::Outcome<UpdateExpressConfigurationResult, RedshiftServerlessError> UpdateExpressConfigurationOutcome;
 typedef Aws::Utils::Outcome<UpdateLakehouseConfigurationResult, RedshiftServerlessError> UpdateLakehouseConfigurationOutcome;
 typedef Aws::Utils::Outcome<UpdateNamespaceResult, RedshiftServerlessError> UpdateNamespaceOutcome;
 typedef Aws::Utils::Outcome<UpdateScheduledActionResult, RedshiftServerlessError> UpdateScheduledActionOutcome;
@@ -274,6 +291,7 @@ typedef std::future<CreateCustomDomainAssociationOutcome> CreateCustomDomainAsso
 typedef std::future<CreateEndpointAccessOutcome> CreateEndpointAccessOutcomeCallable;
 typedef std::future<CreateNamespaceOutcome> CreateNamespaceOutcomeCallable;
 typedef std::future<CreateReservationOutcome> CreateReservationOutcomeCallable;
+typedef std::future<CreateRoleAssociationOutcome> CreateRoleAssociationOutcomeCallable;
 typedef std::future<CreateScheduledActionOutcome> CreateScheduledActionOutcomeCallable;
 typedef std::future<CreateSnapshotOutcome> CreateSnapshotOutcomeCallable;
 typedef std::future<CreateSnapshotCopyConfigurationOutcome> CreateSnapshotCopyConfigurationOutcomeCallable;
@@ -283,6 +301,7 @@ typedef std::future<DeleteCustomDomainAssociationOutcome> DeleteCustomDomainAsso
 typedef std::future<DeleteEndpointAccessOutcome> DeleteEndpointAccessOutcomeCallable;
 typedef std::future<DeleteNamespaceOutcome> DeleteNamespaceOutcomeCallable;
 typedef std::future<DeleteResourcePolicyOutcome> DeleteResourcePolicyOutcomeCallable;
+typedef std::future<DeleteRoleAssociationOutcome> DeleteRoleAssociationOutcomeCallable;
 typedef std::future<DeleteScheduledActionOutcome> DeleteScheduledActionOutcomeCallable;
 typedef std::future<DeleteSnapshotOutcome> DeleteSnapshotOutcomeCallable;
 typedef std::future<DeleteSnapshotCopyConfigurationOutcome> DeleteSnapshotCopyConfigurationOutcomeCallable;
@@ -291,6 +310,7 @@ typedef std::future<DeleteWorkgroupOutcome> DeleteWorkgroupOutcomeCallable;
 typedef std::future<GetCredentialsOutcome> GetCredentialsOutcomeCallable;
 typedef std::future<GetCustomDomainAssociationOutcome> GetCustomDomainAssociationOutcomeCallable;
 typedef std::future<GetEndpointAccessOutcome> GetEndpointAccessOutcomeCallable;
+typedef std::future<GetExpressConfigurationOutcome> GetExpressConfigurationOutcomeCallable;
 typedef std::future<GetIdentityCenterAuthTokenOutcome> GetIdentityCenterAuthTokenOutcomeCallable;
 typedef std::future<GetNamespaceOutcome> GetNamespaceOutcomeCallable;
 typedef std::future<GetRecoveryPointOutcome> GetRecoveryPointOutcomeCallable;
@@ -310,6 +330,7 @@ typedef std::future<ListNamespacesOutcome> ListNamespacesOutcomeCallable;
 typedef std::future<ListRecoveryPointsOutcome> ListRecoveryPointsOutcomeCallable;
 typedef std::future<ListReservationOfferingsOutcome> ListReservationOfferingsOutcomeCallable;
 typedef std::future<ListReservationsOutcome> ListReservationsOutcomeCallable;
+typedef std::future<ListRoleAssociationsOutcome> ListRoleAssociationsOutcomeCallable;
 typedef std::future<ListScheduledActionsOutcome> ListScheduledActionsOutcomeCallable;
 typedef std::future<ListSnapshotCopyConfigurationsOutcome> ListSnapshotCopyConfigurationsOutcomeCallable;
 typedef std::future<ListSnapshotsOutcome> ListSnapshotsOutcomeCallable;
@@ -327,6 +348,7 @@ typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdateCustomDomainAssociationOutcome> UpdateCustomDomainAssociationOutcomeCallable;
 typedef std::future<UpdateEndpointAccessOutcome> UpdateEndpointAccessOutcomeCallable;
+typedef std::future<UpdateExpressConfigurationOutcome> UpdateExpressConfigurationOutcomeCallable;
 typedef std::future<UpdateLakehouseConfigurationOutcome> UpdateLakehouseConfigurationOutcomeCallable;
 typedef std::future<UpdateNamespaceOutcome> UpdateNamespaceOutcomeCallable;
 typedef std::future<UpdateScheduledActionOutcome> UpdateScheduledActionOutcomeCallable;
@@ -357,6 +379,9 @@ typedef std::function<void(const RedshiftServerlessClient*, const Model::CreateN
 typedef std::function<void(const RedshiftServerlessClient*, const Model::CreateReservationRequest&, const Model::CreateReservationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateReservationResponseReceivedHandler;
+typedef std::function<void(const RedshiftServerlessClient*, const Model::CreateRoleAssociationRequest&,
+                           const Model::CreateRoleAssociationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateRoleAssociationResponseReceivedHandler;
 typedef std::function<void(const RedshiftServerlessClient*, const Model::CreateScheduledActionRequest&,
                            const Model::CreateScheduledActionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateScheduledActionResponseReceivedHandler;
@@ -386,6 +411,9 @@ typedef std::function<void(const RedshiftServerlessClient*, const Model::DeleteN
 typedef std::function<void(const RedshiftServerlessClient*, const Model::DeleteResourcePolicyRequest&,
                            const Model::DeleteResourcePolicyOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteResourcePolicyResponseReceivedHandler;
+typedef std::function<void(const RedshiftServerlessClient*, const Model::DeleteRoleAssociationRequest&,
+                           const Model::DeleteRoleAssociationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteRoleAssociationResponseReceivedHandler;
 typedef std::function<void(const RedshiftServerlessClient*, const Model::DeleteScheduledActionRequest&,
                            const Model::DeleteScheduledActionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteScheduledActionResponseReceivedHandler;
@@ -411,6 +439,9 @@ typedef std::function<void(const RedshiftServerlessClient*, const Model::GetCust
 typedef std::function<void(const RedshiftServerlessClient*, const Model::GetEndpointAccessRequest&, const Model::GetEndpointAccessOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetEndpointAccessResponseReceivedHandler;
+typedef std::function<void(const RedshiftServerlessClient*, const Model::GetExpressConfigurationRequest&,
+                           const Model::GetExpressConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetExpressConfigurationResponseReceivedHandler;
 typedef std::function<void(const RedshiftServerlessClient*, const Model::GetIdentityCenterAuthTokenRequest&,
                            const Model::GetIdentityCenterAuthTokenOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetIdentityCenterAuthTokenResponseReceivedHandler;
@@ -469,6 +500,9 @@ typedef std::function<void(const RedshiftServerlessClient*, const Model::ListRes
 typedef std::function<void(const RedshiftServerlessClient*, const Model::ListReservationsRequest&, const Model::ListReservationsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListReservationsResponseReceivedHandler;
+typedef std::function<void(const RedshiftServerlessClient*, const Model::ListRoleAssociationsRequest&,
+                           const Model::ListRoleAssociationsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListRoleAssociationsResponseReceivedHandler;
 typedef std::function<void(const RedshiftServerlessClient*, const Model::ListScheduledActionsRequest&,
                            const Model::ListScheduledActionsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListScheduledActionsResponseReceivedHandler;
@@ -523,6 +557,9 @@ typedef std::function<void(const RedshiftServerlessClient*, const Model::UpdateC
 typedef std::function<void(const RedshiftServerlessClient*, const Model::UpdateEndpointAccessRequest&,
                            const Model::UpdateEndpointAccessOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateEndpointAccessResponseReceivedHandler;
+typedef std::function<void(const RedshiftServerlessClient*, const Model::UpdateExpressConfigurationRequest&,
+                           const Model::UpdateExpressConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateExpressConfigurationResponseReceivedHandler;
 typedef std::function<void(const RedshiftServerlessClient*, const Model::UpdateLakehouseConfigurationRequest&,
                            const Model::UpdateLakehouseConfigurationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

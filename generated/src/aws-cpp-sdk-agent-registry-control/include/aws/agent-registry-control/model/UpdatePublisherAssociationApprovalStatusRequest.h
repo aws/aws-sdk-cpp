@@ -30,7 +30,10 @@ class UpdatePublisherAssociationApprovalStatusRequest : public AgentRegistryCont
   AWS_AGENTREGISTRYCONTROL_API Aws::String SerializePayload() const override;
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the registry record whose publisher
+   * association you're deciding on.</p>
+   */
   inline const Aws::String& GetRecordArn() const { return m_recordArn; }
   inline bool RecordArnHasBeenSet() const { return m_recordArnHasBeenSet; }
   template <typename RecordArnT = Aws::String>
@@ -46,7 +49,10 @@ class UpdatePublisherAssociationApprovalStatusRequest : public AgentRegistryCont
   ///@}
 
   ///@{
-
+  /**
+   * <p>The decision on the association: <code>APPROVED</code> or
+   * <code>REJECTED</code>.</p>
+   */
   inline AssociationApprovalStatus GetApprovalStatus() const { return m_approvalStatus; }
   inline bool ApprovalStatusHasBeenSet() const { return m_approvalStatusHasBeenSet; }
   inline void SetApprovalStatus(AssociationApprovalStatus value) {
@@ -61,7 +67,8 @@ class UpdatePublisherAssociationApprovalStatusRequest : public AgentRegistryCont
 
   ///@{
   /**
-   * <p>The curator's reason for the decision; may be empty.</p>
+   * <p>The reason for the decision. Can be an empty string, and can be up to 255
+   * characters long.</p>
    */
   inline const Aws::String& GetApprovalStatusReason() const { return m_approvalStatusReason; }
   inline bool ApprovalStatusReasonHasBeenSet() const { return m_approvalStatusReasonHasBeenSet; }

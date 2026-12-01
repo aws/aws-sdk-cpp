@@ -20,6 +20,7 @@ static const int OAUTH_HASH = HashingUtils::HashString("OAUTH");
 static const int API_KEY_HASH = HashingUtils::HashString("API_KEY");
 static const int CALLER_IAM_CREDENTIALS_HASH = HashingUtils::HashString("CALLER_IAM_CREDENTIALS");
 static const int JWT_PASSTHROUGH_HASH = HashingUtils::HashString("JWT_PASSTHROUGH");
+static const int JWT_SVID_HASH = HashingUtils::HashString("JWT_SVID");
 
 CredentialProviderType GetCredentialProviderTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -33,6 +34,8 @@ CredentialProviderType GetCredentialProviderTypeForName(const Aws::String& name)
     return CredentialProviderType::CALLER_IAM_CREDENTIALS;
   } else if (hashCode == JWT_PASSTHROUGH_HASH) {
     return CredentialProviderType::JWT_PASSTHROUGH;
+  } else if (hashCode == JWT_SVID_HASH) {
+    return CredentialProviderType::JWT_SVID;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -57,6 +60,8 @@ Aws::String GetNameForCredentialProviderType(CredentialProviderType enumValue) {
       return "CALLER_IAM_CREDENTIALS";
     case CredentialProviderType::JWT_PASSTHROUGH:
       return "JWT_PASSTHROUGH";
+    case CredentialProviderType::JWT_SVID:
+      return "JWT_SVID";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -7,6 +7,7 @@
 #include <aws/continuum/Continuum_EXPORTS.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
@@ -37,7 +38,7 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>The unique identifier of the created integration.</p>
+   * <p>Unique identifier of the created integration.</p>
    */
   inline const Aws::String& GetIntegrationId() const { return m_integrationId; }
   template <typename IntegrationIdT = Aws::String>
@@ -54,7 +55,7 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>The ARN of the created integration.</p>
+   * <p>ARN of the created integration.</p>
    */
   inline const Aws::String& GetIntegrationArn() const { return m_integrationArn; }
   template <typename IntegrationArnT = Aws::String>
@@ -71,7 +72,7 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>The timestamp when the integration was created.</p>
+   * <p>Time at which the integration was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -82,6 +83,48 @@ class CreateIntegrationResult {
   template <typename CreatedAtT = Aws::Utils::DateTime>
   CreateIntegrationResult& WithCreatedAt(CreatedAtT&& value) {
     SetCreatedAt(std::forward<CreatedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Identifier of the customer managed KMS key, in key ARN form, resolved from
+   * the request's kmsKeyId. As in KMS responses, the key ID is returned as the key
+   * ARN. Present only when the request supplied kmsKeyId.</p>
+   */
+  inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
+  template <typename KmsKeyIdT = Aws::String>
+  void SetKmsKeyId(KmsKeyIdT&& value) {
+    m_kmsKeyIdHasBeenSet = true;
+    m_kmsKeyId = std::forward<KmsKeyIdT>(value);
+  }
+  template <typename KmsKeyIdT = Aws::String>
+  CreateIntegrationResult& WithKmsKeyId(KmsKeyIdT&& value) {
+    SetKmsKeyId(std::forward<KmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The tags on the integration.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetTags(TagsT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags = std::forward<TagsT>(value);
+  }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  CreateIntegrationResult& WithTags(TagsT&& value) {
+    SetTags(std::forward<TagsT>(value));
+    return *this;
+  }
+  template <typename TagsKeyT = Aws::String, typename TagsValueT = Aws::String>
+  CreateIntegrationResult& AddTags(TagsKeyT&& key, TagsValueT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags.emplace(std::forward<TagsKeyT>(key), std::forward<TagsValueT>(value));
     return *this;
   }
   ///@}
@@ -109,11 +152,17 @@ class CreateIntegrationResult {
 
   Aws::Utils::DateTime m_createdAt{};
 
+  Aws::String m_kmsKeyId;
+
+  Aws::Map<Aws::String, Aws::String> m_tags;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_integrationIdHasBeenSet = false;
   bool m_integrationArnHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
+  bool m_kmsKeyIdHasBeenSet = false;
+  bool m_tagsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

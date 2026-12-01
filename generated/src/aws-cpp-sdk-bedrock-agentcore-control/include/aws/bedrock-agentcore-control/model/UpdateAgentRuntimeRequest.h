@@ -428,6 +428,29 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of a workload identity template to replace the
+   * runtime's current template. You can change the template only on a runtime that
+   * was created with one; a runtime created without a template can't have one added.
+   * Omit this field to keep the runtime's current template. The new template must be
+   * in your own account or owned by your organization, and you need the
+   * <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  inline bool WorkloadIdentityTemplateArnHasBeenSet() const { return m_workloadIdentityTemplateArnHasBeenSet; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  UpdateAgentRuntimeRequest& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_agentRuntimeId;
 
@@ -466,6 +489,8 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
   Aws::Vector<CpuConfiguration> m_cpuConfigurations;
+
+  Aws::String m_workloadIdentityTemplateArn;
   bool m_agentRuntimeIdHasBeenSet = false;
   bool m_agentRuntimeArtifactHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
@@ -485,6 +510,7 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   bool m_resourceConfigurationsHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
   bool m_cpuConfigurationsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
 };
 
 }  // namespace Model

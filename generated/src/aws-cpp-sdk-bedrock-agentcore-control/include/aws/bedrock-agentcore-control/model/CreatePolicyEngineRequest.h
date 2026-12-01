@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControlRequest.h>
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
+#include <aws/bedrock-agentcore-control/model/CreatePolicyInformationProviderConfiguration.h>
 #include <aws/core/utils/UUID.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -137,6 +138,46 @@ class CreatePolicyEngineRequest : public BedrockAgentCoreControlRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The third-party guardrail providers to register on the policy engine, keyed
+   * by provider ID. After you register a provider, the policies in the policy engine
+   * can call its checks in a guardrails condition block (<code>when
+   * guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p>
+   * <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd>
+   * <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd>
+   * <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd>
+   * <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p>
+   * </dd> </dl> <p>For more information about each provider, see <a
+   * href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported
+   * providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a
+   * built-in provider on every policy engine. You can't include it in this map.</p>
+   */
+  inline const Aws::Map<Aws::String, CreatePolicyInformationProviderConfiguration>& GetPolicyInformationProviderConfiguration() const {
+    return m_policyInformationProviderConfiguration;
+  }
+  inline bool PolicyInformationProviderConfigurationHasBeenSet() const { return m_policyInformationProviderConfigurationHasBeenSet; }
+  template <typename PolicyInformationProviderConfigurationT = Aws::Map<Aws::String, CreatePolicyInformationProviderConfiguration>>
+  void SetPolicyInformationProviderConfiguration(PolicyInformationProviderConfigurationT&& value) {
+    m_policyInformationProviderConfigurationHasBeenSet = true;
+    m_policyInformationProviderConfiguration = std::forward<PolicyInformationProviderConfigurationT>(value);
+  }
+  template <typename PolicyInformationProviderConfigurationT = Aws::Map<Aws::String, CreatePolicyInformationProviderConfiguration>>
+  CreatePolicyEngineRequest& WithPolicyInformationProviderConfiguration(PolicyInformationProviderConfigurationT&& value) {
+    SetPolicyInformationProviderConfiguration(std::forward<PolicyInformationProviderConfigurationT>(value));
+    return *this;
+  }
+  template <typename PolicyInformationProviderConfigurationKeyT = Aws::String,
+            typename PolicyInformationProviderConfigurationValueT = CreatePolicyInformationProviderConfiguration>
+  CreatePolicyEngineRequest& AddPolicyInformationProviderConfiguration(PolicyInformationProviderConfigurationKeyT&& key,
+                                                                       PolicyInformationProviderConfigurationValueT&& value) {
+    m_policyInformationProviderConfigurationHasBeenSet = true;
+    m_policyInformationProviderConfiguration.emplace(std::forward<PolicyInformationProviderConfigurationKeyT>(key),
+                                                     std::forward<PolicyInformationProviderConfigurationValueT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -147,11 +188,14 @@ class CreatePolicyEngineRequest : public BedrockAgentCoreControlRequest {
   Aws::String m_encryptionKeyArn;
 
   Aws::Map<Aws::String, Aws::String> m_tags;
+
+  Aws::Map<Aws::String, CreatePolicyInformationProviderConfiguration> m_policyInformationProviderConfiguration;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
   bool m_encryptionKeyArnHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_policyInformationProviderConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

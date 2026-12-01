@@ -39,6 +39,11 @@
 #include <aws/iam/model/ListUserTagsPaginationTraits.h>
 #include <aws/iam/model/ListUsersPaginationTraits.h>
 #include <aws/iam/model/ListVirtualMFADevicesPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityProviderOutboundSignersPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityProviderTagsPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityProvidersPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityTemplateTagsPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityTemplatesPaginationTraits.h>
 #include <aws/iam/model/SimulateCustomPolicyPaginationTraits.h>
 #include <aws/iam/model/SimulatePrincipalPolicyPaginationTraits.h>
 
@@ -418,6 +423,66 @@ class IAMPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListVirtualMFADevicesRequest,
                                              Pagination::ListVirtualMFADevicesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListWorkloadIdentityProviderOutboundSigners operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityProviderOutboundSignersRequest,
+                                    Pagination::ListWorkloadIdentityProviderOutboundSignersPaginationTraits<DerivedClient>>
+  ListWorkloadIdentityProviderOutboundSignersPaginator(const Model::ListWorkloadIdentityProviderOutboundSignersRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityProviderOutboundSignersRequest,
+                                             Pagination::ListWorkloadIdentityProviderOutboundSignersPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListWorkloadIdentityProviders operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityProvidersRequest,
+                                    Pagination::ListWorkloadIdentityProvidersPaginationTraits<DerivedClient>>
+  ListWorkloadIdentityProvidersPaginator(const Model::ListWorkloadIdentityProvidersRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityProvidersRequest,
+                                             Pagination::ListWorkloadIdentityProvidersPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListWorkloadIdentityProviderTags operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityProviderTagsRequest,
+                                    Pagination::ListWorkloadIdentityProviderTagsPaginationTraits<DerivedClient>>
+  ListWorkloadIdentityProviderTagsPaginator(const Model::ListWorkloadIdentityProviderTagsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityProviderTagsRequest,
+                                             Pagination::ListWorkloadIdentityProviderTagsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListWorkloadIdentityTemplates operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityTemplatesRequest,
+                                    Pagination::ListWorkloadIdentityTemplatesPaginationTraits<DerivedClient>>
+  ListWorkloadIdentityTemplatesPaginator(const Model::ListWorkloadIdentityTemplatesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityTemplatesRequest,
+                                             Pagination::ListWorkloadIdentityTemplatesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListWorkloadIdentityTemplateTags operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityTemplateTagsRequest,
+                                    Pagination::ListWorkloadIdentityTemplateTagsPaginationTraits<DerivedClient>>
+  ListWorkloadIdentityTemplateTagsPaginator(const Model::ListWorkloadIdentityTemplateTagsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListWorkloadIdentityTemplateTagsRequest,
+                                             Pagination::ListWorkloadIdentityTemplateTagsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

@@ -10,6 +10,8 @@
 #include <aws/budgets/model/DescribeBudgetActionsForBudgetPaginationTraits.h>
 #include <aws/budgets/model/DescribeBudgetNotificationsForAccountPaginationTraits.h>
 #include <aws/budgets/model/DescribeBudgetPerformanceHistoryPaginationTraits.h>
+#include <aws/budgets/model/DescribeBudgetSpendForPrincipalPaginationTraits.h>
+#include <aws/budgets/model/DescribeBudgetSpendPaginationTraits.h>
 #include <aws/budgets/model/DescribeBudgetsPaginationTraits.h>
 #include <aws/budgets/model/DescribeNotificationsForBudgetPaginationTraits.h>
 #include <aws/budgets/model/DescribeSubscribersForNotificationPaginationTraits.h>
@@ -94,6 +96,30 @@ class BudgetsPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeBudgetsRequest,
                                              Pagination::DescribeBudgetsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                          request};
+  }
+
+  /**
+   * Create a paginator for DescribeBudgetSpend operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeBudgetSpendRequest,
+                                    Pagination::DescribeBudgetSpendPaginationTraits<DerivedClient>>
+  DescribeBudgetSpendPaginator(const Model::DescribeBudgetSpendRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeBudgetSpendRequest,
+                                             Pagination::DescribeBudgetSpendPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeBudgetSpendForPrincipal operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeBudgetSpendForPrincipalRequest,
+                                    Pagination::DescribeBudgetSpendForPrincipalPaginationTraits<DerivedClient>>
+  DescribeBudgetSpendForPrincipalPaginator(const Model::DescribeBudgetSpendForPrincipalRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeBudgetSpendForPrincipalRequest,
+                                             Pagination::DescribeBudgetSpendForPrincipalPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 
   /**

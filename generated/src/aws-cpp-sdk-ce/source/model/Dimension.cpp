@@ -51,6 +51,9 @@ static const int INVOICING_ENTITY_HASH = HashingUtils::HashString("INVOICING_ENT
 static const int ANOMALY_TOTAL_IMPACT_ABSOLUTE_HASH = HashingUtils::HashString("ANOMALY_TOTAL_IMPACT_ABSOLUTE");
 static const int ANOMALY_TOTAL_IMPACT_PERCENTAGE_HASH = HashingUtils::HashString("ANOMALY_TOTAL_IMPACT_PERCENTAGE");
 static const int PRODUCT_ATTRIBUTE_HASH = HashingUtils::HashString("PRODUCT_ATTRIBUTE");
+static const int IDENTITY_CENTER_USER_HASH = HashingUtils::HashString("IDENTITY_CENTER_USER");
+static const int IAM_PRINCIPAL_HASH = HashingUtils::HashString("IAM_PRINCIPAL");
+static const int IDENTITY_CENTER_GROUP_HASH = HashingUtils::HashString("IDENTITY_CENTER_GROUP");
 
 Dimension GetDimensionForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -126,6 +129,12 @@ Dimension GetDimensionForName(const Aws::String& name) {
     return Dimension::ANOMALY_TOTAL_IMPACT_PERCENTAGE;
   } else if (hashCode == PRODUCT_ATTRIBUTE_HASH) {
     return Dimension::PRODUCT_ATTRIBUTE;
+  } else if (hashCode == IDENTITY_CENTER_USER_HASH) {
+    return Dimension::IDENTITY_CENTER_USER;
+  } else if (hashCode == IAM_PRINCIPAL_HASH) {
+    return Dimension::IAM_PRINCIPAL;
+  } else if (hashCode == IDENTITY_CENTER_GROUP_HASH) {
+    return Dimension::IDENTITY_CENTER_GROUP;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -212,6 +221,12 @@ Aws::String GetNameForDimension(Dimension enumValue) {
       return "ANOMALY_TOTAL_IMPACT_PERCENTAGE";
     case Dimension::PRODUCT_ATTRIBUTE:
       return "PRODUCT_ATTRIBUTE";
+    case Dimension::IDENTITY_CENTER_USER:
+      return "IDENTITY_CENTER_USER";
+    case Dimension::IAM_PRINCIPAL:
+      return "IAM_PRINCIPAL";
+    case Dimension::IDENTITY_CENTER_GROUP:
+      return "IDENTITY_CENTER_GROUP";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

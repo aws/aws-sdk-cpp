@@ -37,9 +37,9 @@ class StartIntegrationAuthorizationResult {
 
   ///@{
   /**
-   * <p>An opaque value to send as the OAuth <code>state</code> parameter. Pass the
+   * <p>Opaque value to send as the OAuth <code>state</code> parameter. Pass the
    * value the provider returns in its callback to CreateIntegration as
-   * <code>authorization.state</code>.</p>
+   * <code>providerConfiguration.github.authorization.state</code>.</p>
    */
   inline const Aws::String& GetState() const { return m_state; }
   template <typename StateT = Aws::String>
@@ -56,7 +56,7 @@ class StartIntegrationAuthorizationResult {
 
   ///@{
   /**
-   * <p>The PKCE code challenge to send as the OAuth <code>code_challenge</code>
+   * <p>PKCE code challenge to send as the OAuth <code>code_challenge</code>
    * parameter.</p>
    */
   inline const Aws::String& GetCodeChallenge() const { return m_codeChallenge; }
@@ -74,8 +74,8 @@ class StartIntegrationAuthorizationResult {
 
   ///@{
   /**
-   * <p>The PKCE challenge method to send as the OAuth
-   * <code>code_challenge_method</code> parameter.</p>
+   * <p>PKCE challenge method to send as the OAuth <code>code_challenge_method</code>
+   * parameter.</p>
    */
   inline OAuthCodeChallengeMethod GetCodeChallengeMethod() const { return m_codeChallengeMethod; }
   inline void SetCodeChallengeMethod(OAuthCodeChallengeMethod value) {
@@ -90,8 +90,9 @@ class StartIntegrationAuthorizationResult {
 
   ///@{
   /**
-   * <p>The time after which CreateIntegration no longer accepts this
-   * authorization.</p>
+   * <p>Time after which CreateIntegration no longer accepts this authorization. Uses
+   * the same date-time wire format as every other Continuum integration
+   * timestamp.</p>
    */
   inline const Aws::Utils::DateTime& GetExpiresAt() const { return m_expiresAt; }
   template <typename ExpiresAtT = Aws::Utils::DateTime>

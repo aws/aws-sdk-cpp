@@ -24,7 +24,7 @@ namespace AgentRegistryControl {
 namespace Model {
 
 /**
- * <p>Lightweight projection for list results.</p><p><h3>See Also:</h3>   <a
+ * <p>Summary information about a publisher.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/PublisherSummary">AWS
  * API Reference</a></p>
  */
@@ -36,7 +36,9 @@ class PublisherSummary {
   AWS_AGENTREGISTRYCONTROL_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The domain that the publisher represents.</p>
+   */
   inline const Identifier& GetValue() const { return m_value; }
   inline bool ValueHasBeenSet() const { return m_valueHasBeenSet; }
   template <typename ValueT = Identifier>
@@ -53,7 +55,8 @@ class PublisherSummary {
 
   ///@{
   /**
-   * <p>The identifier type. <code>DOMAIN</code> is the only supported value.</p>
+   * <p>The type of the publisher's identifier. <code>DOMAIN</code> is the only
+   * supported value.</p>
    */
   inline IdentifierType GetIdentifierType() const { return m_identifierType; }
   inline bool IdentifierTypeHasBeenSet() const { return m_identifierTypeHasBeenSet; }
@@ -69,10 +72,23 @@ class PublisherSummary {
 
   ///@{
   /**
-   * <p>The domain verification status of the publisher:
-   * <code>ACTION_REQUIRED</code>, <code>ACTIVE</code>, <code>SUSPENDED</code>,
-   * <code>FAILED</code>, or <code>DELETING</code>. Only an <code>ACTIVE</code>
-   * publisher accepts new registry record associations.</p>
+   * <p>The domain verification status of the publisher. Only an <code>ACTIVE</code>
+   * publisher accepts new registry record associations. The status is one of the
+   * following:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is
+   * waiting to find the Domain Name System (DNS) TXT record described by the
+   * publisher's <code>domainChallenge</code>, which <code>GetPublisher</code>
+   * returns.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You
+   * can associate registry records with the publisher.</p> </li> <li> <p>
+   * <code>SUSPENDED</code> - The domain was verified, but a later check found the
+   * TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when
+   * the record is found again, and becomes <code>FAILED</code> if the record stays
+   * missing. If you can't restore the record, call <code>ValidatePublisher</code> to
+   * restart verification with a new challenge.</p> </li> <li> <p>
+   * <code>FAILED</code> - Verification didn't succeed, for example because the TXT
+   * record wasn't found in time or another account verified the domain first. Call
+   * <code>ValidatePublisher</code> to try again.</p> </li> <li> <p>
+   * <code>DELETING</code> - A delete is in progress. You can't associate registry
+   * records with the publisher.</p> </li> </ul>
    */
   inline VerificationStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -105,7 +121,9 @@ class PublisherSummary {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the publisher.</p>
+   */
   inline const Aws::String& GetPublisherArn() const { return m_publisherArn; }
   inline bool PublisherArnHasBeenSet() const { return m_publisherArnHasBeenSet; }
   template <typename PublisherArnT = Aws::String>
@@ -123,7 +141,7 @@ class PublisherSummary {
   ///@{
   /**
    * <p>The number of registry records associated with the publisher, in any
-   * association status. Omitted when the count isn't available.</p>
+   * association status. Absent when the count isn't available.</p>
    */
   inline int GetAssociationCount() const { return m_associationCount; }
   inline bool AssociationCountHasBeenSet() const { return m_associationCountHasBeenSet; }
@@ -139,8 +157,8 @@ class PublisherSummary {
 
   ///@{
   /**
-   * <p>The number of the publisher's associations that are in PENDING_APPROVAL.
-   * Omitted when the count isn't available.</p>
+   * <p>The number of the publisher's associations that are
+   * <code>PENDING_APPROVAL</code>. Absent when the count isn't available.</p>
    */
   inline int GetPendingAssociationApprovalCount() const { return m_pendingAssociationApprovalCount; }
   inline bool PendingAssociationApprovalCountHasBeenSet() const { return m_pendingAssociationApprovalCountHasBeenSet; }

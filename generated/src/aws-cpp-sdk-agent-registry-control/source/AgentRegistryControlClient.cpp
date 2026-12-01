@@ -22,8 +22,10 @@
 #include <aws/agent-registry-control/model/ListRegistriesRequest.h>
 #include <aws/agent-registry-control/model/ListRegistryRecordsRequest.h>
 #include <aws/agent-registry-control/model/ListTagsForResourceRequest.h>
+#include <aws/agent-registry-control/model/QuarantineRegisteredWorkloadRequest.h>
 #include <aws/agent-registry-control/model/SubmitRegistryRecordForApprovalRequest.h>
 #include <aws/agent-registry-control/model/TagResourceRequest.h>
+#include <aws/agent-registry-control/model/UnquarantineRegisteredWorkloadRequest.h>
 #include <aws/agent-registry-control/model/UntagResourceRequest.h>
 #include <aws/agent-registry-control/model/UpdatePublisherAssociationApprovalStatusRequest.h>
 #include <aws/agent-registry-control/model/UpdateRegistryRecordRequest.h>
@@ -466,6 +468,33 @@ ListTagsForResourceOutcome AgentRegistryControlClient::ListTagsForResource(const
                             : ListTagsForResourceOutcome(std::move(result.GetError()));
 }
 
+QuarantineRegisteredWorkloadOutcome AgentRegistryControlClient::QuarantineRegisteredWorkload(
+    const QuarantineRegisteredWorkloadRequest& request) const {
+  if (!request.RegistryIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("QuarantineRegisteredWorkload", "Required field: RegistryId, is not set");
+    return QuarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
+        AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
+  }
+  if (!request.RecordIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("QuarantineRegisteredWorkload", "Required field: RecordId, is not set");
+    return QuarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
+        AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/registries/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRegistryId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/records/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRecordId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/quarantine");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? QuarantineRegisteredWorkloadOutcome(result.GetResultWithOwnership())
+                            : QuarantineRegisteredWorkloadOutcome(std::move(result.GetError()));
+}
+
 SubmitRegistryRecordForApprovalOutcome AgentRegistryControlClient::SubmitRegistryRecordForApproval(
     const SubmitRegistryRecordForApprovalRequest& request) const {
   if (!request.RegistryIdHasBeenSet()) {
@@ -509,6 +538,33 @@ TagResourceOutcome AgentRegistryControlClient::TagResource(const TagResourceRequ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? TagResourceOutcome(result.GetResultWithOwnership()) : TagResourceOutcome(std::move(result.GetError()));
+}
+
+UnquarantineRegisteredWorkloadOutcome AgentRegistryControlClient::UnquarantineRegisteredWorkload(
+    const UnquarantineRegisteredWorkloadRequest& request) const {
+  if (!request.RegistryIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UnquarantineRegisteredWorkload", "Required field: RegistryId, is not set");
+    return UnquarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
+        AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
+  }
+  if (!request.RecordIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UnquarantineRegisteredWorkload", "Required field: RecordId, is not set");
+    return UnquarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
+        AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/registries/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRegistryId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/records/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRecordId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/unquarantine");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UnquarantineRegisteredWorkloadOutcome(result.GetResultWithOwnership())
+                            : UnquarantineRegisteredWorkloadOutcome(std::move(result.GetError()));
 }
 
 UntagResourceOutcome AgentRegistryControlClient::UntagResource(const UntagResourceRequest& request) const {

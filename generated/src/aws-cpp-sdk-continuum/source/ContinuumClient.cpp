@@ -12,9 +12,14 @@
 #include <aws/continuum/model/CreateCollectorRequest.h>
 #include <aws/continuum/model/CreateEnvironmentRequest.h>
 #include <aws/continuum/model/CreateIntegrationRequest.h>
+#include <aws/continuum/model/CreatePackageDecisionRequest.h>
+#include <aws/continuum/model/CreateSupplyChainPolicyExceptionRequest.h>
+#include <aws/continuum/model/CreateSupplyChainPolicyRequest.h>
 #include <aws/continuum/model/DeleteCollectorRequest.h>
 #include <aws/continuum/model/DeleteEnvironmentRequest.h>
 #include <aws/continuum/model/DeleteIntegrationRequest.h>
+#include <aws/continuum/model/DeleteSupplyChainPolicyExceptionRequest.h>
+#include <aws/continuum/model/DeleteSupplyChainPolicyRequest.h>
 #include <aws/continuum/model/DisassociateCollectorRequest.h>
 #include <aws/continuum/model/GetCodeFindingRequest.h>
 #include <aws/continuum/model/GetCodeIssueArtifactRequest.h>
@@ -24,7 +29,12 @@
 #include <aws/continuum/model/GetCollectorRequest.h>
 #include <aws/continuum/model/GetEnvironmentRequest.h>
 #include <aws/continuum/model/GetIntegrationRequest.h>
+#include <aws/continuum/model/GetPackageDecisionRequest.h>
 #include <aws/continuum/model/GetResourcePolicyRequest.h>
+#include <aws/continuum/model/GetSupplyChainManagedPolicyRequest.h>
+#include <aws/continuum/model/GetSupplyChainPolicyExceptionRequest.h>
+#include <aws/continuum/model/GetSupplyChainPolicyRequest.h>
+#include <aws/continuum/model/GetVulnerabilityRequest.h>
 #include <aws/continuum/model/ListAssociatedCollectorsRequest.h>
 #include <aws/continuum/model/ListAssociatedEnvironmentsRequest.h>
 #include <aws/continuum/model/ListCodeFindingsRequest.h>
@@ -32,13 +42,22 @@
 #include <aws/continuum/model/ListCodeIssuesRequest.h>
 #include <aws/continuum/model/ListCodeScansRequest.h>
 #include <aws/continuum/model/ListCollectorsRequest.h>
+#include <aws/continuum/model/ListDecisionEvidenceRequest.h>
 #include <aws/continuum/model/ListEnvironmentsRequest.h>
 #include <aws/continuum/model/ListIntegrationsRequest.h>
+#include <aws/continuum/model/ListPackageDecisionsRequest.h>
+#include <aws/continuum/model/ListSupplyChainPoliciesRequest.h>
+#include <aws/continuum/model/ListSupplyChainPolicyExceptionsRequest.h>
+#include <aws/continuum/model/ListTagsForResourceRequest.h>
 #include <aws/continuum/model/PutResourcePolicyRequest.h>
 #include <aws/continuum/model/StartIntegrationAuthorizationRequest.h>
+#include <aws/continuum/model/TagResourceRequest.h>
+#include <aws/continuum/model/UntagResourceRequest.h>
 #include <aws/continuum/model/UpdateCollectorRequest.h>
 #include <aws/continuum/model/UpdateEnvironmentRequest.h>
 #include <aws/continuum/model/UpdateIntegrationRequest.h>
+#include <aws/continuum/model/UpdateSupplyChainPolicyExceptionRequest.h>
+#include <aws/continuum/model/UpdateSupplyChainPolicyRequest.h>
 #include <aws/core/auth/AWSAuthSigner.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/client/CoreErrors.h>
@@ -297,6 +316,40 @@ CreateIntegrationOutcome ContinuumClient::CreateIntegration(const CreateIntegrat
                             : CreateIntegrationOutcome(std::move(result.GetError()));
 }
 
+CreatePackageDecisionOutcome ContinuumClient::CreatePackageDecision(const CreatePackageDecisionRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/package-decisions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreatePackageDecisionOutcome(result.GetResultWithOwnership())
+                            : CreatePackageDecisionOutcome(std::move(result.GetError()));
+}
+
+CreateSupplyChainPolicyOutcome ContinuumClient::CreateSupplyChainPolicy(const CreateSupplyChainPolicyRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policies");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateSupplyChainPolicyOutcome(result.GetResultWithOwnership())
+                            : CreateSupplyChainPolicyOutcome(std::move(result.GetError()));
+}
+
+CreateSupplyChainPolicyExceptionOutcome ContinuumClient::CreateSupplyChainPolicyException(
+    const CreateSupplyChainPolicyExceptionRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policy-exceptions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateSupplyChainPolicyExceptionOutcome(result.GetResultWithOwnership())
+                            : CreateSupplyChainPolicyExceptionOutcome(std::move(result.GetError()));
+}
+
 DeleteCollectorOutcome ContinuumClient::DeleteCollector(const DeleteCollectorRequest& request) const {
   if (!request.CollectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCollector", "Required field: CollectorId, is not set");
@@ -349,6 +402,43 @@ DeleteIntegrationOutcome ContinuumClient::DeleteIntegration(const DeleteIntegrat
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteIntegrationOutcome(result.GetResultWithOwnership())
                             : DeleteIntegrationOutcome(std::move(result.GetError()));
+}
+
+DeleteSupplyChainPolicyOutcome ContinuumClient::DeleteSupplyChainPolicy(const DeleteSupplyChainPolicyRequest& request) const {
+  if (!request.IdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteSupplyChainPolicy", "Required field: Id, is not set");
+    return DeleteSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                 "Missing required field [Id]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policies/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteSupplyChainPolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteSupplyChainPolicyOutcome(std::move(result.GetError()));
+}
+
+DeleteSupplyChainPolicyExceptionOutcome ContinuumClient::DeleteSupplyChainPolicyException(
+    const DeleteSupplyChainPolicyExceptionRequest& request) const {
+  if (!request.IdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteSupplyChainPolicyException", "Required field: Id, is not set");
+    return DeleteSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policy-exceptions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteSupplyChainPolicyExceptionOutcome(result.GetResultWithOwnership())
+                            : DeleteSupplyChainPolicyExceptionOutcome(std::move(result.GetError()));
 }
 
 DisassociateCollectorOutcome ContinuumClient::DisassociateCollector(const DisassociateCollectorRequest& request) const {
@@ -550,6 +640,24 @@ GetIntegrationOutcome ContinuumClient::GetIntegration(const GetIntegrationReques
   return result.IsSuccess() ? GetIntegrationOutcome(result.GetResultWithOwnership()) : GetIntegrationOutcome(std::move(result.GetError()));
 }
 
+GetPackageDecisionOutcome ContinuumClient::GetPackageDecision(const GetPackageDecisionRequest& request) const {
+  if (!request.DecisionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetPackageDecision", "Required field: DecisionId, is not set");
+    return GetPackageDecisionOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                            "Missing required field [DecisionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/package-decisions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDecisionId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetPackageDecisionOutcome(result.GetResultWithOwnership())
+                            : GetPackageDecisionOutcome(std::move(result.GetError()));
+}
+
 GetResourcePolicyOutcome ContinuumClient::GetResourcePolicy(const GetResourcePolicyRequest& request) const {
   if (!request.ArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: Arn, is not set");
@@ -565,6 +673,79 @@ GetResourcePolicyOutcome ContinuumClient::GetResourcePolicy(const GetResourcePol
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetResourcePolicyOutcome(result.GetResultWithOwnership())
                             : GetResourcePolicyOutcome(std::move(result.GetError()));
+}
+
+GetSupplyChainManagedPolicyOutcome ContinuumClient::GetSupplyChainManagedPolicy(const GetSupplyChainManagedPolicyRequest& request) const {
+  if (!request.IdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSupplyChainManagedPolicy", "Required field: Id, is not set");
+    return GetSupplyChainManagedPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/managed-policies/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetSupplyChainManagedPolicyOutcome(result.GetResultWithOwnership())
+                            : GetSupplyChainManagedPolicyOutcome(std::move(result.GetError()));
+}
+
+GetSupplyChainPolicyOutcome ContinuumClient::GetSupplyChainPolicy(const GetSupplyChainPolicyRequest& request) const {
+  if (!request.IdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSupplyChainPolicy", "Required field: Id, is not set");
+    return GetSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [Id]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policies/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetSupplyChainPolicyOutcome(result.GetResultWithOwnership())
+                            : GetSupplyChainPolicyOutcome(std::move(result.GetError()));
+}
+
+GetSupplyChainPolicyExceptionOutcome ContinuumClient::GetSupplyChainPolicyException(
+    const GetSupplyChainPolicyExceptionRequest& request) const {
+  if (!request.IdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSupplyChainPolicyException", "Required field: Id, is not set");
+    return GetSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policy-exceptions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetSupplyChainPolicyExceptionOutcome(result.GetResultWithOwnership())
+                            : GetSupplyChainPolicyExceptionOutcome(std::move(result.GetError()));
+}
+
+GetVulnerabilityOutcome ContinuumClient::GetVulnerability(const GetVulnerabilityRequest& request) const {
+  if (!request.VulnerabilityIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetVulnerability", "Required field: VulnerabilityId, is not set");
+    return GetVulnerabilityOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                          "Missing required field [VulnerabilityId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/vulnerabilities/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetVulnerabilityId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetVulnerabilityOutcome(result.GetResultWithOwnership())
+                            : GetVulnerabilityOutcome(std::move(result.GetError()));
 }
 
 ListAssociatedCollectorsOutcome ContinuumClient::ListAssociatedCollectors(const ListAssociatedCollectorsRequest& request) const {
@@ -696,6 +877,25 @@ ListCollectorsOutcome ContinuumClient::ListCollectors(const ListCollectorsReques
   return result.IsSuccess() ? ListCollectorsOutcome(result.GetResultWithOwnership()) : ListCollectorsOutcome(std::move(result.GetError()));
 }
 
+ListDecisionEvidenceOutcome ContinuumClient::ListDecisionEvidence(const ListDecisionEvidenceRequest& request) const {
+  if (!request.DecisionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListDecisionEvidence", "Required field: DecisionId, is not set");
+    return ListDecisionEvidenceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [DecisionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/package-decisions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDecisionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/evidence");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListDecisionEvidenceOutcome(result.GetResultWithOwnership())
+                            : ListDecisionEvidenceOutcome(std::move(result.GetError()));
+}
+
 ListEnvironmentsOutcome ContinuumClient::ListEnvironments(const ListEnvironmentsRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -716,6 +916,58 @@ ListIntegrationsOutcome ContinuumClient::ListIntegrations(const ListIntegrations
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListIntegrationsOutcome(result.GetResultWithOwnership())
                             : ListIntegrationsOutcome(std::move(result.GetError()));
+}
+
+ListPackageDecisionsOutcome ContinuumClient::ListPackageDecisions(const ListPackageDecisionsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/package-decisions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListPackageDecisionsOutcome(result.GetResultWithOwnership())
+                            : ListPackageDecisionsOutcome(std::move(result.GetError()));
+}
+
+ListSupplyChainPoliciesOutcome ContinuumClient::ListSupplyChainPolicies(const ListSupplyChainPoliciesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policies");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListSupplyChainPoliciesOutcome(result.GetResultWithOwnership())
+                            : ListSupplyChainPoliciesOutcome(std::move(result.GetError()));
+}
+
+ListSupplyChainPolicyExceptionsOutcome ContinuumClient::ListSupplyChainPolicyExceptions(
+    const ListSupplyChainPolicyExceptionsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policy-exceptions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListSupplyChainPolicyExceptionsOutcome(result.GetResultWithOwnership())
+                            : ListSupplyChainPolicyExceptionsOutcome(std::move(result.GetError()));
+}
+
+ListTagsForResourceOutcome ContinuumClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
+  if (!request.ResourceArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [ResourceArn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetResourceArn());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
+                            : ListTagsForResourceOutcome(std::move(result.GetError()));
 }
 
 PutResourcePolicyOutcome ContinuumClient::PutResourcePolicy(const PutResourcePolicyRequest& request) const {
@@ -739,6 +991,45 @@ StartIntegrationAuthorizationOutcome ContinuumClient::StartIntegrationAuthorizat
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StartIntegrationAuthorizationOutcome(result.GetResultWithOwnership())
                             : StartIntegrationAuthorizationOutcome(std::move(result.GetError()));
+}
+
+TagResourceOutcome ContinuumClient::TagResource(const TagResourceRequest& request) const {
+  if (!request.ResourceArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, is not set");
+    return TagResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                     "Missing required field [ResourceArn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetResourceArn());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? TagResourceOutcome(result.GetResultWithOwnership()) : TagResourceOutcome(std::move(result.GetError()));
+}
+
+UntagResourceOutcome ContinuumClient::UntagResource(const UntagResourceRequest& request) const {
+  if (!request.ResourceArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
+    return UntagResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [ResourceArn]", false));
+  }
+  if (!request.TagKeysHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
+    return UntagResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [TagKeys]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetResourceArn());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? UntagResourceOutcome(result.GetResultWithOwnership()) : UntagResourceOutcome(std::move(result.GetError()));
 }
 
 UpdateCollectorOutcome ContinuumClient::UpdateCollector(const UpdateCollectorRequest& request) const {
@@ -793,4 +1084,41 @@ UpdateIntegrationOutcome ContinuumClient::UpdateIntegration(const UpdateIntegrat
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateIntegrationOutcome(result.GetResultWithOwnership())
                             : UpdateIntegrationOutcome(std::move(result.GetError()));
+}
+
+UpdateSupplyChainPolicyOutcome ContinuumClient::UpdateSupplyChainPolicy(const UpdateSupplyChainPolicyRequest& request) const {
+  if (!request.IdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateSupplyChainPolicy", "Required field: Id, is not set");
+    return UpdateSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                 "Missing required field [Id]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policies/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
+  return result.IsSuccess() ? UpdateSupplyChainPolicyOutcome(result.GetResultWithOwnership())
+                            : UpdateSupplyChainPolicyOutcome(std::move(result.GetError()));
+}
+
+UpdateSupplyChainPolicyExceptionOutcome ContinuumClient::UpdateSupplyChainPolicyException(
+    const UpdateSupplyChainPolicyExceptionRequest& request) const {
+  if (!request.IdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateSupplyChainPolicyException", "Required field: Id, is not set");
+    return UpdateSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/supplychain/policy-exceptions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
+  return result.IsSuccess() ? UpdateSupplyChainPolicyExceptionOutcome(result.GetResultWithOwnership())
+                            : UpdateSupplyChainPolicyExceptionOutcome(std::move(result.GetError()));
 }

@@ -42,6 +42,10 @@ NamedQuery& NamedQuery::operator=(JsonView jsonValue) {
     m_workGroup = jsonValue.GetString("WorkGroup");
     m_workGroupHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("CompatibilityResult")) {
+    m_compatibilityResult = jsonValue.GetObject("CompatibilityResult");
+    m_compatibilityResultHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -70,6 +74,10 @@ JsonValue NamedQuery::Jsonize() const {
 
   if (m_workGroupHasBeenSet) {
     payload.WithString("WorkGroup", m_workGroup);
+  }
+
+  if (m_compatibilityResultHasBeenSet) {
+    payload.WithObject("CompatibilityResult", m_compatibilityResult.Jsonize());
   }
 
   return payload;

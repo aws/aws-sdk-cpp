@@ -28,9 +28,10 @@ class JsonValue;
 namespace AgentRegistryControl {
 namespace Model {
 /**
- * <p>The new publisher, in ACTION_REQUIRED, with the domainChallenge to publish as
- * a DNS TXT record. A retry with the original clientToken returns the existing
- * publisher.</p><p><h3>See Also:</h3>   <a
+ * <p>The new publisher, in <code>ACTION_REQUIRED</code>, with the
+ * <code>domainChallenge</code> to publish as a DNS TXT record. A retry with the
+ * original <code>clientToken</code> returns the existing publisher.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreatePublisherResponse">AWS
  * API Reference</a></p>
  */
@@ -41,7 +42,9 @@ class CreatePublisherResult {
   AWS_AGENTREGISTRYCONTROL_API CreatePublisherResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
 
   ///@{
-
+  /**
+   * <p>The domain that the publisher represents.</p>
+   */
   inline const Identifier& GetValue() const { return m_value; }
   template <typename ValueT = Identifier>
   void SetValue(ValueT&& value) {
@@ -57,7 +60,8 @@ class CreatePublisherResult {
 
   ///@{
   /**
-   * <p>The identifier type. <code>DOMAIN</code> is the only supported value.</p>
+   * <p>The type of the publisher's identifier. <code>DOMAIN</code> is the only
+   * supported value.</p>
    */
   inline IdentifierType GetIdentifierType() const { return m_identifierType; }
   inline void SetIdentifierType(IdentifierType value) {
@@ -72,18 +76,9 @@ class CreatePublisherResult {
 
   ///@{
   /**
-   * <p>The domain verification status of the publisher:</p> <ul>
-   * <li><code>ACTION_REQUIRED</code>: The registry is waiting to find the DNS TXT
-   * record described by <code>domainChallenge</code>.</li> <li><code>ACTIVE</code>:
-   * The domain is verified. You can associate registry records with the
-   * publisher.</li> <li><code>SUSPENDED</code>: The domain was verified, but a later
-   * check found the TXT record missing or changed. The publisher returns to
-   * <code>ACTIVE</code> when the record is found again, and becomes
-   * <code>FAILED</code> if the record stays missing.</li> <li><code>FAILED</code>:
-   * Verification didn't succeed, for example because the TXT record wasn't found in
-   * time or another account verified the domain first. Call
-   * <code>ValidatePublisher</code> to try again.</li> <li><code>DELETING</code>: A
-   * delete is in progress.</li> </ul>
+   * <p>The domain verification status of the publisher. A newly created publisher is
+   * <code>ACTION_REQUIRED</code>. A retry with the original <code>clientToken</code>
+   * returns the publisher's current status.</p>
    */
   inline VerificationStatus GetStatus() const { return m_status; }
   inline void SetStatus(VerificationStatus value) {
@@ -98,8 +93,8 @@ class CreatePublisherResult {
 
   ///@{
   /**
-   * <p>The reason for the publisher's current status, such as why verification
-   * failed. Present only when a reason is available.</p>
+   * <p>The reason for the publisher's current status. Present only when a reason is
+   * available.</p>
    */
   inline const Aws::String& GetStatusReason() const { return m_statusReason; }
   template <typename StatusReasonT = Aws::String>
@@ -115,7 +110,14 @@ class CreatePublisherResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The Domain Name System (DNS) TXT record to create to prove that you control
+   * the publisher's domain. While the publisher is <code>ACTION_REQUIRED</code>,
+   * create a TXT record with this <code>recordName</code> and
+   * <code>recordValue</code>. After the registry finds the record, the publisher
+   * becomes <code>ACTIVE</code>. You can then associate registry records with it by
+   * calling <code>AssociatePublisher</code>.</p>
+   */
   inline const DomainChallenge& GetDomainChallenge() const { return m_domainChallenge; }
   template <typename DomainChallengeT = DomainChallenge>
   void SetDomainChallenge(DomainChallengeT&& value) {
@@ -187,7 +189,9 @@ class CreatePublisherResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the publisher.</p>
+   */
   inline const Aws::String& GetPublisherArn() const { return m_publisherArn; }
   template <typename PublisherArnT = Aws::String>
   void SetPublisherArn(PublisherArnT&& value) {

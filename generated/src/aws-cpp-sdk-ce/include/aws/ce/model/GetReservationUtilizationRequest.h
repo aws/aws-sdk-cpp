@@ -115,14 +115,25 @@ class GetReservationUtilizationRequest : public CostExplorerRequest {
    * Compute Cloud - Compute. Supported values for <code>SERVICE</code> are Amazon
    * Elastic Compute Cloud - Compute, Amazon Relational Database Service, Amazon
    * ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, and
-   * Amazon OpenSearch Service.</p>  </li> <li> <p>SCOPE</p> </li> <li>
-   * <p>SUBSCRIPTION_ID</p>  <p>Values for <code>SUBSCRIPTION_ID</code> must
-   * contain only digits.</p>  </li> <li> <p>TENANCY</p> </li> </ul> <p>
-   * <code>GetReservationUtilization</code> uses the same <a
+   * Amazon OpenSearch Service.</p>  </li> <li> <p>SCOPE</p> <p>The valid
+   * values for <code>SCOPE</code> are the following. Use them exactly as shown,
+   * including capitalization.</p> <ul> <li> <p> <code>Region</code> - Matches
+   * reservations that aren't tied to an Availability Zone.</p> </li> <li> <p>
+   * <code>Availability Zone</code> - Matches reservations for a specific
+   * Availability Zone.</p> </li> </ul> </li> <li> <p>SUBSCRIPTION_ID</p>
+   * <p>Values for <code>SUBSCRIPTION_ID</code> must contain only digits.</p>
+   * </li> <li> <p>TENANCY</p> </li> </ul> <p> <code>GetReservationUtilization</code>
+   * uses the same <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   * object as the other operations, but only <code>AND</code> is supported among
-   * each dimension, and nesting is supported up to only one level deep. If there are
-   * multiple values for a dimension, they are OR'd together.</p>
+   * object as the other operations, with the following limits. <code>Filter</code>
+   * accepts one <code>Dimensions</code> expression, a <code>Not</code> of one
+   * <code>Dimensions</code> expression, or one <code>And</code> of two or more of
+   * these. The operation doesn't support <code>Or</code>, an <code>And</code> inside
+   * an <code>And</code>, a <code>Not</code> around any other expression,
+   * <code>Tags</code>, or <code>CostCategories</code>.</p> <p>Each dimension can
+   * appear only once in a filter, including inside a <code>Not</code>. To filter on
+   * several values of a dimension, put them in one expression. The operation ORs
+   * multiple values for a dimension together.</p>
    */
   inline const Expression& GetFilter() const { return m_filter; }
   inline bool FilterHasBeenSet() const { return m_filterHasBeenSet; }
@@ -156,8 +167,13 @@ class GetReservationUtilizationRequest : public CostExplorerRequest {
    * <code>TotalAmortizedFee</code> </p> </li> <li> <p>
    * <code>RICostForUnusedHours</code> </p> </li> <li> <p>
    * <code>RealizedSavings</code> </p> </li> <li> <p> <code>UnrealizedSavings</code>
-   * </p> </li> </ul> <p>The supported values for <code>SortOrder</code> are
-   * <code>ASCENDING</code> and <code>DESCENDING</code>.</p>
+   * </p> </li> </ul> <p> <code>SortBy</code> applies only when you set
+   * <code>GroupBy</code>. If you don't set <code>GroupBy</code>, the operation
+   * ignores <code>SortBy</code>, including its <code>Key</code>.</p> <p>If you
+   * specify <code>SortBy</code> with <code>GroupBy</code>, you must also specify
+   * <code>SortOrder</code>. There is no default. The supported values for
+   * <code>SortOrder</code> are <code>ASCENDING</code> and
+   * <code>DESCENDING</code>.</p>
    */
   inline const SortDefinition& GetSortBy() const { return m_sortBy; }
   inline bool SortByHasBeenSet() const { return m_sortByHasBeenSet; }

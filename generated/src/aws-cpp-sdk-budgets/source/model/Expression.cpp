@@ -40,6 +40,10 @@ Expression& Expression::operator=(JsonView jsonValue) {
     m_dimensions = jsonValue.GetObject("Dimensions");
     m_dimensionsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("IdentityCenterAttributes")) {
+    m_identityCenterAttributes = jsonValue.GetObject("IdentityCenterAttributes");
+    m_identityCenterAttributesHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("Tags")) {
     m_tags = jsonValue.GetObject("Tags");
     m_tagsHasBeenSet = true;
@@ -80,6 +84,10 @@ JsonValue Expression::Jsonize() const {
 
   if (m_dimensionsHasBeenSet) {
     payload.WithObject("Dimensions", m_dimensions.Jsonize());
+  }
+
+  if (m_identityCenterAttributesHasBeenSet) {
+    payload.WithObject("IdentityCenterAttributes", m_identityCenterAttributes.Jsonize());
   }
 
   if (m_tagsHasBeenSet) {

@@ -37,9 +37,3 @@ Aws::String CreateWorkGroupRequest::SerializePayload() const {
 
   return payload.View().WriteReadable();
 }
-
-Aws::Http::HeaderValueCollection CreateWorkGroupRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.CreateWorkGroup"));
-  return headers;
-}

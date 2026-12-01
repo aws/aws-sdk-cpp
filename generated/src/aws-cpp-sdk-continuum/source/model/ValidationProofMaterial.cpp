@@ -22,6 +22,10 @@ ValidationProofMaterial& ValidationProofMaterial::operator=(JsonView jsonValue) 
     m_content = jsonValue.GetString("content");
     m_contentHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("path")) {
+    m_path = jsonValue.GetString("path");
+    m_pathHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue ValidationProofMaterial::Jsonize() const {
 
   if (m_contentHasBeenSet) {
     payload.WithString("content", m_content);
+  }
+
+  if (m_pathHasBeenSet) {
+    payload.WithString("path", m_path);
   }
 
   return payload;

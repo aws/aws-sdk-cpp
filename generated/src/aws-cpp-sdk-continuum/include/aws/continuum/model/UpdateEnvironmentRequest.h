@@ -16,12 +16,14 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Specifies the mutable environment properties. Supply a name or a change under
- * configuration.codeConfiguration. Its sourceConfiguration.s3Sources and
- * sourceConfiguration.repositorySources replace the S3 source and repository
- * selections. Its environmentConfiguration has patch semantics: omitted members
- * preserve stored values, scanFrequency updates scan cadence, and network and
- * patchCreationPolicy replace the corresponding policies.</p><p><h3>See Also:</h3>
+ * <p>Specifies the mutable environment properties. Supply a name, a change under
+ * configuration.codeConfiguration, or configuration.pentestConfiguration. Its
+ * sourceConfiguration.s3Sources and sourceConfiguration.repositorySources replace
+ * the S3 source and repository selections. Its environmentConfiguration has patch
+ * semantics: omitted members preserve stored values, scanFrequency updates scan
+ * cadence, and network, patchCreationPolicy and focusMode replace the
+ * corresponding policies. A focusMode change applies only to findings created
+ * after it; findings created before it are unaffected.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironmentInput">AWS
  * API Reference</a></p>

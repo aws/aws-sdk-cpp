@@ -10,7 +10,14 @@
 namespace Aws {
 namespace AgentRegistryControl {
 namespace Model {
-enum class SourceType { NOT_SET, AWS_BedrockAgentCore_Runtime, AWS_BedrockAgentCore_Gateway };
+enum class SourceType {
+  NOT_SET,
+  AWS_BedrockAgentCore_Runtime,
+  AWS_BedrockAgentCore_Gateway,
+  AWS_QuickSight_Agent,
+  AWS_DevOpsAgent_AgentSpace,
+  AWS_EKS_Deployment
+};
 
 namespace SourceTypeMapper {
 AWS_AGENTREGISTRYCONTROL_API SourceType GetSourceTypeForName(const Aws::String& name);

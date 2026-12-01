@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeEndpointStatus.h>
+#include <aws/bedrock-agentcore-control/model/AgentRuntimeQuarantineStatus.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -217,6 +218,23 @@ class GetAgentRuntimeEndpointResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The quarantine status of the AgentCore Runtime endpoint. This field is
+   * present only when the endpoint is quarantined or its quarantine is being
+   * applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
+   */
+  inline AgentRuntimeQuarantineStatus GetQuarantineStatus() const { return m_quarantineStatus; }
+  inline void SetQuarantineStatus(AgentRuntimeQuarantineStatus value) {
+    m_quarantineStatusHasBeenSet = true;
+    m_quarantineStatus = value;
+  }
+  inline GetAgentRuntimeEndpointResult& WithQuarantineStatus(AgentRuntimeQuarantineStatus value) {
+    SetQuarantineStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -255,6 +273,8 @@ class GetAgentRuntimeEndpointResult {
 
   Aws::String m_id;
 
+  AgentRuntimeQuarantineStatus m_quarantineStatus{AgentRuntimeQuarantineStatus::NOT_SET};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_liveVersionHasBeenSet = false;
@@ -268,6 +288,7 @@ class GetAgentRuntimeEndpointResult {
   bool m_failureReasonHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_idHasBeenSet = false;
+  bool m_quarantineStatusHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -12,18 +12,4 @@ using namespace Aws::Athena::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
 
-Aws::String GetResourceDashboardRequest::SerializePayload() const {
-  JsonValue payload;
-
-  if (m_resourceARNHasBeenSet) {
-    payload.WithString("ResourceARN", m_resourceARN);
-  }
-
-  return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection GetResourceDashboardRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.GetResourceDashboard"));
-  return headers;
-}
+Aws::String GetResourceDashboardRequest::SerializePayload() const { return {}; }

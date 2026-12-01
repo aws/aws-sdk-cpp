@@ -25,6 +25,14 @@ ValidationProofCode& ValidationProofCode::operator=(JsonView jsonValue) {
     }
     m_proofCodeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("command")) {
+    m_command = jsonValue.GetString("command");
+    m_commandHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("workingDirectory")) {
+    m_workingDirectory = jsonValue.GetString("workingDirectory");
+    m_workingDirectoryHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -37,6 +45,14 @@ JsonValue ValidationProofCode::Jsonize() const {
       proofCodeJsonList[proofCodeIndex].AsObject(m_proofCode[proofCodeIndex].Jsonize());
     }
     payload.WithArray("proofCode", std::move(proofCodeJsonList));
+  }
+
+  if (m_commandHasBeenSet) {
+    payload.WithString("command", m_command);
+  }
+
+  if (m_workingDirectoryHasBeenSet) {
+    payload.WithString("workingDirectory", m_workingDirectory);
   }
 
   return payload;

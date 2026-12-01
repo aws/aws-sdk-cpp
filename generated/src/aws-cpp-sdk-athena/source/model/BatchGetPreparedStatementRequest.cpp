@@ -24,15 +24,5 @@ Aws::String BatchGetPreparedStatementRequest::SerializePayload() const {
     payload.WithArray("PreparedStatementNames", std::move(preparedStatementNamesJsonList));
   }
 
-  if (m_workGroupHasBeenSet) {
-    payload.WithString("WorkGroup", m_workGroup);
-  }
-
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection BatchGetPreparedStatementRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.BatchGetPreparedStatement"));
-  return headers;
 }

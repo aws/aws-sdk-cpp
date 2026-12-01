@@ -20,7 +20,8 @@ namespace CostExplorer {
 namespace Model {
 
 /**
- * <p>How much it costs to run an instance.</p><p><h3>See Also:</h3>   <a
+ * <p>The cost of the On-Demand Instance usage that reservations didn't
+ * cover.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/CoverageCost">AWS API
  * Reference</a></p>
  */
@@ -33,7 +34,10 @@ class CoverageCost {
 
   ///@{
   /**
-   * <p>How much an On-Demand Instance costs.</p>
+   * <p>The cost of the On-Demand Instance usage that reservations didn't cover (the
+   * usage in <code>OnDemandHours</code>), at public On-Demand rates. It doesn't
+   * include Spot usage or usage that Savings Plans covered. This isn't your billed
+   * cost. It's 0 for usage that has no public On-Demand rate.</p>
    */
   inline const Aws::String& GetOnDemandCost() const { return m_onDemandCost; }
   inline bool OnDemandCostHasBeenSet() const { return m_onDemandCostHasBeenSet; }

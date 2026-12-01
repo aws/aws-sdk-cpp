@@ -15,10 +15,6 @@ using namespace Aws::Utils;
 Aws::String UpdateNotebookMetadataRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_notebookIdHasBeenSet) {
-    payload.WithString("NotebookId", m_notebookId);
-  }
-
   if (m_clientRequestTokenHasBeenSet) {
     payload.WithString("ClientRequestToken", m_clientRequestToken);
   }
@@ -28,10 +24,4 @@ Aws::String UpdateNotebookMetadataRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection UpdateNotebookMetadataRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.UpdateNotebookMetadata"));
-  return headers;
 }

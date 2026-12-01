@@ -20,8 +20,8 @@ namespace AgentRegistryControl {
 namespace Model {
 
 /**
- * <p>Server-generated DNS-01 challenge the caller must publish to prove
- * ownership.</p><p><h3>See Also:</h3>   <a
+ * <p>The Domain Name System (DNS) TXT record that you create to prove that you
+ * control a publisher's domain.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DomainChallenge">AWS
  * API Reference</a></p>
  */

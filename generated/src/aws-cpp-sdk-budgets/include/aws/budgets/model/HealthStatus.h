@@ -61,7 +61,9 @@ class HealthStatus {
    * filter contains reference to an account you do not have access to.</p> </li>
    * <li> <p> <code>MULTI_YEAR_HISTORICAL_DATA_DISABLED</code>: The budget is not
    * being updated. Enable multi-year historical data in your Cost Management
-   * preferences.</p> </li> </ul>
+   * preferences.</p> </li> <li> <p> <code>IDENTITY_CENTER_PREFERENCE_CHANGED</code>:
+   * The IAM Identity Center instance that the budget uses no longer matches the
+   * instance in your account's Cost Management preferences.</p> </li> </ul>
    */
   inline HealthStatusReason GetStatusReason() const { return m_statusReason; }
   inline bool StatusReasonHasBeenSet() const { return m_statusReasonHasBeenSet; }

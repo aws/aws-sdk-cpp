@@ -22,7 +22,7 @@ namespace Model {
 
 /**
  * <p>An association between a registry record and a publisher, including the
- * record's public identifier.</p><p><h3>See Also:</h3>   <a
+ * public identifier assigned to the registry record.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/PublisherAssociation">AWS
  * API Reference</a></p>
  */
@@ -34,7 +34,9 @@ class PublisherAssociation {
   AWS_AGENTREGISTRYCONTROL_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the associated registry record.</p>
+   */
   inline const Aws::String& GetRecordArn() const { return m_recordArn; }
   inline bool RecordArnHasBeenSet() const { return m_recordArnHasBeenSet; }
   template <typename RecordArnT = Aws::String>
@@ -50,7 +52,22 @@ class PublisherAssociation {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The public identifier assigned to the registry record. It has the form
+   * <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p>
+   * <code>authority</code> - The publisher's domain, prefixed by the subdomain if
+   * you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The
+   * categories that you specified, in order, each followed by <code>/</code>. Absent
+   * if you specified none.</p> </li> <li> <p> <code>name</code> - The registry
+   * record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the
+   * record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for
+   * <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for
+   * <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway
+   * records have no suffix.</p> </li> </ul> <p>For example,
+   * <code>urn:air:example.com:finance-agent</code>,
+   * <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and
+   * <code>urn:air:example.com:weather:mcp</code>.</p>
+   */
   inline const Aws::String& GetPublicIdentifier() const { return m_publicIdentifier; }
   inline bool PublicIdentifierHasBeenSet() const { return m_publicIdentifierHasBeenSet; }
   template <typename PublicIdentifierT = Aws::String>
@@ -66,7 +83,10 @@ class PublisherAssociation {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the publisher that the registry record is
+   * associated with.</p>
+   */
   inline const Aws::String& GetPublisher() const { return m_publisher; }
   inline bool PublisherHasBeenSet() const { return m_publisherHasBeenSet; }
   template <typename PublisherT = Aws::String>
@@ -82,7 +102,16 @@ class PublisherAssociation {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The status of the association is one of the following:</p> <ul> <li> <p>
+   * <code>PENDING_APPROVAL</code> - The association is waiting for a curator to
+   * approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator
+   * approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator
+   * rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The
+   * association was approved but is suspended, for example because the publisher's
+   * domain could no longer be verified. <code>statusReason</code>, when present,
+   * describes why.</p> </li> </ul>
+   */
   inline AssociationStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
   inline void SetStatus(AssociationStatus value) {

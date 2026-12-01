@@ -97,6 +97,22 @@ static const int UNKNOWN_SOURCE_PROVIDER_HASH = HashingUtils::HashString("UNKNOW
 static const int UNSUPPORTED_ENVIRONMENT_SCHEMA_HASH = HashingUtils::HashString("UNSUPPORTED_ENVIRONMENT_SCHEMA");
 static const int github_destination_not_enabled_HASH = HashingUtils::HashString("github_destination_not_enabled");
 static const int patch_creation_policy_disabled_HASH = HashingUtils::HashString("patch_creation_policy_disabled");
+static const int GITHUB_ACCESS_LOST_HASH = HashingUtils::HashString("GITHUB_ACCESS_LOST");
+static const int GITHUB_INSTALLATION_NOT_FOUND_HASH = HashingUtils::HashString("GITHUB_INSTALLATION_NOT_FOUND");
+static const int GITLAB_ACCESS_DENIED_HASH = HashingUtils::HashString("GITLAB_ACCESS_DENIED");
+static const int GITLAB_BASE_NOT_FOUND_HASH = HashingUtils::HashString("GITLAB_BASE_NOT_FOUND");
+static const int GITLAB_BRANCH_CONFLICT_HASH = HashingUtils::HashString("GITLAB_BRANCH_CONFLICT");
+static const int GITLAB_BRANCH_PROTECTED_HASH = HashingUtils::HashString("GITLAB_BRANCH_PROTECTED");
+static const int GITLAB_NOT_FOUND_HASH = HashingUtils::HashString("GITLAB_NOT_FOUND");
+static const int GITLAB_PROJECT_CHANGED_HASH = HashingUtils::HashString("GITLAB_PROJECT_CHANGED");
+static const int GITLAB_PROJECT_NOT_FOUND_HASH = HashingUtils::HashString("GITLAB_PROJECT_NOT_FOUND");
+static const int GITLAB_RATE_LIMITED_HASH = HashingUtils::HashString("GITLAB_RATE_LIMITED");
+static const int GITLAB_REQUEST_FAILED_HASH = HashingUtils::HashString("GITLAB_REQUEST_FAILED");
+static const int GITLAB_REQUEST_REJECTED_HASH = HashingUtils::HashString("GITLAB_REQUEST_REJECTED");
+static const int GITLAB_RESPONSE_INVALID_HASH = HashingUtils::HashString("GITLAB_RESPONSE_INVALID");
+static const int INVALID_GITLAB_PROVENANCE_HASH = HashingUtils::HashString("INVALID_GITLAB_PROVENANCE");
+static const int gitlab_destination_not_enabled_HASH = HashingUtils::HashString("gitlab_destination_not_enabled");
+static const int GITHUB_BRANCH_CREATION_REFUSED_HASH = HashingUtils::HashString("GITHUB_BRANCH_CREATION_REFUSED");
 
 DeliveryReason GetDeliveryReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -262,6 +278,38 @@ DeliveryReason GetDeliveryReasonForName(const Aws::String& name) {
     return DeliveryReason::github_destination_not_enabled;
   } else if (hashCode == patch_creation_policy_disabled_HASH) {
     return DeliveryReason::patch_creation_policy_disabled;
+  } else if (hashCode == GITHUB_ACCESS_LOST_HASH) {
+    return DeliveryReason::GITHUB_ACCESS_LOST;
+  } else if (hashCode == GITHUB_INSTALLATION_NOT_FOUND_HASH) {
+    return DeliveryReason::GITHUB_INSTALLATION_NOT_FOUND;
+  } else if (hashCode == GITLAB_ACCESS_DENIED_HASH) {
+    return DeliveryReason::GITLAB_ACCESS_DENIED;
+  } else if (hashCode == GITLAB_BASE_NOT_FOUND_HASH) {
+    return DeliveryReason::GITLAB_BASE_NOT_FOUND;
+  } else if (hashCode == GITLAB_BRANCH_CONFLICT_HASH) {
+    return DeliveryReason::GITLAB_BRANCH_CONFLICT;
+  } else if (hashCode == GITLAB_BRANCH_PROTECTED_HASH) {
+    return DeliveryReason::GITLAB_BRANCH_PROTECTED;
+  } else if (hashCode == GITLAB_NOT_FOUND_HASH) {
+    return DeliveryReason::GITLAB_NOT_FOUND;
+  } else if (hashCode == GITLAB_PROJECT_CHANGED_HASH) {
+    return DeliveryReason::GITLAB_PROJECT_CHANGED;
+  } else if (hashCode == GITLAB_PROJECT_NOT_FOUND_HASH) {
+    return DeliveryReason::GITLAB_PROJECT_NOT_FOUND;
+  } else if (hashCode == GITLAB_RATE_LIMITED_HASH) {
+    return DeliveryReason::GITLAB_RATE_LIMITED;
+  } else if (hashCode == GITLAB_REQUEST_FAILED_HASH) {
+    return DeliveryReason::GITLAB_REQUEST_FAILED;
+  } else if (hashCode == GITLAB_REQUEST_REJECTED_HASH) {
+    return DeliveryReason::GITLAB_REQUEST_REJECTED;
+  } else if (hashCode == GITLAB_RESPONSE_INVALID_HASH) {
+    return DeliveryReason::GITLAB_RESPONSE_INVALID;
+  } else if (hashCode == INVALID_GITLAB_PROVENANCE_HASH) {
+    return DeliveryReason::INVALID_GITLAB_PROVENANCE;
+  } else if (hashCode == gitlab_destination_not_enabled_HASH) {
+    return DeliveryReason::gitlab_destination_not_enabled;
+  } else if (hashCode == GITHUB_BRANCH_CREATION_REFUSED_HASH) {
+    return DeliveryReason::GITHUB_BRANCH_CREATION_REFUSED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -438,6 +486,38 @@ Aws::String GetNameForDeliveryReason(DeliveryReason enumValue) {
       return "github_destination_not_enabled";
     case DeliveryReason::patch_creation_policy_disabled:
       return "patch_creation_policy_disabled";
+    case DeliveryReason::GITHUB_ACCESS_LOST:
+      return "GITHUB_ACCESS_LOST";
+    case DeliveryReason::GITHUB_INSTALLATION_NOT_FOUND:
+      return "GITHUB_INSTALLATION_NOT_FOUND";
+    case DeliveryReason::GITLAB_ACCESS_DENIED:
+      return "GITLAB_ACCESS_DENIED";
+    case DeliveryReason::GITLAB_BASE_NOT_FOUND:
+      return "GITLAB_BASE_NOT_FOUND";
+    case DeliveryReason::GITLAB_BRANCH_CONFLICT:
+      return "GITLAB_BRANCH_CONFLICT";
+    case DeliveryReason::GITLAB_BRANCH_PROTECTED:
+      return "GITLAB_BRANCH_PROTECTED";
+    case DeliveryReason::GITLAB_NOT_FOUND:
+      return "GITLAB_NOT_FOUND";
+    case DeliveryReason::GITLAB_PROJECT_CHANGED:
+      return "GITLAB_PROJECT_CHANGED";
+    case DeliveryReason::GITLAB_PROJECT_NOT_FOUND:
+      return "GITLAB_PROJECT_NOT_FOUND";
+    case DeliveryReason::GITLAB_RATE_LIMITED:
+      return "GITLAB_RATE_LIMITED";
+    case DeliveryReason::GITLAB_REQUEST_FAILED:
+      return "GITLAB_REQUEST_FAILED";
+    case DeliveryReason::GITLAB_REQUEST_REJECTED:
+      return "GITLAB_REQUEST_REJECTED";
+    case DeliveryReason::GITLAB_RESPONSE_INVALID:
+      return "GITLAB_RESPONSE_INVALID";
+    case DeliveryReason::INVALID_GITLAB_PROVENANCE:
+      return "INVALID_GITLAB_PROVENANCE";
+    case DeliveryReason::gitlab_destination_not_enabled:
+      return "gitlab_destination_not_enabled";
+    case DeliveryReason::GITHUB_BRANCH_CREATION_REFUSED:
+      return "GITHUB_BRANCH_CREATION_REFUSED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {
