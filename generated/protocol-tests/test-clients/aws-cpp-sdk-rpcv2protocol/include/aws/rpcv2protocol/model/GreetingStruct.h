@@ -19,6 +19,8 @@ class CborValue;
 namespace RpcV2Protocol {
 namespace Model {
 
+/**
+ */
 class GreetingStruct {
  public:
   AWS_RPCV2PROTOCOL_API GreetingStruct() = default;

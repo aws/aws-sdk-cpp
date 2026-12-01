@@ -24,6 +24,7 @@ class NonQueryCompatibleOperationRequest : public NonQueryCompatibleRpcV2Protoco
   inline virtual const char* GetServiceRequestName() const override { return "NonQueryCompatibleOperation"; }
 
   AWS_NONQUERYCOMPATIBLERPCV2PROTOCOL_API Aws::String SerializePayload() const override;
+  AWS_NONQUERYCOMPATIBLERPCV2PROTOCOL_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
 
   AWS_NONQUERYCOMPATIBLERPCV2PROTOCOL_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
 };

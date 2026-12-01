@@ -24,6 +24,7 @@ class FractionalSecondsRequest : public RpcV2ProtocolRequest {
   inline virtual const char* GetServiceRequestName() const override { return "FractionalSeconds"; }
 
   AWS_RPCV2PROTOCOL_API Aws::String SerializePayload() const override;
+  AWS_RPCV2PROTOCOL_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
 
   AWS_RPCV2PROTOCOL_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
 };

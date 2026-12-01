@@ -31,6 +31,8 @@ class RpcV2CborSparseMapsRequest : public RpcV2ProtocolRequest {
   inline virtual const char* GetServiceRequestName() const override { return "RpcV2CborSparseMaps"; }
 
   AWS_RPCV2PROTOCOL_API Aws::String SerializePayload() const override;
+  AWS_RPCV2PROTOCOL_API smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override;
+  AWS_RPCV2PROTOCOL_API Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override;
 
   AWS_RPCV2PROTOCOL_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
 
@@ -166,22 +168,6 @@ class RpcV2CborSparseMapsRequest : public RpcV2ProtocolRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-
-  inline const Aws::String& GetRequestId() const { return m_requestId; }
-  inline bool RequestIdHasBeenSet() const { return m_requestIdHasBeenSet; }
-  template <typename RequestIdT = Aws::String>
-  void SetRequestId(RequestIdT&& value) {
-    m_requestIdHasBeenSet = true;
-    m_requestId = std::forward<RequestIdT>(value);
-  }
-  template <typename RequestIdT = Aws::String>
-  RpcV2CborSparseMapsRequest& WithRequestId(RequestIdT&& value) {
-    SetRequestId(std::forward<RequestIdT>(value));
-    return *this;
-  }
-  ///@}
  private:
   Aws::Map<Aws::String, Aws::Crt::Optional<GreetingStruct>> m_sparseStructMap;
 
@@ -192,14 +178,11 @@ class RpcV2CborSparseMapsRequest : public RpcV2ProtocolRequest {
   Aws::Map<Aws::String, Aws::Crt::Optional<Aws::String>> m_sparseStringMap;
 
   Aws::Map<Aws::String, Aws::Crt::Optional<Aws::Vector<Aws::String>>> m_sparseSetMap;
-
-  Aws::String m_requestId;
   bool m_sparseStructMapHasBeenSet = false;
   bool m_sparseNumberMapHasBeenSet = false;
   bool m_sparseBooleanMapHasBeenSet = false;
   bool m_sparseStringMapHasBeenSet = false;
   bool m_sparseSetMapHasBeenSet = false;
-  bool m_requestIdHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -4,21 +4,29 @@
  */
 
 #pragma once
-#include <aws/core/client/AWSClient.h>
 #include <aws/core/client/AWSClientAsyncCRTP.h>
 #include <aws/core/client/ClientConfiguration.h>
-#include <aws/crt/cbor/Cbor.h>
+#include <aws/rpcv2protocol/RpcV2ProtocolErrorMarshaller.h>
 #include <aws/rpcv2protocol/RpcV2ProtocolServiceClientModel.h>
 #include <aws/rpcv2protocol/RpcV2Protocol_EXPORTS.h>
+#include <smithy/client/AwsSmithyClient.h>
+#include <smithy/client/serializer/RawOutcomeSerializer.h>
+#include <smithy/identity/auth/built-in/GenericAuthSchemeResolver.h>
+#include <smithy/identity/auth/built-in/SigV4AuthScheme.h>
 
 namespace Aws {
 namespace RpcV2Protocol {
-class AWS_RPCV2PROTOCOL_API RpcV2ProtocolClient : public Aws::Client::AWSRpcV2CborClient,
-                                                  public Aws::Client::ClientWithAsyncTemplateMethods<RpcV2ProtocolClient> {
+AWS_RPCV2PROTOCOL_API extern const char SERVICE_NAME[];
+class AWS_RPCV2PROTOCOL_API RpcV2ProtocolClient
+    : Aws::Client::ClientWithAsyncTemplateMethods<RpcV2ProtocolClient>,
+      public smithy::client::AwsSmithyClientT<Aws::RpcV2Protocol::SERVICE_NAME, Aws::RpcV2Protocol::RpcV2ProtocolClientConfiguration,
+                                              smithy::AuthSchemeResolverBase<>, Aws::Crt::Variant<smithy::SigV4AuthScheme>,
+                                              RpcV2ProtocolEndpointProviderBase, smithy::client::RawOutcomeSerializer,
+                                              smithy::client::RawOutcome, Aws::Client::RpcV2ProtocolErrorMarshaller> {
  public:
-  typedef Aws::Client::AWSRpcV2CborClient BASECLASS;
   static const char* GetServiceName();
   static const char* GetAllocationTag();
+  inline const char* GetServiceClientName() const override { return "RpcV2Protocol"; }
 
   typedef RpcV2ProtocolClientConfiguration ClientConfigurationType;
   typedef RpcV2ProtocolEndpointProvider EndpointProviderType;
@@ -390,14 +398,10 @@ class AWS_RPCV2PROTOCOL_API RpcV2ProtocolClient : public Aws::Client::AWSRpcV2Cb
 
  private:
   friend class Aws::Client::ClientWithAsyncTemplateMethods<RpcV2ProtocolClient>;
-  void init(const RpcV2ProtocolClientConfiguration& clientConfiguration);
 
-  typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<RESPONSE>, RpcV2ProtocolError> InvokeOperationOutcome;
+  typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<Aws::String>, RpcV2ProtocolError> InvokeOperationOutcome;
 
   InvokeOperationOutcome InvokeServiceOperation(const AmazonWebServiceRequest& request, Aws::Http::HttpMethod httpMethod) const;
-
-  RpcV2ProtocolClientConfiguration m_clientConfiguration;
-  std::shared_ptr<RpcV2ProtocolEndpointProviderBase> m_endpointProvider;
 };
 
 }  // namespace RpcV2Protocol

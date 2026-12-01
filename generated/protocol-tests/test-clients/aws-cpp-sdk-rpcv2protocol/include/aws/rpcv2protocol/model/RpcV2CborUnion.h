@@ -20,6 +20,8 @@ class CborValue;
 namespace RpcV2Protocol {
 namespace Model {
 
+/**
+ */
 class RpcV2CborUnion {
  public:
   AWS_RPCV2PROTOCOL_API RpcV2CborUnion() = default;

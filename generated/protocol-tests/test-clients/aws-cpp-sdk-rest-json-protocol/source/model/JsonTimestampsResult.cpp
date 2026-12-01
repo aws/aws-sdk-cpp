@@ -4,12 +4,25 @@
  */
 
 #include <aws/core/AmazonWebServiceResult.h>
+#include <aws/core/utils/HashingUtils.h>
 #include <aws/core/utils/StringUtils.h>
 #include <aws/core/utils/UnreferencedParam.h>
+#include <aws/core/utils/component-registry/ComponentRegistry.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/rest-json-protocol/model/JsonTimestampsResult.h>
+#include <smithy/client/schema/DocumentConversion.h>
+#include <smithy/client/schema/HttpTraits.h>
+#include <smithy/client/schema/JsonTraits.h>
+#include <smithy/client/schema/Schema.h>
+#include <smithy/client/schema/SchemaBuilder.h>
+#include <smithy/client/schema/SerdeTraits.h>
+#include <smithy/client/schema/SerializableStruct.h>
+#include <smithy/client/schema/ShapeDeserializer.h>
 
+#include <atomic>
+#include <mutex>
 #include <utility>
 
 using namespace Aws::RestJsonProtocol::Model;
@@ -17,39 +30,10 @@ using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
 using namespace Aws;
 
-JsonTimestampsResult::JsonTimestampsResult(const Aws::AmazonWebServiceResult<JsonValue>& result) { *this = result; }
+JsonTimestampsResult::JsonTimestampsResult(const Aws::AmazonWebServiceResult<Aws::String>& result) { *this = result; }
 
-JsonTimestampsResult& JsonTimestampsResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
+JsonTimestampsResult& JsonTimestampsResult::operator=(const Aws::AmazonWebServiceResult<Aws::String>& result) {
   m_HttpResponseCode = result.GetResponseCode();
-  JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("normal")) {
-    m_normal = jsonValue.GetDouble("normal");
-    m_normalHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("dateTime")) {
-    m_dateTime = jsonValue.GetString("dateTime");
-    m_dateTimeHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("dateTimeOnTarget")) {
-    m_dateTimeOnTarget = jsonValue.GetString("dateTimeOnTarget");
-    m_dateTimeOnTargetHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("epochSeconds")) {
-    m_epochSeconds = jsonValue.GetDouble("epochSeconds");
-    m_epochSecondsHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("epochSecondsOnTarget")) {
-    m_epochSecondsOnTarget = jsonValue.GetDouble("epochSecondsOnTarget");
-    m_epochSecondsOnTargetHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("httpDate")) {
-    m_httpDate = jsonValue.GetString("httpDate");
-    m_httpDateHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("httpDateOnTarget")) {
-    m_httpDateOnTarget = jsonValue.GetString("httpDateOnTarget");
-    m_httpDateOnTargetHasBeenSet = true;
-  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");
@@ -59,4 +43,146 @@ JsonTimestampsResult& JsonTimestampsResult::operator=(const Aws::AmazonWebServic
   }
 
   return *this;
+}
+
+namespace Aws {
+namespace RestJsonProtocol {
+namespace Model {
+namespace {
+template <typename Adapter>
+class JsonTimestampsResultSchemaCache {
+ public:
+  static std::shared_ptr<const smithy::schema::Schema> Get() {
+    if (std::shared_ptr<const smithy::schema::Schema>* cached = s_schema.load(std::memory_order_acquire)) {
+      return *cached;
+    }
+    std::lock_guard<std::mutex> lock(s_mutex);
+    if (std::shared_ptr<const smithy::schema::Schema>* cached = s_schema.load(std::memory_order_relaxed)) {
+      return *cached;
+    }
+    std::shared_ptr<const smithy::schema::Schema>* built =
+        Aws::New<std::shared_ptr<const smithy::schema::Schema>>("JsonTimestampsResultSchemaCache", Adapter::BuildSchema());
+    Aws::Utils::ComponentRegistry::RegisterComponent("JsonTimestampsResultSchemaCache", built, &Release);
+    s_schema.store(built, std::memory_order_release);
+    return *built;
+  }
+
+ private:
+  static void Release(void* schema, int64_t) {
+    s_schema.store(nullptr, std::memory_order_release);
+    Aws::Delete(static_cast<std::shared_ptr<const smithy::schema::Schema>*>(schema));
+  }
+
+  static std::atomic<std::shared_ptr<const smithy::schema::Schema>*> s_schema;
+  static std::mutex s_mutex;
+};
+template <typename Adapter>
+std::atomic<std::shared_ptr<const smithy::schema::Schema>*> JsonTimestampsResultSchemaCache<Adapter>::s_schema{nullptr};
+template <typename Adapter>
+std::mutex JsonTimestampsResultSchemaCache<Adapter>::s_mutex;
+
+class JsonTimestampsResultDeserializable final : public smithy::schema::SerializableStruct {
+ public:
+  explicit JsonTimestampsResultDeserializable(JsonTimestampsResult& obj)
+      : m_obj(obj), m_schema(JsonTimestampsResultSchemaCache<JsonTimestampsResultDeserializable>::Get()) {}
+  const smithy::schema::Schema& GetSchema() const override { return *m_schema; }
+  void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
+  void From(const smithy::schema::Schema& memberSchema, smithy::schema::ShapeDeserializer& deserializer) override;
+  static std::shared_ptr<const smithy::schema::Schema> BuildSchema();
+
+ private:
+  JsonTimestampsResult& m_obj;
+  const std::shared_ptr<const smithy::schema::Schema> m_schema;
+};
+
+void JsonTimestampsResultDeserializable::From(const smithy::schema::Schema& memberSchema, smithy::schema::ShapeDeserializer& deserializer) {
+  const Aws::String memberName = memberSchema.GetMemberName();
+  if (memberName == "normal") {
+    auto value0 = deserializer.ReadTimestamp(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetNormal(*value0);
+    }
+    return;
+  }
+  if (memberName == "dateTime") {
+    auto value0 = deserializer.ReadTimestamp(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetDateTime(*value0);
+    }
+    return;
+  }
+  if (memberName == "dateTimeOnTarget") {
+    auto value0 = deserializer.ReadTimestamp(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetDateTimeOnTarget(*value0);
+    }
+    return;
+  }
+  if (memberName == "epochSeconds") {
+    auto value0 = deserializer.ReadTimestamp(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetEpochSeconds(*value0);
+    }
+    return;
+  }
+  if (memberName == "epochSecondsOnTarget") {
+    auto value0 = deserializer.ReadTimestamp(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetEpochSecondsOnTarget(*value0);
+    }
+    return;
+  }
+  if (memberName == "httpDate") {
+    auto value0 = deserializer.ReadTimestamp(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetHttpDate(*value0);
+    }
+    return;
+  }
+  if (memberName == "httpDateOnTarget") {
+    auto value0 = deserializer.ReadTimestamp(memberSchema);
+    if (value0.has_value()) {
+      m_obj.SetHttpDateOnTarget(*value0);
+    }
+    return;
+  }
+}
+
+std::shared_ptr<const smithy::schema::Schema> JsonTimestampsResultDeserializable::BuildSchema() {
+  return smithy::schema::Schema::StructureBuilder("JsonTimestampsResult")
+      .PutMember("normal", smithy::schema::Schema::CreateTimestamp("normal"))
+      .PutMember(
+          "dateTime", smithy::schema::Schema::CreateTimestamp("dateTime"),
+          {{smithy::schema::TimestampFormatTrait::KEY(), Aws::MakeShared<smithy::schema::TimestampFormatTrait>(
+                                                             "SchemaSerdeTrait", smithy::schema::TimestampFormatTrait::Format::DATE_TIME)}})
+      .PutMember(
+          "dateTimeOnTarget", smithy::schema::Schema::CreateTimestamp("dateTimeOnTarget"),
+          {{smithy::schema::TimestampFormatTrait::KEY(), Aws::MakeShared<smithy::schema::TimestampFormatTrait>(
+                                                             "SchemaSerdeTrait", smithy::schema::TimestampFormatTrait::Format::DATE_TIME)}})
+      .PutMember("epochSeconds", smithy::schema::Schema::CreateTimestamp("epochSeconds"),
+                 {{smithy::schema::TimestampFormatTrait::KEY(),
+                   Aws::MakeShared<smithy::schema::TimestampFormatTrait>("SchemaSerdeTrait",
+                                                                         smithy::schema::TimestampFormatTrait::Format::EPOCH_SECONDS)}})
+      .PutMember("epochSecondsOnTarget", smithy::schema::Schema::CreateTimestamp("epochSecondsOnTarget"),
+                 {{smithy::schema::TimestampFormatTrait::KEY(),
+                   Aws::MakeShared<smithy::schema::TimestampFormatTrait>("SchemaSerdeTrait",
+                                                                         smithy::schema::TimestampFormatTrait::Format::EPOCH_SECONDS)}})
+      .PutMember(
+          "httpDate", smithy::schema::Schema::CreateTimestamp("httpDate"),
+          {{smithy::schema::TimestampFormatTrait::KEY(), Aws::MakeShared<smithy::schema::TimestampFormatTrait>(
+                                                             "SchemaSerdeTrait", smithy::schema::TimestampFormatTrait::Format::HTTP_DATE)}})
+      .PutMember(
+          "httpDateOnTarget", smithy::schema::Schema::CreateTimestamp("httpDateOnTarget"),
+          {{smithy::schema::TimestampFormatTrait::KEY(), Aws::MakeShared<smithy::schema::TimestampFormatTrait>(
+                                                             "SchemaSerdeTrait", smithy::schema::TimestampFormatTrait::Format::HTTP_DATE)}})
+      .Build();
+}
+
+}  // namespace
+}  // namespace Model
+}  // namespace RestJsonProtocol
+}  // namespace Aws
+
+Aws::UniquePtr<smithy::schema::SerializableStruct> JsonTimestampsResult::GetSchemaSerdeOutput() {
+  return Aws::MakeUnique<JsonTimestampsResultDeserializable>("JsonTimestampsResultDeserializable", *this);
 }

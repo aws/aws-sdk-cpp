@@ -4,22 +4,30 @@
  */
 
 #pragma once
-#include <aws/core/client/AWSClient.h>
 #include <aws/core/client/AWSClientAsyncCRTP.h>
 #include <aws/core/client/ClientConfiguration.h>
-#include <aws/crt/cbor/Cbor.h>
+#include <aws/non-query-compatible-rpcv2-protocol/NonQueryCompatibleRpcV2ProtocolErrorMarshaller.h>
 #include <aws/non-query-compatible-rpcv2-protocol/NonQueryCompatibleRpcV2ProtocolServiceClientModel.h>
 #include <aws/non-query-compatible-rpcv2-protocol/NonQueryCompatibleRpcV2Protocol_EXPORTS.h>
+#include <smithy/client/AwsSmithyClient.h>
+#include <smithy/client/serializer/RawOutcomeSerializer.h>
+#include <smithy/identity/auth/built-in/GenericAuthSchemeResolver.h>
+#include <smithy/identity/auth/built-in/SigV4AuthScheme.h>
 
 namespace Aws {
 namespace NonQueryCompatibleRpcV2Protocol {
+AWS_NONQUERYCOMPATIBLERPCV2PROTOCOL_API extern const char SERVICE_NAME[];
 class AWS_NONQUERYCOMPATIBLERPCV2PROTOCOL_API NonQueryCompatibleRpcV2ProtocolClient
-    : public Aws::Client::AWSRpcV2CborClient,
-      public Aws::Client::ClientWithAsyncTemplateMethods<NonQueryCompatibleRpcV2ProtocolClient> {
+    : Aws::Client::ClientWithAsyncTemplateMethods<NonQueryCompatibleRpcV2ProtocolClient>,
+      public smithy::client::AwsSmithyClientT<Aws::NonQueryCompatibleRpcV2Protocol::SERVICE_NAME,
+                                              Aws::NonQueryCompatibleRpcV2Protocol::NonQueryCompatibleRpcV2ProtocolClientConfiguration,
+                                              smithy::AuthSchemeResolverBase<>, Aws::Crt::Variant<smithy::SigV4AuthScheme>,
+                                              NonQueryCompatibleRpcV2ProtocolEndpointProviderBase, smithy::client::RawOutcomeSerializer,
+                                              smithy::client::RawOutcome, Aws::Client::NonQueryCompatibleRpcV2ProtocolErrorMarshaller> {
  public:
-  typedef Aws::Client::AWSRpcV2CborClient BASECLASS;
   static const char* GetServiceName();
   static const char* GetAllocationTag();
+  inline const char* GetServiceClientName() const override { return "Non Query Compatible RpcV2 Protocol"; }
 
   typedef NonQueryCompatibleRpcV2ProtocolClientConfiguration ClientConfigurationType;
   typedef NonQueryCompatibleRpcV2ProtocolEndpointProvider EndpointProviderType;
@@ -86,14 +94,10 @@ class AWS_NONQUERYCOMPATIBLERPCV2PROTOCOL_API NonQueryCompatibleRpcV2ProtocolCli
 
  private:
   friend class Aws::Client::ClientWithAsyncTemplateMethods<NonQueryCompatibleRpcV2ProtocolClient>;
-  void init(const NonQueryCompatibleRpcV2ProtocolClientConfiguration& clientConfiguration);
 
-  typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<RESPONSE>, NonQueryCompatibleRpcV2ProtocolError> InvokeOperationOutcome;
+  typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<Aws::String>, NonQueryCompatibleRpcV2ProtocolError> InvokeOperationOutcome;
 
   InvokeOperationOutcome InvokeServiceOperation(const AmazonWebServiceRequest& request, Aws::Http::HttpMethod httpMethod) const;
-
-  NonQueryCompatibleRpcV2ProtocolClientConfiguration m_clientConfiguration;
-  std::shared_ptr<NonQueryCompatibleRpcV2ProtocolEndpointProviderBase> m_endpointProvider;
 };
 
 }  // namespace NonQueryCompatibleRpcV2Protocol
