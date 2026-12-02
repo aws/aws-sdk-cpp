@@ -9,6 +9,7 @@
 #include <aws/redshift/RedshiftRequest.h>
 #include <aws/redshift/Redshift_EXPORTS.h>
 #include <aws/redshift/model/AquaConfigurationStatus.h>
+#include <aws/redshift/model/IdentityConfiguration.h>
 #include <aws/redshift/model/Tag.h>
 
 #include <utility>
@@ -928,6 +929,24 @@ class CreateClusterRequest : public RedshiftRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The identity configuration for the cluster.</p>
+   */
+  inline const IdentityConfiguration& GetIdentityConfiguration() const { return m_identityConfiguration; }
+  inline bool IdentityConfigurationHasBeenSet() const { return m_identityConfigurationHasBeenSet; }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  void SetIdentityConfiguration(IdentityConfigurationT&& value) {
+    m_identityConfigurationHasBeenSet = true;
+    m_identityConfiguration = std::forward<IdentityConfigurationT>(value);
+  }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  CreateClusterRequest& WithIdentityConfiguration(IdentityConfigurationT&& value) {
+    SetIdentityConfiguration(std::forward<IdentityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_dBName;
 
@@ -1010,6 +1029,8 @@ class CreateClusterRequest : public RedshiftRequest {
   Aws::String m_catalogName;
 
   bool m_extraComputeForAutomaticOptimization{false};
+
+  IdentityConfiguration m_identityConfiguration;
   bool m_dBNameHasBeenSet = false;
   bool m_clusterIdentifierHasBeenSet = false;
   bool m_clusterTypeHasBeenSet = false;
@@ -1051,6 +1072,7 @@ class CreateClusterRequest : public RedshiftRequest {
   bool m_redshiftIdcApplicationArnHasBeenSet = false;
   bool m_catalogNameHasBeenSet = false;
   bool m_extraComputeForAutomaticOptimizationHasBeenSet = false;
+  bool m_identityConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

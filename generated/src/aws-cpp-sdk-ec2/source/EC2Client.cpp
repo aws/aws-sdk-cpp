@@ -26,6 +26,7 @@
 #include <aws/ec2/model/AcceptTransitGatewayClientVpnAttachmentRequest.h>
 #include <aws/ec2/model/AcceptTransitGatewayMulticastDomainAssociationsRequest.h>
 #include <aws/ec2/model/AcceptTransitGatewayPeeringAttachmentRequest.h>
+#include <aws/ec2/model/AcceptTransitGatewaySseConnectAttachmentRequest.h>
 #include <aws/ec2/model/AcceptTransitGatewayVpcAttachmentRequest.h>
 #include <aws/ec2/model/AcceptVpcEndpointConnectionsRequest.h>
 #include <aws/ec2/model/AcceptVpcPeeringConnectionRequest.h>
@@ -47,7 +48,9 @@
 #include <aws/ec2/model/AssociateInstanceEventWindowRequest.h>
 #include <aws/ec2/model/AssociateIpamByoasnRequest.h>
 #include <aws/ec2/model/AssociateIpamResourceDiscoveryRequest.h>
+#include <aws/ec2/model/AssociateKmsKeyIdRequest.h>
 #include <aws/ec2/model/AssociateNatGatewayAddressRequest.h>
+#include <aws/ec2/model/AssociateNetworkingFlexCostAllocationPolicyRequest.h>
 #include <aws/ec2/model/AssociateRouteServerRequest.h>
 #include <aws/ec2/model/AssociateRouteTableRequest.h>
 #include <aws/ec2/model/AssociateSecurityGroupVpcRequest.h>
@@ -116,9 +119,6 @@
 #include <aws/ec2/model/CreateIpamExternalResourceVerificationTokenRequest.h>
 #include <aws/ec2/model/CreateIpamInternetRegistryAssociationRequest.h>
 #include <aws/ec2/model/CreateIpamPolicyRequest.h>
-#include <aws/ec2/model/CreateIpamPoolRequest.h>
-#include <aws/ec2/model/CreateIpamPrefixListResolverRequest.h>
-#include <aws/ec2/model/CreateIpamPrefixListResolverTargetRequest.h>
 #include <aws/ec2/model/CreateIpamRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
@@ -271,6 +271,13 @@ AcceptTransitGatewayPeeringAttachmentOutcome EC2Client::AcceptTransitGatewayPeer
                             : AcceptTransitGatewayPeeringAttachmentOutcome(std::move(result.GetError()));
 }
 
+AcceptTransitGatewaySseConnectAttachmentOutcome EC2Client::AcceptTransitGatewaySseConnectAttachment(
+    const AcceptTransitGatewaySseConnectAttachmentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AcceptTransitGatewaySseConnectAttachmentOutcome(result.GetResultWithOwnership())
+                            : AcceptTransitGatewaySseConnectAttachmentOutcome(std::move(result.GetError()));
+}
+
 AcceptTransitGatewayVpcAttachmentOutcome EC2Client::AcceptTransitGatewayVpcAttachment(
     const AcceptTransitGatewayVpcAttachmentRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -404,10 +411,23 @@ AssociateIpamResourceDiscoveryOutcome EC2Client::AssociateIpamResourceDiscovery(
                             : AssociateIpamResourceDiscoveryOutcome(std::move(result.GetError()));
 }
 
+AssociateKmsKeyIdOutcome EC2Client::AssociateKmsKeyId(const AssociateKmsKeyIdRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateKmsKeyIdOutcome(result.GetResultWithOwnership())
+                            : AssociateKmsKeyIdOutcome(std::move(result.GetError()));
+}
+
 AssociateNatGatewayAddressOutcome EC2Client::AssociateNatGatewayAddress(const AssociateNatGatewayAddressRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AssociateNatGatewayAddressOutcome(result.GetResultWithOwnership())
                             : AssociateNatGatewayAddressOutcome(std::move(result.GetError()));
+}
+
+AssociateNetworkingFlexCostAllocationPolicyOutcome EC2Client::AssociateNetworkingFlexCostAllocationPolicy(
+    const AssociateNetworkingFlexCostAllocationPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateNetworkingFlexCostAllocationPolicyOutcome(result.GetResultWithOwnership())
+                            : AssociateNetworkingFlexCostAllocationPolicyOutcome(std::move(result.GetError()));
 }
 
 AssociateRouteServerOutcome EC2Client::AssociateRouteServer(const AssociateRouteServerRequest& request) const {
@@ -843,22 +863,4 @@ CreateIpamPolicyOutcome EC2Client::CreateIpamPolicy(const CreateIpamPolicyReques
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateIpamPolicyOutcome(result.GetResultWithOwnership())
                             : CreateIpamPolicyOutcome(std::move(result.GetError()));
-}
-
-CreateIpamPoolOutcome EC2Client::CreateIpamPool(const CreateIpamPoolRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? CreateIpamPoolOutcome(result.GetResultWithOwnership()) : CreateIpamPoolOutcome(std::move(result.GetError()));
-}
-
-CreateIpamPrefixListResolverOutcome EC2Client::CreateIpamPrefixListResolver(const CreateIpamPrefixListResolverRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? CreateIpamPrefixListResolverOutcome(result.GetResultWithOwnership())
-                            : CreateIpamPrefixListResolverOutcome(std::move(result.GetError()));
-}
-
-CreateIpamPrefixListResolverTargetOutcome EC2Client::CreateIpamPrefixListResolverTarget(
-    const CreateIpamPrefixListResolverTargetRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? CreateIpamPrefixListResolverTargetOutcome(result.GetResultWithOwnership())
-                            : CreateIpamPrefixListResolverTargetOutcome(std::move(result.GetError()));
 }

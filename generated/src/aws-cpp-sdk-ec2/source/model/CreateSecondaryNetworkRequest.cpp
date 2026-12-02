@@ -29,12 +29,28 @@ Aws::String CreateSecondaryNetworkRequest::SerializePayload() const {
     ss << "NetworkType=" << StringUtils::URLEncode(SecondaryNetworkTypeMapper::GetNameForSecondaryNetworkType(m_networkType)) << "&";
   }
 
+  if (m_vlanModeHasBeenSet) {
+    ss << "VlanMode=" << StringUtils::URLEncode(SecondaryNetworkVlanModeMapper::GetNameForSecondaryNetworkVlanMode(m_vlanMode)) << "&";
+  }
+
   if (m_tagSpecificationsHasBeenSet) {
     unsigned tagSpecificationsCount = 1;
     for (auto& item : m_tagSpecifications) {
       item.OutputToStream(ss, "TagSpecification.", tagSpecificationsCount, "");
       tagSpecificationsCount++;
     }
+  }
+
+  if (m_availabilityZoneHasBeenSet) {
+    ss << "AvailabilityZone=" << StringUtils::URLEncode(m_availabilityZone.c_str()) << "&";
+  }
+
+  if (m_availabilityZoneIdHasBeenSet) {
+    ss << "AvailabilityZoneId=" << StringUtils::URLEncode(m_availabilityZoneId.c_str()) << "&";
+  }
+
+  if (m_defaultNativeVlanHasBeenSet) {
+    ss << "DefaultNativeVlan=" << m_defaultNativeVlan << "&";
   }
 
   ss << "Version=2016-11-15";

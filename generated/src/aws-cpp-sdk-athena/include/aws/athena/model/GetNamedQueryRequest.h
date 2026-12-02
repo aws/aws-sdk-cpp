@@ -28,8 +28,6 @@ class GetNamedQueryRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
   ///@{
   /**
    * <p>The unique ID of the query. Use <a>ListNamedQueries</a> to get query IDs.</p>

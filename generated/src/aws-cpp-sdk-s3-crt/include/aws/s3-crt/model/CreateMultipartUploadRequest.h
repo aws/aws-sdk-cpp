@@ -540,8 +540,13 @@ class CreateMultipartUploadRequest : public S3CrtRequest {
 
   ///@{
   /**
-   * <p>By default, Amazon S3 uses the STANDARD Storage Class to store newly created
-   * objects. The STANDARD storage class provides high durability and high
+   * <p>If you don't specify a storage class, Amazon S3 uses the bucket's default
+   * storage class, which is <code>STANDARD</code> unless you set a different
+   * default. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+   * the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A
+   * storage class that you specify on the request takes precedence over the bucket
+   * default. The STANDARD storage class provides high durability and high
    * availability. Depending on performance needs, you can specify a different
    * Storage Class. For more information, see <a
    * href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html">Storage

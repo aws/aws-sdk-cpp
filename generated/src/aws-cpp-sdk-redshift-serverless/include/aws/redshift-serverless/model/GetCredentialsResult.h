@@ -30,24 +30,6 @@ class GetCredentialsResult {
 
   ///@{
   /**
-   * <p>A temporary password that authorizes the user name returned by
-   * <code>DbUser</code> to log on to the database <code>DbName</code>.</p>
-   */
-  inline const Aws::String& GetDbPassword() const { return m_dbPassword; }
-  template <typename DbPasswordT = Aws::String>
-  void SetDbPassword(DbPasswordT&& value) {
-    m_dbPasswordHasBeenSet = true;
-    m_dbPassword = std::forward<DbPasswordT>(value);
-  }
-  template <typename DbPasswordT = Aws::String>
-  GetCredentialsResult& WithDbPassword(DbPasswordT&& value) {
-    SetDbPassword(std::forward<DbPasswordT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>A database user name that is authorized to log on to the database
    * <code>DbName</code> using the password <code>DbPassword</code>. If the specified
    * <code>DbUser</code> exists in the database, the new user name has the same
@@ -63,6 +45,24 @@ class GetCredentialsResult {
   template <typename DbUserT = Aws::String>
   GetCredentialsResult& WithDbUser(DbUserT&& value) {
     SetDbUser(std::forward<DbUserT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A temporary password that authorizes the user name returned by
+   * <code>DbUser</code> to log on to the database <code>DbName</code>.</p>
+   */
+  inline const Aws::String& GetDbPassword() const { return m_dbPassword; }
+  template <typename DbPasswordT = Aws::String>
+  void SetDbPassword(DbPasswordT&& value) {
+    m_dbPasswordHasBeenSet = true;
+    m_dbPassword = std::forward<DbPasswordT>(value);
+  }
+  template <typename DbPasswordT = Aws::String>
+  GetCredentialsResult& WithDbPassword(DbPasswordT&& value) {
+    SetDbPassword(std::forward<DbPasswordT>(value));
     return *this;
   }
   ///@}
@@ -119,9 +119,9 @@ class GetCredentialsResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::String m_dbPassword;
-
   Aws::String m_dbUser;
+
+  Aws::String m_dbPassword;
 
   Aws::Utils::DateTime m_expiration{};
 
@@ -129,8 +129,8 @@ class GetCredentialsResult {
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_dbPasswordHasBeenSet = false;
   bool m_dbUserHasBeenSet = false;
+  bool m_dbPasswordHasBeenSet = false;
   bool m_expirationHasBeenSet = false;
   bool m_nextRefreshTimeHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;

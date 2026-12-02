@@ -31,6 +31,25 @@ class ListManagedWorkgroupsResult {
 
   ///@{
   /**
+   * <p>If nextToken is returned, there are more results available. The value of
+   * nextToken is a unique pagination token for each page. To retrieve the next page,
+   * make the call again using the returned token.</p>
+   */
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
+  }
+  template <typename NextTokenT = Aws::String>
+  ListManagedWorkgroupsResult& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The returned array of managed workgroups.</p>
    */
   inline const Aws::Vector<ManagedWorkgroupListItem>& GetManagedWorkgroups() const { return m_managedWorkgroups; }
@@ -53,25 +72,6 @@ class ListManagedWorkgroupsResult {
   ///@}
 
   ///@{
-  /**
-   * <p>If nextToken is returned, there are more results available. The value of
-   * nextToken is a unique pagination token for each page. To retrieve the next page,
-   * make the call again using the returned token.</p>
-   */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
-  }
-  template <typename NextTokenT = Aws::String>
-  ListManagedWorkgroupsResult& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -88,14 +88,14 @@ class ListManagedWorkgroupsResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::Vector<ManagedWorkgroupListItem> m_managedWorkgroups;
-
   Aws::String m_nextToken;
+
+  Aws::Vector<ManagedWorkgroupListItem> m_managedWorkgroups;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_managedWorkgroupsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_managedWorkgroupsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

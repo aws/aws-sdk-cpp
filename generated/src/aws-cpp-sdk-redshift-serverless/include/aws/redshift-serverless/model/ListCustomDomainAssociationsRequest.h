@@ -32,18 +32,37 @@ class ListCustomDomainAssociationsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * <p>When <code>nextToken</code> is returned, there are more results available.
+   * The value of <code>nextToken</code> is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.</p>
    */
-  inline const Aws::String& GetCustomDomainCertificateArn() const { return m_customDomainCertificateArn; }
-  inline bool CustomDomainCertificateArnHasBeenSet() const { return m_customDomainCertificateArnHasBeenSet; }
-  template <typename CustomDomainCertificateArnT = Aws::String>
-  void SetCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
-    m_customDomainCertificateArnHasBeenSet = true;
-    m_customDomainCertificateArn = std::forward<CustomDomainCertificateArnT>(value);
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
   }
-  template <typename CustomDomainCertificateArnT = Aws::String>
-  ListCustomDomainAssociationsRequest& WithCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
-    SetCustomDomainCertificateArn(std::forward<CustomDomainCertificateArnT>(value));
+  template <typename NextTokenT = Aws::String>
+  ListCustomDomainAssociationsRequest& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>An optional parameter that specifies the maximum number of results to return.
+   * You can use <code>nextToken</code> to display the next page of results.</p>
+   */
+  inline int GetMaxResults() const { return m_maxResults; }
+  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
+  inline void SetMaxResults(int value) {
+    m_maxResultsHasBeenSet = true;
+    m_maxResults = value;
+  }
+  inline ListCustomDomainAssociationsRequest& WithMaxResults(int value) {
+    SetMaxResults(value);
     return *this;
   }
   ///@}
@@ -68,52 +87,33 @@ class ListCustomDomainAssociationsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return.
-   * You can use <code>nextToken</code> to display the next page of results.</p>
+   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
    */
-  inline int GetMaxResults() const { return m_maxResults; }
-  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
-  inline void SetMaxResults(int value) {
-    m_maxResultsHasBeenSet = true;
-    m_maxResults = value;
+  inline const Aws::String& GetCustomDomainCertificateArn() const { return m_customDomainCertificateArn; }
+  inline bool CustomDomainCertificateArnHasBeenSet() const { return m_customDomainCertificateArnHasBeenSet; }
+  template <typename CustomDomainCertificateArnT = Aws::String>
+  void SetCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
+    m_customDomainCertificateArnHasBeenSet = true;
+    m_customDomainCertificateArn = std::forward<CustomDomainCertificateArnT>(value);
   }
-  inline ListCustomDomainAssociationsRequest& WithMaxResults(int value) {
-    SetMaxResults(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>When <code>nextToken</code> is returned, there are more results available.
-   * The value of <code>nextToken</code> is a unique pagination token for each page.
-   * Make the call again using the returned token to retrieve the next page.</p>
-   */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
-  }
-  template <typename NextTokenT = Aws::String>
-  ListCustomDomainAssociationsRequest& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
+  template <typename CustomDomainCertificateArnT = Aws::String>
+  ListCustomDomainAssociationsRequest& WithCustomDomainCertificateArn(CustomDomainCertificateArnT&& value) {
+    SetCustomDomainCertificateArn(std::forward<CustomDomainCertificateArnT>(value));
     return *this;
   }
   ///@}
  private:
-  Aws::String m_customDomainCertificateArn;
-
-  Aws::String m_customDomainName;
+  Aws::String m_nextToken;
 
   int m_maxResults{0};
 
-  Aws::String m_nextToken;
-  bool m_customDomainCertificateArnHasBeenSet = false;
-  bool m_customDomainNameHasBeenSet = false;
-  bool m_maxResultsHasBeenSet = false;
+  Aws::String m_customDomainName;
+
+  Aws::String m_customDomainCertificateArn;
   bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
+  bool m_customDomainNameHasBeenSet = false;
+  bool m_customDomainCertificateArnHasBeenSet = false;
 };
 
 }  // namespace Model

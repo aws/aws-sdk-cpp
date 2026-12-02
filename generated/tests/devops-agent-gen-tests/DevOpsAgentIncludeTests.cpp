@@ -22,7 +22,10 @@
 #include <aws/devops-agent/model/AdditionalServiceDetails.h>
 #include <aws/devops-agent/model/AdditionalServiceRegistrationStep.h>
 #include <aws/devops-agent/model/AgentSpace.h>
+#include <aws/devops-agent/model/AgentSpaceConfiguration.h>
 #include <aws/devops-agent/model/AgentSpacePreferenceKey.h>
+#include <aws/devops-agent/model/AgentSpaceRelationshipType.h>
+#include <aws/devops-agent/model/AgentSpaceServiceDetails.h>
 #include <aws/devops-agent/model/ApprovalAction.h>
 #include <aws/devops-agent/model/ApprovalActionType.h>
 #include <aws/devops-agent/model/ApprovalPattern.h>
@@ -42,11 +45,15 @@
 #include <aws/devops-agent/model/AssociateServiceResult.h>
 #include <aws/devops-agent/model/Association.h>
 #include <aws/devops-agent/model/AuthFlow.h>
+#include <aws/devops-agent/model/AwsSourceMode.h>
 #include <aws/devops-agent/model/AzureConfiguration.h>
 #include <aws/devops-agent/model/AzureDevOpsConfiguration.h>
 #include <aws/devops-agent/model/CapabilityConfiguration.h>
 #include <aws/devops-agent/model/CapabilityType.h>
+#include <aws/devops-agent/model/ChatArchiveStatus.h>
 #include <aws/devops-agent/model/ChatExecution.h>
+#include <aws/devops-agent/model/ConflictException.h>
+#include <aws/devops-agent/model/ConflictExceptionReason.h>
 #include <aws/devops-agent/model/CreateAgentSpaceRequest.h>
 #include <aws/devops-agent/model/CreateAgentSpaceResult.h>
 #include <aws/devops-agent/model/CreateAssetFileRequest.h>
@@ -109,6 +116,8 @@
 #include <aws/devops-agent/model/GetAssociationResult.h>
 #include <aws/devops-agent/model/GetBacklogTaskRequest.h>
 #include <aws/devops-agent/model/GetBacklogTaskResult.h>
+#include <aws/devops-agent/model/GetChatRequest.h>
+#include <aws/devops-agent/model/GetChatResult.h>
 #include <aws/devops-agent/model/GetOperatorAppRequest.h>
 #include <aws/devops-agent/model/GetOperatorAppResult.h>
 #include <aws/devops-agent/model/GetRecommendationRequest.h>
@@ -202,6 +211,7 @@
 #include <aws/devops-agent/model/MCPServerSigV4ServiceDetails.h>
 #include <aws/devops-agent/model/MCPServerSplunkConfiguration.h>
 #include <aws/devops-agent/model/MCPToolDetail.h>
+#include <aws/devops-agent/model/MSTeamsBidirectionalConfiguration.h>
 #include <aws/devops-agent/model/MSTeamsChannel.h>
 #include <aws/devops-agent/model/MSTeamsConfiguration.h>
 #include <aws/devops-agent/model/MSTeamsTransmissionTarget.h>
@@ -215,6 +225,9 @@
 #include <aws/devops-agent/model/NewRelicServiceDetails.h>
 #include <aws/devops-agent/model/OAuthAdditionalStepDetails.h>
 #include <aws/devops-agent/model/OrderType.h>
+#include <aws/devops-agent/model/OrgSourceAccountReasonCode.h>
+#include <aws/devops-agent/model/OrgSourceDeploymentState.h>
+#include <aws/devops-agent/model/OrgSourceIssue.h>
 #include <aws/devops-agent/model/PagerDutyAuthorizationConfig.h>
 #include <aws/devops-agent/model/PagerDutyConfiguration.h>
 #include <aws/devops-agent/model/PagerDutyDetails.h>
@@ -237,6 +250,7 @@
 #include <aws/devops-agent/model/ReferenceOutput.h>
 #include <aws/devops-agent/model/RegisterServiceRequest.h>
 #include <aws/devops-agent/model/RegisterServiceResult.h>
+#include <aws/devops-agent/model/RegisteredAgentSpaceServiceDetails.h>
 #include <aws/devops-agent/model/RegisteredAzureDevOpsServiceDetails.h>
 #include <aws/devops-agent/model/RegisteredAzureIdentityDetails.h>
 #include <aws/devops-agent/model/RegisteredGitLabServiceDetails.h>
@@ -299,6 +313,8 @@
 #include <aws/devops-agent/model/SlackTransmissionTarget.h>
 #include <aws/devops-agent/model/SourceAccountType.h>
 #include <aws/devops-agent/model/SourceAwsConfiguration.h>
+#include <aws/devops-agent/model/SourceAwsOrgConfiguration.h>
+#include <aws/devops-agent/model/SourceAwsOrgUnit.h>
 #include <aws/devops-agent/model/TagResourceRequest.h>
 #include <aws/devops-agent/model/TagResourceResult.h>
 #include <aws/devops-agent/model/Task.h>
@@ -327,6 +343,8 @@
 #include <aws/devops-agent/model/UpdateAssociationResult.h>
 #include <aws/devops-agent/model/UpdateBacklogTaskRequest.h>
 #include <aws/devops-agent/model/UpdateBacklogTaskResult.h>
+#include <aws/devops-agent/model/UpdateChatRequest.h>
+#include <aws/devops-agent/model/UpdateChatResult.h>
 #include <aws/devops-agent/model/UpdateGoalRequest.h>
 #include <aws/devops-agent/model/UpdateGoalResult.h>
 #include <aws/devops-agent/model/UpdateOperatorAppIdpConfigRequest.h>

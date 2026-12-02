@@ -24,7 +24,7 @@ class AWS_ACM_API ACMClientContextParameters : public Aws::Endpoint::ClientConte
   virtual ~ACMClientContextParameters() {};
 
   /**
-   * The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+   * The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
    */
   void SetServiceType(Aws::String value);
   const ClientContextParameters::EndpointParameter& GetServiceType() const;

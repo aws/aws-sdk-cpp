@@ -31,6 +31,10 @@ Aws::String QueryLineageRequest::SerializePayload() const {
     payload.WithBool("IncludeEdges", m_includeEdges);
   }
 
+  if (m_includeSourceHasBeenSet) {
+    payload.WithBool("IncludeSource", m_includeSource);
+  }
+
   if (m_filtersHasBeenSet) {
     payload.WithObject("Filters", m_filters.Jsonize());
   }

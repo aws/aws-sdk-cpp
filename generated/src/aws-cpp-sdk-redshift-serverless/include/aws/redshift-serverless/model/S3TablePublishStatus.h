@@ -37,6 +37,66 @@ class S3TablePublishStatus {
 
   ///@{
   /**
+   * <p>The system tables currently being published.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetS3Tables() const { return m_s3Tables; }
+  inline bool S3TablesHasBeenSet() const { return m_s3TablesHasBeenSet; }
+  template <typename S3TablesT = Aws::Vector<Aws::String>>
+  void SetS3Tables(S3TablesT&& value) {
+    m_s3TablesHasBeenSet = true;
+    m_s3Tables = std::forward<S3TablesT>(value);
+  }
+  template <typename S3TablesT = Aws::Vector<Aws::String>>
+  S3TablePublishStatus& WithS3Tables(S3TablesT&& value) {
+    SetS3Tables(std::forward<S3TablesT>(value));
+    return *this;
+  }
+  template <typename S3TablesT = Aws::String>
+  S3TablePublishStatus& AddS3Tables(S3TablesT&& value) {
+    m_s3TablesHasBeenSet = true;
+    m_s3Tables.emplace_back(std::forward<S3TablesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identifier of the namespace in the S3 table bucket that holds the
+   * published tables.</p>
+   */
+  inline const Aws::String& GetS3TableNamespace() const { return m_s3TableNamespace; }
+  inline bool S3TableNamespaceHasBeenSet() const { return m_s3TableNamespaceHasBeenSet; }
+  template <typename S3TableNamespaceT = Aws::String>
+  void SetS3TableNamespace(S3TableNamespaceT&& value) {
+    m_s3TableNamespaceHasBeenSet = true;
+    m_s3TableNamespace = std::forward<S3TableNamespaceT>(value);
+  }
+  template <typename S3TableNamespaceT = Aws::String>
+  S3TablePublishStatus& WithS3TableNamespace(S3TableNamespaceT&& value) {
+    SetS3TableNamespace(std::forward<S3TableNamespaceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The scope currently in effect. Values are <code>namespace</code> or
+   * <code>account</code>.</p>
+   */
+  inline S3TableGranularity GetS3TableGranularity() const { return m_s3TableGranularity; }
+  inline bool S3TableGranularityHasBeenSet() const { return m_s3TableGranularityHasBeenSet; }
+  inline void SetS3TableGranularity(S3TableGranularity value) {
+    m_s3TableGranularityHasBeenSet = true;
+    m_s3TableGranularity = value;
+  }
+  inline S3TablePublishStatus& WithS3TableGranularity(S3TableGranularity value) {
+    SetS3TableGranularity(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p> <code>true</code> when the namespace is enrolled in every current and future
    * system table rather than an explicit list of tables.</p>
    */
@@ -77,81 +137,21 @@ class S3TablePublishStatus {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The scope currently in effect. Values are <code>namespace</code> or
-   * <code>account</code>.</p>
-   */
-  inline S3TableGranularity GetS3TableGranularity() const { return m_s3TableGranularity; }
-  inline bool S3TableGranularityHasBeenSet() const { return m_s3TableGranularityHasBeenSet; }
-  inline void SetS3TableGranularity(S3TableGranularity value) {
-    m_s3TableGranularityHasBeenSet = true;
-    m_s3TableGranularity = value;
-  }
-  inline S3TablePublishStatus& WithS3TableGranularity(S3TableGranularity value) {
-    SetS3TableGranularity(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The identifier of the namespace in the S3 table bucket that holds the
-   * published tables.</p>
-   */
-  inline const Aws::String& GetS3TableNamespace() const { return m_s3TableNamespace; }
-  inline bool S3TableNamespaceHasBeenSet() const { return m_s3TableNamespaceHasBeenSet; }
-  template <typename S3TableNamespaceT = Aws::String>
-  void SetS3TableNamespace(S3TableNamespaceT&& value) {
-    m_s3TableNamespaceHasBeenSet = true;
-    m_s3TableNamespace = std::forward<S3TableNamespaceT>(value);
-  }
-  template <typename S3TableNamespaceT = Aws::String>
-  S3TablePublishStatus& WithS3TableNamespace(S3TableNamespaceT&& value) {
-    SetS3TableNamespace(std::forward<S3TableNamespaceT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The system tables currently being published.</p>
-   */
-  inline const Aws::Vector<Aws::String>& GetS3Tables() const { return m_s3Tables; }
-  inline bool S3TablesHasBeenSet() const { return m_s3TablesHasBeenSet; }
-  template <typename S3TablesT = Aws::Vector<Aws::String>>
-  void SetS3Tables(S3TablesT&& value) {
-    m_s3TablesHasBeenSet = true;
-    m_s3Tables = std::forward<S3TablesT>(value);
-  }
-  template <typename S3TablesT = Aws::Vector<Aws::String>>
-  S3TablePublishStatus& WithS3Tables(S3TablesT&& value) {
-    SetS3Tables(std::forward<S3TablesT>(value));
-    return *this;
-  }
-  template <typename S3TablesT = Aws::String>
-  S3TablePublishStatus& AddS3Tables(S3TablesT&& value) {
-    m_s3TablesHasBeenSet = true;
-    m_s3Tables.emplace_back(std::forward<S3TablesT>(value));
-    return *this;
-  }
-  ///@}
  private:
-  bool m_enabledAll{false};
-
-  Aws::Map<Aws::String, Aws::String> m_lastIngestionTimes;
-
-  S3TableGranularity m_s3TableGranularity{S3TableGranularity::NOT_SET};
+  Aws::Vector<Aws::String> m_s3Tables;
 
   Aws::String m_s3TableNamespace;
 
-  Aws::Vector<Aws::String> m_s3Tables;
+  S3TableGranularity m_s3TableGranularity{S3TableGranularity::NOT_SET};
+
+  bool m_enabledAll{false};
+
+  Aws::Map<Aws::String, Aws::String> m_lastIngestionTimes;
+  bool m_s3TablesHasBeenSet = false;
+  bool m_s3TableNamespaceHasBeenSet = false;
+  bool m_s3TableGranularityHasBeenSet = false;
   bool m_enabledAllHasBeenSet = false;
   bool m_lastIngestionTimesHasBeenSet = false;
-  bool m_s3TableGranularityHasBeenSet = false;
-  bool m_s3TableNamespaceHasBeenSet = false;
-  bool m_s3TablesHasBeenSet = false;
 };
 
 }  // namespace Model

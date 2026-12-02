@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/cloudformation/CloudFormation_EXPORTS.h>
+#include <aws/cloudformation/model/HookCategory.h>
 #include <aws/cloudformation/model/HookFailureMode.h>
 #include <aws/cloudformation/model/HookInvocationPoint.h>
 #include <aws/cloudformation/model/HookStatus.h>
@@ -275,6 +276,23 @@ class HookResultSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The category of the Hook, either <code>MANAGED</code> or
+   * <code>CUSTOM</code>.</p>
+   */
+  inline HookCategory GetHookCategory() const { return m_hookCategory; }
+  inline bool HookCategoryHasBeenSet() const { return m_hookCategoryHasBeenSet; }
+  inline void SetHookCategory(HookCategory value) {
+    m_hookCategoryHasBeenSet = true;
+    m_hookCategory = value;
+  }
+  inline HookResultSummary& WithHookCategory(HookCategory value) {
+    SetHookCategory(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_hookResultId;
 
@@ -301,6 +319,8 @@ class HookResultSummary {
   Aws::String m_typeArn;
 
   Aws::String m_hookExecutionTarget;
+
+  HookCategory m_hookCategory{HookCategory::NOT_SET};
   bool m_hookResultIdHasBeenSet = false;
   bool m_invocationPointHasBeenSet = false;
   bool m_failureModeHasBeenSet = false;
@@ -314,6 +334,7 @@ class HookResultSummary {
   bool m_targetIdHasBeenSet = false;
   bool m_typeArnHasBeenSet = false;
   bool m_hookExecutionTargetHasBeenSet = false;
+  bool m_hookCategoryHasBeenSet = false;
 };
 
 }  // namespace Model

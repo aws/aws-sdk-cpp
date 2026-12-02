@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/ContactInteractionType.h>
+#include <aws/connect/model/EvaluationFormAutomatedParticipantRole.h>
 
 #include <utility>
 
@@ -47,9 +48,32 @@ class EvaluationFormTargetConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The role of the automated participant that this evaluation form targets. This
+   * applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>,
+   * and identifies which automated participant the evaluation is for, such as an
+   * Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or
+   * the system (<code>SYSTEM</code>).</p>
+   */
+  inline EvaluationFormAutomatedParticipantRole GetAutomatedParticipantRole() const { return m_automatedParticipantRole; }
+  inline bool AutomatedParticipantRoleHasBeenSet() const { return m_automatedParticipantRoleHasBeenSet; }
+  inline void SetAutomatedParticipantRole(EvaluationFormAutomatedParticipantRole value) {
+    m_automatedParticipantRoleHasBeenSet = true;
+    m_automatedParticipantRole = value;
+  }
+  inline EvaluationFormTargetConfiguration& WithAutomatedParticipantRole(EvaluationFormAutomatedParticipantRole value) {
+    SetAutomatedParticipantRole(value);
+    return *this;
+  }
+  ///@}
  private:
   ContactInteractionType m_contactInteractionType{ContactInteractionType::NOT_SET};
+
+  EvaluationFormAutomatedParticipantRole m_automatedParticipantRole{EvaluationFormAutomatedParticipantRole::NOT_SET};
   bool m_contactInteractionTypeHasBeenSet = false;
+  bool m_automatedParticipantRoleHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -189,7 +189,10 @@ class CostCategoryReference {
 
   ///@{
   /**
-   * <p> The resource types supported by a specific cost category. </p>
+   * <p> The resource types supported by a specific cost category. The valid values
+   * are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>,
+   * <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>,
+   * and <code>billing:benefitgroupsharing</code>. </p>
    */
   inline const Aws::Vector<Aws::String>& GetSupportedResourceTypes() const { return m_supportedResourceTypes; }
   inline bool SupportedResourceTypesHasBeenSet() const { return m_supportedResourceTypesHasBeenSet; }

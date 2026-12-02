@@ -18,16 +18,79 @@ namespace Aws {
 namespace Route53 {
 /**
  * <p>Amazon Route 53 is a highly available and scalable Domain Name System (DNS)
- * web service.</p> <p>You can use Route 53 to:</p> <ul> <li> <p>Register domain
- * names.</p> <p>For more information, see <a
- * href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registration.html">How
- * domain registration works</a>.</p> </li> <li> <p>Route internet traffic to the
- * resources for your domain</p> <p>For more information, see <a
- * href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html">How
- * internet traffic is routed to your website or web application</a>.</p> </li>
- * <li> <p>Check the health of your resources.</p> <p>For more information, see <a
- * href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-health-checks.html">How
- * Route 53 checks the health of your resources</a>.</p> </li> </ul>
+ * web service. Route 53 performs four main functions:</p> <ul> <li> <p> <b>Domain
+ * registration</b> – Route 53 lets you register domain names such as
+ * example.com.</p> </li> <li> <p> <b>Domain Name System (DNS) service</b> –
+ * Route 53 translates friendly domain names into IP addresses using a global
+ * network of authoritative DNS servers, and provides DNS resolution within your
+ * VPCs for private hosted zones.</p> </li> <li> <p> <b>Health checking</b> –
+ * Route 53 sends automated requests to your application, over the internet or from
+ * within your VPC for private endpoints, to verify that it's reachable, available,
+ * and functional.</p> </li> <li> <p> <b>Resolver</b> – Route 53 Resolver lets you
+ * forward DNS queries from a VPC that you created using Amazon VPC to DNS
+ * resolvers in your network, and from your network to resolvers in your VPC.</p>
+ * </li> </ul> <p>You can use the API to create and manage the following
+ * resources:</p> <dl> <dt>Public and Private Hosted Zones</dt> <dd> <p>A <i>public
+ * hosted zone</i> is a container that holds information about how you want to
+ * route traffic on the internet for a domain, such as example.com, and its
+ * subdomains.</p> <p>A <i>private hosted zone</i> is a container that holds
+ * information about how you want to route traffic for a domain and its subdomains
+ * within one or more VPCs that you created with the Amazon VPC service.</p> </dd>
+ * <dt>Reusable Delegation Sets</dt> <dd> <p>By default, each hosted zone that you
+ * create gets a different set of four name servers—a different delegation set. If
+ * you create a lot of hosted zones, maintaining different delegation sets can be
+ * difficult and time consuming. Route 53 lets you create a delegation set that you
+ * can reuse with multiple hosted zones.</p> </dd> <dt>Resource Record Sets</dt>
+ * <dd> <p>After you create a hosted zone for your domain, such as example.com, you
+ * create resource record sets to tell the Domain Name System (DNS) how to route
+ * traffic for that domain.</p> </dd> <dt>Traffic Policies and Traffic Policy
+ * Instances</dt> <dd> <p>You can create complex routing configurations, known as
+ * traffic policies, that use weighted, latency, failover, and geolocation resource
+ * record sets. You can then associate a traffic policy with a domain name or
+ * subdomain name, such as www.example.com, by creating a traffic policy instance.
+ * When users submit DNS queries for the domain or subdomain, Route 53 responds
+ * based on the traffic policy that you used to create the traffic policy
+ * instance.</p> </dd> <dt>Health Checks</dt> <dd> <p>Route 53 health checks
+ * monitor the health and performance of your web applications, web servers, and
+ * other resources. At regular intervals that you specify, Route 53 submits
+ * automated requests to your application, server, or other resource, over the
+ * internet or from within your VPC for private endpoints, to verify that it's
+ * reachable, available, and functional.</p> </dd> <dt>Domain Registrations</dt>
+ * <dd> <p>When you want to get a new domain name, such as example.com, you can
+ * register it with Route 53. You can also transfer the registration for existing
+ * domains from other registrars to Route 53.</p> </dd> <dt>DNS–DNSSEC</dt> <dd>
+ * <p>You can protect your domain from DNS spoofing or a man-in-the-middle attack,
+ * by configuring Domain Name System Security Extensions (DNSSEC).</p> </dd>
+ * <dt>Query Logs</dt> <dd> <p>You can configure Route 53 to log information about
+ * the DNS queries that Route 53 receives, such as the domain or subdomain that was
+ * requested, the date and time of the request, and the DNS record type (such as A
+ * or AAAA).</p> <p>You can also configure Route 53 Resolver to log information
+ * about the DNS queries that originate in Amazon VPCs.</p> </dd> <dt>Outbound and
+ * Inbound Endpoints, and Rules</dt> <dd> <p>You can configure Route 53 Resolver to
+ * forward DNS queries from your VPC to your network or vice versa. DNS queries
+ * pass through an outbound endpoint on their way from a VPC to your network, and
+ * they pass through an inbound endpoint on their way from your network to a VPC.
+ * For outbound queries, rules let you specify the domain names that you want to
+ * forward to your network and the IP addresses of the DNS resolvers in your
+ * network.</p> </dd> <dt>Tags</dt> <dd> <p>A tag is a label that you assign to an
+ * Amazon Web Services resource. Each tag consists of a key and a value, both of
+ * which you define. You can use tags for a variety of purposes; one common use is
+ * to categorize and track your Route 53 costs.</p> </dd> <dt>Profiles</dt> <dd>
+ * <p>A <i>profile</i> is a named container that groups DNS configurations—such as
+ * private hosted zone associations, Resolver rules, and DNS Firewall rule
+ * groups—into a single reusable unit. You can associate a profile with multiple
+ * VPCs and share it across Amazon Web Services accounts so that each VPC inherits
+ * the same DNS settings without requiring individual configuration.</p> </dd>
+ * <dt>DNS Firewall</dt> <dd> <p>A <i>DNS Firewall rule group</i> is an ordered
+ * collection of rules that each pair a domain list with an action—allow, block, or
+ * alert. You associate rule groups with your VPCs to filter outbound DNS queries
+ * made by VPC resources, preventing connections to known-malicious domains or
+ * restricting access to only approved domains.</p> </dd> </dl> <p>You can also use
+ * the Route 53 API to get the current limit on Route 53 objects that you can
+ * create, such as hosted zones and health checks.</p> <p>For information about
+ * Route 53 concepts and about how to use the Route 53 console, see the <a
+ * href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/">Amazon Route
+ * 53 Developer Guide</a>.</p>
  */
 class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
                                       public Aws::Client::ClientWithAsyncTemplateMethods<Route53Client>,
@@ -201,8 +264,17 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
    * <code>CREATE</code> action fails, then the request is canceled, and the original
    * <code>CNAME</code> record continues to exist.</p>  <p>If you try to delete
    * the same resource record set more than once in a single change batch, Route 53
-   * returns an <code>InvalidChangeBatch</code> error.</p>  <p> <b>Traffic
-   * Flow</b> </p> <p>To create resource record sets for complex routing
+   * returns an <code>InvalidChangeBatch</code> error.</p>  <p> <b>Protected
+   * Resource Record Sets</b> </p> <p>If a resource record set protection exists for
+   * a name and type, Route 53 rejects any change in the change batch that creates,
+   * updates, or deletes a resource record set with that name and type. Because
+   * change batches are transactional, Route 53 rejects the entire request and
+   * returns an <code>InvalidChangeBatch</code> error. Route 53 identifies each
+   * protected resource record set in the error message and includes the protection's
+   * comment, if any. To make the change, first delete the protection by using
+   * <code>DeleteResourceRecordSetProtections</code>. To see which resource record
+   * sets are protected, use <code>ListResourceRecordSetProtections</code>.</p> <p>
+   * <b>Traffic Flow</b> </p> <p>To create resource record sets for complex routing
    * configurations, use either the traffic flow visual editor in the Route 53
    * console or the API actions for traffic policies and traffic policy instances.
    * Save the configuration as a traffic policy, then associate the traffic policy
@@ -267,8 +339,8 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
-   * <p>Adds, edits, or deletes tags for a health check or a hosted zone.</p> <p>For
-   * information about using tags for cost allocation, see <a
+   * <p>Adds, edits, or deletes tags for a health check, a health check source, or a
+   * hosted zone.</p> <p>For information about using tags for cost allocation, see <a
    * href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using
    * Cost Allocation Tags</a> in the <i>Billing and Cost Management User
    * Guide</i>.</p><p><h3>See Also:</h3>   <a
@@ -335,18 +407,22 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
    * load balancer, you configure settings for an ELB health check, which performs a
    * similar function to a Route 53 health check.</p> <p> <b>Private Hosted Zones</b>
    * </p> <p>You can associate health checks with failover resource record sets in a
-   * private hosted zone. Note the following:</p> <ul> <li> <p>Route 53 health
-   * checkers are outside the VPC. To check the health of an endpoint within a VPC by
-   * IP address, you must assign a public IP address to the instance in the VPC.</p>
-   * </li> <li> <p>You can configure a health checker to check the health of an
-   * external resource that the instance relies on, such as a database server.</p>
-   * </li> <li> <p>You can create a CloudWatch metric, associate an alarm with the
-   * metric, and then create a health check that is based on the state of the alarm.
-   * For example, you might create a CloudWatch metric that checks the status of the
-   * Amazon EC2 <code>StatusCheckFailed</code> metric, add an alarm to the metric,
-   * and then create a health check that is based on the state of the alarm. For
-   * information about creating CloudWatch metrics and alarms by using the CloudWatch
-   * console, see the <a
+   * private hosted zone. Note the following:</p> <ul> <li> <p>For a public health
+   * check, Route 53 health checkers are outside the VPC. To check the health of an
+   * endpoint within a VPC by IP address, you must assign a public IP address to the
+   * instance in the VPC.</p> </li> <li> <p>To check the health of an endpoint within
+   * a VPC by using a private IP address, use a private endpoint health check
+   * (<code>EndpointType</code> of <code>PRIVATE</code>). For more information, see
+   * <code>CreateHealthCheckSource</code>.</p> </li> <li> <p>You can configure a
+   * health checker to check the health of an external resource that the instance
+   * relies on, such as a database server.</p> </li> <li> <p>You can create a
+   * CloudWatch metric, associate an alarm with the metric, and then create a health
+   * check that is based on the state of the alarm. For example, you might create a
+   * CloudWatch metric that checks the status of the Amazon EC2
+   * <code>StatusCheckFailed</code> metric, add an alarm to the metric, and then
+   * create a health check that is based on the state of the alarm. For information
+   * about creating CloudWatch metrics and alarms by using the CloudWatch console,
+   * see the <a
    * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html">Amazon
    * CloudWatch User Guide</a>.</p> </li> </ul><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/CreateHealthCheck">AWS
@@ -371,6 +447,49 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
   void CreateHealthCheckAsync(const CreateHealthCheckRequestT& request, const CreateHealthCheckResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Route53Client::CreateHealthCheck, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a health check source, which defines the virtual private cloud (VPC),
+   * subnets, and security groups from which Route 53 sends private endpoint health
+   * check requests. To use this operation, you must have the
+   * <code>route53:CreateHealthCheckSource</code> permission. You must also have
+   * permission to create a service-linked role.</p> <p>Specify a VPC, one subnet in
+   * each Availability Zone that Route 53 uses for private endpoint health checks in
+   * the Amazon Web Services Region, and one or more security groups for each subnet.
+   * The security groups must allow outbound traffic to the endpoints that you want
+   * to check.</p> <p>Route 53 creates a health check source asynchronously, and the
+   * initial <code>HealthCheckSourceStatus</code> is <code>CREATE_PENDING</code>.
+   * Call <code>GetHealthCheckSource</code> until the status is
+   * <code>CREATE_COMPLETED</code> before you create health checks that use the
+   * source. You can't change the configuration of a health check source after you
+   * create it.</p> <p>If AWS Identity and Access Management (IAM) is still deleting
+   * the Route 53 service-linked role for your account, the request fails with
+   * <code>InvalidInput</code>. Retry after the deletion completes.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/CreateHealthCheckSource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateHealthCheckSourceOutcome CreateHealthCheckSource(const Model::CreateHealthCheckSourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateHealthCheckSource that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateHealthCheckSourceRequestT = Model::CreateHealthCheckSourceRequest>
+  Model::CreateHealthCheckSourceOutcomeCallable CreateHealthCheckSourceCallable(const CreateHealthCheckSourceRequestT& request) const {
+    return SubmitCallable(&Route53Client::CreateHealthCheckSource, request);
+  }
+
+  /**
+   * An Async wrapper for CreateHealthCheckSource that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateHealthCheckSourceRequestT = Model::CreateHealthCheckSourceRequest>
+  void CreateHealthCheckSourceAsync(const CreateHealthCheckSourceRequestT& request,
+                                    const CreateHealthCheckSourceResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::CreateHealthCheckSource, request, handler, context);
   }
 
   /**
@@ -578,6 +697,60 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
                                      const CreateQueryLoggingConfigResponseReceivedHandler& handler,
                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Route53Client::CreateQueryLoggingConfig, request, handler, context);
+  }
+
+  /**
+   * <p>Creates one or more resource record set protections in a hosted zone. A
+   * protection applies to every resource record set in the hosted zone that has the
+   * specified name and type. While a protection exists, Route 53 rejects any
+   * <code>ChangeResourceRecordSets</code> request that creates, updates, or deletes
+   * a resource record set with that name and type, and returns an
+   * <code>InvalidChangeBatch</code> error. To change a protected resource record
+   * set, first delete its protection by using
+   * <code>DeleteResourceRecordSetProtections</code>.</p> <p>You can create a
+   * protection for a name and type that doesn't have a resource record set yet. In
+   * that case, Route 53 also rejects requests to create that resource record
+   * set.</p> <p>You can't delete a hosted zone that has protections. To delete the
+   * hosted zone, first delete all of its protections by using
+   * <code>DeleteResourceRecordSetProtections</code>.</p> <p>The request is atomic.
+   * Route 53 either creates all of the protections in the request or none of them.
+   * If one or more entries fail, the response is an error that lists the failing
+   * entries and the reason that each one failed. Route 53 checks for invalid entries
+   * before it checks for existing protections, so if any entry is invalid, the error
+   * lists only the invalid entries.</p> <p>The error that Route 53 returns depends
+   * on the failures:</p> <ul> <li> <p>If every entry already has a protection, Route
+   * 53 returns a <code>ProtectionAlreadyExists</code> error.</p> </li> <li> <p>For
+   * any other combination of failures, Route 53 returns an
+   * <code>InvalidResourceRecordSetProtectionBatch</code> error.</p> </li> </ul>
+   * <p>You can specify up to 100 protections in one request. The number of
+   * protections that you can have in a hosted zone is limited by a quota. If the
+   * request would exceed that quota, Route 53 returns a <code>LimitsExceeded</code>
+   * error.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/CreateResourceRecordSetProtections">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateResourceRecordSetProtectionsOutcome CreateResourceRecordSetProtections(
+      const Model::CreateResourceRecordSetProtectionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateResourceRecordSetProtections that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename CreateResourceRecordSetProtectionsRequestT = Model::CreateResourceRecordSetProtectionsRequest>
+  Model::CreateResourceRecordSetProtectionsOutcomeCallable CreateResourceRecordSetProtectionsCallable(
+      const CreateResourceRecordSetProtectionsRequestT& request) const {
+    return SubmitCallable(&Route53Client::CreateResourceRecordSetProtections, request);
+  }
+
+  /**
+   * An Async wrapper for CreateResourceRecordSetProtections that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateResourceRecordSetProtectionsRequestT = Model::CreateResourceRecordSetProtectionsRequest>
+  void CreateResourceRecordSetProtectionsAsync(const CreateResourceRecordSetProtectionsRequestT& request,
+                                               const CreateResourceRecordSetProtectionsResponseReceivedHandler& handler,
+                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::CreateResourceRecordSetProtections, request, handler, context);
   }
 
   /**
@@ -879,6 +1052,48 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Deletes a health check source. Before you delete a health check source,
+   * delete or update any health checks that reference it. Otherwise, the request
+   * fails with <code>InvalidInput</code>. The request also fails with
+   * <code>InvalidInput</code> if the status of the health check source is
+   * <code>CREATE_PENDING</code> or <code>CREATE_IN_PROGRESS</code>. Wait until the
+   * status is <code>CREATE_COMPLETED</code> or <code>CREATE_FAILED</code>, and then
+   * try again.</p> <p>Route 53 deletes a health check source asynchronously, and the
+   * initial <code>HealthCheckSourceStatus</code> is <code>DELETE_PENDING</code>.
+   * Call <code>GetHealthCheckSource</code> to track progress. After the deletion
+   * completes, <code>GetHealthCheckSource</code> returns
+   * <code>NoSuchHealthCheckSource</code> and the health check source no longer
+   * appears in the results of <code>ListHealthCheckSources</code>. If you delete a
+   * health check source that is already deleted, the request fails with
+   * <code>NoSuchHealthCheckSource</code>.</p> <p>To use this operation, you must
+   * have the <code>route53:DeleteHealthCheckSource</code> permission. You must also
+   * have permission to create a service-linked role.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/DeleteHealthCheckSource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteHealthCheckSourceOutcome DeleteHealthCheckSource(const Model::DeleteHealthCheckSourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteHealthCheckSource that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteHealthCheckSourceRequestT = Model::DeleteHealthCheckSourceRequest>
+  Model::DeleteHealthCheckSourceOutcomeCallable DeleteHealthCheckSourceCallable(const DeleteHealthCheckSourceRequestT& request) const {
+    return SubmitCallable(&Route53Client::DeleteHealthCheckSource, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteHealthCheckSource that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteHealthCheckSourceRequestT = Model::DeleteHealthCheckSourceRequest>
+  void DeleteHealthCheckSourceAsync(const DeleteHealthCheckSourceRequestT& request,
+                                    const DeleteHealthCheckSourceResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::DeleteHealthCheckSource, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a hosted zone.</p> <p>If the hosted zone was created by another
    * service, such as Cloud Map, see <a
    * href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DeleteHostedZone.html#delete-public-hosted-zone-created-by-another-service">Deleting
@@ -911,12 +1126,15 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
    * additional records or DNSSEC enabled returns a <code>HostedZoneNotEmpty</code>
    * error. For information about deleting records, see <a
    * href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html">ChangeResourceRecordSets</a>.
-   * </p> <p>To verify that the hosted zone has been deleted, do one of the
-   * following:</p> <ul> <li> <p>Use the <code>GetHostedZone</code> action to request
-   * information about the hosted zone.</p> </li> <li> <p>Use the
-   * <code>ListHostedZones</code> action to get a list of the hosted zones associated
-   * with the current Amazon Web Services account.</p> </li> </ul><p><h3>See
-   * Also:</h3>   <a
+   * </p> <p>You also can't delete a hosted zone that has resource record set
+   * protections. To see the protections in a hosted zone, use
+   * <code>ListResourceRecordSetProtections</code>. To delete them, use
+   * <code>DeleteResourceRecordSetProtections</code>.</p> <p>To verify that the
+   * hosted zone has been deleted, do one of the following:</p> <ul> <li> <p>Use the
+   * <code>GetHostedZone</code> action to request information about the hosted
+   * zone.</p> </li> <li> <p>Use the <code>ListHostedZones</code> action to get a
+   * list of the hosted zones associated with the current Amazon Web Services
+   * account.</p> </li> </ul><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/DeleteHostedZone">AWS
    * API Reference</a></p>
    */
@@ -1004,6 +1222,43 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
                                      const DeleteQueryLoggingConfigResponseReceivedHandler& handler,
                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Route53Client::DeleteQueryLoggingConfig, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes one or more resource record set protections from a hosted zone. After
+   * a protection is deleted, you can change the resource record sets that have that
+   * name and type by using <code>ChangeResourceRecordSets</code>.</p> <p>The request
+   * is atomic. Route 53 either deletes all of the protections in the request or none
+   * of them. If one or more entries fail, for example because no protection exists
+   * for the specified name and type, Route 53 returns an
+   * <code>InvalidResourceRecordSetProtectionBatch</code> error that lists the
+   * failing entries and the reason that each one failed.</p> <p>You can specify up
+   * to 100 protections in one request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/DeleteResourceRecordSetProtections">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteResourceRecordSetProtectionsOutcome DeleteResourceRecordSetProtections(
+      const Model::DeleteResourceRecordSetProtectionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteResourceRecordSetProtections that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DeleteResourceRecordSetProtectionsRequestT = Model::DeleteResourceRecordSetProtectionsRequest>
+  Model::DeleteResourceRecordSetProtectionsOutcomeCallable DeleteResourceRecordSetProtectionsCallable(
+      const DeleteResourceRecordSetProtectionsRequestT& request) const {
+    return SubmitCallable(&Route53Client::DeleteResourceRecordSetProtections, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteResourceRecordSetProtections that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteResourceRecordSetProtectionsRequestT = Model::DeleteResourceRecordSetProtectionsRequest>
+  void DeleteResourceRecordSetProtectionsAsync(const DeleteResourceRecordSetProtectionsRequestT& request,
+                                               const DeleteResourceRecordSetProtectionsResponseReceivedHandler& handler,
+                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::DeleteResourceRecordSetProtections, request, handler, context);
   }
 
   /**
@@ -1510,6 +1765,34 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Gets information about a specified health check source, including its status
+   * and the virtual private cloud (VPC), subnets, and security groups that it
+   * uses.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/GetHealthCheckSource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetHealthCheckSourceOutcome GetHealthCheckSource(const Model::GetHealthCheckSourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetHealthCheckSource that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetHealthCheckSourceRequestT = Model::GetHealthCheckSourceRequest>
+  Model::GetHealthCheckSourceOutcomeCallable GetHealthCheckSourceCallable(const GetHealthCheckSourceRequestT& request) const {
+    return SubmitCallable(&Route53Client::GetHealthCheckSource, request);
+  }
+
+  /**
+   * An Async wrapper for GetHealthCheckSource that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetHealthCheckSourceRequestT = Model::GetHealthCheckSourceRequest>
+  void GetHealthCheckSourceAsync(const GetHealthCheckSourceRequestT& request, const GetHealthCheckSourceResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::GetHealthCheckSource, request, handler, context);
+  }
+
+  /**
    * <p>Gets status of a specified health check. </p>  <p>This API is
    * intended for use during development to diagnose behavior. It doesn’t support
    * production use-cases with high query rates that require immediate and actionable
@@ -1566,6 +1849,43 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
   void GetHostedZoneAsync(const GetHostedZoneRequestT& request, const GetHostedZoneResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Route53Client::GetHostedZone, request, handler, context);
+  }
+
+  /**
+   * <p>Returns one change batch from the change history of a hosted zone, including
+   * every change in the batch. Each resource record set is in the same form that
+   * <code>ListResourceRecordSets</code> returns. For example, the name is in
+   * lowercase and ends with a dot. For an <code>UPSERT</code> or a
+   * <code>DELETE</code>, the response doesn't contain the values that the resource
+   * record set had before the change.</p> <p>If the change batch isn't in the hosted
+   * zone's retained change history, for example because it's in another hosted zone,
+   * it expired, or it's from before <code>RetentionStartsAt</code>, Route 53 returns
+   * a <code>NoSuchChange</code> error. If Change History isn't turned on for the
+   * hosted zone, Route 53 returns a <code>FeatureNotEnabled</code>
+   * error.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/GetHostedZoneChangeBatch">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetHostedZoneChangeBatchOutcome GetHostedZoneChangeBatch(const Model::GetHostedZoneChangeBatchRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetHostedZoneChangeBatch that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetHostedZoneChangeBatchRequestT = Model::GetHostedZoneChangeBatchRequest>
+  Model::GetHostedZoneChangeBatchOutcomeCallable GetHostedZoneChangeBatchCallable(const GetHostedZoneChangeBatchRequestT& request) const {
+    return SubmitCallable(&Route53Client::GetHostedZoneChangeBatch, request);
+  }
+
+  /**
+   * An Async wrapper for GetHostedZoneChangeBatch that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetHostedZoneChangeBatchRequestT = Model::GetHostedZoneChangeBatchRequest>
+  void GetHostedZoneChangeBatchAsync(const GetHostedZoneChangeBatchRequestT& request,
+                                     const GetHostedZoneChangeBatchResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::GetHostedZoneChangeBatch, request, handler, context);
   }
 
   /**
@@ -1933,6 +2253,36 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Retrieves a list of the health check sources that are associated with the
+   * current Amazon Web Services account.</p> <p>Results are paginated. To get more
+   * results, specify the <code>NextToken</code> value from the previous response for
+   * <code>NextToken</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/ListHealthCheckSources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListHealthCheckSourcesOutcome ListHealthCheckSources(const Model::ListHealthCheckSourcesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListHealthCheckSources that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListHealthCheckSourcesRequestT = Model::ListHealthCheckSourcesRequest>
+  Model::ListHealthCheckSourcesOutcomeCallable ListHealthCheckSourcesCallable(const ListHealthCheckSourcesRequestT& request = {}) const {
+    return SubmitCallable(&Route53Client::ListHealthCheckSources, request);
+  }
+
+  /**
+   * An Async wrapper for ListHealthCheckSources that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListHealthCheckSourcesRequestT = Model::ListHealthCheckSourcesRequest>
+  void ListHealthCheckSourcesAsync(const ListHealthCheckSourcesResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                   const ListHealthCheckSourcesRequestT& request = {}) const {
+    return SubmitAsync(&Route53Client::ListHealthCheckSources, request, handler, context);
+  }
+
+  /**
    * <p>Retrieve a list of the health checks that are associated with the current
    * Amazon Web Services account. </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/ListHealthChecks">AWS
@@ -1958,6 +2308,79 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                              const ListHealthChecksRequestT& request = {}) const {
     return SubmitAsync(&Route53Client::ListHealthChecks, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a list of the health checks that use a specified health check
+   * source.</p> <p>Results are paginated. If <code>IsTruncated</code> is
+   * <code>true</code>, specify the <code>NextMarker</code> value for
+   * <code>marker</code> to get more results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/ListHealthChecksBySource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListHealthChecksBySourceOutcome ListHealthChecksBySource(const Model::ListHealthChecksBySourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListHealthChecksBySource that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListHealthChecksBySourceRequestT = Model::ListHealthChecksBySourceRequest>
+  Model::ListHealthChecksBySourceOutcomeCallable ListHealthChecksBySourceCallable(const ListHealthChecksBySourceRequestT& request) const {
+    return SubmitCallable(&Route53Client::ListHealthChecksBySource, request);
+  }
+
+  /**
+   * An Async wrapper for ListHealthChecksBySource that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListHealthChecksBySourceRequestT = Model::ListHealthChecksBySourceRequest>
+  void ListHealthChecksBySourceAsync(const ListHealthChecksBySourceRequestT& request,
+                                     const ListHealthChecksBySourceResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::ListHealthChecksBySource, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the change batches in an Amazon Route 53 hosted zone. For each change
+   * batch, the response contains its change ID, the operation that submitted it, and
+   * when and by whom it was submitted. It also contains the request ID, the comment
+   * if there is one, and the number of changes. Use this list to review who changed
+   * the hosted zone and when.</p> <p>Each change batch records one
+   * <code>ChangeResourceRecordSets</code> or <code>CreateHostedZone</code> request.
+   * A <code>CreateHostedZone</code> change batch has a <code>ChangeCount</code> of
+   * 0.</p> <p>You can read a change batch for 365 days after it was submitted, but
+   * not from before the <code>RetentionStartsAt</code> time that
+   * <code>GetHostedZone</code> returns in <code>Features/ChangeHistory</code>. If
+   * Change History isn't turned on for the hosted zone, Route 53 returns a
+   * <code>FeatureNotEnabled</code> error.</p> <p>Results are paginated. To get the
+   * next page, use the <code>NextToken</code> value from the response. To get the
+   * changes in a change batch, use
+   * <code>GetHostedZoneChangeBatch</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/ListHostedZoneChangeBatches">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListHostedZoneChangeBatchesOutcome ListHostedZoneChangeBatches(
+      const Model::ListHostedZoneChangeBatchesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListHostedZoneChangeBatches that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListHostedZoneChangeBatchesRequestT = Model::ListHostedZoneChangeBatchesRequest>
+  Model::ListHostedZoneChangeBatchesOutcomeCallable ListHostedZoneChangeBatchesCallable(
+      const ListHostedZoneChangeBatchesRequestT& request) const {
+    return SubmitCallable(&Route53Client::ListHostedZoneChangeBatches, request);
+  }
+
+  /**
+   * An Async wrapper for ListHostedZoneChangeBatches that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListHostedZoneChangeBatchesRequestT = Model::ListHostedZoneChangeBatchesRequest>
+  void ListHostedZoneChangeBatchesAsync(const ListHostedZoneChangeBatchesRequestT& request,
+                                        const ListHostedZoneChangeBatchesResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::ListHostedZoneChangeBatches, request, handler, context);
   }
 
   /**
@@ -2140,6 +2563,81 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                     const ListQueryLoggingConfigsRequestT& request = {}) const {
     return SubmitAsync(&Route53Client::ListQueryLoggingConfigs, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the individual changes in the change history of a hosted zone. Each
+   * entry is one change, with the full resource record set that the change wrote or
+   * deleted. To list only the changes to the resource record sets that have a
+   * specific name and type, specify <code>RecordName</code> and
+   * <code>RecordType</code>. Weighted, latency, and other resource record sets that
+   * have the same name and type appear as separate entries, each with its
+   * <code>SetIdentifier</code>.</p> <p>A change can take a few seconds to appear in
+   * <code>ListResourceRecordSetChanges</code> after it appears in
+   * <code>ListHostedZoneChangeBatches</code>. For a complete, ordered list of
+   * changes, use <code>ListHostedZoneChangeBatches</code>.</p> <p>Results are
+   * paginated. To get the next page, use the <code>NextToken</code> value from the
+   * response.</p> <p>If Change History isn't turned on for the hosted zone, Route 53
+   * returns a <code>FeatureNotEnabled</code> error.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/ListResourceRecordSetChanges">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListResourceRecordSetChangesOutcome ListResourceRecordSetChanges(
+      const Model::ListResourceRecordSetChangesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListResourceRecordSetChanges that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListResourceRecordSetChangesRequestT = Model::ListResourceRecordSetChangesRequest>
+  Model::ListResourceRecordSetChangesOutcomeCallable ListResourceRecordSetChangesCallable(
+      const ListResourceRecordSetChangesRequestT& request) const {
+    return SubmitCallable(&Route53Client::ListResourceRecordSetChanges, request);
+  }
+
+  /**
+   * An Async wrapper for ListResourceRecordSetChanges that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListResourceRecordSetChangesRequestT = Model::ListResourceRecordSetChangesRequest>
+  void ListResourceRecordSetChangesAsync(const ListResourceRecordSetChangesRequestT& request,
+                                         const ListResourceRecordSetChangesResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::ListResourceRecordSetChanges, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the resource record set protections in a hosted zone. We recommend
+   * using pagination to ensure that the operation returns quickly and
+   * successfully.</p> <p>If the response includes a <code>NextToken</code> element,
+   * there are more protections to list. To get the next page of results, submit
+   * another request and specify the value of <code>NextToken</code> in the
+   * <code>NextToken</code> parameter.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/ListResourceRecordSetProtections">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListResourceRecordSetProtectionsOutcome ListResourceRecordSetProtections(
+      const Model::ListResourceRecordSetProtectionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListResourceRecordSetProtections that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename ListResourceRecordSetProtectionsRequestT = Model::ListResourceRecordSetProtectionsRequest>
+  Model::ListResourceRecordSetProtectionsOutcomeCallable ListResourceRecordSetProtectionsCallable(
+      const ListResourceRecordSetProtectionsRequestT& request) const {
+    return SubmitCallable(&Route53Client::ListResourceRecordSetProtections, request);
+  }
+
+  /**
+   * An Async wrapper for ListResourceRecordSetProtections that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListResourceRecordSetProtectionsRequestT = Model::ListResourceRecordSetProtectionsRequest>
+  void ListResourceRecordSetProtectionsAsync(const ListResourceRecordSetProtectionsRequestT& request,
+                                             const ListResourceRecordSetProtectionsResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::ListResourceRecordSetProtections, request, handler, context);
   }
 
   /**
@@ -2602,9 +3100,14 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
   /**
    * <p>Updates the features configuration for a hosted zone. This operation allows
    * you to enable or disable specific features for your hosted zone, such as
-   * accelerated recovery.</p> <p>Accelerated recovery enables you to update DNS
-   * records in your public hosted zone even when the us-east-1 region is
-   * unavailable.</p><p><h3>See Also:</h3>   <a
+   * accelerated recovery and public DNS fallback.</p> <p>Accelerated recovery
+   * enables you to update DNS records in your public hosted zone even when the
+   * us-east-1 region is unavailable.</p> <p>Public DNS fallback enables Route 53 to
+   * retry a query against public DNS when a query for a domain name in a private
+   * hosted zone matches no existing name (<code>NXDOMAIN</code>). Fallback does not
+   * occur when the name exists but has no record of the requested type. Public DNS
+   * fallback is supported only for private hosted zones.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/UpdateHostedZoneFeatures">AWS
    * API Reference</a></p>
    */
@@ -2628,6 +3131,40 @@ class AWS_ROUTE53_API Route53Client : public Aws::Client::AWSXMLClient,
                                      const UpdateHostedZoneFeaturesResponseReceivedHandler& handler,
                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Route53Client::UpdateHostedZoneFeatures, request, handler, context);
+  }
+
+  /**
+   * <p>Changes the tier of a hosted zone. The tier determines which features the
+   * hosted zone includes and which optional features you can turn on. For pricing
+   * information, see <a href="https://aws.amazon.com/route53/pricing/">Amazon Route
+   * 53 pricing</a> on the AWS website.</p> <p>When the hosted zone moves to a new
+   * tier, Route 53 turns on the features that the new tier includes. Route 53 also
+   * disables any enabled features that the new tier doesn't include.</p> <p>Before
+   * you move a hosted zone to a tier that doesn't offer an optional feature that you
+   * turned on, turn off that feature. You can't change the tier of a hosted zone
+   * that uses a CloudFront flat-rate pricing plan.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/route53-2013-04-01/UpdateHostedZoneTier">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateHostedZoneTierOutcome UpdateHostedZoneTier(const Model::UpdateHostedZoneTierRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateHostedZoneTier that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateHostedZoneTierRequestT = Model::UpdateHostedZoneTierRequest>
+  Model::UpdateHostedZoneTierOutcomeCallable UpdateHostedZoneTierCallable(const UpdateHostedZoneTierRequestT& request) const {
+    return SubmitCallable(&Route53Client::UpdateHostedZoneTier, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateHostedZoneTier that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateHostedZoneTierRequestT = Model::UpdateHostedZoneTierRequest>
+  void UpdateHostedZoneTierAsync(const UpdateHostedZoneTierRequestT& request, const UpdateHostedZoneTierResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Route53Client::UpdateHostedZoneTier, request, handler, context);
   }
 
   /**

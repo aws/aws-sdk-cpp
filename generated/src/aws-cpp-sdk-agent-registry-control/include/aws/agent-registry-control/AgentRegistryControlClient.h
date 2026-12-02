@@ -66,6 +66,90 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   virtual ~AgentRegistryControlClient();
 
   /**
+   * <p>Associates a registry record in Amazon Web Services Agent Registry with a
+   * publisher and assigns the record a public identifier under the publisher's
+   * verified domain. The registry record must be <code>APPROVED</code>, and the
+   * publisher must be <code>ACTIVE</code>. A registry record supports only one
+   * publisher association. The new association starts in
+   * <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling
+   * <code>UpdatePublisherAssociationApprovalStatus</code>.</p> <p>The request fails
+   * with <code>ConflictException</code> in these cases:</p> <ul> <li> <p>The
+   * publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its
+   * status.</p> </li> <li> <p>The registry record already has an association. To
+   * change it, call <code>DisassociatePublisher</code> first.</p> </li> <li>
+   * <p>Another registry record already uses the same public identifier. Specify a
+   * different <code>subdomain</code> or different <code>categories</code>.</p> </li>
+   * </ul> <p>To retry safely, repeat the request with the same
+   * <code>clientToken</code>. A retry returns the original association instead of
+   * failing.</p> <p>If the publisher has reached its association quota, the request
+   * fails with <code>ServiceQuotaExceededException</code>. You can remove an unused
+   * association or request a quota increase.</p> <p>If your account doesn't own the
+   * registry record, the request fails with <code>AccessDeniedException</code>. Call
+   * the operation from the account that owns the registry record.</p> <p>If a
+   * service that the request depends on is temporarily unavailable, the request
+   * fails with <code>DependencyException</code>. Retry the request.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/AssociatePublisher">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociatePublisherOutcome AssociatePublisher(const Model::AssociatePublisherRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociatePublisher that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AssociatePublisherRequestT = Model::AssociatePublisherRequest>
+  Model::AssociatePublisherOutcomeCallable AssociatePublisherCallable(const AssociatePublisherRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::AssociatePublisher, request);
+  }
+
+  /**
+   * An Async wrapper for AssociatePublisher that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename AssociatePublisherRequestT = Model::AssociatePublisherRequest>
+  void AssociatePublisherAsync(const AssociatePublisherRequestT& request, const AssociatePublisherResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::AssociatePublisher, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a publisher for a domain that you control. With a publisher, you can
+   * assign public identifiers under your domain to registry records. The publisher
+   * starts in <code>ACTION_REQUIRED</code> and becomes <code>ACTIVE</code> after you
+   * complete the <code>domainChallenge</code> in the response.</p> <p>Your account
+   * can have one publisher for each domain. Creating a second publisher for the same
+   * domain fails with <code>ConflictException</code>, unless the request repeats the
+   * original <code>clientToken</code>, which returns the existing publisher. The
+   * request also fails with <code>ConflictException</code> if another account has
+   * already verified the domain. If your account has reached its publisher quota,
+   * the request fails with <code>ServiceQuotaExceededException</code>. You can
+   * delete an unused publisher or request a quota increase.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreatePublisher">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreatePublisherOutcome CreatePublisher(const Model::CreatePublisherRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreatePublisher that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename CreatePublisherRequestT = Model::CreatePublisherRequest>
+  Model::CreatePublisherOutcomeCallable CreatePublisherCallable(const CreatePublisherRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::CreatePublisher, request);
+  }
+
+  /**
+   * An Async wrapper for CreatePublisher that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename CreatePublisherRequestT = Model::CreatePublisherRequest>
+  void CreatePublisherAsync(const CreatePublisherRequestT& request, const CreatePublisherResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::CreatePublisher, request, handler, context);
+  }
+
+  /**
    * <p>Creates a new registry, a catalog that organizes registry records and defines
    * their discovery authorization and record approval behavior. Creation is
    * asynchronous: the registry begins in the CREATING status and becomes usable once
@@ -96,8 +180,13 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   /**
    * <p>Creates a registry record within a registry. A registry record describes a
    * discoverable resource, such as an MCP server, an agent, an agent skill, or a
-   * custom resource. Creation is asynchronous: the record is returned with the
-   * CREATING status while it is processed.</p><p><h3>See Also:</h3>   <a
+   * custom resource. For an agent skill, you can upload a skill package in
+   * <code>artifact</code>, or synchronize the skill from an Amazon S3 or GitHub
+   * source. Creation is asynchronous: the operation returns the record with the
+   * <code>CREATING</code> status while the registry processes it. If a GitHub user
+   * must first authorize access to the source, the operation returns the record with
+   * the <code>CREATE_PENDING_AUTH</code> status instead.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreateRegistryRecord">AWS
    * API Reference</a></p>
    */
@@ -120,6 +209,39 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   void CreateRegistryRecordAsync(const CreateRegistryRecordRequestT& request, const CreateRegistryRecordResponseReceivedHandler& handler,
                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&AgentRegistryControlClient::CreateRegistryRecord, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a publisher. You can't delete a publisher that has registry record
+   * associations. Call <code>DisassociatePublisher</code> for each associated
+   * registry record first. The request fails with <code>ConflictException</code>
+   * while the publisher has associations or while another delete of the publisher is
+   * in progress. Association removals can take a few seconds to take effect, so a
+   * delete that follows a disassociation can briefly fail with
+   * <code>ConflictException</code>. Retry after a short wait. If the publisher ARN
+   * is in your account and the publisher doesn't exist, the request fails with
+   * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DeletePublisher">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeletePublisherOutcome DeletePublisher(const Model::DeletePublisherRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeletePublisher that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename DeletePublisherRequestT = Model::DeletePublisherRequest>
+  Model::DeletePublisherOutcomeCallable DeletePublisherCallable(const DeletePublisherRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::DeletePublisher, request);
+  }
+
+  /**
+   * An Async wrapper for DeletePublisher that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename DeletePublisherRequestT = Model::DeletePublisherRequest>
+  void DeletePublisherAsync(const DeletePublisherRequestT& request, const DeletePublisherResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::DeletePublisher, request, handler, context);
   }
 
   /**
@@ -176,6 +298,63 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
+   * <p>Removes the publisher association from a registry record and releases the
+   * record's public identifier. Disassociating a registry record that has no
+   * association succeeds. If another account created the association, the request
+   * fails with <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DisassociatePublisher">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociatePublisherOutcome DisassociatePublisher(const Model::DisassociatePublisherRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociatePublisher that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DisassociatePublisherRequestT = Model::DisassociatePublisherRequest>
+  Model::DisassociatePublisherOutcomeCallable DisassociatePublisherCallable(const DisassociatePublisherRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::DisassociatePublisher, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociatePublisher that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DisassociatePublisherRequestT = Model::DisassociatePublisherRequest>
+  void DisassociatePublisherAsync(const DisassociatePublisherRequestT& request, const DisassociatePublisherResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::DisassociatePublisher, request, handler, context);
+  }
+
+  /**
+   * <p>Gets a publisher, including its domain verification status and the Domain
+   * Name System (DNS) challenge for its domain. If the publisher ARN is in your
+   * account and the publisher doesn't exist, the request fails with
+   * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/GetPublisher">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPublisherOutcome GetPublisher(const Model::GetPublisherRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPublisher that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetPublisherRequestT = Model::GetPublisherRequest>
+  Model::GetPublisherOutcomeCallable GetPublisherCallable(const GetPublisherRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::GetPublisher, request);
+  }
+
+  /**
+   * An Async wrapper for GetPublisher that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetPublisherRequestT = Model::GetPublisherRequest>
+  void GetPublisherAsync(const GetPublisherRequestT& request, const GetPublisherResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::GetPublisher, request, handler, context);
+  }
+
+  /**
    * <p>Gets a registry by identifier (ARN or ID)</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/GetRegistry">AWS
    * API Reference</a></p>
@@ -201,7 +380,11 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Retrieves the details of a registry record</p><p><h3>See Also:</h3>   <a
+   * <p>Retrieves the details of a registry record. The response describes the
+   * record's latest revision, including a revision that isn't approved yet. For a
+   * skill record, the operation also returns the skill package in
+   * <code>artifact</code> and the source that the registry last synchronized the
+   * skill from in <code>synchronizedSource</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/GetRegistryRecord">AWS
    * API Reference</a></p>
    */
@@ -224,6 +407,68 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   void GetRegistryRecordAsync(const GetRegistryRecordRequestT& request, const GetRegistryRecordResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&AgentRegistryControlClient::GetRegistryRecord, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the registry record associations that your account created. Specify
+   * <code>publisherArn</code> to list only the associations for that publisher, or
+   * omit it to list associations across all of your publishers. Results are
+   * eventually consistent, so an association that you just created or removed can
+   * take a few seconds to appear in or disappear from the list.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublisherAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPublisherAssociationsOutcome ListPublisherAssociations(
+      const Model::ListPublisherAssociationsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListPublisherAssociations that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPublisherAssociationsRequestT = Model::ListPublisherAssociationsRequest>
+  Model::ListPublisherAssociationsOutcomeCallable ListPublisherAssociationsCallable(
+      const ListPublisherAssociationsRequestT& request = {}) const {
+    return SubmitCallable(&AgentRegistryControlClient::ListPublisherAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for ListPublisherAssociations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListPublisherAssociationsRequestT = Model::ListPublisherAssociationsRequest>
+  void ListPublisherAssociationsAsync(const ListPublisherAssociationsResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                      const ListPublisherAssociationsRequestT& request = {}) const {
+    return SubmitAsync(&AgentRegistryControlClient::ListPublisherAssociations, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the publishers that your account owns, followed by the
+   * <code>ACTIVE</code> publishers that are shared with your account.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublishers">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPublishersOutcome ListPublishers(const Model::ListPublishersRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListPublishers that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListPublishersRequestT = Model::ListPublishersRequest>
+  Model::ListPublishersOutcomeCallable ListPublishersCallable(const ListPublishersRequestT& request = {}) const {
+    return SubmitCallable(&AgentRegistryControlClient::ListPublishers, request);
+  }
+
+  /**
+   * An Async wrapper for ListPublishers that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListPublishersRequestT = Model::ListPublishersRequest>
+  void ListPublishersAsync(const ListPublishersResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                           const ListPublishersRequestT& request = {}) const {
+    return SubmitAsync(&AgentRegistryControlClient::ListPublishers, request, handler, context);
   }
 
   /**
@@ -309,6 +554,38 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
+   * <p>Quarantines the workload that a registry record describes. The service denies
+   * invocations of the workload and stops its active sessions. The operation is
+   * asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine
+   * status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkload">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::QuarantineRegisteredWorkloadOutcome QuarantineRegisteredWorkload(
+      const Model::QuarantineRegisteredWorkloadRequest& request) const;
+
+  /**
+   * A Callable wrapper for QuarantineRegisteredWorkload that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename QuarantineRegisteredWorkloadRequestT = Model::QuarantineRegisteredWorkloadRequest>
+  Model::QuarantineRegisteredWorkloadOutcomeCallable QuarantineRegisteredWorkloadCallable(
+      const QuarantineRegisteredWorkloadRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::QuarantineRegisteredWorkload, request);
+  }
+
+  /**
+   * An Async wrapper for QuarantineRegisteredWorkload that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename QuarantineRegisteredWorkloadRequestT = Model::QuarantineRegisteredWorkloadRequest>
+  void QuarantineRegisteredWorkloadAsync(const QuarantineRegisteredWorkloadRequestT& request,
+                                         const QuarantineRegisteredWorkloadResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::QuarantineRegisteredWorkload, request, handler, context);
+  }
+
+  /**
    * <p>Submits a DRAFT registry record for approval, moving it into the registry's
    * approval workflow. Depending on the registry's approval configuration, the
    * record is either auto-approved or set to PENDING_APPROVAL for a curator to
@@ -370,6 +647,39 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
+   * <p>Lifts the quarantine on the workload that a registry record describes. You
+   * can call this operation from any registry that has auto-detection enabled and
+   * whose auto-detected record comes from the quarantined workload. This operation
+   * is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record
+   * no longer has a quarantine status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkload">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UnquarantineRegisteredWorkloadOutcome UnquarantineRegisteredWorkload(
+      const Model::UnquarantineRegisteredWorkloadRequest& request) const;
+
+  /**
+   * A Callable wrapper for UnquarantineRegisteredWorkload that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UnquarantineRegisteredWorkloadRequestT = Model::UnquarantineRegisteredWorkloadRequest>
+  Model::UnquarantineRegisteredWorkloadOutcomeCallable UnquarantineRegisteredWorkloadCallable(
+      const UnquarantineRegisteredWorkloadRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::UnquarantineRegisteredWorkload, request);
+  }
+
+  /**
+   * An Async wrapper for UnquarantineRegisteredWorkload that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UnquarantineRegisteredWorkloadRequestT = Model::UnquarantineRegisteredWorkloadRequest>
+  void UnquarantineRegisteredWorkloadAsync(const UnquarantineRegisteredWorkloadRequestT& request,
+                                           const UnquarantineRegisteredWorkloadResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::UnquarantineRegisteredWorkload, request, handler, context);
+  }
+
+  /**
    * <p>Removes one or more tags from the specified Amazon Web Services Agent
    * Registry resource. The operation removes only the tags whose keys you supply;
    * other tags on the resource remain unchanged.</p><p><h3>See Also:</h3>   <a
@@ -394,6 +704,45 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   void UntagResourceAsync(const UntagResourceRequestT& request, const UntagResourceResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&AgentRegistryControlClient::UntagResource, request, handler, context);
+  }
+
+  /**
+   * <p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>,
+   * on the publisher association of a registry record. Repeating the decision that
+   * the association already has changes nothing. The same
+   * <code>approvalStatus</code> with a different <code>approvalStatusReason</code>
+   * updates the reason. If you have no access to a publisher association for the
+   * registry record, the request fails with <code>AccessDeniedException</code>. The
+   * request fails with <code>ConflictException</code> if the association isn't in a
+   * status that accepts the decision, such as <code>SUSPENDED</code>, or if it
+   * changed while the request was being applied. Get the association again before
+   * you decide whether to resubmit.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UpdatePublisherAssociationApprovalStatus">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdatePublisherAssociationApprovalStatusOutcome UpdatePublisherAssociationApprovalStatus(
+      const Model::UpdatePublisherAssociationApprovalStatusRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdatePublisherAssociationApprovalStatus that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename UpdatePublisherAssociationApprovalStatusRequestT = Model::UpdatePublisherAssociationApprovalStatusRequest>
+  Model::UpdatePublisherAssociationApprovalStatusOutcomeCallable UpdatePublisherAssociationApprovalStatusCallable(
+      const UpdatePublisherAssociationApprovalStatusRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::UpdatePublisherAssociationApprovalStatus, request);
+  }
+
+  /**
+   * An Async wrapper for UpdatePublisherAssociationApprovalStatus that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename UpdatePublisherAssociationApprovalStatusRequestT = Model::UpdatePublisherAssociationApprovalStatusRequest>
+  void UpdatePublisherAssociationApprovalStatusAsync(
+      const UpdatePublisherAssociationApprovalStatusRequestT& request,
+      const UpdatePublisherAssociationApprovalStatusResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::UpdatePublisherAssociationApprovalStatus, request, handler, context);
   }
 
   /**
@@ -425,10 +774,12 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
   }
 
   /**
-   * <p>Updates a registry record. The update is asynchronous: the record is returned
-   * with the UPDATING status while it is processed. Fields that use update wrappers
-   * follow PATCH semantics: omit the field to leave it unchanged.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Updates a registry record. The update is asynchronous: the operation returns
+   * the record with the <code>UPDATING</code> status while the registry processes
+   * it. If a GitHub user must first authorize access to the record's skill source,
+   * the operation returns the record with the <code>UPDATE_PENDING_AUTH</code>
+   * status instead. Fields that use update wrappers follow PATCH semantics: omit the
+   * field to leave it unchanged.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UpdateRegistryRecord">AWS
    * API Reference</a></p>
    */
@@ -483,6 +834,39 @@ class AWS_AGENTREGISTRYCONTROL_API AgentRegistryControlClient
                                        const UpdateRegistryRecordStatusResponseReceivedHandler& handler,
                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&AgentRegistryControlClient::UpdateRegistryRecordStatus, request, handler, context);
+  }
+
+  /**
+   * <p>Restarts domain verification for a publisher that is <code>FAILED</code> or
+   * <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code>
+   * with a new <code>domainChallenge</code>, which the response includes. Update the
+   * Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The
+   * previous value no longer verifies the domain. The request fails with
+   * <code>ConflictException</code> if the publisher is <code>ACTIVE</code>,
+   * verification is already in progress (<code>ACTION_REQUIRED</code>), or the
+   * publisher is being deleted.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ValidatePublisher">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ValidatePublisherOutcome ValidatePublisher(const Model::ValidatePublisherRequest& request) const;
+
+  /**
+   * A Callable wrapper for ValidatePublisher that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ValidatePublisherRequestT = Model::ValidatePublisherRequest>
+  Model::ValidatePublisherOutcomeCallable ValidatePublisherCallable(const ValidatePublisherRequestT& request) const {
+    return SubmitCallable(&AgentRegistryControlClient::ValidatePublisher, request);
+  }
+
+  /**
+   * An Async wrapper for ValidatePublisher that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ValidatePublisherRequestT = Model::ValidatePublisherRequest>
+  void ValidatePublisherAsync(const ValidatePublisherRequestT& request, const ValidatePublisherResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AgentRegistryControlClient::ValidatePublisher, request, handler, context);
   }
 
   virtual std::shared_ptr<AgentRegistryControlEndpointProviderBase>& accessEndpointProvider();

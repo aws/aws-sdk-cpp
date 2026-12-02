@@ -23,6 +23,11 @@ EvaluationFormTargetConfiguration& EvaluationFormTargetConfiguration::operator=(
         ContactInteractionTypeMapper::GetContactInteractionTypeForName(jsonValue.GetString("ContactInteractionType"));
     m_contactInteractionTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AutomatedParticipantRole")) {
+    m_automatedParticipantRole = EvaluationFormAutomatedParticipantRoleMapper::GetEvaluationFormAutomatedParticipantRoleForName(
+        jsonValue.GetString("AutomatedParticipantRole"));
+    m_automatedParticipantRoleHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -31,6 +36,12 @@ JsonValue EvaluationFormTargetConfiguration::Jsonize() const {
 
   if (m_contactInteractionTypeHasBeenSet) {
     payload.WithString("ContactInteractionType", ContactInteractionTypeMapper::GetNameForContactInteractionType(m_contactInteractionType));
+  }
+
+  if (m_automatedParticipantRoleHasBeenSet) {
+    payload.WithString(
+        "AutomatedParticipantRole",
+        EvaluationFormAutomatedParticipantRoleMapper::GetNameForEvaluationFormAutomatedParticipantRole(m_automatedParticipantRole));
   }
 
   return payload;

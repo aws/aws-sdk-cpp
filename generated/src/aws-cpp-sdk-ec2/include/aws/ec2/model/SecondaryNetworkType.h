@@ -10,7 +10,7 @@
 namespace Aws {
 namespace EC2 {
 namespace Model {
-enum class SecondaryNetworkType { NOT_SET, rdma };
+enum class SecondaryNetworkType { NOT_SET, rdma, virtual_edge };
 
 namespace SecondaryNetworkTypeMapper {
 AWS_EC2_API SecondaryNetworkType GetSecondaryNetworkTypeForName(const Aws::String& name);

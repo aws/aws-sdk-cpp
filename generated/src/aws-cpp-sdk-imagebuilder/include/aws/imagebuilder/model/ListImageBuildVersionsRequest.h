@@ -36,7 +36,9 @@ class ListImageBuildVersionsRequest : public ImagebuilderRequest {
    * want to retrieve. The ARN must specify an exact version
    * (<code>&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;</code>) - wildcards aren't
    * allowed. This parameter is optional. If you don't specify it, Image Builder
-   * returns build versions for all of the images in your account.</p>
+   * returns build versions for all of the images in your account.</p> <p>If the ARN
+   * that you specify doesn't exist, Image Builder returns an empty list rather than
+   * a <code>ResourceNotFoundException</code> error.</p>
    */
   inline const Aws::String& GetImageVersionArn() const { return m_imageVersionArn; }
   inline bool ImageVersionArnHasBeenSet() const { return m_imageVersionArnHasBeenSet; }
@@ -81,7 +83,10 @@ class ListImageBuildVersionsRequest : public ImagebuilderRequest {
 
   ///@{
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't
+   * specify a value, Image Builder returns up to 25 items. The largest page size
+   * that you can request is 100 items. A page can contain fewer items than the
+   * maximum, with a <code>nextToken</code> to continue paging.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }

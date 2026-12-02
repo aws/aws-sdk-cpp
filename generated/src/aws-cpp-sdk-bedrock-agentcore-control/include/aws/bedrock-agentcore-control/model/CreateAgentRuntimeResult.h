@@ -67,6 +67,24 @@ class CreateAgentRuntimeResult {
 
   ///@{
   /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that the
+   * AgentCore Runtime uses.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  CreateAgentRuntimeResult& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The unique identifier of the AgentCore Runtime.</p>
    */
   inline const Aws::String& GetAgentRuntimeId() const { return m_agentRuntimeId; }
@@ -152,6 +170,8 @@ class CreateAgentRuntimeResult {
 
   WorkloadIdentityDetails m_workloadIdentityDetails;
 
+  Aws::String m_workloadIdentityTemplateArn;
+
   Aws::String m_agentRuntimeId;
 
   Aws::String m_agentRuntimeVersion;
@@ -164,6 +184,7 @@ class CreateAgentRuntimeResult {
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_agentRuntimeArnHasBeenSet = false;
   bool m_workloadIdentityDetailsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
   bool m_agentRuntimeIdHasBeenSet = false;
   bool m_agentRuntimeVersionHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;

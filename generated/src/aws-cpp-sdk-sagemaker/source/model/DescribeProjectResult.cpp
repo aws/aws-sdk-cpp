@@ -74,6 +74,14 @@ DescribeProjectResult& DescribeProjectResult::operator=(const Aws::AmazonWebServ
     m_lastModifiedBy = jsonValue.GetObject("LastModifiedBy");
     m_lastModifiedByHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ProjectType")) {
+    m_projectType = ProjectTypeMapper::GetProjectTypeForName(jsonValue.GetString("ProjectType"));
+    m_projectTypeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ProjectConfigDetails")) {
+    m_projectConfigDetails = jsonValue.GetObject("ProjectConfigDetails");
+    m_projectConfigDetailsHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

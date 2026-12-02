@@ -30,8 +30,6 @@ class CreateCapacityReservationRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
   ///@{
   /**
    * <p>The number of requested data processing units.</p>

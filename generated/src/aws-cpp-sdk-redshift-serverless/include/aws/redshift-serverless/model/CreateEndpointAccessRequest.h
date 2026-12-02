@@ -53,25 +53,6 @@ class CreateEndpointAccessRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The owner Amazon Web Services account for the Amazon Redshift Serverless
-   * workgroup.</p>
-   */
-  inline const Aws::String& GetOwnerAccount() const { return m_ownerAccount; }
-  inline bool OwnerAccountHasBeenSet() const { return m_ownerAccountHasBeenSet; }
-  template <typename OwnerAccountT = Aws::String>
-  void SetOwnerAccount(OwnerAccountT&& value) {
-    m_ownerAccountHasBeenSet = true;
-    m_ownerAccount = std::forward<OwnerAccountT>(value);
-  }
-  template <typename OwnerAccountT = Aws::String>
-  CreateEndpointAccessRequest& WithOwnerAccount(OwnerAccountT&& value) {
-    SetOwnerAccount(std::forward<OwnerAccountT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The unique identifers of subnets from which Amazon Redshift Serverless
    * chooses one to deploy a VPC endpoint.</p>
    */
@@ -91,6 +72,24 @@ class CreateEndpointAccessRequest : public RedshiftServerlessRequest {
   CreateEndpointAccessRequest& AddSubnetIds(SubnetIdsT&& value) {
     m_subnetIdsHasBeenSet = true;
     m_subnetIds.emplace_back(std::forward<SubnetIdsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The name of the workgroup to associate with the VPC endpoint.</p>
+   */
+  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
+  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
+  template <typename WorkgroupNameT = Aws::String>
+  void SetWorkgroupName(WorkgroupNameT&& value) {
+    m_workgroupNameHasBeenSet = true;
+    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  }
+  template <typename WorkgroupNameT = Aws::String>
+  CreateEndpointAccessRequest& WithWorkgroupName(WorkgroupNameT&& value) {
+    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
     return *this;
   }
   ///@}
@@ -123,36 +122,37 @@ class CreateEndpointAccessRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The name of the workgroup to associate with the VPC endpoint.</p>
+   * <p>The owner Amazon Web Services account for the Amazon Redshift Serverless
+   * workgroup.</p>
    */
-  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
-  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
-  template <typename WorkgroupNameT = Aws::String>
-  void SetWorkgroupName(WorkgroupNameT&& value) {
-    m_workgroupNameHasBeenSet = true;
-    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  inline const Aws::String& GetOwnerAccount() const { return m_ownerAccount; }
+  inline bool OwnerAccountHasBeenSet() const { return m_ownerAccountHasBeenSet; }
+  template <typename OwnerAccountT = Aws::String>
+  void SetOwnerAccount(OwnerAccountT&& value) {
+    m_ownerAccountHasBeenSet = true;
+    m_ownerAccount = std::forward<OwnerAccountT>(value);
   }
-  template <typename WorkgroupNameT = Aws::String>
-  CreateEndpointAccessRequest& WithWorkgroupName(WorkgroupNameT&& value) {
-    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+  template <typename OwnerAccountT = Aws::String>
+  CreateEndpointAccessRequest& WithOwnerAccount(OwnerAccountT&& value) {
+    SetOwnerAccount(std::forward<OwnerAccountT>(value));
     return *this;
   }
   ///@}
  private:
   Aws::String m_endpointName;
 
-  Aws::String m_ownerAccount;
-
   Aws::Vector<Aws::String> m_subnetIds;
+
+  Aws::String m_workgroupName;
 
   Aws::Vector<Aws::String> m_vpcSecurityGroupIds;
 
-  Aws::String m_workgroupName;
+  Aws::String m_ownerAccount;
   bool m_endpointNameHasBeenSet = false;
-  bool m_ownerAccountHasBeenSet = false;
   bool m_subnetIdsHasBeenSet = false;
-  bool m_vpcSecurityGroupIdsHasBeenSet = false;
   bool m_workgroupNameHasBeenSet = false;
+  bool m_vpcSecurityGroupIdsHasBeenSet = false;
+  bool m_ownerAccountHasBeenSet = false;
 };
 
 }  // namespace Model

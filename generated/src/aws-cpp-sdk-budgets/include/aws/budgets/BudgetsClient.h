@@ -513,6 +513,74 @@ class AWS_BUDGETS_API BudgetsClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Describes the spend of a budget for the budget's current period. Use this
+   * operation with a budget that uses the <code>PublicOnDemandCost</code> or
+   * <code>EstimatedContractedCost</code> metric.</p> <p>By default, the response has
+   * one row for each budget limit. If the budget has
+   * <code>BudgetLimitDimensions</code>, set <code>GroupBy</code> to the budget's
+   * <code>SpendAttributions</code> key to get one row for each principal instead.
+   * Use <code>FilterExpression</code> to return only some principals. Rows are
+   * sorted by spend, from highest to lowest.</p> <p>Results are paginated. Use the
+   * <code>NextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/budgets-2016-10-20/DescribeBudgetSpend">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeBudgetSpendOutcome DescribeBudgetSpend(const Model::DescribeBudgetSpendRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeBudgetSpend that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeBudgetSpendRequestT = Model::DescribeBudgetSpendRequest>
+  Model::DescribeBudgetSpendOutcomeCallable DescribeBudgetSpendCallable(const DescribeBudgetSpendRequestT& request) const {
+    return SubmitCallable(&BudgetsClient::DescribeBudgetSpend, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeBudgetSpend that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DescribeBudgetSpendRequestT = Model::DescribeBudgetSpendRequest>
+  void DescribeBudgetSpendAsync(const DescribeBudgetSpendRequestT& request, const DescribeBudgetSpendResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BudgetsClient::DescribeBudgetSpend, request, handler, context);
+  }
+
+  /**
+   * <p>Describes one principal's spend in each user-based budget in the account, for
+   * each budget's current period. A user-based budget uses the
+   * <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code>
+   * metric.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter
+   * to retrieve additional results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/budgets-2016-10-20/DescribeBudgetSpendForPrincipal">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeBudgetSpendForPrincipalOutcome DescribeBudgetSpendForPrincipal(
+      const Model::DescribeBudgetSpendForPrincipalRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeBudgetSpendForPrincipal that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeBudgetSpendForPrincipalRequestT = Model::DescribeBudgetSpendForPrincipalRequest>
+  Model::DescribeBudgetSpendForPrincipalOutcomeCallable DescribeBudgetSpendForPrincipalCallable(
+      const DescribeBudgetSpendForPrincipalRequestT& request) const {
+    return SubmitCallable(&BudgetsClient::DescribeBudgetSpendForPrincipal, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeBudgetSpendForPrincipal that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DescribeBudgetSpendForPrincipalRequestT = Model::DescribeBudgetSpendForPrincipalRequest>
+  void DescribeBudgetSpendForPrincipalAsync(const DescribeBudgetSpendForPrincipalRequestT& request,
+                                            const DescribeBudgetSpendForPrincipalResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BudgetsClient::DescribeBudgetSpendForPrincipal, request, handler, context);
+  }
+
+  /**
    * <p>Lists the budgets that are associated with an account.</p>  <p>The
    * Request Syntax section shows the <code>BudgetLimit</code> syntax. For
    * <code>PlannedBudgetLimits</code>, see the <a

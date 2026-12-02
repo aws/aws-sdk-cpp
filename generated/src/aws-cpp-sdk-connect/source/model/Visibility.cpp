@@ -17,6 +17,7 @@ namespace VisibilityMapper {
 
 static const int ALL_HASH = HashingUtils::HashString("ALL");
 static const int ASSIGNED_HASH = HashingUtils::HashString("ASSIGNED");
+static const int PUBLIC__HASH = HashingUtils::HashString("PUBLIC");
 static const int NONE_HASH = HashingUtils::HashString("NONE");
 
 Visibility GetVisibilityForName(const Aws::String& name) {
@@ -25,6 +26,8 @@ Visibility GetVisibilityForName(const Aws::String& name) {
     return Visibility::ALL;
   } else if (hashCode == ASSIGNED_HASH) {
     return Visibility::ASSIGNED;
+  } else if (hashCode == PUBLIC__HASH) {
+    return Visibility::PUBLIC_;
   } else if (hashCode == NONE_HASH) {
     return Visibility::NONE;
   }
@@ -45,6 +48,8 @@ Aws::String GetNameForVisibility(Visibility enumValue) {
       return "ALL";
     case Visibility::ASSIGNED:
       return "ASSIGNED";
+    case Visibility::PUBLIC_:
+      return "PUBLIC";
     case Visibility::NONE:
       return "NONE";
     default:

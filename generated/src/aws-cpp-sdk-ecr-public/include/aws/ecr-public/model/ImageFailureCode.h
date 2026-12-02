@@ -18,7 +18,8 @@ enum class ImageFailureCode {
   ImageNotFound,
   MissingDigestAndTag,
   ImageReferencedByManifestList,
-  KmsError
+  KmsError,
+  ImageNotEligibleForDeletion
 };
 
 namespace ImageFailureCodeMapper {

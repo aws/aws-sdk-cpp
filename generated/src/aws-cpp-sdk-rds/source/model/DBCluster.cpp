@@ -570,6 +570,28 @@ DBCluster& DBCluster::operator=(const XmlNode& xmlNode) {
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(internetAccessGatewayEnabledNode.GetText()).c_str()).c_str());
       m_internetAccessGatewayEnabledHasBeenSet = true;
     }
+    XmlNode dBClusterGroupIdentifierNode = resultNode.FirstChild("DBClusterGroupIdentifier");
+    if (!dBClusterGroupIdentifierNode.IsNull()) {
+      m_dBClusterGroupIdentifier = Aws::Utils::Xml::DecodeEscapedXmlText(dBClusterGroupIdentifierNode.GetText());
+      m_dBClusterGroupIdentifierHasBeenSet = true;
+    }
+    XmlNode dBClusterGroupUpgradeWaveNode = resultNode.FirstChild("DBClusterGroupUpgradeWave");
+    if (!dBClusterGroupUpgradeWaveNode.IsNull()) {
+      m_dBClusterGroupUpgradeWave = StringUtils::ConvertToInt32(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(dBClusterGroupUpgradeWaveNode.GetText()).c_str()).c_str());
+      m_dBClusterGroupUpgradeWaveHasBeenSet = true;
+    }
+    XmlNode customDataGroupPresentNode = resultNode.FirstChild("CustomDataGroupPresent");
+    if (!customDataGroupPresentNode.IsNull()) {
+      m_customDataGroupPresent = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(customDataGroupPresentNode.GetText()).c_str()).c_str());
+      m_customDataGroupPresentHasBeenSet = true;
+    }
+    XmlNode dataGroupDomainIdentifierNode = resultNode.FirstChild("DataGroupDomainIdentifier");
+    if (!dataGroupDomainIdentifierNode.IsNull()) {
+      m_dataGroupDomainIdentifier = Aws::Utils::Xml::DecodeEscapedXmlText(dataGroupDomainIdentifierNode.GetText());
+      m_dataGroupDomainIdentifierHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -1029,6 +1051,24 @@ void DBCluster::OutputToStream(Aws::OStream& oStream, const char* location, unsi
     oStream << location << index << locationValue << ".InternetAccessGatewayEnabled=" << std::boolalpha << m_internetAccessGatewayEnabled
             << "&";
   }
+
+  if (m_dBClusterGroupIdentifierHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".DBClusterGroupIdentifier=" << StringUtils::URLEncode(m_dBClusterGroupIdentifier.c_str()) << "&";
+  }
+
+  if (m_dBClusterGroupUpgradeWaveHasBeenSet) {
+    oStream << location << index << locationValue << ".DBClusterGroupUpgradeWave=" << m_dBClusterGroupUpgradeWave << "&";
+  }
+
+  if (m_customDataGroupPresentHasBeenSet) {
+    oStream << location << index << locationValue << ".CustomDataGroupPresent=" << std::boolalpha << m_customDataGroupPresent << "&";
+  }
+
+  if (m_dataGroupDomainIdentifierHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".DataGroupDomainIdentifier=" << StringUtils::URLEncode(m_dataGroupDomainIdentifier.c_str()) << "&";
+  }
 }
 
 void DBCluster::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -1377,6 +1417,18 @@ void DBCluster::OutputToStream(Aws::OStream& oStream, const char* location) cons
   }
   if (m_internetAccessGatewayEnabledHasBeenSet) {
     oStream << location << ".InternetAccessGatewayEnabled=" << std::boolalpha << m_internetAccessGatewayEnabled << "&";
+  }
+  if (m_dBClusterGroupIdentifierHasBeenSet) {
+    oStream << location << ".DBClusterGroupIdentifier=" << StringUtils::URLEncode(m_dBClusterGroupIdentifier.c_str()) << "&";
+  }
+  if (m_dBClusterGroupUpgradeWaveHasBeenSet) {
+    oStream << location << ".DBClusterGroupUpgradeWave=" << m_dBClusterGroupUpgradeWave << "&";
+  }
+  if (m_customDataGroupPresentHasBeenSet) {
+    oStream << location << ".CustomDataGroupPresent=" << std::boolalpha << m_customDataGroupPresent << "&";
+  }
+  if (m_dataGroupDomainIdentifierHasBeenSet) {
+    oStream << location << ".DataGroupDomainIdentifier=" << StringUtils::URLEncode(m_dataGroupDomainIdentifier.c_str()) << "&";
   }
 }
 

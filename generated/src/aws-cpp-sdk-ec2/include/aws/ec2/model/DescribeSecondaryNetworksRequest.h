@@ -56,16 +56,21 @@ class DescribeSecondaryNetworksRequest : public EC2Request {
   ///@{
   /**
    * <p>The filters. The following are the possible values:</p> <ul> <li> <p>
-   * <code>ipv4-cidr-block-association.association-id</code> - The association ID for
+   * <code>availability-zone</code> – The Availability Zone of the secondary
+   * network.</p> </li> <li> <p> <code>availability-zone-id</code> – The ID of the
+   * Availability Zone of the secondary network.</p> </li> <li> <p>
+   * <code>default-native-vlan</code> – The default native VLAN ID of the secondary
+   * network.</p> </li> <li> <p>
+   * <code>ipv4-cidr-block-association.association-id</code> – The association ID for
    * an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p>
-   * <code>ipv4-cidr-block-association.cidr-block</code> - An IPv4 CIDR block
+   * <code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block
    * associated with the secondary network.</p> </li> <li> <p>
-   * <code>ipv4-cidr-block-association.state</code> - The state of an IPv4 CIDR block
+   * <code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block
    * associated with the secondary network.</p> </li> <li> <p> <code>owner-id</code>
-   * - The ID of the Amazon Web Services account that owns the secondary network.</p>
-   * </li> <li> <p> <code>secondary-network-id</code> - The ID of the secondary
-   * network.</p> </li> <li> <p> <code>secondary-network-arn</code> - The ARN of the
-   * secondary network.</p> </li> <li> <p> <code>state</code> - The state of the
+   * – The ID of the Amazon Web Services account that owns the secondary network.</p>
+   * </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary
+   * network.</p> </li> <li> <p> <code>secondary-network-arn</code> – The ARN of the
+   * secondary network.</p> </li> <li> <p> <code>state</code> – The state of the
    * secondary network (<code>create-in-progress</code> |
    * <code>create-complete</code> | <code>create-failed</code> |
    * <code>delete-in-progress</code> | <code>delete-complete</code> |
@@ -75,10 +80,12 @@ class DescribeSecondaryNetworksRequest : public EC2Request {
    * resources that have a tag with the key <code>Owner</code> and the value
    * <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and
    * <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code>
-   * - The key of a tag assigned to the resource. Use this filter to find all
+   * – The key of a tag assigned to the resource. Use this filter to find all
    * resources assigned a tag with a specific key, regardless of the tag value.</p>
-   * </li> <li> <p> <code>type</code> - The type of the secondary network
-   * (<code>rdma</code>).</p> </li> </ul>
+   * </li> <li> <p> <code>type</code> – The type of the secondary network
+   * (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p>
+   * <code>vlan-mode</code> – The VLAN mode of the secondary network
+   * (<code>access</code>).</p> </li> </ul>
    */
   inline const Aws::Vector<Filter>& GetFilters() const { return m_filters; }
   inline bool FiltersHasBeenSet() const { return m_filtersHasBeenSet; }

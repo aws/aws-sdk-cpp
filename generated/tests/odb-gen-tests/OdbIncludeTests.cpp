@@ -27,6 +27,8 @@
 #include <aws/odb/model/AdminPasswordSourceSummary.h>
 #include <aws/odb/model/AssociateIamRoleToResourceRequest.h>
 #include <aws/odb/model/AssociateIamRoleToResourceResult.h>
+#include <aws/odb/model/AssociateVirtualMachinesToCloudVmClusterRequest.h>
+#include <aws/odb/model/AssociateVirtualMachinesToCloudVmClusterResult.h>
 #include <aws/odb/model/AssociateVirtualMachinesToExadbVmClusterRequest.h>
 #include <aws/odb/model/AssociateVirtualMachinesToExadbVmClusterResult.h>
 #include <aws/odb/model/AutonomousDatabase.h>
@@ -39,6 +41,7 @@
 #include <aws/odb/model/AutonomousDatabaseConnectionStrings.h>
 #include <aws/odb/model/AutonomousDatabaseConnectionUrls.h>
 #include <aws/odb/model/AutonomousDatabasePeerSummary.h>
+#include <aws/odb/model/AutonomousDatabaseRefreshableCloneSummary.h>
 #include <aws/odb/model/AutonomousDatabaseResourceStatus.h>
 #include <aws/odb/model/AutonomousDatabaseSummary.h>
 #include <aws/odb/model/AutonomousDatabaseVersionSummary.h>
@@ -130,6 +133,8 @@
 #include <aws/odb/model/DeleteOdbPeeringConnectionResult.h>
 #include <aws/odb/model/DisassociateIamRoleFromResourceRequest.h>
 #include <aws/odb/model/DisassociateIamRoleFromResourceResult.h>
+#include <aws/odb/model/DisassociateVirtualMachinesFromCloudVmClusterRequest.h>
+#include <aws/odb/model/DisassociateVirtualMachinesFromCloudVmClusterResult.h>
 #include <aws/odb/model/DisassociateVirtualMachinesFromExadbVmClusterRequest.h>
 #include <aws/odb/model/DisassociateVirtualMachinesFromExadbVmClusterResult.h>
 #include <aws/odb/model/DisasterRecoveryConfiguration.h>
@@ -206,6 +211,9 @@
 #include <aws/odb/model/ListAutonomousDatabasePeersPaginationTraits.h>
 #include <aws/odb/model/ListAutonomousDatabasePeersRequest.h>
 #include <aws/odb/model/ListAutonomousDatabasePeersResult.h>
+#include <aws/odb/model/ListAutonomousDatabaseRefreshableClonesPaginationTraits.h>
+#include <aws/odb/model/ListAutonomousDatabaseRefreshableClonesRequest.h>
+#include <aws/odb/model/ListAutonomousDatabaseRefreshableClonesResult.h>
 #include <aws/odb/model/ListAutonomousDatabaseVersionsPaginationTraits.h>
 #include <aws/odb/model/ListAutonomousDatabaseVersionsRequest.h>
 #include <aws/odb/model/ListAutonomousDatabaseVersionsResult.h>
@@ -310,6 +318,8 @@
 #include <aws/odb/model/SourceConfiguration.h>
 #include <aws/odb/model/SourceType.h>
 #include <aws/odb/model/StandbyAllowlistedIpsSource.h>
+#include <aws/odb/model/StartAutonomousDatabaseRefreshRequest.h>
+#include <aws/odb/model/StartAutonomousDatabaseRefreshResult.h>
 #include <aws/odb/model/StartAutonomousDatabaseRequest.h>
 #include <aws/odb/model/StartAutonomousDatabaseResult.h>
 #include <aws/odb/model/StartDbNodeRequest.h>
@@ -336,8 +346,14 @@
 #include <aws/odb/model/UpdateAutonomousDatabaseBackupResult.h>
 #include <aws/odb/model/UpdateAutonomousDatabaseRequest.h>
 #include <aws/odb/model/UpdateAutonomousDatabaseResult.h>
+#include <aws/odb/model/UpdateCloudAutonomousVmClusterRequest.h>
+#include <aws/odb/model/UpdateCloudAutonomousVmClusterResult.h>
 #include <aws/odb/model/UpdateCloudExadataInfrastructureRequest.h>
 #include <aws/odb/model/UpdateCloudExadataInfrastructureResult.h>
+#include <aws/odb/model/UpdateCloudExadataInfrastructureStorageCapacityRequest.h>
+#include <aws/odb/model/UpdateCloudExadataInfrastructureStorageCapacityResult.h>
+#include <aws/odb/model/UpdateCloudVmClusterRequest.h>
+#include <aws/odb/model/UpdateCloudVmClusterResult.h>
 #include <aws/odb/model/UpdateExadbVmClusterRequest.h>
 #include <aws/odb/model/UpdateExadbVmClusterResult.h>
 #include <aws/odb/model/UpdateExascaleCloudExadataInfrastructureRequest.h>

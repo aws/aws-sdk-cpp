@@ -66,6 +66,8 @@ static const int UtilizationMetricsDatabaseConnectionsSum_HASH = HashingUtils::H
 static const int Finding_HASH = HashingUtils::HashString("Finding");
 static const int FindingDescription_HASH = HashingUtils::HashString("FindingDescription");
 static const int Tags_HASH = HashingUtils::HashString("Tags");
+static const int UtilizationMetricsVolumeConsumedBytesMaximum_HASH =
+    HashingUtils::HashString("UtilizationMetricsVolumeConsumedBytesMaximum");
 
 ExportableIdleField GetExportableIdleFieldForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -147,6 +149,8 @@ ExportableIdleField GetExportableIdleFieldForName(const Aws::String& name) {
     return ExportableIdleField::FindingDescription;
   } else if (hashCode == Tags_HASH) {
     return ExportableIdleField::Tags;
+  } else if (hashCode == UtilizationMetricsVolumeConsumedBytesMaximum_HASH) {
+    return ExportableIdleField::UtilizationMetricsVolumeConsumedBytesMaximum;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -239,6 +243,8 @@ Aws::String GetNameForExportableIdleField(ExportableIdleField enumValue) {
       return "FindingDescription";
     case ExportableIdleField::Tags:
       return "Tags";
+    case ExportableIdleField::UtilizationMetricsVolumeConsumedBytesMaximum:
+      return "UtilizationMetricsVolumeConsumedBytesMaximum";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

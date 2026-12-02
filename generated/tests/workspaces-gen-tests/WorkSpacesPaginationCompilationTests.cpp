@@ -9,11 +9,18 @@
 #include <aws/workspaces/WorkSpacesClientPagination.h>
 #include <aws/workspaces/WorkSpacesPaginationBase.h>
 #include <aws/workspaces/model/DescribeWorkspacesPaginationTraits.h>
-#include <aws/workspaces/model/ListAccountLinksPaginationTraits.h>
+#include <aws/workspaces/model/ListAgenticConnectorsPaginationTraits.h>
+#include <aws/workspaces/model/ListSupportedModelsPaginationTraits.h>
+#include <aws/workspaces/model/ListWorkspaceEnforcedPoliciesPaginationTraits.h>
 #include <aws/workspaces/model/DescribeApplicationAssociationsPaginationTraits.h>
+#include <aws/workspaces/model/ListAccountModelsPaginationTraits.h>
+#include <aws/workspaces/model/DescribeApplicationsPaginationTraits.h>
+#include <aws/workspaces/model/ListAgentEnforcedPoliciesPaginationTraits.h>
+#include <aws/workspaces/model/ListAccountLinksPaginationTraits.h>
+#include <aws/workspaces/model/ListAgenticPersonaConfigurationsPaginationTraits.h>
 #include <aws/workspaces/model/DescribeWorkspaceDirectoriesPaginationTraits.h>
 #include <aws/workspaces/model/DescribeWorkspaceBundlesPaginationTraits.h>
-#include <aws/workspaces/model/DescribeApplicationsPaginationTraits.h>
+#include <aws/workspaces/model/ListAgenticContextsPaginationTraits.h>
 
 #include <aws/testing/AwsCppSdkGTestSuite.h>
 

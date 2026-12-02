@@ -73,7 +73,8 @@ class Coverage {
 
   ///@{
   /**
-   * <p>The amount of cost that the reservation covered.</p>
+   * <p>The cost of the On-Demand Instance usage that reservations didn't cover, at
+   * public On-Demand rates.</p>
    */
   inline const CoverageCost& GetCoverageCost() const { return m_coverageCost; }
   inline bool CoverageCostHasBeenSet() const { return m_coverageCostHasBeenSet; }

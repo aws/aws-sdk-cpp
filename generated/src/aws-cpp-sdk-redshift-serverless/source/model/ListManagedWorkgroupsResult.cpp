@@ -22,16 +22,16 @@ ListManagedWorkgroupsResult::ListManagedWorkgroupsResult(const Aws::AmazonWebSer
 ListManagedWorkgroupsResult& ListManagedWorkgroupsResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
+  if (jsonValue.ValueExists("nextToken")) {
+    m_nextToken = jsonValue.GetString("nextToken");
+    m_nextTokenHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("managedWorkgroups")) {
     Aws::Utils::Array<JsonView> managedWorkgroupsJsonList = jsonValue.GetArray("managedWorkgroups");
     for (unsigned managedWorkgroupsIndex = 0; managedWorkgroupsIndex < managedWorkgroupsJsonList.GetLength(); ++managedWorkgroupsIndex) {
       m_managedWorkgroups.push_back(managedWorkgroupsJsonList[managedWorkgroupsIndex].AsObject());
     }
     m_managedWorkgroupsHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("nextToken")) {
-    m_nextToken = jsonValue.GetString("nextToken");
-    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

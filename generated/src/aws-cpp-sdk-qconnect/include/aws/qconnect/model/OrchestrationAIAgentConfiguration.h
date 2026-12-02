@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/qconnect/QConnect_EXPORTS.h>
+#include <aws/qconnect/model/ContextConfiguration.h>
 #include <aws/qconnect/model/MultiAgentConfiguration.h>
 #include <aws/qconnect/model/ToolConfiguration.h>
 
@@ -92,6 +93,24 @@ class OrchestrationAIAgentConfiguration {
   OrchestrationAIAgentConfiguration& AddToolConfigurations(ToolConfigurationsT&& value) {
     m_toolConfigurationsHasBeenSet = true;
     m_toolConfigurations.emplace_back(std::forward<ToolConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The context sources that are hydrated before the reasoning loop runs.</p>
+   */
+  inline const ContextConfiguration& GetContextConfiguration() const { return m_contextConfiguration; }
+  inline bool ContextConfigurationHasBeenSet() const { return m_contextConfigurationHasBeenSet; }
+  template <typename ContextConfigurationT = ContextConfiguration>
+  void SetContextConfiguration(ContextConfigurationT&& value) {
+    m_contextConfigurationHasBeenSet = true;
+    m_contextConfiguration = std::forward<ContextConfigurationT>(value);
+  }
+  template <typename ContextConfigurationT = ContextConfiguration>
+  OrchestrationAIAgentConfiguration& WithContextConfiguration(ContextConfigurationT&& value) {
+    SetContextConfiguration(std::forward<ContextConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -217,6 +236,8 @@ class OrchestrationAIAgentConfiguration {
 
   Aws::Vector<ToolConfiguration> m_toolConfigurations;
 
+  ContextConfiguration m_contextConfiguration;
+
   Aws::Vector<MultiAgentConfiguration> m_multiAgentConfigurations;
 
   Aws::String m_connectInstanceArn;
@@ -229,6 +250,7 @@ class OrchestrationAIAgentConfiguration {
   bool m_orchestrationAIPromptIdHasBeenSet = false;
   bool m_orchestrationAIGuardrailIdHasBeenSet = false;
   bool m_toolConfigurationsHasBeenSet = false;
+  bool m_contextConfigurationHasBeenSet = false;
   bool m_multiAgentConfigurationsHasBeenSet = false;
   bool m_connectInstanceArnHasBeenSet = false;
   bool m_localeHasBeenSet = false;

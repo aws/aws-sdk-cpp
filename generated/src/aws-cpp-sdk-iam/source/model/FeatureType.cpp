@@ -17,6 +17,7 @@ namespace FeatureTypeMapper {
 
 static const int RootCredentialsManagement_HASH = HashingUtils::HashString("RootCredentialsManagement");
 static const int RootSessions_HASH = HashingUtils::HashString("RootSessions");
+static const int OrganizationIamResources_HASH = HashingUtils::HashString("OrganizationIamResources");
 
 FeatureType GetFeatureTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ FeatureType GetFeatureTypeForName(const Aws::String& name) {
     return FeatureType::RootCredentialsManagement;
   } else if (hashCode == RootSessions_HASH) {
     return FeatureType::RootSessions;
+  } else if (hashCode == OrganizationIamResources_HASH) {
+    return FeatureType::OrganizationIamResources;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForFeatureType(FeatureType enumValue) {
       return "RootCredentialsManagement";
     case FeatureType::RootSessions:
       return "RootSessions";
+    case FeatureType::OrganizationIamResources:
+      return "OrganizationIamResources";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

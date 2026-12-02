@@ -34,6 +34,10 @@ ExecutionRecord& ExecutionRecord::operator=(JsonView jsonValue) {
     m_record = jsonValue.GetString("Record");
     m_recordHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("RecordType")) {
+    m_recordType = RecordTypeMapper::GetRecordTypeForName(jsonValue.GetString("RecordType"));
+    m_recordTypeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +58,10 @@ JsonValue ExecutionRecord::Jsonize() const {
 
   if (m_recordHasBeenSet) {
     payload.WithString("Record", m_record);
+  }
+
+  if (m_recordTypeHasBeenSet) {
+    payload.WithString("RecordType", RecordTypeMapper::GetNameForRecordType(m_recordType));
   }
 
   return payload;

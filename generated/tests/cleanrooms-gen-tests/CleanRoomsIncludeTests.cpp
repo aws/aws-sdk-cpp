@@ -419,6 +419,7 @@
 #include <aws/cleanrooms/model/PopulateIntermediateTableRequest.h>
 #include <aws/cleanrooms/model/PopulateIntermediateTableResult.h>
 #include <aws/cleanrooms/model/PopulationAnalysisConfiguration.h>
+#include <aws/cleanrooms/model/PopulationAnalysisJobParameters.h>
 #include <aws/cleanrooms/model/PopulationAnalysisSqlParameters.h>
 #include <aws/cleanrooms/model/PreviewPrivacyImpactParametersInput.h>
 #include <aws/cleanrooms/model/PreviewPrivacyImpactRequest.h>
@@ -485,6 +486,7 @@
 #include <aws/cleanrooms/model/ResourceStatus.h>
 #include <aws/cleanrooms/model/ResourceType.h>
 #include <aws/cleanrooms/model/ResultFormat.h>
+#include <aws/cleanrooms/model/RetryInfo.h>
 #include <aws/cleanrooms/model/S3Location.h>
 #include <aws/cleanrooms/model/ScalarFunctions.h>
 #include <aws/cleanrooms/model/Schema.h>

@@ -22,13 +22,13 @@ RestoreFromRecoveryPointResult::RestoreFromRecoveryPointResult(const Aws::Amazon
 RestoreFromRecoveryPointResult& RestoreFromRecoveryPointResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("namespace")) {
-    m_namespace = jsonValue.GetObject("namespace");
-    m_namespaceHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("recoveryPointId")) {
     m_recoveryPointId = jsonValue.GetString("recoveryPointId");
     m_recoveryPointIdHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("namespace")) {
+    m_namespace = jsonValue.GetObject("namespace");
+    m_namespaceHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

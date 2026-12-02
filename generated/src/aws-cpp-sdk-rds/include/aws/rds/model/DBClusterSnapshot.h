@@ -176,7 +176,8 @@ class DBClusterSnapshot {
   /**
    * <p>The status of this DB cluster snapshot. Valid statuses are the following:</p>
    * <ul> <li> <p> <code>available</code> </p> </li> <li> <p> <code>copying</code>
-   * </p> </li> <li> <p> <code>creating</code> </p> </li> </ul>
+   * </p> </li> <li> <p> <code>creating</code> </p> </li> <li> <p>
+   * <code>deleted</code> </p> </li> <li> <p> <code>failed</code> </p> </li> </ul>
    */
   inline const Aws::String& GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -586,6 +587,23 @@ class DBClusterSnapshot {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the DB cluster snapshot contains data groups that you
+   * created.</p>
+   */
+  inline bool GetCustomDataGroupPresent() const { return m_customDataGroupPresent; }
+  inline bool CustomDataGroupPresentHasBeenSet() const { return m_customDataGroupPresentHasBeenSet; }
+  inline void SetCustomDataGroupPresent(bool value) {
+    m_customDataGroupPresentHasBeenSet = true;
+    m_customDataGroupPresent = value;
+  }
+  inline DBClusterSnapshot& WithCustomDataGroupPresent(bool value) {
+    SetCustomDataGroupPresent(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Aws::String> m_availabilityZones;
 
@@ -644,6 +662,8 @@ class DBClusterSnapshot {
   Aws::String m_dbClusterResourceId;
 
   Aws::String m_dBSystemId;
+
+  bool m_customDataGroupPresent{false};
   bool m_availabilityZonesHasBeenSet = false;
   bool m_dBClusterSnapshotIdentifierHasBeenSet = false;
   bool m_dBClusterIdentifierHasBeenSet = false;
@@ -673,6 +693,7 @@ class DBClusterSnapshot {
   bool m_storageThroughputHasBeenSet = false;
   bool m_dbClusterResourceIdHasBeenSet = false;
   bool m_dBSystemIdHasBeenSet = false;
+  bool m_customDataGroupPresentHasBeenSet = false;
 };
 
 }  // namespace Model

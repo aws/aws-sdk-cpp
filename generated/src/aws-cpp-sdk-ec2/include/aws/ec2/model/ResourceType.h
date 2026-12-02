@@ -25,6 +25,7 @@ enum class ResourceType {
   elastic_gpu,
   export_image_task,
   export_instance_task,
+  fca_policy,
   fleet,
   fpga_image,
   host_reservation,
@@ -123,7 +124,14 @@ enum class ResourceType {
   ipam_pool_allocation,
   capacity_reservation_cancellation_quote,
   application_status_check,
-  capacity_reservation_modification_quote
+  capacity_reservation_modification_quote,
+  secondary_network_acl,
+  secondary_network_acl_association,
+  metric_category,
+  virtual_edge_network_gateway,
+  virtual_edge_network_gateway_route_table,
+  virtual_edge_network_gateway_route_table_association,
+  virtual_edge_network_route_server_peer
 };
 
 namespace ResourceTypeMapper {

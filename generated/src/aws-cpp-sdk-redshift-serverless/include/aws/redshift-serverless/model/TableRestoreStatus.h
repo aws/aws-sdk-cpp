@@ -35,6 +35,44 @@ class TableRestoreStatus {
 
   ///@{
   /**
+   * <p>The ID of the RestoreTableFromSnapshot request.</p>
+   */
+  inline const Aws::String& GetTableRestoreRequestId() const { return m_tableRestoreRequestId; }
+  inline bool TableRestoreRequestIdHasBeenSet() const { return m_tableRestoreRequestIdHasBeenSet; }
+  template <typename TableRestoreRequestIdT = Aws::String>
+  void SetTableRestoreRequestId(TableRestoreRequestIdT&& value) {
+    m_tableRestoreRequestIdHasBeenSet = true;
+    m_tableRestoreRequestId = std::forward<TableRestoreRequestIdT>(value);
+  }
+  template <typename TableRestoreRequestIdT = Aws::String>
+  TableRestoreStatus& WithTableRestoreRequestId(TableRestoreRequestIdT&& value) {
+    SetTableRestoreRequestId(std::forward<TableRestoreRequestIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A value that describes the current state of the table restore request.
+   * Possible values are <code>SUCCEEDED</code>, <code>FAILED</code>,
+   * <code>CANCELED</code>, <code>PENDING</code>, and <code>IN_PROGRESS</code>.</p>
+   */
+  inline const Aws::String& GetStatus() const { return m_status; }
+  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
+  template <typename StatusT = Aws::String>
+  void SetStatus(StatusT&& value) {
+    m_statusHasBeenSet = true;
+    m_status = std::forward<StatusT>(value);
+  }
+  template <typename StatusT = Aws::String>
+  TableRestoreStatus& WithStatus(StatusT&& value) {
+    SetStatus(std::forward<StatusT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A message that explains the returned status. For example, if the status of
    * the operation is <code>FAILED</code>, the message explains why the operation
    * failed.</p>
@@ -49,76 +87,6 @@ class TableRestoreStatus {
   template <typename MessageT = Aws::String>
   TableRestoreStatus& WithMessage(MessageT&& value) {
     SetMessage(std::forward<MessageT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The namespace of the table being restored from.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
-  }
-  template <typename NamespaceNameT = Aws::String>
-  TableRestoreStatus& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the table to create from the restore operation.</p>
-   */
-  inline const Aws::String& GetNewTableName() const { return m_newTableName; }
-  inline bool NewTableNameHasBeenSet() const { return m_newTableNameHasBeenSet; }
-  template <typename NewTableNameT = Aws::String>
-  void SetNewTableName(NewTableNameT&& value) {
-    m_newTableNameHasBeenSet = true;
-    m_newTableName = std::forward<NewTableNameT>(value);
-  }
-  template <typename NewTableNameT = Aws::String>
-  TableRestoreStatus& WithNewTableName(NewTableNameT&& value) {
-    SetNewTableName(std::forward<NewTableNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The amount of data restored to the new table so far, in megabytes (MB).</p>
-   */
-  inline long long GetProgressInMegaBytes() const { return m_progressInMegaBytes; }
-  inline bool ProgressInMegaBytesHasBeenSet() const { return m_progressInMegaBytesHasBeenSet; }
-  inline void SetProgressInMegaBytes(long long value) {
-    m_progressInMegaBytesHasBeenSet = true;
-    m_progressInMegaBytes = value;
-  }
-  inline TableRestoreStatus& WithProgressInMegaBytes(long long value) {
-    SetProgressInMegaBytes(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The ID of the recovery point being restored from.</p>
-   */
-  inline const Aws::String& GetRecoveryPointId() const { return m_recoveryPointId; }
-  inline bool RecoveryPointIdHasBeenSet() const { return m_recoveryPointIdHasBeenSet; }
-  template <typename RecoveryPointIdT = Aws::String>
-  void SetRecoveryPointId(RecoveryPointIdT&& value) {
-    m_recoveryPointIdHasBeenSet = true;
-    m_recoveryPointId = std::forward<RecoveryPointIdT>(value);
-  }
-  template <typename RecoveryPointIdT = Aws::String>
-  TableRestoreStatus& WithRecoveryPointId(RecoveryPointIdT&& value) {
-    SetRecoveryPointId(std::forward<RecoveryPointIdT>(value));
     return *this;
   }
   ///@}
@@ -144,6 +112,42 @@ class TableRestoreStatus {
 
   ///@{
   /**
+   * <p>The namespace of the table being restored from.</p>
+   */
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
+  }
+  template <typename NamespaceNameT = Aws::String>
+  TableRestoreStatus& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The name of the workgroup being restored from.</p>
+   */
+  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
+  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
+  template <typename WorkgroupNameT = Aws::String>
+  void SetWorkgroupName(WorkgroupNameT&& value) {
+    m_workgroupNameHasBeenSet = true;
+    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  }
+  template <typename WorkgroupNameT = Aws::String>
+  TableRestoreStatus& WithWorkgroupName(WorkgroupNameT&& value) {
+    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The name of the snapshot being restored from.</p>
    */
   inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
@@ -156,6 +160,38 @@ class TableRestoreStatus {
   template <typename SnapshotNameT = Aws::String>
   TableRestoreStatus& WithSnapshotName(SnapshotNameT&& value) {
     SetSnapshotName(std::forward<SnapshotNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The amount of data restored to the new table so far, in megabytes (MB).</p>
+   */
+  inline long long GetProgressInMegaBytes() const { return m_progressInMegaBytes; }
+  inline bool ProgressInMegaBytesHasBeenSet() const { return m_progressInMegaBytesHasBeenSet; }
+  inline void SetProgressInMegaBytes(long long value) {
+    m_progressInMegaBytesHasBeenSet = true;
+    m_progressInMegaBytes = value;
+  }
+  inline TableRestoreStatus& WithProgressInMegaBytes(long long value) {
+    SetProgressInMegaBytes(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The total amount of data to restore to the new table, in megabytes (MB).</p>
+   */
+  inline long long GetTotalDataInMegaBytes() const { return m_totalDataInMegaBytes; }
+  inline bool TotalDataInMegaBytesHasBeenSet() const { return m_totalDataInMegaBytesHasBeenSet; }
+  inline void SetTotalDataInMegaBytes(long long value) {
+    m_totalDataInMegaBytesHasBeenSet = true;
+    m_totalDataInMegaBytes = value;
+  }
+  inline TableRestoreStatus& WithTotalDataInMegaBytes(long long value) {
+    SetTotalDataInMegaBytes(value);
     return *this;
   }
   ///@}
@@ -216,44 +252,6 @@ class TableRestoreStatus {
 
   ///@{
   /**
-   * <p>A value that describes the current state of the table restore request.
-   * Possible values are <code>SUCCEEDED</code>, <code>FAILED</code>,
-   * <code>CANCELED</code>, <code>PENDING</code>, and <code>IN_PROGRESS</code>.</p>
-   */
-  inline const Aws::String& GetStatus() const { return m_status; }
-  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
-  template <typename StatusT = Aws::String>
-  void SetStatus(StatusT&& value) {
-    m_statusHasBeenSet = true;
-    m_status = std::forward<StatusT>(value);
-  }
-  template <typename StatusT = Aws::String>
-  TableRestoreStatus& WithStatus(StatusT&& value) {
-    SetStatus(std::forward<StatusT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The ID of the RestoreTableFromSnapshot request.</p>
-   */
-  inline const Aws::String& GetTableRestoreRequestId() const { return m_tableRestoreRequestId; }
-  inline bool TableRestoreRequestIdHasBeenSet() const { return m_tableRestoreRequestIdHasBeenSet; }
-  template <typename TableRestoreRequestIdT = Aws::String>
-  void SetTableRestoreRequestId(TableRestoreRequestIdT&& value) {
-    m_tableRestoreRequestIdHasBeenSet = true;
-    m_tableRestoreRequestId = std::forward<TableRestoreRequestIdT>(value);
-  }
-  template <typename TableRestoreRequestIdT = Aws::String>
-  TableRestoreStatus& WithTableRestoreRequestId(TableRestoreRequestIdT&& value) {
-    SetTableRestoreRequestId(std::forward<TableRestoreRequestIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the database to restore to.</p>
    */
   inline const Aws::String& GetTargetDatabaseName() const { return m_targetDatabaseName; }
@@ -290,51 +288,57 @@ class TableRestoreStatus {
 
   ///@{
   /**
-   * <p>The total amount of data to restore to the new table, in megabytes (MB).</p>
+   * <p>The name of the table to create from the restore operation.</p>
    */
-  inline long long GetTotalDataInMegaBytes() const { return m_totalDataInMegaBytes; }
-  inline bool TotalDataInMegaBytesHasBeenSet() const { return m_totalDataInMegaBytesHasBeenSet; }
-  inline void SetTotalDataInMegaBytes(long long value) {
-    m_totalDataInMegaBytesHasBeenSet = true;
-    m_totalDataInMegaBytes = value;
+  inline const Aws::String& GetNewTableName() const { return m_newTableName; }
+  inline bool NewTableNameHasBeenSet() const { return m_newTableNameHasBeenSet; }
+  template <typename NewTableNameT = Aws::String>
+  void SetNewTableName(NewTableNameT&& value) {
+    m_newTableNameHasBeenSet = true;
+    m_newTableName = std::forward<NewTableNameT>(value);
   }
-  inline TableRestoreStatus& WithTotalDataInMegaBytes(long long value) {
-    SetTotalDataInMegaBytes(value);
+  template <typename NewTableNameT = Aws::String>
+  TableRestoreStatus& WithNewTableName(NewTableNameT&& value) {
+    SetNewTableName(std::forward<NewTableNameT>(value));
     return *this;
   }
   ///@}
 
   ///@{
   /**
-   * <p>The name of the workgroup being restored from.</p>
+   * <p>The ID of the recovery point being restored from.</p>
    */
-  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
-  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
-  template <typename WorkgroupNameT = Aws::String>
-  void SetWorkgroupName(WorkgroupNameT&& value) {
-    m_workgroupNameHasBeenSet = true;
-    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  inline const Aws::String& GetRecoveryPointId() const { return m_recoveryPointId; }
+  inline bool RecoveryPointIdHasBeenSet() const { return m_recoveryPointIdHasBeenSet; }
+  template <typename RecoveryPointIdT = Aws::String>
+  void SetRecoveryPointId(RecoveryPointIdT&& value) {
+    m_recoveryPointIdHasBeenSet = true;
+    m_recoveryPointId = std::forward<RecoveryPointIdT>(value);
   }
-  template <typename WorkgroupNameT = Aws::String>
-  TableRestoreStatus& WithWorkgroupName(WorkgroupNameT&& value) {
-    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+  template <typename RecoveryPointIdT = Aws::String>
+  TableRestoreStatus& WithRecoveryPointId(RecoveryPointIdT&& value) {
+    SetRecoveryPointId(std::forward<RecoveryPointIdT>(value));
     return *this;
   }
   ///@}
  private:
+  Aws::String m_tableRestoreRequestId;
+
+  Aws::String m_status;
+
   Aws::String m_message;
-
-  Aws::String m_namespaceName;
-
-  Aws::String m_newTableName;
-
-  long long m_progressInMegaBytes{0};
-
-  Aws::String m_recoveryPointId;
 
   Aws::Utils::DateTime m_requestTime{};
 
+  Aws::String m_namespaceName;
+
+  Aws::String m_workgroupName;
+
   Aws::String m_snapshotName;
+
+  long long m_progressInMegaBytes{0};
+
+  long long m_totalDataInMegaBytes{0};
 
   Aws::String m_sourceDatabaseName;
 
@@ -342,33 +346,29 @@ class TableRestoreStatus {
 
   Aws::String m_sourceTableName;
 
-  Aws::String m_status;
-
-  Aws::String m_tableRestoreRequestId;
-
   Aws::String m_targetDatabaseName;
 
   Aws::String m_targetSchemaName;
 
-  long long m_totalDataInMegaBytes{0};
+  Aws::String m_newTableName;
 
-  Aws::String m_workgroupName;
+  Aws::String m_recoveryPointId;
+  bool m_tableRestoreRequestIdHasBeenSet = false;
+  bool m_statusHasBeenSet = false;
   bool m_messageHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
-  bool m_newTableNameHasBeenSet = false;
-  bool m_progressInMegaBytesHasBeenSet = false;
-  bool m_recoveryPointIdHasBeenSet = false;
   bool m_requestTimeHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
+  bool m_workgroupNameHasBeenSet = false;
   bool m_snapshotNameHasBeenSet = false;
+  bool m_progressInMegaBytesHasBeenSet = false;
+  bool m_totalDataInMegaBytesHasBeenSet = false;
   bool m_sourceDatabaseNameHasBeenSet = false;
   bool m_sourceSchemaNameHasBeenSet = false;
   bool m_sourceTableNameHasBeenSet = false;
-  bool m_statusHasBeenSet = false;
-  bool m_tableRestoreRequestIdHasBeenSet = false;
   bool m_targetDatabaseNameHasBeenSet = false;
   bool m_targetSchemaNameHasBeenSet = false;
-  bool m_totalDataInMegaBytesHasBeenSet = false;
-  bool m_workgroupNameHasBeenSet = false;
+  bool m_newTableNameHasBeenSet = false;
+  bool m_recoveryPointIdHasBeenSet = false;
 };
 
 }  // namespace Model

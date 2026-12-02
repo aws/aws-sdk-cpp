@@ -18,13 +18,13 @@ namespace Model {
 ResourcePolicy::ResourcePolicy(JsonView jsonValue) { *this = jsonValue; }
 
 ResourcePolicy& ResourcePolicy::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("policy")) {
-    m_policy = jsonValue.GetString("policy");
-    m_policyHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("resourceArn")) {
     m_resourceArn = jsonValue.GetString("resourceArn");
     m_resourceArnHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("policy")) {
+    m_policy = jsonValue.GetString("policy");
+    m_policyHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ ResourcePolicy& ResourcePolicy::operator=(JsonView jsonValue) {
 JsonValue ResourcePolicy::Jsonize() const {
   JsonValue payload;
 
-  if (m_policyHasBeenSet) {
-    payload.WithString("policy", m_policy);
-  }
-
   if (m_resourceArnHasBeenSet) {
     payload.WithString("resourceArn", m_resourceArn);
+  }
+
+  if (m_policyHasBeenSet) {
+    payload.WithString("policy", m_policy);
   }
 
   return payload;

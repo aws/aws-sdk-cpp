@@ -136,6 +136,26 @@ class Notification {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The number of budget limits that are at or above the notification threshold
+   * in the current period. Amazon Web Services Budgets returns this field only for a
+   * budget that has <code>BudgetLimitDimensions</code> set and uses the
+   * <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.
+   * Amazon Web Services Budgets ignores this field in a request.</p>
+   */
+  inline int GetInAlarmCount() const { return m_inAlarmCount; }
+  inline bool InAlarmCountHasBeenSet() const { return m_inAlarmCountHasBeenSet; }
+  inline void SetInAlarmCount(int value) {
+    m_inAlarmCountHasBeenSet = true;
+    m_inAlarmCount = value;
+  }
+  inline Notification& WithInAlarmCount(int value) {
+    SetInAlarmCount(value);
+    return *this;
+  }
+  ///@}
  private:
   NotificationType m_notificationType{NotificationType::NOT_SET};
 
@@ -146,11 +166,14 @@ class Notification {
   ThresholdType m_thresholdType{ThresholdType::NOT_SET};
 
   NotificationState m_notificationState{NotificationState::NOT_SET};
+
+  int m_inAlarmCount{0};
   bool m_notificationTypeHasBeenSet = false;
   bool m_comparisonOperatorHasBeenSet = false;
   bool m_thresholdHasBeenSet = false;
   bool m_thresholdTypeHasBeenSet = false;
   bool m_notificationStateHasBeenSet = false;
+  bool m_inAlarmCountHasBeenSet = false;
 };
 
 }  // namespace Model

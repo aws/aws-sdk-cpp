@@ -10,11 +10,14 @@
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CapacityProviderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/CpuConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/FilesystemConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/LifecycleConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/NetworkConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ProtocolConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/RequestHeaderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/ResourceConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/RuntimeHooksConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/RuntimeMetadataConfiguration.h>
 #include <aws/core/utils/UUID.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
@@ -208,6 +211,24 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
 
   ///@{
   /**
+   * <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
+   */
+  inline const RuntimeHooksConfiguration& GetHooksConfiguration() const { return m_hooksConfiguration; }
+  inline bool HooksConfigurationHasBeenSet() const { return m_hooksConfigurationHasBeenSet; }
+  template <typename HooksConfigurationT = RuntimeHooksConfiguration>
+  void SetHooksConfiguration(HooksConfigurationT&& value) {
+    m_hooksConfigurationHasBeenSet = true;
+    m_hooksConfiguration = std::forward<HooksConfigurationT>(value);
+  }
+  template <typename HooksConfigurationT = RuntimeHooksConfiguration>
+  UpdateAgentRuntimeRequest& WithHooksConfiguration(HooksConfigurationT&& value) {
+    SetHooksConfiguration(std::forward<HooksConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The updated configuration for microVM Metadata Service (MMDS) settings for
    * the AgentCore Runtime.</p>
    */
@@ -342,6 +363,31 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
 
   ///@{
   /**
+   * <p>The updated resource configurations for the AgentCore Runtime. You can
+   * specify at most one resource configuration.</p>
+   */
+  inline const Aws::Vector<ResourceConfiguration>& GetResourceConfigurations() const { return m_resourceConfigurations; }
+  inline bool ResourceConfigurationsHasBeenSet() const { return m_resourceConfigurationsHasBeenSet; }
+  template <typename ResourceConfigurationsT = Aws::Vector<ResourceConfiguration>>
+  void SetResourceConfigurations(ResourceConfigurationsT&& value) {
+    m_resourceConfigurationsHasBeenSet = true;
+    m_resourceConfigurations = std::forward<ResourceConfigurationsT>(value);
+  }
+  template <typename ResourceConfigurationsT = Aws::Vector<ResourceConfiguration>>
+  UpdateAgentRuntimeRequest& WithResourceConfigurations(ResourceConfigurationsT&& value) {
+    SetResourceConfigurations(std::forward<ResourceConfigurationsT>(value));
+    return *this;
+  }
+  template <typename ResourceConfigurationsT = ResourceConfiguration>
+  UpdateAgentRuntimeRequest& AddResourceConfigurations(ResourceConfigurationsT&& value) {
+    m_resourceConfigurationsHasBeenSet = true;
+    m_resourceConfigurations.emplace_back(std::forward<ResourceConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
@@ -354,6 +400,54 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   template <typename ClientTokenT = Aws::String>
   UpdateAgentRuntimeRequest& WithClientToken(ClientTokenT&& value) {
     SetClientToken(std::forward<ClientTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime. Immutable after creation.
+   * Supported only with Runtime platform version V2.</p>
+   */
+  inline const Aws::Vector<CpuConfiguration>& GetCpuConfigurations() const { return m_cpuConfigurations; }
+  inline bool CpuConfigurationsHasBeenSet() const { return m_cpuConfigurationsHasBeenSet; }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  void SetCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations = std::forward<CpuConfigurationsT>(value);
+  }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  UpdateAgentRuntimeRequest& WithCpuConfigurations(CpuConfigurationsT&& value) {
+    SetCpuConfigurations(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  template <typename CpuConfigurationsT = CpuConfiguration>
+  UpdateAgentRuntimeRequest& AddCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations.emplace_back(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of a workload identity template to replace the
+   * runtime's current template. You can change the template only on a runtime that
+   * was created with one; a runtime created without a template can't have one added.
+   * Omit this field to keep the runtime's current template. The new template must be
+   * in your own account or owned by your organization, and you need the
+   * <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  inline bool WorkloadIdentityTemplateArnHasBeenSet() const { return m_workloadIdentityTemplateArnHasBeenSet; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  UpdateAgentRuntimeRequest& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
     return *this;
   }
   ///@}
@@ -376,6 +470,8 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
 
   LifecycleConfiguration m_lifecycleConfiguration;
 
+  RuntimeHooksConfiguration m_hooksConfiguration;
+
   RuntimeMetadataConfiguration m_metadataConfiguration;
 
   Aws::Map<Aws::String, Aws::String> m_environmentVariables;
@@ -388,7 +484,13 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
 
   Aws::Vector<AllowedPort> m_allowedPorts;
 
+  Aws::Vector<ResourceConfiguration> m_resourceConfigurations;
+
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
+  Aws::Vector<CpuConfiguration> m_cpuConfigurations;
+
+  Aws::String m_workloadIdentityTemplateArn;
   bool m_agentRuntimeIdHasBeenSet = false;
   bool m_agentRuntimeArtifactHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
@@ -398,13 +500,17 @@ class UpdateAgentRuntimeRequest : public BedrockAgentCoreControlRequest {
   bool m_requestHeaderConfigurationHasBeenSet = false;
   bool m_protocolConfigurationHasBeenSet = false;
   bool m_lifecycleConfigurationHasBeenSet = false;
+  bool m_hooksConfigurationHasBeenSet = false;
   bool m_metadataConfigurationHasBeenSet = false;
   bool m_environmentVariablesHasBeenSet = false;
   bool m_filesystemConfigurationsHasBeenSet = false;
   bool m_capacityProviderConfigurationHasBeenSet = false;
   bool m_platformVersionHasBeenSet = false;
   bool m_allowedPortsHasBeenSet = false;
+  bool m_resourceConfigurationsHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
+  bool m_cpuConfigurationsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -84,6 +84,7 @@
 #include <aws/rolesanywhere/model/PutNotificationSettingsResult.h>
 #include <aws/rolesanywhere/model/ResetNotificationSettingsRequest.h>
 #include <aws/rolesanywhere/model/ResetNotificationSettingsResult.h>
+#include <aws/rolesanywhere/model/ServiceUnavailableException.h>
 #include <aws/rolesanywhere/model/Source.h>
 #include <aws/rolesanywhere/model/SourceData.h>
 #include <aws/rolesanywhere/model/SubjectDetail.h>
@@ -91,6 +92,10 @@
 #include <aws/rolesanywhere/model/Tag.h>
 #include <aws/rolesanywhere/model/TagResourceRequest.h>
 #include <aws/rolesanywhere/model/TagResourceResult.h>
+#include <aws/rolesanywhere/model/TipConfiguration.h>
+#include <aws/rolesanywhere/model/TipStatus.h>
+#include <aws/rolesanywhere/model/TipSubjectSource.h>
+#include <aws/rolesanywhere/model/TipSubjectType.h>
 #include <aws/rolesanywhere/model/TrustAnchorDetail.h>
 #include <aws/rolesanywhere/model/TrustAnchorType.h>
 #include <aws/rolesanywhere/model/UntagResourceRequest.h>

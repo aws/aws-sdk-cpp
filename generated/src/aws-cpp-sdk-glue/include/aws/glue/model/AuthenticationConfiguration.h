@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/glue/Glue_EXPORTS.h>
 #include <aws/glue/model/AuthenticationType.h>
+#include <aws/glue/model/CredentialBrokerProperties.h>
 #include <aws/glue/model/OAuth2Properties.h>
 
 #include <utility>
@@ -90,6 +91,25 @@ class AuthenticationConfiguration {
 
   ///@{
   /**
+   * <p>Credential broker settings used to obtain OAuth tokens for this
+   * connection.</p>
+   */
+  inline const CredentialBrokerProperties& GetCredentialBrokerProperties() const { return m_credentialBrokerProperties; }
+  inline bool CredentialBrokerPropertiesHasBeenSet() const { return m_credentialBrokerPropertiesHasBeenSet; }
+  template <typename CredentialBrokerPropertiesT = CredentialBrokerProperties>
+  void SetCredentialBrokerProperties(CredentialBrokerPropertiesT&& value) {
+    m_credentialBrokerPropertiesHasBeenSet = true;
+    m_credentialBrokerProperties = std::forward<CredentialBrokerPropertiesT>(value);
+  }
+  template <typename CredentialBrokerPropertiesT = CredentialBrokerProperties>
+  AuthenticationConfiguration& WithCredentialBrokerProperties(CredentialBrokerPropertiesT&& value) {
+    SetCredentialBrokerProperties(std::forward<CredentialBrokerPropertiesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The properties for OAuth2 authentication.</p>
    */
   inline const OAuth2Properties& GetOAuth2Properties() const { return m_oAuth2Properties; }
@@ -112,10 +132,13 @@ class AuthenticationConfiguration {
 
   Aws::String m_kmsKeyArn;
 
+  CredentialBrokerProperties m_credentialBrokerProperties;
+
   OAuth2Properties m_oAuth2Properties;
   bool m_authenticationTypeHasBeenSet = false;
   bool m_secretArnHasBeenSet = false;
   bool m_kmsKeyArnHasBeenSet = false;
+  bool m_credentialBrokerPropertiesHasBeenSet = false;
   bool m_oAuth2PropertiesHasBeenSet = false;
 };
 

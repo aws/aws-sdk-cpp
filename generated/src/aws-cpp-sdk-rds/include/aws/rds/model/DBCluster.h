@@ -1777,9 +1777,10 @@ class DBCluster {
 
   ///@{
   /**
-   * <p>Indicates whether the DB cluster uses VPC-based networking.</p> <p>This
-   * setting is applicable only for Aurora PostgreSQL clusters created through
-   * express configuration.</p>
+   * <p>Indicates whether the DB cluster uses VPC-based networking. The value is
+   * <code>false</code> only for an Aurora PostgreSQL DB cluster without VPC
+   * networking.</p> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB
+   * clusters</p>
    */
   inline bool GetVPCNetworkingEnabled() const { return m_vPCNetworkingEnabled; }
   inline bool VPCNetworkingEnabledHasBeenSet() const { return m_vPCNetworkingEnabledHasBeenSet; }
@@ -1796,8 +1797,8 @@ class DBCluster {
   ///@{
   /**
    * <p>Indicates whether the DB cluster has internet-based connectivity enabled
-   * through an internet access gateway.</p> <p>This setting is applicable only for
-   * Aurora PostgreSQL clusters created through express configuration.</p>
+   * through an internet access gateway.</p> <p>Valid for Cluster Type: Aurora
+   * PostgreSQL DB clusters only</p>
    */
   inline bool GetInternetAccessGatewayEnabled() const { return m_internetAccessGatewayEnabled; }
   inline bool InternetAccessGatewayEnabledHasBeenSet() const { return m_internetAccessGatewayEnabledHasBeenSet; }
@@ -1807,6 +1808,80 @@ class DBCluster {
   }
   inline DBCluster& WithInternetAccessGatewayEnabled(bool value) {
     SetInternetAccessGatewayEnabled(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identifier of the DB cluster group that the DB cluster belongs to.</p>
+   * <p>This value is returned only for a DB cluster that belongs to a DB cluster
+   * group.</p>
+   */
+  inline const Aws::String& GetDBClusterGroupIdentifier() const { return m_dBClusterGroupIdentifier; }
+  inline bool DBClusterGroupIdentifierHasBeenSet() const { return m_dBClusterGroupIdentifierHasBeenSet; }
+  template <typename DBClusterGroupIdentifierT = Aws::String>
+  void SetDBClusterGroupIdentifier(DBClusterGroupIdentifierT&& value) {
+    m_dBClusterGroupIdentifierHasBeenSet = true;
+    m_dBClusterGroupIdentifier = std::forward<DBClusterGroupIdentifierT>(value);
+  }
+  template <typename DBClusterGroupIdentifierT = Aws::String>
+  DBCluster& WithDBClusterGroupIdentifier(DBClusterGroupIdentifierT&& value) {
+    SetDBClusterGroupIdentifier(std::forward<DBClusterGroupIdentifierT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB
+   * cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves,
+   * in ascending order of wave number.</p> <p>This value is returned only for a DB
+   * cluster that belongs to a DB cluster group.</p>
+   */
+  inline int GetDBClusterGroupUpgradeWave() const { return m_dBClusterGroupUpgradeWave; }
+  inline bool DBClusterGroupUpgradeWaveHasBeenSet() const { return m_dBClusterGroupUpgradeWaveHasBeenSet; }
+  inline void SetDBClusterGroupUpgradeWave(int value) {
+    m_dBClusterGroupUpgradeWaveHasBeenSet = true;
+    m_dBClusterGroupUpgradeWave = value;
+  }
+  inline DBCluster& WithDBClusterGroupUpgradeWave(int value) {
+    SetDBClusterGroupUpgradeWave(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the DB cluster contains data groups that you created.</p>
+   */
+  inline bool GetCustomDataGroupPresent() const { return m_customDataGroupPresent; }
+  inline bool CustomDataGroupPresentHasBeenSet() const { return m_customDataGroupPresentHasBeenSet; }
+  inline void SetCustomDataGroupPresent(bool value) {
+    m_customDataGroupPresentHasBeenSet = true;
+    m_customDataGroupPresent = value;
+  }
+  inline DBCluster& WithCustomDataGroupPresent(bool value) {
+    SetCustomDataGroupPresent(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identifier of the data group domain of the DB cluster. You can move data
+   * groups only between DB clusters in the same data group domain.</p>
+   */
+  inline const Aws::String& GetDataGroupDomainIdentifier() const { return m_dataGroupDomainIdentifier; }
+  inline bool DataGroupDomainIdentifierHasBeenSet() const { return m_dataGroupDomainIdentifierHasBeenSet; }
+  template <typename DataGroupDomainIdentifierT = Aws::String>
+  void SetDataGroupDomainIdentifier(DataGroupDomainIdentifierT&& value) {
+    m_dataGroupDomainIdentifierHasBeenSet = true;
+    m_dataGroupDomainIdentifier = std::forward<DataGroupDomainIdentifierT>(value);
+  }
+  template <typename DataGroupDomainIdentifierT = Aws::String>
+  DBCluster& WithDataGroupDomainIdentifier(DataGroupDomainIdentifierT&& value) {
+    SetDataGroupDomainIdentifier(std::forward<DataGroupDomainIdentifierT>(value));
     return *this;
   }
   ///@}
@@ -1986,6 +2061,14 @@ class DBCluster {
   bool m_vPCNetworkingEnabled{false};
 
   bool m_internetAccessGatewayEnabled{false};
+
+  Aws::String m_dBClusterGroupIdentifier;
+
+  int m_dBClusterGroupUpgradeWave{0};
+
+  bool m_customDataGroupPresent{false};
+
+  Aws::String m_dataGroupDomainIdentifier;
   bool m_allocatedStorageHasBeenSet = false;
   bool m_availabilityZonesHasBeenSet = false;
   bool m_backupRetentionPeriodHasBeenSet = false;
@@ -2074,6 +2157,10 @@ class DBCluster {
   bool m_engineLifecycleSupportHasBeenSet = false;
   bool m_vPCNetworkingEnabledHasBeenSet = false;
   bool m_internetAccessGatewayEnabledHasBeenSet = false;
+  bool m_dBClusterGroupIdentifierHasBeenSet = false;
+  bool m_dBClusterGroupUpgradeWaveHasBeenSet = false;
+  bool m_customDataGroupPresentHasBeenSet = false;
+  bool m_dataGroupDomainIdentifierHasBeenSet = false;
 };
 
 }  // namespace Model

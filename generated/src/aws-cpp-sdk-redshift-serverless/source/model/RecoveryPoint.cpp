@@ -18,29 +18,29 @@ namespace Model {
 RecoveryPoint::RecoveryPoint(JsonView jsonValue) { *this = jsonValue; }
 
 RecoveryPoint& RecoveryPoint::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("namespaceArn")) {
-    m_namespaceArn = jsonValue.GetString("namespaceArn");
-    m_namespaceArnHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("namespaceName")) {
-    m_namespaceName = jsonValue.GetString("namespaceName");
-    m_namespaceNameHasBeenSet = true;
+  if (jsonValue.ValueExists("recoveryPointId")) {
+    m_recoveryPointId = jsonValue.GetString("recoveryPointId");
+    m_recoveryPointIdHasBeenSet = true;
   }
   if (jsonValue.ValueExists("recoveryPointCreateTime")) {
     m_recoveryPointCreateTime = jsonValue.GetString("recoveryPointCreateTime");
     m_recoveryPointCreateTimeHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("recoveryPointId")) {
-    m_recoveryPointId = jsonValue.GetString("recoveryPointId");
-    m_recoveryPointIdHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("totalSizeInMegaBytes")) {
     m_totalSizeInMegaBytes = jsonValue.GetDouble("totalSizeInMegaBytes");
     m_totalSizeInMegaBytesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("namespaceName")) {
+    m_namespaceName = jsonValue.GetString("namespaceName");
+    m_namespaceNameHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("workgroupName")) {
     m_workgroupName = jsonValue.GetString("workgroupName");
     m_workgroupNameHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("namespaceArn")) {
+    m_namespaceArn = jsonValue.GetString("namespaceArn");
+    m_namespaceArnHasBeenSet = true;
   }
   return *this;
 }
@@ -48,28 +48,28 @@ RecoveryPoint& RecoveryPoint::operator=(JsonView jsonValue) {
 JsonValue RecoveryPoint::Jsonize() const {
   JsonValue payload;
 
-  if (m_namespaceArnHasBeenSet) {
-    payload.WithString("namespaceArn", m_namespaceArn);
-  }
-
-  if (m_namespaceNameHasBeenSet) {
-    payload.WithString("namespaceName", m_namespaceName);
+  if (m_recoveryPointIdHasBeenSet) {
+    payload.WithString("recoveryPointId", m_recoveryPointId);
   }
 
   if (m_recoveryPointCreateTimeHasBeenSet) {
     payload.WithString("recoveryPointCreateTime", m_recoveryPointCreateTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
   }
 
-  if (m_recoveryPointIdHasBeenSet) {
-    payload.WithString("recoveryPointId", m_recoveryPointId);
-  }
-
   if (m_totalSizeInMegaBytesHasBeenSet) {
     payload.WithDouble("totalSizeInMegaBytes", m_totalSizeInMegaBytes);
   }
 
+  if (m_namespaceNameHasBeenSet) {
+    payload.WithString("namespaceName", m_namespaceName);
+  }
+
   if (m_workgroupNameHasBeenSet) {
     payload.WithString("workgroupName", m_workgroupName);
+  }
+
+  if (m_namespaceArnHasBeenSet) {
+    payload.WithString("namespaceArn", m_namespaceArn);
   }
 
   return payload;

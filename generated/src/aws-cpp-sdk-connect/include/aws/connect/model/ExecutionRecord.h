@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/ExecutionRecordStatus.h>
+#include <aws/connect/model/RecordType.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
@@ -103,6 +104,31 @@ class ExecutionRecord {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The type of the execution record. Valid values:</p> <ul> <li> <p>
+   * <code>INITIATION</code> - The test case execution was requested. If the
+   * execution couldn't start, the record includes an error message.</p> </li> <li>
+   * <p> <code>EXECUTION_START</code> - The test case execution started.</p> </li>
+   * <li> <p> <code>OBSERVATION</code> - An observation in the test case was
+   * evaluated.</p> </li> <li> <p> <code>MESSAGE</code> - A message was exchanged
+   * during the test, such as a turn between the synthetic customer and your
+   * flow.</p> </li> <li> <p> <code>COMPLETION</code> - The test case execution
+   * ended. This includes executions that passed, failed, timed out, or were stopped.
+   * The record includes the final status.</p> </li> </ul>
+   */
+  inline RecordType GetRecordType() const { return m_recordType; }
+  inline bool RecordTypeHasBeenSet() const { return m_recordTypeHasBeenSet; }
+  inline void SetRecordType(RecordType value) {
+    m_recordTypeHasBeenSet = true;
+    m_recordType = value;
+  }
+  inline ExecutionRecord& WithRecordType(RecordType value) {
+    SetRecordType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_observationId;
 
@@ -111,10 +137,13 @@ class ExecutionRecord {
   Aws::Utils::DateTime m_timestamp{};
 
   Aws::String m_record;
+
+  RecordType m_recordType{RecordType::NOT_SET};
   bool m_observationIdHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_timestampHasBeenSet = false;
   bool m_recordHasBeenSet = false;
+  bool m_recordTypeHasBeenSet = false;
 };
 
 }  // namespace Model

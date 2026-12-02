@@ -22,16 +22,16 @@ ListTracksResult::ListTracksResult(const Aws::AmazonWebServiceResult<JsonValue>&
 ListTracksResult& ListTracksResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("nextToken")) {
-    m_nextToken = jsonValue.GetString("nextToken");
-    m_nextTokenHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("tracks")) {
     Aws::Utils::Array<JsonView> tracksJsonList = jsonValue.GetArray("tracks");
     for (unsigned tracksIndex = 0; tracksIndex < tracksJsonList.GetLength(); ++tracksIndex) {
       m_tracks.push_back(tracksJsonList[tracksIndex].AsObject());
     }
     m_tracksHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("nextToken")) {
+    m_nextToken = jsonValue.GetString("nextToken");
+    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

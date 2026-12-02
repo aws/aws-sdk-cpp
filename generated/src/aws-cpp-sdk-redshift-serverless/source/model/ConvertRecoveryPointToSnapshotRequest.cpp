@@ -19,12 +19,12 @@ Aws::String ConvertRecoveryPointToSnapshotRequest::SerializePayload() const {
     payload.WithString("recoveryPointId", m_recoveryPointId);
   }
 
-  if (m_retentionPeriodHasBeenSet) {
-    payload.WithInteger("retentionPeriod", m_retentionPeriod);
-  }
-
   if (m_snapshotNameHasBeenSet) {
     payload.WithString("snapshotName", m_snapshotName);
+  }
+
+  if (m_retentionPeriodHasBeenSet) {
+    payload.WithInteger("retentionPeriod", m_retentionPeriod);
   }
 
   if (m_tagsHasBeenSet) {

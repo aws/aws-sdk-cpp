@@ -20,8 +20,9 @@ namespace EFS {
 namespace Model {
 
 /**
- * <p>Returned if <code>IpAddress</code> was not specified in the request and there
- * are no free IP addresses in the subnet.</p><p><h3>See Also:</h3>   <a
+ * <p>Returned no <code>IpAddress</code> or <code>Ipv6Address</code> was provided
+ * in the request and there are no free IP addresses in the specified
+ * subnet.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/NoFreeAddressesInSubnet">AWS
  * API Reference</a></p>
  */

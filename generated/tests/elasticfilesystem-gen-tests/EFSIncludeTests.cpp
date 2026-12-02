@@ -30,6 +30,8 @@
 #include <aws/elasticfilesystem/model/CreateAccessPointResult.h>
 #include <aws/elasticfilesystem/model/CreateFileSystemRequest.h>
 #include <aws/elasticfilesystem/model/CreateFileSystemResult.h>
+#include <aws/elasticfilesystem/model/CreateMountSessionRequest.h>
+#include <aws/elasticfilesystem/model/CreateMountSessionResult.h>
 #include <aws/elasticfilesystem/model/CreateMountTargetRequest.h>
 #include <aws/elasticfilesystem/model/CreateMountTargetResult.h>
 #include <aws/elasticfilesystem/model/CreateReplicationConfigurationRequest.h>
@@ -86,10 +88,12 @@
 #include <aws/elasticfilesystem/model/ListTagsForResourceRequest.h>
 #include <aws/elasticfilesystem/model/ListTagsForResourceResult.h>
 #include <aws/elasticfilesystem/model/ModifyMountTargetSecurityGroupsRequest.h>
+#include <aws/elasticfilesystem/model/MountSessionEndpoint.h>
 #include <aws/elasticfilesystem/model/MountTargetConflict.h>
 #include <aws/elasticfilesystem/model/MountTargetDescription.h>
 #include <aws/elasticfilesystem/model/MountTargetNotFound.h>
 #include <aws/elasticfilesystem/model/NetworkInterfaceLimitExceeded.h>
+#include <aws/elasticfilesystem/model/NetworkOrigin.h>
 #include <aws/elasticfilesystem/model/NoFreeAddressesInSubnet.h>
 #include <aws/elasticfilesystem/model/PerformanceMode.h>
 #include <aws/elasticfilesystem/model/PolicyNotFound.h>

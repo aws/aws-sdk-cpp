@@ -20,6 +20,21 @@
 #include <aws/ec2/EC2Client.h>
 #include <aws/ec2/EC2EndpointProvider.h>
 #include <aws/ec2/EC2ErrorMarshaller.h>
+#include <aws/ec2/model/DeleteEgressOnlyInternetGatewayRequest.h>
+#include <aws/ec2/model/DeleteFleetsRequest.h>
+#include <aws/ec2/model/DeleteFlowLogsRequest.h>
+#include <aws/ec2/model/DeleteFpgaImageRequest.h>
+#include <aws/ec2/model/DeleteImageUsageReportRequest.h>
+#include <aws/ec2/model/DeleteInstanceConnectEndpointRequest.h>
+#include <aws/ec2/model/DeleteInstanceEventWindowRequest.h>
+#include <aws/ec2/model/DeleteInternetGatewayRequest.h>
+#include <aws/ec2/model/DeleteIpamExternalResourceVerificationTokenRequest.h>
+#include <aws/ec2/model/DeleteIpamInternetRegistryAssociationRequest.h>
+#include <aws/ec2/model/DeleteIpamPolicyRequest.h>
+#include <aws/ec2/model/DeleteIpamPoolRequest.h>
+#include <aws/ec2/model/DeleteIpamPrefixListResolverRequest.h>
+#include <aws/ec2/model/DeleteIpamPrefixListResolverTargetRequest.h>
+#include <aws/ec2/model/DeleteIpamRequest.h>
 #include <aws/ec2/model/DeleteIpamResourceDiscoveryRequest.h>
 #include <aws/ec2/model/DeleteIpamRoutingPolicyRegistrationRequest.h>
 #include <aws/ec2/model/DeleteIpamScopeRequest.h>
@@ -33,6 +48,7 @@
 #include <aws/ec2/model/DeleteLocalGatewayVirtualInterfaceGroupRequest.h>
 #include <aws/ec2/model/DeleteLocalGatewayVirtualInterfaceRequest.h>
 #include <aws/ec2/model/DeleteManagedPrefixListRequest.h>
+#include <aws/ec2/model/DeleteMetricCategoryRequest.h>
 #include <aws/ec2/model/DeleteNatGatewayRequest.h>
 #include <aws/ec2/model/DeleteNetworkAclEntryRequest.h>
 #include <aws/ec2/model/DeleteNetworkAclRequest.h>
@@ -42,6 +58,7 @@
 #include <aws/ec2/model/DeleteNetworkInsightsPathRequest.h>
 #include <aws/ec2/model/DeleteNetworkInterfacePermissionRequest.h>
 #include <aws/ec2/model/DeleteNetworkInterfaceRequest.h>
+#include <aws/ec2/model/DeleteNetworkingFlexCostAllocationPoliciesRequest.h>
 #include <aws/ec2/model/DeletePlacementGroupRequest.h>
 #include <aws/ec2/model/DeletePublicIpv4PoolRequest.h>
 #include <aws/ec2/model/DeleteQueuedReservedInstancesRequest.h>
@@ -50,6 +67,9 @@
 #include <aws/ec2/model/DeleteRouteServerPeerRequest.h>
 #include <aws/ec2/model/DeleteRouteServerRequest.h>
 #include <aws/ec2/model/DeleteRouteTableRequest.h>
+#include <aws/ec2/model/DeleteSecondaryNetworkAclAssociationRequest.h>
+#include <aws/ec2/model/DeleteSecondaryNetworkAclEntriesRequest.h>
+#include <aws/ec2/model/DeleteSecondaryNetworkAclRequest.h>
 #include <aws/ec2/model/DeleteSecondaryNetworkRequest.h>
 #include <aws/ec2/model/DeleteSecondarySubnetRequest.h>
 #include <aws/ec2/model/DeleteSecurityGroupRequest.h>
@@ -68,6 +88,7 @@
 #include <aws/ec2/model/DeleteTransitGatewayMeteringPolicyEntryRequest.h>
 #include <aws/ec2/model/DeleteTransitGatewayMeteringPolicyRequest.h>
 #include <aws/ec2/model/DeleteTransitGatewayMulticastDomainRequest.h>
+#include <aws/ec2/model/DeleteTransitGatewayNetworkFunctionAttachmentRequest.h>
 #include <aws/ec2/model/DeleteTransitGatewayPeeringAttachmentRequest.h>
 #include <aws/ec2/model/DeleteTransitGatewayPolicyTableEntryRequest.h>
 #include <aws/ec2/model/DeleteTransitGatewayPolicyTableRequest.h>
@@ -81,6 +102,12 @@
 #include <aws/ec2/model/DeleteVerifiedAccessGroupRequest.h>
 #include <aws/ec2/model/DeleteVerifiedAccessInstanceRequest.h>
 #include <aws/ec2/model/DeleteVerifiedAccessTrustProviderRequest.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayRequest.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayRouteTableRequest.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkGatewayRoutesRequest.h>
+#include <aws/ec2/model/DeleteVirtualEdgeNetworkRouteServerPeerRequest.h>
 #include <aws/ec2/model/DeleteVolumeRequest.h>
 #include <aws/ec2/model/DeleteVpcBlockPublicAccessExclusionRequest.h>
 #include <aws/ec2/model/DeleteVpcEncryptionControlRequest.h>
@@ -93,33 +120,6 @@
 #include <aws/ec2/model/DeleteVpnConnectionRequest.h>
 #include <aws/ec2/model/DeleteVpnConnectionRouteRequest.h>
 #include <aws/ec2/model/DeleteVpnGatewayRequest.h>
-#include <aws/ec2/model/DeprovisionByoipCidrRequest.h>
-#include <aws/ec2/model/DeprovisionIpamByoasnRequest.h>
-#include <aws/ec2/model/DeprovisionIpamPoolCidrRequest.h>
-#include <aws/ec2/model/DeprovisionPublicIpv4PoolCidrRequest.h>
-#include <aws/ec2/model/DeregisterImageRequest.h>
-#include <aws/ec2/model/DeregisterInstanceEventNotificationAttributesRequest.h>
-#include <aws/ec2/model/DeregisterTransitGatewayMulticastGroupMembersRequest.h>
-#include <aws/ec2/model/DeregisterTransitGatewayMulticastGroupSourcesRequest.h>
-#include <aws/ec2/model/DescribeAccountAttributesRequest.h>
-#include <aws/ec2/model/DescribeAccountVpcEncryptionControlRequest.h>
-#include <aws/ec2/model/DescribeAddressTransfersRequest.h>
-#include <aws/ec2/model/DescribeAddressesAttributeRequest.h>
-#include <aws/ec2/model/DescribeAddressesRequest.h>
-#include <aws/ec2/model/DescribeAggregateIdFormatRequest.h>
-#include <aws/ec2/model/DescribeApplicationStatusCheckAssociationsRequest.h>
-#include <aws/ec2/model/DescribeApplicationStatusChecksRequest.h>
-#include <aws/ec2/model/DescribeApplicationStatusRequest.h>
-#include <aws/ec2/model/DescribeAvailabilityZonesRequest.h>
-#include <aws/ec2/model/DescribeAwsNetworkPerformanceMetricSubscriptionsRequest.h>
-#include <aws/ec2/model/DescribeBundleTasksRequest.h>
-#include <aws/ec2/model/DescribeByoipCidrsRequest.h>
-#include <aws/ec2/model/DescribeCapacityBlockExtensionHistoryRequest.h>
-#include <aws/ec2/model/DescribeCapacityBlockExtensionOfferingsRequest.h>
-#include <aws/ec2/model/DescribeCapacityBlockOfferingsRequest.h>
-#include <aws/ec2/model/DescribeCapacityBlockStatusRequest.h>
-#include <aws/ec2/model/DescribeCapacityBlocksRequest.h>
-#include <aws/ec2/model/DescribeCapacityManagerDataExportsRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -131,6 +131,96 @@ using namespace Aws::Http;
 using namespace Aws::Utils::Xml;
 using namespace smithy::components::tracing;
 using ResolveEndpointOutcome = Aws::Endpoint::ResolveEndpointOutcome;
+
+DeleteEgressOnlyInternetGatewayOutcome EC2Client::DeleteEgressOnlyInternetGateway(
+    const DeleteEgressOnlyInternetGatewayRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteEgressOnlyInternetGatewayOutcome(result.GetResultWithOwnership())
+                            : DeleteEgressOnlyInternetGatewayOutcome(std::move(result.GetError()));
+}
+
+DeleteFleetsOutcome EC2Client::DeleteFleets(const DeleteFleetsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteFleetsOutcome(result.GetResultWithOwnership()) : DeleteFleetsOutcome(std::move(result.GetError()));
+}
+
+DeleteFlowLogsOutcome EC2Client::DeleteFlowLogs(const DeleteFlowLogsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteFlowLogsOutcome(result.GetResultWithOwnership()) : DeleteFlowLogsOutcome(std::move(result.GetError()));
+}
+
+DeleteFpgaImageOutcome EC2Client::DeleteFpgaImage(const DeleteFpgaImageRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteFpgaImageOutcome(result.GetResultWithOwnership())
+                            : DeleteFpgaImageOutcome(std::move(result.GetError()));
+}
+
+DeleteImageUsageReportOutcome EC2Client::DeleteImageUsageReport(const DeleteImageUsageReportRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteImageUsageReportOutcome(result.GetResultWithOwnership())
+                            : DeleteImageUsageReportOutcome(std::move(result.GetError()));
+}
+
+DeleteInstanceConnectEndpointOutcome EC2Client::DeleteInstanceConnectEndpoint(const DeleteInstanceConnectEndpointRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteInstanceConnectEndpointOutcome(result.GetResultWithOwnership())
+                            : DeleteInstanceConnectEndpointOutcome(std::move(result.GetError()));
+}
+
+DeleteInstanceEventWindowOutcome EC2Client::DeleteInstanceEventWindow(const DeleteInstanceEventWindowRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteInstanceEventWindowOutcome(result.GetResultWithOwnership())
+                            : DeleteInstanceEventWindowOutcome(std::move(result.GetError()));
+}
+
+DeleteInternetGatewayOutcome EC2Client::DeleteInternetGateway(const DeleteInternetGatewayRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteInternetGatewayOutcome(result.GetResultWithOwnership())
+                            : DeleteInternetGatewayOutcome(std::move(result.GetError()));
+}
+
+DeleteIpamOutcome EC2Client::DeleteIpam(const DeleteIpamRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteIpamOutcome(result.GetResultWithOwnership()) : DeleteIpamOutcome(std::move(result.GetError()));
+}
+
+DeleteIpamExternalResourceVerificationTokenOutcome EC2Client::DeleteIpamExternalResourceVerificationToken(
+    const DeleteIpamExternalResourceVerificationTokenRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteIpamExternalResourceVerificationTokenOutcome(result.GetResultWithOwnership())
+                            : DeleteIpamExternalResourceVerificationTokenOutcome(std::move(result.GetError()));
+}
+
+DeleteIpamInternetRegistryAssociationOutcome EC2Client::DeleteIpamInternetRegistryAssociation(
+    const DeleteIpamInternetRegistryAssociationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteIpamInternetRegistryAssociationOutcome(result.GetResultWithOwnership())
+                            : DeleteIpamInternetRegistryAssociationOutcome(std::move(result.GetError()));
+}
+
+DeleteIpamPolicyOutcome EC2Client::DeleteIpamPolicy(const DeleteIpamPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteIpamPolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteIpamPolicyOutcome(std::move(result.GetError()));
+}
+
+DeleteIpamPoolOutcome EC2Client::DeleteIpamPool(const DeleteIpamPoolRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteIpamPoolOutcome(result.GetResultWithOwnership()) : DeleteIpamPoolOutcome(std::move(result.GetError()));
+}
+
+DeleteIpamPrefixListResolverOutcome EC2Client::DeleteIpamPrefixListResolver(const DeleteIpamPrefixListResolverRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteIpamPrefixListResolverOutcome(result.GetResultWithOwnership())
+                            : DeleteIpamPrefixListResolverOutcome(std::move(result.GetError()));
+}
+
+DeleteIpamPrefixListResolverTargetOutcome EC2Client::DeleteIpamPrefixListResolverTarget(
+    const DeleteIpamPrefixListResolverTargetRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteIpamPrefixListResolverTargetOutcome(result.GetResultWithOwnership())
+                            : DeleteIpamPrefixListResolverTargetOutcome(std::move(result.GetError()));
+}
 
 DeleteIpamResourceDiscoveryOutcome EC2Client::DeleteIpamResourceDiscovery(const DeleteIpamResourceDiscoveryRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -214,6 +304,12 @@ DeleteManagedPrefixListOutcome EC2Client::DeleteManagedPrefixList(const DeleteMa
                             : DeleteManagedPrefixListOutcome(std::move(result.GetError()));
 }
 
+DeleteMetricCategoryOutcome EC2Client::DeleteMetricCategory(const DeleteMetricCategoryRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteMetricCategoryOutcome(result.GetResultWithOwnership())
+                            : DeleteMetricCategoryOutcome(std::move(result.GetError()));
+}
+
 DeleteNatGatewayOutcome EC2Client::DeleteNatGateway(const DeleteNatGatewayRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteNatGatewayOutcome(result.GetResultWithOwnership())
@@ -271,6 +367,13 @@ DeleteNetworkInterfacePermissionOutcome EC2Client::DeleteNetworkInterfacePermiss
                             : DeleteNetworkInterfacePermissionOutcome(std::move(result.GetError()));
 }
 
+DeleteNetworkingFlexCostAllocationPoliciesOutcome EC2Client::DeleteNetworkingFlexCostAllocationPolicies(
+    const DeleteNetworkingFlexCostAllocationPoliciesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteNetworkingFlexCostAllocationPoliciesOutcome(result.GetResultWithOwnership())
+                            : DeleteNetworkingFlexCostAllocationPoliciesOutcome(std::move(result.GetError()));
+}
+
 DeletePlacementGroupOutcome EC2Client::DeletePlacementGroup(const DeletePlacementGroupRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeletePlacementGroupOutcome(result.GetResultWithOwnership())
@@ -322,6 +425,26 @@ DeleteSecondaryNetworkOutcome EC2Client::DeleteSecondaryNetwork(const DeleteSeco
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteSecondaryNetworkOutcome(result.GetResultWithOwnership())
                             : DeleteSecondaryNetworkOutcome(std::move(result.GetError()));
+}
+
+DeleteSecondaryNetworkAclOutcome EC2Client::DeleteSecondaryNetworkAcl(const DeleteSecondaryNetworkAclRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteSecondaryNetworkAclOutcome(result.GetResultWithOwnership())
+                            : DeleteSecondaryNetworkAclOutcome(std::move(result.GetError()));
+}
+
+DeleteSecondaryNetworkAclAssociationOutcome EC2Client::DeleteSecondaryNetworkAclAssociation(
+    const DeleteSecondaryNetworkAclAssociationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteSecondaryNetworkAclAssociationOutcome(result.GetResultWithOwnership())
+                            : DeleteSecondaryNetworkAclAssociationOutcome(std::move(result.GetError()));
+}
+
+DeleteSecondaryNetworkAclEntriesOutcome EC2Client::DeleteSecondaryNetworkAclEntries(
+    const DeleteSecondaryNetworkAclEntriesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteSecondaryNetworkAclEntriesOutcome(result.GetResultWithOwnership())
+                            : DeleteSecondaryNetworkAclEntriesOutcome(std::move(result.GetError()));
 }
 
 DeleteSecondarySubnetOutcome EC2Client::DeleteSecondarySubnet(const DeleteSecondarySubnetRequest& request) const {
@@ -435,6 +558,13 @@ DeleteTransitGatewayMulticastDomainOutcome EC2Client::DeleteTransitGatewayMultic
                             : DeleteTransitGatewayMulticastDomainOutcome(std::move(result.GetError()));
 }
 
+DeleteTransitGatewayNetworkFunctionAttachmentOutcome EC2Client::DeleteTransitGatewayNetworkFunctionAttachment(
+    const DeleteTransitGatewayNetworkFunctionAttachmentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteTransitGatewayNetworkFunctionAttachmentOutcome(result.GetResultWithOwnership())
+                            : DeleteTransitGatewayNetworkFunctionAttachmentOutcome(std::move(result.GetError()));
+}
+
 DeleteTransitGatewayPeeringAttachmentOutcome EC2Client::DeleteTransitGatewayPeeringAttachment(
     const DeleteTransitGatewayPeeringAttachmentRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -515,6 +645,48 @@ DeleteVerifiedAccessTrustProviderOutcome EC2Client::DeleteVerifiedAccessTrustPro
                             : DeleteVerifiedAccessTrustProviderOutcome(std::move(result.GetError()));
 }
 
+DeleteVirtualEdgeNetworkGatewayOutcome EC2Client::DeleteVirtualEdgeNetworkGateway(
+    const DeleteVirtualEdgeNetworkGatewayRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteVirtualEdgeNetworkGatewayOutcome(result.GetResultWithOwnership())
+                            : DeleteVirtualEdgeNetworkGatewayOutcome(std::move(result.GetError()));
+}
+
+DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome EC2Client::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome(result.GetResultWithOwnership())
+                            : DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutcome(std::move(result.GetError()));
+}
+
+DeleteVirtualEdgeNetworkGatewayRouteTableOutcome EC2Client::DeleteVirtualEdgeNetworkGatewayRouteTable(
+    const DeleteVirtualEdgeNetworkGatewayRouteTableRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteVirtualEdgeNetworkGatewayRouteTableOutcome(result.GetResultWithOwnership())
+                            : DeleteVirtualEdgeNetworkGatewayRouteTableOutcome(std::move(result.GetError()));
+}
+
+DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcome EC2Client::DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+    const DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcome(result.GetResultWithOwnership())
+                            : DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutcome(std::move(result.GetError()));
+}
+
+DeleteVirtualEdgeNetworkGatewayRoutesOutcome EC2Client::DeleteVirtualEdgeNetworkGatewayRoutes(
+    const DeleteVirtualEdgeNetworkGatewayRoutesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteVirtualEdgeNetworkGatewayRoutesOutcome(result.GetResultWithOwnership())
+                            : DeleteVirtualEdgeNetworkGatewayRoutesOutcome(std::move(result.GetError()));
+}
+
+DeleteVirtualEdgeNetworkRouteServerPeerOutcome EC2Client::DeleteVirtualEdgeNetworkRouteServerPeer(
+    const DeleteVirtualEdgeNetworkRouteServerPeerRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteVirtualEdgeNetworkRouteServerPeerOutcome(result.GetResultWithOwnership())
+                            : DeleteVirtualEdgeNetworkRouteServerPeerOutcome(std::move(result.GetError()));
+}
+
 DeleteVolumeOutcome EC2Client::DeleteVolume(const DeleteVolumeRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteVolumeOutcome(result.GetResultWithOwnership()) : DeleteVolumeOutcome(std::move(result.GetError()));
@@ -586,177 +758,4 @@ DeleteVpnGatewayOutcome EC2Client::DeleteVpnGateway(const DeleteVpnGatewayReques
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteVpnGatewayOutcome(result.GetResultWithOwnership())
                             : DeleteVpnGatewayOutcome(std::move(result.GetError()));
-}
-
-DeprovisionByoipCidrOutcome EC2Client::DeprovisionByoipCidr(const DeprovisionByoipCidrRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeprovisionByoipCidrOutcome(result.GetResultWithOwnership())
-                            : DeprovisionByoipCidrOutcome(std::move(result.GetError()));
-}
-
-DeprovisionIpamByoasnOutcome EC2Client::DeprovisionIpamByoasn(const DeprovisionIpamByoasnRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeprovisionIpamByoasnOutcome(result.GetResultWithOwnership())
-                            : DeprovisionIpamByoasnOutcome(std::move(result.GetError()));
-}
-
-DeprovisionIpamPoolCidrOutcome EC2Client::DeprovisionIpamPoolCidr(const DeprovisionIpamPoolCidrRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeprovisionIpamPoolCidrOutcome(result.GetResultWithOwnership())
-                            : DeprovisionIpamPoolCidrOutcome(std::move(result.GetError()));
-}
-
-DeprovisionPublicIpv4PoolCidrOutcome EC2Client::DeprovisionPublicIpv4PoolCidr(const DeprovisionPublicIpv4PoolCidrRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeprovisionPublicIpv4PoolCidrOutcome(result.GetResultWithOwnership())
-                            : DeprovisionPublicIpv4PoolCidrOutcome(std::move(result.GetError()));
-}
-
-DeregisterImageOutcome EC2Client::DeregisterImage(const DeregisterImageRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeregisterImageOutcome(result.GetResultWithOwnership())
-                            : DeregisterImageOutcome(std::move(result.GetError()));
-}
-
-DeregisterInstanceEventNotificationAttributesOutcome EC2Client::DeregisterInstanceEventNotificationAttributes(
-    const DeregisterInstanceEventNotificationAttributesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeregisterInstanceEventNotificationAttributesOutcome(result.GetResultWithOwnership())
-                            : DeregisterInstanceEventNotificationAttributesOutcome(std::move(result.GetError()));
-}
-
-DeregisterTransitGatewayMulticastGroupMembersOutcome EC2Client::DeregisterTransitGatewayMulticastGroupMembers(
-    const DeregisterTransitGatewayMulticastGroupMembersRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeregisterTransitGatewayMulticastGroupMembersOutcome(result.GetResultWithOwnership())
-                            : DeregisterTransitGatewayMulticastGroupMembersOutcome(std::move(result.GetError()));
-}
-
-DeregisterTransitGatewayMulticastGroupSourcesOutcome EC2Client::DeregisterTransitGatewayMulticastGroupSources(
-    const DeregisterTransitGatewayMulticastGroupSourcesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeregisterTransitGatewayMulticastGroupSourcesOutcome(result.GetResultWithOwnership())
-                            : DeregisterTransitGatewayMulticastGroupSourcesOutcome(std::move(result.GetError()));
-}
-
-DescribeAccountAttributesOutcome EC2Client::DescribeAccountAttributes(const DescribeAccountAttributesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAccountAttributesOutcome(result.GetResultWithOwnership())
-                            : DescribeAccountAttributesOutcome(std::move(result.GetError()));
-}
-
-DescribeAccountVpcEncryptionControlOutcome EC2Client::DescribeAccountVpcEncryptionControl(
-    const DescribeAccountVpcEncryptionControlRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAccountVpcEncryptionControlOutcome(result.GetResultWithOwnership())
-                            : DescribeAccountVpcEncryptionControlOutcome(std::move(result.GetError()));
-}
-
-DescribeAddressTransfersOutcome EC2Client::DescribeAddressTransfers(const DescribeAddressTransfersRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAddressTransfersOutcome(result.GetResultWithOwnership())
-                            : DescribeAddressTransfersOutcome(std::move(result.GetError()));
-}
-
-DescribeAddressesOutcome EC2Client::DescribeAddresses(const DescribeAddressesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAddressesOutcome(result.GetResultWithOwnership())
-                            : DescribeAddressesOutcome(std::move(result.GetError()));
-}
-
-DescribeAddressesAttributeOutcome EC2Client::DescribeAddressesAttribute(const DescribeAddressesAttributeRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAddressesAttributeOutcome(result.GetResultWithOwnership())
-                            : DescribeAddressesAttributeOutcome(std::move(result.GetError()));
-}
-
-DescribeAggregateIdFormatOutcome EC2Client::DescribeAggregateIdFormat(const DescribeAggregateIdFormatRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAggregateIdFormatOutcome(result.GetResultWithOwnership())
-                            : DescribeAggregateIdFormatOutcome(std::move(result.GetError()));
-}
-
-DescribeApplicationStatusOutcome EC2Client::DescribeApplicationStatus(const DescribeApplicationStatusRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeApplicationStatusOutcome(result.GetResultWithOwnership())
-                            : DescribeApplicationStatusOutcome(std::move(result.GetError()));
-}
-
-DescribeApplicationStatusCheckAssociationsOutcome EC2Client::DescribeApplicationStatusCheckAssociations(
-    const DescribeApplicationStatusCheckAssociationsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeApplicationStatusCheckAssociationsOutcome(result.GetResultWithOwnership())
-                            : DescribeApplicationStatusCheckAssociationsOutcome(std::move(result.GetError()));
-}
-
-DescribeApplicationStatusChecksOutcome EC2Client::DescribeApplicationStatusChecks(
-    const DescribeApplicationStatusChecksRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeApplicationStatusChecksOutcome(result.GetResultWithOwnership())
-                            : DescribeApplicationStatusChecksOutcome(std::move(result.GetError()));
-}
-
-DescribeAvailabilityZonesOutcome EC2Client::DescribeAvailabilityZones(const DescribeAvailabilityZonesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAvailabilityZonesOutcome(result.GetResultWithOwnership())
-                            : DescribeAvailabilityZonesOutcome(std::move(result.GetError()));
-}
-
-DescribeAwsNetworkPerformanceMetricSubscriptionsOutcome EC2Client::DescribeAwsNetworkPerformanceMetricSubscriptions(
-    const DescribeAwsNetworkPerformanceMetricSubscriptionsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeAwsNetworkPerformanceMetricSubscriptionsOutcome(result.GetResultWithOwnership())
-                            : DescribeAwsNetworkPerformanceMetricSubscriptionsOutcome(std::move(result.GetError()));
-}
-
-DescribeBundleTasksOutcome EC2Client::DescribeBundleTasks(const DescribeBundleTasksRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeBundleTasksOutcome(result.GetResultWithOwnership())
-                            : DescribeBundleTasksOutcome(std::move(result.GetError()));
-}
-
-DescribeByoipCidrsOutcome EC2Client::DescribeByoipCidrs(const DescribeByoipCidrsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeByoipCidrsOutcome(result.GetResultWithOwnership())
-                            : DescribeByoipCidrsOutcome(std::move(result.GetError()));
-}
-
-DescribeCapacityBlockExtensionHistoryOutcome EC2Client::DescribeCapacityBlockExtensionHistory(
-    const DescribeCapacityBlockExtensionHistoryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeCapacityBlockExtensionHistoryOutcome(result.GetResultWithOwnership())
-                            : DescribeCapacityBlockExtensionHistoryOutcome(std::move(result.GetError()));
-}
-
-DescribeCapacityBlockExtensionOfferingsOutcome EC2Client::DescribeCapacityBlockExtensionOfferings(
-    const DescribeCapacityBlockExtensionOfferingsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeCapacityBlockExtensionOfferingsOutcome(result.GetResultWithOwnership())
-                            : DescribeCapacityBlockExtensionOfferingsOutcome(std::move(result.GetError()));
-}
-
-DescribeCapacityBlockOfferingsOutcome EC2Client::DescribeCapacityBlockOfferings(
-    const DescribeCapacityBlockOfferingsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeCapacityBlockOfferingsOutcome(result.GetResultWithOwnership())
-                            : DescribeCapacityBlockOfferingsOutcome(std::move(result.GetError()));
-}
-
-DescribeCapacityBlockStatusOutcome EC2Client::DescribeCapacityBlockStatus(const DescribeCapacityBlockStatusRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeCapacityBlockStatusOutcome(result.GetResultWithOwnership())
-                            : DescribeCapacityBlockStatusOutcome(std::move(result.GetError()));
-}
-
-DescribeCapacityBlocksOutcome EC2Client::DescribeCapacityBlocks(const DescribeCapacityBlocksRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeCapacityBlocksOutcome(result.GetResultWithOwnership())
-                            : DescribeCapacityBlocksOutcome(std::move(result.GetError()));
-}
-
-DescribeCapacityManagerDataExportsOutcome EC2Client::DescribeCapacityManagerDataExports(
-    const DescribeCapacityManagerDataExportsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeCapacityManagerDataExportsOutcome(result.GetResultWithOwnership())
-                            : DescribeCapacityManagerDataExportsOutcome(std::move(result.GetError()));
 }

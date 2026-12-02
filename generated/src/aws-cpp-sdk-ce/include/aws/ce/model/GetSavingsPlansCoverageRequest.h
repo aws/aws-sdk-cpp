@@ -59,8 +59,9 @@ class GetSavingsPlansCoverageRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>You can group the data using the attributes <code>INSTANCE_FAMILY</code>,
-   * <code>REGION</code>, or <code>SERVICE</code>.</p>
+   * <p>You can group the data using the attributes
+   * <code>INSTANCE_TYPE_FAMILY</code>, <code>REGION</code>, or
+   * <code>SERVICE</code>.</p>
    */
   inline const Aws::Vector<GroupDefinition>& GetGroupBy() const { return m_groupBy; }
   inline bool GroupByHasBeenSet() const { return m_groupByHasBeenSet; }
@@ -106,12 +107,24 @@ class GetSavingsPlansCoverageRequest : public CostExplorerRequest {
    * <p>Filters Savings Plans coverage data by dimensions. You can filter data for
    * Savings Plans usage with the following dimensions:</p> <ul> <li> <p>
    * <code>LINKED_ACCOUNT</code> </p> </li> <li> <p> <code>REGION</code> </p> </li>
-   * <li> <p> <code>SERVICE</code> </p> </li> <li> <p> <code>INSTANCE_FAMILY</code>
-   * </p> </li> </ul> <p> <code>GetSavingsPlansCoverage</code> uses the same <a
+   * <li> <p> <code>SERVICE</code> </p> </li> <li> <p>
+   * <code>INSTANCE_TYPE_FAMILY</code> </p> </li> </ul> <p>
+   * <code>GetSavingsPlansCoverage</code> uses the same <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   * object as the other operations, but only <code>AND</code> is supported among
-   * each dimension. If there are multiple values for a dimension, they are OR'd
-   * together.</p> <p>Cost category is also supported.</p>
+   * object as the other operations. The filter must have one of the following
+   * shapes:</p> <ul> <li> <p>A <code>Dimensions</code> or
+   * <code>CostCategories</code> expression.</p> </li> <li> <p>A <code>Not</code>
+   * expression that contains one <code>Dimensions</code> or
+   * <code>CostCategories</code> expression.</p> </li> <li> <p>An <code>And</code>
+   * expression with two or more operands, where each operand has one of the two
+   * shapes above.</p> </li> </ul> <p> <code>Or</code> and <code>Tags</code>
+   * expressions aren't supported. An <code>And</code> expression can't contain
+   * another <code>And</code>, and a <code>Not</code> expression can't contain an
+   * <code>And</code> or another <code>Not</code>.</p> <p>Each dimension can appear
+   * only once in the filter, including inside <code>Not</code>, and you can use only
+   * one <code>CostCategories</code> expression. To filter on several values of a
+   * dimension, put all of the values in one expression. Cost Explorer combines the
+   * values in one expression with OR.</p>
    */
   inline const Expression& GetFilter() const { return m_filter; }
   inline bool FilterHasBeenSet() const { return m_filterHasBeenSet; }

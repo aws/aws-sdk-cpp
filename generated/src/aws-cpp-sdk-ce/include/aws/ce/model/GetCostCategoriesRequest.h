@@ -113,8 +113,12 @@ class GetCostCategoriesRequest : public CostExplorerRequest {
    * </li> <li> <p> <code>AmortizedCost</code> </p> </li> <li> <p>
    * <code>NetAmortizedCost</code> </p> </li> <li> <p> <code>NetUnblendedCost</code>
    * </p> </li> <li> <p> <code>UsageQuantity</code> </p> </li> <li> <p>
-   * <code>NormalizedUsageAmount</code> </p> </li> </ul> <p>The supported key values
-   * for the <code>SortOrder</code> value are <code>ASCENDING</code> and
+   * <code>NormalizedUsageAmount</code> </p> </li> <li> <p> <code>BilledCost</code>
+   * </p> </li> <li> <p> <code>ContractedCost</code> </p> </li> <li> <p>
+   * <code>ListCost</code> </p> </li> <li> <p>
+   * <code>PublicEquivalentBilledCost</code> </p> </li> <li> <p>
+   * <code>PublicOnDemandCost</code> </p> </li> </ul> <p>The supported key values for
+   * the <code>SortOrder</code> value are <code>ASCENDING</code> and
    * <code>DESCENDING</code>.</p> <p>When you use the <code>SortBy</code> value, the
    * <code>NextPageToken</code> and <code>SearchString</code> key values aren't
    * supported.</p>
@@ -163,12 +167,14 @@ class GetCostCategoriesRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>This field is only used when the <code>SortBy</code> value is provided in the
-   * request.</p> <p>The maximum number of objects that are returned for this
-   * request. If <code>MaxResults</code> isn't specified with the <code>SortBy</code>
-   * value, the request returns 1000 results as the default value for this
-   * parameter.</p> <p>For <code>GetCostCategories</code>, MaxResults has an upper
-   * quota of 1000.</p>
+   * <p>The maximum number of objects that are returned for this request. If
+   * <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the
+   * request returns 1000 results as the default value for this parameter.</p> <p>You
+   * can use this field only when you specify the <code>SortBy</code> value in the
+   * request. If you specify a nonzero <code>MaxResults</code> without
+   * <code>SortBy</code>, the request fails with a
+   * <code>ValidationException</code>.</p> <p>For <code>GetCostCategories</code>,
+   * MaxResults has an upper quota of 1000.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }

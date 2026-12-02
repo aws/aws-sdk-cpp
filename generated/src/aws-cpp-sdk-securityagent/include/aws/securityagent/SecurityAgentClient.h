@@ -855,8 +855,8 @@ class AWS_SECURITYAGENT_API SecurityAgentClient : public Aws::Client::AWSJsonCli
   }
 
   /**
-   * <p>Creates a new membership, granting a user access to an agent space within an
-   * application.</p><p><h3>See Also:</h3>   <a
+   * <p>Creates a new membership, granting a user or group access to an agent space
+   * within an application.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityagent-2025-09-06/CreateMembership">AWS
    * API Reference</a></p>
    */
@@ -1154,7 +1154,7 @@ class AWS_SECURITYAGENT_API SecurityAgentClient : public Aws::Client::AWSJsonCli
   }
 
   /**
-   * <p>Deletes a membership, revoking a user's access to an agent
+   * <p>Deletes a membership, revoking a user's or group's access to an agent
    * space.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityagent-2025-09-06/DeleteMembership">AWS
    * API Reference</a></p>
@@ -2115,6 +2115,36 @@ class AWS_SECURITYAGENT_API SecurityAgentClient : public Aws::Client::AWSJsonCli
   void ListThreatsAsync(const ListThreatsRequestT& request, const ListThreatsResponseReceivedHandler& handler,
                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SecurityAgentClient::ListThreats, request, handler, context);
+  }
+
+  /**
+   * <p>Resumes a stopped or paused pentest job from its last saved checkpoint. The
+   * job keeps its pentest job identifier and continues as a new version, keeping the
+   * findings and progress from earlier runs. You can resume a job within 7 days of
+   * when it was created.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/securityagent-2025-09-06/ResumePentestJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ResumePentestJobOutcome ResumePentestJob(const Model::ResumePentestJobRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ResumePentestJob that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ResumePentestJobRequestT = Model::ResumePentestJobRequest>
+  Model::ResumePentestJobOutcomeCallable ResumePentestJobCallable(const ResumePentestJobRequestT& request = {}) const {
+    return SubmitCallable(&SecurityAgentClient::ResumePentestJob, request);
+  }
+
+  /**
+   * An Async wrapper for ResumePentestJob that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ResumePentestJobRequestT = Model::ResumePentestJobRequest>
+  void ResumePentestJobAsync(const ResumePentestJobResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                             const ResumePentestJobRequestT& request = {}) const {
+    return SubmitAsync(&SecurityAgentClient::ResumePentestJob, request, handler, context);
   }
 
   /**

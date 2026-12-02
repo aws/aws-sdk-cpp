@@ -15,10 +15,6 @@ using namespace Aws::Utils;
 Aws::String PutCapacityAssignmentConfigurationRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_capacityReservationNameHasBeenSet) {
-    payload.WithString("CapacityReservationName", m_capacityReservationName);
-  }
-
   if (m_capacityAssignmentsHasBeenSet) {
     Aws::Utils::Array<JsonValue> capacityAssignmentsJsonList(m_capacityAssignments.size());
     for (unsigned capacityAssignmentsIndex = 0; capacityAssignmentsIndex < capacityAssignmentsJsonList.GetLength();
@@ -29,10 +25,4 @@ Aws::String PutCapacityAssignmentConfigurationRequest::SerializePayload() const 
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection PutCapacityAssignmentConfigurationRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.PutCapacityAssignmentConfiguration"));
-  return headers;
 }

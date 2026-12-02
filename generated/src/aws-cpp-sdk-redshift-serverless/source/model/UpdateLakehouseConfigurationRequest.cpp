@@ -15,16 +15,16 @@ using namespace Aws::Utils;
 Aws::String UpdateLakehouseConfigurationRequest::SerializePayload() const {
   JsonValue payload;
 
+  if (m_namespaceNameHasBeenSet) {
+    payload.WithString("namespaceName", m_namespaceName);
+  }
+
+  if (m_lakehouseRegistrationHasBeenSet) {
+    payload.WithString("lakehouseRegistration", LakehouseRegistrationMapper::GetNameForLakehouseRegistration(m_lakehouseRegistration));
+  }
+
   if (m_catalogNameHasBeenSet) {
     payload.WithString("catalogName", m_catalogName);
-  }
-
-  if (m_dryRunHasBeenSet) {
-    payload.WithBool("dryRun", m_dryRun);
-  }
-
-  if (m_lakehouseIdcApplicationArnHasBeenSet) {
-    payload.WithString("lakehouseIdcApplicationArn", m_lakehouseIdcApplicationArn);
   }
 
   if (m_lakehouseIdcRegistrationHasBeenSet) {
@@ -32,12 +32,12 @@ Aws::String UpdateLakehouseConfigurationRequest::SerializePayload() const {
                        LakehouseIdcRegistrationMapper::GetNameForLakehouseIdcRegistration(m_lakehouseIdcRegistration));
   }
 
-  if (m_lakehouseRegistrationHasBeenSet) {
-    payload.WithString("lakehouseRegistration", LakehouseRegistrationMapper::GetNameForLakehouseRegistration(m_lakehouseRegistration));
+  if (m_lakehouseIdcApplicationArnHasBeenSet) {
+    payload.WithString("lakehouseIdcApplicationArn", m_lakehouseIdcApplicationArn);
   }
 
-  if (m_namespaceNameHasBeenSet) {
-    payload.WithString("namespaceName", m_namespaceName);
+  if (m_dryRunHasBeenSet) {
+    payload.WithBool("dryRun", m_dryRun);
   }
 
   return payload.View().WriteReadable();

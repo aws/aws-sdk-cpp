@@ -17,7 +17,7 @@
 namespace Aws {
 namespace IAM {
 /**
- * <fullname>Identity and Access Management</fullname> <p>Identity and Access
+ * <p><fullname>Identity and Access Management</fullname> <p>Identity and Access
  * Management (IAM) is a web service for securely controlling access to Amazon Web
  * Services services. With IAM, you can centrally manage users, security
  * credentials such as access keys, and permissions that control which Amazon Web
@@ -65,7 +65,7 @@ namespace IAM {
  * href="https://docs.aws.amazon.com/general/latest/gr/signing_aws_api_requests.html">Signing
  * Amazon Web Services API requests</a>. This set of topics walk you through the
  * process of signing a request using an access key ID and secret access key.</p>
- * </li> </ul>
+ * </li> </ul></p>
  */
 class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
                               public Aws::Client::ClientWithAsyncTemplateMethods<IAMClient>,
@@ -703,8 +703,16 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
    * identify the application or applications allowed to authenticate using the OIDC
    * provider</p> </li> <li> <p>A list of tags that are attached to the specified IAM
    * OIDC provider</p> </li> <li> <p>A list of thumbprints of one or more server
-   * certificates that the IdP uses</p> </li> </ul> <p>You get all of this
-   * information from the OIDC IdP you want to use to access Amazon Web Services.</p>
+   * certificates that the IdP uses</p> </li> <li> <p>A trusted identity propagation
+   * context provider that defines how the subject is derived and how keys from the
+   * provider's token are mapped into trusted context keys. Specifying a context
+   * provider enables trusted identity propagation for the provider. For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p>
+   * </li> <li> <p>The ARN of an IAM Identity Center instance to associate with the
+   * OIDC provider. If you specify an IAM Identity Center instance, you must also
+   * specify a context provider.</p> </li> </ul> <p>You get the URL, client IDs, and
+   * thumbprints from the OIDC IdP you want to use to access Amazon Web Services.</p>
    *  <p>Amazon Web Services secures communication with OIDC identity providers
    * (IdPs) using our library of trusted root certificate authorities (CAs) to verify
    * the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies
@@ -714,7 +722,22 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
    * provider that this operation creates. Therefore, it is best to limit access to
    * the <a
    * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html">CreateOpenIDConnectProvider</a>
-   * operation to highly privileged users.</p> <p><h3>See Also:</h3>   <a
+   * operation to highly privileged users.</p>  <p>To control who can
+   * configure trusted identity propagation on an OIDC provider, use the <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers">iam:RequestIdentityProviderIssuers</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>,
+   * and <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a>
+   * condition keys in IAM policies. The <code>Request</code> keys contain the values
+   * in the request. The <code>Resource</code> keys contain the values stored on the
+   * provider.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateOpenIDConnectProvider">AWS
    * API Reference</a></p>
    */
@@ -866,8 +889,22 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
    * SAML 2.0 federated users to access the Amazon Web Services Management
    * Console</a> and <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html">About
-   * SAML 2.0-based federation</a> in the <i>IAM User Guide</i>.</p><p><h3>See
-   * Also:</h3>   <a
+   * SAML 2.0-based federation</a> in the <i>IAM User Guide</i>.</p> <p>To control
+   * who can configure trusted identity propagation on a SAML provider, use the <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers">iam:RequestIdentityProviderIssuers</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>,
+   * and <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a>
+   * condition keys in IAM policies. The <code>Request</code> keys contain the values
+   * in the request. The <code>Resource</code> keys contain the values stored on the
+   * provider.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateSAMLProvider">AWS
    * API Reference</a></p>
    */
@@ -1047,6 +1084,181 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
                                    const CreateVirtualMFADeviceResponseReceivedHandler& handler,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&IAMClient::CreateVirtualMFADevice, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a workload identity provider in your account or in your organization,
+   * according to <code>ResourceScope</code>. A provider is the issuer and the trust
+   * boundary for every workload identifier minted under it.</p> <p>The provider's
+   * name must be unique within the collection it is created in. A name conflict
+   * returns <code>EntityAlreadyExistsException</code>.</p> <p>IAM creates one JSON
+   * Web Token (JWT) outbound signer for each supported signing algorithm along with
+   * the provider.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProvider">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateWorkloadIdentityProviderOutcome CreateWorkloadIdentityProvider(
+      const Model::CreateWorkloadIdentityProviderRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateWorkloadIdentityProvider that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateWorkloadIdentityProviderRequestT = Model::CreateWorkloadIdentityProviderRequest>
+  Model::CreateWorkloadIdentityProviderOutcomeCallable CreateWorkloadIdentityProviderCallable(
+      const CreateWorkloadIdentityProviderRequestT& request) const {
+    return SubmitCallable(&IAMClient::CreateWorkloadIdentityProvider, request);
+  }
+
+  /**
+   * An Async wrapper for CreateWorkloadIdentityProvider that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateWorkloadIdentityProviderRequestT = Model::CreateWorkloadIdentityProviderRequest>
+  void CreateWorkloadIdentityProviderAsync(const CreateWorkloadIdentityProviderRequestT& request,
+                                           const CreateWorkloadIdentityProviderResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::CreateWorkloadIdentityProvider, request, handler, context);
+  }
+
+  /**
+   * <p>Attaches an Amazon Web Services Private CA certificate authority to a
+   * workload identity provider as an X.509 outbound signer, in a slot that is empty.
+   * An outbound signer is the signing authority a provider uses to issue credentials
+   * of one format. It belongs to its provider and has no ARN of its own. IAM groups
+   * X.509 signers into slots by key algorithm.</p> <p>For an organization-scoped
+   * provider, only the organization's management account or a delegated
+   * administrator can call this operation.</p> <p>The new signer starts in
+   * <code>IN_TRANSITION</code> and begins signing after
+   * <code>SigningDelayInHours</code>. Until then, the provider issues no X.509
+   * credentials from it. To see the new signer and its
+   * <code>StartSigningTime</code>, call <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a>
+   * or <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html">ListWorkloadIdentityProviderOutboundSigners</a>.</p>
+   * <p>If the slot for the certificate authority's key algorithm already holds any
+   * signer, the request fails with <code>EntityAlreadyExistsException</code>. That
+   * includes a signer that is disabled, <code>VALIDATING</code> or
+   * <code>INACTIVE</code>. To replace the authority in a slot, use <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html">UpdateWorkloadIdentityProviderOutboundSigner</a>.
+   * To free the slot, use <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a>.</p>
+   * <p>The certificate authority must meet all of the following requirements, and a
+   * certificate authority that fails any of them returns
+   * <code>InvalidInputException</code>:</p> <ul> <li> <p>It is in the US East (N.
+   * Virginia) Amazon Web Services Region, <code>us-east-1</code>.</p> </li> <li>
+   * <p>Its status is <code>ACTIVE</code>.</p> </li> <li> <p>Its type is
+   * <code>ROOT</code> or <code>SUBORDINATE</code>. A subordinate certificate
+   * authority must chain up to a root certificate authority, which is the
+   * certificate IAM publishes as the trust anchor.</p> </li> <li> <p>Its key
+   * algorithm is one of <code>EC_prime256v1</code>, <code>EC_secp384r1</code>,
+   * <code>EC_secp521r1</code>, <code>RSA_2048</code>, <code>RSA_3072</code> or
+   * <code>RSA_4096</code>. ML-DSA and SM2 keys are not supported.</p> </li> <li>
+   * <p>It is a service-affiliated certificate authority created for use with IAM
+   * Workload Identity, with a <code>UsageMode</code> of
+   * <code>SERVICE_AFFILIATED</code> and a service affiliation code of
+   * <code>IAM_WORKLOAD_IDENTITY</code>.</p> </li> </ul> <p>IAM chooses the signature
+   * algorithm from the certificate authority's key algorithm rather than from the
+   * certificate authority's configured signing algorithm:</p> <ul> <li> <p>
+   * <code>EC_prime256v1</code> signs with <code>ECDSA_SHA_256</code>.</p> </li> <li>
+   * <p> <code>EC_secp384r1</code> signs with <code>ECDSA_SHA_384</code>.</p> </li>
+   * <li> <p> <code>EC_secp521r1</code> signs with <code>ECDSA_SHA_512</code>.</p>
+   * </li> <li> <p> <code>RSA_2048</code> signs with
+   * <code>RSASSA_PKCS1_V1_5_SHA_256</code>.</p> </li> <li> <p> <code>RSA_3072</code>
+   * and <code>RSA_4096</code> sign with <code>RSASSA_PKCS1_V1_5_SHA_384</code>.</p>
+   * </li> </ul>  <p>IAM calls Amazon Web Services Private CA with your
+   * credentials, so you need the <code>acm-pca</code> permissions on the certificate
+   * authority. If the certificate authority is in another account, that certificate
+   * authority's resource policy must grant them too.</p> <p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProviderOutboundSigner">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateWorkloadIdentityProviderOutboundSignerOutcome CreateWorkloadIdentityProviderOutboundSigner(
+      const Model::CreateWorkloadIdentityProviderOutboundSignerRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateWorkloadIdentityProviderOutboundSigner that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename CreateWorkloadIdentityProviderOutboundSignerRequestT = Model::CreateWorkloadIdentityProviderOutboundSignerRequest>
+  Model::CreateWorkloadIdentityProviderOutboundSignerOutcomeCallable CreateWorkloadIdentityProviderOutboundSignerCallable(
+      const CreateWorkloadIdentityProviderOutboundSignerRequestT& request) const {
+    return SubmitCallable(&IAMClient::CreateWorkloadIdentityProviderOutboundSigner, request);
+  }
+
+  /**
+   * An Async wrapper for CreateWorkloadIdentityProviderOutboundSigner that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename CreateWorkloadIdentityProviderOutboundSignerRequestT = Model::CreateWorkloadIdentityProviderOutboundSignerRequest>
+  void CreateWorkloadIdentityProviderOutboundSignerAsync(
+      const CreateWorkloadIdentityProviderOutboundSignerRequestT& request,
+      const CreateWorkloadIdentityProviderOutboundSignerResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::CreateWorkloadIdentityProviderOutboundSigner, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a workload identity template under a workload identity provider.</p>
+   * <p>The operation accepts two mutually exclusive modes, and the member you supply
+   * decides which one you are in. <code>TemplateDefinition</code> puts the request
+   * in template definition mode, and <code>PathPattern</code> puts it in direct
+   * authoring mode.</p> <p>Use template definition mode when a service-owned
+   * definition already covers the workload you are onboarding. IAM then renders the
+   * pattern and the attestation policy for you, so there is less to get wrong. Use
+   * direct authoring mode when no definition covers your case, or when you need a
+   * pattern or an attestation policy that the available definitions do not
+   * offer.</p> <ul> <li> <p> <b>Template definition mode</b> – You name a
+   * service-owned definition through <code>TemplateDefinition</code> and supply only
+   * the values that definition leaves open. <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html">WorkloadIdentityTemplateDefinitionType</a>
+   * carries which values a given definition leaves open and the name it gives each
+   * one. IAM renders <code>PathPattern</code> and <code>AttestationPolicy</code>
+   * from the definition, so you author neither. In this mode, <code>Tags</code> is
+   * the only other request parameter you can supply.</p> </li> <li> <p> <b>Direct
+   * authoring mode</b> – You must supply <code>Name</code>,
+   * <code>WorkloadIdentityProviderArn</code> and <code>PathPattern</code> yourself,
+   * and you can supply <code>Description</code>, <code>PathPrefix</code>,
+   * <code>AttestationPolicy</code> and <code>Tags</code>.</p> </li> </ul> <p>Because
+   * the two modes make different members mandatory, no member of this request is
+   * unconditionally required, and every parameter below therefore reads
+   * <code>Required: No</code>. The per-mode rules are what govern.
+   * <code>TemplateDefinition</code> is required in template definition mode and
+   * forbidden in direct authoring mode. <code>Name</code>,
+   * <code>WorkloadIdentityProviderArn</code> and <code>PathPattern</code> are
+   * required in direct authoring mode and forbidden in template definition mode,
+   * where IAM renders all three from the definition.</p> <p>
+   * <code>AttestationPolicy</code> is optional on this operation. A policy supplied
+   * here is equivalent to one supplied later by <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html">PutWorkloadIdentityTemplateAttestationPolicy</a>,
+   * and a template created without one admits nothing until a policy is
+   * set.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateWorkloadIdentityTemplateOutcome CreateWorkloadIdentityTemplate(
+      const Model::CreateWorkloadIdentityTemplateRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for CreateWorkloadIdentityTemplate that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateWorkloadIdentityTemplateRequestT = Model::CreateWorkloadIdentityTemplateRequest>
+  Model::CreateWorkloadIdentityTemplateOutcomeCallable CreateWorkloadIdentityTemplateCallable(
+      const CreateWorkloadIdentityTemplateRequestT& request = {}) const {
+    return SubmitCallable(&IAMClient::CreateWorkloadIdentityTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for CreateWorkloadIdentityTemplate that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateWorkloadIdentityTemplateRequestT = Model::CreateWorkloadIdentityTemplateRequest>
+  void CreateWorkloadIdentityTemplateAsync(const CreateWorkloadIdentityTemplateResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                           const CreateWorkloadIdentityTemplateRequestT& request = {}) const {
+    return SubmitAsync(&IAMClient::CreateWorkloadIdentityTemplate, request, handler, context);
   }
 
   /**
@@ -1308,12 +1520,13 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
-   * <p>Deletes an OpenID Connect identity provider (IdP) resource object in IAM.</p>
+   * <p>Deletes an OpenID Connect identity provider (IdP) resource object in IAM.
+   * Deleting the provider also deletes its trusted identity propagation context
+   * provider and removes any IAM Identity Center instance association.</p>
    * <p>Deleting an IAM OIDC provider resource does not update any roles that
    * reference the provider as a principal in their trust policies. Any attempt to
-   * assume a role that references a deleted provider fails.</p> <p>This operation is
-   * idempotent; it does not fail or return an error if you call the operation for a
-   * provider that does not exist.</p><p><h3>See Also:</h3>   <a
+   * assume a role that references a deleted provider fails.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteOpenIDConnectProvider">AWS
    * API Reference</a></p>
    */
@@ -1899,6 +2112,203 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Deletes a workload identity provider.</p> <p>The provider must be empty
+   * first. A workload identity template that still references it causes
+   * <code>DeleteConflictException</code>. Delete every X.509 outbound signer on the
+   * provider before you delete the provider itself. A provider that does not exist
+   * returns <code>NoSuchEntityException</code> rather than success, so a
+   * mis-addressed ARN cannot read as a completed delete.</p> <p>The response carries
+   * a <code>DeletionTaskId</code>, a unique token that expires 24 hours after the
+   * call. Pass it to <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html">GetWorkloadIdentityProviderDeletionStatus</a>
+   * to read the status of the deletion.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProvider">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteWorkloadIdentityProviderOutcome DeleteWorkloadIdentityProvider(
+      const Model::DeleteWorkloadIdentityProviderRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteWorkloadIdentityProvider that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteWorkloadIdentityProviderRequestT = Model::DeleteWorkloadIdentityProviderRequest>
+  Model::DeleteWorkloadIdentityProviderOutcomeCallable DeleteWorkloadIdentityProviderCallable(
+      const DeleteWorkloadIdentityProviderRequestT& request) const {
+    return SubmitCallable(&IAMClient::DeleteWorkloadIdentityProvider, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteWorkloadIdentityProvider that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteWorkloadIdentityProviderRequestT = Model::DeleteWorkloadIdentityProviderRequest>
+  void DeleteWorkloadIdentityProviderAsync(const DeleteWorkloadIdentityProviderRequestT& request,
+                                           const DeleteWorkloadIdentityProviderResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::DeleteWorkloadIdentityProvider, request, handler, context);
+  }
+
+  /**
+   * <p>Permanently removes one X.509 outbound signer entry from a workload identity
+   * provider. The provider stops signing with that entry's certificate authority,
+   * and IAM stops publishing the entry's trust material. The certificate authority
+   * itself is not deleted.</p> <p>For an organization-scoped provider, only the
+   * organization's management account or a delegated administrator can call this
+   * operation.</p>  <p>Credentials issued by a deleted signer can no
+   * longer be verified. To stop signing while keeping existing credentials
+   * verifiable, use <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>
+   * and wait until the signer is <code>INACTIVE</code> before you delete it.</p>
+   *  <p>You can delete a <code>VALIDATING</code> or an
+   * <code>INACTIVE</code> entry. IAM rejects an <code>ACTIVE</code> or an
+   * <code>IN_TRANSITION</code> entry with <code>InvalidInputException</code>, so
+   * disable the signer first.</p> <p>You identify the entry by its certificate
+   * authority, through the identifier and the account. IAM removes only that entry,
+   * even if the slot holds others. After you delete the last entry in a slot, <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a>
+   * can fill the slot again.</p> <p>IAM releases the association in Amazon Web
+   * Services Private CA using your credentials. If Amazon Web Services Private CA
+   * refuses to release the association, IAM removes nothing. If Amazon Web Services
+   * Private CA reports that the association is already gone, the deletion goes
+   * ahead. In neither case is the certificate authority or its certificate deleted.
+   * The certificate authority remains in Amazon Web Services Private CA in your
+   * account, and deleting it there is a separate action that you take yourself.</p>
+   * <p>Delete every X.509 outbound signer on a provider before you delete the
+   * provider itself.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderOutboundSigner">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteWorkloadIdentityProviderOutboundSignerOutcome DeleteWorkloadIdentityProviderOutboundSigner(
+      const Model::DeleteWorkloadIdentityProviderOutboundSignerRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteWorkloadIdentityProviderOutboundSigner that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DeleteWorkloadIdentityProviderOutboundSignerRequestT = Model::DeleteWorkloadIdentityProviderOutboundSignerRequest>
+  Model::DeleteWorkloadIdentityProviderOutboundSignerOutcomeCallable DeleteWorkloadIdentityProviderOutboundSignerCallable(
+      const DeleteWorkloadIdentityProviderOutboundSignerRequestT& request) const {
+    return SubmitCallable(&IAMClient::DeleteWorkloadIdentityProviderOutboundSigner, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteWorkloadIdentityProviderOutboundSigner that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DeleteWorkloadIdentityProviderOutboundSignerRequestT = Model::DeleteWorkloadIdentityProviderOutboundSignerRequest>
+  void DeleteWorkloadIdentityProviderOutboundSignerAsync(
+      const DeleteWorkloadIdentityProviderOutboundSignerRequestT& request,
+      const DeleteWorkloadIdentityProviderOutboundSignerResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::DeleteWorkloadIdentityProviderOutboundSigner, request, handler, context);
+  }
+
+  /**
+   * <p>Removes the resource policy from a workload identity provider and leaves the
+   * provider in place.</p>  <p>Removing the policy while member accounts
+   * hold records bound to this provider leaves those members unable to delete their
+   * own records, because <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>
+   * requires <code>iam:DisassociateWorkloadIdentityTemplate</code> permission on the
+   * provider.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderResourcePolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteWorkloadIdentityProviderResourcePolicyOutcome DeleteWorkloadIdentityProviderResourcePolicy(
+      const Model::DeleteWorkloadIdentityProviderResourcePolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteWorkloadIdentityProviderResourcePolicy that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DeleteWorkloadIdentityProviderResourcePolicyRequestT = Model::DeleteWorkloadIdentityProviderResourcePolicyRequest>
+  Model::DeleteWorkloadIdentityProviderResourcePolicyOutcomeCallable DeleteWorkloadIdentityProviderResourcePolicyCallable(
+      const DeleteWorkloadIdentityProviderResourcePolicyRequestT& request) const {
+    return SubmitCallable(&IAMClient::DeleteWorkloadIdentityProviderResourcePolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteWorkloadIdentityProviderResourcePolicy that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DeleteWorkloadIdentityProviderResourcePolicyRequestT = Model::DeleteWorkloadIdentityProviderResourcePolicyRequest>
+  void DeleteWorkloadIdentityProviderResourcePolicyAsync(
+      const DeleteWorkloadIdentityProviderResourcePolicyRequestT& request,
+      const DeleteWorkloadIdentityProviderResourcePolicyResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::DeleteWorkloadIdentityProviderResourcePolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a workload identity template, addressed by its own ARN. A template
+   * that does not exist returns <code>NoSuchEntityException</code> rather than
+   * success, so a mis-addressed ARN cannot read as a completed delete.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteWorkloadIdentityTemplateOutcome DeleteWorkloadIdentityTemplate(
+      const Model::DeleteWorkloadIdentityTemplateRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteWorkloadIdentityTemplate that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteWorkloadIdentityTemplateRequestT = Model::DeleteWorkloadIdentityTemplateRequest>
+  Model::DeleteWorkloadIdentityTemplateOutcomeCallable DeleteWorkloadIdentityTemplateCallable(
+      const DeleteWorkloadIdentityTemplateRequestT& request) const {
+    return SubmitCallable(&IAMClient::DeleteWorkloadIdentityTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteWorkloadIdentityTemplate that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteWorkloadIdentityTemplateRequestT = Model::DeleteWorkloadIdentityTemplateRequest>
+  void DeleteWorkloadIdentityTemplateAsync(const DeleteWorkloadIdentityTemplateRequestT& request,
+                                           const DeleteWorkloadIdentityTemplateResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::DeleteWorkloadIdentityTemplate, request, handler, context);
+  }
+
+  /**
+   * <p>Removes a workload identity template's attestation policy and leaves the
+   * template itself in place. The template admits nothing until a policy is set
+   * again.</p> <p>A template that holds no policy returns
+   * <code>NoSuchEntityException</code> rather than success.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplateAttestationPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteWorkloadIdentityTemplateAttestationPolicyOutcome DeleteWorkloadIdentityTemplateAttestationPolicy(
+      const Model::DeleteWorkloadIdentityTemplateAttestationPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteWorkloadIdentityTemplateAttestationPolicy that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <
+      typename DeleteWorkloadIdentityTemplateAttestationPolicyRequestT = Model::DeleteWorkloadIdentityTemplateAttestationPolicyRequest>
+  Model::DeleteWorkloadIdentityTemplateAttestationPolicyOutcomeCallable DeleteWorkloadIdentityTemplateAttestationPolicyCallable(
+      const DeleteWorkloadIdentityTemplateAttestationPolicyRequestT& request) const {
+    return SubmitCallable(&IAMClient::DeleteWorkloadIdentityTemplateAttestationPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteWorkloadIdentityTemplateAttestationPolicy that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <
+      typename DeleteWorkloadIdentityTemplateAttestationPolicyRequestT = Model::DeleteWorkloadIdentityTemplateAttestationPolicyRequest>
+  void DeleteWorkloadIdentityTemplateAttestationPolicyAsync(
+      const DeleteWorkloadIdentityTemplateAttestationPolicyRequestT& request,
+      const DeleteWorkloadIdentityTemplateAttestationPolicyResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::DeleteWorkloadIdentityTemplateAttestationPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Removes the specified managed policy from the specified IAM group.</p> <p>A
    * group can also have inline policies embedded with it. To delete an inline
    * policy, use <a
@@ -1995,6 +2405,54 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   void DetachUserPolicyAsync(const DetachUserPolicyRequestT& request, const DetachUserPolicyResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&IAMClient::DetachUserPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Disables your organization's ability to create organization-level resources.
+   * An organization-level resource is an IAM resource that your organization owns
+   * instead of an individual Amazon Web Services account owning it. After you
+   * disable this capability, your organization returns to its default state and
+   * cannot create organization-level resources until the management account enables
+   * the capability again.</p> <p>The organization-level resources that this
+   * capability governs include workload identity providers and workload identity
+   * templates that you create with a <code>ResourceScope</code> of
+   * <code>ORGANIZATION</code>.</p> <p>Delete your organization's organization-level
+   * resources before you call this operation. If any organization-level resource
+   * still exists, IAM rejects the request with
+   * <code>OrganizationLevelResourcesExistException</code>. To delete an
+   * organization-scoped workload identity provider or workload identity template,
+   * see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a>
+   * and <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>.</p>
+   * <p>This operation acts on the organization that the calling account belongs to.
+   * Only the management account of that organization can call this operation. A
+   * delegated administrator for IAM cannot call it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableOrganizationLevelResources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisableOrganizationLevelResourcesOutcome DisableOrganizationLevelResources(
+      const Model::DisableOrganizationLevelResourcesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DisableOrganizationLevelResources that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DisableOrganizationLevelResourcesRequestT = Model::DisableOrganizationLevelResourcesRequest>
+  Model::DisableOrganizationLevelResourcesOutcomeCallable DisableOrganizationLevelResourcesCallable(
+      const DisableOrganizationLevelResourcesRequestT& request = {}) const {
+    return SubmitCallable(&IAMClient::DisableOrganizationLevelResources, request);
+  }
+
+  /**
+   * An Async wrapper for DisableOrganizationLevelResources that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DisableOrganizationLevelResourcesRequestT = Model::DisableOrganizationLevelResourcesRequest>
+  void DisableOrganizationLevelResourcesAsync(const DisableOrganizationLevelResourcesResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                              const DisableOrganizationLevelResourcesRequestT& request = {}) const {
+    return SubmitAsync(&IAMClient::DisableOrganizationLevelResources, request, handler, context);
   }
 
   /**
@@ -2097,6 +2555,52 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Immediately stops a workload identity provider from issuing X.509
+   * credentials.</p> <p>For an organization-scoped provider, only the organization's
+   * management account or a delegated administrator can call this operation.</p>
+   * <ul> <li> <p> <b>It stops every X.509 signer that is signing or waiting to
+   * sign</b> – That includes both halves of a rotation in progress, across all
+   * slots. A signing entry gets an <code>EndSigningTime</code> of now, and an entry
+   * still in <code>IN_TRANSITION</code> stops before it ever signs.</p> </li> <li>
+   * <p> <b>It keeps trust material published for 12 hours</b> – Every stopped entry
+   * gets a <code>DiscoveryExpirationTime</code> of now plus 12 hours, so credentials
+   * it already issued keep verifying. Stopped entries become
+   * <code>VALIDATING</code>, then <code>INACTIVE</code> after 12 hours.</p> </li>
+   * <li> <p> <b>It removes nothing</b> – IAM keeps the certificate authority
+   * associations and the signer configuration, so <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html">EnableWorkloadIdentityProviderOutboundSigner</a>
+   * can resume signing.</p> </li> <li> <p> <b>It is idempotent</b> – Calling it
+   * again while a signer is still <code>VALIDATING</code> succeeds and changes
+   * nothing.</p> </li> </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableWorkloadIdentityProviderOutboundSigner">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisableWorkloadIdentityProviderOutboundSignerOutcome DisableWorkloadIdentityProviderOutboundSigner(
+      const Model::DisableWorkloadIdentityProviderOutboundSignerRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisableWorkloadIdentityProviderOutboundSigner that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DisableWorkloadIdentityProviderOutboundSignerRequestT = Model::DisableWorkloadIdentityProviderOutboundSignerRequest>
+  Model::DisableWorkloadIdentityProviderOutboundSignerOutcomeCallable DisableWorkloadIdentityProviderOutboundSignerCallable(
+      const DisableWorkloadIdentityProviderOutboundSignerRequestT& request) const {
+    return SubmitCallable(&IAMClient::DisableWorkloadIdentityProviderOutboundSigner, request);
+  }
+
+  /**
+   * An Async wrapper for DisableWorkloadIdentityProviderOutboundSigner that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DisableWorkloadIdentityProviderOutboundSignerRequestT = Model::DisableWorkloadIdentityProviderOutboundSignerRequest>
+  void DisableWorkloadIdentityProviderOutboundSignerAsync(
+      const DisableWorkloadIdentityProviderOutboundSignerRequestT& request,
+      const DisableWorkloadIdentityProviderOutboundSignerResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::DisableWorkloadIdentityProviderOutboundSigner, request, handler, context);
+  }
+
+  /**
    * <p>Enables the specified MFA device and associates it with the specified IAM
    * user. When enabled, the MFA device is required for every subsequent login by the
    * IAM user associated with the device.</p><p><h3>See Also:</h3>   <a
@@ -2121,6 +2625,61 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   void EnableMFADeviceAsync(const EnableMFADeviceRequestT& request, const EnableMFADeviceResponseReceivedHandler& handler,
                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&IAMClient::EnableMFADevice, request, handler, context);
+  }
+
+  /**
+   * <p>Enables your organization to create organization-level resources. An
+   * organization-level resource is an IAM resource that your organization owns
+   * instead of an individual Amazon Web Services account owning it.</p> <p>Creating
+   * organization-level resources is an opt-in capability. Your organization cannot
+   * create organization-level resources until the management account enables the
+   * capability by calling this operation.</p> <p>The organization-level resources
+   * that this capability governs include workload identity providers and workload
+   * identity templates that you create with a <code>ResourceScope</code> of
+   * <code>ORGANIZATION</code>. For more information, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html">CreateWorkloadIdentityProvider</a>
+   * and <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html">CreateWorkloadIdentityTemplate</a>.</p>
+   * <p>This operation acts on the organization that the calling account belongs to.
+   * Only the management account of that organization can call this operation. A
+   * delegated administrator for IAM cannot call it.</p> <p>Before you call this
+   * operation, your organization must be configured with the following settings:</p>
+   * <ul> <li> <p>You must manage your Amazon Web Services accounts in <a
+   * href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html">Organizations</a>.</p>
+   * </li> <li> <p>Your organization must have All features enabled. For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available
+   * feature sets</a> in the <i>Organizations User Guide</i>.</p> </li> <li>
+   * <p>Enable trusted access for Identity and Access Management in Organizations.
+   * For details, see <a
+   * href="https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html">IAM
+   * and Organizations</a> in the <i>Organizations User Guide</i>.</p> </li>
+   * </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableOrganizationLevelResources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::EnableOrganizationLevelResourcesOutcome EnableOrganizationLevelResources(
+      const Model::EnableOrganizationLevelResourcesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for EnableOrganizationLevelResources that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename EnableOrganizationLevelResourcesRequestT = Model::EnableOrganizationLevelResourcesRequest>
+  Model::EnableOrganizationLevelResourcesOutcomeCallable EnableOrganizationLevelResourcesCallable(
+      const EnableOrganizationLevelResourcesRequestT& request = {}) const {
+    return SubmitCallable(&IAMClient::EnableOrganizationLevelResources, request);
+  }
+
+  /**
+   * An Async wrapper for EnableOrganizationLevelResources that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename EnableOrganizationLevelResourcesRequestT = Model::EnableOrganizationLevelResourcesRequest>
+  void EnableOrganizationLevelResourcesAsync(const EnableOrganizationLevelResourcesResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                             const EnableOrganizationLevelResourcesRequestT& request = {}) const {
+    return SubmitAsync(&IAMClient::EnableOrganizationLevelResources, request, handler, context);
   }
 
   /**
@@ -2239,6 +2798,52 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                                 const EnableOutboundWebIdentityFederationRequestT& request = {}) const {
     return SubmitAsync(&IAMClient::EnableOutboundWebIdentityFederation, request, handler, context);
+  }
+
+  /**
+   * <p>Resumes X.509 signing that was stopped with <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>.</p>
+   * <p>For an organization-scoped provider, only the organization's management
+   * account or a delegated administrator can call this operation.</p> <p>In each
+   * slot, IAM resumes the entry that stopped signing most recently, even if that
+   * entry has already become <code>INACTIVE</code>. Each resumed entry returns to
+   * <code>IN_TRANSITION</code> and IAM clears its end and expiration times. The
+   * entry starts signing after <code>SigningDelayInHours</code>, so its trust
+   * material reaches verifiers again first. Other entries keep retiring on their own
+   * schedule.</p> <p>Two rules govern which entries IAM can resume. IAM never
+   * resumes an entry that a cancelled rotation stopped before it ever signed, and it
+   * does resume an entry that you disabled during its <code>IN_TRANSITION</code>
+   * period.</p>  <p>IAM does not recheck the certificate authority when
+   * it resumes a signer. Confirm that the certificate authority is still active in
+   * Amazon Web Services Private CA before you enable the signer. Otherwise,
+   * credentials issued after signing resumes fail.</p> <p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableWorkloadIdentityProviderOutboundSigner">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::EnableWorkloadIdentityProviderOutboundSignerOutcome EnableWorkloadIdentityProviderOutboundSigner(
+      const Model::EnableWorkloadIdentityProviderOutboundSignerRequest& request) const;
+
+  /**
+   * A Callable wrapper for EnableWorkloadIdentityProviderOutboundSigner that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename EnableWorkloadIdentityProviderOutboundSignerRequestT = Model::EnableWorkloadIdentityProviderOutboundSignerRequest>
+  Model::EnableWorkloadIdentityProviderOutboundSignerOutcomeCallable EnableWorkloadIdentityProviderOutboundSignerCallable(
+      const EnableWorkloadIdentityProviderOutboundSignerRequestT& request) const {
+    return SubmitCallable(&IAMClient::EnableWorkloadIdentityProviderOutboundSigner, request);
+  }
+
+  /**
+   * An Async wrapper for EnableWorkloadIdentityProviderOutboundSigner that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename EnableWorkloadIdentityProviderOutboundSignerRequestT = Model::EnableWorkloadIdentityProviderOutboundSignerRequest>
+  void EnableWorkloadIdentityProviderOutboundSignerAsync(
+      const EnableWorkloadIdentityProviderOutboundSignerRequestT& request,
+      const EnableWorkloadIdentityProviderOutboundSignerResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::EnableWorkloadIdentityProviderOutboundSigner, request, handler, context);
   }
 
   /**
@@ -3640,6 +4245,167 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Retrieves a workload identity provider by ARN, including its tags and its
+   * outbound signers.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProvider">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetWorkloadIdentityProviderOutcome GetWorkloadIdentityProvider(
+      const Model::GetWorkloadIdentityProviderRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetWorkloadIdentityProvider that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetWorkloadIdentityProviderRequestT = Model::GetWorkloadIdentityProviderRequest>
+  Model::GetWorkloadIdentityProviderOutcomeCallable GetWorkloadIdentityProviderCallable(
+      const GetWorkloadIdentityProviderRequestT& request) const {
+    return SubmitCallable(&IAMClient::GetWorkloadIdentityProvider, request);
+  }
+
+  /**
+   * An Async wrapper for GetWorkloadIdentityProvider that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetWorkloadIdentityProviderRequestT = Model::GetWorkloadIdentityProviderRequest>
+  void GetWorkloadIdentityProviderAsync(const GetWorkloadIdentityProviderRequestT& request,
+                                        const GetWorkloadIdentityProviderResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::GetWorkloadIdentityProvider, request, handler, context);
+  }
+
+  /**
+   * <p>Reads the status of the deletion whose identifier <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a>
+   * returned. Only the account that sent the delete can read it, and only until the
+   * identifier expires.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderDeletionStatus">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetWorkloadIdentityProviderDeletionStatusOutcome GetWorkloadIdentityProviderDeletionStatus(
+      const Model::GetWorkloadIdentityProviderDeletionStatusRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetWorkloadIdentityProviderDeletionStatus that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename GetWorkloadIdentityProviderDeletionStatusRequestT = Model::GetWorkloadIdentityProviderDeletionStatusRequest>
+  Model::GetWorkloadIdentityProviderDeletionStatusOutcomeCallable GetWorkloadIdentityProviderDeletionStatusCallable(
+      const GetWorkloadIdentityProviderDeletionStatusRequestT& request) const {
+    return SubmitCallable(&IAMClient::GetWorkloadIdentityProviderDeletionStatus, request);
+  }
+
+  /**
+   * An Async wrapper for GetWorkloadIdentityProviderDeletionStatus that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename GetWorkloadIdentityProviderDeletionStatusRequestT = Model::GetWorkloadIdentityProviderDeletionStatusRequest>
+  void GetWorkloadIdentityProviderDeletionStatusAsync(
+      const GetWorkloadIdentityProviderDeletionStatusRequestT& request,
+      const GetWorkloadIdentityProviderDeletionStatusResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::GetWorkloadIdentityProviderDeletionStatus, request, handler, context);
+  }
+
+  /**
+   * <p>Reads the resource policy on a workload identity provider.</p> <p>
+   * <code>NoSuchEntityException</code> covers both a provider that does not exist
+   * and a provider that has no resource policy.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderResourcePolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetWorkloadIdentityProviderResourcePolicyOutcome GetWorkloadIdentityProviderResourcePolicy(
+      const Model::GetWorkloadIdentityProviderResourcePolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetWorkloadIdentityProviderResourcePolicy that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename GetWorkloadIdentityProviderResourcePolicyRequestT = Model::GetWorkloadIdentityProviderResourcePolicyRequest>
+  Model::GetWorkloadIdentityProviderResourcePolicyOutcomeCallable GetWorkloadIdentityProviderResourcePolicyCallable(
+      const GetWorkloadIdentityProviderResourcePolicyRequestT& request) const {
+    return SubmitCallable(&IAMClient::GetWorkloadIdentityProviderResourcePolicy, request);
+  }
+
+  /**
+   * An Async wrapper for GetWorkloadIdentityProviderResourcePolicy that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename GetWorkloadIdentityProviderResourcePolicyRequestT = Model::GetWorkloadIdentityProviderResourcePolicyRequest>
+  void GetWorkloadIdentityProviderResourcePolicyAsync(
+      const GetWorkloadIdentityProviderResourcePolicyRequestT& request,
+      const GetWorkloadIdentityProviderResourcePolicyResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::GetWorkloadIdentityProviderResourcePolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a workload identity template, including its tags, addressed by its
+   * own ARN rather than by any name.</p> <p>The attestation policy is deliberately
+   * not returned here. It is read through <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html">GetWorkloadIdentityTemplateAttestationPolicy</a>,
+   * so a principal that is granted the template read does not thereby learn what the
+   * template will attest.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetWorkloadIdentityTemplateOutcome GetWorkloadIdentityTemplate(
+      const Model::GetWorkloadIdentityTemplateRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetWorkloadIdentityTemplate that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetWorkloadIdentityTemplateRequestT = Model::GetWorkloadIdentityTemplateRequest>
+  Model::GetWorkloadIdentityTemplateOutcomeCallable GetWorkloadIdentityTemplateCallable(
+      const GetWorkloadIdentityTemplateRequestT& request) const {
+    return SubmitCallable(&IAMClient::GetWorkloadIdentityTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for GetWorkloadIdentityTemplate that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetWorkloadIdentityTemplateRequestT = Model::GetWorkloadIdentityTemplateRequest>
+  void GetWorkloadIdentityTemplateAsync(const GetWorkloadIdentityTemplateRequestT& request,
+                                        const GetWorkloadIdentityTemplateResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::GetWorkloadIdentityTemplate, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a workload identity template's attestation policy.</p> <p>
+   * <code>NoSuchEntityException</code> covers both a template that does not exist
+   * and a template that holds no policy.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplateAttestationPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetWorkloadIdentityTemplateAttestationPolicyOutcome GetWorkloadIdentityTemplateAttestationPolicy(
+      const Model::GetWorkloadIdentityTemplateAttestationPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetWorkloadIdentityTemplateAttestationPolicy that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename GetWorkloadIdentityTemplateAttestationPolicyRequestT = Model::GetWorkloadIdentityTemplateAttestationPolicyRequest>
+  Model::GetWorkloadIdentityTemplateAttestationPolicyOutcomeCallable GetWorkloadIdentityTemplateAttestationPolicyCallable(
+      const GetWorkloadIdentityTemplateAttestationPolicyRequestT& request) const {
+    return SubmitCallable(&IAMClient::GetWorkloadIdentityTemplateAttestationPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for GetWorkloadIdentityTemplateAttestationPolicy that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename GetWorkloadIdentityTemplateAttestationPolicyRequestT = Model::GetWorkloadIdentityTemplateAttestationPolicyRequest>
+  void GetWorkloadIdentityTemplateAttestationPolicyAsync(
+      const GetWorkloadIdentityTemplateAttestationPolicyRequestT& request,
+      const GetWorkloadIdentityTemplateAttestationPolicyResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::GetWorkloadIdentityTemplateAttestationPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Returns information about the access key IDs associated with the specified
    * IAM user. If there is none, the operation returns an empty list.</p> <p>Although
    * each user is limited to a small number of keys, you can still paginate the
@@ -4914,6 +5680,200 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Lists every outbound signer of a workload identity provider: X.509 and JWT,
+   * in every status, including retired (<code>INACTIVE</code>) entries.</p> <p>For
+   * an organization-scoped provider, any account in the organization can call this
+   * operation.</p> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a>
+   * also returns the provider's signers, but at most ten per credential format and
+   * without retired entries. Use this operation to see every entry, for example to
+   * find retired entries to delete.</p> <ul> <li> <p> <b>One flat list</b> –
+   * <code>SignerType</code> on each entry tells you its format and which member of
+   * <code>Configuration</code> is set.</p> </li> <li> <p> <b>Consistent order, not
+   * chronological</b> – Signers are returned in the same order on every call, but
+   * that order is not by signing time, so a signer recorded later can appear before
+   * one recorded earlier. Sort on <code>StartSigningTime</code> if you need time
+   * order.</p> </li> <li> <p> <b>Consistent paging</b> – Signers created or deleted
+   * between calls do not shift the page boundary, so each entry appears at most
+   * once.</p> </li> <li> <p> <b>Markers are tied to the request</b> – A marker only
+   * works with the same provider ARN, spelled exactly as in the request that
+   * returned it.</p> </li> </ul> <p>A provider with no signers returns an empty list
+   * with <code>IsTruncated</code> set to <code>false</code>. You can paginate the
+   * results using the <code>MaxItems</code> and <code>Marker</code> parameters. If
+   * <code>IsTruncated</code> is <code>true</code>, pass the returned
+   * <code>Marker</code> in the next request to retrieve the next page, and repeat
+   * until <code>IsTruncated</code> is <code>false</code>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderOutboundSigners">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListWorkloadIdentityProviderOutboundSignersOutcome ListWorkloadIdentityProviderOutboundSigners(
+      const Model::ListWorkloadIdentityProviderOutboundSignersRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListWorkloadIdentityProviderOutboundSigners that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename ListWorkloadIdentityProviderOutboundSignersRequestT = Model::ListWorkloadIdentityProviderOutboundSignersRequest>
+  Model::ListWorkloadIdentityProviderOutboundSignersOutcomeCallable ListWorkloadIdentityProviderOutboundSignersCallable(
+      const ListWorkloadIdentityProviderOutboundSignersRequestT& request) const {
+    return SubmitCallable(&IAMClient::ListWorkloadIdentityProviderOutboundSigners, request);
+  }
+
+  /**
+   * An Async wrapper for ListWorkloadIdentityProviderOutboundSigners that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename ListWorkloadIdentityProviderOutboundSignersRequestT = Model::ListWorkloadIdentityProviderOutboundSignersRequest>
+  void ListWorkloadIdentityProviderOutboundSignersAsync(
+      const ListWorkloadIdentityProviderOutboundSignersRequestT& request,
+      const ListWorkloadIdentityProviderOutboundSignersResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::ListWorkloadIdentityProviderOutboundSigners, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the tags that are attached to the specified workload identity provider.
+   * If no tags are attached to the specified resource, the response contains an
+   * empty list. For more information about tagging, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM
+   * resources</a> in the <i>IAM User Guide</i>.</p> <p>You can paginate the results
+   * using the <code>MaxItems</code> and <code>Marker</code> parameters. If
+   * <code>IsTruncated</code> is <code>true</code>, pass the returned
+   * <code>Marker</code> in the next request to retrieve the next page.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderTags">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListWorkloadIdentityProviderTagsOutcome ListWorkloadIdentityProviderTags(
+      const Model::ListWorkloadIdentityProviderTagsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListWorkloadIdentityProviderTags that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename ListWorkloadIdentityProviderTagsRequestT = Model::ListWorkloadIdentityProviderTagsRequest>
+  Model::ListWorkloadIdentityProviderTagsOutcomeCallable ListWorkloadIdentityProviderTagsCallable(
+      const ListWorkloadIdentityProviderTagsRequestT& request) const {
+    return SubmitCallable(&IAMClient::ListWorkloadIdentityProviderTags, request);
+  }
+
+  /**
+   * An Async wrapper for ListWorkloadIdentityProviderTags that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListWorkloadIdentityProviderTagsRequestT = Model::ListWorkloadIdentityProviderTagsRequest>
+  void ListWorkloadIdentityProviderTagsAsync(const ListWorkloadIdentityProviderTagsRequestT& request,
+                                             const ListWorkloadIdentityProviderTagsResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::ListWorkloadIdentityProviderTags, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the workload identity providers in one collection. If there are none,
+   * the operation returns an empty list.</p> <p> <code>ResourceScope</code> selects
+   * the collection and defaults to <code>ACCOUNT</code>, matching the create
+   * default, so you list an organization's providers by passing
+   * <code>ORGANIZATION</code>.</p> <p>You can paginate the results using the
+   * <code>MaxItems</code> and <code>Marker</code> parameters.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviders">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListWorkloadIdentityProvidersOutcome ListWorkloadIdentityProviders(
+      const Model::ListWorkloadIdentityProvidersRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListWorkloadIdentityProviders that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListWorkloadIdentityProvidersRequestT = Model::ListWorkloadIdentityProvidersRequest>
+  Model::ListWorkloadIdentityProvidersOutcomeCallable ListWorkloadIdentityProvidersCallable(
+      const ListWorkloadIdentityProvidersRequestT& request = {}) const {
+    return SubmitCallable(&IAMClient::ListWorkloadIdentityProviders, request);
+  }
+
+  /**
+   * An Async wrapper for ListWorkloadIdentityProviders that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListWorkloadIdentityProvidersRequestT = Model::ListWorkloadIdentityProvidersRequest>
+  void ListWorkloadIdentityProvidersAsync(const ListWorkloadIdentityProvidersResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                          const ListWorkloadIdentityProvidersRequestT& request = {}) const {
+    return SubmitAsync(&IAMClient::ListWorkloadIdentityProviders, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the tags that are attached to the specified workload identity template.
+   * If no tags are attached to the specified resource, the response contains an
+   * empty list. For more information about tagging, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM
+   * resources</a> in the <i>IAM User Guide</i>.</p> <p>You can paginate the results
+   * using the <code>MaxItems</code> and <code>Marker</code> parameters. If
+   * <code>IsTruncated</code> is <code>true</code>, pass the returned
+   * <code>Marker</code> in the next request to retrieve the next page.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplateTags">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListWorkloadIdentityTemplateTagsOutcome ListWorkloadIdentityTemplateTags(
+      const Model::ListWorkloadIdentityTemplateTagsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListWorkloadIdentityTemplateTags that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename ListWorkloadIdentityTemplateTagsRequestT = Model::ListWorkloadIdentityTemplateTagsRequest>
+  Model::ListWorkloadIdentityTemplateTagsOutcomeCallable ListWorkloadIdentityTemplateTagsCallable(
+      const ListWorkloadIdentityTemplateTagsRequestT& request) const {
+    return SubmitCallable(&IAMClient::ListWorkloadIdentityTemplateTags, request);
+  }
+
+  /**
+   * An Async wrapper for ListWorkloadIdentityTemplateTags that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListWorkloadIdentityTemplateTagsRequestT = Model::ListWorkloadIdentityTemplateTagsRequest>
+  void ListWorkloadIdentityTemplateTagsAsync(const ListWorkloadIdentityTemplateTagsRequestT& request,
+                                             const ListWorkloadIdentityTemplateTagsResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::ListWorkloadIdentityTemplateTags, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the workload identity templates under a workload identity provider. If
+   * there are none, the operation returns an empty list.</p> <p>You can paginate the
+   * results using the <code>MaxItems</code> and <code>Marker</code>
+   * parameters.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplates">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListWorkloadIdentityTemplatesOutcome ListWorkloadIdentityTemplates(
+      const Model::ListWorkloadIdentityTemplatesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListWorkloadIdentityTemplates that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListWorkloadIdentityTemplatesRequestT = Model::ListWorkloadIdentityTemplatesRequest>
+  Model::ListWorkloadIdentityTemplatesOutcomeCallable ListWorkloadIdentityTemplatesCallable(
+      const ListWorkloadIdentityTemplatesRequestT& request) const {
+    return SubmitCallable(&IAMClient::ListWorkloadIdentityTemplates, request);
+  }
+
+  /**
+   * An Async wrapper for ListWorkloadIdentityTemplates that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListWorkloadIdentityTemplatesRequestT = Model::ListWorkloadIdentityTemplatesRequest>
+  void ListWorkloadIdentityTemplatesAsync(const ListWorkloadIdentityTemplatesRequestT& request,
+                                          const ListWorkloadIdentityTemplatesResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::ListWorkloadIdentityTemplates, request, handler, context);
+  }
+
+  /**
    * <p>Sets account-level properties for the caller's Amazon Web Services account.
    * Account properties are configuration settings that control account-wide IAM
    * features such as Role Manager.</p> <p>Specify properties as key-value pairs in
@@ -5160,6 +6120,73 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   void PutUserPolicyAsync(const PutUserPolicyRequestT& request, const PutUserPolicyResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&IAMClient::PutUserPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Attaches a resource policy to a workload identity provider, or replaces the
+   * one attached. A provider carries at most one resource policy, and the policy is
+   * a property of the provider rather than a resource of its own.</p> <p>A member
+   * account binding to an organization-scoped provider needs a matching
+   * <code>Allow</code> here for <code>iam:AssociateWorkloadIdentityTemplate</code>
+   * or <code>iam:DisassociateWorkloadIdentityTemplate</code>, in addition to its own
+   * identity policy.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityProviderResourcePolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutWorkloadIdentityProviderResourcePolicyOutcome PutWorkloadIdentityProviderResourcePolicy(
+      const Model::PutWorkloadIdentityProviderResourcePolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutWorkloadIdentityProviderResourcePolicy that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename PutWorkloadIdentityProviderResourcePolicyRequestT = Model::PutWorkloadIdentityProviderResourcePolicyRequest>
+  Model::PutWorkloadIdentityProviderResourcePolicyOutcomeCallable PutWorkloadIdentityProviderResourcePolicyCallable(
+      const PutWorkloadIdentityProviderResourcePolicyRequestT& request) const {
+    return SubmitCallable(&IAMClient::PutWorkloadIdentityProviderResourcePolicy, request);
+  }
+
+  /**
+   * An Async wrapper for PutWorkloadIdentityProviderResourcePolicy that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename PutWorkloadIdentityProviderResourcePolicyRequestT = Model::PutWorkloadIdentityProviderResourcePolicyRequest>
+  void PutWorkloadIdentityProviderResourcePolicyAsync(
+      const PutWorkloadIdentityProviderResourcePolicyRequestT& request,
+      const PutWorkloadIdentityProviderResourcePolicyResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::PutWorkloadIdentityProviderResourcePolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Sets a workload identity template's attestation policy. The operation is an
+   * upsert, so any previous policy is superseded.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityTemplateAttestationPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutWorkloadIdentityTemplateAttestationPolicyOutcome PutWorkloadIdentityTemplateAttestationPolicy(
+      const Model::PutWorkloadIdentityTemplateAttestationPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutWorkloadIdentityTemplateAttestationPolicy that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename PutWorkloadIdentityTemplateAttestationPolicyRequestT = Model::PutWorkloadIdentityTemplateAttestationPolicyRequest>
+  Model::PutWorkloadIdentityTemplateAttestationPolicyOutcomeCallable PutWorkloadIdentityTemplateAttestationPolicyCallable(
+      const PutWorkloadIdentityTemplateAttestationPolicyRequestT& request) const {
+    return SubmitCallable(&IAMClient::PutWorkloadIdentityTemplateAttestationPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for PutWorkloadIdentityTemplateAttestationPolicy that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename PutWorkloadIdentityTemplateAttestationPolicyRequestT = Model::PutWorkloadIdentityTemplateAttestationPolicyRequest>
+  void PutWorkloadIdentityTemplateAttestationPolicyAsync(
+      const PutWorkloadIdentityTemplateAttestationPolicyRequestT& request,
+      const PutWorkloadIdentityTemplateAttestationPolicyResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::PutWorkloadIdentityTemplateAttestationPolicy, request, handler, context);
   }
 
   /**
@@ -6003,6 +7030,78 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Adds tags to the specified workload identity provider. A supplied key
+   * replaces the value of an existing tag with that key, and tags with other keys
+   * are unchanged. Tag keys are case sensitive. A request that would leave the
+   * provider with two tag keys that differ only in case is rejected with
+   * <code>InvalidInputException</code>, whether both keys are in the request or one
+   * is already attached. For more information about tagging, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM
+   * resources</a> in the <i>IAM User Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityProvider">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::TagWorkloadIdentityProviderOutcome TagWorkloadIdentityProvider(
+      const Model::TagWorkloadIdentityProviderRequest& request) const;
+
+  /**
+   * A Callable wrapper for TagWorkloadIdentityProvider that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename TagWorkloadIdentityProviderRequestT = Model::TagWorkloadIdentityProviderRequest>
+  Model::TagWorkloadIdentityProviderOutcomeCallable TagWorkloadIdentityProviderCallable(
+      const TagWorkloadIdentityProviderRequestT& request) const {
+    return SubmitCallable(&IAMClient::TagWorkloadIdentityProvider, request);
+  }
+
+  /**
+   * An Async wrapper for TagWorkloadIdentityProvider that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename TagWorkloadIdentityProviderRequestT = Model::TagWorkloadIdentityProviderRequest>
+  void TagWorkloadIdentityProviderAsync(const TagWorkloadIdentityProviderRequestT& request,
+                                        const TagWorkloadIdentityProviderResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::TagWorkloadIdentityProvider, request, handler, context);
+  }
+
+  /**
+   * <p>Adds tags to the specified workload identity template. A supplied key
+   * replaces the value of an existing tag with that key, and tags with other keys
+   * are unchanged. Tag keys are case sensitive. A request that would leave the
+   * template with two tag keys that differ only in case is rejected with
+   * <code>InvalidInputException</code>, whether both keys are in the request or one
+   * is already attached. For more information about tagging, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM
+   * resources</a> in the <i>IAM User Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::TagWorkloadIdentityTemplateOutcome TagWorkloadIdentityTemplate(
+      const Model::TagWorkloadIdentityTemplateRequest& request) const;
+
+  /**
+   * A Callable wrapper for TagWorkloadIdentityTemplate that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename TagWorkloadIdentityTemplateRequestT = Model::TagWorkloadIdentityTemplateRequest>
+  Model::TagWorkloadIdentityTemplateOutcomeCallable TagWorkloadIdentityTemplateCallable(
+      const TagWorkloadIdentityTemplateRequestT& request) const {
+    return SubmitCallable(&IAMClient::TagWorkloadIdentityTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for TagWorkloadIdentityTemplate that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename TagWorkloadIdentityTemplateRequestT = Model::TagWorkloadIdentityTemplateRequest>
+  void TagWorkloadIdentityTemplateAsync(const TagWorkloadIdentityTemplateRequestT& request,
+                                        const TagWorkloadIdentityTemplateResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::TagWorkloadIdentityTemplate, request, handler, context);
+  }
+
+  /**
    * <p>Removes the specified tags from the IAM instance profile. For more
    * information about tagging, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM
@@ -6247,6 +7346,72 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Removes the specified tag keys from the workload identity provider. In a
+   * valid request, IAM ignores keys that are not attached to the resource. For more
+   * information about tagging, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM
+   * resources</a> in the <i>IAM User Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityProvider">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UntagWorkloadIdentityProviderOutcome UntagWorkloadIdentityProvider(
+      const Model::UntagWorkloadIdentityProviderRequest& request) const;
+
+  /**
+   * A Callable wrapper for UntagWorkloadIdentityProvider that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UntagWorkloadIdentityProviderRequestT = Model::UntagWorkloadIdentityProviderRequest>
+  Model::UntagWorkloadIdentityProviderOutcomeCallable UntagWorkloadIdentityProviderCallable(
+      const UntagWorkloadIdentityProviderRequestT& request) const {
+    return SubmitCallable(&IAMClient::UntagWorkloadIdentityProvider, request);
+  }
+
+  /**
+   * An Async wrapper for UntagWorkloadIdentityProvider that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UntagWorkloadIdentityProviderRequestT = Model::UntagWorkloadIdentityProviderRequest>
+  void UntagWorkloadIdentityProviderAsync(const UntagWorkloadIdentityProviderRequestT& request,
+                                          const UntagWorkloadIdentityProviderResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::UntagWorkloadIdentityProvider, request, handler, context);
+  }
+
+  /**
+   * <p>Removes the specified tag keys from the workload identity template. In a
+   * valid request, IAM ignores keys that are not attached to the resource. For more
+   * information about tagging, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM
+   * resources</a> in the <i>IAM User Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UntagWorkloadIdentityTemplateOutcome UntagWorkloadIdentityTemplate(
+      const Model::UntagWorkloadIdentityTemplateRequest& request) const;
+
+  /**
+   * A Callable wrapper for UntagWorkloadIdentityTemplate that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UntagWorkloadIdentityTemplateRequestT = Model::UntagWorkloadIdentityTemplateRequest>
+  Model::UntagWorkloadIdentityTemplateOutcomeCallable UntagWorkloadIdentityTemplateCallable(
+      const UntagWorkloadIdentityTemplateRequestT& request) const {
+    return SubmitCallable(&IAMClient::UntagWorkloadIdentityTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for UntagWorkloadIdentityTemplate that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UntagWorkloadIdentityTemplateRequestT = Model::UntagWorkloadIdentityTemplateRequest>
+  void UntagWorkloadIdentityTemplateAsync(const UntagWorkloadIdentityTemplateRequestT& request,
+                                          const UntagWorkloadIdentityTemplateResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::UntagWorkloadIdentityTemplate, request, handler, context);
+  }
+
+  /**
    * <p>Changes the status of the specified access key from Active to Inactive, or
    * vice versa. This operation can be used to disable a user's key as part of a key
    * rotation workflow.</p> <p>If the <code>UserName</code> is not specified, the
@@ -6425,9 +7590,10 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
-   * <p>Changes the password for the specified IAM user. You can use the CLI, the
-   * Amazon Web Services API, or the <b>Users</b> page in the IAM console to change
-   * the password for any IAM user. Use <a
+   * <p>Changes the password or the maximum sign-in session duration for the
+   * specified IAM user. You can use the CLI, the Amazon Web Services API, or the
+   * <b>Users</b> page in the IAM console to change the password for any IAM user.
+   * Use <a
    * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ChangePassword.html">ChangePassword</a>
    * to change your own password in the <b>My Security Credentials</b> page in the
    * Amazon Web Services Management Console.</p> <p>For more information about
@@ -6456,6 +7622,66 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   void UpdateLoginProfileAsync(const UpdateLoginProfileRequestT& request, const UpdateLoginProfileResponseReceivedHandler& handler,
                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&IAMClient::UpdateLoginProfile, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the configuration of an existing IAM OpenID Connect (OIDC) identity
+   * provider resource object. Use this operation to set, change, or remove the
+   * trusted identity propagation context provider, and to associate or disassociate
+   * an IAM Identity Center instance with the provider.</p>  <p>This operation
+   * does not update the OIDC provider's server certificate thumbprints. Thumbprints
+   * are managed only by the <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProviderThumbprint.html">UpdateOpenIDConnectProviderThumbprint</a>
+   * operation. To change a provider's thumbprints, call that operation instead.</p>
+   *  <p>To remove a configuration rather than replace it, use the
+   * <code>RemoveContextProvider</code> and <code>RemoveIdentityCenterInstance</code>
+   * parameters. For each configuration, provide either the new value or the
+   * corresponding <code>Remove</code> flag in a single request, but not both. For
+   * example, specifying both <code>ContextProvider</code> and
+   * <code>RemoveContextProvider</code> in the same request is not allowed.</p> <p>A
+   * single request can change either the context provider or the IAM Identity Center
+   * association, but not both. To change both, make separate
+   * <code>UpdateOpenIDConnectProvider</code> requests. To remove the context
+   * provider, first remove the IAM Identity Center association in a separate
+   * request.</p> <p>To control who can configure trusted identity propagation on an
+   * OIDC provider, use the <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>,
+   * and <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a>
+   * condition keys in IAM policies. The <code>Request</code> keys contain the values
+   * in the request. The <code>Resource</code> keys contain the values stored on the
+   * provider.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateOpenIDConnectProvider">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateOpenIDConnectProviderOutcome UpdateOpenIDConnectProvider(
+      const Model::UpdateOpenIDConnectProviderRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateOpenIDConnectProvider that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateOpenIDConnectProviderRequestT = Model::UpdateOpenIDConnectProviderRequest>
+  Model::UpdateOpenIDConnectProviderOutcomeCallable UpdateOpenIDConnectProviderCallable(
+      const UpdateOpenIDConnectProviderRequestT& request) const {
+    return SubmitCallable(&IAMClient::UpdateOpenIDConnectProvider, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateOpenIDConnectProvider that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateOpenIDConnectProviderRequestT = Model::UpdateOpenIDConnectProviderRequest>
+  void UpdateOpenIDConnectProviderAsync(const UpdateOpenIDConnectProviderRequestT& request,
+                                        const UpdateOpenIDConnectProviderResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::UpdateOpenIDConnectProvider, request, handler, context);
   }
 
   /**
@@ -6504,8 +7730,9 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   }
 
   /**
-   * <p>Updates the description or maximum session duration setting of a
-   * role.</p><p><h3>See Also:</h3>   <a
+   * <p>Updates the description, maximum session duration, or maximum sign-in session
+   * duration of a role. You cannot change the maximum sign-in session duration of a
+   * service-linked role.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateRole">AWS API
    * Reference</a></p>
    */
@@ -6562,7 +7789,34 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   /**
    * <p>Updates the metadata document, SAML encryption settings, and private keys for
    * an existing SAML provider. To rotate private keys, add your new private key and
-   * then remove the old key in a separate request.</p><p><h3>See Also:</h3>   <a
+   * then remove the old key in a separate request.</p> <p>You can also use this
+   * operation to set, change, or remove the trusted identity propagation context
+   * provider, and to associate or disassociate an IAM Identity Center instance with
+   * the provider. To remove a configuration rather than replace it, use the
+   * <code>RemoveContextProvider</code> and <code>RemoveIdentityCenterInstance</code>
+   * parameters. For each configuration, provide either the new value or the
+   * corresponding <code>Remove</code> flag in a single request, but not both.</p>
+   * <p>A single request can change either the context provider or the provider
+   * metadata, but not both. Provider metadata includes the SAML metadata document,
+   * assertion encryption mode, private keys, and IAM Identity Center association. To
+   * change both, make separate <code>UpdateSAMLProvider</code> requests. To remove
+   * the context provider, first remove the IAM Identity Center association in a
+   * separate request.</p> <p>To control who can configure trusted identity
+   * propagation on a SAML provider, use the <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers">iam:RequestIdentityProviderIssuers</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>,
+   * <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>,
+   * and <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a>
+   * condition keys in IAM policies. The <code>Request</code> keys contain the values
+   * in the request. The <code>Resource</code> keys contain the values stored on the
+   * provider.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateSAMLProvider">AWS
    * API Reference</a></p>
    */
@@ -6772,6 +8026,70 @@ class AWS_IAM_API IAMClient : public Aws::Client::AWSXMLClient,
   void UpdateUserAsync(const UpdateUserRequestT& request, const UpdateUserResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&IAMClient::UpdateUser, request, handler, context);
+  }
+
+  /**
+   * <p>Rotates the X.509 outbound signer in a slot to a different Amazon Web
+   * Services Private CA certificate authority with the same key algorithm. You can
+   * also use it to cancel or re-time a rotation that is already in progress.</p>
+   * <p>For an organization-scoped provider, only the organization's management
+   * account or a delegated administrator can call this operation.</p> <p>The
+   * certificate authority you specify determines what happens:</p> <ul> <li> <p>
+   * <b>A new authority</b> – IAM adds a new entry that starts signing after
+   * <code>SigningDelayInHours</code>. The current signer keeps signing until that
+   * moment and then stops, so there is no gap and no overlap in signing. The current
+   * signer stays <code>VALIDATING</code> for 12 hours after it stops, then becomes
+   * <code>INACTIVE</code>.</p> </li> <li> <p> <b>The authority that is currently
+   * signing</b> – If a rotation is pending, IAM cancels it and signing continues
+   * without interruption. If no rotation is pending, the request makes no
+   * change.</p> </li> <li> <p> <b>The authority that is being rotated in</b> – This
+   * changes the rotation's timing. Its start time moves to now plus
+   * <code>SigningDelayInHours</code>, and the current signer stops at that same
+   * moment. IAM adds no entry. You can shorten the delay, and IAM does not check
+   * that the delay leaves verifiers enough time to obtain the new trust
+   * material.</p> </li> <li> <p> <b>An authority whose entry in the slot has stopped
+   * signing</b> – An entry that is disabled, <code>VALIDATING</code> or
+   * <code>INACTIVE</code> attaches again as the incoming signer, following the
+   * rotation process above.</p> </li> </ul> <p>A slot holds at most five entries.
+   * When a rotation would exceed that, IAM first deletes the oldest
+   * <code>INACTIVE</code> entries in the slot, calling <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a>
+   * on your behalf. Those deletions are permanent even if the rotation then fails.
+   * If there are not enough <code>INACTIVE</code> entries, the request fails with
+   * <code>LimitExceededException</code>.</p> <p>This operation only rotates within a
+   * slot. The certificate authority must therefore use the same key algorithm as the
+   * slot's signer, and it must meet the certificate authority requirements listed
+   * under <a
+   * href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a>.
+   * To start using a different key algorithm, use
+   * <code>CreateWorkloadIdentityProviderOutboundSigner</code> to fill that
+   * slot.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateWorkloadIdentityProviderOutboundSigner">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateWorkloadIdentityProviderOutboundSignerOutcome UpdateWorkloadIdentityProviderOutboundSigner(
+      const Model::UpdateWorkloadIdentityProviderOutboundSignerRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateWorkloadIdentityProviderOutboundSigner that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename UpdateWorkloadIdentityProviderOutboundSignerRequestT = Model::UpdateWorkloadIdentityProviderOutboundSignerRequest>
+  Model::UpdateWorkloadIdentityProviderOutboundSignerOutcomeCallable UpdateWorkloadIdentityProviderOutboundSignerCallable(
+      const UpdateWorkloadIdentityProviderOutboundSignerRequestT& request) const {
+    return SubmitCallable(&IAMClient::UpdateWorkloadIdentityProviderOutboundSigner, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateWorkloadIdentityProviderOutboundSigner that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename UpdateWorkloadIdentityProviderOutboundSignerRequestT = Model::UpdateWorkloadIdentityProviderOutboundSignerRequest>
+  void UpdateWorkloadIdentityProviderOutboundSignerAsync(
+      const UpdateWorkloadIdentityProviderOutboundSignerRequestT& request,
+      const UpdateWorkloadIdentityProviderOutboundSignerResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&IAMClient::UpdateWorkloadIdentityProviderOutboundSigner, request, handler, context);
   }
 
   /**

@@ -141,6 +141,37 @@ class AWS_ODB_API OdbClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Adds virtual machines to the specified VM cluster.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/AssociateVirtualMachinesToCloudVmCluster">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateVirtualMachinesToCloudVmClusterOutcome AssociateVirtualMachinesToCloudVmCluster(
+      const Model::AssociateVirtualMachinesToCloudVmClusterRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateVirtualMachinesToCloudVmCluster that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename AssociateVirtualMachinesToCloudVmClusterRequestT = Model::AssociateVirtualMachinesToCloudVmClusterRequest>
+  Model::AssociateVirtualMachinesToCloudVmClusterOutcomeCallable AssociateVirtualMachinesToCloudVmClusterCallable(
+      const AssociateVirtualMachinesToCloudVmClusterRequestT& request) const {
+    return SubmitCallable(&OdbClient::AssociateVirtualMachinesToCloudVmCluster, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateVirtualMachinesToCloudVmCluster that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename AssociateVirtualMachinesToCloudVmClusterRequestT = Model::AssociateVirtualMachinesToCloudVmClusterRequest>
+  void AssociateVirtualMachinesToCloudVmClusterAsync(
+      const AssociateVirtualMachinesToCloudVmClusterRequestT& request,
+      const AssociateVirtualMachinesToCloudVmClusterResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OdbClient::AssociateVirtualMachinesToCloudVmCluster, request, handler, context);
+  }
+
+  /**
    * <p>Adds virtual machines to the specified Exascale VM cluster.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/AssociateVirtualMachinesToExadbVmCluster">AWS
@@ -746,6 +777,37 @@ class AWS_ODB_API OdbClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Removes virtual machines from the specified VM cluster.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/DisassociateVirtualMachinesFromCloudVmCluster">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateVirtualMachinesFromCloudVmClusterOutcome DisassociateVirtualMachinesFromCloudVmCluster(
+      const Model::DisassociateVirtualMachinesFromCloudVmClusterRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateVirtualMachinesFromCloudVmCluster that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DisassociateVirtualMachinesFromCloudVmClusterRequestT = Model::DisassociateVirtualMachinesFromCloudVmClusterRequest>
+  Model::DisassociateVirtualMachinesFromCloudVmClusterOutcomeCallable DisassociateVirtualMachinesFromCloudVmClusterCallable(
+      const DisassociateVirtualMachinesFromCloudVmClusterRequestT& request) const {
+    return SubmitCallable(&OdbClient::DisassociateVirtualMachinesFromCloudVmCluster, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateVirtualMachinesFromCloudVmCluster that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DisassociateVirtualMachinesFromCloudVmClusterRequestT = Model::DisassociateVirtualMachinesFromCloudVmClusterRequest>
+  void DisassociateVirtualMachinesFromCloudVmClusterAsync(
+      const DisassociateVirtualMachinesFromCloudVmClusterRequestT& request,
+      const DisassociateVirtualMachinesFromCloudVmClusterResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OdbClient::DisassociateVirtualMachinesFromCloudVmCluster, request, handler, context);
+  }
+
+  /**
    * <p>Removes virtual machines from the specified Exascale VM
    * cluster.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/DisassociateVirtualMachinesFromExadbVmCluster">AWS
@@ -1348,6 +1410,36 @@ class AWS_ODB_API OdbClient : public Aws::Client::AWSJsonClient,
                                         const ListAutonomousDatabasePeersResponseReceivedHandler& handler,
                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&OdbClient::ListAutonomousDatabasePeers, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the refreshable clones of the specified Autonomous
+   * Database.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/ListAutonomousDatabaseRefreshableClones">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAutonomousDatabaseRefreshableClonesOutcome ListAutonomousDatabaseRefreshableClones(
+      const Model::ListAutonomousDatabaseRefreshableClonesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListAutonomousDatabaseRefreshableClones that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename ListAutonomousDatabaseRefreshableClonesRequestT = Model::ListAutonomousDatabaseRefreshableClonesRequest>
+  Model::ListAutonomousDatabaseRefreshableClonesOutcomeCallable ListAutonomousDatabaseRefreshableClonesCallable(
+      const ListAutonomousDatabaseRefreshableClonesRequestT& request) const {
+    return SubmitCallable(&OdbClient::ListAutonomousDatabaseRefreshableClones, request);
+  }
+
+  /**
+   * An Async wrapper for ListAutonomousDatabaseRefreshableClones that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename ListAutonomousDatabaseRefreshableClonesRequestT = Model::ListAutonomousDatabaseRefreshableClonesRequest>
+  void ListAutonomousDatabaseRefreshableClonesAsync(const ListAutonomousDatabaseRefreshableClonesRequestT& request,
+                                                    const ListAutonomousDatabaseRefreshableClonesResponseReceivedHandler& handler,
+                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OdbClient::ListAutonomousDatabaseRefreshableClones, request, handler, context);
   }
 
   /**
@@ -1999,6 +2091,38 @@ class AWS_ODB_API OdbClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Starts a refresh of the specified refreshable clone Autonomous Database with
+   * data from its source database. The refresh runs asynchronously. To track its
+   * progress, check the <code>refreshableStatus</code> of the Autonomous
+   * Database.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/StartAutonomousDatabaseRefresh">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartAutonomousDatabaseRefreshOutcome StartAutonomousDatabaseRefresh(
+      const Model::StartAutonomousDatabaseRefreshRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartAutonomousDatabaseRefresh that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StartAutonomousDatabaseRefreshRequestT = Model::StartAutonomousDatabaseRefreshRequest>
+  Model::StartAutonomousDatabaseRefreshOutcomeCallable StartAutonomousDatabaseRefreshCallable(
+      const StartAutonomousDatabaseRefreshRequestT& request) const {
+    return SubmitCallable(&OdbClient::StartAutonomousDatabaseRefresh, request);
+  }
+
+  /**
+   * An Async wrapper for StartAutonomousDatabaseRefresh that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename StartAutonomousDatabaseRefreshRequestT = Model::StartAutonomousDatabaseRefreshRequest>
+  void StartAutonomousDatabaseRefreshAsync(const StartAutonomousDatabaseRefreshRequestT& request,
+                                           const StartAutonomousDatabaseRefreshResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OdbClient::StartAutonomousDatabaseRefresh, request, handler, context);
+  }
+
+  /**
    * <p>Starts the specified DB node in a VM cluster.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/StartDbNode">AWS API
    * Reference</a></p>
@@ -2214,6 +2338,36 @@ class AWS_ODB_API OdbClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Updates the properties of the specified Autonomous VM cluster.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/UpdateCloudAutonomousVmCluster">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateCloudAutonomousVmClusterOutcome UpdateCloudAutonomousVmCluster(
+      const Model::UpdateCloudAutonomousVmClusterRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateCloudAutonomousVmCluster that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateCloudAutonomousVmClusterRequestT = Model::UpdateCloudAutonomousVmClusterRequest>
+  Model::UpdateCloudAutonomousVmClusterOutcomeCallable UpdateCloudAutonomousVmClusterCallable(
+      const UpdateCloudAutonomousVmClusterRequestT& request) const {
+    return SubmitCallable(&OdbClient::UpdateCloudAutonomousVmCluster, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateCloudAutonomousVmCluster that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdateCloudAutonomousVmClusterRequestT = Model::UpdateCloudAutonomousVmClusterRequest>
+  void UpdateCloudAutonomousVmClusterAsync(const UpdateCloudAutonomousVmClusterRequestT& request,
+                                           const UpdateCloudAutonomousVmClusterResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OdbClient::UpdateCloudAutonomousVmCluster, request, handler, context);
+  }
+
+  /**
    * <p>Updates the properties of an Exadata infrastructure resource.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/UpdateCloudExadataInfrastructure">AWS
@@ -2241,6 +2395,66 @@ class AWS_ODB_API OdbClient : public Aws::Client::AWSJsonClient,
                                              const UpdateCloudExadataInfrastructureResponseReceivedHandler& handler,
                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&OdbClient::UpdateCloudExadataInfrastructure, request, handler, context);
+  }
+
+  /**
+   * <p>Adds storage capacity to the specified Exadata infrastructure.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/UpdateCloudExadataInfrastructureStorageCapacity">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateCloudExadataInfrastructureStorageCapacityOutcome UpdateCloudExadataInfrastructureStorageCapacity(
+      const Model::UpdateCloudExadataInfrastructureStorageCapacityRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateCloudExadataInfrastructureStorageCapacity that returns a future to the operation so that it can be
+   * executed in parallel to other requests.
+   */
+  template <
+      typename UpdateCloudExadataInfrastructureStorageCapacityRequestT = Model::UpdateCloudExadataInfrastructureStorageCapacityRequest>
+  Model::UpdateCloudExadataInfrastructureStorageCapacityOutcomeCallable UpdateCloudExadataInfrastructureStorageCapacityCallable(
+      const UpdateCloudExadataInfrastructureStorageCapacityRequestT& request) const {
+    return SubmitCallable(&OdbClient::UpdateCloudExadataInfrastructureStorageCapacity, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateCloudExadataInfrastructureStorageCapacity that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <
+      typename UpdateCloudExadataInfrastructureStorageCapacityRequestT = Model::UpdateCloudExadataInfrastructureStorageCapacityRequest>
+  void UpdateCloudExadataInfrastructureStorageCapacityAsync(
+      const UpdateCloudExadataInfrastructureStorageCapacityRequestT& request,
+      const UpdateCloudExadataInfrastructureStorageCapacityResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OdbClient::UpdateCloudExadataInfrastructureStorageCapacity, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the properties of the specified VM cluster.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/odb-2024-08-20/UpdateCloudVmCluster">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateCloudVmClusterOutcome UpdateCloudVmCluster(const Model::UpdateCloudVmClusterRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateCloudVmCluster that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateCloudVmClusterRequestT = Model::UpdateCloudVmClusterRequest>
+  Model::UpdateCloudVmClusterOutcomeCallable UpdateCloudVmClusterCallable(const UpdateCloudVmClusterRequestT& request) const {
+    return SubmitCallable(&OdbClient::UpdateCloudVmCluster, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateCloudVmCluster that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateCloudVmClusterRequestT = Model::UpdateCloudVmClusterRequest>
+  void UpdateCloudVmClusterAsync(const UpdateCloudVmClusterRequestT& request, const UpdateCloudVmClusterResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OdbClient::UpdateCloudVmCluster, request, handler, context);
   }
 
   /**

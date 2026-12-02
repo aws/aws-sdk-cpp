@@ -73,6 +73,8 @@ static const int RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts
     HashingUtils::HashString("RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts");
 static const int EffectiveRecommendationPreferencesLookBackPeriod_HASH =
     HashingUtils::HashString("EffectiveRecommendationPreferencesLookBackPeriod");
+static const int UtilizationMetricsVolumeConsumedBytesMaximum_HASH =
+    HashingUtils::HashString("UtilizationMetricsVolumeConsumedBytesMaximum");
 
 ExportableVolumeField GetExportableVolumeFieldForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -152,6 +154,8 @@ ExportableVolumeField GetExportableVolumeFieldForName(const Aws::String& name) {
     return ExportableVolumeField::RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts;
   } else if (hashCode == EffectiveRecommendationPreferencesLookBackPeriod_HASH) {
     return ExportableVolumeField::EffectiveRecommendationPreferencesLookBackPeriod;
+  } else if (hashCode == UtilizationMetricsVolumeConsumedBytesMaximum_HASH) {
+    return ExportableVolumeField::UtilizationMetricsVolumeConsumedBytesMaximum;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -242,6 +246,8 @@ Aws::String GetNameForExportableVolumeField(ExportableVolumeField enumValue) {
       return "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts";
     case ExportableVolumeField::EffectiveRecommendationPreferencesLookBackPeriod:
       return "EffectiveRecommendationPreferencesLookBackPeriod";
+    case ExportableVolumeField::UtilizationMetricsVolumeConsumedBytesMaximum:
+      return "UtilizationMetricsVolumeConsumedBytesMaximum";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

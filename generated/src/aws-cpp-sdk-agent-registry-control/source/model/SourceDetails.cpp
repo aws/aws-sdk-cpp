@@ -26,6 +26,18 @@ SourceDetails& SourceDetails::operator=(JsonView jsonValue) {
     m_agentcoreGateway = jsonValue.GetObject("agentcoreGateway");
     m_agentcoreGatewayHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("quickAgent")) {
+    m_quickAgent = jsonValue.GetObject("quickAgent");
+    m_quickAgentHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("devopsAgentAgentSpace")) {
+    m_devopsAgentAgentSpace = jsonValue.GetObject("devopsAgentAgentSpace");
+    m_devopsAgentAgentSpaceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("eksDeployment")) {
+    m_eksDeployment = jsonValue.GetObject("eksDeployment");
+    m_eksDeploymentHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +50,18 @@ JsonValue SourceDetails::Jsonize() const {
 
   if (m_agentcoreGatewayHasBeenSet) {
     payload.WithObject("agentcoreGateway", m_agentcoreGateway.Jsonize());
+  }
+
+  if (m_quickAgentHasBeenSet) {
+    payload.WithObject("quickAgent", m_quickAgent.Jsonize());
+  }
+
+  if (m_devopsAgentAgentSpaceHasBeenSet) {
+    payload.WithObject("devopsAgentAgentSpace", m_devopsAgentAgentSpace.Jsonize());
+  }
+
+  if (m_eksDeploymentHasBeenSet) {
+    payload.WithObject("eksDeployment", m_eksDeployment.Jsonize());
   }
 
   return payload;

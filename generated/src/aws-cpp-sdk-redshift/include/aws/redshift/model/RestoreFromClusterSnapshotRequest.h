@@ -9,6 +9,7 @@
 #include <aws/redshift/RedshiftRequest.h>
 #include <aws/redshift/Redshift_EXPORTS.h>
 #include <aws/redshift/model/AquaConfigurationStatus.h>
+#include <aws/redshift/model/IdentityConfiguration.h>
 
 #include <utility>
 
@@ -838,6 +839,24 @@ class RestoreFromClusterSnapshotRequest : public RedshiftRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The identity configuration for the restored cluster.</p>
+   */
+  inline const IdentityConfiguration& GetIdentityConfiguration() const { return m_identityConfiguration; }
+  inline bool IdentityConfigurationHasBeenSet() const { return m_identityConfigurationHasBeenSet; }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  void SetIdentityConfiguration(IdentityConfigurationT&& value) {
+    m_identityConfigurationHasBeenSet = true;
+    m_identityConfiguration = std::forward<IdentityConfigurationT>(value);
+  }
+  template <typename IdentityConfigurationT = IdentityConfiguration>
+  RestoreFromClusterSnapshotRequest& WithIdentityConfiguration(IdentityConfigurationT&& value) {
+    SetIdentityConfiguration(std::forward<IdentityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clusterIdentifier;
 
@@ -916,6 +935,8 @@ class RestoreFromClusterSnapshotRequest : public RedshiftRequest {
   Aws::String m_catalogName;
 
   Aws::String m_redshiftIdcApplicationArn;
+
+  IdentityConfiguration m_identityConfiguration;
   bool m_clusterIdentifierHasBeenSet = false;
   bool m_snapshotIdentifierHasBeenSet = false;
   bool m_snapshotArnHasBeenSet = false;
@@ -955,6 +976,7 @@ class RestoreFromClusterSnapshotRequest : public RedshiftRequest {
   bool m_multiAZHasBeenSet = false;
   bool m_catalogNameHasBeenSet = false;
   bool m_redshiftIdcApplicationArnHasBeenSet = false;
+  bool m_identityConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

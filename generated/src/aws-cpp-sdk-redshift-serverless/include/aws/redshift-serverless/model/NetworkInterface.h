@@ -34,6 +34,60 @@ class NetworkInterface {
 
   ///@{
   /**
+   * <p>The unique identifier of the network interface.</p>
+   */
+  inline const Aws::String& GetNetworkInterfaceId() const { return m_networkInterfaceId; }
+  inline bool NetworkInterfaceIdHasBeenSet() const { return m_networkInterfaceIdHasBeenSet; }
+  template <typename NetworkInterfaceIdT = Aws::String>
+  void SetNetworkInterfaceId(NetworkInterfaceIdT&& value) {
+    m_networkInterfaceIdHasBeenSet = true;
+    m_networkInterfaceId = std::forward<NetworkInterfaceIdT>(value);
+  }
+  template <typename NetworkInterfaceIdT = Aws::String>
+  NetworkInterface& WithNetworkInterfaceId(NetworkInterfaceIdT&& value) {
+    SetNetworkInterfaceId(std::forward<NetworkInterfaceIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The unique identifier of the subnet.</p>
+   */
+  inline const Aws::String& GetSubnetId() const { return m_subnetId; }
+  inline bool SubnetIdHasBeenSet() const { return m_subnetIdHasBeenSet; }
+  template <typename SubnetIdT = Aws::String>
+  void SetSubnetId(SubnetIdT&& value) {
+    m_subnetIdHasBeenSet = true;
+    m_subnetId = std::forward<SubnetIdT>(value);
+  }
+  template <typename SubnetIdT = Aws::String>
+  NetworkInterface& WithSubnetId(SubnetIdT&& value) {
+    SetSubnetId(std::forward<SubnetIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The IPv4 address of the network interface within the subnet.</p>
+   */
+  inline const Aws::String& GetPrivateIpAddress() const { return m_privateIpAddress; }
+  inline bool PrivateIpAddressHasBeenSet() const { return m_privateIpAddressHasBeenSet; }
+  template <typename PrivateIpAddressT = Aws::String>
+  void SetPrivateIpAddress(PrivateIpAddressT&& value) {
+    m_privateIpAddressHasBeenSet = true;
+    m_privateIpAddress = std::forward<PrivateIpAddressT>(value);
+  }
+  template <typename PrivateIpAddressT = Aws::String>
+  NetworkInterface& WithPrivateIpAddress(PrivateIpAddressT&& value) {
+    SetPrivateIpAddress(std::forward<PrivateIpAddressT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The availability Zone.</p>
    */
   inline const Aws::String& GetAvailabilityZone() const { return m_availabilityZone; }
@@ -67,75 +121,21 @@ class NetworkInterface {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The unique identifier of the network interface.</p>
-   */
-  inline const Aws::String& GetNetworkInterfaceId() const { return m_networkInterfaceId; }
-  inline bool NetworkInterfaceIdHasBeenSet() const { return m_networkInterfaceIdHasBeenSet; }
-  template <typename NetworkInterfaceIdT = Aws::String>
-  void SetNetworkInterfaceId(NetworkInterfaceIdT&& value) {
-    m_networkInterfaceIdHasBeenSet = true;
-    m_networkInterfaceId = std::forward<NetworkInterfaceIdT>(value);
-  }
-  template <typename NetworkInterfaceIdT = Aws::String>
-  NetworkInterface& WithNetworkInterfaceId(NetworkInterfaceIdT&& value) {
-    SetNetworkInterfaceId(std::forward<NetworkInterfaceIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The IPv4 address of the network interface within the subnet.</p>
-   */
-  inline const Aws::String& GetPrivateIpAddress() const { return m_privateIpAddress; }
-  inline bool PrivateIpAddressHasBeenSet() const { return m_privateIpAddressHasBeenSet; }
-  template <typename PrivateIpAddressT = Aws::String>
-  void SetPrivateIpAddress(PrivateIpAddressT&& value) {
-    m_privateIpAddressHasBeenSet = true;
-    m_privateIpAddress = std::forward<PrivateIpAddressT>(value);
-  }
-  template <typename PrivateIpAddressT = Aws::String>
-  NetworkInterface& WithPrivateIpAddress(PrivateIpAddressT&& value) {
-    SetPrivateIpAddress(std::forward<PrivateIpAddressT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The unique identifier of the subnet.</p>
-   */
-  inline const Aws::String& GetSubnetId() const { return m_subnetId; }
-  inline bool SubnetIdHasBeenSet() const { return m_subnetIdHasBeenSet; }
-  template <typename SubnetIdT = Aws::String>
-  void SetSubnetId(SubnetIdT&& value) {
-    m_subnetIdHasBeenSet = true;
-    m_subnetId = std::forward<SubnetIdT>(value);
-  }
-  template <typename SubnetIdT = Aws::String>
-  NetworkInterface& WithSubnetId(SubnetIdT&& value) {
-    SetSubnetId(std::forward<SubnetIdT>(value));
-    return *this;
-  }
-  ///@}
  private:
-  Aws::String m_availabilityZone;
-
-  Aws::String m_ipv6Address;
-
   Aws::String m_networkInterfaceId;
+
+  Aws::String m_subnetId;
 
   Aws::String m_privateIpAddress;
 
-  Aws::String m_subnetId;
+  Aws::String m_availabilityZone;
+
+  Aws::String m_ipv6Address;
+  bool m_networkInterfaceIdHasBeenSet = false;
+  bool m_subnetIdHasBeenSet = false;
+  bool m_privateIpAddressHasBeenSet = false;
   bool m_availabilityZoneHasBeenSet = false;
   bool m_ipv6AddressHasBeenSet = false;
-  bool m_networkInterfaceIdHasBeenSet = false;
-  bool m_privateIpAddressHasBeenSet = false;
-  bool m_subnetIdHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -66,6 +66,11 @@ GetAgentRuntimeEndpointResult& GetAgentRuntimeEndpointResult::operator=(const Aw
     m_id = jsonValue.GetString("id");
     m_idHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("quarantineStatus")) {
+    m_quarantineStatus =
+        AgentRuntimeQuarantineStatusMapper::GetAgentRuntimeQuarantineStatusForName(jsonValue.GetString("quarantineStatus"));
+    m_quarantineStatusHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

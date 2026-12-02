@@ -10,7 +10,7 @@
 namespace Aws {
 namespace S3Control {
 namespace Model {
-enum class GranteeType { NOT_SET, DIRECTORY_USER, DIRECTORY_GROUP, IAM };
+enum class GranteeType { NOT_SET, DIRECTORY_USER, DIRECTORY_GROUP, IAM, ATTRIBUTE };
 
 namespace GranteeTypeMapper {
 AWS_S3CONTROL_API GranteeType GetGranteeTypeForName(const Aws::String& name);

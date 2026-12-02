@@ -87,10 +87,9 @@ class GetCostAndUsageWithResourcesRequest : public CostExplorerRequest {
    * filters. For more information, see <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>.
    * </p> <p>The <code>GetCostAndUsageWithResources</code> operation requires that
-   * you either group by or filter by a <code>ResourceId</code>. It requires the <a
-   * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   * <code>"SERVICE = Amazon Elastic Compute Cloud - Compute"</code> in the
-   * filter.</p> <p>Valid values for <code>MatchOptions</code> for
+   * you either group by or filter by a <code>ResourceId</code>. Resource-level data
+   * is available for the services that you opt in to in Cost Management Console
+   * preferences.</p> <p>Valid values for <code>MatchOptions</code> for
    * <code>Dimensions</code> are <code>EQUALS</code> and
    * <code>CASE_SENSITIVE</code>.</p> <p>Valid values for <code>MatchOptions</code>
    * for <code>CostCategories</code>, <code>Tags</code>, and
@@ -122,16 +121,22 @@ class GetCostAndUsageWithResourcesRequest : public CostExplorerRequest {
    * does the "blended" annotation appear on some line items in my bill?</a>. </p>
    * <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>,
    * <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>,
-   * <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, and
-   * <code>UsageQuantity</code>. </p>  <p>If you return the
-   * <code>UsageQuantity</code> metric, the service aggregates all usage numbers
-   * without taking the units into account. For example, if you aggregate
-   * <code>usageQuantity</code> across all of Amazon EC2, the results aren't
-   * meaningful because Amazon EC2 compute hours and data transfer are measured in
-   * different units (for example, hour or GB). To get more meaningful
-   * <code>UsageQuantity</code> metrics, filter by <code>UsageType</code> or
-   * <code>UsageTypeGroups</code>. </p>  <p> <code>Metrics</code> is required
-   * for <code>GetCostAndUsageWithResources</code> requests.</p>
+   * <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>,
+   * <code>UsageQuantity</code>, <code>BilledCost</code>,
+   * <code>ContractedCost</code>, <code>ListCost</code>,
+   * <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code>.
+   * </p> <p> <code>BilledCost</code>, <code>ContractedCost</code>,
+   * <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and
+   * <code>PublicOnDemandCost</code> are cost analytics metrics. They use the same
+   * definitions as the cost analytics columns in Cost and Usage Report (CUR)
+   * 2.0.</p>  <p>If you return the <code>UsageQuantity</code> metric, the
+   * service aggregates all usage numbers without taking the units into account. For
+   * example, if you aggregate <code>usageQuantity</code> across all of Amazon EC2,
+   * the results aren't meaningful because Amazon EC2 compute hours and data transfer
+   * are measured in different units (for example, hour or GB). To get more
+   * meaningful <code>UsageQuantity</code> metrics, filter by <code>UsageType</code>
+   * or <code>UsageTypeGroups</code>. </p>  <p> <code>Metrics</code> is
+   * required for <code>GetCostAndUsageWithResources</code> requests.</p>
    */
   inline const Aws::Vector<Aws::String>& GetMetrics() const { return m_metrics; }
   inline bool MetricsHasBeenSet() const { return m_metricsHasBeenSet; }

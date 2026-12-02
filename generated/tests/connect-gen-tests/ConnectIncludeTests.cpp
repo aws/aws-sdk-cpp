@@ -117,6 +117,9 @@
 #include <aws/connect/model/AutoAcceptConfig.h>
 #include <aws/connect/model/AutoEvaluationConfiguration.h>
 #include <aws/connect/model/AutoEvaluationDetails.h>
+#include <aws/connect/model/AutoEvaluationParticipantSelection.h>
+#include <aws/connect/model/AutoEvaluationParticipantSelectionMode.h>
+#include <aws/connect/model/AutoEvaluationParticipantType.h>
 #include <aws/connect/model/AutoEvaluationStatus.h>
 #include <aws/connect/model/AutomaticFailConfiguration.h>
 #include <aws/connect/model/AvailableFilter.h>
@@ -154,6 +157,7 @@
 #include <aws/connect/model/BooleanCondition.h>
 #include <aws/connect/model/CalculationComponent.h>
 #include <aws/connect/model/Campaign.h>
+#include <aws/connect/model/CaseEntry.h>
 #include <aws/connect/model/CaseSlaConfiguration.h>
 #include <aws/connect/model/CategoriesAttributeAndCondition.h>
 #include <aws/connect/model/CategoriesAttributeFilter.h>
@@ -182,6 +186,7 @@
 #include <aws/connect/model/Contact.h>
 #include <aws/connect/model/ContactAnalysis.h>
 #include <aws/connect/model/ContactAnalysisReference.h>
+#include <aws/connect/model/ContactAnalysisReferenceState.h>
 #include <aws/connect/model/ContactConfiguration.h>
 #include <aws/connect/model/ContactDataRequest.h>
 #include <aws/connect/model/ContactDetails.h>
@@ -218,6 +223,11 @@
 #include <aws/connect/model/ContactFlowVersionSummary.h>
 #include <aws/connect/model/ContactInitiationMethod.h>
 #include <aws/connect/model/ContactInteractionType.h>
+#include <aws/connect/model/ContactLens.h>
+#include <aws/connect/model/ContactLensChannelConfiguration.h>
+#include <aws/connect/model/ContactLensRedactionConfiguration.h>
+#include <aws/connect/model/ContactLensSentimentConfiguration.h>
+#include <aws/connect/model/ContactLensSummaryConfiguration.h>
 #include <aws/connect/model/ContactMediaProcessingFailureMode.h>
 #include <aws/connect/model/ContactMetricInfo.h>
 #include <aws/connect/model/ContactMetricName.h>
@@ -236,6 +246,8 @@
 #include <aws/connect/model/ControlPlaneAttributeFilter.h>
 #include <aws/connect/model/ControlPlaneTagFilter.h>
 #include <aws/connect/model/ControlPlaneUserAttributeFilter.h>
+#include <aws/connect/model/ConversationalAnalytics.h>
+#include <aws/connect/model/ConversationalAnalyticsConfiguration.h>
 #include <aws/connect/model/CreateAgentStatusRequest.h>
 #include <aws/connect/model/CreateAgentStatusResult.h>
 #include <aws/connect/model/CreateAttachedFileRequest.h>
@@ -358,6 +370,8 @@
 #include <aws/connect/model/DecimalComparisonType.h>
 #include <aws/connect/model/DecimalCondition.h>
 #include <aws/connect/model/DefaultVocabulary.h>
+#include <aws/connect/model/DeleteAllEntitySessionsRequest.h>
+#include <aws/connect/model/DeleteAllEntitySessionsResult.h>
 #include <aws/connect/model/DeleteAttachedFileRequest.h>
 #include <aws/connect/model/DeleteAttachedFileResult.h>
 #include <aws/connect/model/DeleteContactDataRequest.h>
@@ -547,6 +561,7 @@
 #include <aws/connect/model/EmptyFieldValue.h>
 #include <aws/connect/model/EncryptionConfig.h>
 #include <aws/connect/model/EncryptionType.h>
+#include <aws/connect/model/EndAssociatedEmailsActionDefinition.h>
 #include <aws/connect/model/EndAssociatedTasksActionDefinition.h>
 #include <aws/connect/model/Endpoint.h>
 #include <aws/connect/model/EndpointInfo.h>
@@ -565,12 +580,17 @@
 #include <aws/connect/model/EvaluationAutomationRuleCategory.h>
 #include <aws/connect/model/EvaluationContactLensAnswerAnalysisDetails.h>
 #include <aws/connect/model/EvaluationContactParticipant.h>
+#include <aws/connect/model/EvaluationEnablementStatus.h>
 #include <aws/connect/model/EvaluationForm.h>
 #include <aws/connect/model/EvaluationFormAIVersionLifecycle.h>
 #include <aws/connect/model/EvaluationFormAIVersionStatus.h>
 #include <aws/connect/model/EvaluationFormAIVersionSummary.h>
+#include <aws/connect/model/EvaluationFormAiMetricsField.h>
 #include <aws/connect/model/EvaluationFormAutoEvaluationConfiguration.h>
+#include <aws/connect/model/EvaluationFormAutomatedParticipantRole.h>
+#include <aws/connect/model/EvaluationFormContactField.h>
 #include <aws/connect/model/EvaluationFormContent.h>
+#include <aws/connect/model/EvaluationFormEvaluationMetadataField.h>
 #include <aws/connect/model/EvaluationFormItem.h>
 #include <aws/connect/model/EvaluationFormItemEnablementAction.h>
 #include <aws/connect/model/EvaluationFormItemEnablementCondition.h>
@@ -625,11 +645,13 @@
 #include <aws/connect/model/EvaluationFormVersionStatus.h>
 #include <aws/connect/model/EvaluationFormVersionSummary.h>
 #include <aws/connect/model/EvaluationGenAIAnswerAnalysisDetails.h>
+#include <aws/connect/model/EvaluationItemResolutionStatus.h>
 #include <aws/connect/model/EvaluationMetadata.h>
 #include <aws/connect/model/EvaluationNote.h>
 #include <aws/connect/model/EvaluationQuestionAnswerAnalysisDetails.h>
 #include <aws/connect/model/EvaluationQuestionAnswerAnalysisType.h>
 #include <aws/connect/model/EvaluationQuestionInputDetails.h>
+#include <aws/connect/model/EvaluationResolvedSource.h>
 #include <aws/connect/model/EvaluationReviewConfiguration.h>
 #include <aws/connect/model/EvaluationReviewMetadata.h>
 #include <aws/connect/model/EvaluationReviewNotificationRecipient.h>
@@ -1102,6 +1124,10 @@
 #include <aws/connect/model/PerformanceCategoryName.h>
 #include <aws/connect/model/PersistentChat.h>
 #include <aws/connect/model/PersistentConnectionConfig.h>
+#include <aws/connect/model/PersonaCommunicationStyle.h>
+#include <aws/connect/model/PersonaCooperativeness.h>
+#include <aws/connect/model/PersonaEmotionalState.h>
+#include <aws/connect/model/PersonaVoiceEngine.h>
 #include <aws/connect/model/PhoneNumberConfig.h>
 #include <aws/connect/model/PhoneNumberCountryCode.h>
 #include <aws/connect/model/PhoneNumberQuickConnectConfig.h>
@@ -1190,6 +1216,7 @@
 #include <aws/connect/model/RealtimeContactAnalysisSegment.h>
 #include <aws/connect/model/RecommenderConfig.h>
 #include <aws/connect/model/RecordPrimaryValue.h>
+#include <aws/connect/model/RecordType.h>
 #include <aws/connect/model/RecordingInfo.h>
 #include <aws/connect/model/RecordingStatus.h>
 #include <aws/connect/model/RecurrenceConfig.h>
@@ -1246,6 +1273,8 @@
 #include <aws/connect/model/RulesSearchCriteria.h>
 #include <aws/connect/model/RulesSearchFilter.h>
 #include <aws/connect/model/S3Config.h>
+#include <aws/connect/model/ScenarioKnownInput.h>
+#include <aws/connect/model/ScenarioStopConditions.h>
 #include <aws/connect/model/ScreenShareCapability.h>
 #include <aws/connect/model/SearchAgentStatusesPaginationTraits.h>
 #include <aws/connect/model/SearchAgentStatusesRequest.h>
@@ -1363,8 +1392,10 @@
 #include <aws/connect/model/SentimentConfiguration.h>
 #include <aws/connect/model/ServiceQuotaExceededException.h>
 #include <aws/connect/model/ServiceQuotaExceededExceptionReason.h>
+#include <aws/connect/model/SessionEntityType.h>
 #include <aws/connect/model/SignInConfig.h>
 #include <aws/connect/model/SignInDistribution.h>
+#include <aws/connect/model/SingleSelectQuestionAutomationRule.h>
 #include <aws/connect/model/SingleSelectQuestionRuleCategoryAutomation.h>
 #include <aws/connect/model/SingleSelectQuestionRuleCategoryAutomationCondition.h>
 #include <aws/connect/model/SlaAssignmentType.h>
@@ -1435,6 +1466,9 @@
 #include <aws/connect/model/SummaryMode.h>
 #include <aws/connect/model/SuspendContactRecordingRequest.h>
 #include <aws/connect/model/SuspendContactRecordingResult.h>
+#include <aws/connect/model/SyntheticCustomerConfiguration.h>
+#include <aws/connect/model/SyntheticCustomerPersona.h>
+#include <aws/connect/model/SyntheticCustomerScenario.h>
 #include <aws/connect/model/TagCondition.h>
 #include <aws/connect/model/TagContactRequest.h>
 #include <aws/connect/model/TagContactResult.h>
@@ -1642,6 +1676,9 @@
 #include <aws/connect/model/VoiceEnhancementMode.h>
 #include <aws/connect/model/VoiceRecordingConfiguration.h>
 #include <aws/connect/model/VoiceRecordingTrack.h>
+#include <aws/connect/model/VoicemailAnalysisReference.h>
+#include <aws/connect/model/VoicemailInfo.h>
+#include <aws/connect/model/VoicemailRecordingReference.h>
 #include <aws/connect/model/WebNotificationContent.h>
 #include <aws/connect/model/WebNotificationSource.h>
 #include <aws/connect/model/Websocket.h>

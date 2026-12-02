@@ -55,5 +55,9 @@ Aws::String CreateRegistryRequest::SerializePayload() const {
     payload.WithObject("autoDetectionConfiguration", m_autoDetectionConfiguration.Jsonize());
   }
 
+  if (m_recordVisibilityConfigurationHasBeenSet) {
+    payload.WithString("recordVisibilityConfiguration", m_recordVisibilityConfiguration);
+  }
+
   return payload.View().WriteReadable();
 }

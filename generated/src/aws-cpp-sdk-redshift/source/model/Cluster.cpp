@@ -28,6 +28,11 @@ Cluster& Cluster::operator=(const XmlNode& xmlNode) {
       m_clusterIdentifier = Aws::Utils::Xml::DecodeEscapedXmlText(clusterIdentifierNode.GetText());
       m_clusterIdentifierHasBeenSet = true;
     }
+    XmlNode identityConfigurationNode = resultNode.FirstChild("IdentityConfiguration");
+    if (!identityConfigurationNode.IsNull()) {
+      m_identityConfiguration = identityConfigurationNode;
+      m_identityConfigurationHasBeenSet = true;
+    }
     XmlNode nodeTypeNode = resultNode.FirstChild("NodeType");
     if (!nodeTypeNode.IsNull()) {
       m_nodeType = Aws::Utils::Xml::DecodeEscapedXmlText(nodeTypeNode.GetText());
@@ -419,6 +424,12 @@ void Cluster::OutputToStream(Aws::OStream& oStream, const char* location, unsign
     oStream << location << index << locationValue << ".ClusterIdentifier=" << StringUtils::URLEncode(m_clusterIdentifier.c_str()) << "&";
   }
 
+  if (m_identityConfigurationHasBeenSet) {
+    Aws::StringStream identityConfigurationLocationAndMemberSs;
+    identityConfigurationLocationAndMemberSs << location << index << locationValue << ".IdentityConfiguration";
+    m_identityConfiguration.OutputToStream(oStream, identityConfigurationLocationAndMemberSs.str().c_str());
+  }
+
   if (m_nodeTypeHasBeenSet) {
     oStream << location << index << locationValue << ".NodeType=" << StringUtils::URLEncode(m_nodeType.c_str()) << "&";
   }
@@ -764,6 +775,11 @@ void Cluster::OutputToStream(Aws::OStream& oStream, const char* location, unsign
 void Cluster::OutputToStream(Aws::OStream& oStream, const char* location) const {
   if (m_clusterIdentifierHasBeenSet) {
     oStream << location << ".ClusterIdentifier=" << StringUtils::URLEncode(m_clusterIdentifier.c_str()) << "&";
+  }
+  if (m_identityConfigurationHasBeenSet) {
+    Aws::String identityConfigurationLocationAndMember(location);
+    identityConfigurationLocationAndMember += ".IdentityConfiguration";
+    m_identityConfiguration.OutputToStream(oStream, identityConfigurationLocationAndMember.c_str());
   }
   if (m_nodeTypeHasBeenSet) {
     oStream << location << ".NodeType=" << StringUtils::URLEncode(m_nodeType.c_str()) << "&";

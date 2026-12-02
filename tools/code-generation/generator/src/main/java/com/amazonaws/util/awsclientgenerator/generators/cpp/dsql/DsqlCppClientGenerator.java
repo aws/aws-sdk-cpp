@@ -5,7 +5,6 @@ import com.amazonaws.util.awsclientgenerator.domainmodels.codegeneration.CustomP
 import com.amazonaws.util.awsclientgenerator.domainmodels.codegeneration.ServiceModel;
 import com.amazonaws.util.awsclientgenerator.generators.cpp.JsonCppClientGenerator;
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableSet;
 
 public class DsqlCppClientGenerator extends JsonCppClientGenerator {
     public DsqlCppClientGenerator() throws Exception {
@@ -20,24 +19,22 @@ public class DsqlCppClientGenerator extends JsonCppClientGenerator {
                         .hostNameVarName("hostname")
                         .regionVarName("region")
                         .queryParams(ImmutableList.of(
-                                CustomPresignedUtility.QueryParam.builder()
+                                CustomPresignedUtility.Param.builder()
                                         .paramterName("Action")
                                         .hardcodedValue("DbConnect")
                                         .build()
                         ))
-                        .possibleActions(ImmutableSet.of())
                         .build(),
                 CustomPresignedUtility.builder()
                         .functionName("GenerateDBConnectAdminAuthToken")
                         .hostNameVarName("hostname")
                         .regionVarName("region")
                         .queryParams(ImmutableList.of(
-                                CustomPresignedUtility.QueryParam.builder()
+                                CustomPresignedUtility.Param.builder()
                                         .paramterName("Action")
                                         .hardcodedValue("DbConnectAdmin")
                                         .build()
                         ))
-                        .possibleActions(ImmutableSet.of())
                         .build()));
         return super.generateSourceFiles(serviceModel);
     }

@@ -157,6 +157,10 @@ DescribeBackupJobResult& DescribeBackupJobResult::operator=(const Aws::AmazonWeb
     m_messageCategory = jsonValue.GetString("MessageCategory");
     m_messageCategoryHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("JobStatusCode")) {
+    m_jobStatusCode = jsonValue.GetString("JobStatusCode");
+    m_jobStatusCodeHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

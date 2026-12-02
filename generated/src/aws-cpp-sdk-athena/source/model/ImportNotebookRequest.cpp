@@ -15,10 +15,6 @@ using namespace Aws::Utils;
 Aws::String ImportNotebookRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_workGroupHasBeenSet) {
-    payload.WithString("WorkGroup", m_workGroup);
-  }
-
   if (m_nameHasBeenSet) {
     payload.WithString("Name", m_name);
   }
@@ -40,10 +36,4 @@ Aws::String ImportNotebookRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection ImportNotebookRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.ImportNotebook"));
-  return headers;
 }

@@ -24,6 +24,7 @@ static const int peering_HASH = HashingUtils::HashString("peering");
 static const int tgw_peering_HASH = HashingUtils::HashString("tgw-peering");
 static const int network_function_HASH = HashingUtils::HashString("network-function");
 static const int client_vpn_HASH = HashingUtils::HashString("client-vpn");
+static const int sse_connect_HASH = HashingUtils::HashString("sse-connect");
 
 TransitGatewayAttachmentResourceType GetTransitGatewayAttachmentResourceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -45,6 +46,8 @@ TransitGatewayAttachmentResourceType GetTransitGatewayAttachmentResourceTypeForN
     return TransitGatewayAttachmentResourceType::network_function;
   } else if (hashCode == client_vpn_HASH) {
     return TransitGatewayAttachmentResourceType::client_vpn;
+  } else if (hashCode == sse_connect_HASH) {
+    return TransitGatewayAttachmentResourceType::sse_connect;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -77,6 +80,8 @@ Aws::String GetNameForTransitGatewayAttachmentResourceType(TransitGatewayAttachm
       return "network-function";
     case TransitGatewayAttachmentResourceType::client_vpn:
       return "client-vpn";
+    case TransitGatewayAttachmentResourceType::sse_connect:
+      return "sse-connect";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

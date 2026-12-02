@@ -7,28 +7,28 @@
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/crt/cbor/Cbor.h>
 #include <aws/network-firewall/NetworkFirewall_EXPORTS.h>
 #include <aws/network-firewall/model/AvailabilityZoneMetadata.h>
 #include <aws/network-firewall/model/FirewallStatusValue.h>
 
 #include <utility>
-
 namespace Aws {
 template <typename RESULT_TYPE>
 class AmazonWebServiceResult;
 
 namespace Utils {
-namespace Json {
-class JsonValue;
-}  // namespace Json
+namespace Cbor {
+class CborValue;
+}  // namespace Cbor
 }  // namespace Utils
 namespace NetworkFirewall {
 namespace Model {
 class DescribeFirewallMetadataResult {
  public:
   AWS_NETWORKFIREWALL_API DescribeFirewallMetadataResult() = default;
-  AWS_NETWORKFIREWALL_API DescribeFirewallMetadataResult(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
-  AWS_NETWORKFIREWALL_API DescribeFirewallMetadataResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
+  AWS_NETWORKFIREWALL_API DescribeFirewallMetadataResult(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
+  AWS_NETWORKFIREWALL_API DescribeFirewallMetadataResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
 
   ///@{
   /**
@@ -88,7 +88,10 @@ class DescribeFirewallMetadataResult {
    * <code>READY</code> only when the <code>ConfigurationSyncStateSummary</code>
    * value is <code>IN_SYNC</code> and the <code>Attachment</code>
    * <code>Status</code> values for all of the configured subnets are
-   * <code>READY</code>. </p>
+   * <code>READY</code>. </p> <p>For an internet gateway firewall, this setting is
+   * <code>STANDBY</code> while no Availability Zone in the VPC has resources that
+   * need the firewall. Network Firewall provisions the firewall in an Availability
+   * Zone when the first resource is launched there.</p>
    */
   inline FirewallStatusValue GetStatus() const { return m_status; }
   inline void SetStatus(FirewallStatusValue value) {

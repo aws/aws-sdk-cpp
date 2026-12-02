@@ -166,6 +166,30 @@ class CreateRoleRequest : public IAMRequest {
 
   ///@{
   /**
+   * <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+   * authenticate with the specified role through OAuth-based flows
+   * (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws
+   * login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not
+   * affect Amazon Web Services Management Console browser sessions or traditional
+   * STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90
+   * days (7776000 seconds), inclusive. This setting is independent of
+   * <code>MaxSessionDuration</code>. If this parameter is not set, the default
+   * session duration equals the role's <code>MaxSessionDuration</code>.</p>
+   */
+  inline int GetMaxSigninSessionDuration() const { return m_maxSigninSessionDuration; }
+  inline bool MaxSigninSessionDurationHasBeenSet() const { return m_maxSigninSessionDurationHasBeenSet; }
+  inline void SetMaxSigninSessionDuration(int value) {
+    m_maxSigninSessionDurationHasBeenSet = true;
+    m_maxSigninSessionDuration = value;
+  }
+  inline CreateRoleRequest& WithMaxSigninSessionDuration(int value) {
+    SetMaxSigninSessionDuration(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ARN of the managed policy that is used to set the permissions boundary
    * for the role.</p> <p>A permissions boundary policy defines the maximum
    * permissions that identity-based policies can grant to an entity, but does not
@@ -230,6 +254,8 @@ class CreateRoleRequest : public IAMRequest {
 
   int m_maxSessionDuration{0};
 
+  int m_maxSigninSessionDuration{0};
+
   Aws::String m_permissionsBoundary;
 
   Aws::Vector<Tag> m_tags;
@@ -238,6 +264,7 @@ class CreateRoleRequest : public IAMRequest {
   bool m_assumeRolePolicyDocumentHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_maxSessionDurationHasBeenSet = false;
+  bool m_maxSigninSessionDurationHasBeenSet = false;
   bool m_permissionsBoundaryHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
 };

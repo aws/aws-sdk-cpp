@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CloudFormation {
 namespace Model {
-enum class Category { NOT_SET, REGISTERED, ACTIVATED, THIRD_PARTY, AWS_TYPES };
+enum class Category { NOT_SET, REGISTERED, ACTIVATED, THIRD_PARTY, AWS_TYPES, AWS_MANAGED };
 
 namespace CategoryMapper {
 AWS_CLOUDFORMATION_API Category GetCategoryForName(const Aws::String& name);

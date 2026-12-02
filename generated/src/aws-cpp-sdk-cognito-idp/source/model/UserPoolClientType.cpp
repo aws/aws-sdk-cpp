@@ -34,6 +34,10 @@ UserPoolClientType& UserPoolClientType::operator=(JsonView jsonValue) {
     m_clientSecret = jsonValue.GetString("ClientSecret");
     m_clientSecretHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ClientSecretArn")) {
+    m_clientSecretArn = jsonValue.GetString("ClientSecretArn");
+    m_clientSecretArnHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("LastModifiedDate")) {
     m_lastModifiedDate = jsonValue.GetDouble("LastModifiedDate");
     m_lastModifiedDateHasBeenSet = true;
@@ -151,6 +155,10 @@ UserPoolClientType& UserPoolClientType::operator=(JsonView jsonValue) {
     m_refreshTokenRotation = jsonValue.GetObject("RefreshTokenRotation");
     m_refreshTokenRotationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ClientType")) {
+    m_clientType = ClientTypeTypeMapper::GetClientTypeTypeForName(jsonValue.GetString("ClientType"));
+    m_clientTypeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -171,6 +179,10 @@ JsonValue UserPoolClientType::Jsonize() const {
 
   if (m_clientSecretHasBeenSet) {
     payload.WithString("ClientSecret", m_clientSecret);
+  }
+
+  if (m_clientSecretArnHasBeenSet) {
+    payload.WithString("ClientSecretArn", m_clientSecretArn);
   }
 
   if (m_lastModifiedDateHasBeenSet) {
@@ -297,6 +309,10 @@ JsonValue UserPoolClientType::Jsonize() const {
 
   if (m_refreshTokenRotationHasBeenSet) {
     payload.WithObject("RefreshTokenRotation", m_refreshTokenRotation.Jsonize());
+  }
+
+  if (m_clientTypeHasBeenSet) {
+    payload.WithString("ClientType", ClientTypeTypeMapper::GetNameForClientTypeType(m_clientType));
   }
 
   return payload;

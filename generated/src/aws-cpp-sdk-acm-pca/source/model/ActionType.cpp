@@ -18,6 +18,10 @@ namespace ActionTypeMapper {
 static const int IssueCertificate_HASH = HashingUtils::HashString("IssueCertificate");
 static const int GetCertificate_HASH = HashingUtils::HashString("GetCertificate");
 static const int ListPermissions_HASH = HashingUtils::HashString("ListPermissions");
+static const int CreateCertificateAuthorityAssociation_HASH = HashingUtils::HashString("CreateCertificateAuthorityAssociation");
+static const int DescribeCertificateAuthority_HASH = HashingUtils::HashString("DescribeCertificateAuthority");
+static const int GetCertificateAuthorityCertificate_HASH = HashingUtils::HashString("GetCertificateAuthorityCertificate");
+static const int DeleteCertificateAuthorityAssociation_HASH = HashingUtils::HashString("DeleteCertificateAuthorityAssociation");
 
 ActionType GetActionTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +31,14 @@ ActionType GetActionTypeForName(const Aws::String& name) {
     return ActionType::GetCertificate;
   } else if (hashCode == ListPermissions_HASH) {
     return ActionType::ListPermissions;
+  } else if (hashCode == CreateCertificateAuthorityAssociation_HASH) {
+    return ActionType::CreateCertificateAuthorityAssociation;
+  } else if (hashCode == DescribeCertificateAuthority_HASH) {
+    return ActionType::DescribeCertificateAuthority;
+  } else if (hashCode == GetCertificateAuthorityCertificate_HASH) {
+    return ActionType::GetCertificateAuthorityCertificate;
+  } else if (hashCode == DeleteCertificateAuthorityAssociation_HASH) {
+    return ActionType::DeleteCertificateAuthorityAssociation;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +59,14 @@ Aws::String GetNameForActionType(ActionType enumValue) {
       return "GetCertificate";
     case ActionType::ListPermissions:
       return "ListPermissions";
+    case ActionType::CreateCertificateAuthorityAssociation:
+      return "CreateCertificateAuthorityAssociation";
+    case ActionType::DescribeCertificateAuthority:
+      return "DescribeCertificateAuthority";
+    case ActionType::GetCertificateAuthorityCertificate:
+      return "GetCertificateAuthorityCertificate";
+    case ActionType::DeleteCertificateAuthorityAssociation:
+      return "DeleteCertificateAuthorityAssociation";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -7,7 +7,9 @@
 #include <aws/agent-registry-control/AgentRegistryControl_EXPORTS.h>
 #include <aws/agent-registry-control/model/CustomMetadataSchemaComplianceStatus.h>
 #include <aws/agent-registry-control/model/ProvenanceSummary.h>
+#include <aws/agent-registry-control/model/QuarantineStatus.h>
 #include <aws/agent-registry-control/model/RecordType.h>
+#include <aws/agent-registry-control/model/RegistryRecordPublisherAssociation.h>
 #include <aws/agent-registry-control/model/RegistryRecordStatus.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -300,6 +302,25 @@ class RegistryRecordSummary {
 
   ///@{
   /**
+   * <p>The association between the registry record and a publisher. Present only
+   * when the registry record is associated with a publisher.</p>
+   */
+  inline const RegistryRecordPublisherAssociation& GetPublisherAssociation() const { return m_publisherAssociation; }
+  inline bool PublisherAssociationHasBeenSet() const { return m_publisherAssociationHasBeenSet; }
+  template <typename PublisherAssociationT = RegistryRecordPublisherAssociation>
+  void SetPublisherAssociation(PublisherAssociationT&& value) {
+    m_publisherAssociationHasBeenSet = true;
+    m_publisherAssociation = std::forward<PublisherAssociationT>(value);
+  }
+  template <typename PublisherAssociationT = RegistryRecordPublisherAssociation>
+  RegistryRecordSummary& WithPublisherAssociation(PublisherAssociationT&& value) {
+    SetPublisherAssociation(std::forward<PublisherAssociationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Indicates whether this record's custom metadata conforms to the registry's
    * current schema.</p>
    */
@@ -313,6 +334,23 @@ class RegistryRecordSummary {
   }
   inline RegistryRecordSummary& WithCustomMetadataSchemaComplianceStatus(CustomMetadataSchemaComplianceStatus value) {
     SetCustomMetadataSchemaComplianceStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The quarantine status of the workload that the record describes. Absent when
+   * the workload is not quarantined.</p>
+   */
+  inline QuarantineStatus GetQuarantineStatus() const { return m_quarantineStatus; }
+  inline bool QuarantineStatusHasBeenSet() const { return m_quarantineStatusHasBeenSet; }
+  inline void SetQuarantineStatus(QuarantineStatus value) {
+    m_quarantineStatusHasBeenSet = true;
+    m_quarantineStatus = value;
+  }
+  inline RegistryRecordSummary& WithQuarantineStatus(QuarantineStatus value) {
+    SetQuarantineStatus(value);
     return *this;
   }
   ///@}
@@ -345,7 +383,11 @@ class RegistryRecordSummary {
 
   Aws::Vector<ProvenanceSummary> m_provenanceSummaryList;
 
+  RegistryRecordPublisherAssociation m_publisherAssociation;
+
   CustomMetadataSchemaComplianceStatus m_customMetadataSchemaComplianceStatus{CustomMetadataSchemaComplianceStatus::NOT_SET};
+
+  QuarantineStatus m_quarantineStatus{QuarantineStatus::NOT_SET};
   bool m_registryArnHasBeenSet = false;
   bool m_recordArnHasBeenSet = false;
   bool m_recordIdHasBeenSet = false;
@@ -360,7 +402,9 @@ class RegistryRecordSummary {
   bool m_createdByAutoDetectionHasBeenSet = false;
   bool m_createdByHasBeenSet = false;
   bool m_provenanceSummaryListHasBeenSet = false;
+  bool m_publisherAssociationHasBeenSet = false;
   bool m_customMetadataSchemaComplianceStatusHasBeenSet = false;
+  bool m_quarantineStatusHasBeenSet = false;
 };
 
 }  // namespace Model

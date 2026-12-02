@@ -6,17 +6,23 @@
 #include <aws/bedrock-agentcore/BedrockAgentCoreClient.h>
 #include <aws/bedrock-agentcore/BedrockAgentCoreEndpointProvider.h>
 #include <aws/bedrock-agentcore/BedrockAgentCoreErrorMarshaller.h>
+#include <aws/bedrock-agentcore/model/AuthorizePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/BatchCreateMemoryRecordsRequest.h>
 #include <aws/bedrock-agentcore/model/BatchDeleteMemoryRecordsRequest.h>
 #include <aws/bedrock-agentcore/model/BatchUpdateMemoryRecordsRequest.h>
+#include <aws/bedrock-agentcore/model/CancelPaymentIntentRequest.h>
+#include <aws/bedrock-agentcore/model/CapturePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/CompleteResourceTokenAuthRequest.h>
 #include <aws/bedrock-agentcore/model/CreateABTestRequest.h>
+#include <aws/bedrock-agentcore/model/CreateBuyerApprovalUrlRequest.h>
 #include <aws/bedrock-agentcore/model/CreateEventRequest.h>
 #include <aws/bedrock-agentcore/model/CreatePaymentInstrumentRequest.h>
+#include <aws/bedrock-agentcore/model/CreatePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/CreatePaymentSessionRequest.h>
 #include <aws/bedrock-agentcore/model/DeleteABTestRequest.h>
 #include <aws/bedrock-agentcore/model/DeleteBatchEvaluationRequest.h>
 #include <aws/bedrock-agentcore/model/DeleteCapacityProviderSessionRequest.h>
+#include <aws/bedrock-agentcore/model/DeleteDatasetGenerationRequest.h>
 #include <aws/bedrock-agentcore/model/DeleteEventRequest.h>
 #include <aws/bedrock-agentcore/model/DeleteMemoryRecordRequest.h>
 #include <aws/bedrock-agentcore/model/DeletePaymentInstrumentRequest.h>
@@ -25,13 +31,16 @@
 #include <aws/bedrock-agentcore/model/EvaluateRequest.h>
 #include <aws/bedrock-agentcore/model/GetABTestRequest.h>
 #include <aws/bedrock-agentcore/model/GetAgentCardRequest.h>
+#include <aws/bedrock-agentcore/model/GetAgentInsightRequest.h>
 #include <aws/bedrock-agentcore/model/GetBatchEvaluationRequest.h>
 #include <aws/bedrock-agentcore/model/GetBrowserSessionRequest.h>
 #include <aws/bedrock-agentcore/model/GetCodeInterpreterSessionRequest.h>
+#include <aws/bedrock-agentcore/model/GetDatasetGenerationRequest.h>
 #include <aws/bedrock-agentcore/model/GetEventRequest.h>
 #include <aws/bedrock-agentcore/model/GetMemoryRecordRequest.h>
 #include <aws/bedrock-agentcore/model/GetPaymentInstrumentBalanceRequest.h>
 #include <aws/bedrock-agentcore/model/GetPaymentInstrumentRequest.h>
+#include <aws/bedrock-agentcore/model/GetPaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/GetPaymentSessionRequest.h>
 #include <aws/bedrock-agentcore/model/GetRecommendationRequest.h>
 #include <aws/bedrock-agentcore/model/GetResourceApiKeyRequest.h>
@@ -41,16 +50,20 @@
 #include <aws/bedrock-agentcore/model/GetWorkloadAccessTokenForUserIdRequest.h>
 #include <aws/bedrock-agentcore/model/GetWorkloadAccessTokenRequest.h>
 #include <aws/bedrock-agentcore/model/IngestDataRequest.h>
+#include <aws/bedrock-agentcore/model/InitiatePaymentIntentRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeAgentRuntimeCommandRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeAgentRuntimeRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeBrowserRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeCodeInterpreterRequest.h>
 #include <aws/bedrock-agentcore/model/InvokeHarnessRequest.h>
+#include <aws/bedrock-agentcore/model/InvokeWebSearchRequest.h>
 #include <aws/bedrock-agentcore/model/ListABTestsRequest.h>
 #include <aws/bedrock-agentcore/model/ListActorsRequest.h>
+#include <aws/bedrock-agentcore/model/ListAgentInsightsRequest.h>
 #include <aws/bedrock-agentcore/model/ListBatchEvaluationsRequest.h>
 #include <aws/bedrock-agentcore/model/ListBrowserSessionsRequest.h>
 #include <aws/bedrock-agentcore/model/ListCodeInterpreterSessionsRequest.h>
+#include <aws/bedrock-agentcore/model/ListDatasetGenerationsRequest.h>
 #include <aws/bedrock-agentcore/model/ListEventsRequest.h>
 #include <aws/bedrock-agentcore/model/ListMemoryExtractionJobsRequest.h>
 #include <aws/bedrock-agentcore/model/ListMemoryRecordsRequest.h>
@@ -65,6 +78,7 @@
 #include <aws/bedrock-agentcore/model/StartBatchEvaluationRequest.h>
 #include <aws/bedrock-agentcore/model/StartBrowserSessionRequest.h>
 #include <aws/bedrock-agentcore/model/StartCodeInterpreterSessionRequest.h>
+#include <aws/bedrock-agentcore/model/StartDatasetGenerationRequest.h>
 #include <aws/bedrock-agentcore/model/StartMemoryExtractionJobRequest.h>
 #include <aws/bedrock-agentcore/model/StartRecommendationRequest.h>
 #include <aws/bedrock-agentcore/model/StopBatchEvaluationRequest.h>
@@ -72,6 +86,7 @@
 #include <aws/bedrock-agentcore/model/StopCodeInterpreterSessionRequest.h>
 #include <aws/bedrock-agentcore/model/StopRuntimeSessionRequest.h>
 #include <aws/bedrock-agentcore/model/UpdateABTestRequest.h>
+#include <aws/bedrock-agentcore/model/UpdateAgentInsightRequest.h>
 #include <aws/bedrock-agentcore/model/UpdateBrowserStreamRequest.h>
 #include <aws/core/auth/AWSAuthSigner.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
@@ -209,6 +224,17 @@ BedrockAgentCoreClient::InvokeOperationOutcome BedrockAgentCoreClient::InvokeSer
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+AuthorizePaymentIntentOutcome BedrockAgentCoreClient::AuthorizePaymentIntent(const AuthorizePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/authorizePaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AuthorizePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : AuthorizePaymentIntentOutcome(std::move(result.GetError()));
+}
+
 BatchCreateMemoryRecordsOutcome BedrockAgentCoreClient::BatchCreateMemoryRecords(const BatchCreateMemoryRecordsRequest& request) const {
   if (!request.MemoryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchCreateMemoryRecords", "Required field: MemoryId, is not set");
@@ -266,6 +292,28 @@ BatchUpdateMemoryRecordsOutcome BedrockAgentCoreClient::BatchUpdateMemoryRecords
                             : BatchUpdateMemoryRecordsOutcome(std::move(result.GetError()));
 }
 
+CancelPaymentIntentOutcome BedrockAgentCoreClient::CancelPaymentIntent(const CancelPaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/cancelPaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CancelPaymentIntentOutcome(result.GetResultWithOwnership())
+                            : CancelPaymentIntentOutcome(std::move(result.GetError()));
+}
+
+CapturePaymentIntentOutcome BedrockAgentCoreClient::CapturePaymentIntent(const CapturePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/capturePaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CapturePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : CapturePaymentIntentOutcome(std::move(result.GetError()));
+}
+
 CompleteResourceTokenAuthOutcome BedrockAgentCoreClient::CompleteResourceTokenAuth(const CompleteResourceTokenAuthRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -285,6 +333,17 @@ CreateABTestOutcome BedrockAgentCoreClient::CreateABTest(const CreateABTestReque
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateABTestOutcome(result.GetResultWithOwnership()) : CreateABTestOutcome(std::move(result.GetError()));
+}
+
+CreateBuyerApprovalUrlOutcome BedrockAgentCoreClient::CreateBuyerApprovalUrl(const CreateBuyerApprovalUrlRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/createBuyerApprovalUrl");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateBuyerApprovalUrlOutcome(result.GetResultWithOwnership())
+                            : CreateBuyerApprovalUrlOutcome(std::move(result.GetError()));
 }
 
 CreateEventOutcome BedrockAgentCoreClient::CreateEvent(const CreateEventRequest& request) const {
@@ -314,6 +373,17 @@ CreatePaymentInstrumentOutcome BedrockAgentCoreClient::CreatePaymentInstrument(c
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreatePaymentInstrumentOutcome(result.GetResultWithOwnership())
                             : CreatePaymentInstrumentOutcome(std::move(result.GetError()));
+}
+
+CreatePaymentIntentOutcome BedrockAgentCoreClient::CreatePaymentIntent(const CreatePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/createPaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreatePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : CreatePaymentIntentOutcome(std::move(result.GetError()));
 }
 
 CreatePaymentSessionOutcome BedrockAgentCoreClient::CreatePaymentSession(const CreatePaymentSessionRequest& request) const {
@@ -386,6 +456,31 @@ DeleteCapacityProviderSessionOutcome BedrockAgentCoreClient::DeleteCapacityProvi
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteCapacityProviderSessionOutcome(result.GetResultWithOwnership())
                             : DeleteCapacityProviderSessionOutcome(std::move(result.GetError()));
+}
+
+DeleteDatasetGenerationOutcome BedrockAgentCoreClient::DeleteDatasetGeneration(const DeleteDatasetGenerationRequest& request) const {
+  if (!request.DatasetIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteDatasetGeneration", "Required field: DatasetId, is not set");
+    return DeleteDatasetGenerationOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
+  }
+  if (!request.GenerationIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteDatasetGeneration", "Required field: GenerationId, is not set");
+    return DeleteDatasetGenerationOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GenerationId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/datasets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDatasetId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/generations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetGenerationId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteDatasetGenerationOutcome(result.GetResultWithOwnership())
+                            : DeleteDatasetGenerationOutcome(std::move(result.GetError()));
 }
 
 DeleteEventOutcome BedrockAgentCoreClient::DeleteEvent(const DeleteEventRequest& request) const {
@@ -543,6 +638,29 @@ GetAgentCardOutcome BedrockAgentCoreClient::GetAgentCard(const GetAgentCardReque
   return result.IsSuccess() ? GetAgentCardOutcome(result.GetResultWithOwnership()) : GetAgentCardOutcome(std::move(result.GetError()));
 }
 
+GetAgentInsightOutcome BedrockAgentCoreClient::GetAgentInsight(const GetAgentInsightRequest& request) const {
+  if (!request.ApplicationNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetAgentInsight", "Required field: ApplicationName, is not set");
+    return GetAgentInsightOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationName]", false));
+  }
+  if (!request.AgentInsightIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetAgentInsight", "Required field: AgentInsightId, is not set");
+    return GetAgentInsightOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentInsightId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/agentinsights/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetAgentInsightId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetAgentInsightOutcome(result.GetResultWithOwnership())
+                            : GetAgentInsightOutcome(std::move(result.GetError()));
+}
+
 GetBatchEvaluationOutcome BedrockAgentCoreClient::GetBatchEvaluation(const GetBatchEvaluationRequest& request) const {
   if (!request.BatchEvaluationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBatchEvaluation", "Required field: BatchEvaluationId, is not set");
@@ -607,6 +725,31 @@ GetCodeInterpreterSessionOutcome BedrockAgentCoreClient::GetCodeInterpreterSessi
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetCodeInterpreterSessionOutcome(result.GetResultWithOwnership())
                             : GetCodeInterpreterSessionOutcome(std::move(result.GetError()));
+}
+
+GetDatasetGenerationOutcome BedrockAgentCoreClient::GetDatasetGeneration(const GetDatasetGenerationRequest& request) const {
+  if (!request.DatasetIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDatasetGeneration", "Required field: DatasetId, is not set");
+    return GetDatasetGenerationOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
+  }
+  if (!request.GenerationIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDatasetGeneration", "Required field: GenerationId, is not set");
+    return GetDatasetGenerationOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GenerationId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/datasets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDatasetId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/generations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetGenerationId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetDatasetGenerationOutcome(result.GetResultWithOwnership())
+                            : GetDatasetGenerationOutcome(std::move(result.GetError()));
 }
 
 GetEventOutcome BedrockAgentCoreClient::GetEvent(const GetEventRequest& request) const {
@@ -693,6 +836,17 @@ GetPaymentInstrumentBalanceOutcome BedrockAgentCoreClient::GetPaymentInstrumentB
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetPaymentInstrumentBalanceOutcome(result.GetResultWithOwnership())
                             : GetPaymentInstrumentBalanceOutcome(std::move(result.GetError()));
+}
+
+GetPaymentIntentOutcome BedrockAgentCoreClient::GetPaymentIntent(const GetPaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/getPaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetPaymentIntentOutcome(result.GetResultWithOwnership())
+                            : GetPaymentIntentOutcome(std::move(result.GetError()));
 }
 
 GetPaymentSessionOutcome BedrockAgentCoreClient::GetPaymentSession(const GetPaymentSessionRequest& request) const {
@@ -808,6 +962,17 @@ IngestDataOutcome BedrockAgentCoreClient::IngestData(const IngestDataRequest& re
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? IngestDataOutcome(result.GetResultWithOwnership()) : IngestDataOutcome(std::move(result.GetError()));
+}
+
+InitiatePaymentIntentOutcome BedrockAgentCoreClient::InitiatePaymentIntent(const InitiatePaymentIntentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/payments/initiatePaymentIntent");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? InitiatePaymentIntentOutcome(result.GetResultWithOwnership())
+                            : InitiatePaymentIntentOutcome(std::move(result.GetError()));
 }
 
 InvokeAgentRuntimeOutcome BedrockAgentCoreClient::InvokeAgentRuntime(const InvokeAgentRuntimeRequest& request) const {
@@ -1028,6 +1193,25 @@ InvokeHarnessOutcome BedrockAgentCoreClient::InvokeHarness(InvokeHarnessRequest&
        {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()}});
 }
 
+InvokeWebSearchOutcome BedrockAgentCoreClient::InvokeWebSearch(const InvokeWebSearchRequest& request) const {
+  if (!request.WebSearchIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("InvokeWebSearch", "Required field: WebSearchId, is not set");
+    return InvokeWebSearchOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WebSearchId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/web-search/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWebSearchId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/invoke");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? InvokeWebSearchOutcome(result.GetResultWithOwnership())
+                            : InvokeWebSearchOutcome(std::move(result.GetError()));
+}
+
 ListABTestsOutcome BedrockAgentCoreClient::ListABTests(const ListABTestsRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1054,6 +1238,17 @@ ListActorsOutcome BedrockAgentCoreClient::ListActors(const ListActorsRequest& re
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListActorsOutcome(result.GetResultWithOwnership()) : ListActorsOutcome(std::move(result.GetError()));
+}
+
+ListAgentInsightsOutcome BedrockAgentCoreClient::ListAgentInsights(const ListAgentInsightsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/agentinsights");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListAgentInsightsOutcome(result.GetResultWithOwnership())
+                            : ListAgentInsightsOutcome(std::move(result.GetError()));
 }
 
 ListBatchEvaluationsOutcome BedrockAgentCoreClient::ListBatchEvaluations(const ListBatchEvaluationsRequest& request) const {
@@ -1104,6 +1299,25 @@ ListCodeInterpreterSessionsOutcome BedrockAgentCoreClient::ListCodeInterpreterSe
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListCodeInterpreterSessionsOutcome(result.GetResultWithOwnership())
                             : ListCodeInterpreterSessionsOutcome(std::move(result.GetError()));
+}
+
+ListDatasetGenerationsOutcome BedrockAgentCoreClient::ListDatasetGenerations(const ListDatasetGenerationsRequest& request) const {
+  if (!request.DatasetIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListDatasetGenerations", "Required field: DatasetId, is not set");
+    return ListDatasetGenerationsOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/datasets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDatasetId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/generations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListDatasetGenerationsOutcome(result.GetResultWithOwnership())
+                            : ListDatasetGenerationsOutcome(std::move(result.GetError()));
 }
 
 ListEventsOutcome BedrockAgentCoreClient::ListEvents(const ListEventsRequest& request) const {
@@ -1342,6 +1556,25 @@ StartCodeInterpreterSessionOutcome BedrockAgentCoreClient::StartCodeInterpreterS
                             : StartCodeInterpreterSessionOutcome(std::move(result.GetError()));
 }
 
+StartDatasetGenerationOutcome BedrockAgentCoreClient::StartDatasetGeneration(const StartDatasetGenerationRequest& request) const {
+  if (!request.DatasetIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StartDatasetGeneration", "Required field: DatasetId, is not set");
+    return StartDatasetGenerationOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/datasets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDatasetId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/generations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartDatasetGenerationOutcome(result.GetResultWithOwnership())
+                            : StartDatasetGenerationOutcome(std::move(result.GetError()));
+}
+
 StartMemoryExtractionJobOutcome BedrockAgentCoreClient::StartMemoryExtractionJob(const StartMemoryExtractionJobRequest& request) const {
   if (!request.MemoryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartMemoryExtractionJob", "Required field: MemoryId, is not set");
@@ -1479,6 +1712,29 @@ UpdateABTestOutcome BedrockAgentCoreClient::UpdateABTest(const UpdateABTestReque
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? UpdateABTestOutcome(result.GetResultWithOwnership()) : UpdateABTestOutcome(std::move(result.GetError()));
+}
+
+UpdateAgentInsightOutcome BedrockAgentCoreClient::UpdateAgentInsight(const UpdateAgentInsightRequest& request) const {
+  if (!request.ApplicationNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentInsight", "Required field: ApplicationName, is not set");
+    return UpdateAgentInsightOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationName]", false));
+  }
+  if (!request.AgentInsightIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentInsight", "Required field: AgentInsightId, is not set");
+    return UpdateAgentInsightOutcome(Aws::Client::AWSError<BedrockAgentCoreErrors>(
+        BedrockAgentCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentInsightId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/agentinsights/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetAgentInsightId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? UpdateAgentInsightOutcome(result.GetResultWithOwnership())
+                            : UpdateAgentInsightOutcome(std::move(result.GetError()));
 }
 
 UpdateBrowserStreamOutcome BedrockAgentCoreClient::UpdateBrowserStream(const UpdateBrowserStreamRequest& request) const {

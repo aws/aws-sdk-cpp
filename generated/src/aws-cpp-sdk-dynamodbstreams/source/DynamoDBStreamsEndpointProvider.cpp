@@ -46,6 +46,12 @@ void DynamoDBStreamsBuiltInParameters::SetServiceSpecificParameters(const Dynamo
   if (config.useDualStack) {
     SetBooleanParameter("UseDualStack", true);
   }
+  if (!config.accountId.empty()) {
+    SetStringParameter("AccountId", config.accountId);
+  }
+  if (!config.accountIdEndpointMode.empty()) {
+    SetStringParameter("AccountIdEndpointMode", config.accountIdEndpointMode);
+  }
 }
 }  // namespace Endpoint
 }  // namespace DynamoDBStreams

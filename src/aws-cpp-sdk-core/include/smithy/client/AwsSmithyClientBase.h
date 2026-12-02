@@ -110,8 +110,7 @@ namespace client
           m_serviceUserAgentName(std::move(serviceUserAgentName)),
           m_httpClient(std::move(httpClient)),
           m_errorMarshaller(std::move(errorMarshaller)),
-          m_interceptors(m_clientConfig->CreateInterceptors({m_httpClient})),
-          m_enableNewRetries{Aws::Utils::StringUtils::ToLower(Aws::Environment::GetEnv("AWS_NEW_RETRIES_2026").c_str()) == "true"}
+          m_interceptors(m_clientConfig->CreateInterceptors({m_httpClient}))
         {
             
             baseInit();
@@ -262,7 +261,7 @@ namespace client
             ResponseHandlerFunc&& responseHandler,
             EndpointUpdateCallback&& endpointCallback
         ) const;
-        bool m_enableNewRetries = false;
+        bool m_isLegacyRetryStrategy = false;
     };
 } // namespace client
 } // namespace smithy

@@ -31,6 +31,8 @@
 #include <aws/redshift-serverless/model/CreateNamespaceResult.h>
 #include <aws/redshift-serverless/model/CreateReservationRequest.h>
 #include <aws/redshift-serverless/model/CreateReservationResult.h>
+#include <aws/redshift-serverless/model/CreateRoleAssociationRequest.h>
+#include <aws/redshift-serverless/model/CreateRoleAssociationResult.h>
 #include <aws/redshift-serverless/model/CreateScheduledActionRequest.h>
 #include <aws/redshift-serverless/model/CreateScheduledActionResult.h>
 #include <aws/redshift-serverless/model/CreateSnapshotCopyConfigurationRequest.h>
@@ -50,6 +52,8 @@
 #include <aws/redshift-serverless/model/DeleteNamespaceResult.h>
 #include <aws/redshift-serverless/model/DeleteResourcePolicyRequest.h>
 #include <aws/redshift-serverless/model/DeleteResourcePolicyResult.h>
+#include <aws/redshift-serverless/model/DeleteRoleAssociationRequest.h>
+#include <aws/redshift-serverless/model/DeleteRoleAssociationResult.h>
 #include <aws/redshift-serverless/model/DeleteScheduledActionRequest.h>
 #include <aws/redshift-serverless/model/DeleteScheduledActionResult.h>
 #include <aws/redshift-serverless/model/DeleteSnapshotCopyConfigurationRequest.h>
@@ -62,12 +66,17 @@
 #include <aws/redshift-serverless/model/DeleteWorkgroupResult.h>
 #include <aws/redshift-serverless/model/Endpoint.h>
 #include <aws/redshift-serverless/model/EndpointAccess.h>
+#include <aws/redshift-serverless/model/ExpressConfiguration.h>
+#include <aws/redshift-serverless/model/ExpressS3TableGranularity.h>
+#include <aws/redshift-serverless/model/ExpressS3TablePublishStatus.h>
 #include <aws/redshift-serverless/model/GetCredentialsRequest.h>
 #include <aws/redshift-serverless/model/GetCredentialsResult.h>
 #include <aws/redshift-serverless/model/GetCustomDomainAssociationRequest.h>
 #include <aws/redshift-serverless/model/GetCustomDomainAssociationResult.h>
 #include <aws/redshift-serverless/model/GetEndpointAccessRequest.h>
 #include <aws/redshift-serverless/model/GetEndpointAccessResult.h>
+#include <aws/redshift-serverless/model/GetExpressConfigurationRequest.h>
+#include <aws/redshift-serverless/model/GetExpressConfigurationResult.h>
 #include <aws/redshift-serverless/model/GetIdentityCenterAuthTokenRequest.h>
 #include <aws/redshift-serverless/model/GetIdentityCenterAuthTokenResult.h>
 #include <aws/redshift-serverless/model/GetNamespaceRequest.h>
@@ -92,6 +101,11 @@
 #include <aws/redshift-serverless/model/GetUsageLimitResult.h>
 #include <aws/redshift-serverless/model/GetWorkgroupRequest.h>
 #include <aws/redshift-serverless/model/GetWorkgroupResult.h>
+#include <aws/redshift-serverless/model/IamPrincipalInput.h>
+#include <aws/redshift-serverless/model/IamPrincipalOutput.h>
+#include <aws/redshift-serverless/model/IdentityConfiguration.h>
+#include <aws/redshift-serverless/model/IdentityFederationMode.h>
+#include <aws/redshift-serverless/model/IdentityFederationSetting.h>
 #include <aws/redshift-serverless/model/LakehouseIdcRegistration.h>
 #include <aws/redshift-serverless/model/LakehouseRegistration.h>
 #include <aws/redshift-serverless/model/ListCustomDomainAssociationsPaginationTraits.h>
@@ -115,6 +129,8 @@
 #include <aws/redshift-serverless/model/ListReservationsPaginationTraits.h>
 #include <aws/redshift-serverless/model/ListReservationsRequest.h>
 #include <aws/redshift-serverless/model/ListReservationsResult.h>
+#include <aws/redshift-serverless/model/ListRoleAssociationsRequest.h>
+#include <aws/redshift-serverless/model/ListRoleAssociationsResult.h>
 #include <aws/redshift-serverless/model/ListScheduledActionsPaginationTraits.h>
 #include <aws/redshift-serverless/model/ListScheduledActionsRequest.h>
 #include <aws/redshift-serverless/model/ListScheduledActionsResult.h>
@@ -140,6 +156,8 @@
 #include <aws/redshift-serverless/model/ListWorkgroupsResult.h>
 #include <aws/redshift-serverless/model/LogDestinationType.h>
 #include <aws/redshift-serverless/model/LogExport.h>
+#include <aws/redshift-serverless/model/LoggingConfiguration.h>
+#include <aws/redshift-serverless/model/LoggingConfigurationStatus.h>
 #include <aws/redshift-serverless/model/ManagedWorkgroupListItem.h>
 #include <aws/redshift-serverless/model/ManagedWorkgroupStatus.h>
 #include <aws/redshift-serverless/model/Namespace.h>
@@ -148,6 +166,8 @@
 #include <aws/redshift-serverless/model/OfferingType.h>
 #include <aws/redshift-serverless/model/PerformanceTarget.h>
 #include <aws/redshift-serverless/model/PerformanceTargetStatus.h>
+#include <aws/redshift-serverless/model/PrincipalInput.h>
+#include <aws/redshift-serverless/model/PrincipalOutput.h>
 #include <aws/redshift-serverless/model/PutResourcePolicyRequest.h>
 #include <aws/redshift-serverless/model/PutResourcePolicyResult.h>
 #include <aws/redshift-serverless/model/RecoveryPoint.h>
@@ -163,6 +183,7 @@
 #include <aws/redshift-serverless/model/RestoreTableFromRecoveryPointResult.h>
 #include <aws/redshift-serverless/model/RestoreTableFromSnapshotRequest.h>
 #include <aws/redshift-serverless/model/RestoreTableFromSnapshotResult.h>
+#include <aws/redshift-serverless/model/RoleAssociationEntry.h>
 #include <aws/redshift-serverless/model/S3TableAction.h>
 #include <aws/redshift-serverless/model/S3TableGranularity.h>
 #include <aws/redshift-serverless/model/S3TablePublishStatus.h>
@@ -174,6 +195,7 @@
 #include <aws/redshift-serverless/model/SnapshotCopyConfiguration.h>
 #include <aws/redshift-serverless/model/SnapshotStatus.h>
 #include <aws/redshift-serverless/model/State.h>
+#include <aws/redshift-serverless/model/SystemRolesFederationSetting.h>
 #include <aws/redshift-serverless/model/TableRestoreStatus.h>
 #include <aws/redshift-serverless/model/Tag.h>
 #include <aws/redshift-serverless/model/TagResourceRequest.h>
@@ -187,6 +209,8 @@
 #include <aws/redshift-serverless/model/UpdateCustomDomainAssociationResult.h>
 #include <aws/redshift-serverless/model/UpdateEndpointAccessRequest.h>
 #include <aws/redshift-serverless/model/UpdateEndpointAccessResult.h>
+#include <aws/redshift-serverless/model/UpdateExpressConfigurationRequest.h>
+#include <aws/redshift-serverless/model/UpdateExpressConfigurationResult.h>
 #include <aws/redshift-serverless/model/UpdateLakehouseConfigurationRequest.h>
 #include <aws/redshift-serverless/model/UpdateLakehouseConfigurationResult.h>
 #include <aws/redshift-serverless/model/UpdateNamespaceRequest.h>

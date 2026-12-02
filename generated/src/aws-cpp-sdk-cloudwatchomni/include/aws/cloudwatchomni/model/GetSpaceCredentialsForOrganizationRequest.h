@@ -51,8 +51,7 @@ class GetSpaceCredentialsForOrganizationRequest : public CloudWatchOmniRequest {
 
   ///@{
   /**
-   * <p>Selects which member-account credential to return. Set this to
-   * SPACE_OPERATION.</p>
+   * <p>Selects which member-account credential to return.</p>
    */
   inline OrganizationCredentialType GetCredentialType() const { return m_credentialType; }
   inline bool CredentialTypeHasBeenSet() const { return m_credentialTypeHasBeenSet; }

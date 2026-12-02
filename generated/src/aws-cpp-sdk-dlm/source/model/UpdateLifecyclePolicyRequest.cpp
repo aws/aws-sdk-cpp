@@ -56,6 +56,10 @@ Aws::String UpdateLifecyclePolicyRequest::SerializePayload() const {
     payload.WithArray("CrossRegionCopyTargets", std::move(crossRegionCopyTargetsJsonList));
   }
 
+  if (m_crossRegionCopyConfigurationHasBeenSet) {
+    payload.WithObject("CrossRegionCopyConfiguration", m_crossRegionCopyConfiguration.Jsonize());
+  }
+
   if (m_exclusionsHasBeenSet) {
     payload.WithObject("Exclusions", m_exclusions.Jsonize());
   }

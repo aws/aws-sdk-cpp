@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CloudWatchOmni {
 namespace Model {
-enum class OrganizationCredentialType { NOT_SET, SPACE_OPERATION };
+enum class OrganizationCredentialType { NOT_SET, SPACE_OPERATION, PROVISIONING };
 
 namespace OrganizationCredentialTypeMapper {
 AWS_CLOUDWATCHOMNI_API OrganizationCredentialType GetOrganizationCredentialTypeForName(const Aws::String& name);

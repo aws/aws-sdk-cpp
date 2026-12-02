@@ -8,6 +8,7 @@
 #include <aws/agent-registry-control/model/AgentCoreRuntimeProtocolConfiguration.h>
 #include <aws/agent-registry-control/model/AuthorizerConfiguration.h>
 #include <aws/agent-registry-control/model/WorkloadIdentityDetails.h>
+#include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
 
@@ -87,15 +88,38 @@ class AgentCoreRuntimeSourceDetails {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template
+   * associated with the AgentCore Runtime resource. Present when the runtime has a
+   * workload identity template configured. Otherwise, this field is absent.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  inline bool WorkloadIdentityTemplateArnHasBeenSet() const { return m_workloadIdentityTemplateArnHasBeenSet; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  AgentCoreRuntimeSourceDetails& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   AgentCoreRuntimeProtocolConfiguration m_protocolConfiguration;
 
   AuthorizerConfiguration m_authorizerConfiguration;
 
   WorkloadIdentityDetails m_workloadIdentityDetails;
+
+  Aws::String m_workloadIdentityTemplateArn;
   bool m_protocolConfigurationHasBeenSet = false;
   bool m_authorizerConfigurationHasBeenSet = false;
   bool m_workloadIdentityDetailsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
 };
 
 }  // namespace Model

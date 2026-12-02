@@ -58,6 +58,7 @@
 #include <aws/transcribe/model/StartMedicalTranscriptionJobRequest.h>
 #include <aws/transcribe/model/StartTranscriptionJobRequest.h>
 #include <aws/transcribe/model/TagResourceRequest.h>
+#include <aws/transcribe/model/TranscribeAudioRequest.h>
 #include <aws/transcribe/model/UntagResourceRequest.h>
 #include <aws/transcribe/model/UpdateCallAnalyticsCategoryRequest.h>
 #include <aws/transcribe/model/UpdateLanguageModelRequest.h>
@@ -173,6 +174,9 @@ TranscribeServiceClient::InvokeOperationOutcome TranscribeServiceClient::InvokeS
 
         AWS_OPERATION_CHECK_SUCCESS_DYNAMIC(endpointResolutionOutcome, operationName, CoreErrors, CoreErrors::ENDPOINT_RESOLUTION_FAILURE,
                                             endpointResolutionOutcome.GetError().GetMessage());
+
+        endpointResolutionOutcome.GetResult().AddPathSegments("/service/Transcribe/operation/");
+        endpointResolutionOutcome.GetResult().AddPathSegment(operationName);
 
         return InvokeOperationOutcome{MakeRequest(request, endpointResolutionOutcome.GetResult(), httpMethod, Aws::Auth::SIGV4_SIGNER)};
       },
@@ -411,6 +415,12 @@ StartTranscriptionJobOutcome TranscribeServiceClient::StartTranscriptionJob(cons
 TagResourceOutcome TranscribeServiceClient::TagResource(const TagResourceRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? TagResourceOutcome(result.GetResultWithOwnership()) : TagResourceOutcome(std::move(result.GetError()));
+}
+
+TranscribeAudioOutcome TranscribeServiceClient::TranscribeAudio(const TranscribeAudioRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? TranscribeAudioOutcome(result.GetResultWithOwnership())
+                            : TranscribeAudioOutcome(std::move(result.GetError()));
 }
 
 UntagResourceOutcome TranscribeServiceClient::UntagResource(const UntagResourceRequest& request) const {

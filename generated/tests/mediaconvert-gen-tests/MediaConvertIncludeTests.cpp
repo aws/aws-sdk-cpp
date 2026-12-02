@@ -84,14 +84,17 @@
 #include <aws/mediaconvert/model/AutomatedEncodingSettings.h>
 #include <aws/mediaconvert/model/Av1AdaptiveQuantization.h>
 #include <aws/mediaconvert/model/Av1BitDepth.h>
+#include <aws/mediaconvert/model/Av1FastDecode.h>
 #include <aws/mediaconvert/model/Av1FilmGrainSynthesis.h>
 #include <aws/mediaconvert/model/Av1FramerateControl.h>
 #include <aws/mediaconvert/model/Av1FramerateConversionAlgorithm.h>
+#include <aws/mediaconvert/model/Av1GopSizeUnits.h>
 #include <aws/mediaconvert/model/Av1QvbrSettings.h>
 #include <aws/mediaconvert/model/Av1RateControlMode.h>
 #include <aws/mediaconvert/model/Av1SceneChangeDetect.h>
 #include <aws/mediaconvert/model/Av1Settings.h>
 #include <aws/mediaconvert/model/Av1SpatialAdaptiveQuantization.h>
+#include <aws/mediaconvert/model/Av1TemporalAdaptiveQuantization.h>
 #include <aws/mediaconvert/model/AvailBlanking.h>
 #include <aws/mediaconvert/model/AvcIntraClass.h>
 #include <aws/mediaconvert/model/AvcIntraFramerateControl.h>
@@ -124,6 +127,7 @@
 #include <aws/mediaconvert/model/CaptionDestinationSettings.h>
 #include <aws/mediaconvert/model/CaptionDestinationType.h>
 #include <aws/mediaconvert/model/CaptionSelector.h>
+#include <aws/mediaconvert/model/CaptionSource.h>
 #include <aws/mediaconvert/model/CaptionSourceByteRateLimit.h>
 #include <aws/mediaconvert/model/CaptionSourceConvertPaintOnToPopOn.h>
 #include <aws/mediaconvert/model/CaptionSourceFramerate.h>
@@ -241,6 +245,9 @@
 #include <aws/mediaconvert/model/DolbyVisionPresence.h>
 #include <aws/mediaconvert/model/DolbyVisionProfile.h>
 #include <aws/mediaconvert/model/DropFrameTimecode.h>
+#include <aws/mediaconvert/model/DtscSettings.h>
+#include <aws/mediaconvert/model/DtsxCodingMode.h>
+#include <aws/mediaconvert/model/DtsxSettings.h>
 #include <aws/mediaconvert/model/DurationControl.h>
 #include <aws/mediaconvert/model/DvbNitSettings.h>
 #include <aws/mediaconvert/model/DvbSdtSettings.h>
@@ -260,6 +267,8 @@
 #include <aws/mediaconvert/model/DvbddsHandling.h>
 #include <aws/mediaconvert/model/DynamicAudioSelector.h>
 #include <aws/mediaconvert/model/DynamicAudioSelectorType.h>
+#include <aws/mediaconvert/model/DynamicMultiviewSettings.h>
+#include <aws/mediaconvert/model/DynamicMultiviewSettingsEnabled.h>
 #include <aws/mediaconvert/model/Eac3AtmosBitstreamMode.h>
 #include <aws/mediaconvert/model/Eac3AtmosCodingMode.h>
 #include <aws/mediaconvert/model/Eac3AtmosDialogueIntelligence.h>
@@ -289,7 +298,9 @@
 #include <aws/mediaconvert/model/ElementalInferenceConfiguration.h>
 #include <aws/mediaconvert/model/ElementalInferenceFeature.h>
 #include <aws/mediaconvert/model/ElementalInferenceFeed.h>
+#include <aws/mediaconvert/model/ElementalInferenceFeedConfigurationSource.h>
 #include <aws/mediaconvert/model/ElementalInferenceFeedManagementState.h>
+#include <aws/mediaconvert/model/ElementalInferenceSettings.h>
 #include <aws/mediaconvert/model/EmbeddedConvert608To708.h>
 #include <aws/mediaconvert/model/EmbeddedDestinationSettings.h>
 #include <aws/mediaconvert/model/EmbeddedSourceSettings.h>

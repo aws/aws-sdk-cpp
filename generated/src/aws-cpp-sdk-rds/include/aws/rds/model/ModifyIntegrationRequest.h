@@ -107,6 +107,25 @@ class ModifyIntegrationRequest : public RDSRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>New data rules for the integration, provided as a JSON string. Data rules
+   * define how data is processed for the integration.</p>
+   */
+  inline const Aws::String& GetDataRules() const { return m_dataRules; }
+  inline bool DataRulesHasBeenSet() const { return m_dataRulesHasBeenSet; }
+  template <typename DataRulesT = Aws::String>
+  void SetDataRules(DataRulesT&& value) {
+    m_dataRulesHasBeenSet = true;
+    m_dataRules = std::forward<DataRulesT>(value);
+  }
+  template <typename DataRulesT = Aws::String>
+  ModifyIntegrationRequest& WithDataRules(DataRulesT&& value) {
+    SetDataRules(std::forward<DataRulesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_integrationIdentifier;
 
@@ -115,10 +134,13 @@ class ModifyIntegrationRequest : public RDSRequest {
   Aws::String m_dataFilter;
 
   Aws::String m_description;
+
+  Aws::String m_dataRules;
   bool m_integrationIdentifierHasBeenSet = false;
   bool m_integrationNameHasBeenSet = false;
   bool m_dataFilterHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_dataRulesHasBeenSet = false;
 };
 
 }  // namespace Model

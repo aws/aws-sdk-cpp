@@ -214,6 +214,40 @@ class AWS_REDSHIFTSERVERLESS_API RedshiftServerlessClient : public Aws::Client::
   }
 
   /**
+   * <p>Associates an IAM principal with an Amazon Redshift system-defined role on
+   * Amazon Redshift Serverless with express configuration. When the principal
+   * connects to the regional endpoint, its database user gets the associated
+   * system-defined role for monitoring, operational, or administrative tasks. A role
+   * association doesn't give access to your data. You must also have separate
+   * permissions to obtain credentials and connect to the regional endpoint. To
+   * associate multiple principals or role types, submit a separate request for each
+   * association. You can associate up to 10 principals with each role
+   * type.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateRoleAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateRoleAssociationOutcome CreateRoleAssociation(const Model::CreateRoleAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateRoleAssociation that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateRoleAssociationRequestT = Model::CreateRoleAssociationRequest>
+  Model::CreateRoleAssociationOutcomeCallable CreateRoleAssociationCallable(const CreateRoleAssociationRequestT& request) const {
+    return SubmitCallable(&RedshiftServerlessClient::CreateRoleAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for CreateRoleAssociation that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateRoleAssociationRequestT = Model::CreateRoleAssociationRequest>
+  void CreateRoleAssociationAsync(const CreateRoleAssociationRequestT& request, const CreateRoleAssociationResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RedshiftServerlessClient::CreateRoleAssociation, request, handler, context);
+  }
+
+  /**
    * <p>Creates a scheduled action. A scheduled action contains a schedule and an
    * Amazon Redshift API action. For example, you can create a schedule of when to
    * run the <code>CreateSnapshot</code> API operation.</p><p><h3>See Also:</h3>   <a
@@ -474,6 +508,35 @@ class AWS_REDSHIFTSERVERLESS_API RedshiftServerlessClient : public Aws::Client::
   }
 
   /**
+   * <p>Removes the association, if it exists, between an IAM principal and an Amazon
+   * Redshift system-defined role on Amazon Redshift Serverless with express
+   * configuration. This operation is idempotent. If the association doesn't exist,
+   * the request still succeeds.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteRoleAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteRoleAssociationOutcome DeleteRoleAssociation(const Model::DeleteRoleAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteRoleAssociation that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteRoleAssociationRequestT = Model::DeleteRoleAssociationRequest>
+  Model::DeleteRoleAssociationOutcomeCallable DeleteRoleAssociationCallable(const DeleteRoleAssociationRequestT& request) const {
+    return SubmitCallable(&RedshiftServerlessClient::DeleteRoleAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteRoleAssociation that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteRoleAssociationRequestT = Model::DeleteRoleAssociationRequest>
+  void DeleteRoleAssociationAsync(const DeleteRoleAssociationRequestT& request, const DeleteRoleAssociationResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RedshiftServerlessClient::DeleteRoleAssociation, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a scheduled action.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteScheduledAction">AWS
    * API Reference</a></p>
@@ -695,6 +758,40 @@ class AWS_REDSHIFTSERVERLESS_API RedshiftServerlessClient : public Aws::Client::
   void GetEndpointAccessAsync(const GetEndpointAccessRequestT& request, const GetEndpointAccessResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RedshiftServerlessClient::GetEndpointAccess, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the configuration of Amazon Redshift Serverless with express
+   * configuration. The first call in an Amazon Web Services account and Amazon Web
+   * Services Region activates Amazon Redshift Serverless with express configuration
+   * in that Region. To use this operation, you must have the
+   * <code>redshift-serverless:GetExpressConfiguration</code> permission, and the
+   * <code>iam:CreateServiceLinkedRole</code> permission if the account doesn't
+   * already have the Amazon Redshift service-linked role.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetExpressConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetExpressConfigurationOutcome GetExpressConfiguration(const Model::GetExpressConfigurationRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetExpressConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetExpressConfigurationRequestT = Model::GetExpressConfigurationRequest>
+  Model::GetExpressConfigurationOutcomeCallable GetExpressConfigurationCallable(const GetExpressConfigurationRequestT& request = {}) const {
+    return SubmitCallable(&RedshiftServerlessClient::GetExpressConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for GetExpressConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetExpressConfigurationRequestT = Model::GetExpressConfigurationRequest>
+  void GetExpressConfigurationAsync(const GetExpressConfigurationResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                    const GetExpressConfigurationRequestT& request = {}) const {
+    return SubmitAsync(&RedshiftServerlessClient::GetExpressConfiguration, request, handler, context);
   }
 
   /**
@@ -1219,6 +1316,35 @@ class AWS_REDSHIFTSERVERLESS_API RedshiftServerlessClient : public Aws::Client::
   }
 
   /**
+   * <p>Returns the role associations on Amazon Redshift Serverless with express
+   * configuration, grouped by role type. The response isn't paginated: it contains
+   * at most five role types with up to 10 principals each.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRoleAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListRoleAssociationsOutcome ListRoleAssociations(const Model::ListRoleAssociationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListRoleAssociations that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListRoleAssociationsRequestT = Model::ListRoleAssociationsRequest>
+  Model::ListRoleAssociationsOutcomeCallable ListRoleAssociationsCallable(const ListRoleAssociationsRequestT& request) const {
+    return SubmitCallable(&RedshiftServerlessClient::ListRoleAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for ListRoleAssociations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListRoleAssociationsRequestT = Model::ListRoleAssociationsRequest>
+  void ListRoleAssociationsAsync(const ListRoleAssociationsRequestT& request, const ListRoleAssociationsResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RedshiftServerlessClient::ListRoleAssociations, request, handler, context);
+  }
+
+  /**
    * <p>Returns a list of scheduled actions. You can use the flags to filter the list
    * of returned scheduled actions.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListScheduledActions">AWS
@@ -1682,6 +1808,38 @@ class AWS_REDSHIFTSERVERLESS_API RedshiftServerlessClient : public Aws::Client::
   void UpdateEndpointAccessAsync(const UpdateEndpointAccessRequestT& request, const UpdateEndpointAccessResponseReceivedHandler& handler,
                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RedshiftServerlessClient::UpdateEndpointAccess, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the configuration of Amazon Redshift Serverless with express
+   * configuration. Each request can update only one of
+   * <code>configParameters</code>, <code>maxCapacity</code>, or
+   * <code>loggingConfiguration</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateExpressConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateExpressConfigurationOutcome UpdateExpressConfiguration(
+      const Model::UpdateExpressConfigurationRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for UpdateExpressConfiguration that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateExpressConfigurationRequestT = Model::UpdateExpressConfigurationRequest>
+  Model::UpdateExpressConfigurationOutcomeCallable UpdateExpressConfigurationCallable(
+      const UpdateExpressConfigurationRequestT& request = {}) const {
+    return SubmitCallable(&RedshiftServerlessClient::UpdateExpressConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateExpressConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateExpressConfigurationRequestT = Model::UpdateExpressConfigurationRequest>
+  void UpdateExpressConfigurationAsync(const UpdateExpressConfigurationResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                       const UpdateExpressConfigurationRequestT& request = {}) const {
+    return SubmitAsync(&RedshiftServerlessClient::UpdateExpressConfiguration, request, handler, context);
   }
 
   /**

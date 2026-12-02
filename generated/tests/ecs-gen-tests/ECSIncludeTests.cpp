@@ -32,6 +32,7 @@
 #include <aws/ecs/model/AssociateGatewayWithClusterResult.h>
 #include <aws/ecs/model/Attachment.h>
 #include <aws/ecs/model/AttachmentStateChange.h>
+#include <aws/ecs/model/AttestationPolicyStatus.h>
 #include <aws/ecs/model/Attribute.h>
 #include <aws/ecs/model/AutoRepairActionsStatus.h>
 #include <aws/ecs/model/AutoRepairConfiguration.h>
@@ -254,6 +255,7 @@
 #include <aws/ecs/model/GatewayConnectionAlbResources.h>
 #include <aws/ecs/model/GatewayConnectionResources.h>
 #include <aws/ecs/model/GatewayConnector.h>
+#include <aws/ecs/model/GatewayConnectorDeregistrationDelay.h>
 #include <aws/ecs/model/GatewayConnectorFilters.h>
 #include <aws/ecs/model/GatewayConnectorHealthCheck.h>
 #include <aws/ecs/model/GatewayConnectorHealthCheckMatcher.h>
@@ -298,6 +300,7 @@
 #include <aws/ecs/model/InstanceLaunchTemplateUpdate.h>
 #include <aws/ecs/model/InstanceRequirementsRequest.h>
 #include <aws/ecs/model/IpcMode.h>
+#include <aws/ecs/model/IsolationMode.h>
 #include <aws/ecs/model/KernelCapabilities.h>
 #include <aws/ecs/model/KeyValuePair.h>
 #include <aws/ecs/model/LaunchType.h>
@@ -354,6 +357,7 @@
 #include <aws/ecs/model/LocalStorageType.h>
 #include <aws/ecs/model/LogConfiguration.h>
 #include <aws/ecs/model/LogDriver.h>
+#include <aws/ecs/model/LogDriverVolumeConfiguration.h>
 #include <aws/ecs/model/ManagedAgent.h>
 #include <aws/ecs/model/ManagedAgentName.h>
 #include <aws/ecs/model/ManagedAgentStateChange.h>
@@ -520,6 +524,8 @@
 #include <aws/ecs/model/Tmpfs.h>
 #include <aws/ecs/model/TotalLocalStorageGBRequest.h>
 #include <aws/ecs/model/TransportProtocol.h>
+#include <aws/ecs/model/TrustedExecutionConfiguration.h>
+#include <aws/ecs/model/TrustedExecutionSummary.h>
 #include <aws/ecs/model/Ulimit.h>
 #include <aws/ecs/model/UlimitName.h>
 #include <aws/ecs/model/UntagResourceRequest.h>

@@ -1,0 +1,56 @@
+﻿/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#pragma once
+#include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/credentialbroker-control/CredentialBrokerControlRequest.h>
+#include <aws/credentialbroker-control/CredentialBrokerControl_EXPORTS.h>
+
+#include <utility>
+
+namespace Aws {
+namespace CredentialBrokerControl {
+namespace Model {
+
+/**
+ */
+class GetCredentialProviderPoolRequest : public CredentialBrokerControlRequest {
+ public:
+  AWS_CREDENTIALBROKERCONTROL_API GetCredentialProviderPoolRequest() = default;
+
+  // Service request name is the Operation name which will send this request out,
+  // each operation should has unique request name, so that we can get operation's name from this request.
+  // Note: this is not true for response, multiple operations may have the same response name,
+  // so we can not get operation's name from response.
+  inline virtual const char* GetServiceRequestName() const override { return "GetCredentialProviderPool"; }
+
+  AWS_CREDENTIALBROKERCONTROL_API Aws::String SerializePayload() const override;
+
+  ///@{
+  /**
+   * <p>Identifies a credential provider pool. Accepts either the pool's ARN or its
+   * service-generated ID; both refer to the same pool.</p>
+   */
+  inline const Aws::String& GetCredentialProviderPoolIdentifier() const { return m_credentialProviderPoolIdentifier; }
+  inline bool CredentialProviderPoolIdentifierHasBeenSet() const { return m_credentialProviderPoolIdentifierHasBeenSet; }
+  template <typename CredentialProviderPoolIdentifierT = Aws::String>
+  void SetCredentialProviderPoolIdentifier(CredentialProviderPoolIdentifierT&& value) {
+    m_credentialProviderPoolIdentifierHasBeenSet = true;
+    m_credentialProviderPoolIdentifier = std::forward<CredentialProviderPoolIdentifierT>(value);
+  }
+  template <typename CredentialProviderPoolIdentifierT = Aws::String>
+  GetCredentialProviderPoolRequest& WithCredentialProviderPoolIdentifier(CredentialProviderPoolIdentifierT&& value) {
+    SetCredentialProviderPoolIdentifier(std::forward<CredentialProviderPoolIdentifierT>(value));
+    return *this;
+  }
+  ///@}
+ private:
+  Aws::String m_credentialProviderPoolIdentifier;
+  bool m_credentialProviderPoolIdentifierHasBeenSet = false;
+};
+
+}  // namespace Model
+}  // namespace CredentialBrokerControl
+}  // namespace Aws

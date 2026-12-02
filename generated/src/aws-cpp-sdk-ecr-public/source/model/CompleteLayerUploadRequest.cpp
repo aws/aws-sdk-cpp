@@ -23,6 +23,10 @@ Aws::String CompleteLayerUploadRequest::SerializePayload() const {
     payload.WithString("repositoryName", m_repositoryName);
   }
 
+  if (m_repositoryTypeHasBeenSet) {
+    payload.WithString("repositoryType", RepositoryTypeMapper::GetNameForRepositoryType(m_repositoryType));
+  }
+
   if (m_uploadIdHasBeenSet) {
     payload.WithString("uploadId", m_uploadId);
   }

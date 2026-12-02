@@ -22,6 +22,9 @@ static const int LINKED_ACCOUNT_NAME_HASH = HashingUtils::HashString("LINKED_ACC
 static const int OPERATION_HASH = HashingUtils::HashString("OPERATION");
 static const int PURCHASE_TYPE_HASH = HashingUtils::HashString("PURCHASE_TYPE");
 static const int REGION_HASH = HashingUtils::HashString("REGION");
+static const int IDENTITY_CENTER_USER_HASH = HashingUtils::HashString("IDENTITY_CENTER_USER");
+static const int IDENTITY_CENTER_GROUP_HASH = HashingUtils::HashString("IDENTITY_CENTER_GROUP");
+static const int IAM_PRINCIPAL_HASH = HashingUtils::HashString("IAM_PRINCIPAL");
 static const int SERVICE_HASH = HashingUtils::HashString("SERVICE");
 static const int SERVICE_CODE_HASH = HashingUtils::HashString("SERVICE_CODE");
 static const int USAGE_TYPE_HASH = HashingUtils::HashString("USAGE_TYPE");
@@ -65,6 +68,12 @@ Dimension GetDimensionForName(const Aws::String& name) {
     return Dimension::PURCHASE_TYPE;
   } else if (hashCode == REGION_HASH) {
     return Dimension::REGION;
+  } else if (hashCode == IDENTITY_CENTER_USER_HASH) {
+    return Dimension::IDENTITY_CENTER_USER;
+  } else if (hashCode == IDENTITY_CENTER_GROUP_HASH) {
+    return Dimension::IDENTITY_CENTER_GROUP;
+  } else if (hashCode == IAM_PRINCIPAL_HASH) {
+    return Dimension::IAM_PRINCIPAL;
   } else if (hashCode == SERVICE_HASH) {
     return Dimension::SERVICE;
   } else if (hashCode == SERVICE_CODE_HASH) {
@@ -145,6 +154,12 @@ Aws::String GetNameForDimension(Dimension enumValue) {
       return "PURCHASE_TYPE";
     case Dimension::REGION:
       return "REGION";
+    case Dimension::IDENTITY_CENTER_USER:
+      return "IDENTITY_CENTER_USER";
+    case Dimension::IDENTITY_CENTER_GROUP:
+      return "IDENTITY_CENTER_GROUP";
+    case Dimension::IAM_PRINCIPAL:
+      return "IAM_PRINCIPAL";
     case Dimension::SERVICE:
       return "SERVICE";
     case Dimension::SERVICE_CODE:

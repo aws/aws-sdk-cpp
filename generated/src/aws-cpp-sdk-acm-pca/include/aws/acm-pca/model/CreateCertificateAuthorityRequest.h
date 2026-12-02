@@ -11,6 +11,7 @@
 #include <aws/acm-pca/model/CertificateAuthorityUsageMode.h>
 #include <aws/acm-pca/model/KeyStorageSecurityStandard.h>
 #include <aws/acm-pca/model/RevocationConfiguration.h>
+#include <aws/acm-pca/model/ServiceAffiliation.h>
 #include <aws/acm-pca/model/Tag.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -195,9 +196,12 @@ class CreateCertificateAuthorityRequest : public ACMPCARequest {
   ///@{
   /**
    * <p>Specifies whether the CA issues general-purpose certificates that typically
-   * require a revocation mechanism, or short-lived certificates that may optionally
-   * omit revocation because they expire quickly. Short-lived certificate validity is
-   * limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>
+   * require a revocation mechanism, short-lived certificates that might omit
+   * revocation because they expire quickly, or certificates that only an affiliated
+   * Amazon Web Services service can issue. Short-lived certificate validity is
+   * limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also
+   * specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode
+   * after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>
    */
   inline CertificateAuthorityUsageMode GetUsageMode() const { return m_usageMode; }
   inline bool UsageModeHasBeenSet() const { return m_usageModeHasBeenSet; }
@@ -207,6 +211,27 @@ class CreateCertificateAuthorityRequest : public ACMPCARequest {
   }
   inline CreateCertificateAuthorityRequest& WithUsageMode(CertificateAuthorityUsageMode value) {
     SetUsageMode(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the Amazon Web Services service that can issue certificates from
+   * the new private CA. Specify this parameter when you set <code>UsageMode</code>
+   * to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation
+   * after you create the CA.</p>
+   */
+  inline const ServiceAffiliation& GetServiceAffiliation() const { return m_serviceAffiliation; }
+  inline bool ServiceAffiliationHasBeenSet() const { return m_serviceAffiliationHasBeenSet; }
+  template <typename ServiceAffiliationT = ServiceAffiliation>
+  void SetServiceAffiliation(ServiceAffiliationT&& value) {
+    m_serviceAffiliationHasBeenSet = true;
+    m_serviceAffiliation = std::forward<ServiceAffiliationT>(value);
+  }
+  template <typename ServiceAffiliationT = ServiceAffiliation>
+  CreateCertificateAuthorityRequest& WithServiceAffiliation(ServiceAffiliationT&& value) {
+    SetServiceAffiliation(std::forward<ServiceAffiliationT>(value));
     return *this;
   }
   ///@}
@@ -224,6 +249,8 @@ class CreateCertificateAuthorityRequest : public ACMPCARequest {
   Aws::Vector<Tag> m_tags;
 
   CertificateAuthorityUsageMode m_usageMode{CertificateAuthorityUsageMode::NOT_SET};
+
+  ServiceAffiliation m_serviceAffiliation;
   bool m_certificateAuthorityConfigurationHasBeenSet = false;
   bool m_revocationConfigurationHasBeenSet = false;
   bool m_certificateAuthorityTypeHasBeenSet = false;
@@ -231,6 +258,7 @@ class CreateCertificateAuthorityRequest : public ACMPCARequest {
   bool m_keyStorageSecurityStandardHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_usageModeHasBeenSet = false;
+  bool m_serviceAffiliationHasBeenSet = false;
 };
 
 }  // namespace Model

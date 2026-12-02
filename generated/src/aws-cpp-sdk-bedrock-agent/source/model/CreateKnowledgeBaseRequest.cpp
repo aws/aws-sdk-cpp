@@ -39,6 +39,20 @@ Aws::String CreateKnowledgeBaseRequest::SerializePayload() const {
     payload.WithObject("storageConfiguration", m_storageConfiguration.Jsonize());
   }
 
+  if (m_userContextModeForRetrievalHasBeenSet) {
+    payload.WithString("userContextModeForRetrieval",
+                       UserContextModeForRetrievalMapper::GetNameForUserContextModeForRetrieval(m_userContextModeForRetrieval));
+  }
+
+  if (m_trustedIdentitySourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> trustedIdentitySourcesJsonList(m_trustedIdentitySources.size());
+    for (unsigned trustedIdentitySourcesIndex = 0; trustedIdentitySourcesIndex < trustedIdentitySourcesJsonList.GetLength();
+         ++trustedIdentitySourcesIndex) {
+      trustedIdentitySourcesJsonList[trustedIdentitySourcesIndex].AsObject(m_trustedIdentitySources[trustedIdentitySourcesIndex].Jsonize());
+    }
+    payload.WithArray("trustedIdentitySources", std::move(trustedIdentitySourcesJsonList));
+  }
+
   if (m_tagsHasBeenSet) {
     JsonValue tagsJsonMap;
     for (auto& tagsItem : m_tags) {

@@ -35,8 +35,8 @@ class EventSource {
 
   ///@{
   /**
-   * <p>The source of the event. Currently only managed CloudWatch Events rules are
-   * supported.</p>
+   * <p>The source of the event. Currently only managed Amazon EventBridge (formerly
+   * known as Amazon CloudWatch) events are supported.</p>
    */
   inline EventSourceValues GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }

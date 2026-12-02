@@ -44,7 +44,8 @@ enum class PollyErrors {
   UNKNOWN = 100,
   ///////////////////////////////////////////////////////////////////////////////////////////
 
-  ENGINE_NOT_SUPPORTED = static_cast<int>(Aws::Client::CoreErrors::SERVICE_EXTENSION_START_RANGE) + 1,
+  CONFLICT = static_cast<int>(Aws::Client::CoreErrors::SERVICE_EXTENSION_START_RANGE) + 1,
+  ENGINE_NOT_SUPPORTED,
   INVALID_LEXICON,
   INVALID_NEXT_TOKEN,
   INVALID_S3_BUCKET,
@@ -52,6 +53,7 @@ enum class PollyErrors {
   INVALID_SAMPLE_RATE,
   INVALID_SNS_TOPIC_ARN,
   INVALID_SSML,
+  INVALID_TAG_PARAMETER,
   INVALID_TASK_ID,
   LANGUAGE_NOT_SUPPORTED,
   LEXICON_NOT_FOUND,
@@ -64,6 +66,7 @@ enum class PollyErrors {
   SSML_MARKS_NOT_SUPPORTED_FOR_TEXT_TYPE,
   SYNTHESIS_TASK_NOT_FOUND,
   TEXT_LENGTH_EXCEEDED,
+  TOO_MANY_TAGS,
   UNSUPPORTED_PLS_ALPHABET,
   UNSUPPORTED_PLS_LANGUAGE
 };

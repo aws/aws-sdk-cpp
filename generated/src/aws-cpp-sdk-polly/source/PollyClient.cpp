@@ -23,16 +23,22 @@
 #include <aws/polly/PollyClient.h>
 #include <aws/polly/PollyEndpointProvider.h>
 #include <aws/polly/PollyErrorMarshaller.h>
+#include <aws/polly/model/CreateVoiceRequest.h>
 #include <aws/polly/model/DeleteLexiconRequest.h>
+#include <aws/polly/model/DeleteVoiceRequest.h>
 #include <aws/polly/model/DescribeVoicesRequest.h>
 #include <aws/polly/model/GetLexiconRequest.h>
 #include <aws/polly/model/GetSpeechSynthesisTaskRequest.h>
+#include <aws/polly/model/GetVoiceRequest.h>
 #include <aws/polly/model/ListLexiconsRequest.h>
 #include <aws/polly/model/ListSpeechSynthesisTasksRequest.h>
+#include <aws/polly/model/ListTagsForResourceRequest.h>
 #include <aws/polly/model/PutLexiconRequest.h>
 #include <aws/polly/model/StartSpeechSynthesisStreamRequest.h>
 #include <aws/polly/model/StartSpeechSynthesisTaskRequest.h>
 #include <aws/polly/model/SynthesizeSpeechRequest.h>
+#include <aws/polly/model/TagResourceRequest.h>
+#include <aws/polly/model/UntagResourceRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -150,6 +156,16 @@ PollyClient::InvokeOperationOutcome PollyClient::InvokeServiceOperation(
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+CreateVoiceOutcome PollyClient::CreateVoice(const CreateVoiceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/voices");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateVoiceOutcome(result.GetResultWithOwnership()) : CreateVoiceOutcome(std::move(result.GetError()));
+}
+
 DeleteLexiconOutcome PollyClient::DeleteLexicon(const DeleteLexiconRequest& request) const {
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLexicon", "Required field: Name, is not set");
@@ -165,6 +181,23 @@ DeleteLexiconOutcome PollyClient::DeleteLexicon(const DeleteLexiconRequest& requ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteLexiconOutcome(result.GetResultWithOwnership()) : DeleteLexiconOutcome(std::move(result.GetError()));
+}
+
+DeleteVoiceOutcome PollyClient::DeleteVoice(const DeleteVoiceRequest& request) const {
+  if (!request.VoiceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoice", "Required field: VoiceId, is not set");
+    return DeleteVoiceOutcome(
+        Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/voices/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetVoiceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteVoiceOutcome(result.GetResultWithOwnership()) : DeleteVoiceOutcome(std::move(result.GetError()));
 }
 
 DescribeVoicesOutcome PollyClient::DescribeVoices(const DescribeVoicesRequest& request) const {
@@ -212,6 +245,23 @@ GetSpeechSynthesisTaskOutcome PollyClient::GetSpeechSynthesisTask(const GetSpeec
                             : GetSpeechSynthesisTaskOutcome(std::move(result.GetError()));
 }
 
+GetVoiceOutcome PollyClient::GetVoice(const GetVoiceRequest& request) const {
+  if (!request.VoiceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetVoice", "Required field: VoiceId, is not set");
+    return GetVoiceOutcome(
+        Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/voices/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetVoiceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetVoiceOutcome(result.GetResultWithOwnership()) : GetVoiceOutcome(std::move(result.GetError()));
+}
+
 ListLexiconsOutcome PollyClient::ListLexicons(const ListLexiconsRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -231,6 +281,23 @@ ListSpeechSynthesisTasksOutcome PollyClient::ListSpeechSynthesisTasks(const List
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListSpeechSynthesisTasksOutcome(result.GetResultWithOwnership())
                             : ListSpeechSynthesisTasksOutcome(std::move(result.GetError()));
+}
+
+ListTagsForResourceOutcome PollyClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
+  if (!request.ResourceArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                         "Missing required field [ResourceArn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/listTagsForResource/");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
+                            : ListTagsForResourceOutcome(std::move(result.GetError()));
 }
 
 PutLexiconOutcome PollyClient::PutLexicon(const PutLexiconRequest& request) const {
@@ -391,4 +458,24 @@ SynthesizeSpeechOutcome PollyClient::SynthesizeSpeech(const SynthesizeSpeechRequ
       TracingUtils::SMITHY_CLIENT_DURATION_METRIC, meter,
       {{TracingUtils::SMITHY_METHOD_DIMENSION, request.GetServiceRequestName()},
        {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()}});
+}
+
+TagResourceOutcome PollyClient::TagResource(const TagResourceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/tagResource");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? TagResourceOutcome(result.GetResultWithOwnership()) : TagResourceOutcome(std::move(result.GetError()));
+}
+
+UntagResourceOutcome PollyClient::UntagResource(const UntagResourceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/untagResource");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UntagResourceOutcome(result.GetResultWithOwnership()) : UntagResourceOutcome(std::move(result.GetError()));
 }

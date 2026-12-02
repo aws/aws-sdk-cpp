@@ -22,8 +22,8 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Provider-specific configuration for creating an integration. Only one member
- * may be specified.</p><p><h3>See Also:</h3>   <a
+ * <p>Provider-specific configuration for a Continuum integration. Exactly one
+ * member is set.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ProviderConfiguration">AWS
  * API Reference</a></p>
  */

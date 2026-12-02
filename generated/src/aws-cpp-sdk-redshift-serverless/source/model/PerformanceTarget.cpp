@@ -18,13 +18,13 @@ namespace Model {
 PerformanceTarget::PerformanceTarget(JsonView jsonValue) { *this = jsonValue; }
 
 PerformanceTarget& PerformanceTarget::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("level")) {
-    m_level = jsonValue.GetInteger("level");
-    m_levelHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("status")) {
     m_status = PerformanceTargetStatusMapper::GetPerformanceTargetStatusForName(jsonValue.GetString("status"));
     m_statusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("level")) {
+    m_level = jsonValue.GetInteger("level");
+    m_levelHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ PerformanceTarget& PerformanceTarget::operator=(JsonView jsonValue) {
 JsonValue PerformanceTarget::Jsonize() const {
   JsonValue payload;
 
-  if (m_levelHasBeenSet) {
-    payload.WithInteger("level", m_level);
-  }
-
   if (m_statusHasBeenSet) {
     payload.WithString("status", PerformanceTargetStatusMapper::GetNameForPerformanceTargetStatus(m_status));
+  }
+
+  if (m_levelHasBeenSet) {
+    payload.WithInteger("level", m_level);
   }
 
   return payload;

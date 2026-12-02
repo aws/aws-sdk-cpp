@@ -18,6 +18,7 @@ namespace VaultTypeMapper {
 static const int BACKUP_VAULT_HASH = HashingUtils::HashString("BACKUP_VAULT");
 static const int LOGICALLY_AIR_GAPPED_BACKUP_VAULT_HASH = HashingUtils::HashString("LOGICALLY_AIR_GAPPED_BACKUP_VAULT");
 static const int RESTORE_ACCESS_BACKUP_VAULT_HASH = HashingUtils::HashString("RESTORE_ACCESS_BACKUP_VAULT");
+static const int LOCAL_BACKUP_VAULT_HASH = HashingUtils::HashString("LOCAL_BACKUP_VAULT");
 
 VaultType GetVaultTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ VaultType GetVaultTypeForName(const Aws::String& name) {
     return VaultType::LOGICALLY_AIR_GAPPED_BACKUP_VAULT;
   } else if (hashCode == RESTORE_ACCESS_BACKUP_VAULT_HASH) {
     return VaultType::RESTORE_ACCESS_BACKUP_VAULT;
+  } else if (hashCode == LOCAL_BACKUP_VAULT_HASH) {
+    return VaultType::LOCAL_BACKUP_VAULT;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForVaultType(VaultType enumValue) {
       return "LOGICALLY_AIR_GAPPED_BACKUP_VAULT";
     case VaultType::RESTORE_ACCESS_BACKUP_VAULT:
       return "RESTORE_ACCESS_BACKUP_VAULT";
+    case VaultType::LOCAL_BACKUP_VAULT:
+      return "LOCAL_BACKUP_VAULT";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -6,7 +6,9 @@
 #pragma once
 #include <aws/budgets/BudgetsRequest.h>
 #include <aws/budgets/Budgets_EXPORTS.h>
+#include <aws/budgets/model/Metric.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
@@ -78,15 +80,43 @@ class DescribeBudgetNotificationsForAccountRequest : public BudgetsRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The metrics to filter by. If you specify this parameter, the response
+   * includes only the notifications for budgets that use one of the specified
+   * metrics.</p>
+   */
+  inline const Aws::Vector<Metric>& GetMetrics() const { return m_metrics; }
+  inline bool MetricsHasBeenSet() const { return m_metricsHasBeenSet; }
+  template <typename MetricsT = Aws::Vector<Metric>>
+  void SetMetrics(MetricsT&& value) {
+    m_metricsHasBeenSet = true;
+    m_metrics = std::forward<MetricsT>(value);
+  }
+  template <typename MetricsT = Aws::Vector<Metric>>
+  DescribeBudgetNotificationsForAccountRequest& WithMetrics(MetricsT&& value) {
+    SetMetrics(std::forward<MetricsT>(value));
+    return *this;
+  }
+  inline DescribeBudgetNotificationsForAccountRequest& AddMetrics(Metric value) {
+    m_metricsHasBeenSet = true;
+    m_metrics.push_back(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_accountId;
 
   int m_maxResults{0};
 
   Aws::String m_nextToken;
+
+  Aws::Vector<Metric> m_metrics;
   bool m_accountIdHasBeenSet = false;
   bool m_maxResultsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_metricsHasBeenSet = false;
 };
 
 }  // namespace Model

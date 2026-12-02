@@ -73,5 +73,13 @@ Aws::String UpdateGatewayRequest::SerializePayload() const {
     payload.WithObject("wafConfiguration", m_wafConfiguration.Jsonize());
   }
 
+  if (m_domainOverrideHasBeenSet) {
+    payload.WithObject("domainOverride", m_domainOverride.Jsonize());
+  }
+
+  if (m_workloadIdentityTemplateArnHasBeenSet) {
+    payload.WithString("workloadIdentityTemplateArn", m_workloadIdentityTemplateArn);
+  }
+
   return payload.View().WriteReadable();
 }

@@ -30,6 +30,10 @@ AuthenticationConfiguration& AuthenticationConfiguration::operator=(JsonView jso
     m_kmsKeyArn = jsonValue.GetString("KmsKeyArn");
     m_kmsKeyArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("CredentialBrokerProperties")) {
+    m_credentialBrokerProperties = jsonValue.GetObject("CredentialBrokerProperties");
+    m_credentialBrokerPropertiesHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("OAuth2Properties")) {
     m_oAuth2Properties = jsonValue.GetObject("OAuth2Properties");
     m_oAuth2PropertiesHasBeenSet = true;
@@ -50,6 +54,10 @@ JsonValue AuthenticationConfiguration::Jsonize() const {
 
   if (m_kmsKeyArnHasBeenSet) {
     payload.WithString("KmsKeyArn", m_kmsKeyArn);
+  }
+
+  if (m_credentialBrokerPropertiesHasBeenSet) {
+    payload.WithObject("CredentialBrokerProperties", m_credentialBrokerProperties.Jsonize());
   }
 
   if (m_oAuth2PropertiesHasBeenSet) {

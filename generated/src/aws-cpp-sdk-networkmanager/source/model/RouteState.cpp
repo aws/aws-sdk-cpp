@@ -17,6 +17,7 @@ namespace RouteStateMapper {
 
 static const int ACTIVE_HASH = HashingUtils::HashString("ACTIVE");
 static const int BLACKHOLE_HASH = HashingUtils::HashString("BLACKHOLE");
+static const int PENDING_DEPLOYMENT_HASH = HashingUtils::HashString("PENDING_DEPLOYMENT");
 
 RouteState GetRouteStateForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ RouteState GetRouteStateForName(const Aws::String& name) {
     return RouteState::ACTIVE;
   } else if (hashCode == BLACKHOLE_HASH) {
     return RouteState::BLACKHOLE;
+  } else if (hashCode == PENDING_DEPLOYMENT_HASH) {
+    return RouteState::PENDING_DEPLOYMENT;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForRouteState(RouteState enumValue) {
       return "ACTIVE";
     case RouteState::BLACKHOLE:
       return "BLACKHOLE";
+    case RouteState::PENDING_DEPLOYMENT:
+      return "PENDING_DEPLOYMENT";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

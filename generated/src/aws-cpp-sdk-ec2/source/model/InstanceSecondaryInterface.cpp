@@ -82,6 +82,23 @@ InstanceSecondaryInterface& InstanceSecondaryInterface::operator=(const XmlNode&
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(interfaceTypeNode.GetText()).c_str()));
       m_interfaceTypeHasBeenSet = true;
     }
+    XmlNode ipv6AddressesNode = resultNode.FirstChild("ipv6AddressSet");
+    if (!ipv6AddressesNode.IsNull()) {
+      XmlNode ipv6AddressesMember = ipv6AddressesNode.FirstChild("item");
+      m_ipv6AddressesHasBeenSet = !ipv6AddressesMember.IsNull();
+      while (!ipv6AddressesMember.IsNull()) {
+        m_ipv6Addresses.push_back(ipv6AddressesMember);
+        ipv6AddressesMember = ipv6AddressesMember.NextNode("item");
+      }
+
+      m_ipv6AddressesHasBeenSet = true;
+    }
+    XmlNode vlanModeNode = resultNode.FirstChild("vlanMode");
+    if (!vlanModeNode.IsNull()) {
+      m_vlanMode = SecondaryInterfaceVlanModeMapper::GetSecondaryInterfaceVlanModeForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(vlanModeNode.GetText()).c_str()));
+      m_vlanModeHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -139,6 +156,21 @@ void InstanceSecondaryInterface::OutputToStream(Aws::OStream& oStream, const cha
             << ".InterfaceType=" << StringUtils::URLEncode(SecondaryInterfaceTypeMapper::GetNameForSecondaryInterfaceType(m_interfaceType))
             << "&";
   }
+
+  if (m_ipv6AddressesHasBeenSet) {
+    unsigned ipv6AddressesIdx = 1;
+    for (auto& item : m_ipv6Addresses) {
+      Aws::StringStream ipv6AddressesSs;
+      ipv6AddressesSs << location << index << locationValue << ".Ipv6AddressSet." << ipv6AddressesIdx++;
+      item.OutputToStream(oStream, ipv6AddressesSs.str().c_str());
+    }
+  }
+
+  if (m_vlanModeHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".VlanMode=" << StringUtils::URLEncode(SecondaryInterfaceVlanModeMapper::GetNameForSecondaryInterfaceVlanMode(m_vlanMode))
+            << "&";
+  }
 }
 
 void InstanceSecondaryInterface::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -180,6 +212,19 @@ void InstanceSecondaryInterface::OutputToStream(Aws::OStream& oStream, const cha
   if (m_interfaceTypeHasBeenSet) {
     oStream << location
             << ".InterfaceType=" << StringUtils::URLEncode(SecondaryInterfaceTypeMapper::GetNameForSecondaryInterfaceType(m_interfaceType))
+            << "&";
+  }
+  if (m_ipv6AddressesHasBeenSet) {
+    unsigned ipv6AddressesIdx = 1;
+    for (auto& item : m_ipv6Addresses) {
+      Aws::StringStream ipv6AddressesSs;
+      ipv6AddressesSs << location << ".Ipv6AddressSet." << ipv6AddressesIdx++;
+      item.OutputToStream(oStream, ipv6AddressesSs.str().c_str());
+    }
+  }
+  if (m_vlanModeHasBeenSet) {
+    oStream << location
+            << ".VlanMode=" << StringUtils::URLEncode(SecondaryInterfaceVlanModeMapper::GetNameForSecondaryInterfaceVlanMode(m_vlanMode))
             << "&";
   }
 }

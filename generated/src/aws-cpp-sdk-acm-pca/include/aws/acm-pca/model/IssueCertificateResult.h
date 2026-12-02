@@ -7,25 +7,25 @@
 #include <aws/acm-pca/ACMPCA_EXPORTS.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/crt/cbor/Cbor.h>
 
 #include <utility>
-
 namespace Aws {
 template <typename RESULT_TYPE>
 class AmazonWebServiceResult;
 
 namespace Utils {
-namespace Json {
-class JsonValue;
-}  // namespace Json
+namespace Cbor {
+class CborValue;
+}  // namespace Cbor
 }  // namespace Utils
 namespace ACMPCA {
 namespace Model {
 class IssueCertificateResult {
  public:
   AWS_ACMPCA_API IssueCertificateResult() = default;
-  AWS_ACMPCA_API IssueCertificateResult(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
-  AWS_ACMPCA_API IssueCertificateResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
+  AWS_ACMPCA_API IssueCertificateResult(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
+  AWS_ACMPCA_API IssueCertificateResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
 
   ///@{
   /**
@@ -43,6 +43,43 @@ class IssueCertificateResult {
   template <typename CertificateArnT = Aws::String>
   IssueCertificateResult& WithCertificateArn(CertificateArnT&& value) {
     SetCertificateArn(std::forward<CertificateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The base64 PEM-encoded issued certificate. This field is present only when
+   * the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+   */
+  inline const Aws::String& GetCertificate() const { return m_certificate; }
+  template <typename CertificateT = Aws::String>
+  void SetCertificate(CertificateT&& value) {
+    m_certificateHasBeenSet = true;
+    m_certificate = std::forward<CertificateT>(value);
+  }
+  template <typename CertificateT = Aws::String>
+  IssueCertificateResult& WithCertificate(CertificateT&& value) {
+    SetCertificate(std::forward<CertificateT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The base64 PEM-encoded certificate chain that chains up to the root CA
+   * certificate. This field is present only when the <code>ReturnValues</code>
+   * parameter is <code>CERTIFICATE</code>.</p>
+   */
+  inline const Aws::String& GetCertificateChain() const { return m_certificateChain; }
+  template <typename CertificateChainT = Aws::String>
+  void SetCertificateChain(CertificateChainT&& value) {
+    m_certificateChainHasBeenSet = true;
+    m_certificateChain = std::forward<CertificateChainT>(value);
+  }
+  template <typename CertificateChainT = Aws::String>
+  IssueCertificateResult& WithCertificateChain(CertificateChainT&& value) {
+    SetCertificateChain(std::forward<CertificateChainT>(value));
     return *this;
   }
   ///@}
@@ -66,9 +103,15 @@ class IssueCertificateResult {
  private:
   Aws::String m_certificateArn;
 
+  Aws::String m_certificate;
+
+  Aws::String m_certificateChain;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_certificateArnHasBeenSet = false;
+  bool m_certificateHasBeenSet = false;
+  bool m_certificateChainHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

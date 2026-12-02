@@ -223,8 +223,8 @@ class CreateFileSystemResult {
 
   ///@{
   /**
-   * <p>A Boolean value that, if true, indicates that the file system is
-   * encrypted.</p>
+   * <p>Specifies whether the file system is encrypted. As of September 4, 2026,
+   * Amazon EFS encrypts all new file systems.</p>
    */
   inline bool GetEncrypted() const { return m_encrypted; }
   inline void SetEncrypted(bool value) {

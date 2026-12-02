@@ -283,18 +283,12 @@ class AWS_STS_API STSClient
    * 50 session tags. The plaintext session tag keys can’t exceed 128 characters and
    * the values can’t exceed 256 characters. For these and additional limits, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length">IAM
-   * and STS Character Limits</a> in the <i>IAM User Guide</i>.</p>  <p>An
-   * Amazon Web Services conversion compresses the passed inline session policy,
-   * managed policy ARNs, and session tags into a packed binary format that has a
-   * separate limit. Your request can fail for this limit even if your plaintext
-   * meets the other requirements. The <code>PackedPolicySize</code> response element
-   * indicates by percentage how close the policies and tags for your request are to
-   * the upper size limit.</p>  <p>You can pass a session tag with the same
-   * key as a tag that is attached to the role. When you do, session tags override
-   * the role's tags with the same key.</p> <p>An administrator must grant you the
-   * permissions necessary to pass session tags. The administrator can also create
-   * granular permissions to allow you to pass only specific session tags. For more
-   * information, see <a
+   * and STS Character Limits</a> in the <i>IAM User Guide</i>.</p> <p>You can pass a
+   * session tag with the same key as a tag that is attached to the role. When you
+   * do, session tags override the role's tags with the same key.</p> <p>An
+   * administrator must grant you the permissions necessary to pass session tags. The
+   * administrator can also create granular permissions to allow you to pass only
+   * specific session tags. For more information, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html">Tutorial:
    * Using Tags for Attribute-Based Access Control</a> in the <i>IAM User
    * Guide</i>.</p> <p>You can set the session tags as transitive. Transitive tags
@@ -420,18 +414,12 @@ class AWS_STS_API STSClient
    * keys can’t exceed 128 characters and the values can’t exceed 256 characters. For
    * these and additional limits, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length">IAM
-   * and STS Character Limits</a> in the <i>IAM User Guide</i>.</p>  <p>An
-   * Amazon Web Services conversion compresses the passed inline session policy,
-   * managed policy ARNs, and session tags into a packed binary format that has a
-   * separate limit. Your request can fail for this limit even if your plaintext
-   * meets the other requirements. The <code>PackedPolicySize</code> response element
-   * indicates by percentage how close the policies and tags for your request are to
-   * the upper size limit.</p>  <p>You can pass a session tag with the same
-   * key as a tag that is attached to the role. When you do, the session tag
-   * overrides the role tag with the same key.</p> <p>An administrator must grant you
-   * the permissions necessary to pass session tags. The administrator can also
-   * create granular permissions to allow you to pass only specific session tags. For
-   * more information, see <a
+   * and STS Character Limits</a> in the <i>IAM User Guide</i>.</p> <p>You can pass a
+   * session tag with the same key as a tag that is attached to the role. When you
+   * do, the session tag overrides the role tag with the same key.</p> <p>An
+   * administrator must grant you the permissions necessary to pass session tags. The
+   * administrator can also create granular permissions to allow you to pass only
+   * specific session tags. For more information, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html">Tutorial:
    * Using Tags for Attribute-Based Access Control</a> in the <i>IAM User
    * Guide</i>.</p> <p>You can set the session tags as transitive. Transitive tags
@@ -680,6 +668,63 @@ class AWS_STS_API STSClient
   }
 
   /**
+   * <p>Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the
+   * workload identity of the calling session. Your workload can use the certificate
+   * to prove its identity to peers, for example in mutual TLS (mTLS). The X.509
+   * signer of the workload identity provider that issued the workload identity of
+   * the session signs the certificate in the Amazon Web Services Region that you
+   * send the request to.</p> <p>You can call <code>GetCertificate</code> only with
+   * temporary credentials for a role session that has a workload identity, and the
+   * workload identity provider must use the SPIFFE naming scheme. You can't call it
+   * with long-term IAM user credentials or with federated user credentials from
+   * <a>GetFederationToken</a>. Amazon Web Services STS denies the request if the
+   * calling session doesn't have a workload identity. Amazon Web Services STS also
+   * denies the request if the workload identity template or provider of the session
+   * no longer exists.</p> <p>Amazon Web Services STS takes the identity in the
+   * certificate from the calling session, not from the request. Amazon Web Services
+   * STS uses only the public key from the certificate signing request (CSR) that you
+   * provide. The certificate chain in the response can include the root certificate
+   * authority (CA) certificate, so don't use it as a source of trust anchors. To
+   * verify certificates that Amazon Web Services STS issues, get trust anchors only
+   * from <a>GetTrustBundles</a>.</p> <p>To call <code>GetCertificate</code>, you
+   * must have permission for the <code>sts:GetCertificate</code> action. Because
+   * Amazon Web Services STS issues the certificate on your behalf, you must also
+   * have permission for the <code>acm-pca:IssueCertificate</code> and
+   * <code>acm-pca:GetCertificate</code> actions on the certificate authority (CA)
+   * that the signer of the workload identity provider uses.</p> <p>Amazon Web
+   * Services STS returns some errors from Amazon Web Services Private CA to you. If
+   * Amazon Web Services Private CA denies the request, the request fails with an
+   * access denied error. Check your permissions on the CA. If the account that owns
+   * the CA has exceeded its Amazon Web Services Private CA quota for issuing
+   * certificates, the request fails with a throttling error. Check the quotas for
+   * Amazon Web Services Private CA in that account.</p>  <p>The
+   * <code>GetCertificate</code> API is not available on the STS global endpoint.
+   * Send requests to an STS endpoint in an Amazon Web Services Region.</p>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetCertificateOutcome GetCertificate(const Model::GetCertificateRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetCertificate that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetCertificateRequestT = Model::GetCertificateRequest>
+  Model::GetCertificateOutcomeCallable GetCertificateCallable(const GetCertificateRequestT& request) const {
+    return SubmitCallable(&STSClient::GetCertificate, request);
+  }
+
+  /**
+   * An Async wrapper for GetCertificate that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetCertificateRequestT = Model::GetCertificateRequest>
+  void GetCertificateAsync(const GetCertificateRequestT& request, const GetCertificateResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&STSClient::GetCertificate, request, handler, context);
+  }
+
+  /**
    * <p>Exchanges a trade-in token for temporary Amazon Web Services credentials with
    * the permissions associated with the assumed principal. This operation allows you
    * to obtain credentials for a specific principal based on a trade-in token,
@@ -748,7 +793,8 @@ class AWS_STS_API STSClient
    * following exceptions:</p> <ul> <li> <p>You cannot call any IAM operations using
    * the CLI or the Amazon Web Services API. This limitation does not apply to
    * console sessions.</p> </li> <li> <p>You cannot call any STS operations except
-   * <code>GetCallerIdentity</code>.</p> </li> </ul> <p>You can use temporary
+   * <code>GetCallerIdentity</code>, <code>GetScopedCredentials</code>, or
+   * <code>GetDelegatedAccessToken</code>.</p> </li> </ul> <p>You can use temporary
    * credentials for single sign-on (SSO) to the console.</p> <p>You must pass an
    * inline or managed <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session">session
@@ -822,6 +868,50 @@ class AWS_STS_API STSClient
   }
 
   /**
+   * <p>Returns a set of temporary security credentials that are scoped down from the
+   * caller's existing temporary security credentials.
+   * <code>GetScopedCredentials</code> preserves the caller's identity while
+   * narrowing the permissions and optionally shortening the session lifetime.</p>
+   * <p>For a comparison of <code>GetScopedCredentials</code> with the other API
+   * operations that produce temporary security credentials, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html">Requesting
+   * Temporary Security Credentials</a> and <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html">Compare
+   * STS credentials</a> in the IAM User Guide.</p> <p> <b>Credential
+   * requirements</b> </p> <p>You can only call <code>GetScopedCredentials</code>
+   * with temporary security credentials, for example, credentials from an assumed
+   * role or a federated session. You cannot call it with IAM user credentials or
+   * root credentials. If you want to scope down IAM user credentials, first call
+   * <code>GetSessionToken</code> to get temporary security credentials, and then
+   * call <code>GetScopedCredentials</code> with those credentials.</p>  <p>The
+   * <code>GetScopedCredentials</code> API is not available on the STS Global
+   * endpoint.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetScopedCredentials">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetScopedCredentialsOutcome GetScopedCredentials(const Model::GetScopedCredentialsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetScopedCredentials that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetScopedCredentialsRequestT = Model::GetScopedCredentialsRequest>
+  Model::GetScopedCredentialsOutcomeCallable GetScopedCredentialsCallable(const GetScopedCredentialsRequestT& request = {}) const {
+    return SubmitCallable(&STSClient::GetScopedCredentials, request);
+  }
+
+  /**
+   * An Async wrapper for GetScopedCredentials that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetScopedCredentialsRequestT = Model::GetScopedCredentialsRequest>
+  void GetScopedCredentialsAsync(const GetScopedCredentialsResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                 const GetScopedCredentialsRequestT& request = {}) const {
+    return SubmitAsync(&STSClient::GetScopedCredentials, request, handler, context);
+  }
+
+  /**
    * <p>Returns a set of temporary credentials for an Amazon Web Services account or
    * IAM user. The credentials consist of an access key ID, a secret access key, and
    * a security token. Typically, you use <code>GetSessionToken</code> if you want to
@@ -855,15 +945,17 @@ class AWS_STS_API STSClient
    * Services service with the following exceptions:</p> <ul> <li> <p>You cannot call
    * any IAM API operations unless MFA authentication information is included in the
    * request.</p> </li> <li> <p>You cannot call any STS API <i>except</i>
-   * <code>AssumeRole</code> or <code>GetCallerIdentity</code>.</p> </li> </ul>
-   * <p>The credentials that <code>GetSessionToken</code> returns are based on
-   * permissions associated with the IAM user whose credentials were used to call the
-   * operation. The temporary credentials have the same permissions as the IAM
-   * user.</p>  <p>Although it is possible to call <code>GetSessionToken</code>
-   * using the security credentials of an Amazon Web Services account root user
-   * rather than an IAM user, we do not recommend it. If <code>GetSessionToken</code>
-   * is called using root user credentials, the temporary credentials have root user
-   * permissions. For more information, see <a
+   * <code>AssumeRole</code>, <code>GetCallerIdentity</code>,
+   * <code>GetScopedCredentials</code>, <code>GetWebIdentityToken</code>, or
+   * <code>GetDelegatedAccessToken</code>.</p> </li> </ul> <p>The credentials that
+   * <code>GetSessionToken</code> returns are based on permissions associated with
+   * the IAM user whose credentials were used to call the operation. The temporary
+   * credentials have the same permissions as the IAM user.</p>  <p>Although it
+   * is possible to call <code>GetSessionToken</code> using the security credentials
+   * of an Amazon Web Services account root user rather than an IAM user, we do not
+   * recommend it. If <code>GetSessionToken</code> is called using root user
+   * credentials, the temporary credentials have root user permissions. For more
+   * information, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#lock-away-credentials">Safeguard
    * your root user credentials and don't use them for everyday tasks</a> in the
    * <i>IAM User Guide</i> </p>  <p>For more information about using
@@ -896,13 +988,86 @@ class AWS_STS_API STSClient
   }
 
   /**
+   * <p>Returns the trust bundles for a workload identity provider. Relying parties
+   * use a trust bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of
+   * that provider. For more information, see <a>GetCertificate</a> and
+   * <a>GetWebIdentityToken</a>.</p> <p>A trust bundle contains the public keys that
+   * the provider currently publishes. Amazon Web Services STS publishes the key of a
+   * new signer before the signer starts signing. After a signer stops signing,
+   * Amazon Web Services STS continues to publish its key for at least as long as any
+   * certificate or token that it signed is valid. Get the trust bundle again at the
+   * interval in its <code>spiffe_refresh_hint</code> value, and trust every key that
+   * it contains. If the provider has no signers, the trust bundle contains no
+   * keys.</p> <p>You can get the trust bundles for a provider that your account
+   * owns. For a provider that an organization owns, you can get its trust bundles
+   * from any account in that organization. If you specify a provider that doesn't
+   * exist or that is outside that scope, the request fails with
+   * <code>ResourceNotFoundException</code>.</p> <p>You can call
+   * <code>GetTrustBundles</code> with long-term or temporary credentials. You must
+   * have permission for the <code>sts:GetTrustBundles</code> action. The action
+   * doesn't support resource-level permissions.</p>  <p>The
+   * <code>GetTrustBundles</code> API is not available on the STS global endpoint.
+   * Send requests to an STS endpoint in an Amazon Web Services Region.</p>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundles">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetTrustBundlesOutcome GetTrustBundles(const Model::GetTrustBundlesRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetTrustBundles that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetTrustBundlesRequestT = Model::GetTrustBundlesRequest>
+  Model::GetTrustBundlesOutcomeCallable GetTrustBundlesCallable(const GetTrustBundlesRequestT& request) const {
+    return SubmitCallable(&STSClient::GetTrustBundles, request);
+  }
+
+  /**
+   * An Async wrapper for GetTrustBundles that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetTrustBundlesRequestT = Model::GetTrustBundlesRequest>
+  void GetTrustBundlesAsync(const GetTrustBundlesRequestT& request, const GetTrustBundlesResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&STSClient::GetTrustBundles, request, handler, context);
+  }
+
+  /**
    * <p>Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web
-   * Services identity. The returned JWT can be used to authenticate with external
+   * Services identity or, if you set <code>SubjectMode</code> to
+   * <code>OriginIdentity</code>, the human user or workload on whose behalf the
+   * calling session acts. The returned JWT can be used to authenticate with external
    * services that support OIDC discovery. The token is signed by Amazon Web Services
    * STS and can be publicly verified using the verification keys published at the
-   * issuer's JWKS endpoint.</p>  <p>The <code>GetWebIdentityToken</code> API
-   * is not available on the STS Global endpoint.</p> <p><h3>See Also:</h3>
-   * <a
+   * issuer's JWKS endpoint.</p> <p>For a token of type <code>AWSIdentity</code> (the
+   * default), the <code>sub</code> (subject) claim contains the identity that
+   * <code>SubjectMode</code> selects. Whichever subject mode you use, the
+   * <code>principal_id</code> claim under the
+   * <code>https://sts.amazonaws.com/</code> namespace contains the ARN of the
+   * principal that requested the token, when that principal has an ARN. For a role
+   * session, this is the ARN of the role.</p> <p>If you set <code>TokenType</code>
+   * to <code>JWT_SVID</code>, Amazon Web Services STS instead returns a JWT SPIFFE
+   * Verifiable Identity Document (JWT-SVID) for the workload identity of the calling
+   * session. You can request a JWT-SVID only with temporary credentials for a role
+   * session that has a workload identity, and the workload identity provider must
+   * use the SPIFFE naming scheme. Amazon Web Services STS sets the <code>sub</code>
+   * claim to the SPIFFE ID of the workload and the <code>iss</code> claim from the
+   * workload identity provider, and signs the token with the JWT signer of the
+   * provider.</p> <p>A JWT-SVID contains only the <code>sub</code>,
+   * <code>aud</code>, <code>iss</code>, <code>iat</code>, <code>exp</code>, and
+   * <code>jti</code> claims. You must specify exactly one audience for a JWT-SVID,
+   * and you can't specify <code>Tags</code>.</p> <p>The <code>iss</code> claim of a
+   * JWT-SVID identifies a public issuer endpoint that publishes OpenID Connect
+   * (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider.
+   * Services that verify the token (relying parties) can verify a JWT-SVID through
+   * standard OIDC discovery from the <code>iss</code> value, in the same way as a
+   * token of type <code>AWSIdentity</code>. They can also verify it with the trust
+   * bundle that <a>GetTrustBundles</a> returns.</p> <p> <code>TokenType</code> is
+   * mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If you
+   * specify <code>TokenType</code>, with either value, you can't also specify
+   * <code>SubjectMode</code> or <code>Scope</code>.</p>  <p>The
+   * <code>GetWebIdentityToken</code> API is not available on the STS Global
+   * endpoint.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetWebIdentityToken">AWS
    * API Reference</a></p>
    */
@@ -925,6 +1090,66 @@ class AWS_STS_API STSClient
   void GetWebIdentityTokenAsync(const GetWebIdentityTokenRequestT& request, const GetWebIdentityTokenResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&STSClient::GetWebIdentityToken, request, handler, context);
+  }
+
+  /**
+   * <p>Issues a workload identity context for a workload that an Amazon Web Services
+   * service runs for you. The service passes the context to <a>AssumeRole</a> in
+   * <code>ProvidedContexts</code> to get temporary security credentials for the
+   * workload. The resulting role session has the workload identity. If the workload
+   * identity provider uses the SPIFFE naming scheme, your workload can then call
+   * <a>GetCertificate</a>, or <a>GetWebIdentityToken</a> with a
+   * <code>TokenType</code> of <code>JWT_SVID</code>.</p> <p>Amazon Web Services
+   * services that run workloads call this operation with their own service
+   * credentials. You don't call it yourself. The service describes the workload in
+   * an attestation document, and names a workload identity template in
+   * <code>WorkloadIdentityTemplateArn</code>. Amazon Web Services STS builds the
+   * identity of the workload from the template and the attested values.</p> <p>The
+   * service must also name the account and the resource that it acts for, which
+   * Amazon Web Services STS makes available as the <code>aws:SourceAccount</code>
+   * and <code>aws:SourceArn</code> condition keys. For a template that an account
+   * owns, the source account must be that account. For one that an organization
+   * owns, the source account must be a member of that organization.</p> <p>Amazon
+   * Web Services STS issues the context only if the template has an attestation
+   * policy, and that policy allows the calling service to issue it for the attested
+   * values. The attestation policy sees each attested value as a condition key whose
+   * name begins with <code>aws:WorkloadAttestation/aws/</code>. If the policy
+   * doesn't allow the request, or the template doesn't exist, the request fails with
+   * <code>AccessDenied</code>.</p> <p>A context can be redeemed only by the service
+   * that requested it, with the same source account and source ARN, only for the
+   * role in <code>TargetRoleArn</code>, and only until <code>Expiration</code>. The
+   * role session that <code>AssumeRole</code> returns ends no later than
+   * <code>SessionExpiration</code>. The trust policy of the role must allow the
+   * <code>sts:AssumeRole</code> action for the calling service.</p>  <p>The
+   * <code>IssueWorkloadIdentityContext</code> API is not available on the STS global
+   * endpoint or in every partition. Send requests to an STS endpoint in an Amazon
+   * Web Services Region where the API is available.</p> <p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContext">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::IssueWorkloadIdentityContextOutcome IssueWorkloadIdentityContext(
+      const Model::IssueWorkloadIdentityContextRequest& request) const;
+
+  /**
+   * A Callable wrapper for IssueWorkloadIdentityContext that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename IssueWorkloadIdentityContextRequestT = Model::IssueWorkloadIdentityContextRequest>
+  Model::IssueWorkloadIdentityContextOutcomeCallable IssueWorkloadIdentityContextCallable(
+      const IssueWorkloadIdentityContextRequestT& request) const {
+    return SubmitCallable(&STSClient::IssueWorkloadIdentityContext, request);
+  }
+
+  /**
+   * An Async wrapper for IssueWorkloadIdentityContext that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename IssueWorkloadIdentityContextRequestT = Model::IssueWorkloadIdentityContextRequest>
+  void IssueWorkloadIdentityContextAsync(const IssueWorkloadIdentityContextRequestT& request,
+                                         const IssueWorkloadIdentityContextResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&STSClient::IssueWorkloadIdentityContext, request, handler, context);
   }
 
   virtual std::shared_ptr<STSEndpointProviderBase>& accessEndpointProvider();

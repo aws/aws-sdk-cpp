@@ -60,8 +60,8 @@ class ListIntegrationsResult {
 
   ///@{
   /**
-   * <p>A pagination token to retrieve the next page of results. Absent when there
-   * are no more results.</p>
+   * <p>Pagination token for the next page. Absent when there are no more
+   * results.</p>
    */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   template <typename NextTokenT = Aws::String>

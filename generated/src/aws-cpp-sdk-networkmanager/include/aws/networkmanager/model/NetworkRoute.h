@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/networkmanager/NetworkManager_EXPORTS.h>
+#include <aws/networkmanager/model/DryRunChangeState.h>
 #include <aws/networkmanager/model/NetworkRouteDestination.h>
 #include <aws/networkmanager/model/RouteState.h>
 #include <aws/networkmanager/model/RouteType.h>
@@ -97,8 +98,12 @@ class NetworkRoute {
 
   ///@{
   /**
-   * <p>The route state. The possible values are <code>active</code> and
-   * <code>blackhole</code>.</p>
+   * <p>The route state. The possible values are <code>ACTIVE</code>,
+   * <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p> <p>
+   * <code>PENDING_DEPLOYMENT</code> - The route might not be installed, because
+   * routing policies or service insertion act on an overlapping CIDR block. The
+   * route is resolved only after the policy version is deployed. Only
+   * <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
    */
   inline RouteState GetState() const { return m_state; }
   inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
@@ -130,6 +135,46 @@ class NetworkRoute {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether the route overlaps with another route, so that the route
+   * used to forward traffic can't be determined. Only
+   * <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+   */
+  inline bool GetIsOverlappingRoute() const { return m_isOverlappingRoute; }
+  inline bool IsOverlappingRouteHasBeenSet() const { return m_isOverlappingRouteHasBeenSet; }
+  inline void SetIsOverlappingRoute(bool value) {
+    m_isOverlappingRouteHasBeenSet = true;
+    m_isOverlappingRoute = value;
+  }
+  inline NetworkRoute& WithIsOverlappingRoute(bool value) {
+    SetIsOverlappingRoute(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>How the route changes when the policy version is applied, compared to the
+   * current routes of the core network. Only
+   * <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p> <p>Possible
+   * values:</p> <p> <code>ADDED</code> - The policy version adds the route.</p> <p>
+   * <code>REMOVED</code> - The policy version removes the route.</p> <p>
+   * <code>UPDATED</code> - The policy version changes the route.</p> <p>
+   * <code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+   */
+  inline DryRunChangeState GetDryRunChangeState() const { return m_dryRunChangeState; }
+  inline bool DryRunChangeStateHasBeenSet() const { return m_dryRunChangeStateHasBeenSet; }
+  inline void SetDryRunChangeState(DryRunChangeState value) {
+    m_dryRunChangeStateHasBeenSet = true;
+    m_dryRunChangeState = value;
+  }
+  inline NetworkRoute& WithDryRunChangeState(DryRunChangeState value) {
+    SetDryRunChangeState(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_destinationCidrBlock;
 
@@ -140,11 +185,17 @@ class NetworkRoute {
   RouteState m_state{RouteState::NOT_SET};
 
   RouteType m_type{RouteType::NOT_SET};
+
+  bool m_isOverlappingRoute{false};
+
+  DryRunChangeState m_dryRunChangeState{DryRunChangeState::NOT_SET};
   bool m_destinationCidrBlockHasBeenSet = false;
   bool m_destinationsHasBeenSet = false;
   bool m_prefixListIdHasBeenSet = false;
   bool m_stateHasBeenSet = false;
   bool m_typeHasBeenSet = false;
+  bool m_isOverlappingRouteHasBeenSet = false;
+  bool m_dryRunChangeStateHasBeenSet = false;
 };
 
 }  // namespace Model

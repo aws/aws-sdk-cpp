@@ -26,6 +26,22 @@ Budget& Budget::operator=(JsonView jsonValue) {
     m_budgetLimit = jsonValue.GetObject("BudgetLimit");
     m_budgetLimitHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("BudgetLimitDimensions")) {
+    Aws::Utils::Array<JsonView> budgetLimitDimensionsJsonList = jsonValue.GetArray("BudgetLimitDimensions");
+    for (unsigned budgetLimitDimensionsIndex = 0; budgetLimitDimensionsIndex < budgetLimitDimensionsJsonList.GetLength();
+         ++budgetLimitDimensionsIndex) {
+      m_budgetLimitDimensions.push_back(budgetLimitDimensionsJsonList[budgetLimitDimensionsIndex].AsObject());
+    }
+    m_budgetLimitDimensionsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("SpendAttributions")) {
+    Aws::Utils::Array<JsonView> spendAttributionsJsonList = jsonValue.GetArray("SpendAttributions");
+    for (unsigned spendAttributionsIndex = 0; spendAttributionsIndex < spendAttributionsJsonList.GetLength(); ++spendAttributionsIndex) {
+      m_spendAttributions.push_back(
+          SpendAttributionMapper::GetSpendAttributionForName(spendAttributionsJsonList[spendAttributionsIndex].AsString()));
+    }
+    m_spendAttributionsHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("PlannedBudgetLimits")) {
     Aws::Map<Aws::String, JsonView> plannedBudgetLimitsJsonMap = jsonValue.GetObject("PlannedBudgetLimits").GetAllObjects();
     for (auto& plannedBudgetLimitsItem : plannedBudgetLimitsJsonMap) {
@@ -76,6 +92,10 @@ Budget& Budget::operator=(JsonView jsonValue) {
     m_healthStatus = jsonValue.GetObject("HealthStatus");
     m_healthStatusHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("SpendSummary")) {
+    m_spendSummary = jsonValue.GetObject("SpendSummary");
+    m_spendSummaryHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -88,6 +108,24 @@ JsonValue Budget::Jsonize() const {
 
   if (m_budgetLimitHasBeenSet) {
     payload.WithObject("BudgetLimit", m_budgetLimit.Jsonize());
+  }
+
+  if (m_budgetLimitDimensionsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> budgetLimitDimensionsJsonList(m_budgetLimitDimensions.size());
+    for (unsigned budgetLimitDimensionsIndex = 0; budgetLimitDimensionsIndex < budgetLimitDimensionsJsonList.GetLength();
+         ++budgetLimitDimensionsIndex) {
+      budgetLimitDimensionsJsonList[budgetLimitDimensionsIndex].AsObject(m_budgetLimitDimensions[budgetLimitDimensionsIndex].Jsonize());
+    }
+    payload.WithArray("BudgetLimitDimensions", std::move(budgetLimitDimensionsJsonList));
+  }
+
+  if (m_spendAttributionsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> spendAttributionsJsonList(m_spendAttributions.size());
+    for (unsigned spendAttributionsIndex = 0; spendAttributionsIndex < spendAttributionsJsonList.GetLength(); ++spendAttributionsIndex) {
+      spendAttributionsJsonList[spendAttributionsIndex].AsString(
+          SpendAttributionMapper::GetNameForSpendAttribution(m_spendAttributions[spendAttributionsIndex]));
+    }
+    payload.WithArray("SpendAttributions", std::move(spendAttributionsJsonList));
   }
 
   if (m_plannedBudgetLimitsHasBeenSet) {
@@ -140,6 +178,10 @@ JsonValue Budget::Jsonize() const {
 
   if (m_healthStatusHasBeenSet) {
     payload.WithObject("HealthStatus", m_healthStatus.Jsonize());
+  }
+
+  if (m_spendSummaryHasBeenSet) {
+    payload.WithObject("SpendSummary", m_spendSummary.Jsonize());
   }
 
   return payload;

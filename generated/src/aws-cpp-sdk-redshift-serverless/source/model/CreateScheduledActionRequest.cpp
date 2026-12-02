@@ -15,40 +15,40 @@ using namespace Aws::Utils;
 Aws::String CreateScheduledActionRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_enabledHasBeenSet) {
-    payload.WithBool("enabled", m_enabled);
+  if (m_scheduledActionNameHasBeenSet) {
+    payload.WithString("scheduledActionName", m_scheduledActionName);
   }
 
-  if (m_endTimeHasBeenSet) {
-    payload.WithDouble("endTime", m_endTime.SecondsWithMSPrecision());
-  }
-
-  if (m_namespaceNameHasBeenSet) {
-    payload.WithString("namespaceName", m_namespaceName);
-  }
-
-  if (m_roleArnHasBeenSet) {
-    payload.WithString("roleArn", m_roleArn);
+  if (m_targetActionHasBeenSet) {
+    payload.WithObject("targetAction", m_targetAction.Jsonize());
   }
 
   if (m_scheduleHasBeenSet) {
     payload.WithObject("schedule", m_schedule.Jsonize());
   }
 
-  if (m_scheduledActionDescriptionHasBeenSet) {
-    payload.WithString("scheduledActionDescription", m_scheduledActionDescription);
+  if (m_roleArnHasBeenSet) {
+    payload.WithString("roleArn", m_roleArn);
   }
 
-  if (m_scheduledActionNameHasBeenSet) {
-    payload.WithString("scheduledActionName", m_scheduledActionName);
+  if (m_namespaceNameHasBeenSet) {
+    payload.WithString("namespaceName", m_namespaceName);
+  }
+
+  if (m_enabledHasBeenSet) {
+    payload.WithBool("enabled", m_enabled);
+  }
+
+  if (m_scheduledActionDescriptionHasBeenSet) {
+    payload.WithString("scheduledActionDescription", m_scheduledActionDescription);
   }
 
   if (m_startTimeHasBeenSet) {
     payload.WithDouble("startTime", m_startTime.SecondsWithMSPrecision());
   }
 
-  if (m_targetActionHasBeenSet) {
-    payload.WithObject("targetAction", m_targetAction.Jsonize());
+  if (m_endTimeHasBeenSet) {
+    payload.WithDouble("endTime", m_endTime.SecondsWithMSPrecision());
   }
 
   return payload.View().WriteReadable();

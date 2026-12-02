@@ -53,7 +53,7 @@ class UpdateIntegrationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The provider-specific changes to apply. The member must match the
+   * <p>Provider-specific changes to apply. The union member must match the
    * integration's provider type, and only S3 integrations can be updated.</p>
    */
   inline const UpdateProviderConfiguration& GetProviderConfiguration() const { return m_providerConfiguration; }

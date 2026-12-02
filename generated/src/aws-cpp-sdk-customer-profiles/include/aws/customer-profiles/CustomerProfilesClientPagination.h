@@ -11,6 +11,7 @@
 #include <aws/customer-profiles/model/ListDomainObjectTypesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListEventStreamsPaginationTraits.h>
 #include <aws/customer-profiles/model/ListEventTriggersPaginationTraits.h>
+#include <aws/customer-profiles/model/ListIntentTypesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListObjectTypeAttributesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListRecommenderFiltersPaginationTraits.h>
 #include <aws/customer-profiles/model/ListRecommenderRecipesPaginationTraits.h>
@@ -36,6 +37,8 @@ using ListEventStreamsPaginator = Aws::Utils::Pagination::Paginator<CustomerProf
                                                                     Pagination::ListEventStreamsPaginationTraits<CustomerProfilesClient>>;
 using ListEventTriggersPaginator = Aws::Utils::Pagination::Paginator<CustomerProfilesClient, Model::ListEventTriggersRequest,
                                                                      Pagination::ListEventTriggersPaginationTraits<CustomerProfilesClient>>;
+using ListIntentTypesPaginator = Aws::Utils::Pagination::Paginator<CustomerProfilesClient, Model::ListIntentTypesRequest,
+                                                                   Pagination::ListIntentTypesPaginationTraits<CustomerProfilesClient>>;
 using ListObjectTypeAttributesPaginator =
     Aws::Utils::Pagination::Paginator<CustomerProfilesClient, Model::ListObjectTypeAttributesRequest,
                                       Pagination::ListObjectTypeAttributesPaginationTraits<CustomerProfilesClient>>;

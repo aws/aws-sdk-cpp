@@ -16,11 +16,14 @@ namespace Model {
 namespace SecondaryNetworkTypeMapper {
 
 static const int rdma_HASH = HashingUtils::HashString("rdma");
+static const int virtual_edge_HASH = HashingUtils::HashString("virtual-edge");
 
 SecondaryNetworkType GetSecondaryNetworkTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == rdma_HASH) {
     return SecondaryNetworkType::rdma;
+  } else if (hashCode == virtual_edge_HASH) {
+    return SecondaryNetworkType::virtual_edge;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForSecondaryNetworkType(SecondaryNetworkType enumValue) {
       return {};
     case SecondaryNetworkType::rdma:
       return "rdma";
+    case SecondaryNetworkType::virtual_edge:
+      return "virtual-edge";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

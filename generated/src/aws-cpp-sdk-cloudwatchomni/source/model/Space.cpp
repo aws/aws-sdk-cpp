@@ -180,6 +180,11 @@ Space& Space::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
                 m_regionHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "identityCenterConfiguration") {
+                m_identityCenterConfiguration = SpaceIdentityCenterConfiguration(decoder);
+                m_identityCenterConfigurationHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "ownerAccountId") {
                 auto peekType = decoder->PeekType();
                 if (peekType.has_value()) {
@@ -535,6 +540,11 @@ Space& Space::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
               m_regionHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "identityCenterConfiguration") {
+              m_identityCenterConfiguration = SpaceIdentityCenterConfiguration(decoder);
+              m_identityCenterConfigurationHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "ownerAccountId") {
               auto peekType = decoder->PeekType();
               if (peekType.has_value()) {
@@ -744,6 +754,9 @@ void Space::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_regionHasBeenSet) {
     mapSize++;
   }
+  if (m_identityCenterConfigurationHasBeenSet) {
+    mapSize++;
+  }
   if (m_ownerAccountIdHasBeenSet) {
     mapSize++;
   }
@@ -794,6 +807,11 @@ void Space::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_regionHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("region"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_region.c_str()));
+  }
+
+  if (m_identityCenterConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("identityCenterConfiguration"));
+    m_identityCenterConfiguration.CborEncode(encoder);
   }
 
   if (m_ownerAccountIdHasBeenSet) {

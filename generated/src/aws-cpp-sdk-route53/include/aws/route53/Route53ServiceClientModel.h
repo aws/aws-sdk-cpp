@@ -26,9 +26,11 @@
 #include <aws/route53/model/ChangeTagsForResourceResult.h>
 #include <aws/route53/model/CreateCidrCollectionResult.h>
 #include <aws/route53/model/CreateHealthCheckResult.h>
+#include <aws/route53/model/CreateHealthCheckSourceResult.h>
 #include <aws/route53/model/CreateHostedZoneResult.h>
 #include <aws/route53/model/CreateKeySigningKeyResult.h>
 #include <aws/route53/model/CreateQueryLoggingConfigResult.h>
+#include <aws/route53/model/CreateResourceRecordSetProtectionsResult.h>
 #include <aws/route53/model/CreateReusableDelegationSetResult.h>
 #include <aws/route53/model/CreateTrafficPolicyInstanceResult.h>
 #include <aws/route53/model/CreateTrafficPolicyResult.h>
@@ -37,9 +39,11 @@
 #include <aws/route53/model/DeactivateKeySigningKeyResult.h>
 #include <aws/route53/model/DeleteCidrCollectionResult.h>
 #include <aws/route53/model/DeleteHealthCheckResult.h>
+#include <aws/route53/model/DeleteHealthCheckSourceResult.h>
 #include <aws/route53/model/DeleteHostedZoneResult.h>
 #include <aws/route53/model/DeleteKeySigningKeyResult.h>
 #include <aws/route53/model/DeleteQueryLoggingConfigResult.h>
+#include <aws/route53/model/DeleteResourceRecordSetProtectionsResult.h>
 #include <aws/route53/model/DeleteReusableDelegationSetResult.h>
 #include <aws/route53/model/DeleteTrafficPolicyInstanceResult.h>
 #include <aws/route53/model/DeleteTrafficPolicyResult.h>
@@ -58,7 +62,9 @@
 #include <aws/route53/model/GetHealthCheckCountResult.h>
 #include <aws/route53/model/GetHealthCheckLastFailureReasonResult.h>
 #include <aws/route53/model/GetHealthCheckResult.h>
+#include <aws/route53/model/GetHealthCheckSourceResult.h>
 #include <aws/route53/model/GetHealthCheckStatusResult.h>
+#include <aws/route53/model/GetHostedZoneChangeBatchResult.h>
 #include <aws/route53/model/GetHostedZoneCountRequest.h>
 #include <aws/route53/model/GetHostedZoneCountResult.h>
 #include <aws/route53/model/GetHostedZoneLimitResult.h>
@@ -76,8 +82,12 @@
 #include <aws/route53/model/ListCidrLocationsResult.h>
 #include <aws/route53/model/ListGeoLocationsRequest.h>
 #include <aws/route53/model/ListGeoLocationsResult.h>
+#include <aws/route53/model/ListHealthCheckSourcesRequest.h>
+#include <aws/route53/model/ListHealthCheckSourcesResult.h>
+#include <aws/route53/model/ListHealthChecksBySourceResult.h>
 #include <aws/route53/model/ListHealthChecksRequest.h>
 #include <aws/route53/model/ListHealthChecksResult.h>
+#include <aws/route53/model/ListHostedZoneChangeBatchesResult.h>
 #include <aws/route53/model/ListHostedZonesByNameRequest.h>
 #include <aws/route53/model/ListHostedZonesByNameResult.h>
 #include <aws/route53/model/ListHostedZonesByVPCResult.h>
@@ -85,6 +95,8 @@
 #include <aws/route53/model/ListHostedZonesResult.h>
 #include <aws/route53/model/ListQueryLoggingConfigsRequest.h>
 #include <aws/route53/model/ListQueryLoggingConfigsResult.h>
+#include <aws/route53/model/ListResourceRecordSetChangesResult.h>
+#include <aws/route53/model/ListResourceRecordSetProtectionsResult.h>
 #include <aws/route53/model/ListResourceRecordSetsResult.h>
 #include <aws/route53/model/ListReusableDelegationSetsRequest.h>
 #include <aws/route53/model/ListReusableDelegationSetsResult.h>
@@ -102,6 +114,7 @@
 #include <aws/route53/model/UpdateHealthCheckResult.h>
 #include <aws/route53/model/UpdateHostedZoneCommentResult.h>
 #include <aws/route53/model/UpdateHostedZoneFeaturesResult.h>
+#include <aws/route53/model/UpdateHostedZoneTierResult.h>
 #include <aws/route53/model/UpdateTrafficPolicyCommentResult.h>
 #include <aws/route53/model/UpdateTrafficPolicyInstanceResult.h>
 /* End of service model headers required in Route53Client header */
@@ -143,9 +156,11 @@ class ChangeResourceRecordSetsRequest;
 class ChangeTagsForResourceRequest;
 class CreateCidrCollectionRequest;
 class CreateHealthCheckRequest;
+class CreateHealthCheckSourceRequest;
 class CreateHostedZoneRequest;
 class CreateKeySigningKeyRequest;
 class CreateQueryLoggingConfigRequest;
+class CreateResourceRecordSetProtectionsRequest;
 class CreateReusableDelegationSetRequest;
 class CreateTrafficPolicyRequest;
 class CreateTrafficPolicyInstanceRequest;
@@ -154,9 +169,11 @@ class CreateVPCAssociationAuthorizationRequest;
 class DeactivateKeySigningKeyRequest;
 class DeleteCidrCollectionRequest;
 class DeleteHealthCheckRequest;
+class DeleteHealthCheckSourceRequest;
 class DeleteHostedZoneRequest;
 class DeleteKeySigningKeyRequest;
 class DeleteQueryLoggingConfigRequest;
+class DeleteResourceRecordSetProtectionsRequest;
 class DeleteReusableDelegationSetRequest;
 class DeleteTrafficPolicyRequest;
 class DeleteTrafficPolicyInstanceRequest;
@@ -172,8 +189,10 @@ class GetGeoLocationRequest;
 class GetHealthCheckRequest;
 class GetHealthCheckCountRequest;
 class GetHealthCheckLastFailureReasonRequest;
+class GetHealthCheckSourceRequest;
 class GetHealthCheckStatusRequest;
 class GetHostedZoneRequest;
+class GetHostedZoneChangeBatchRequest;
 class GetHostedZoneCountRequest;
 class GetHostedZoneLimitRequest;
 class GetQueryLoggingConfigRequest;
@@ -186,11 +205,16 @@ class ListCidrBlocksRequest;
 class ListCidrCollectionsRequest;
 class ListCidrLocationsRequest;
 class ListGeoLocationsRequest;
+class ListHealthCheckSourcesRequest;
 class ListHealthChecksRequest;
+class ListHealthChecksBySourceRequest;
+class ListHostedZoneChangeBatchesRequest;
 class ListHostedZonesRequest;
 class ListHostedZonesByNameRequest;
 class ListHostedZonesByVPCRequest;
 class ListQueryLoggingConfigsRequest;
+class ListResourceRecordSetChangesRequest;
+class ListResourceRecordSetProtectionsRequest;
 class ListResourceRecordSetsRequest;
 class ListReusableDelegationSetsRequest;
 class ListTagsForResourceRequest;
@@ -205,6 +229,7 @@ class TestDNSAnswerRequest;
 class UpdateHealthCheckRequest;
 class UpdateHostedZoneCommentRequest;
 class UpdateHostedZoneFeaturesRequest;
+class UpdateHostedZoneTierRequest;
 class UpdateTrafficPolicyCommentRequest;
 class UpdateTrafficPolicyInstanceRequest;
 /* End of service model forward declarations required in Route53Client header */
@@ -217,9 +242,11 @@ typedef Aws::Utils::Outcome<ChangeResourceRecordSetsResult, Route53Error> Change
 typedef Aws::Utils::Outcome<ChangeTagsForResourceResult, Route53Error> ChangeTagsForResourceOutcome;
 typedef Aws::Utils::Outcome<CreateCidrCollectionResult, Route53Error> CreateCidrCollectionOutcome;
 typedef Aws::Utils::Outcome<CreateHealthCheckResult, Route53Error> CreateHealthCheckOutcome;
+typedef Aws::Utils::Outcome<CreateHealthCheckSourceResult, Route53Error> CreateHealthCheckSourceOutcome;
 typedef Aws::Utils::Outcome<CreateHostedZoneResult, Route53Error> CreateHostedZoneOutcome;
 typedef Aws::Utils::Outcome<CreateKeySigningKeyResult, Route53Error> CreateKeySigningKeyOutcome;
 typedef Aws::Utils::Outcome<CreateQueryLoggingConfigResult, Route53Error> CreateQueryLoggingConfigOutcome;
+typedef Aws::Utils::Outcome<CreateResourceRecordSetProtectionsResult, Route53Error> CreateResourceRecordSetProtectionsOutcome;
 typedef Aws::Utils::Outcome<CreateReusableDelegationSetResult, Route53Error> CreateReusableDelegationSetOutcome;
 typedef Aws::Utils::Outcome<CreateTrafficPolicyResult, Route53Error> CreateTrafficPolicyOutcome;
 typedef Aws::Utils::Outcome<CreateTrafficPolicyInstanceResult, Route53Error> CreateTrafficPolicyInstanceOutcome;
@@ -228,9 +255,11 @@ typedef Aws::Utils::Outcome<CreateVPCAssociationAuthorizationResult, Route53Erro
 typedef Aws::Utils::Outcome<DeactivateKeySigningKeyResult, Route53Error> DeactivateKeySigningKeyOutcome;
 typedef Aws::Utils::Outcome<DeleteCidrCollectionResult, Route53Error> DeleteCidrCollectionOutcome;
 typedef Aws::Utils::Outcome<DeleteHealthCheckResult, Route53Error> DeleteHealthCheckOutcome;
+typedef Aws::Utils::Outcome<DeleteHealthCheckSourceResult, Route53Error> DeleteHealthCheckSourceOutcome;
 typedef Aws::Utils::Outcome<DeleteHostedZoneResult, Route53Error> DeleteHostedZoneOutcome;
 typedef Aws::Utils::Outcome<DeleteKeySigningKeyResult, Route53Error> DeleteKeySigningKeyOutcome;
 typedef Aws::Utils::Outcome<DeleteQueryLoggingConfigResult, Route53Error> DeleteQueryLoggingConfigOutcome;
+typedef Aws::Utils::Outcome<DeleteResourceRecordSetProtectionsResult, Route53Error> DeleteResourceRecordSetProtectionsOutcome;
 typedef Aws::Utils::Outcome<DeleteReusableDelegationSetResult, Route53Error> DeleteReusableDelegationSetOutcome;
 typedef Aws::Utils::Outcome<DeleteTrafficPolicyResult, Route53Error> DeleteTrafficPolicyOutcome;
 typedef Aws::Utils::Outcome<DeleteTrafficPolicyInstanceResult, Route53Error> DeleteTrafficPolicyInstanceOutcome;
@@ -246,8 +275,10 @@ typedef Aws::Utils::Outcome<GetGeoLocationResult, Route53Error> GetGeoLocationOu
 typedef Aws::Utils::Outcome<GetHealthCheckResult, Route53Error> GetHealthCheckOutcome;
 typedef Aws::Utils::Outcome<GetHealthCheckCountResult, Route53Error> GetHealthCheckCountOutcome;
 typedef Aws::Utils::Outcome<GetHealthCheckLastFailureReasonResult, Route53Error> GetHealthCheckLastFailureReasonOutcome;
+typedef Aws::Utils::Outcome<GetHealthCheckSourceResult, Route53Error> GetHealthCheckSourceOutcome;
 typedef Aws::Utils::Outcome<GetHealthCheckStatusResult, Route53Error> GetHealthCheckStatusOutcome;
 typedef Aws::Utils::Outcome<GetHostedZoneResult, Route53Error> GetHostedZoneOutcome;
+typedef Aws::Utils::Outcome<GetHostedZoneChangeBatchResult, Route53Error> GetHostedZoneChangeBatchOutcome;
 typedef Aws::Utils::Outcome<GetHostedZoneCountResult, Route53Error> GetHostedZoneCountOutcome;
 typedef Aws::Utils::Outcome<GetHostedZoneLimitResult, Route53Error> GetHostedZoneLimitOutcome;
 typedef Aws::Utils::Outcome<GetQueryLoggingConfigResult, Route53Error> GetQueryLoggingConfigOutcome;
@@ -260,11 +291,16 @@ typedef Aws::Utils::Outcome<ListCidrBlocksResult, Route53Error> ListCidrBlocksOu
 typedef Aws::Utils::Outcome<ListCidrCollectionsResult, Route53Error> ListCidrCollectionsOutcome;
 typedef Aws::Utils::Outcome<ListCidrLocationsResult, Route53Error> ListCidrLocationsOutcome;
 typedef Aws::Utils::Outcome<ListGeoLocationsResult, Route53Error> ListGeoLocationsOutcome;
+typedef Aws::Utils::Outcome<ListHealthCheckSourcesResult, Route53Error> ListHealthCheckSourcesOutcome;
 typedef Aws::Utils::Outcome<ListHealthChecksResult, Route53Error> ListHealthChecksOutcome;
+typedef Aws::Utils::Outcome<ListHealthChecksBySourceResult, Route53Error> ListHealthChecksBySourceOutcome;
+typedef Aws::Utils::Outcome<ListHostedZoneChangeBatchesResult, Route53Error> ListHostedZoneChangeBatchesOutcome;
 typedef Aws::Utils::Outcome<ListHostedZonesResult, Route53Error> ListHostedZonesOutcome;
 typedef Aws::Utils::Outcome<ListHostedZonesByNameResult, Route53Error> ListHostedZonesByNameOutcome;
 typedef Aws::Utils::Outcome<ListHostedZonesByVPCResult, Route53Error> ListHostedZonesByVPCOutcome;
 typedef Aws::Utils::Outcome<ListQueryLoggingConfigsResult, Route53Error> ListQueryLoggingConfigsOutcome;
+typedef Aws::Utils::Outcome<ListResourceRecordSetChangesResult, Route53Error> ListResourceRecordSetChangesOutcome;
+typedef Aws::Utils::Outcome<ListResourceRecordSetProtectionsResult, Route53Error> ListResourceRecordSetProtectionsOutcome;
 typedef Aws::Utils::Outcome<ListResourceRecordSetsResult, Route53Error> ListResourceRecordSetsOutcome;
 typedef Aws::Utils::Outcome<ListReusableDelegationSetsResult, Route53Error> ListReusableDelegationSetsOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, Route53Error> ListTagsForResourceOutcome;
@@ -279,6 +315,7 @@ typedef Aws::Utils::Outcome<TestDNSAnswerResult, Route53Error> TestDNSAnswerOutc
 typedef Aws::Utils::Outcome<UpdateHealthCheckResult, Route53Error> UpdateHealthCheckOutcome;
 typedef Aws::Utils::Outcome<UpdateHostedZoneCommentResult, Route53Error> UpdateHostedZoneCommentOutcome;
 typedef Aws::Utils::Outcome<UpdateHostedZoneFeaturesResult, Route53Error> UpdateHostedZoneFeaturesOutcome;
+typedef Aws::Utils::Outcome<UpdateHostedZoneTierResult, Route53Error> UpdateHostedZoneTierOutcome;
 typedef Aws::Utils::Outcome<UpdateTrafficPolicyCommentResult, Route53Error> UpdateTrafficPolicyCommentOutcome;
 typedef Aws::Utils::Outcome<UpdateTrafficPolicyInstanceResult, Route53Error> UpdateTrafficPolicyInstanceOutcome;
 /* End of service model Outcome class definitions */
@@ -291,9 +328,11 @@ typedef std::future<ChangeResourceRecordSetsOutcome> ChangeResourceRecordSetsOut
 typedef std::future<ChangeTagsForResourceOutcome> ChangeTagsForResourceOutcomeCallable;
 typedef std::future<CreateCidrCollectionOutcome> CreateCidrCollectionOutcomeCallable;
 typedef std::future<CreateHealthCheckOutcome> CreateHealthCheckOutcomeCallable;
+typedef std::future<CreateHealthCheckSourceOutcome> CreateHealthCheckSourceOutcomeCallable;
 typedef std::future<CreateHostedZoneOutcome> CreateHostedZoneOutcomeCallable;
 typedef std::future<CreateKeySigningKeyOutcome> CreateKeySigningKeyOutcomeCallable;
 typedef std::future<CreateQueryLoggingConfigOutcome> CreateQueryLoggingConfigOutcomeCallable;
+typedef std::future<CreateResourceRecordSetProtectionsOutcome> CreateResourceRecordSetProtectionsOutcomeCallable;
 typedef std::future<CreateReusableDelegationSetOutcome> CreateReusableDelegationSetOutcomeCallable;
 typedef std::future<CreateTrafficPolicyOutcome> CreateTrafficPolicyOutcomeCallable;
 typedef std::future<CreateTrafficPolicyInstanceOutcome> CreateTrafficPolicyInstanceOutcomeCallable;
@@ -302,9 +341,11 @@ typedef std::future<CreateVPCAssociationAuthorizationOutcome> CreateVPCAssociati
 typedef std::future<DeactivateKeySigningKeyOutcome> DeactivateKeySigningKeyOutcomeCallable;
 typedef std::future<DeleteCidrCollectionOutcome> DeleteCidrCollectionOutcomeCallable;
 typedef std::future<DeleteHealthCheckOutcome> DeleteHealthCheckOutcomeCallable;
+typedef std::future<DeleteHealthCheckSourceOutcome> DeleteHealthCheckSourceOutcomeCallable;
 typedef std::future<DeleteHostedZoneOutcome> DeleteHostedZoneOutcomeCallable;
 typedef std::future<DeleteKeySigningKeyOutcome> DeleteKeySigningKeyOutcomeCallable;
 typedef std::future<DeleteQueryLoggingConfigOutcome> DeleteQueryLoggingConfigOutcomeCallable;
+typedef std::future<DeleteResourceRecordSetProtectionsOutcome> DeleteResourceRecordSetProtectionsOutcomeCallable;
 typedef std::future<DeleteReusableDelegationSetOutcome> DeleteReusableDelegationSetOutcomeCallable;
 typedef std::future<DeleteTrafficPolicyOutcome> DeleteTrafficPolicyOutcomeCallable;
 typedef std::future<DeleteTrafficPolicyInstanceOutcome> DeleteTrafficPolicyInstanceOutcomeCallable;
@@ -320,8 +361,10 @@ typedef std::future<GetGeoLocationOutcome> GetGeoLocationOutcomeCallable;
 typedef std::future<GetHealthCheckOutcome> GetHealthCheckOutcomeCallable;
 typedef std::future<GetHealthCheckCountOutcome> GetHealthCheckCountOutcomeCallable;
 typedef std::future<GetHealthCheckLastFailureReasonOutcome> GetHealthCheckLastFailureReasonOutcomeCallable;
+typedef std::future<GetHealthCheckSourceOutcome> GetHealthCheckSourceOutcomeCallable;
 typedef std::future<GetHealthCheckStatusOutcome> GetHealthCheckStatusOutcomeCallable;
 typedef std::future<GetHostedZoneOutcome> GetHostedZoneOutcomeCallable;
+typedef std::future<GetHostedZoneChangeBatchOutcome> GetHostedZoneChangeBatchOutcomeCallable;
 typedef std::future<GetHostedZoneCountOutcome> GetHostedZoneCountOutcomeCallable;
 typedef std::future<GetHostedZoneLimitOutcome> GetHostedZoneLimitOutcomeCallable;
 typedef std::future<GetQueryLoggingConfigOutcome> GetQueryLoggingConfigOutcomeCallable;
@@ -334,11 +377,16 @@ typedef std::future<ListCidrBlocksOutcome> ListCidrBlocksOutcomeCallable;
 typedef std::future<ListCidrCollectionsOutcome> ListCidrCollectionsOutcomeCallable;
 typedef std::future<ListCidrLocationsOutcome> ListCidrLocationsOutcomeCallable;
 typedef std::future<ListGeoLocationsOutcome> ListGeoLocationsOutcomeCallable;
+typedef std::future<ListHealthCheckSourcesOutcome> ListHealthCheckSourcesOutcomeCallable;
 typedef std::future<ListHealthChecksOutcome> ListHealthChecksOutcomeCallable;
+typedef std::future<ListHealthChecksBySourceOutcome> ListHealthChecksBySourceOutcomeCallable;
+typedef std::future<ListHostedZoneChangeBatchesOutcome> ListHostedZoneChangeBatchesOutcomeCallable;
 typedef std::future<ListHostedZonesOutcome> ListHostedZonesOutcomeCallable;
 typedef std::future<ListHostedZonesByNameOutcome> ListHostedZonesByNameOutcomeCallable;
 typedef std::future<ListHostedZonesByVPCOutcome> ListHostedZonesByVPCOutcomeCallable;
 typedef std::future<ListQueryLoggingConfigsOutcome> ListQueryLoggingConfigsOutcomeCallable;
+typedef std::future<ListResourceRecordSetChangesOutcome> ListResourceRecordSetChangesOutcomeCallable;
+typedef std::future<ListResourceRecordSetProtectionsOutcome> ListResourceRecordSetProtectionsOutcomeCallable;
 typedef std::future<ListResourceRecordSetsOutcome> ListResourceRecordSetsOutcomeCallable;
 typedef std::future<ListReusableDelegationSetsOutcome> ListReusableDelegationSetsOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
@@ -353,6 +401,7 @@ typedef std::future<TestDNSAnswerOutcome> TestDNSAnswerOutcomeCallable;
 typedef std::future<UpdateHealthCheckOutcome> UpdateHealthCheckOutcomeCallable;
 typedef std::future<UpdateHostedZoneCommentOutcome> UpdateHostedZoneCommentOutcomeCallable;
 typedef std::future<UpdateHostedZoneFeaturesOutcome> UpdateHostedZoneFeaturesOutcomeCallable;
+typedef std::future<UpdateHostedZoneTierOutcome> UpdateHostedZoneTierOutcomeCallable;
 typedef std::future<UpdateTrafficPolicyCommentOutcome> UpdateTrafficPolicyCommentOutcomeCallable;
 typedef std::future<UpdateTrafficPolicyInstanceOutcome> UpdateTrafficPolicyInstanceOutcomeCallable;
 /* End of service model Outcome callable definitions */
@@ -382,6 +431,9 @@ typedef std::function<void(const Route53Client*, const Model::CreateCidrCollecti
 typedef std::function<void(const Route53Client*, const Model::CreateHealthCheckRequest&, const Model::CreateHealthCheckOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateHealthCheckResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::CreateHealthCheckSourceRequest&, const Model::CreateHealthCheckSourceOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateHealthCheckSourceResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::CreateHostedZoneRequest&, const Model::CreateHostedZoneOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateHostedZoneResponseReceivedHandler;
@@ -391,6 +443,10 @@ typedef std::function<void(const Route53Client*, const Model::CreateKeySigningKe
 typedef std::function<void(const Route53Client*, const Model::CreateQueryLoggingConfigRequest&,
                            const Model::CreateQueryLoggingConfigOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateQueryLoggingConfigResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::CreateResourceRecordSetProtectionsRequest&,
+                           const Model::CreateResourceRecordSetProtectionsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateResourceRecordSetProtectionsResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::CreateReusableDelegationSetRequest&,
                            const Model::CreateReusableDelegationSetOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateReusableDelegationSetResponseReceivedHandler;
@@ -416,6 +472,9 @@ typedef std::function<void(const Route53Client*, const Model::DeleteCidrCollecti
 typedef std::function<void(const Route53Client*, const Model::DeleteHealthCheckRequest&, const Model::DeleteHealthCheckOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteHealthCheckResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::DeleteHealthCheckSourceRequest&, const Model::DeleteHealthCheckSourceOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteHealthCheckSourceResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::DeleteHostedZoneRequest&, const Model::DeleteHostedZoneOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteHostedZoneResponseReceivedHandler;
@@ -425,6 +484,10 @@ typedef std::function<void(const Route53Client*, const Model::DeleteKeySigningKe
 typedef std::function<void(const Route53Client*, const Model::DeleteQueryLoggingConfigRequest&,
                            const Model::DeleteQueryLoggingConfigOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteQueryLoggingConfigResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::DeleteResourceRecordSetProtectionsRequest&,
+                           const Model::DeleteResourceRecordSetProtectionsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteResourceRecordSetProtectionsResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::DeleteReusableDelegationSetRequest&,
                            const Model::DeleteReusableDelegationSetOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteReusableDelegationSetResponseReceivedHandler;
@@ -473,12 +536,18 @@ typedef std::function<void(const Route53Client*, const Model::GetHealthCheckLast
                            const Model::GetHealthCheckLastFailureReasonOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetHealthCheckLastFailureReasonResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::GetHealthCheckSourceRequest&, const Model::GetHealthCheckSourceOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetHealthCheckSourceResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::GetHealthCheckStatusRequest&, const Model::GetHealthCheckStatusOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetHealthCheckStatusResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::GetHostedZoneRequest&, const Model::GetHostedZoneOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetHostedZoneResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::GetHostedZoneChangeBatchRequest&,
+                           const Model::GetHostedZoneChangeBatchOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetHostedZoneChangeBatchResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::GetHostedZoneCountRequest&, const Model::GetHostedZoneCountOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetHostedZoneCountResponseReceivedHandler;
@@ -517,9 +586,18 @@ typedef std::function<void(const Route53Client*, const Model::ListCidrLocationsR
 typedef std::function<void(const Route53Client*, const Model::ListGeoLocationsRequest&, const Model::ListGeoLocationsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListGeoLocationsResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::ListHealthCheckSourcesRequest&, const Model::ListHealthCheckSourcesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListHealthCheckSourcesResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::ListHealthChecksRequest&, const Model::ListHealthChecksOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListHealthChecksResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::ListHealthChecksBySourceRequest&,
+                           const Model::ListHealthChecksBySourceOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListHealthChecksBySourceResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::ListHostedZoneChangeBatchesRequest&,
+                           const Model::ListHostedZoneChangeBatchesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListHostedZoneChangeBatchesResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::ListHostedZonesRequest&, const Model::ListHostedZonesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListHostedZonesResponseReceivedHandler;
@@ -532,6 +610,14 @@ typedef std::function<void(const Route53Client*, const Model::ListHostedZonesByV
 typedef std::function<void(const Route53Client*, const Model::ListQueryLoggingConfigsRequest&, const Model::ListQueryLoggingConfigsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListQueryLoggingConfigsResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::ListResourceRecordSetChangesRequest&,
+                           const Model::ListResourceRecordSetChangesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListResourceRecordSetChangesResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::ListResourceRecordSetProtectionsRequest&,
+                           const Model::ListResourceRecordSetProtectionsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListResourceRecordSetProtectionsResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::ListResourceRecordSetsRequest&, const Model::ListResourceRecordSetsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListResourceRecordSetsResponseReceivedHandler;
@@ -577,6 +663,9 @@ typedef std::function<void(const Route53Client*, const Model::UpdateHostedZoneCo
 typedef std::function<void(const Route53Client*, const Model::UpdateHostedZoneFeaturesRequest&,
                            const Model::UpdateHostedZoneFeaturesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateHostedZoneFeaturesResponseReceivedHandler;
+typedef std::function<void(const Route53Client*, const Model::UpdateHostedZoneTierRequest&, const Model::UpdateHostedZoneTierOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateHostedZoneTierResponseReceivedHandler;
 typedef std::function<void(const Route53Client*, const Model::UpdateTrafficPolicyCommentRequest&,
                            const Model::UpdateTrafficPolicyCommentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateTrafficPolicyCommentResponseReceivedHandler;

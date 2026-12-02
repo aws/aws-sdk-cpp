@@ -38,54 +38,18 @@ class Reservation {
 
   ///@{
   /**
-   * <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
+   * <p>The identifier that uniquely identifies the serverless reservation.</p>
    */
-  inline int GetCapacity() const { return m_capacity; }
-  inline bool CapacityHasBeenSet() const { return m_capacityHasBeenSet; }
-  inline void SetCapacity(int value) {
-    m_capacityHasBeenSet = true;
-    m_capacity = value;
+  inline const Aws::String& GetReservationId() const { return m_reservationId; }
+  inline bool ReservationIdHasBeenSet() const { return m_reservationIdHasBeenSet; }
+  template <typename ReservationIdT = Aws::String>
+  void SetReservationId(ReservationIdT&& value) {
+    m_reservationIdHasBeenSet = true;
+    m_reservationId = std::forward<ReservationIdT>(value);
   }
-  inline Reservation& WithCapacity(int value) {
-    SetCapacity(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The end date for the serverless reservation. This date is one year after the
-   * start date that you specify.</p>
-   */
-  inline const Aws::Utils::DateTime& GetEndDate() const { return m_endDate; }
-  inline bool EndDateHasBeenSet() const { return m_endDateHasBeenSet; }
-  template <typename EndDateT = Aws::Utils::DateTime>
-  void SetEndDate(EndDateT&& value) {
-    m_endDateHasBeenSet = true;
-    m_endDate = std::forward<EndDateT>(value);
-  }
-  template <typename EndDateT = Aws::Utils::DateTime>
-  Reservation& WithEndDate(EndDateT&& value) {
-    SetEndDate(std::forward<EndDateT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The type of offering for the reservation. The offering class determines the
-   * payment schedule for the reservation.</p>
-   */
-  inline const ReservationOffering& GetOffering() const { return m_offering; }
-  inline bool OfferingHasBeenSet() const { return m_offeringHasBeenSet; }
-  template <typename OfferingT = ReservationOffering>
-  void SetOffering(OfferingT&& value) {
-    m_offeringHasBeenSet = true;
-    m_offering = std::forward<OfferingT>(value);
-  }
-  template <typename OfferingT = ReservationOffering>
-  Reservation& WithOffering(OfferingT&& value) {
-    SetOffering(std::forward<OfferingT>(value));
+  template <typename ReservationIdT = Aws::String>
+  Reservation& WithReservationId(ReservationIdT&& value) {
+    SetReservationId(std::forward<ReservationIdT>(value));
     return *this;
   }
   ///@}
@@ -111,24 +75,6 @@ class Reservation {
 
   ///@{
   /**
-   * <p>The identifier that uniquely identifies the serverless reservation.</p>
-   */
-  inline const Aws::String& GetReservationId() const { return m_reservationId; }
-  inline bool ReservationIdHasBeenSet() const { return m_reservationIdHasBeenSet; }
-  template <typename ReservationIdT = Aws::String>
-  void SetReservationId(ReservationIdT&& value) {
-    m_reservationIdHasBeenSet = true;
-    m_reservationId = std::forward<ReservationIdT>(value);
-  }
-  template <typename ReservationIdT = Aws::String>
-  Reservation& WithReservationId(ReservationIdT&& value) {
-    SetReservationId(std::forward<ReservationIdT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The start date for the serverless reservation. This is the date you created
    * the reservation.</p>
    */
@@ -142,6 +88,60 @@ class Reservation {
   template <typename StartDateT = Aws::Utils::DateTime>
   Reservation& WithStartDate(StartDateT&& value) {
     SetStartDate(std::forward<StartDateT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The end date for the serverless reservation. This date is one year after the
+   * start date that you specify.</p>
+   */
+  inline const Aws::Utils::DateTime& GetEndDate() const { return m_endDate; }
+  inline bool EndDateHasBeenSet() const { return m_endDateHasBeenSet; }
+  template <typename EndDateT = Aws::Utils::DateTime>
+  void SetEndDate(EndDateT&& value) {
+    m_endDateHasBeenSet = true;
+    m_endDate = std::forward<EndDateT>(value);
+  }
+  template <typename EndDateT = Aws::Utils::DateTime>
+  Reservation& WithEndDate(EndDateT&& value) {
+    SetEndDate(std::forward<EndDateT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
+   */
+  inline int GetCapacity() const { return m_capacity; }
+  inline bool CapacityHasBeenSet() const { return m_capacityHasBeenSet; }
+  inline void SetCapacity(int value) {
+    m_capacityHasBeenSet = true;
+    m_capacity = value;
+  }
+  inline Reservation& WithCapacity(int value) {
+    SetCapacity(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The type of offering for the reservation. The offering class determines the
+   * payment schedule for the reservation.</p>
+   */
+  inline const ReservationOffering& GetOffering() const { return m_offering; }
+  inline bool OfferingHasBeenSet() const { return m_offeringHasBeenSet; }
+  template <typename OfferingT = ReservationOffering>
+  void SetOffering(OfferingT&& value) {
+    m_offeringHasBeenSet = true;
+    m_offering = std::forward<OfferingT>(value);
+  }
+  template <typename OfferingT = ReservationOffering>
+  Reservation& WithOffering(OfferingT&& value) {
+    SetOffering(std::forward<OfferingT>(value));
     return *this;
   }
   ///@}
@@ -167,25 +167,25 @@ class Reservation {
   }
   ///@}
  private:
-  int m_capacity{0};
-
-  Aws::Utils::DateTime m_endDate{};
-
-  ReservationOffering m_offering;
+  Aws::String m_reservationId;
 
   Aws::String m_reservationArn;
 
-  Aws::String m_reservationId;
-
   Aws::Utils::DateTime m_startDate{};
 
+  Aws::Utils::DateTime m_endDate{};
+
+  int m_capacity{0};
+
+  ReservationOffering m_offering;
+
   Aws::String m_status;
-  bool m_capacityHasBeenSet = false;
-  bool m_endDateHasBeenSet = false;
-  bool m_offeringHasBeenSet = false;
-  bool m_reservationArnHasBeenSet = false;
   bool m_reservationIdHasBeenSet = false;
+  bool m_reservationArnHasBeenSet = false;
   bool m_startDateHasBeenSet = false;
+  bool m_endDateHasBeenSet = false;
+  bool m_capacityHasBeenSet = false;
+  bool m_offeringHasBeenSet = false;
   bool m_statusHasBeenSet = false;
 };
 

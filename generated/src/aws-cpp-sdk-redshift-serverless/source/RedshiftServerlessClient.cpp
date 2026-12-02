@@ -25,6 +25,7 @@
 #include <aws/redshift-serverless/model/CreateEndpointAccessRequest.h>
 #include <aws/redshift-serverless/model/CreateNamespaceRequest.h>
 #include <aws/redshift-serverless/model/CreateReservationRequest.h>
+#include <aws/redshift-serverless/model/CreateRoleAssociationRequest.h>
 #include <aws/redshift-serverless/model/CreateScheduledActionRequest.h>
 #include <aws/redshift-serverless/model/CreateSnapshotCopyConfigurationRequest.h>
 #include <aws/redshift-serverless/model/CreateSnapshotRequest.h>
@@ -34,6 +35,7 @@
 #include <aws/redshift-serverless/model/DeleteEndpointAccessRequest.h>
 #include <aws/redshift-serverless/model/DeleteNamespaceRequest.h>
 #include <aws/redshift-serverless/model/DeleteResourcePolicyRequest.h>
+#include <aws/redshift-serverless/model/DeleteRoleAssociationRequest.h>
 #include <aws/redshift-serverless/model/DeleteScheduledActionRequest.h>
 #include <aws/redshift-serverless/model/DeleteSnapshotCopyConfigurationRequest.h>
 #include <aws/redshift-serverless/model/DeleteSnapshotRequest.h>
@@ -42,6 +44,7 @@
 #include <aws/redshift-serverless/model/GetCredentialsRequest.h>
 #include <aws/redshift-serverless/model/GetCustomDomainAssociationRequest.h>
 #include <aws/redshift-serverless/model/GetEndpointAccessRequest.h>
+#include <aws/redshift-serverless/model/GetExpressConfigurationRequest.h>
 #include <aws/redshift-serverless/model/GetIdentityCenterAuthTokenRequest.h>
 #include <aws/redshift-serverless/model/GetNamespaceRequest.h>
 #include <aws/redshift-serverless/model/GetRecoveryPointRequest.h>
@@ -61,6 +64,7 @@
 #include <aws/redshift-serverless/model/ListRecoveryPointsRequest.h>
 #include <aws/redshift-serverless/model/ListReservationOfferingsRequest.h>
 #include <aws/redshift-serverless/model/ListReservationsRequest.h>
+#include <aws/redshift-serverless/model/ListRoleAssociationsRequest.h>
 #include <aws/redshift-serverless/model/ListScheduledActionsRequest.h>
 #include <aws/redshift-serverless/model/ListSnapshotCopyConfigurationsRequest.h>
 #include <aws/redshift-serverless/model/ListSnapshotsRequest.h>
@@ -78,6 +82,7 @@
 #include <aws/redshift-serverless/model/UntagResourceRequest.h>
 #include <aws/redshift-serverless/model/UpdateCustomDomainAssociationRequest.h>
 #include <aws/redshift-serverless/model/UpdateEndpointAccessRequest.h>
+#include <aws/redshift-serverless/model/UpdateExpressConfigurationRequest.h>
 #include <aws/redshift-serverless/model/UpdateLakehouseConfigurationRequest.h>
 #include <aws/redshift-serverless/model/UpdateNamespaceRequest.h>
 #include <aws/redshift-serverless/model/UpdateScheduledActionRequest.h>
@@ -233,6 +238,12 @@ CreateReservationOutcome RedshiftServerlessClient::CreateReservation(const Creat
                             : CreateReservationOutcome(std::move(result.GetError()));
 }
 
+CreateRoleAssociationOutcome RedshiftServerlessClient::CreateRoleAssociation(const CreateRoleAssociationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateRoleAssociationOutcome(result.GetResultWithOwnership())
+                            : CreateRoleAssociationOutcome(std::move(result.GetError()));
+}
+
 CreateScheduledActionOutcome RedshiftServerlessClient::CreateScheduledAction(const CreateScheduledActionRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateScheduledActionOutcome(result.GetResultWithOwnership())
@@ -288,6 +299,12 @@ DeleteResourcePolicyOutcome RedshiftServerlessClient::DeleteResourcePolicy(const
                             : DeleteResourcePolicyOutcome(std::move(result.GetError()));
 }
 
+DeleteRoleAssociationOutcome RedshiftServerlessClient::DeleteRoleAssociation(const DeleteRoleAssociationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteRoleAssociationOutcome(result.GetResultWithOwnership())
+                            : DeleteRoleAssociationOutcome(std::move(result.GetError()));
+}
+
 DeleteScheduledActionOutcome RedshiftServerlessClient::DeleteScheduledAction(const DeleteScheduledActionRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteScheduledActionOutcome(result.GetResultWithOwnership())
@@ -334,6 +351,12 @@ GetEndpointAccessOutcome RedshiftServerlessClient::GetEndpointAccess(const GetEn
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetEndpointAccessOutcome(result.GetResultWithOwnership())
                             : GetEndpointAccessOutcome(std::move(result.GetError()));
+}
+
+GetExpressConfigurationOutcome RedshiftServerlessClient::GetExpressConfiguration(const GetExpressConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetExpressConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetExpressConfigurationOutcome(std::move(result.GetError()));
 }
 
 GetIdentityCenterAuthTokenOutcome RedshiftServerlessClient::GetIdentityCenterAuthToken(
@@ -445,6 +468,12 @@ ListReservationsOutcome RedshiftServerlessClient::ListReservations(const ListRes
                             : ListReservationsOutcome(std::move(result.GetError()));
 }
 
+ListRoleAssociationsOutcome RedshiftServerlessClient::ListRoleAssociations(const ListRoleAssociationsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListRoleAssociationsOutcome(result.GetResultWithOwnership())
+                            : ListRoleAssociationsOutcome(std::move(result.GetError()));
+}
+
 ListScheduledActionsOutcome RedshiftServerlessClient::ListScheduledActions(const ListScheduledActionsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListScheduledActionsOutcome(result.GetResultWithOwnership())
@@ -543,6 +572,13 @@ UpdateEndpointAccessOutcome RedshiftServerlessClient::UpdateEndpointAccess(const
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateEndpointAccessOutcome(result.GetResultWithOwnership())
                             : UpdateEndpointAccessOutcome(std::move(result.GetError()));
+}
+
+UpdateExpressConfigurationOutcome RedshiftServerlessClient::UpdateExpressConfiguration(
+    const UpdateExpressConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateExpressConfigurationOutcome(result.GetResultWithOwnership())
+                            : UpdateExpressConfigurationOutcome(std::move(result.GetError()));
 }
 
 UpdateLakehouseConfigurationOutcome RedshiftServerlessClient::UpdateLakehouseConfiguration(

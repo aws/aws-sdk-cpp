@@ -21,6 +21,7 @@
 #include <aws/lakeformation/LakeFormationEndpointProvider.h>
 #include <aws/lakeformation/LakeFormationErrorMarshaller.h>
 #include <aws/lakeformation/model/AddLFTagsToResourceRequest.h>
+#include <aws/lakeformation/model/AnalyzeAccessRequest.h>
 #include <aws/lakeformation/model/AssumeDecoratedRoleWithSAMLRequest.h>
 #include <aws/lakeformation/model/AttachRLSPolicyRequest.h>
 #include <aws/lakeformation/model/BatchGrantPermissionsRequest.h>
@@ -50,6 +51,7 @@
 #include <aws/lakeformation/model/GetDataLakePrincipalRequest.h>
 #include <aws/lakeformation/model/GetDataLakeSettingsRequest.h>
 #include <aws/lakeformation/model/GetEffectivePermissionsForPathRequest.h>
+#include <aws/lakeformation/model/GetGlueFunctionSessionContextRequest.h>
 #include <aws/lakeformation/model/GetLFTagExpressionRequest.h>
 #include <aws/lakeformation/model/GetLFTagRequest.h>
 #include <aws/lakeformation/model/GetQueryStateRequest.h>
@@ -58,6 +60,7 @@
 #include <aws/lakeformation/model/GetResourceLFTagsRequest.h>
 #include <aws/lakeformation/model/GetTableObjectsRequest.h>
 #include <aws/lakeformation/model/GetTemporaryDataLocationCredentialsRequest.h>
+#include <aws/lakeformation/model/GetTemporaryGlueFunctionCredentialsRequest.h>
 #include <aws/lakeformation/model/GetTemporaryGluePartitionCredentialsRequest.h>
 #include <aws/lakeformation/model/GetTemporaryGlueTableCredentialsRequest.h>
 #include <aws/lakeformation/model/GetWorkUnitResultsRequest.h>
@@ -214,6 +217,16 @@ AddLFTagsToResourceOutcome LakeFormationClient::AddLFTagsToResource(const AddLFT
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AddLFTagsToResourceOutcome(result.GetResultWithOwnership())
                             : AddLFTagsToResourceOutcome(std::move(result.GetError()));
+}
+
+AnalyzeAccessOutcome LakeFormationClient::AnalyzeAccess(const AnalyzeAccessRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/AnalyzeAccess");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AnalyzeAccessOutcome(result.GetResultWithOwnership()) : AnalyzeAccessOutcome(std::move(result.GetError()));
 }
 
 AssumeDecoratedRoleWithSAMLOutcome LakeFormationClient::AssumeDecoratedRoleWithSAML(
@@ -538,6 +551,18 @@ GetEffectivePermissionsForPathOutcome LakeFormationClient::GetEffectivePermissio
                             : GetEffectivePermissionsForPathOutcome(std::move(result.GetError()));
 }
 
+GetGlueFunctionSessionContextOutcome LakeFormationClient::GetGlueFunctionSessionContext(
+    const GetGlueFunctionSessionContextRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/GetGlueFunctionSessionContext");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetGlueFunctionSessionContextOutcome(result.GetResultWithOwnership())
+                            : GetGlueFunctionSessionContextOutcome(std::move(result.GetError()));
+}
+
 GetLFTagOutcome LakeFormationClient::GetLFTag(const GetLFTagRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -622,6 +647,18 @@ GetTemporaryDataLocationCredentialsOutcome LakeFormationClient::GetTemporaryData
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetTemporaryDataLocationCredentialsOutcome(result.GetResultWithOwnership())
                             : GetTemporaryDataLocationCredentialsOutcome(std::move(result.GetError()));
+}
+
+GetTemporaryGlueFunctionCredentialsOutcome LakeFormationClient::GetTemporaryGlueFunctionCredentials(
+    const GetTemporaryGlueFunctionCredentialsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/GetTemporaryGlueFunctionCredentials");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetTemporaryGlueFunctionCredentialsOutcome(result.GetResultWithOwnership())
+                            : GetTemporaryGlueFunctionCredentialsOutcome(std::move(result.GetError()));
 }
 
 GetTemporaryGluePartitionCredentialsOutcome LakeFormationClient::GetTemporaryGluePartitionCredentials(

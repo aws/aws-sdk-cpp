@@ -49,6 +49,25 @@ class CreateReservationRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The ID of the offering associated with the reservation. The offering
+   * determines the payment schedule for the reservation.</p>
+   */
+  inline const Aws::String& GetOfferingId() const { return m_offeringId; }
+  inline bool OfferingIdHasBeenSet() const { return m_offeringIdHasBeenSet; }
+  template <typename OfferingIdT = Aws::String>
+  void SetOfferingId(OfferingIdT&& value) {
+    m_offeringIdHasBeenSet = true;
+    m_offeringId = std::forward<OfferingIdT>(value);
+  }
+  template <typename OfferingIdT = Aws::String>
+  CreateReservationRequest& WithOfferingId(OfferingIdT&& value) {
+    SetOfferingId(std::forward<OfferingIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A unique, case-sensitive identifier that you provide to ensure the
    * idempotency of the request. If not provided, the Amazon Web Services SDK
    * populates this field. This token must be a valid UUIDv4 value. For more
@@ -69,34 +88,15 @@ class CreateReservationRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The ID of the offering associated with the reservation. The offering
-   * determines the payment schedule for the reservation.</p>
-   */
-  inline const Aws::String& GetOfferingId() const { return m_offeringId; }
-  inline bool OfferingIdHasBeenSet() const { return m_offeringIdHasBeenSet; }
-  template <typename OfferingIdT = Aws::String>
-  void SetOfferingId(OfferingIdT&& value) {
-    m_offeringIdHasBeenSet = true;
-    m_offeringId = std::forward<OfferingIdT>(value);
-  }
-  template <typename OfferingIdT = Aws::String>
-  CreateReservationRequest& WithOfferingId(OfferingIdT&& value) {
-    SetOfferingId(std::forward<OfferingIdT>(value));
-    return *this;
-  }
-  ///@}
  private:
   int m_capacity{0};
 
-  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
-
   Aws::String m_offeringId;
+
+  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
   bool m_capacityHasBeenSet = false;
-  bool m_clientTokenHasBeenSet = true;
   bool m_offeringIdHasBeenSet = false;
+  bool m_clientTokenHasBeenSet = true;
 };
 
 }  // namespace Model

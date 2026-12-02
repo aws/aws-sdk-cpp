@@ -78,6 +78,10 @@ AdditionalServiceDetails& AdditionalServiceDetails::operator=(JsonView jsonValue
     m_remoteagentsigv4 = jsonValue.GetObject("remoteagentsigv4");
     m_remoteagentsigv4HasBeenSet = true;
   }
+  if (jsonValue.ValueExists("agentspace")) {
+    m_agentspace = jsonValue.GetObject("agentspace");
+    m_agentspaceHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -142,6 +146,10 @@ JsonValue AdditionalServiceDetails::Jsonize() const {
 
   if (m_remoteagentsigv4HasBeenSet) {
     payload.WithObject("remoteagentsigv4", m_remoteagentsigv4.Jsonize());
+  }
+
+  if (m_agentspaceHasBeenSet) {
+    payload.WithObject("agentspace", m_agentspace.Jsonize());
   }
 
   return payload;

@@ -300,6 +300,26 @@ class BackupVaultListMember {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup
+   * vault is associated with. This value is returned only for local backup
+   * vaults.</p>
+   */
+  inline const Aws::String& GetApplianceArn() const { return m_applianceArn; }
+  inline bool ApplianceArnHasBeenSet() const { return m_applianceArnHasBeenSet; }
+  template <typename ApplianceArnT = Aws::String>
+  void SetApplianceArn(ApplianceArnT&& value) {
+    m_applianceArnHasBeenSet = true;
+    m_applianceArn = std::forward<ApplianceArnT>(value);
+  }
+  template <typename ApplianceArnT = Aws::String>
+  BackupVaultListMember& WithApplianceArn(ApplianceArnT&& value) {
+    SetApplianceArn(std::forward<ApplianceArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_backupVaultName;
 
@@ -326,6 +346,8 @@ class BackupVaultListMember {
   Aws::Utils::DateTime m_lockDate{};
 
   EncryptionKeyType m_encryptionKeyType{EncryptionKeyType::NOT_SET};
+
+  Aws::String m_applianceArn;
   bool m_backupVaultNameHasBeenSet = false;
   bool m_backupVaultArnHasBeenSet = false;
   bool m_vaultTypeHasBeenSet = false;
@@ -339,6 +361,7 @@ class BackupVaultListMember {
   bool m_maxRetentionDaysHasBeenSet = false;
   bool m_lockDateHasBeenSet = false;
   bool m_encryptionKeyTypeHasBeenSet = false;
+  bool m_applianceArnHasBeenSet = false;
 };
 
 }  // namespace Model

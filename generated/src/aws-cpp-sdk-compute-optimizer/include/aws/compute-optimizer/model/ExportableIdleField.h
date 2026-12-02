@@ -50,7 +50,8 @@ enum class ExportableIdleField {
   UtilizationMetricsDatabaseConnectionsSum,
   Finding,
   FindingDescription,
-  Tags
+  Tags,
+  UtilizationMetricsVolumeConsumedBytesMaximum
 };
 
 namespace ExportableIdleFieldMapper {

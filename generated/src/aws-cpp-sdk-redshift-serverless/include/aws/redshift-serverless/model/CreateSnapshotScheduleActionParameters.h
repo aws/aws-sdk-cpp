@@ -59,22 +59,6 @@ class CreateSnapshotScheduleActionParameters {
 
   ///@{
   /**
-   * <p>The retention period of the snapshot created by the scheduled action.</p>
-   */
-  inline int GetRetentionPeriod() const { return m_retentionPeriod; }
-  inline bool RetentionPeriodHasBeenSet() const { return m_retentionPeriodHasBeenSet; }
-  inline void SetRetentionPeriod(int value) {
-    m_retentionPeriodHasBeenSet = true;
-    m_retentionPeriod = value;
-  }
-  inline CreateSnapshotScheduleActionParameters& WithRetentionPeriod(int value) {
-    SetRetentionPeriod(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>A string prefix that is attached to the name of the snapshot created by the
    * scheduled action. The final name of the snapshot is the string prefix appended
    * by the date and time of when the snapshot was created.</p>
@@ -89,6 +73,22 @@ class CreateSnapshotScheduleActionParameters {
   template <typename SnapshotNamePrefixT = Aws::String>
   CreateSnapshotScheduleActionParameters& WithSnapshotNamePrefix(SnapshotNamePrefixT&& value) {
     SetSnapshotNamePrefix(std::forward<SnapshotNamePrefixT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The retention period of the snapshot created by the scheduled action.</p>
+   */
+  inline int GetRetentionPeriod() const { return m_retentionPeriod; }
+  inline bool RetentionPeriodHasBeenSet() const { return m_retentionPeriodHasBeenSet; }
+  inline void SetRetentionPeriod(int value) {
+    m_retentionPeriodHasBeenSet = true;
+    m_retentionPeriod = value;
+  }
+  inline CreateSnapshotScheduleActionParameters& WithRetentionPeriod(int value) {
+    SetRetentionPeriod(value);
     return *this;
   }
   ///@}
@@ -121,14 +121,14 @@ class CreateSnapshotScheduleActionParameters {
  private:
   Aws::String m_namespaceName;
 
-  int m_retentionPeriod{0};
-
   Aws::String m_snapshotNamePrefix;
+
+  int m_retentionPeriod{0};
 
   Aws::Vector<Tag> m_tags;
   bool m_namespaceNameHasBeenSet = false;
-  bool m_retentionPeriodHasBeenSet = false;
   bool m_snapshotNamePrefixHasBeenSet = false;
+  bool m_retentionPeriodHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
 };
 

@@ -14,6 +14,7 @@
 #include <aws/backup/model/CreateBackupVaultRequest.h>
 #include <aws/backup/model/CreateFrameworkRequest.h>
 #include <aws/backup/model/CreateLegalHoldRequest.h>
+#include <aws/backup/model/CreateLocalBackupVaultRequest.h>
 #include <aws/backup/model/CreateLogicallyAirGappedBackupVaultRequest.h>
 #include <aws/backup/model/CreateReportPlanRequest.h>
 #include <aws/backup/model/CreateRestoreAccessBackupVaultRequest.h>
@@ -372,6 +373,24 @@ CreateLegalHoldOutcome BackupClient::CreateLegalHold(const CreateLegalHoldReques
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateLegalHoldOutcome(result.GetResultWithOwnership())
                             : CreateLegalHoldOutcome(std::move(result.GetError()));
+}
+
+CreateLocalBackupVaultOutcome BackupClient::CreateLocalBackupVault(const CreateLocalBackupVaultRequest& request) const {
+  if (!request.BackupVaultNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateLocalBackupVault", "Required field: BackupVaultName, is not set");
+    return CreateLocalBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [BackupVaultName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/local-backup-vaults/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetBackupVaultName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? CreateLocalBackupVaultOutcome(result.GetResultWithOwnership())
+                            : CreateLocalBackupVaultOutcome(std::move(result.GetError()));
 }
 
 CreateLogicallyAirGappedBackupVaultOutcome BackupClient::CreateLogicallyAirGappedBackupVault(

@@ -63,5 +63,13 @@ Aws::String CreateProfileRequest::SerializePayload() const {
     payload.WithBool("acceptRoleSessionName", m_acceptRoleSessionName);
   }
 
+  if (m_aliasNameHasBeenSet) {
+    payload.WithString("aliasName", m_aliasName);
+  }
+
+  if (m_tipConfigurationHasBeenSet) {
+    payload.WithObject("tipConfiguration", m_tipConfiguration.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

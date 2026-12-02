@@ -47,6 +47,7 @@
 #include <aws/s3/model/BucketAbacStatus.h>
 #include <aws/s3/model/BucketAccelerateStatus.h>
 #include <aws/s3/model/BucketCannedACL.h>
+#include <aws/s3/model/BucketDefaultStorageClass.h>
 #include <aws/s3/model/BucketInfo.h>
 #include <aws/s3/model/BucketLifecycleConfiguration.h>
 #include <aws/s3/model/BucketLocationConstraint.h>
@@ -86,6 +87,7 @@
 #include <aws/s3/model/CreateSessionResult.h>
 #include <aws/s3/model/DataRedundancy.h>
 #include <aws/s3/model/DefaultRetention.h>
+#include <aws/s3/model/DefaultStorageClassConfiguration.h>
 #include <aws/s3/model/Delete.h>
 #include <aws/s3/model/DeleteBucketAnalyticsConfigurationRequest.h>
 #include <aws/s3/model/DeleteBucketCorsRequest.h>
@@ -145,6 +147,8 @@
 #include <aws/s3/model/GetBucketAnalyticsConfigurationResult.h>
 #include <aws/s3/model/GetBucketCorsRequest.h>
 #include <aws/s3/model/GetBucketCorsResult.h>
+#include <aws/s3/model/GetBucketDefaultStorageClassRequest.h>
+#include <aws/s3/model/GetBucketDefaultStorageClassResult.h>
 #include <aws/s3/model/GetBucketEncryptionRequest.h>
 #include <aws/s3/model/GetBucketEncryptionResult.h>
 #include <aws/s3/model/GetBucketIntelligentTieringConfigurationRequest.h>
@@ -202,6 +206,8 @@
 #include <aws/s3/model/GetObjectTaggingResult.h>
 #include <aws/s3/model/GetObjectTorrentRequest.h>
 #include <aws/s3/model/GetObjectTorrentResult.h>
+#include <aws/s3/model/GetPartRequest.h>
+#include <aws/s3/model/GetPartResult.h>
 #include <aws/s3/model/GetPublicAccessBlockRequest.h>
 #include <aws/s3/model/GetPublicAccessBlockResult.h>
 #include <aws/s3/model/GlacierJobParameters.h>
@@ -293,6 +299,7 @@
 #include <aws/s3/model/MetricsFilter.h>
 #include <aws/s3/model/MetricsStatus.h>
 #include <aws/s3/model/MultipartUpload.h>
+#include <aws/s3/model/MultipartUploadStatus.h>
 #include <aws/s3/model/NoncurrentVersionExpiration.h>
 #include <aws/s3/model/NoncurrentVersionTransition.h>
 #include <aws/s3/model/NotificationConfiguration.h>
@@ -340,6 +347,7 @@
 #include <aws/s3/model/PutBucketAclRequest.h>
 #include <aws/s3/model/PutBucketAnalyticsConfigurationRequest.h>
 #include <aws/s3/model/PutBucketCorsRequest.h>
+#include <aws/s3/model/PutBucketDefaultStorageClassRequest.h>
 #include <aws/s3/model/PutBucketEncryptionRequest.h>
 #include <aws/s3/model/PutBucketIntelligentTieringConfigurationRequest.h>
 #include <aws/s3/model/PutBucketInventoryConfigurationRequest.h>
@@ -385,6 +393,8 @@
 #include <aws/s3/model/ReplicationRule.h>
 #include <aws/s3/model/ReplicationRuleAndOperator.h>
 #include <aws/s3/model/ReplicationRuleFilter.h>
+#include <aws/s3/model/ReplicationRuleNotOperator.h>
+#include <aws/s3/model/ReplicationRuleOrOperator.h>
 #include <aws/s3/model/ReplicationRuleStatus.h>
 #include <aws/s3/model/ReplicationStatus.h>
 #include <aws/s3/model/ReplicationTime.h>
@@ -453,6 +463,8 @@
 #include <aws/s3/model/UploadPartCopyResult.h>
 #include <aws/s3/model/UploadPartRequest.h>
 #include <aws/s3/model/UploadPartResult.h>
+#include <aws/s3/model/UseSourceMultiRegionKey.h>
+#include <aws/s3/model/UseSourceMultiRegionKeyStatus.h>
 #include <aws/s3/model/VersioningConfiguration.h>
 #include <aws/s3/model/WebsiteConfiguration.h>
 #include <aws/s3/model/WriteGetObjectResponseRequest.h>

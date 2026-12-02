@@ -7,7 +7,10 @@
 #include <aws/bedrock-agent/BedrockAgent_EXPORTS.h>
 #include <aws/bedrock-agent/model/KnowledgeBaseConfiguration.h>
 #include <aws/bedrock-agent/model/KnowledgeBaseStatus.h>
+#include <aws/bedrock-agent/model/MetadataConfiguration.h>
 #include <aws/bedrock-agent/model/StorageConfiguration.h>
+#include <aws/bedrock-agent/model/TrustedIdentitySource.h>
+#include <aws/bedrock-agent/model/UserContextModeForRetrieval.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -244,6 +247,77 @@ class KnowledgeBase {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The custom metadata field configurations of the knowledge base. Each
+   * configuration specifies whether its field is searchable (<code>ENABLED</code> or
+   * <code>DISABLED</code>).</p> <p>If the update fails, the knowledge base status
+   * becomes <code>UPDATE_UNSUCCESSFUL</code>, the field configurations revert to
+   * their previous values, and <code>failureReasons</code> describes the cause. You
+   * can retry the update from <code>UPDATE_UNSUCCESSFUL</code>.</p>
+   */
+  inline const Aws::Vector<MetadataConfiguration>& GetMetadataConfigurations() const { return m_metadataConfigurations; }
+  inline bool MetadataConfigurationsHasBeenSet() const { return m_metadataConfigurationsHasBeenSet; }
+  template <typename MetadataConfigurationsT = Aws::Vector<MetadataConfiguration>>
+  void SetMetadataConfigurations(MetadataConfigurationsT&& value) {
+    m_metadataConfigurationsHasBeenSet = true;
+    m_metadataConfigurations = std::forward<MetadataConfigurationsT>(value);
+  }
+  template <typename MetadataConfigurationsT = Aws::Vector<MetadataConfiguration>>
+  KnowledgeBase& WithMetadataConfigurations(MetadataConfigurationsT&& value) {
+    SetMetadataConfigurations(std::forward<MetadataConfigurationsT>(value));
+    return *this;
+  }
+  template <typename MetadataConfigurationsT = MetadataConfiguration>
+  KnowledgeBase& AddMetadataConfigurations(MetadataConfigurationsT&& value) {
+    m_metadataConfigurationsHasBeenSet = true;
+    m_metadataConfigurations.emplace_back(std::forward<MetadataConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The end-user identity that your knowledge base uses to filter retrieval
+   * results by document access controls.</p>
+   */
+  inline UserContextModeForRetrieval GetUserContextModeForRetrieval() const { return m_userContextModeForRetrieval; }
+  inline bool UserContextModeForRetrievalHasBeenSet() const { return m_userContextModeForRetrievalHasBeenSet; }
+  inline void SetUserContextModeForRetrieval(UserContextModeForRetrieval value) {
+    m_userContextModeForRetrievalHasBeenSet = true;
+    m_userContextModeForRetrieval = value;
+  }
+  inline KnowledgeBase& WithUserContextModeForRetrieval(UserContextModeForRetrieval value) {
+    SetUserContextModeForRetrieval(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identity sources that your knowledge base trusts for identity-enhanced
+   * sessions, in addition to identity sources in your account.</p>
+   */
+  inline const Aws::Vector<TrustedIdentitySource>& GetTrustedIdentitySources() const { return m_trustedIdentitySources; }
+  inline bool TrustedIdentitySourcesHasBeenSet() const { return m_trustedIdentitySourcesHasBeenSet; }
+  template <typename TrustedIdentitySourcesT = Aws::Vector<TrustedIdentitySource>>
+  void SetTrustedIdentitySources(TrustedIdentitySourcesT&& value) {
+    m_trustedIdentitySourcesHasBeenSet = true;
+    m_trustedIdentitySources = std::forward<TrustedIdentitySourcesT>(value);
+  }
+  template <typename TrustedIdentitySourcesT = Aws::Vector<TrustedIdentitySource>>
+  KnowledgeBase& WithTrustedIdentitySources(TrustedIdentitySourcesT&& value) {
+    SetTrustedIdentitySources(std::forward<TrustedIdentitySourcesT>(value));
+    return *this;
+  }
+  template <typename TrustedIdentitySourcesT = TrustedIdentitySource>
+  KnowledgeBase& AddTrustedIdentitySources(TrustedIdentitySourcesT&& value) {
+    m_trustedIdentitySourcesHasBeenSet = true;
+    m_trustedIdentitySources.emplace_back(std::forward<TrustedIdentitySourcesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_knowledgeBaseId;
 
@@ -266,6 +340,12 @@ class KnowledgeBase {
   Aws::Utils::DateTime m_updatedAt{};
 
   Aws::Vector<Aws::String> m_failureReasons;
+
+  Aws::Vector<MetadataConfiguration> m_metadataConfigurations;
+
+  UserContextModeForRetrieval m_userContextModeForRetrieval{UserContextModeForRetrieval::NOT_SET};
+
+  Aws::Vector<TrustedIdentitySource> m_trustedIdentitySources;
   bool m_knowledgeBaseIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_knowledgeBaseArnHasBeenSet = false;
@@ -277,6 +357,9 @@ class KnowledgeBase {
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
   bool m_failureReasonsHasBeenSet = false;
+  bool m_metadataConfigurationsHasBeenSet = false;
+  bool m_userContextModeForRetrievalHasBeenSet = false;
+  bool m_trustedIdentitySourcesHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -62,6 +62,70 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   virtual ~CloudWatchOmniClient();
 
   /**
+   * <p>Returns the current measurements of up to 50 SLOs in one space: state,
+   * attainment, error budget consumed, burn rate over one recent window, and the
+   * estimated time the budget runs out.</p> <p>GetOmniSlo and ListOmniSlos report
+   * the measurement taken when the state last changed; this operation reports it as
+   * of now. Each requested SLO appears exactly once, in reports or in errors. An SLO
+   * that does not exist in the space is a NOT_FOUND entry in errors, not a failure
+   * of the call.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/BatchGetOmniSloReport">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetOmniSloReportOutcome BatchGetOmniSloReport(const Model::BatchGetOmniSloReportRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetOmniSloReport that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetOmniSloReportRequestT = Model::BatchGetOmniSloReportRequest>
+  Model::BatchGetOmniSloReportOutcomeCallable BatchGetOmniSloReportCallable(const BatchGetOmniSloReportRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::BatchGetOmniSloReport, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetOmniSloReport that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetOmniSloReportRequestT = Model::BatchGetOmniSloReportRequest>
+  void BatchGetOmniSloReportAsync(const BatchGetOmniSloReportRequestT& request, const BatchGetOmniSloReportResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::BatchGetOmniSloReport, request, handler, context);
+  }
+
+  /**
+   * <p>Completes a run that is reported from the caller's code.</p> <p>Call this
+   * after reporting the run's cases with PutExperimentRunResults. The run's status
+   * becomes COMPLETED, and the service computes its summary and, when it has a rule,
+   * its verdict. Cases that were never reported count as not run. The run record is
+   * written to the run's log stream in the experiment's results log group.</p>
+   * <p>After the run ends, PutExperimentRunResults calls for it fail with a
+   * ConflictException (RUN_TERMINAL).</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CompleteExperimentRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CompleteExperimentRunOutcome CompleteExperimentRun(const Model::CompleteExperimentRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for CompleteExperimentRun that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CompleteExperimentRunRequestT = Model::CompleteExperimentRunRequest>
+  Model::CompleteExperimentRunOutcomeCallable CompleteExperimentRunCallable(const CompleteExperimentRunRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::CompleteExperimentRun, request);
+  }
+
+  /**
+   * An Async wrapper for CompleteExperimentRun that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CompleteExperimentRunRequestT = Model::CompleteExperimentRunRequest>
+  void CompleteExperimentRunAsync(const CompleteExperimentRunRequestT& request, const CompleteExperimentRunResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::CompleteExperimentRun, request, handler, context);
+  }
+
+  /**
    * <p>Creates an AccessGrant that authorizes a principal to perform a set of
    * actions on resources in a space.</p> <p>Optionally narrow the grant with scoped
    * actions that limit it to specific resources and fields. Use ListAccessGrants and
@@ -235,6 +299,38 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Creates an experiment.</p> <p>An experiment defines the target its runs are
+   * tested against and the configuration for its type; each run specifies the
+   * dataset it tests and the evaluators it is scored with. The name, description,
+   * and configuration can be changed later, but the target and type cannot.</p>
+   * <p>Use GetExperiment to retrieve the experiment, ListExperiments to enumerate
+   * experiments, UpdateExperiment to modify it, and DeleteExperiment to remove
+   * it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateExperiment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateExperimentOutcome CreateExperiment(const Model::CreateExperimentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateExperiment that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateExperimentRequestT = Model::CreateExperimentRequest>
+  Model::CreateExperimentOutcomeCallable CreateExperimentCallable(const CreateExperimentRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::CreateExperiment, request);
+  }
+
+  /**
+   * An Async wrapper for CreateExperiment that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateExperimentRequestT = Model::CreateExperimentRequest>
+  void CreateExperimentAsync(const CreateExperimentRequestT& request, const CreateExperimentResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::CreateExperiment, request, handler, context);
+  }
+
+  /**
    * <p>Creates an integration with a third-party provider. Returns the integration
    * identifier and its initial status; when the provider requires interactive
    * consent, an authorization URL is returned for the user to complete
@@ -261,6 +357,34 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   void CreateIntegrationAsync(const CreateIntegrationRequestT& request, const CreateIntegrationResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::CreateIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a lookup table from CSV content.</p> <p>A lookup table is a named set
+   * of rows that telemetry queries can join against. Every column is stored as a
+   * string. Lookup table names must be unique within the account and
+   * Region.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateLookup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateLookupOutcome CreateLookup(const Model::CreateLookupRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateLookup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename CreateLookupRequestT = Model::CreateLookupRequest>
+  Model::CreateLookupOutcomeCallable CreateLookupCallable(const CreateLookupRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::CreateLookup, request);
+  }
+
+  /**
+   * An Async wrapper for CreateLookup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename CreateLookupRequestT = Model::CreateLookupRequest>
+  void CreateLookupAsync(const CreateLookupRequestT& request, const CreateLookupResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::CreateLookup, request, handler, context);
   }
 
   /**
@@ -292,6 +416,33 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Creates a service level objective (SLO) within a space.</p> <p>The SLO
+   * measures a service against a reliability target over a time
+   * window.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateOmniSlo">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateOmniSloOutcome CreateOmniSlo(const Model::CreateOmniSloRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateOmniSlo that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename CreateOmniSloRequestT = Model::CreateOmniSloRequest>
+  Model::CreateOmniSloOutcomeCallable CreateOmniSloCallable(const CreateOmniSloRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::CreateOmniSlo, request);
+  }
+
+  /**
+   * An Async wrapper for CreateOmniSlo that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename CreateOmniSloRequestT = Model::CreateOmniSloRequest>
+  void CreateOmniSloAsync(const CreateOmniSloRequestT& request, const CreateOmniSloResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::CreateOmniSlo, request, handler, context);
+  }
+
+  /**
    * <p>Generates a one-time code for deep-link authentication.</p> <p>Direct the
    * user's browser to the returned deepLinkUrl before it expires. The code is
    * exchanged for an authenticated, domain-scoped session and can be used only
@@ -320,6 +471,47 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
                                       const CreateOneTimeDeepLinkCodeResponseReceivedHandler& handler,
                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::CreateOneTimeDeepLinkCode, request, handler, context);
+  }
+
+  /**
+   * <p>Creates the IAM roles that an organization member account needs before a
+   * space can be set up in it: the provisioning role, the space data access role,
+   * and the dataset integration role. It also creates an AgentCore evaluation role
+   * when <code>agentCoreEvaluationRoleConfiguration</code> is set. The provisioning
+   * role is reused when it already exists in the target account. The other roles are
+   * created once per <code>clientToken</code>: retrying with the same token and
+   * input returns the same roles.</p> <p>The caller must be the organization's
+   * management account or a delegated administrator with an access grant on the
+   * organization domain. The target account must be an active member of the same
+   * organization as the domain, and must not be the management account.</p> <p>Fails
+   * with ServiceQuotaExceededException when the target member account already has
+   * the maximum number of roles of a type the call creates, or has reached an IAM
+   * quota.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateProvisioningRolesForOrganization">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateProvisioningRolesForOrganizationOutcome CreateProvisioningRolesForOrganization(
+      const Model::CreateProvisioningRolesForOrganizationRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateProvisioningRolesForOrganization that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateProvisioningRolesForOrganizationRequestT = Model::CreateProvisioningRolesForOrganizationRequest>
+  Model::CreateProvisioningRolesForOrganizationOutcomeCallable CreateProvisioningRolesForOrganizationCallable(
+      const CreateProvisioningRolesForOrganizationRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::CreateProvisioningRolesForOrganization, request);
+  }
+
+  /**
+   * An Async wrapper for CreateProvisioningRolesForOrganization that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateProvisioningRolesForOrganizationRequestT = Model::CreateProvisioningRolesForOrganizationRequest>
+  void CreateProvisioningRolesForOrganizationAsync(const CreateProvisioningRolesForOrganizationRequestT& request,
+                                                   const CreateProvisioningRolesForOrganizationResponseReceivedHandler& handler,
+                                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::CreateProvisioningRolesForOrganization, request, handler, context);
   }
 
   /**
@@ -547,6 +739,75 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Deletes an experiment and its runs.</p> <p>The runs' stored results and cases
+   * are also deleted; records in the caller's log group are kept. Fails with a
+   * ConflictException while a run is RUNNING or STOPPING; stop the runs first.
+   * Deleting an experiment that does not exist or was already deleted succeeds.</p>
+   * <p>A large experiment can take more than one call: while the delete is still in
+   * progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and
+   * repeating the call continues it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperiment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteExperimentOutcome DeleteExperiment(const Model::DeleteExperimentRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteExperiment that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteExperimentRequestT = Model::DeleteExperimentRequest>
+  Model::DeleteExperimentOutcomeCallable DeleteExperimentCallable(const DeleteExperimentRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::DeleteExperiment, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteExperiment that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteExperimentRequestT = Model::DeleteExperimentRequest>
+  void DeleteExperimentAsync(const DeleteExperimentRequestT& request, const DeleteExperimentResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::DeleteExperiment, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a run that has ended.</p> <p>Also deletes the run's stored results
+   * and cases, and the live control run of a target run. Records in the experiment's
+   * results log group, in the log stream {experimentId}/{runId}, are kept, so a
+   * deleted run's ID cannot be reused: PutExperimentRunResults fails with a
+   * ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was
+   * already deleted succeeds, but the experiment must exist.</p> <p>Fails with a
+   * ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or
+   * complete it first. Also fails with RUN_REFERENCED for a live control run while
+   * its target run exists, and for the control of a RUNNING or STOPPING run. A run
+   * with many cases can need more than one call: DELETE_IN_PROGRESS means the delete
+   * is still in progress, and repeating the call continues it.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperimentRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteExperimentRunOutcome DeleteExperimentRun(const Model::DeleteExperimentRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteExperimentRun that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteExperimentRunRequestT = Model::DeleteExperimentRunRequest>
+  Model::DeleteExperimentRunOutcomeCallable DeleteExperimentRunCallable(const DeleteExperimentRunRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::DeleteExperimentRun, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteExperimentRun that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteExperimentRunRequestT = Model::DeleteExperimentRunRequest>
+  void DeleteExperimentRunAsync(const DeleteExperimentRunRequestT& request, const DeleteExperimentRunResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::DeleteExperimentRun, request, handler, context);
+  }
+
+  /**
    * <p>Deletes an integration. Returns the resulting status.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteIntegration">AWS
@@ -574,6 +835,32 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Deletes the specified lookup table.</p> <p>Queries that join against the
+   * lookup table fail after it is deleted.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteLookup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteLookupOutcome DeleteLookup(const Model::DeleteLookupRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteLookup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename DeleteLookupRequestT = Model::DeleteLookupRequest>
+  Model::DeleteLookupOutcomeCallable DeleteLookupCallable(const DeleteLookupRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::DeleteLookup, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteLookup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename DeleteLookupRequestT = Model::DeleteLookupRequest>
+  void DeleteLookupAsync(const DeleteLookupRequestT& request, const DeleteLookupResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::DeleteLookup, request, handler, context);
+  }
+
+  /**
    * <p>Removes a dashboard from a space.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteOmniDashboard">AWS
    * API Reference</a></p>
@@ -597,6 +884,38 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   void DeleteOmniDashboardAsync(const DeleteOmniDashboardRequestT& request, const DeleteOmniDashboardResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::DeleteOmniDashboard, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an SLO by its identifier and stops its evaluation.</p> <p>Idempotent:
+   * deleting an SLO that has already been removed succeeds without error.</p> <p>An
+   * SLO that alerts reference is refused with a ConflictException (conflictType
+   * RESOURCE_IN_USE) unless force is true. The error does not name the alerts;
+   * ListAlerts with filterCriteria.sloIds lists them. With force, the alerts are not
+   * changed: the SLO's metrics stop being published, so they report their noData
+   * state (NODATA by default) until they are deleted or pointed at another
+   * SLO.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteOmniSlo">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteOmniSloOutcome DeleteOmniSlo(const Model::DeleteOmniSloRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteOmniSlo that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename DeleteOmniSloRequestT = Model::DeleteOmniSloRequest>
+  Model::DeleteOmniSloOutcomeCallable DeleteOmniSloCallable(const DeleteOmniSloRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::DeleteOmniSlo, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteOmniSlo that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename DeleteOmniSloRequestT = Model::DeleteOmniSloRequest>
+  void DeleteOmniSloAsync(const DeleteOmniSloRequestT& request, const DeleteOmniSloResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::DeleteOmniSlo, request, handler, context);
   }
 
   /**
@@ -845,6 +1164,63 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Retrieves the details of an experiment by ID.</p> <p>The response includes
+   * the experiment's target, type, configuration, run count, latest run, and
+   * baseline run. To read the experiment's tags, call ListTagsForResource with its
+   * ARN. Use ListExperiments to enumerate experiments.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperiment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetExperimentOutcome GetExperiment(const Model::GetExperimentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetExperiment that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetExperimentRequestT = Model::GetExperimentRequest>
+  Model::GetExperimentOutcomeCallable GetExperimentCallable(const GetExperimentRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::GetExperiment, request);
+  }
+
+  /**
+   * An Async wrapper for GetExperiment that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetExperimentRequestT = Model::GetExperimentRequest>
+  void GetExperimentAsync(const GetExperimentRequestT& request, const GetExperimentResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::GetExperiment, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the details of a run.</p> <p>The response includes the run's
+   * status, progress, case summary, evaluator metrics and, when it has a rule, its
+   * verdict and the checks behind it. For a hosted run, it also includes the batch
+   * evaluation's progress.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperimentRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetExperimentRunOutcome GetExperimentRun(const Model::GetExperimentRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetExperimentRun that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetExperimentRunRequestT = Model::GetExperimentRunRequest>
+  Model::GetExperimentRunOutcomeCallable GetExperimentRunCallable(const GetExperimentRunRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::GetExperimentRun, request);
+  }
+
+  /**
+   * An Async wrapper for GetExperimentRun that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetExperimentRunRequestT = Model::GetExperimentRunRequest>
+  void GetExperimentRunAsync(const GetExperimentRunRequestT& request, const GetExperimentRunResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::GetExperimentRun, request, handler, context);
+  }
+
+  /**
    * <p>Returns the details of a single integration, identified by its identifier,
    * Amazon Resource Name, or name.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetIntegration">AWS
@@ -871,9 +1247,11 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
-   * <p>Retrieves the intelligence configuration for the calling account. Account is
-   * identified via FAS (caller identity). Returns the default configuration if none
-   * exists yet.</p><p><h3>See Also:</h3>   <a
+   * <p>Retrieves the intelligence configuration for the calling account in the
+   * current Region. The account is the account of the caller's credentials; the
+   * request does not name it. If the account has no configuration yet, the response
+   * is the default configuration, with intelligenceEnabled set to
+   * false.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetIntelligenceConfiguration">AWS
    * API Reference</a></p>
    */
@@ -902,6 +1280,58 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Returns the metadata of the specified lookup table.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetLookupOutcome GetLookup(const Model::GetLookupRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetLookup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetLookupRequestT = Model::GetLookupRequest>
+  Model::GetLookupOutcomeCallable GetLookupCallable(const GetLookupRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::GetLookup, request);
+  }
+
+  /**
+   * An Async wrapper for GetLookup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetLookupRequestT = Model::GetLookupRequest>
+  void GetLookupAsync(const GetLookupRequestT& request, const GetLookupResponseReceivedHandler& handler,
+                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::GetLookup, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the content of the specified lookup table as CSV.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookupData">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetLookupDataOutcome GetLookupData(const Model::GetLookupDataRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetLookupData that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetLookupDataRequestT = Model::GetLookupDataRequest>
+  Model::GetLookupDataOutcomeCallable GetLookupDataCallable(const GetLookupDataRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::GetLookupData, request);
+  }
+
+  /**
+   * An Async wrapper for GetLookupData that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetLookupDataRequestT = Model::GetLookupDataRequest>
+  void GetLookupDataAsync(const GetLookupDataRequestT& request, const GetLookupDataResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::GetLookupData, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves a dashboard by ID within a space.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetOmniDashboard">AWS
    * API Reference</a></p>
@@ -925,6 +1355,34 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   void GetOmniDashboardAsync(const GetOmniDashboardRequestT& request, const GetOmniDashboardResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::GetOmniDashboard, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a single service level objective (SLO) by its identifier, including
+   * its definition and its current state.</p> <p>The state reports the measurement
+   * taken when the state last changed, not a live figure. Use ListOmniSlos to
+   * enumerate the SLOs in a space.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetOmniSlo">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetOmniSloOutcome GetOmniSlo(const Model::GetOmniSloRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetOmniSlo that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetOmniSloRequestT = Model::GetOmniSloRequest>
+  Model::GetOmniSloOutcomeCallable GetOmniSloCallable(const GetOmniSloRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::GetOmniSlo, request);
+  }
+
+  /**
+   * An Async wrapper for GetOmniSlo that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetOmniSloRequestT = Model::GetOmniSloRequest>
+  void GetOmniSloAsync(const GetOmniSloRequestT& request, const GetOmniSloResponseReceivedHandler& handler,
+                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::GetOmniSlo, request, handler, context);
   }
 
   /**
@@ -984,6 +1442,36 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
                                                const GetSpaceCredentialsForOrganizationResponseReceivedHandler& handler,
                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::GetSpaceCredentialsForOrganization, request, handler, context);
+  }
+
+  /**
+   * <p>Returns temporary credentials for working with data in a space, limited to
+   * the actions you request.</p> <p>The credentials allow only the requested actions
+   * that can be granted in the space and that your access grants allow. Requested
+   * actions that cannot be conferred are ignored rather than rejected.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetSpaceDataAccess">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSpaceDataAccessOutcome GetSpaceDataAccess(const Model::GetSpaceDataAccessRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSpaceDataAccess that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetSpaceDataAccessRequestT = Model::GetSpaceDataAccessRequest>
+  Model::GetSpaceDataAccessOutcomeCallable GetSpaceDataAccessCallable(const GetSpaceDataAccessRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::GetSpaceDataAccess, request);
+  }
+
+  /**
+   * An Async wrapper for GetSpaceDataAccess that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetSpaceDataAccessRequestT = Model::GetSpaceDataAccessRequest>
+  void GetSpaceDataAccessAsync(const GetSpaceDataAccessRequestT& request, const GetSpaceDataAccessResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::GetSpaceDataAccess, request, handler, context);
   }
 
   /**
@@ -1123,6 +1611,34 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>This operation is part of Observations, which is in preview release for
+   * Amazon CloudWatch Omni and is subject to change.</p> <p>Retrieves the anomalies
+   * matching the given filters.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListAnomalies">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAnomaliesOutcome ListAnomalies(const Model::ListAnomaliesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAnomalies that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListAnomaliesRequestT = Model::ListAnomaliesRequest>
+  Model::ListAnomaliesOutcomeCallable ListAnomaliesCallable(const ListAnomaliesRequestT& request = {}) const {
+    return SubmitCallable(&CloudWatchOmniClient::ListAnomalies, request);
+  }
+
+  /**
+   * An Async wrapper for ListAnomalies that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListAnomaliesRequestT = Model::ListAnomaliesRequest>
+  void ListAnomaliesAsync(const ListAnomaliesResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                          const ListAnomaliesRequestT& request = {}) const {
+    return SubmitAsync(&CloudWatchOmniClient::ListAnomalies, request, handler, context);
+  }
+
+  /**
    * <p>Returns organization-level domain access grants, with optional filtering by
    * domain, principal, or permission. A grant is returned only when it matches every
    * filter supplied. With no filters, returns the grants for the caller's
@@ -1183,6 +1699,65 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Lists the runs of an experiment.</p> <p>Returns a summary for each run,
+   * newest first. Use GetExperimentRun to retrieve a single run's full
+   * details.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperimentRuns">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListExperimentRunsOutcome ListExperimentRuns(const Model::ListExperimentRunsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListExperimentRuns that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListExperimentRunsRequestT = Model::ListExperimentRunsRequest>
+  Model::ListExperimentRunsOutcomeCallable ListExperimentRunsCallable(const ListExperimentRunsRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::ListExperimentRuns, request);
+  }
+
+  /**
+   * An Async wrapper for ListExperimentRuns that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListExperimentRunsRequestT = Model::ListExperimentRunsRequest>
+  void ListExperimentRunsAsync(const ListExperimentRunsRequestT& request, const ListExperimentRunsResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::ListExperimentRuns, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the experiments in the caller's account.</p> <p>Returns a summary for
+   * each experiment, newest first. Results can be filtered by experiment type,
+   * target service name, and creation time. An experiment is returned only when it
+   * matches every specified filter. Use GetExperiment to retrieve a single
+   * experiment's full detail. To find experiments by tag, use the Resource Groups
+   * Tagging API.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperiments">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListExperimentsOutcome ListExperiments(const Model::ListExperimentsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListExperiments that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListExperimentsRequestT = Model::ListExperimentsRequest>
+  Model::ListExperimentsOutcomeCallable ListExperimentsCallable(const ListExperimentsRequestT& request = {}) const {
+    return SubmitCallable(&CloudWatchOmniClient::ListExperiments, request);
+  }
+
+  /**
+   * An Async wrapper for ListExperiments that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListExperimentsRequestT = Model::ListExperimentsRequest>
+  void ListExperimentsAsync(const ListExperimentsResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                            const ListExperimentsRequestT& request = {}) const {
+    return SubmitAsync(&CloudWatchOmniClient::ListExperiments, request, handler, context);
+  }
+
+  /**
    * <p>Lists the integrations in the account, optionally filtered by type, status,
    * or name. Results are paginated.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListIntegrations">AWS
@@ -1211,6 +1786,62 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Lists the lookup tables in the caller's account and Region.</p> <p>Returns a
+   * summary for each table. Content is not included.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListLookups">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListLookupsOutcome ListLookups(const Model::ListLookupsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListLookups that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListLookupsRequestT = Model::ListLookupsRequest>
+  Model::ListLookupsOutcomeCallable ListLookupsCallable(const ListLookupsRequestT& request = {}) const {
+    return SubmitCallable(&CloudWatchOmniClient::ListLookups, request);
+  }
+
+  /**
+   * An Async wrapper for ListLookups that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListLookupsRequestT = Model::ListLookupsRequest>
+  void ListLookupsAsync(const ListLookupsResponseReceivedHandler& handler,
+                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                        const ListLookupsRequestT& request = {}) const {
+    return SubmitAsync(&CloudWatchOmniClient::ListLookups, request, handler, context);
+  }
+
+  /**
+   * <p>This operation is part of Observations, which is in preview release for
+   * Amazon CloudWatch Omni and is subject to change.</p> <p>Lists observations
+   * matching the given filters.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListObservations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListObservationsOutcome ListObservations(const Model::ListObservationsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListObservations that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListObservationsRequestT = Model::ListObservationsRequest>
+  Model::ListObservationsOutcomeCallable ListObservationsCallable(const ListObservationsRequestT& request = {}) const {
+    return SubmitCallable(&CloudWatchOmniClient::ListObservations, request);
+  }
+
+  /**
+   * An Async wrapper for ListObservations that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListObservationsRequestT = Model::ListObservationsRequest>
+  void ListObservationsAsync(const ListObservationsResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                             const ListObservationsRequestT& request = {}) const {
+    return SubmitAsync(&CloudWatchOmniClient::ListObservations, request, handler, context);
+  }
+
+  /**
    * <p>Returns the dashboards in a space, optionally filtered by name
    * prefix.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListOmniDashboards">AWS
@@ -1235,6 +1866,33 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   void ListOmniDashboardsAsync(const ListOmniDashboardsRequestT& request, const ListOmniDashboardsResponseReceivedHandler& handler,
                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::ListOmniDashboards, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the SLOs in a space, with their current state, optionally filtered and
+   * sorted, with pagination.</p> <p>Each item reports the measurement taken when its
+   * state last changed.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListOmniSlos">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListOmniSlosOutcome ListOmniSlos(const Model::ListOmniSlosRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListOmniSlos that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListOmniSlosRequestT = Model::ListOmniSlosRequest>
+  Model::ListOmniSlosOutcomeCallable ListOmniSlosCallable(const ListOmniSlosRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::ListOmniSlos, request);
+  }
+
+  /**
+   * An Async wrapper for ListOmniSlos that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListOmniSlosRequestT = Model::ListOmniSlosRequest>
+  void ListOmniSlosAsync(const ListOmniSlosRequestT& request, const ListOmniSlosResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::ListOmniSlos, request, handler, context);
   }
 
   /**
@@ -1383,8 +2041,71 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
-   * <p>Creates or updates the intelligence configuration for the calling account.
-   * Account is identified via FAS (caller identity).</p><p><h3>See Also:</h3>   <a
+   * <p>Reports a batch of scored cases for a run.</p> <p>Applies to runs reported
+   * from the caller's code (REPORTED runs). Each call reports up to 25 cases. The
+   * first call with a new runId creates the run and must include the run block.
+   * Repeat the call to report more cases, then call CompleteExperimentRun to end the
+   * run. Fails with a ConflictException (RUN_TERMINAL) for a run that has ended, and
+   * (RUN_ID_DELETED) for the runId of a deleted run.</p> <p>The batch is atomic: an
+   * invalid item fails the whole request with a ValidationException that names the
+   * item and field (for example, results[3].caseId), and nothing is written. A
+   * request is at most 1 MB, and each results item at most 256 KB as canonical JSON.
+   * A larger item fails with a ValidationException, and a larger request is rejected
+   * before it reaches the API.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/PutExperimentRunResults">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutExperimentRunResultsOutcome PutExperimentRunResults(const Model::PutExperimentRunResultsRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutExperimentRunResults that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutExperimentRunResultsRequestT = Model::PutExperimentRunResultsRequest>
+  Model::PutExperimentRunResultsOutcomeCallable PutExperimentRunResultsCallable(const PutExperimentRunResultsRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::PutExperimentRunResults, request);
+  }
+
+  /**
+   * An Async wrapper for PutExperimentRunResults that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutExperimentRunResultsRequestT = Model::PutExperimentRunResultsRequest>
+  void PutExperimentRunResultsAsync(const PutExperimentRunResultsRequestT& request,
+                                    const PutExperimentRunResultsResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::PutExperimentRunResults, request, handler, context);
+  }
+
+  /**
+   * <p>Creates or updates the intelligence configuration for the calling account in
+   * the current Region. The account is the account of the caller's credentials; the
+   * request does not name it. Set intelligenceEnabled to true to enable
+   * Observations, or to false to disable it. A request that sets no setting fails
+   * with ValidationException. Each setting that the request sends replaces the
+   * stored value, and each setting that it omits stays unchanged. An
+   * automatic-investigation entry for the stored integration sent without
+   * minimumSeverity keeps the stored minimumSeverity.</p> <p>The service does not
+   * check whether the configuration changed after the caller last read it. The
+   * request carries no version, so a request based on an earlier
+   * GetIntelligenceConfiguration response replaces any change saved after that read,
+   * and no error is returned. One exception is a notification target sent with a
+   * targetId that is no longer stored, for example because another save removed it,
+   * which fails with ValidationException. ConflictException means only that another
+   * update was saved while this request was being processed, after the service read
+   * the configuration for this request and before it saved the result. The service
+   * checks for such a change to the notification targets when the request carries
+   * notificationTargets, to the automatic-investigation entries when it carries
+   * autoInvestigations, and to the KMS key when it sets a new key or removes the
+   * key. A request that adds a notification target or changes its filter also fails
+   * with ConflictException if Observations is turned off while the request is being
+   * processed. Other updates saved while the request is being processed can also
+   * cause ConflictException. When the request fails with ConflictException, nothing
+   * is saved. To lower the chance of replacing another caller's change, call
+   * GetIntelligenceConfiguration right before saving, and omit each setting that you
+   * do not mean to change.</p> <p>The service does not use clientToken to recognize
+   * a retry, so a retried request is processed again like a new one (see
+   * clientToken).</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/PutIntelligenceConfiguration">AWS
    * API Reference</a></p>
    */
@@ -1439,6 +2160,38 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   void SearchPrincipalsAsync(const SearchPrincipalsRequestT& request, const SearchPrincipalsResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::SearchPrincipals, request, handler, context);
+  }
+
+  /**
+   * <p>Starts a hosted run of an experiment.</p> <p>The service runs the dataset's
+   * cases against the given version of the experiment's target with an Amazon
+   * Bedrock AgentCore batch evaluation and scores them with the given evaluators.
+   * The run starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is
+   * stopped or fails. Use GetExperimentRun to check the run's progress.</p> <p>When
+   * the run has a rule, it gets a verdict when it ends. A target control starts a
+   * second, live control run alongside this one.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StartExperimentRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartExperimentRunOutcome StartExperimentRun(const Model::StartExperimentRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartExperimentRun that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StartExperimentRunRequestT = Model::StartExperimentRunRequest>
+  Model::StartExperimentRunOutcomeCallable StartExperimentRunCallable(const StartExperimentRunRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::StartExperimentRun, request);
+  }
+
+  /**
+   * An Async wrapper for StartExperimentRun that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename StartExperimentRunRequestT = Model::StartExperimentRunRequest>
+  void StartExperimentRunAsync(const StartExperimentRunRequestT& request, const StartExperimentRunResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::StartExperimentRun, request, handler, context);
   }
 
   /**
@@ -1501,6 +2254,37 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Stops a run.</p> <p>Applies to runs reported from the caller's code and to
+   * hosted runs. The run ends as DID_NOT_FINISH with statusReason STOPPED; a hosted
+   * run is STOPPING until its batch evaluation has stopped. Stopping a run that is
+   * STOPPING or has ended returns its current state.</p> <p>Fails with a
+   * ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing
+   * the run; retry CompleteExperimentRun instead.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StopExperimentRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StopExperimentRunOutcome StopExperimentRun(const Model::StopExperimentRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for StopExperimentRun that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StopExperimentRunRequestT = Model::StopExperimentRunRequest>
+  Model::StopExperimentRunOutcomeCallable StopExperimentRunCallable(const StopExperimentRunRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::StopExperimentRun, request);
+  }
+
+  /**
+   * An Async wrapper for StopExperimentRun that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename StopExperimentRunRequestT = Model::StopExperimentRunRequest>
+  void StopExperimentRunAsync(const StopExperimentRunRequestT& request, const StopExperimentRunResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::StopExperimentRun, request, handler, context);
+  }
+
+  /**
    * <p>Stops a running telemetry query.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StopTelemetryQuery">AWS
    * API Reference</a></p>
@@ -1553,6 +2337,36 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
                                       const StopTelemetryQuerySessionResponseReceivedHandler& handler,
                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::StopTelemetryQuerySession, request, handler, context);
+  }
+
+  /**
+   * <p>This operation is in preview release for Amazon CloudWatch Omni and is
+   * subject to change.</p> <p>Sends feedback about the CloudWatch Omni observability
+   * experience. Describe what was helpful, wrong, or missing in the
+   * <code>text</code> member. The feedback is recorded against the calling account,
+   * which is taken from the caller's identity rather than from the
+   * request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/SubmitFeedback">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SubmitFeedbackOutcome SubmitFeedback(const Model::SubmitFeedbackRequest& request) const;
+
+  /**
+   * A Callable wrapper for SubmitFeedback that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename SubmitFeedbackRequestT = Model::SubmitFeedbackRequest>
+  Model::SubmitFeedbackOutcomeCallable SubmitFeedbackCallable(const SubmitFeedbackRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::SubmitFeedback, request);
+  }
+
+  /**
+   * An Async wrapper for SubmitFeedback that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename SubmitFeedbackRequestT = Model::SubmitFeedbackRequest>
+  void SubmitFeedbackAsync(const SubmitFeedbackRequestT& request, const SubmitFeedbackResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::SubmitFeedback, request, handler, context);
   }
 
   /**
@@ -1671,6 +2485,37 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Updates an experiment.</p> <p>Only the provided fields are changed; omitted
+   * fields are left unchanged. A request must set at least one of name, description,
+   * experimentConfig, or baselineRunId, and the target and type cannot be
+   * changed.</p> <p>Fails with a ConflictException if experimentConfig is changed
+   * while a run is RUNNING or STOPPING. Changes to the name, description, or
+   * baseline run are always allowed.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateExperiment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateExperimentOutcome UpdateExperiment(const Model::UpdateExperimentRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateExperiment that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateExperimentRequestT = Model::UpdateExperimentRequest>
+  Model::UpdateExperimentOutcomeCallable UpdateExperimentCallable(const UpdateExperimentRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::UpdateExperiment, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateExperiment that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateExperimentRequestT = Model::UpdateExperimentRequest>
+  void UpdateExperimentAsync(const UpdateExperimentRequestT& request, const UpdateExperimentResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::UpdateExperiment, request, handler, context);
+  }
+
+  /**
    * <p>Updates an existing integration, identified by its id, ARN, or name. Only the
    * fields you provide are changed.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateIntegration">AWS
@@ -1698,6 +2543,33 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   }
 
   /**
+   * <p>Replaces a lookup table's content, its description, or both.</p> <p>Only the
+   * fields you provide are changed. Replacing the content replaces every row: there
+   * is no partial row update.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateLookup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateLookupOutcome UpdateLookup(const Model::UpdateLookupRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateLookup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename UpdateLookupRequestT = Model::UpdateLookupRequest>
+  Model::UpdateLookupOutcomeCallable UpdateLookupCallable(const UpdateLookupRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::UpdateLookup, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateLookup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename UpdateLookupRequestT = Model::UpdateLookupRequest>
+  void UpdateLookupAsync(const UpdateLookupRequestT& request, const UpdateLookupResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::UpdateLookup, request, handler, context);
+  }
+
+  /**
    * <p>Updates an existing dashboard within a space.</p> <p>Only the provided fields
    * are changed; omitted fields are left unchanged.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateOmniDashboard">AWS
@@ -1722,6 +2594,34 @@ class AWS_CLOUDWATCHOMNI_API CloudWatchOmniClient : public Aws::Client::AWSRpcV2
   void UpdateOmniDashboardAsync(const UpdateOmniDashboardRequestT& request, const UpdateOmniDashboardResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CloudWatchOmniClient::UpdateOmniDashboard, request, handler, context);
+  }
+
+  /**
+   * <p>Updates an existing SLO.</p> <p>Omitted members are left unchanged, and a
+   * member that is present replaces that block whole, so read the SLO, change it,
+   * and write it back. Changing the SLI starts a new revision, which restarts the
+   * window totals.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateOmniSlo">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateOmniSloOutcome UpdateOmniSlo(const Model::UpdateOmniSloRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateOmniSlo that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename UpdateOmniSloRequestT = Model::UpdateOmniSloRequest>
+  Model::UpdateOmniSloOutcomeCallable UpdateOmniSloCallable(const UpdateOmniSloRequestT& request) const {
+    return SubmitCallable(&CloudWatchOmniClient::UpdateOmniSlo, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateOmniSlo that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename UpdateOmniSloRequestT = Model::UpdateOmniSloRequest>
+  void UpdateOmniSloAsync(const UpdateOmniSloRequestT& request, const UpdateOmniSloResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudWatchOmniClient::UpdateOmniSlo, request, handler, context);
   }
 
   /**

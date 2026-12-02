@@ -11,6 +11,7 @@
 #include <aws/ec2/model/SecondaryNetworkIpv4CidrBlockAssociation.h>
 #include <aws/ec2/model/SecondaryNetworkState.h>
 #include <aws/ec2/model/SecondaryNetworkType.h>
+#include <aws/ec2/model/SecondaryNetworkVlanMode.h>
 #include <aws/ec2/model/Tag.h>
 
 #include <utility>
@@ -111,6 +112,23 @@ class SecondaryNetwork {
 
   ///@{
   /**
+   * <p>The VLAN mode of the secondary network. This value is returned only for
+   * <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline SecondaryNetworkVlanMode GetVlanMode() const { return m_vlanMode; }
+  inline bool VlanModeHasBeenSet() const { return m_vlanModeHasBeenSet; }
+  inline void SetVlanMode(SecondaryNetworkVlanMode value) {
+    m_vlanModeHasBeenSet = true;
+    m_vlanMode = value;
+  }
+  inline SecondaryNetwork& WithVlanMode(SecondaryNetworkVlanMode value) {
+    SetVlanMode(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The state of the secondary network.</p>
    */
   inline SecondaryNetworkState GetState() const { return m_state; }
@@ -145,8 +163,8 @@ class SecondaryNetwork {
 
   ///@{
   /**
-   * <p>Information about the IPv4 CIDR blocks associated with the secondary
-   * network.</p>
+   * <p>Information about the IPv4 CIDR blocks associated with the secondary network.
+   * This value is returned only for <code>rdma</code> secondary networks.</p>
    */
   inline const Aws::Vector<SecondaryNetworkIpv4CidrBlockAssociation>& GetIpv4CidrBlockAssociations() const {
     return m_ipv4CidrBlockAssociations;
@@ -193,6 +211,61 @@ class SecondaryNetwork {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Availability Zone of the secondary network. This value is returned only
+   * for <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline const Aws::String& GetAvailabilityZone() const { return m_availabilityZone; }
+  inline bool AvailabilityZoneHasBeenSet() const { return m_availabilityZoneHasBeenSet; }
+  template <typename AvailabilityZoneT = Aws::String>
+  void SetAvailabilityZone(AvailabilityZoneT&& value) {
+    m_availabilityZoneHasBeenSet = true;
+    m_availabilityZone = std::forward<AvailabilityZoneT>(value);
+  }
+  template <typename AvailabilityZoneT = Aws::String>
+  SecondaryNetwork& WithAvailabilityZone(AvailabilityZoneT&& value) {
+    SetAvailabilityZone(std::forward<AvailabilityZoneT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the Availability Zone of the secondary network. This value is
+   * returned only for <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline const Aws::String& GetAvailabilityZoneId() const { return m_availabilityZoneId; }
+  inline bool AvailabilityZoneIdHasBeenSet() const { return m_availabilityZoneIdHasBeenSet; }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  void SetAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    m_availabilityZoneIdHasBeenSet = true;
+    m_availabilityZoneId = std::forward<AvailabilityZoneIdT>(value);
+  }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  SecondaryNetwork& WithAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    SetAvailabilityZoneId(std::forward<AvailabilityZoneIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The default native VLAN ID for the secondary network. This value is returned
+   * only for <code>virtual-edge</code> secondary networks.</p>
+   */
+  inline int GetDefaultNativeVlan() const { return m_defaultNativeVlan; }
+  inline bool DefaultNativeVlanHasBeenSet() const { return m_defaultNativeVlanHasBeenSet; }
+  inline void SetDefaultNativeVlan(int value) {
+    m_defaultNativeVlanHasBeenSet = true;
+    m_defaultNativeVlan = value;
+  }
+  inline SecondaryNetwork& WithDefaultNativeVlan(int value) {
+    SetDefaultNativeVlan(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_secondaryNetworkId;
 
@@ -202,6 +275,8 @@ class SecondaryNetwork {
 
   SecondaryNetworkType m_type{SecondaryNetworkType::NOT_SET};
 
+  SecondaryNetworkVlanMode m_vlanMode{SecondaryNetworkVlanMode::NOT_SET};
+
   SecondaryNetworkState m_state{SecondaryNetworkState::NOT_SET};
 
   Aws::String m_stateReason;
@@ -209,14 +284,24 @@ class SecondaryNetwork {
   Aws::Vector<SecondaryNetworkIpv4CidrBlockAssociation> m_ipv4CidrBlockAssociations;
 
   Aws::Vector<Tag> m_tags;
+
+  Aws::String m_availabilityZone;
+
+  Aws::String m_availabilityZoneId;
+
+  int m_defaultNativeVlan{0};
   bool m_secondaryNetworkIdHasBeenSet = false;
   bool m_secondaryNetworkArnHasBeenSet = false;
   bool m_ownerIdHasBeenSet = false;
   bool m_typeHasBeenSet = false;
+  bool m_vlanModeHasBeenSet = false;
   bool m_stateHasBeenSet = false;
   bool m_stateReasonHasBeenSet = false;
   bool m_ipv4CidrBlockAssociationsHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_availabilityZoneHasBeenSet = false;
+  bool m_availabilityZoneIdHasBeenSet = false;
+  bool m_defaultNativeVlanHasBeenSet = false;
 };
 
 }  // namespace Model

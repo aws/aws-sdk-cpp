@@ -72,6 +72,14 @@ GetIntelligenceConfigurationResult& GetIntelligenceConfigurationResult::operator
                 m_accountIdHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "intelligenceEnabled") {
+                auto val = decoder->PopNextBooleanVal();
+                if (val.has_value()) {
+                  m_intelligenceEnabled = val.value();
+                }
+                m_intelligenceEnabledHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "kmsKeyArn") {
                 auto peekType = decoder->PeekType();
                 if (peekType.has_value()) {
@@ -148,6 +156,64 @@ GetIntelligenceConfigurationResult& GetIntelligenceConfigurationResult::operator
                 m_createdAtHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "notificationTargets") {
+                auto peekType_0 = decoder->PeekType();
+                if (peekType_0.has_value() &&
+                    (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                  if (peekType_0.value() == CborType::ArrayStart) {
+                    auto listSize_0 = decoder->PopNextArrayStart();
+                    if (listSize_0.has_value()) {
+                      for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                        m_notificationTargets.push_back(IntelligenceNotificationTargetEntry(decoder));
+                      }
+                    }
+                  } else  // IndefArrayStart
+                  {
+                    decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType_0 = decoder->PeekType();
+                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                        if (nextType_0.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      m_notificationTargets.push_back(IntelligenceNotificationTargetEntry(decoder));
+                    }
+                  }
+                }
+                m_notificationTargetsHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "autoInvestigations") {
+                auto peekType_0 = decoder->PeekType();
+                if (peekType_0.has_value() &&
+                    (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                  if (peekType_0.value() == CborType::ArrayStart) {
+                    auto listSize_0 = decoder->PopNextArrayStart();
+                    if (listSize_0.has_value()) {
+                      for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                        m_autoInvestigations.push_back(AutoInvestigationEntry(decoder));
+                      }
+                    }
+                  } else  // IndefArrayStart
+                  {
+                    decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType_0 = decoder->PeekType();
+                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                        if (nextType_0.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      m_autoInvestigations.push_back(AutoInvestigationEntry(decoder));
+                    }
+                  }
+                }
+                m_autoInvestigationsHasBeenSet = true;
+              }
+
               else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -203,6 +269,14 @@ GetIntelligenceConfigurationResult& GetIntelligenceConfigurationResult::operator
                 }
               }
               m_accountIdHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "intelligenceEnabled") {
+              auto val = decoder->PopNextBooleanVal();
+              if (val.has_value()) {
+                m_intelligenceEnabled = val.value();
+              }
+              m_intelligenceEnabledHasBeenSet = true;
             }
 
             else if (initialKeyStr == "kmsKeyArn") {
@@ -279,6 +353,64 @@ GetIntelligenceConfigurationResult& GetIntelligenceConfigurationResult::operator
                 }
               }
               m_createdAtHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "notificationTargets") {
+              auto peekType_0 = decoder->PeekType();
+              if (peekType_0.has_value() &&
+                  (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                if (peekType_0.value() == CborType::ArrayStart) {
+                  auto listSize_0 = decoder->PopNextArrayStart();
+                  if (listSize_0.has_value()) {
+                    for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                      m_notificationTargets.push_back(IntelligenceNotificationTargetEntry(decoder));
+                    }
+                  }
+                } else  // IndefArrayStart
+                {
+                  decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType_0 = decoder->PeekType();
+                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                      if (nextType_0.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    m_notificationTargets.push_back(IntelligenceNotificationTargetEntry(decoder));
+                  }
+                }
+              }
+              m_notificationTargetsHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "autoInvestigations") {
+              auto peekType_0 = decoder->PeekType();
+              if (peekType_0.has_value() &&
+                  (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                if (peekType_0.value() == CborType::ArrayStart) {
+                  auto listSize_0 = decoder->PopNextArrayStart();
+                  if (listSize_0.has_value()) {
+                    for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                      m_autoInvestigations.push_back(AutoInvestigationEntry(decoder));
+                    }
+                  }
+                } else  // IndefArrayStart
+                {
+                  decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType_0 = decoder->PeekType();
+                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                      if (nextType_0.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    m_autoInvestigations.push_back(AutoInvestigationEntry(decoder));
+                  }
+                }
+              }
+              m_autoInvestigationsHasBeenSet = true;
             }
 
             else {

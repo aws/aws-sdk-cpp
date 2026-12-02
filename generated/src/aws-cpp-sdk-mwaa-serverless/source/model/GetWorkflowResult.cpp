@@ -86,6 +86,10 @@ GetWorkflowResult& GetWorkflowResult::operator=(const Aws::AmazonWebServiceResul
     m_networkConfiguration = jsonValue.GetObject("NetworkConfiguration");
     m_networkConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Environment")) {
+    m_environment = jsonValue.GetObject("Environment");
+    m_environmentHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("TriggerMode")) {
     m_triggerMode = jsonValue.GetString("TriggerMode");
     m_triggerModeHasBeenSet = true;
@@ -93,6 +97,14 @@ GetWorkflowResult& GetWorkflowResult::operator=(const Aws::AmazonWebServiceResul
   if (jsonValue.ValueExists("WorkflowDefinition")) {
     m_workflowDefinition = jsonValue.GetString("WorkflowDefinition");
     m_workflowDefinitionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("OnBehalfOf")) {
+    m_onBehalfOf = jsonValue.GetObject("OnBehalfOf");
+    m_onBehalfOfHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("IdentityContextStatus")) {
+    m_identityContextStatus = jsonValue.GetObject("IdentityContextStatus");
+    m_identityContextStatusHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

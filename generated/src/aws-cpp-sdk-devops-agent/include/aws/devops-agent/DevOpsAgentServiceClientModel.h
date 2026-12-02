@@ -45,6 +45,7 @@
 #include <aws/devops-agent/model/GetAssetResult.h>
 #include <aws/devops-agent/model/GetAssociationResult.h>
 #include <aws/devops-agent/model/GetBacklogTaskResult.h>
+#include <aws/devops-agent/model/GetChatResult.h>
 #include <aws/devops-agent/model/GetOperatorAppResult.h>
 #include <aws/devops-agent/model/GetRecommendationResult.h>
 #include <aws/devops-agent/model/GetServiceResult.h>
@@ -80,6 +81,7 @@
 #include <aws/devops-agent/model/UpdateAssetResult.h>
 #include <aws/devops-agent/model/UpdateAssociationResult.h>
 #include <aws/devops-agent/model/UpdateBacklogTaskResult.h>
+#include <aws/devops-agent/model/UpdateChatResult.h>
 #include <aws/devops-agent/model/UpdateGoalResult.h>
 #include <aws/devops-agent/model/UpdateOperatorAppIdpConfigResult.h>
 #include <aws/devops-agent/model/UpdatePrivateConnectionCertificateResult.h>
@@ -143,6 +145,7 @@ class GetAssetContentRequest;
 class GetAssetFileRequest;
 class GetAssociationRequest;
 class GetBacklogTaskRequest;
+class GetChatRequest;
 class GetOperatorAppRequest;
 class GetRecommendationRequest;
 class GetServiceRequest;
@@ -175,6 +178,7 @@ class UpdateAssetRequest;
 class UpdateAssetFileRequest;
 class UpdateAssociationRequest;
 class UpdateBacklogTaskRequest;
+class UpdateChatRequest;
 class UpdateGoalRequest;
 class UpdateOperatorAppIdpConfigRequest;
 class UpdatePrivateConnectionCertificateRequest;
@@ -209,6 +213,7 @@ typedef Aws::Utils::Outcome<GetAssetContentResult, DevOpsAgentError> GetAssetCon
 typedef Aws::Utils::Outcome<GetAssetFileResult, DevOpsAgentError> GetAssetFileOutcome;
 typedef Aws::Utils::Outcome<GetAssociationResult, DevOpsAgentError> GetAssociationOutcome;
 typedef Aws::Utils::Outcome<GetBacklogTaskResult, DevOpsAgentError> GetBacklogTaskOutcome;
+typedef Aws::Utils::Outcome<GetChatResult, DevOpsAgentError> GetChatOutcome;
 typedef Aws::Utils::Outcome<GetOperatorAppResult, DevOpsAgentError> GetOperatorAppOutcome;
 typedef Aws::Utils::Outcome<GetRecommendationResult, DevOpsAgentError> GetRecommendationOutcome;
 typedef Aws::Utils::Outcome<GetServiceResult, DevOpsAgentError> GetServiceOutcome;
@@ -241,6 +246,7 @@ typedef Aws::Utils::Outcome<UpdateAssetResult, DevOpsAgentError> UpdateAssetOutc
 typedef Aws::Utils::Outcome<UpdateAssetFileResult, DevOpsAgentError> UpdateAssetFileOutcome;
 typedef Aws::Utils::Outcome<UpdateAssociationResult, DevOpsAgentError> UpdateAssociationOutcome;
 typedef Aws::Utils::Outcome<UpdateBacklogTaskResult, DevOpsAgentError> UpdateBacklogTaskOutcome;
+typedef Aws::Utils::Outcome<UpdateChatResult, DevOpsAgentError> UpdateChatOutcome;
 typedef Aws::Utils::Outcome<UpdateGoalResult, DevOpsAgentError> UpdateGoalOutcome;
 typedef Aws::Utils::Outcome<UpdateOperatorAppIdpConfigResult, DevOpsAgentError> UpdateOperatorAppIdpConfigOutcome;
 typedef Aws::Utils::Outcome<UpdatePrivateConnectionCertificateResult, DevOpsAgentError> UpdatePrivateConnectionCertificateOutcome;
@@ -275,6 +281,7 @@ typedef std::future<GetAssetContentOutcome> GetAssetContentOutcomeCallable;
 typedef std::future<GetAssetFileOutcome> GetAssetFileOutcomeCallable;
 typedef std::future<GetAssociationOutcome> GetAssociationOutcomeCallable;
 typedef std::future<GetBacklogTaskOutcome> GetBacklogTaskOutcomeCallable;
+typedef std::future<GetChatOutcome> GetChatOutcomeCallable;
 typedef std::future<GetOperatorAppOutcome> GetOperatorAppOutcomeCallable;
 typedef std::future<GetRecommendationOutcome> GetRecommendationOutcomeCallable;
 typedef std::future<GetServiceOutcome> GetServiceOutcomeCallable;
@@ -307,6 +314,7 @@ typedef std::future<UpdateAssetOutcome> UpdateAssetOutcomeCallable;
 typedef std::future<UpdateAssetFileOutcome> UpdateAssetFileOutcomeCallable;
 typedef std::future<UpdateAssociationOutcome> UpdateAssociationOutcomeCallable;
 typedef std::future<UpdateBacklogTaskOutcome> UpdateBacklogTaskOutcomeCallable;
+typedef std::future<UpdateChatOutcome> UpdateChatOutcomeCallable;
 typedef std::future<UpdateGoalOutcome> UpdateGoalOutcomeCallable;
 typedef std::future<UpdateOperatorAppIdpConfigOutcome> UpdateOperatorAppIdpConfigOutcomeCallable;
 typedef std::future<UpdatePrivateConnectionCertificateOutcome> UpdatePrivateConnectionCertificateOutcomeCallable;
@@ -394,6 +402,9 @@ typedef std::function<void(const DevOpsAgentClient*, const Model::GetAssociation
 typedef std::function<void(const DevOpsAgentClient*, const Model::GetBacklogTaskRequest&, const Model::GetBacklogTaskOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetBacklogTaskResponseReceivedHandler;
+typedef std::function<void(const DevOpsAgentClient*, const Model::GetChatRequest&, const Model::GetChatOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetChatResponseReceivedHandler;
 typedef std::function<void(const DevOpsAgentClient*, const Model::GetOperatorAppRequest&, const Model::GetOperatorAppOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetOperatorAppResponseReceivedHandler;
@@ -490,6 +501,9 @@ typedef std::function<void(const DevOpsAgentClient*, const Model::UpdateAssociat
 typedef std::function<void(const DevOpsAgentClient*, const Model::UpdateBacklogTaskRequest&, const Model::UpdateBacklogTaskOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateBacklogTaskResponseReceivedHandler;
+typedef std::function<void(const DevOpsAgentClient*, const Model::UpdateChatRequest&, const Model::UpdateChatOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateChatResponseReceivedHandler;
 typedef std::function<void(const DevOpsAgentClient*, const Model::UpdateGoalRequest&, const Model::UpdateGoalOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateGoalResponseReceivedHandler;

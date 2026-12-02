@@ -9,9 +9,11 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/dlm/DLMRequest.h>
 #include <aws/dlm/DLM_EXPORTS.h>
+#include <aws/dlm/model/CrossRegionCopyConfiguration.h>
 #include <aws/dlm/model/CrossRegionCopyTarget.h>
 #include <aws/dlm/model/DefaultPolicyTypeValues.h>
 #include <aws/dlm/model/Exclusions.h>
+#include <aws/dlm/model/PolicyClassValues.h>
 #include <aws/dlm/model/PolicyDetails.h>
 #include <aws/dlm/model/SettablePolicyStateValues.h>
 
@@ -93,7 +95,9 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
   /**
    * <p>The configuration details of the lifecycle policy.</p>  <p>If you
    * create a default policy, you can specify the request parameters either in the
-   * request body, or in the PolicyDetails request structure, but not both.</p>
+   * request body, or in the PolicyDetails request structure, but not both.</p> <p>If
+   * you create a MultiAvailabilityZone policy, specify the request parameters in the
+   * request body. You can't use the PolicyDetails request structure.</p>
    *
    */
   inline const PolicyDetails& GetPolicyDetails() const { return m_policyDetails; }
@@ -157,6 +161,31 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
 
   ///@{
   /**
+   * <p>Specifies the class of the lifecycle policy. A policy's class defines its
+   * overall behavior, including target selection, cadence, and retention. Currently,
+   * the only supported class is:</p> <ul> <li> <p>
+   * <code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone
+   * policy that takes a snapshot of each Multi-AZ volume every 15 minutes and
+   * retains only the most recent completed snapshot. If a snapshot takes longer than
+   * 15 minutes, the policy creates the next snapshot as soon as the previous one
+   * completes. MultiAvailabilityZone policies create EBS snapshots only. They do not
+   * create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per
+   * Region.</p> </li> </ul>
+   */
+  inline PolicyClassValues GetPolicyClass() const { return m_policyClass; }
+  inline bool PolicyClassHasBeenSet() const { return m_policyClassHasBeenSet; }
+  inline void SetPolicyClass(PolicyClassValues value) {
+    m_policyClassHasBeenSet = true;
+    m_policyClass = value;
+  }
+  inline CreateLifecyclePolicyRequest& WithPolicyClass(PolicyClassValues value) {
+    SetPolicyClass(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p> <b>[Default policies only]</b> Specifies how often the policy should run and
    * create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If
    * you do not specify a value, the default is 1.</p> <p>Default: 1</p>
@@ -195,9 +224,10 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
 
   ///@{
   /**
-   * <p> <b>[Default policies only]</b> Indicates whether the policy should copy tags
-   * from the source resource to the snapshot or AMI. If you do not specify a value,
-   * the default is <code>false</code>.</p> <p>Default: false</p>
+   * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether
+   * the policy should copy tags from the source resource to the snapshot or AMI. If
+   * you do not specify a value, the default is <code>false</code>.</p> <p>Default:
+   * false</p>
    */
   inline bool GetCopyTags() const { return m_copyTags; }
   inline bool CopyTagsHasBeenSet() const { return m_copyTagsHasBeenSet; }
@@ -245,7 +275,9 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
   /**
    * <p> <b>[Default policies only]</b> Specifies destination Regions for snapshot or
    * AMI copies. You can specify up to 3 destination Regions. If you do not want to
-   * create cross-Region copies, omit this parameter.</p>
+   * create cross-Region copies, omit this parameter.</p> <p>
+   * <b>[MultiAvailabilityZone policies only]</b> Use
+   * <code>CrossRegionCopyConfiguration</code> instead.</p>
    */
   inline const Aws::Vector<CrossRegionCopyTarget>& GetCrossRegionCopyTargets() const { return m_crossRegionCopyTargets; }
   inline bool CrossRegionCopyTargetsHasBeenSet() const { return m_crossRegionCopyTargetsHasBeenSet; }
@@ -269,10 +301,31 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
 
   ///@{
   /**
-   * <p> <b>[Default policies only]</b> Specifies exclusion parameters for volumes or
-   * instances for which you do not want to create snapshots or AMIs. The policy will
-   * not create snapshots or AMIs for target resources that match any of the
-   * specified exclusion parameters.</p>
+   * <p> <b>[MultiAvailabilityZone policies only]</b> Specifies cross-Region copy
+   * settings for the policy. You can copy each snapshot to up to 3 destination
+   * Regions, at a minimum copy interval of 1 hour. If you do not want to create
+   * cross-Region copies, omit this parameter.</p>
+   */
+  inline const CrossRegionCopyConfiguration& GetCrossRegionCopyConfiguration() const { return m_crossRegionCopyConfiguration; }
+  inline bool CrossRegionCopyConfigurationHasBeenSet() const { return m_crossRegionCopyConfigurationHasBeenSet; }
+  template <typename CrossRegionCopyConfigurationT = CrossRegionCopyConfiguration>
+  void SetCrossRegionCopyConfiguration(CrossRegionCopyConfigurationT&& value) {
+    m_crossRegionCopyConfigurationHasBeenSet = true;
+    m_crossRegionCopyConfiguration = std::forward<CrossRegionCopyConfigurationT>(value);
+  }
+  template <typename CrossRegionCopyConfigurationT = CrossRegionCopyConfiguration>
+  CreateLifecyclePolicyRequest& WithCrossRegionCopyConfiguration(CrossRegionCopyConfigurationT&& value) {
+    SetCrossRegionCopyConfiguration(std::forward<CrossRegionCopyConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion
+   * parameters for volumes or instances for which you do not want to create
+   * snapshots or AMIs. The policy will not create snapshots or AMIs for target
+   * resources that match any of the specified exclusion parameters.</p>
    */
   inline const Exclusions& GetExclusions() const { return m_exclusions; }
   inline bool ExclusionsHasBeenSet() const { return m_exclusionsHasBeenSet; }
@@ -300,6 +353,8 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
 
   DefaultPolicyTypeValues m_defaultPolicy{DefaultPolicyTypeValues::NOT_SET};
 
+  PolicyClassValues m_policyClass{PolicyClassValues::NOT_SET};
+
   int m_createInterval{0};
 
   int m_retainInterval{0};
@@ -310,6 +365,8 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
 
   Aws::Vector<CrossRegionCopyTarget> m_crossRegionCopyTargets;
 
+  CrossRegionCopyConfiguration m_crossRegionCopyConfiguration;
+
   Exclusions m_exclusions;
   bool m_executionRoleArnHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
@@ -317,11 +374,13 @@ class CreateLifecyclePolicyRequest : public DLMRequest {
   bool m_policyDetailsHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_defaultPolicyHasBeenSet = false;
+  bool m_policyClassHasBeenSet = false;
   bool m_createIntervalHasBeenSet = false;
   bool m_retainIntervalHasBeenSet = false;
   bool m_copyTagsHasBeenSet = false;
   bool m_extendDeletionHasBeenSet = false;
   bool m_crossRegionCopyTargetsHasBeenSet = false;
+  bool m_crossRegionCopyConfigurationHasBeenSet = false;
   bool m_exclusionsHasBeenSet = false;
 };
 

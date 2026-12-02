@@ -72,6 +72,7 @@
 #include <aws/ssm/model/CloudConnectorFilter.h>
 #include <aws/ssm/model/CloudConnectorFilterKey.h>
 #include <aws/ssm/model/CloudConnectorSummary.h>
+#include <aws/ssm/model/CloudProvider.h>
 #include <aws/ssm/model/CloudWatchOutputConfig.h>
 #include <aws/ssm/model/Command.h>
 #include <aws/ssm/model/CommandFilter.h>
@@ -115,6 +116,7 @@
 #include <aws/ssm/model/CreateResourceDataSyncRequest.h>
 #include <aws/ssm/model/CreateResourceDataSyncResult.h>
 #include <aws/ssm/model/Credentials.h>
+#include <aws/ssm/model/DHMCPermissionModel.h>
 #include <aws/ssm/model/DeleteActivationRequest.h>
 #include <aws/ssm/model/DeleteActivationResult.h>
 #include <aws/ssm/model/DeleteAssociationRequest.h>
@@ -142,6 +144,8 @@
 #include <aws/ssm/model/DeleteResourcePolicyRequest.h>
 #include <aws/ssm/model/DeleteResourcePolicyResult.h>
 #include <aws/ssm/model/DeletionMode.h>
+#include <aws/ssm/model/DeregisterDefaultHostManagementConfigurationRequest.h>
+#include <aws/ssm/model/DeregisterDefaultHostManagementConfigurationResult.h>
 #include <aws/ssm/model/DeregisterManagedInstanceRequest.h>
 #include <aws/ssm/model/DeregisterManagedInstanceResult.h>
 #include <aws/ssm/model/DeregisterPatchBaselineForPatchGroupRequest.h>
@@ -280,6 +284,9 @@
 #include <aws/ssm/model/FailedCreateAssociation.h>
 #include <aws/ssm/model/FailureDetails.h>
 #include <aws/ssm/model/Fault.h>
+#include <aws/ssm/model/GcpConfiguration.h>
+#include <aws/ssm/model/GcpConfigurationTargets.h>
+#include <aws/ssm/model/GcpProject.h>
 #include <aws/ssm/model/GetAccessTokenRequest.h>
 #include <aws/ssm/model/GetAccessTokenResult.h>
 #include <aws/ssm/model/GetAutomationExecutionRequest.h>
@@ -539,6 +546,7 @@
 #include <aws/ssm/model/PingStatus.h>
 #include <aws/ssm/model/PlatformType.h>
 #include <aws/ssm/model/ProgressCounters.h>
+#include <aws/ssm/model/Provider.h>
 #include <aws/ssm/model/PutComplianceItemsRequest.h>
 #include <aws/ssm/model/PutComplianceItemsResult.h>
 #include <aws/ssm/model/PutInventoryRequest.h>
@@ -548,6 +556,8 @@
 #include <aws/ssm/model/PutResourcePolicyRequest.h>
 #include <aws/ssm/model/PutResourcePolicyResult.h>
 #include <aws/ssm/model/RebootOption.h>
+#include <aws/ssm/model/RegisterDefaultHostManagementConfigurationRequest.h>
+#include <aws/ssm/model/RegisterDefaultHostManagementConfigurationResult.h>
 #include <aws/ssm/model/RegisterDefaultPatchBaselineRequest.h>
 #include <aws/ssm/model/RegisterDefaultPatchBaselineResult.h>
 #include <aws/ssm/model/RegisterPatchBaselineForPatchGroupRequest.h>
@@ -624,6 +634,7 @@
 #include <aws/ssm/model/Target.h>
 #include <aws/ssm/model/TargetLocation.h>
 #include <aws/ssm/model/TargetPreview.h>
+#include <aws/ssm/model/TargetsSummary.h>
 #include <aws/ssm/model/TerminateSessionRequest.h>
 #include <aws/ssm/model/TerminateSessionResult.h>
 #include <aws/ssm/model/ThrottlingException.h>

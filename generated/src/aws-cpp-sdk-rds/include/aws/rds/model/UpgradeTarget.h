@@ -251,6 +251,22 @@ class UpgradeTarget {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the target engine version supports data groups.</p>
+   */
+  inline bool GetSupportsDataGroups() const { return m_supportsDataGroups; }
+  inline bool SupportsDataGroupsHasBeenSet() const { return m_supportsDataGroupsHasBeenSet; }
+  inline void SetSupportsDataGroups(bool value) {
+    m_supportsDataGroupsHasBeenSet = true;
+    m_supportsDataGroups = value;
+  }
+  inline UpgradeTarget& WithSupportsDataGroups(bool value) {
+    SetSupportsDataGroups(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_engine;
 
@@ -275,6 +291,8 @@ class UpgradeTarget {
   bool m_supportsLocalWriteForwarding{false};
 
   bool m_supportsIntegrations{false};
+
+  bool m_supportsDataGroups{false};
   bool m_engineHasBeenSet = false;
   bool m_engineVersionHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
@@ -287,6 +305,7 @@ class UpgradeTarget {
   bool m_supportsLimitlessDatabaseHasBeenSet = false;
   bool m_supportsLocalWriteForwardingHasBeenSet = false;
   bool m_supportsIntegrationsHasBeenSet = false;
+  bool m_supportsDataGroupsHasBeenSet = false;
 };
 
 }  // namespace Model

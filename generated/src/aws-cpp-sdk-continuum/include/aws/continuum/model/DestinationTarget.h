@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/continuum/Continuum_EXPORTS.h>
 #include <aws/continuum/model/GitHubTarget.h>
+#include <aws/continuum/model/GitLabTarget.h>
 #include <aws/continuum/model/S3Target.h>
 
 #include <utility>
@@ -69,12 +70,34 @@ class DestinationTarget {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The GitLab project the patch is delivered to, including the merge request
+   * once it is opened.</p>
+   */
+  inline const GitLabTarget& GetGitlab() const { return m_gitlab; }
+  inline bool GitlabHasBeenSet() const { return m_gitlabHasBeenSet; }
+  template <typename GitlabT = GitLabTarget>
+  void SetGitlab(GitlabT&& value) {
+    m_gitlabHasBeenSet = true;
+    m_gitlab = std::forward<GitlabT>(value);
+  }
+  template <typename GitlabT = GitLabTarget>
+  DestinationTarget& WithGitlab(GitlabT&& value) {
+    SetGitlab(std::forward<GitlabT>(value));
+    return *this;
+  }
+  ///@}
  private:
   S3Target m_s3;
 
   GitHubTarget m_github;
+
+  GitLabTarget m_gitlab;
   bool m_s3HasBeenSet = false;
   bool m_githubHasBeenSet = false;
+  bool m_gitlabHasBeenSet = false;
 };
 
 }  // namespace Model

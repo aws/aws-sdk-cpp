@@ -4506,6 +4506,18 @@
                         "smithy.api#documentation": "<p>Contains details about the configuration of the vector database used for the knowledge base.</p>"
                     }
                 },
+                "userContextModeForRetrieval": {
+                    "target": "com.amazonaws.bedrockagent#UserContextModeForRetrieval",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>"
+                    }
+                },
+                "trustedIdentitySources": {
+                    "target": "com.amazonaws.bedrockagent#TrustedIdentitySources",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>"
+                    }
+                },
                 "tags": {
                     "target": "com.amazonaws.bedrockagent#TagsMap",
                     "traits": {
@@ -7811,6 +7823,26 @@
                     "max": 2048
                 },
                 "smithy.api#pattern": "^.*$"
+            }
+        },
+        "com.amazonaws.bedrockagent#FieldType": {
+            "type": "enum",
+            "members": {
+                "STRING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STRING"
+                    }
+                },
+                "STRING_LIST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STRING_LIST"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The data type of a custom metadata field. Valid values:</p> <ul> <li> <p> <code>STRING</code> – The field holds a single string value.</p> </li> <li> <p> <code>STRING_LIST</code> – The field holds a list of string values.</p> </li> </ul>"
             }
         },
         "com.amazonaws.bedrockagent#FieldsForReranking": {
@@ -11369,6 +11401,28 @@
                 "smithy.api#pattern": "^[0-9a-zA-Z]{10}$"
             }
         },
+        "com.amazonaws.bedrockagent#IdentityProviderArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of an AWS Identity and Access Management (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) identity provider.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 512
+                },
+                "smithy.api#pattern": "^arn:aws(-cn|-us-gov|-eusc|-iso(-[b-f])?)?:iam::[0-9]{12}:(saml|oidc)-provider/.+$"
+            }
+        },
+        "com.amazonaws.bedrockagent#IdentityStoreArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity store.</p>",
+                "smithy.api#length": {
+                    "min": 62,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^arn:aws(-[a-z]{1,5}){0,3}:identitystore::[0-9]{12}:identitystore/(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"
+            }
+        },
         "com.amazonaws.bedrockagent#ImageExtractionConfiguration": {
             "type": "structure",
             "members": {
@@ -12281,6 +12335,24 @@
                     "target": "com.amazonaws.bedrockagent#FailureReasons",
                     "traits": {
                         "smithy.api#documentation": "<p>A list of reasons that the API operation on the knowledge base failed.</p>"
+                    }
+                },
+                "metadataConfigurations": {
+                    "target": "com.amazonaws.bedrockagent#MetadataConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The custom metadata field configurations of the knowledge base. Each configuration specifies whether its field is searchable (<code>ENABLED</code> or <code>DISABLED</code>).</p> <p>If the update fails, the knowledge base status becomes <code>UPDATE_UNSUCCESSFUL</code>, the field configurations revert to their previous values, and <code>failureReasons</code> describes the cause. You can retry the update from <code>UPDATE_UNSUCCESSFUL</code>.</p>"
+                    }
+                },
+                "userContextModeForRetrieval": {
+                    "target": "com.amazonaws.bedrockagent#UserContextModeForRetrieval",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>"
+                    }
+                },
+                "trustedIdentitySources": {
+                    "target": "com.amazonaws.bedrockagent#TrustedIdentitySources",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>"
                     }
                 }
             },
@@ -14960,6 +15032,35 @@
                 "target": "com.amazonaws.bedrockagent#MetadataAttribute"
             }
         },
+        "com.amazonaws.bedrockagent#MetadataConfiguration": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.bedrockagent#MetadataKeyName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the custom metadata field.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "type": {
+                    "target": "com.amazonaws.bedrockagent#FieldType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data type of the custom metadata field. Valid values are <code>STRING</code> and <code>STRING_LIST</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "searchability": {
+                    "target": "com.amazonaws.bedrockagent#SearchableStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the custom metadata field is searchable. Valid values:</p> <ul> <li> <p> <code>ENABLED</code> – The field is searchable.</p> </li> <li> <p> <code>DISABLED</code> – The field is not searchable.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the configuration of a single custom metadata field in a knowledge base, including its name, data type, and whether the field is searchable.</p>"
+            }
+        },
         "com.amazonaws.bedrockagent#MetadataConfigurationForReranking": {
             "type": "structure",
             "members": {
@@ -14979,6 +15080,30 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Specifies how metadata fields should be handled during the reranking process.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagent#MetadataConfigurations": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.bedrockagent#MetadataConfiguration"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of up to 30 custom metadata field configurations.</p>",
+                "smithy.api#length": {
+                    "max": 30
+                }
+            }
+        },
+        "com.amazonaws.bedrockagent#MetadataKeyName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The name of a custom metadata field.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 200
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_-]*$",
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.bedrockagent#MetadataSourceType": {
@@ -18513,6 +18638,26 @@
                 "smithy.api#documentation": "<p>The endpoint information to connect to your Salesforce data source.</p>"
             }
         },
+        "com.amazonaws.bedrockagent#SearchableStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies whether a custom metadata field is searchable. The knowledge base matches query text against the values of searchable fields.</p>"
+            }
+        },
         "com.amazonaws.bedrockagent#SecretArn": {
             "type": "string",
             "traits": {
@@ -19752,6 +19897,38 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 1
+                }
+            }
+        },
+        "com.amazonaws.bedrockagent#TrustedIdentitySource": {
+            "type": "union",
+            "members": {
+                "identityStoreArn": {
+                    "target": "com.amazonaws.bedrockagent#IdentityStoreArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity store. The knowledge base trusts sessions whose user comes from this identity store.</p>"
+                    }
+                },
+                "identityProviderArn": {
+                    "target": "com.amazonaws.bedrockagent#IdentityProviderArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of an AWS Identity and Access Management (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) identity provider. The knowledge base trusts sessions that are federated through this identity provider.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An identity source that you want a knowledge base to trust for identity-enhanced sessions. Specify exactly one of <code>identityStoreArn</code> or <code>identityProviderArn</code>.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagent#TrustedIdentitySources": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.bedrockagent#TrustedIdentitySource"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of up to 5 identity sources that you want a knowledge base to trust. Each identity source can appear only once.</p>",
+                "smithy.api#length": {
+                    "max": 5
                 }
             }
         },
@@ -21196,6 +21373,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>"
                     }
+                },
+                "metadataConfigurations": {
+                    "target": "com.amazonaws.bedrockagent#MetadataConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>"
+                    }
+                },
+                "userContextModeForRetrieval": {
+                    "target": "com.amazonaws.bedrockagent#UserContextModeForRetrieval",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>"
+                    }
+                },
+                "trustedIdentitySources": {
+                    "target": "com.amazonaws.bedrockagent#TrustedIdentitySources",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>"
+                    }
                 }
             },
             "traits": {
@@ -21551,6 +21746,32 @@
                     "max": 86
                 },
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.bedrockagent#UserContextModeForRetrieval": {
+            "type": "enum",
+            "members": {
+                "API_INPUT_ONLY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "API_INPUT_ONLY"
+                    }
+                },
+                "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+                    }
+                },
+                "IDENTITY_ENHANCED_SESSION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IDENTITY_ENHANCED_SESSION"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies the end-user identity that a knowledge base uses to filter retrieval results by document access controls. Valid values:</p> <ul> <li> <p> <code>API_INPUT_ONLY</code> – The knowledge base uses only the user context in the request. This is the default.</p> </li> <li> <p> <code>IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT</code> – The knowledge base uses the user identity from a trusted identity-enhanced session. If you also include a user context in the request, it must match the session identity. Otherwise, the request fails with a validation error. If you don't make the request with an identity-enhanced session, the knowledge base uses the user context in the request.</p> </li> <li> <p> <code>IDENTITY_ENHANCED_SESSION</code> – The knowledge base uses only the user identity from a trusted identity-enhanced session and ignores any user context in the request.</p> </li> </ul>"
             }
         },
         "com.amazonaws.bedrockagent#ValidateFlowDefinition": {

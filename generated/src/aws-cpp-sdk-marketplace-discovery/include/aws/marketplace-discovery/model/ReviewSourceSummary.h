@@ -35,7 +35,9 @@ class ReviewSourceSummary {
 
   ///@{
   /**
-   * <p>The name of the review source, such as AWS Marketplace.</p>
+   * <p>The name of the review source. This field has one of the following
+   * values:</p> <ul> <li> <p>AWS Marketplace</p> </li> <li> <p>G2</p> </li> <li>
+   * <p>PeerSpot</p> </li> </ul>
    */
   inline const Aws::String& GetSourceName() const { return m_sourceName; }
   inline bool SourceNameHasBeenSet() const { return m_sourceNameHasBeenSet; }
@@ -53,7 +55,11 @@ class ReviewSourceSummary {
 
   ///@{
   /**
-   * <p>The machine-readable identifier of the review source.</p>
+   * <p>The machine-readable identifier of the review source. This field has one of
+   * the following values:</p> <dl> <dt>AWS_MARKETPLACE</dt> <dd> <p>The reviews come
+   * from AWS Marketplace.</p> </dd> <dt>G2</dt> <dd> <p>The reviews come from
+   * G2.</p> </dd> <dt>PEERSPOT</dt> <dd> <p>The reviews come from PeerSpot.</p>
+   * </dd> </dl>
    */
   inline ReviewSourceId GetSourceId() const { return m_sourceId; }
   inline bool SourceIdHasBeenSet() const { return m_sourceIdHasBeenSet; }
@@ -69,7 +75,7 @@ class ReviewSourceSummary {
 
   ///@{
   /**
-   * <p>The URL where the reviews can be accessed at the source.</p>
+   * <p>The URL where you can read the reviews at their source.</p>
    */
   inline const Aws::String& GetSourceUrl() const { return m_sourceUrl; }
   inline bool SourceUrlHasBeenSet() const { return m_sourceUrlHasBeenSet; }

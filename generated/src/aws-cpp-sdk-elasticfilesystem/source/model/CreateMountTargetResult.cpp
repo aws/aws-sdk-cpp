@@ -66,6 +66,10 @@ CreateMountTargetResult& CreateMountTargetResult::operator=(const Aws::AmazonWeb
     m_vpcId = jsonValue.GetString("VpcId");
     m_vpcIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("StatusMessage")) {
+    m_statusMessage = jsonValue.GetString("StatusMessage");
+    m_statusMessageHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

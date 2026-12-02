@@ -22,7 +22,7 @@ namespace AgreementService {
 namespace Model {
 
 /**
- * <p>Defines a short-term free pricing model where the buyers aren’t charged
+ * <p>Defines a short-term free pricing model where the buyers aren't charged
  * anything within a specified limit.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/FreeTrialPricingTerm">AWS
  * API Reference</a></p>
@@ -72,7 +72,8 @@ class FreeTrialPricingTerm {
 
   ///@{
   /**
-   * <p>Duration of the free trial period (5–31 days). </p>
+   * <p>Duration of the free trial period. The allowed duration depends on the
+   * product type. For SaaS products, the free trial lasts 7 to 90 days.</p>
    */
   inline const Aws::String& GetDuration() const { return m_duration; }
   inline bool DurationHasBeenSet() const { return m_durationHasBeenSet; }

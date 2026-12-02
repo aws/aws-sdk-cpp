@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/eks/EKSRequest.h>
 #include <aws/eks/EKS_EXPORTS.h>
+#include <aws/eks/model/WorkloadIdentityConfigRequest.h>
 
 #include <utility>
 
@@ -191,6 +192,45 @@ class UpdatePodIdentityAssociationRequest : public EKSRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The workload identity configuration to change on the association. Omit a
+   * member to keep its current value. To change the template or provider, provide
+   * both ARNs, even if only one changes. Changing the ARNs doesn't change
+   * <code>enabled</code>.</p> <ul> <li> <p> <b>Enable:</b> Set <code>enabled</code>
+   * to <code>true</code>. Provide <code>templateArn</code> and
+   * <code>providerArn</code> unless the association already has them. The trust
+   * policy of the IAM role must allow <code>sts:SetContext</code>. Workload identity
+   * applies only to Pods that are created after it's enabled. Recreate existing Pods
+   * to have them receive the identity.</p> </li> <li> <p> <b>Disable:</b> Set
+   * <code>enabled</code> to <code>false</code>. The association keeps its ARNs, so
+   * you can enable workload identity again without providing them.</p> </li> <li>
+   * <p> <b>Clear the ARNs:</b> Set <code>templateArn</code> and
+   * <code>providerArn</code> to an empty string. You can do this only while workload
+   * identity is disabled, or in the same request that disables it.</p> </li> </ul>
+   * <p>You can't use <code>targetRoleArn</code> while workload identity is enabled.
+   * To switch to workload identity, set <code>enabled</code> to <code>true</code>
+   * and clear <code>targetRoleArn</code> in the same request. To switch back, set
+   * <code>enabled</code> to <code>false</code> and set <code>targetRoleArn</code> in
+   * the same request.</p> <p>Changes to workload identity can take several hours to
+   * take effect. Workloads that are already running might continue to receive new
+   * workload identities until their current session expires, and identities that
+   * were already issued remain valid until they expire.</p>
+   */
+  inline const WorkloadIdentityConfigRequest& GetWorkloadIdentityConfig() const { return m_workloadIdentityConfig; }
+  inline bool WorkloadIdentityConfigHasBeenSet() const { return m_workloadIdentityConfigHasBeenSet; }
+  template <typename WorkloadIdentityConfigT = WorkloadIdentityConfigRequest>
+  void SetWorkloadIdentityConfig(WorkloadIdentityConfigT&& value) {
+    m_workloadIdentityConfigHasBeenSet = true;
+    m_workloadIdentityConfig = std::forward<WorkloadIdentityConfigT>(value);
+  }
+  template <typename WorkloadIdentityConfigT = WorkloadIdentityConfigRequest>
+  UpdatePodIdentityAssociationRequest& WithWorkloadIdentityConfig(WorkloadIdentityConfigT&& value) {
+    SetWorkloadIdentityConfig(std::forward<WorkloadIdentityConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clusterName;
 
@@ -205,6 +245,8 @@ class UpdatePodIdentityAssociationRequest : public EKSRequest {
   Aws::String m_targetRoleArn;
 
   Aws::String m_policy;
+
+  WorkloadIdentityConfigRequest m_workloadIdentityConfig;
   bool m_clusterNameHasBeenSet = false;
   bool m_associationIdHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
@@ -212,6 +254,7 @@ class UpdatePodIdentityAssociationRequest : public EKSRequest {
   bool m_disableSessionTagsHasBeenSet = false;
   bool m_targetRoleArnHasBeenSet = false;
   bool m_policyHasBeenSet = false;
+  bool m_workloadIdentityConfigHasBeenSet = false;
 };
 
 }  // namespace Model

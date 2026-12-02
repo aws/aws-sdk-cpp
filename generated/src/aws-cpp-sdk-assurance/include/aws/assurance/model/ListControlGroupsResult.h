@@ -1,0 +1,104 @@
+﻿/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#pragma once
+#include <aws/assurance/Assurance_EXPORTS.h>
+#include <aws/assurance/model/ControlGroupSummary.h>
+#include <aws/core/http/HttpResponse.h>
+#include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
+#include <aws/crt/cbor/Cbor.h>
+
+#include <utility>
+namespace Aws {
+template <typename RESULT_TYPE>
+class AmazonWebServiceResult;
+
+namespace Utils {
+namespace Cbor {
+class CborValue;
+}  // namespace Cbor
+}  // namespace Utils
+namespace Assurance {
+namespace Model {
+class ListControlGroupsResult {
+ public:
+  AWS_ASSURANCE_API ListControlGroupsResult() = default;
+  AWS_ASSURANCE_API ListControlGroupsResult(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
+  AWS_ASSURANCE_API ListControlGroupsResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
+
+  ///@{
+  /**
+   * <p>The control groups in the framework version, for this page of results.</p>
+   */
+  inline const Aws::Vector<ControlGroupSummary>& GetControlGroups() const { return m_controlGroups; }
+  template <typename ControlGroupsT = Aws::Vector<ControlGroupSummary>>
+  void SetControlGroups(ControlGroupsT&& value) {
+    m_controlGroupsHasBeenSet = true;
+    m_controlGroups = std::forward<ControlGroupsT>(value);
+  }
+  template <typename ControlGroupsT = Aws::Vector<ControlGroupSummary>>
+  ListControlGroupsResult& WithControlGroups(ControlGroupsT&& value) {
+    SetControlGroups(std::forward<ControlGroupsT>(value));
+    return *this;
+  }
+  template <typename ControlGroupsT = ControlGroupSummary>
+  ListControlGroupsResult& AddControlGroups(ControlGroupsT&& value) {
+    m_controlGroupsHasBeenSet = true;
+    m_controlGroups.emplace_back(std::forward<ControlGroupsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The pagination token returned by a previous request. Use it to retrieve the
+   * next page of results. If the value is null, there are no more results to
+   * return.</p>
+   */
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
+  }
+  template <typename NextTokenT = Aws::String>
+  ListControlGroupsResult& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+
+  inline const Aws::String& GetRequestId() const { return m_requestId; }
+  template <typename RequestIdT = Aws::String>
+  void SetRequestId(RequestIdT&& value) {
+    m_requestIdHasBeenSet = true;
+    m_requestId = std::forward<RequestIdT>(value);
+  }
+  template <typename RequestIdT = Aws::String>
+  ListControlGroupsResult& WithRequestId(RequestIdT&& value) {
+    SetRequestId(std::forward<RequestIdT>(value));
+    return *this;
+  }
+  ///@}
+  inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
+
+ private:
+  Aws::Vector<ControlGroupSummary> m_controlGroups;
+
+  Aws::String m_nextToken;
+
+  Aws::String m_requestId;
+  Aws::Http::HttpResponseCode m_HttpResponseCode;
+  bool m_controlGroupsHasBeenSet = false;
+  bool m_nextTokenHasBeenSet = false;
+  bool m_requestIdHasBeenSet = false;
+};
+
+}  // namespace Model
+}  // namespace Assurance
+}  // namespace Aws

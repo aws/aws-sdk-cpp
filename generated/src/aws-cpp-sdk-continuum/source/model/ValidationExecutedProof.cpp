@@ -30,6 +30,17 @@ ValidationExecutedProof& ValidationExecutedProof::operator=(JsonView jsonValue) 
     m_observedEffect = ExploitEffectMapper::GetExploitEffectForName(jsonValue.GetString("observedEffect"));
     m_observedEffectHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("setting")) {
+    m_setting = jsonValue.GetObject("setting");
+    m_settingHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("resultMaterials")) {
+    Aws::Utils::Array<JsonView> resultMaterialsJsonList = jsonValue.GetArray("resultMaterials");
+    for (unsigned resultMaterialsIndex = 0; resultMaterialsIndex < resultMaterialsJsonList.GetLength(); ++resultMaterialsIndex) {
+      m_resultMaterials.push_back(resultMaterialsJsonList[resultMaterialsIndex].AsObject());
+    }
+    m_resultMaterialsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +57,18 @@ JsonValue ValidationExecutedProof::Jsonize() const {
 
   if (m_observedEffectHasBeenSet) {
     payload.WithString("observedEffect", ExploitEffectMapper::GetNameForExploitEffect(m_observedEffect));
+  }
+
+  if (m_settingHasBeenSet) {
+    payload.WithObject("setting", m_setting.Jsonize());
+  }
+
+  if (m_resultMaterialsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> resultMaterialsJsonList(m_resultMaterials.size());
+    for (unsigned resultMaterialsIndex = 0; resultMaterialsIndex < resultMaterialsJsonList.GetLength(); ++resultMaterialsIndex) {
+      resultMaterialsJsonList[resultMaterialsIndex].AsObject(m_resultMaterials[resultMaterialsIndex].Jsonize());
+    }
+    payload.WithArray("resultMaterials", std::move(resultMaterialsJsonList));
   }
 
   return payload;

@@ -6,31 +6,35 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/crt/cbor/Cbor.h>
 #include <aws/transcribe/TranscribeService_EXPORTS.h>
 
 #include <utility>
 
 namespace Aws {
 namespace Utils {
-namespace Json {
-class JsonValue;
-class JsonView;
-}  // namespace Json
+namespace Cbor {
+class CborValue;
+}  // namespace Cbor
 }  // namespace Utils
 namespace TranscribeService {
 namespace Model {
 
 /**
- * Encryption configuration for the invocation<p><h3>See Also:</h3>   <a
+ * <p>The encryption configuration for your custom resource. Specify a customer
+ * managed KMS key, and optionally an encryption context, to encrypt your custom
+ * vocabulary, custom vocabulary filter, or custom language model artifacts at
+ * rest. If you do not provide a key, your artifacts are encrypted with an Amazon
+ * Web Services owned key.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/transcribe-2017-10-26/EncryptionConfiguration">AWS
  * API Reference</a></p>
  */
 class EncryptionConfiguration {
  public:
   AWS_TRANSCRIBESERVICE_API EncryptionConfiguration() = default;
-  AWS_TRANSCRIBESERVICE_API EncryptionConfiguration(Aws::Utils::Json::JsonView jsonValue);
-  AWS_TRANSCRIBESERVICE_API EncryptionConfiguration& operator=(Aws::Utils::Json::JsonView jsonValue);
-  AWS_TRANSCRIBESERVICE_API Aws::Utils::Json::JsonValue Jsonize() const;
+  AWS_TRANSCRIBESERVICE_API EncryptionConfiguration(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decoder);
+  AWS_TRANSCRIBESERVICE_API EncryptionConfiguration& operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decoder);
+  AWS_TRANSCRIBESERVICE_API void CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const;
 
   ///@{
   /**

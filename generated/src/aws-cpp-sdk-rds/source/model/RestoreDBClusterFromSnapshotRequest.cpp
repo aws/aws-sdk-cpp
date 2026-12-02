@@ -226,6 +226,18 @@ Aws::String RestoreDBClusterFromSnapshotRequest::SerializePayload() const {
     }
   }
 
+  if (m_dataGroupRestoreConfigurationsHasBeenSet) {
+    if (m_dataGroupRestoreConfigurations.empty()) {
+      ss << "DataGroupRestoreConfigurations=&";
+    } else {
+      unsigned dataGroupRestoreConfigurationsCount = 1;
+      for (auto& item : m_dataGroupRestoreConfigurations) {
+        item.OutputToStream(ss, "DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.", dataGroupRestoreConfigurationsCount, "");
+        dataGroupRestoreConfigurationsCount++;
+      }
+    }
+  }
+
   ss << "Version=2014-10-31";
   return ss.str();
 }

@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/devops-agent/DevOpsAgent_EXPORTS.h>
+#include <aws/devops-agent/model/RegisteredAgentSpaceServiceDetails.h>
 #include <aws/devops-agent/model/RegisteredAzureDevOpsServiceDetails.h>
 #include <aws/devops-agent/model/RegisteredAzureIdentityDetails.h>
 #include <aws/devops-agent/model/RegisteredGitLabServiceDetails.h>
@@ -313,6 +314,25 @@ class AdditionalServiceDetails {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The registered AgentSpace service details. This member is present when the
+   * associated or registered service is of type AgentSpace.</p>
+   */
+  inline const RegisteredAgentSpaceServiceDetails& GetAgentspace() const { return m_agentspace; }
+  inline bool AgentspaceHasBeenSet() const { return m_agentspaceHasBeenSet; }
+  template <typename AgentspaceT = RegisteredAgentSpaceServiceDetails>
+  void SetAgentspace(AgentspaceT&& value) {
+    m_agentspaceHasBeenSet = true;
+    m_agentspace = std::forward<AgentspaceT>(value);
+  }
+  template <typename AgentspaceT = RegisteredAgentSpaceServiceDetails>
+  AdditionalServiceDetails& WithAgentspace(AgentspaceT&& value) {
+    SetAgentspace(std::forward<AgentspaceT>(value));
+    return *this;
+  }
+  ///@}
  private:
   RegisteredGithubServiceDetails m_github;
 
@@ -343,6 +363,8 @@ class AdditionalServiceDetails {
   RegisteredRemoteAgentDetails m_remoteagent;
 
   RegisteredRemoteAgentSigV4Details m_remoteagentsigv4;
+
+  RegisteredAgentSpaceServiceDetails m_agentspace;
   bool m_githubHasBeenSet = false;
   bool m_slackHasBeenSet = false;
   bool m_mcpserverdatadogHasBeenSet = false;
@@ -358,6 +380,7 @@ class AdditionalServiceDetails {
   bool m_mcpserversigv4HasBeenSet = false;
   bool m_remoteagentHasBeenSet = false;
   bool m_remoteagentsigv4HasBeenSet = false;
+  bool m_agentspaceHasBeenSet = false;
 };
 
 }  // namespace Model

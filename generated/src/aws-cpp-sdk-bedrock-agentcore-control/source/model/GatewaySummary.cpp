@@ -50,6 +50,10 @@ GatewaySummary& GatewaySummary::operator=(JsonView jsonValue) {
     m_protocolType = GatewayProtocolTypeMapper::GetGatewayProtocolTypeForName(jsonValue.GetString("protocolType"));
     m_protocolTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("workloadIdentityTemplateArn")) {
+    m_workloadIdentityTemplateArn = jsonValue.GetString("workloadIdentityTemplateArn");
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -86,6 +90,10 @@ JsonValue GatewaySummary::Jsonize() const {
 
   if (m_protocolTypeHasBeenSet) {
     payload.WithString("protocolType", GatewayProtocolTypeMapper::GetNameForGatewayProtocolType(m_protocolType));
+  }
+
+  if (m_workloadIdentityTemplateArnHasBeenSet) {
+    payload.WithString("workloadIdentityTemplateArn", m_workloadIdentityTemplateArn);
   }
 
   return payload;

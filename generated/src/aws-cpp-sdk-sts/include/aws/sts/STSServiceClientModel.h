@@ -27,11 +27,16 @@
 #include <aws/sts/model/GetAccessKeyInfoResult.h>
 #include <aws/sts/model/GetCallerIdentityRequest.h>
 #include <aws/sts/model/GetCallerIdentityResult.h>
+#include <aws/sts/model/GetCertificateResult.h>
 #include <aws/sts/model/GetDelegatedAccessTokenResult.h>
 #include <aws/sts/model/GetFederationTokenResult.h>
+#include <aws/sts/model/GetScopedCredentialsRequest.h>
+#include <aws/sts/model/GetScopedCredentialsResult.h>
 #include <aws/sts/model/GetSessionTokenRequest.h>
 #include <aws/sts/model/GetSessionTokenResult.h>
+#include <aws/sts/model/GetTrustBundlesResult.h>
 #include <aws/sts/model/GetWebIdentityTokenResult.h>
+#include <aws/sts/model/IssueWorkloadIdentityContextResult.h>
 /* End of service model headers required in STSClient header */
 
 namespace Aws {
@@ -71,10 +76,14 @@ class AssumeRootRequest;
 class DecodeAuthorizationMessageRequest;
 class GetAccessKeyInfoRequest;
 class GetCallerIdentityRequest;
+class GetCertificateRequest;
 class GetDelegatedAccessTokenRequest;
 class GetFederationTokenRequest;
+class GetScopedCredentialsRequest;
 class GetSessionTokenRequest;
+class GetTrustBundlesRequest;
 class GetWebIdentityTokenRequest;
+class IssueWorkloadIdentityContextRequest;
 /* End of service model forward declarations required in STSClient header */
 
 /* Service model Outcome class definitions */
@@ -85,10 +94,14 @@ typedef Aws::Utils::Outcome<AssumeRootResult, STSError> AssumeRootOutcome;
 typedef Aws::Utils::Outcome<DecodeAuthorizationMessageResult, STSError> DecodeAuthorizationMessageOutcome;
 typedef Aws::Utils::Outcome<GetAccessKeyInfoResult, STSError> GetAccessKeyInfoOutcome;
 typedef Aws::Utils::Outcome<GetCallerIdentityResult, STSError> GetCallerIdentityOutcome;
+typedef Aws::Utils::Outcome<GetCertificateResult, STSError> GetCertificateOutcome;
 typedef Aws::Utils::Outcome<GetDelegatedAccessTokenResult, STSError> GetDelegatedAccessTokenOutcome;
 typedef Aws::Utils::Outcome<GetFederationTokenResult, STSError> GetFederationTokenOutcome;
+typedef Aws::Utils::Outcome<GetScopedCredentialsResult, STSError> GetScopedCredentialsOutcome;
 typedef Aws::Utils::Outcome<GetSessionTokenResult, STSError> GetSessionTokenOutcome;
+typedef Aws::Utils::Outcome<GetTrustBundlesResult, STSError> GetTrustBundlesOutcome;
 typedef Aws::Utils::Outcome<GetWebIdentityTokenResult, STSError> GetWebIdentityTokenOutcome;
+typedef Aws::Utils::Outcome<IssueWorkloadIdentityContextResult, STSError> IssueWorkloadIdentityContextOutcome;
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
@@ -99,10 +112,14 @@ typedef std::future<AssumeRootOutcome> AssumeRootOutcomeCallable;
 typedef std::future<DecodeAuthorizationMessageOutcome> DecodeAuthorizationMessageOutcomeCallable;
 typedef std::future<GetAccessKeyInfoOutcome> GetAccessKeyInfoOutcomeCallable;
 typedef std::future<GetCallerIdentityOutcome> GetCallerIdentityOutcomeCallable;
+typedef std::future<GetCertificateOutcome> GetCertificateOutcomeCallable;
 typedef std::future<GetDelegatedAccessTokenOutcome> GetDelegatedAccessTokenOutcomeCallable;
 typedef std::future<GetFederationTokenOutcome> GetFederationTokenOutcomeCallable;
+typedef std::future<GetScopedCredentialsOutcome> GetScopedCredentialsOutcomeCallable;
 typedef std::future<GetSessionTokenOutcome> GetSessionTokenOutcomeCallable;
+typedef std::future<GetTrustBundlesOutcome> GetTrustBundlesOutcomeCallable;
 typedef std::future<GetWebIdentityTokenOutcome> GetWebIdentityTokenOutcomeCallable;
+typedef std::future<IssueWorkloadIdentityContextOutcome> IssueWorkloadIdentityContextOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
 
@@ -130,18 +147,31 @@ typedef std::function<void(const STSClient*, const Model::GetAccessKeyInfoReques
 typedef std::function<void(const STSClient*, const Model::GetCallerIdentityRequest&, const Model::GetCallerIdentityOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetCallerIdentityResponseReceivedHandler;
+typedef std::function<void(const STSClient*, const Model::GetCertificateRequest&, const Model::GetCertificateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetCertificateResponseReceivedHandler;
 typedef std::function<void(const STSClient*, const Model::GetDelegatedAccessTokenRequest&, const Model::GetDelegatedAccessTokenOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetDelegatedAccessTokenResponseReceivedHandler;
 typedef std::function<void(const STSClient*, const Model::GetFederationTokenRequest&, const Model::GetFederationTokenOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetFederationTokenResponseReceivedHandler;
+typedef std::function<void(const STSClient*, const Model::GetScopedCredentialsRequest&, const Model::GetScopedCredentialsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetScopedCredentialsResponseReceivedHandler;
 typedef std::function<void(const STSClient*, const Model::GetSessionTokenRequest&, const Model::GetSessionTokenOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetSessionTokenResponseReceivedHandler;
+typedef std::function<void(const STSClient*, const Model::GetTrustBundlesRequest&, const Model::GetTrustBundlesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetTrustBundlesResponseReceivedHandler;
 typedef std::function<void(const STSClient*, const Model::GetWebIdentityTokenRequest&, const Model::GetWebIdentityTokenOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetWebIdentityTokenResponseReceivedHandler;
+typedef std::function<void(const STSClient*, const Model::IssueWorkloadIdentityContextRequest&,
+                           const Model::IssueWorkloadIdentityContextOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    IssueWorkloadIdentityContextResponseReceivedHandler;
 /* End of service model async handlers definitions */
 }  // namespace STS
 }  // namespace Aws

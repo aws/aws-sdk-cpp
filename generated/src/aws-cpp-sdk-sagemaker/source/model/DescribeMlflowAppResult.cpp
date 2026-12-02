@@ -46,6 +46,10 @@ DescribeMlflowAppResult& DescribeMlflowAppResult::operator=(const Aws::AmazonWeb
     m_kmsKeyId = jsonValue.GetString("KmsKeyId");
     m_kmsKeyIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AccessControlConfiguration")) {
+    m_accessControlConfiguration = jsonValue.GetObject("AccessControlConfiguration");
+    m_accessControlConfigurationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("Status")) {
     m_status = MlflowAppStatusMapper::GetMlflowAppStatusForName(jsonValue.GetString("Status"));
     m_statusHasBeenSet = true;

@@ -52,6 +52,28 @@ RepositoryCatalogData& RepositoryCatalogData::operator=(JsonView jsonValue) {
     m_marketplaceCertified = jsonValue.GetBool("marketplaceCertified");
     m_marketplaceCertifiedHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("categories")) {
+    Aws::Utils::Array<JsonView> categoriesJsonList = jsonValue.GetArray("categories");
+    for (unsigned categoriesIndex = 0; categoriesIndex < categoriesJsonList.GetLength(); ++categoriesIndex) {
+      m_categories.push_back(RepositoryCategoryMapper::GetRepositoryCategoryForName(categoriesJsonList[categoriesIndex].AsString()));
+    }
+    m_categoriesHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("badges")) {
+    Aws::Utils::Array<JsonView> badgesJsonList = jsonValue.GetArray("badges");
+    for (unsigned badgesIndex = 0; badgesIndex < badgesJsonList.GetLength(); ++badgesIndex) {
+      m_badges.push_back(RepositoryBadgeMapper::GetRepositoryBadgeForName(badgesJsonList[badgesIndex].AsString()));
+    }
+    m_badgesHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("artifactTypes")) {
+    Aws::Utils::Array<JsonView> artifactTypesJsonList = jsonValue.GetArray("artifactTypes");
+    for (unsigned artifactTypesIndex = 0; artifactTypesIndex < artifactTypesJsonList.GetLength(); ++artifactTypesIndex) {
+      m_artifactTypes.push_back(
+          RepositoryArtifactTypeMapper::GetRepositoryArtifactTypeForName(artifactTypesJsonList[artifactTypesIndex].AsString()));
+    }
+    m_artifactTypesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -92,6 +114,31 @@ JsonValue RepositoryCatalogData::Jsonize() const {
 
   if (m_marketplaceCertifiedHasBeenSet) {
     payload.WithBool("marketplaceCertified", m_marketplaceCertified);
+  }
+
+  if (m_categoriesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> categoriesJsonList(m_categories.size());
+    for (unsigned categoriesIndex = 0; categoriesIndex < categoriesJsonList.GetLength(); ++categoriesIndex) {
+      categoriesJsonList[categoriesIndex].AsString(RepositoryCategoryMapper::GetNameForRepositoryCategory(m_categories[categoriesIndex]));
+    }
+    payload.WithArray("categories", std::move(categoriesJsonList));
+  }
+
+  if (m_badgesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> badgesJsonList(m_badges.size());
+    for (unsigned badgesIndex = 0; badgesIndex < badgesJsonList.GetLength(); ++badgesIndex) {
+      badgesJsonList[badgesIndex].AsString(RepositoryBadgeMapper::GetNameForRepositoryBadge(m_badges[badgesIndex]));
+    }
+    payload.WithArray("badges", std::move(badgesJsonList));
+  }
+
+  if (m_artifactTypesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> artifactTypesJsonList(m_artifactTypes.size());
+    for (unsigned artifactTypesIndex = 0; artifactTypesIndex < artifactTypesJsonList.GetLength(); ++artifactTypesIndex) {
+      artifactTypesJsonList[artifactTypesIndex].AsString(
+          RepositoryArtifactTypeMapper::GetNameForRepositoryArtifactType(m_artifactTypes[artifactTypesIndex]));
+    }
+    payload.WithArray("artifactTypes", std::move(artifactTypesJsonList));
   }
 
   return payload;

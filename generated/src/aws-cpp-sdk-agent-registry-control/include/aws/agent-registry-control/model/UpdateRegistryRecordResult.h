@@ -5,9 +5,11 @@
 
 #pragma once
 #include <aws/agent-registry-control/AgentRegistryControl_EXPORTS.h>
+#include <aws/agent-registry-control/model/AuthorizationData.h>
 #include <aws/agent-registry-control/model/CustomMetadataSchemaComplianceStatus.h>
 #include <aws/agent-registry-control/model/Descriptors.h>
 #include <aws/agent-registry-control/model/Provenance.h>
+#include <aws/agent-registry-control/model/QuarantineStatus.h>
 #include <aws/agent-registry-control/model/RecordType.h>
 #include <aws/agent-registry-control/model/RegistryRecordStatus.h>
 #include <aws/core/http/HttpResponse.h>
@@ -196,7 +198,10 @@ class UpdateRegistryRecordResult {
 
   ///@{
   /**
-   * <p>The lifecycle status of the registry record.</p>
+   * <p>The lifecycle status of the registry record. <code>UPDATE_PENDING_AUTH</code>
+   * means that the update waits for a GitHub user to authorize access before the
+   * record synchronizes from its GitHub source. For the authorization link, see
+   * <code>authorizationData</code>.</p>
    */
   inline RegistryRecordStatus GetStatus() const { return m_status; }
   inline void SetStatus(RegistryRecordStatus value) {
@@ -360,6 +365,96 @@ class UpdateRegistryRecordResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The quarantine status of the workload that the record describes. Absent when
+   * the workload is not quarantined.</p>
+   */
+  inline QuarantineStatus GetQuarantineStatus() const { return m_quarantineStatus; }
+  inline void SetQuarantineStatus(QuarantineStatus value) {
+    m_quarantineStatusHasBeenSet = true;
+    m_quarantineStatus = value;
+  }
+  inline UpdateRegistryRecordResult& WithQuarantineStatus(QuarantineStatus value) {
+    SetQuarantineStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Web Services account ID that quarantined the workload.</p>
+   */
+  inline const Aws::String& GetQuarantinedBy() const { return m_quarantinedBy; }
+  template <typename QuarantinedByT = Aws::String>
+  void SetQuarantinedBy(QuarantinedByT&& value) {
+    m_quarantinedByHasBeenSet = true;
+    m_quarantinedBy = std::forward<QuarantinedByT>(value);
+  }
+  template <typename QuarantinedByT = Aws::String>
+  UpdateRegistryRecordResult& WithQuarantinedBy(QuarantinedByT&& value) {
+    SetQuarantinedBy(std::forward<QuarantinedByT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The timestamp when the workload was quarantined.</p>
+   */
+  inline const Aws::Utils::DateTime& GetQuarantinedAt() const { return m_quarantinedAt; }
+  template <typename QuarantinedAtT = Aws::Utils::DateTime>
+  void SetQuarantinedAt(QuarantinedAtT&& value) {
+    m_quarantinedAtHasBeenSet = true;
+    m_quarantinedAt = std::forward<QuarantinedAtT>(value);
+  }
+  template <typename QuarantinedAtT = Aws::Utils::DateTime>
+  UpdateRegistryRecordResult& WithQuarantinedAt(QuarantinedAtT&& value) {
+    SetQuarantinedAt(std::forward<QuarantinedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The reason that the account in <code>quarantinedBy</code> gave for the
+   * quarantine.</p>
+   */
+  inline const Aws::String& GetQuarantineReason() const { return m_quarantineReason; }
+  template <typename QuarantineReasonT = Aws::String>
+  void SetQuarantineReason(QuarantineReasonT&& value) {
+    m_quarantineReasonHasBeenSet = true;
+    m_quarantineReason = std::forward<QuarantineReasonT>(value);
+  }
+  template <typename QuarantineReasonT = Aws::String>
+  UpdateRegistryRecordResult& WithQuarantineReason(QuarantineReasonT&& value) {
+    SetQuarantineReason(std::forward<QuarantineReasonT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The authorization that a GitHub user must complete before the record's
+   * synchronization starts. Present only in this response, and only while the status
+   * is <code>UPDATE_PENDING_AUTH</code>. If the status is
+   * <code>UPDATE_PENDING_AUTH</code> but this member is absent, call
+   * <code>UpdateRegistryRecord</code> again with <code>triggerSynchronization</code>
+   * to get a new authorization link.</p>
+   */
+  inline const AuthorizationData& GetAuthorizationData() const { return m_authorizationData; }
+  template <typename AuthorizationDataT = AuthorizationData>
+  void SetAuthorizationData(AuthorizationDataT&& value) {
+    m_authorizationDataHasBeenSet = true;
+    m_authorizationData = std::forward<AuthorizationDataT>(value);
+  }
+  template <typename AuthorizationDataT = AuthorizationData>
+  UpdateRegistryRecordResult& WithAuthorizationData(AuthorizationDataT&& value) {
+    SetAuthorizationData(std::forward<AuthorizationDataT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -412,6 +507,16 @@ class UpdateRegistryRecordResult {
 
   CustomMetadataSchemaComplianceStatus m_customMetadataSchemaComplianceStatus{CustomMetadataSchemaComplianceStatus::NOT_SET};
 
+  QuarantineStatus m_quarantineStatus{QuarantineStatus::NOT_SET};
+
+  Aws::String m_quarantinedBy;
+
+  Aws::Utils::DateTime m_quarantinedAt{};
+
+  Aws::String m_quarantineReason;
+
+  AuthorizationData m_authorizationData;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_registryArnHasBeenSet = false;
@@ -432,6 +537,11 @@ class UpdateRegistryRecordResult {
   bool m_createdByHasBeenSet = false;
   bool m_customMetadataHasBeenSet = false;
   bool m_customMetadataSchemaComplianceStatusHasBeenSet = false;
+  bool m_quarantineStatusHasBeenSet = false;
+  bool m_quarantinedByHasBeenSet = false;
+  bool m_quarantinedAtHasBeenSet = false;
+  bool m_quarantineReasonHasBeenSet = false;
+  bool m_authorizationDataHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -143,6 +143,33 @@ class AlertFilterCriteria {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR
+   * semantics). Alerts with a telemetryRule never match, and an unknown id matches
+   * nothing. Combines with the other filters using AND; it is not part of the {@code
+   * names}, {@code namePrefix}, {@code ids} exclusion.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetSloIds() const { return m_sloIds; }
+  inline bool SloIdsHasBeenSet() const { return m_sloIdsHasBeenSet; }
+  template <typename SloIdsT = Aws::Vector<Aws::String>>
+  void SetSloIds(SloIdsT&& value) {
+    m_sloIdsHasBeenSet = true;
+    m_sloIds = std::forward<SloIdsT>(value);
+  }
+  template <typename SloIdsT = Aws::Vector<Aws::String>>
+  AlertFilterCriteria& WithSloIds(SloIdsT&& value) {
+    SetSloIds(std::forward<SloIdsT>(value));
+    return *this;
+  }
+  template <typename SloIdsT = Aws::String>
+  AlertFilterCriteria& AddSloIds(SloIdsT&& value) {
+    m_sloIdsHasBeenSet = true;
+    m_sloIds.emplace_back(std::forward<SloIdsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Aws::String> m_names;
 
@@ -153,11 +180,14 @@ class AlertFilterCriteria {
   Aws::Vector<AlertState> m_stateValue;
 
   bool m_notificationsEnabled{false};
+
+  Aws::Vector<Aws::String> m_sloIds;
   bool m_namesHasBeenSet = false;
   bool m_namePrefixHasBeenSet = false;
   bool m_idsHasBeenSet = false;
   bool m_stateValueHasBeenSet = false;
   bool m_notificationsEnabledHasBeenSet = false;
+  bool m_sloIdsHasBeenSet = false;
 };
 
 }  // namespace Model

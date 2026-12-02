@@ -8,6 +8,7 @@
 #include <aws/cloudwatchomni/model/LogMetadata.h>
 #include <aws/cloudwatchomni/model/MetricMetadata.h>
 #include <aws/cloudwatchomni/model/NodeSemantics.h>
+#include <aws/cloudwatchomni/model/ProfileMetadata.h>
 #include <aws/cloudwatchomni/model/TraceMetadata.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/crt/cbor/Cbor.h>
@@ -130,6 +131,32 @@ class Metadata {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Profile query selectors. Attributes within one block are ANDed, and blocks
+   * are ORed. Present on nodes only. Label names and values match the Profile query
+   * API exactly. Returned when the request sets includeMetadata.</p>
+   */
+  inline const Aws::Vector<ProfileMetadata>& GetProfiles() const { return m_profiles; }
+  inline bool ProfilesHasBeenSet() const { return m_profilesHasBeenSet; }
+  template <typename ProfilesT = Aws::Vector<ProfileMetadata>>
+  void SetProfiles(ProfilesT&& value) {
+    m_profilesHasBeenSet = true;
+    m_profiles = std::forward<ProfilesT>(value);
+  }
+  template <typename ProfilesT = Aws::Vector<ProfileMetadata>>
+  Metadata& WithProfiles(ProfilesT&& value) {
+    SetProfiles(std::forward<ProfilesT>(value));
+    return *this;
+  }
+  template <typename ProfilesT = ProfileMetadata>
+  Metadata& AddProfiles(ProfilesT&& value) {
+    m_profilesHasBeenSet = true;
+    m_profiles.emplace_back(std::forward<ProfilesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<MetricMetadata> m_metrics;
 
@@ -138,10 +165,13 @@ class Metadata {
   Aws::Vector<LogMetadata> m_logs;
 
   Aws::Vector<TraceMetadata> m_traces;
+
+  Aws::Vector<ProfileMetadata> m_profiles;
   bool m_metricsHasBeenSet = false;
   bool m_semanticsHasBeenSet = false;
   bool m_logsHasBeenSet = false;
   bool m_tracesHasBeenSet = false;
+  bool m_profilesHasBeenSet = false;
 };
 
 }  // namespace Model

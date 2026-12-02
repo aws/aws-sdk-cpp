@@ -27,9 +27,11 @@
 #include <aws/route53/model/ChangeTagsForResourceRequest.h>
 #include <aws/route53/model/CreateCidrCollectionRequest.h>
 #include <aws/route53/model/CreateHealthCheckRequest.h>
+#include <aws/route53/model/CreateHealthCheckSourceRequest.h>
 #include <aws/route53/model/CreateHostedZoneRequest.h>
 #include <aws/route53/model/CreateKeySigningKeyRequest.h>
 #include <aws/route53/model/CreateQueryLoggingConfigRequest.h>
+#include <aws/route53/model/CreateResourceRecordSetProtectionsRequest.h>
 #include <aws/route53/model/CreateReusableDelegationSetRequest.h>
 #include <aws/route53/model/CreateTrafficPolicyInstanceRequest.h>
 #include <aws/route53/model/CreateTrafficPolicyRequest.h>
@@ -38,9 +40,11 @@
 #include <aws/route53/model/DeactivateKeySigningKeyRequest.h>
 #include <aws/route53/model/DeleteCidrCollectionRequest.h>
 #include <aws/route53/model/DeleteHealthCheckRequest.h>
+#include <aws/route53/model/DeleteHealthCheckSourceRequest.h>
 #include <aws/route53/model/DeleteHostedZoneRequest.h>
 #include <aws/route53/model/DeleteKeySigningKeyRequest.h>
 #include <aws/route53/model/DeleteQueryLoggingConfigRequest.h>
+#include <aws/route53/model/DeleteResourceRecordSetProtectionsRequest.h>
 #include <aws/route53/model/DeleteReusableDelegationSetRequest.h>
 #include <aws/route53/model/DeleteTrafficPolicyInstanceRequest.h>
 #include <aws/route53/model/DeleteTrafficPolicyRequest.h>
@@ -56,7 +60,9 @@
 #include <aws/route53/model/GetHealthCheckCountRequest.h>
 #include <aws/route53/model/GetHealthCheckLastFailureReasonRequest.h>
 #include <aws/route53/model/GetHealthCheckRequest.h>
+#include <aws/route53/model/GetHealthCheckSourceRequest.h>
 #include <aws/route53/model/GetHealthCheckStatusRequest.h>
+#include <aws/route53/model/GetHostedZoneChangeBatchRequest.h>
 #include <aws/route53/model/GetHostedZoneCountRequest.h>
 #include <aws/route53/model/GetHostedZoneLimitRequest.h>
 #include <aws/route53/model/GetHostedZoneRequest.h>
@@ -70,11 +76,16 @@
 #include <aws/route53/model/ListCidrCollectionsRequest.h>
 #include <aws/route53/model/ListCidrLocationsRequest.h>
 #include <aws/route53/model/ListGeoLocationsRequest.h>
+#include <aws/route53/model/ListHealthCheckSourcesRequest.h>
+#include <aws/route53/model/ListHealthChecksBySourceRequest.h>
 #include <aws/route53/model/ListHealthChecksRequest.h>
+#include <aws/route53/model/ListHostedZoneChangeBatchesRequest.h>
 #include <aws/route53/model/ListHostedZonesByNameRequest.h>
 #include <aws/route53/model/ListHostedZonesByVPCRequest.h>
 #include <aws/route53/model/ListHostedZonesRequest.h>
 #include <aws/route53/model/ListQueryLoggingConfigsRequest.h>
+#include <aws/route53/model/ListResourceRecordSetChangesRequest.h>
+#include <aws/route53/model/ListResourceRecordSetProtectionsRequest.h>
 #include <aws/route53/model/ListResourceRecordSetsRequest.h>
 #include <aws/route53/model/ListReusableDelegationSetsRequest.h>
 #include <aws/route53/model/ListTagsForResourceRequest.h>
@@ -89,6 +100,7 @@
 #include <aws/route53/model/UpdateHealthCheckRequest.h>
 #include <aws/route53/model/UpdateHostedZoneCommentRequest.h>
 #include <aws/route53/model/UpdateHostedZoneFeaturesRequest.h>
+#include <aws/route53/model/UpdateHostedZoneTierRequest.h>
 #include <aws/route53/model/UpdateTrafficPolicyCommentRequest.h>
 #include <aws/route53/model/UpdateTrafficPolicyInstanceRequest.h>
 #include <smithy/tracing/TracingUtils.h>
@@ -333,6 +345,17 @@ CreateHealthCheckOutcome Route53Client::CreateHealthCheck(const CreateHealthChec
                             : CreateHealthCheckOutcome(std::move(result.GetError()));
 }
 
+CreateHealthCheckSourceOutcome Route53Client::CreateHealthCheckSource(const CreateHealthCheckSourceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/healthchecksource");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateHealthCheckSourceOutcome(result.GetResultWithOwnership())
+                            : CreateHealthCheckSourceOutcome(std::move(result.GetError()));
+}
+
 CreateHostedZoneOutcome Route53Client::CreateHostedZone(const CreateHostedZoneRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -364,6 +387,26 @@ CreateQueryLoggingConfigOutcome Route53Client::CreateQueryLoggingConfig(const Cr
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateQueryLoggingConfigOutcome(result.GetResultWithOwnership())
                             : CreateQueryLoggingConfigOutcome(std::move(result.GetError()));
+}
+
+CreateResourceRecordSetProtectionsOutcome Route53Client::CreateResourceRecordSetProtections(
+    const CreateResourceRecordSetProtectionsRequest& request) const {
+  if (!request.HostedZoneIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateResourceRecordSetProtections", "Required field: HostedZoneId, is not set");
+    return CreateResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/hostedzone/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHostedZoneId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/rrsetprotection");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateResourceRecordSetProtectionsOutcome(result.GetResultWithOwnership())
+                            : CreateResourceRecordSetProtectionsOutcome(std::move(result.GetError()));
 }
 
 CreateReusableDelegationSetOutcome Route53Client::CreateReusableDelegationSet(const CreateReusableDelegationSetRequest& request) const {
@@ -498,6 +541,24 @@ DeleteHealthCheckOutcome Route53Client::DeleteHealthCheck(const DeleteHealthChec
                             : DeleteHealthCheckOutcome(std::move(result.GetError()));
 }
 
+DeleteHealthCheckSourceOutcome Route53Client::DeleteHealthCheckSource(const DeleteHealthCheckSourceRequest& request) const {
+  if (!request.HealthCheckSourceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteHealthCheckSource", "Required field: HealthCheckSourceId, is not set");
+    return DeleteHealthCheckSourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                               "Missing required field [HealthCheckSourceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/healthchecksource/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHealthCheckSourceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteHealthCheckSourceOutcome(result.GetResultWithOwnership())
+                            : DeleteHealthCheckSourceOutcome(std::move(result.GetError()));
+}
+
 DeleteHostedZoneOutcome Route53Client::DeleteHostedZone(const DeleteHostedZoneRequest& request) const {
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteHostedZone", "Required field: Id, is not set");
@@ -556,6 +617,26 @@ DeleteQueryLoggingConfigOutcome Route53Client::DeleteQueryLoggingConfig(const De
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteQueryLoggingConfigOutcome(result.GetResultWithOwnership())
                             : DeleteQueryLoggingConfigOutcome(std::move(result.GetError()));
+}
+
+DeleteResourceRecordSetProtectionsOutcome Route53Client::DeleteResourceRecordSetProtections(
+    const DeleteResourceRecordSetProtectionsRequest& request) const {
+  if (!request.HostedZoneIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceRecordSetProtections", "Required field: HostedZoneId, is not set");
+    return DeleteResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/hostedzone/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHostedZoneId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/rrsetprotection/delete");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteResourceRecordSetProtectionsOutcome(result.GetResultWithOwnership())
+                            : DeleteResourceRecordSetProtectionsOutcome(std::move(result.GetError()));
 }
 
 DeleteReusableDelegationSetOutcome Route53Client::DeleteReusableDelegationSet(const DeleteReusableDelegationSetRequest& request) const {
@@ -818,6 +899,24 @@ GetHealthCheckLastFailureReasonOutcome Route53Client::GetHealthCheckLastFailureR
                             : GetHealthCheckLastFailureReasonOutcome(std::move(result.GetError()));
 }
 
+GetHealthCheckSourceOutcome Route53Client::GetHealthCheckSource(const GetHealthCheckSourceRequest& request) const {
+  if (!request.HealthCheckSourceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetHealthCheckSource", "Required field: HealthCheckSourceId, is not set");
+    return GetHealthCheckSourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                            "Missing required field [HealthCheckSourceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/healthchecksource/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHealthCheckSourceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetHealthCheckSourceOutcome(result.GetResultWithOwnership())
+                            : GetHealthCheckSourceOutcome(std::move(result.GetError()));
+}
+
 GetHealthCheckStatusOutcome Route53Client::GetHealthCheckStatus(const GetHealthCheckStatusRequest& request) const {
   if (!request.HealthCheckIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHealthCheckStatus", "Required field: HealthCheckId, is not set");
@@ -852,6 +951,31 @@ GetHostedZoneOutcome Route53Client::GetHostedZone(const GetHostedZoneRequest& re
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetHostedZoneOutcome(result.GetResultWithOwnership()) : GetHostedZoneOutcome(std::move(result.GetError()));
+}
+
+GetHostedZoneChangeBatchOutcome Route53Client::GetHostedZoneChangeBatch(const GetHostedZoneChangeBatchRequest& request) const {
+  if (!request.HostedZoneIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetHostedZoneChangeBatch", "Required field: HostedZoneId, is not set");
+    return GetHostedZoneChangeBatchOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [HostedZoneId]", false));
+  }
+  if (!request.ChangeIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetHostedZoneChangeBatch", "Required field: ChangeId, is not set");
+    return GetHostedZoneChangeBatchOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [ChangeId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/hostedzone/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHostedZoneId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/changebatches/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetChangeId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetHostedZoneChangeBatchOutcome(result.GetResultWithOwnership())
+                            : GetHostedZoneChangeBatchOutcome(std::move(result.GetError()));
 }
 
 GetHostedZoneCountOutcome Route53Client::GetHostedZoneCount(const GetHostedZoneCountRequest& request) const {
@@ -1063,6 +1187,17 @@ ListGeoLocationsOutcome Route53Client::ListGeoLocations(const ListGeoLocationsRe
                             : ListGeoLocationsOutcome(std::move(result.GetError()));
 }
 
+ListHealthCheckSourcesOutcome Route53Client::ListHealthCheckSources(const ListHealthCheckSourcesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/healthchecksource");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListHealthCheckSourcesOutcome(result.GetResultWithOwnership())
+                            : ListHealthCheckSourcesOutcome(std::move(result.GetError()));
+}
+
 ListHealthChecksOutcome Route53Client::ListHealthChecks(const ListHealthChecksRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1072,6 +1207,43 @@ ListHealthChecksOutcome Route53Client::ListHealthChecks(const ListHealthChecksRe
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListHealthChecksOutcome(result.GetResultWithOwnership())
                             : ListHealthChecksOutcome(std::move(result.GetError()));
+}
+
+ListHealthChecksBySourceOutcome Route53Client::ListHealthChecksBySource(const ListHealthChecksBySourceRequest& request) const {
+  if (!request.HealthCheckSourceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListHealthChecksBySource", "Required field: HealthCheckSourceId, is not set");
+    return ListHealthChecksBySourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [HealthCheckSourceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/healthchecks/source/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHealthCheckSourceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListHealthChecksBySourceOutcome(result.GetResultWithOwnership())
+                            : ListHealthChecksBySourceOutcome(std::move(result.GetError()));
+}
+
+ListHostedZoneChangeBatchesOutcome Route53Client::ListHostedZoneChangeBatches(const ListHostedZoneChangeBatchesRequest& request) const {
+  if (!request.HostedZoneIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListHostedZoneChangeBatches", "Required field: HostedZoneId, is not set");
+    return ListHostedZoneChangeBatchesOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                   "Missing required field [HostedZoneId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/hostedzone/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHostedZoneId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/changebatches");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListHostedZoneChangeBatchesOutcome(result.GetResultWithOwnership())
+                            : ListHostedZoneChangeBatchesOutcome(std::move(result.GetError()));
 }
 
 ListHostedZonesOutcome Route53Client::ListHostedZones(const ListHostedZonesRequest& request) const {
@@ -1127,6 +1299,45 @@ ListQueryLoggingConfigsOutcome Route53Client::ListQueryLoggingConfigs(const List
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListQueryLoggingConfigsOutcome(result.GetResultWithOwnership())
                             : ListQueryLoggingConfigsOutcome(std::move(result.GetError()));
+}
+
+ListResourceRecordSetChangesOutcome Route53Client::ListResourceRecordSetChanges(const ListResourceRecordSetChangesRequest& request) const {
+  if (!request.HostedZoneIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListResourceRecordSetChanges", "Required field: HostedZoneId, is not set");
+    return ListResourceRecordSetChangesOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                    "Missing required field [HostedZoneId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/hostedzone/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHostedZoneId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/rrsetchanges");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListResourceRecordSetChangesOutcome(result.GetResultWithOwnership())
+                            : ListResourceRecordSetChangesOutcome(std::move(result.GetError()));
+}
+
+ListResourceRecordSetProtectionsOutcome Route53Client::ListResourceRecordSetProtections(
+    const ListResourceRecordSetProtectionsRequest& request) const {
+  if (!request.HostedZoneIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListResourceRecordSetProtections", "Required field: HostedZoneId, is not set");
+    return ListResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/hostedzone/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHostedZoneId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/rrsetprotection");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListResourceRecordSetProtectionsOutcome(result.GetResultWithOwnership())
+                            : ListResourceRecordSetProtectionsOutcome(std::move(result.GetError()));
 }
 
 ListResourceRecordSetsOutcome Route53Client::ListResourceRecordSets(const ListResourceRecordSetsRequest& request) const {
@@ -1382,6 +1593,25 @@ UpdateHostedZoneFeaturesOutcome Route53Client::UpdateHostedZoneFeatures(const Up
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateHostedZoneFeaturesOutcome(result.GetResultWithOwnership())
                             : UpdateHostedZoneFeaturesOutcome(std::move(result.GetError()));
+}
+
+UpdateHostedZoneTierOutcome Route53Client::UpdateHostedZoneTier(const UpdateHostedZoneTierRequest& request) const {
+  if (!request.HostedZoneIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateHostedZoneTier", "Required field: HostedZoneId, is not set");
+    return UpdateHostedZoneTierOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                            "Missing required field [HostedZoneId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2013-04-01/hostedzone/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHostedZoneId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tier");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateHostedZoneTierOutcome(result.GetResultWithOwnership())
+                            : UpdateHostedZoneTierOutcome(std::move(result.GetError()));
 }
 
 UpdateTrafficPolicyCommentOutcome Route53Client::UpdateTrafficPolicyComment(const UpdateTrafficPolicyCommentRequest& request) const {

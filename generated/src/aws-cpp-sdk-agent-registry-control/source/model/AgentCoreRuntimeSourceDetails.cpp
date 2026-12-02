@@ -30,6 +30,10 @@ AgentCoreRuntimeSourceDetails& AgentCoreRuntimeSourceDetails::operator=(JsonView
     m_workloadIdentityDetails = jsonValue.GetObject("workloadIdentityDetails");
     m_workloadIdentityDetailsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("workloadIdentityTemplateArn")) {
+    m_workloadIdentityTemplateArn = jsonValue.GetString("workloadIdentityTemplateArn");
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue AgentCoreRuntimeSourceDetails::Jsonize() const {
 
   if (m_workloadIdentityDetailsHasBeenSet) {
     payload.WithObject("workloadIdentityDetails", m_workloadIdentityDetails.Jsonize());
+  }
+
+  if (m_workloadIdentityTemplateArnHasBeenSet) {
+    payload.WithString("workloadIdentityTemplateArn", m_workloadIdentityTemplateArn);
   }
 
   return payload;

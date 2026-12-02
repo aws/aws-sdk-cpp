@@ -220,23 +220,9 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates a new integration with an external source provider. Repeating an
-   * identical request with the same clientToken returns the original integrationId,
-   * integrationArn, and createdAt. Token records are retained for eight hours after
-   * success or terminal failure, including after the integration is deleted;
-   * replaying a deleted integration's token does not recreate it. An identical
-   * request with a retained terminal failure returns the recorded error.</p>
-   * <p>Reusing a token with different parameters returns ValidationException. A
-   * fresh token starts a new create attempt; if the name is already owned by another
-   * integration, ConflictException includes that integration's identifier. An
-   * attempt still in progress may return ThrottlingException with retryAfterSeconds
-   * set to 1; retry with the same token and identical parameters.</p> <p>GitHub
-   * authorization codes are single use. Retry an unresolved attempt with its
-   * original token and unchanged parameters first. If the service reports a terminal
-   * failure, an expired attempt, or a successful token exchange whose integration
-   * could not be saved, restart GitHub authorization with a fresh token and
-   * authorization code. The service does not checkpoint provider results for
-   * recovery by another request.</p><p><h3>See Also:</h3>   <a
+   * <p>Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda
+   * forwards the API Gateway event (customer identity + FAS) to HoFES, which
+   * executes this operation.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegration">AWS
    * API Reference</a></p>
    */
@@ -259,6 +245,96 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void CreateIntegrationAsync(const CreateIntegrationRequestT& request, const CreateIntegrationResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::CreateIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Evaluates one package against the service-managed malicious-package baseline
+   * and the calling account's policies, and records an immutable decision. Call it
+   * before installing a package to learn whether to allow or deny it.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePackageDecision">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreatePackageDecisionOutcome CreatePackageDecision(const Model::CreatePackageDecisionRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreatePackageDecision that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreatePackageDecisionRequestT = Model::CreatePackageDecisionRequest>
+  Model::CreatePackageDecisionOutcomeCallable CreatePackageDecisionCallable(const CreatePackageDecisionRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::CreatePackageDecision, request);
+  }
+
+  /**
+   * An Async wrapper for CreatePackageDecision that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreatePackageDecisionRequestT = Model::CreatePackageDecisionRequest>
+  void CreatePackageDecisionAsync(const CreatePackageDecisionRequestT& request, const CreatePackageDecisionResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::CreatePackageDecision, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a Supply Chain policy in the calling account and Region. A policy
+   * holds up to five deny rules, which CreatePackageDecision evaluates for every
+   * package.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSupplyChainPolicyOutcome CreateSupplyChainPolicy(const Model::CreateSupplyChainPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSupplyChainPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateSupplyChainPolicyRequestT = Model::CreateSupplyChainPolicyRequest>
+  Model::CreateSupplyChainPolicyOutcomeCallable CreateSupplyChainPolicyCallable(const CreateSupplyChainPolicyRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::CreateSupplyChainPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSupplyChainPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateSupplyChainPolicyRequestT = Model::CreateSupplyChainPolicyRequest>
+  void CreateSupplyChainPolicyAsync(const CreateSupplyChainPolicyRequestT& request,
+                                    const CreateSupplyChainPolicyResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::CreateSupplyChainPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a policy exception that suppresses specific rules of one policy,
+   * customer-managed or service-managed, for packages that match a package identity,
+   * until the exception expires. An exception never produces an allow decision on
+   * its own.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicyException">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSupplyChainPolicyExceptionOutcome CreateSupplyChainPolicyException(
+      const Model::CreateSupplyChainPolicyExceptionRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSupplyChainPolicyException that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename CreateSupplyChainPolicyExceptionRequestT = Model::CreateSupplyChainPolicyExceptionRequest>
+  Model::CreateSupplyChainPolicyExceptionOutcomeCallable CreateSupplyChainPolicyExceptionCallable(
+      const CreateSupplyChainPolicyExceptionRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::CreateSupplyChainPolicyException, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSupplyChainPolicyException that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateSupplyChainPolicyExceptionRequestT = Model::CreateSupplyChainPolicyExceptionRequest>
+  void CreateSupplyChainPolicyExceptionAsync(const CreateSupplyChainPolicyExceptionRequestT& request,
+                                             const CreateSupplyChainPolicyExceptionResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::CreateSupplyChainPolicyException, request, handler, context);
   }
 
   /**
@@ -317,12 +393,8 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Deletes an integration and releases its name and account quota. Its retained
-   * CreateIntegration token receipt can still replay the original result without
-   * recreating the integration. Shared provider registrations are retained: deleting
-   * one integration does not remove provider access used by another integration. A
-   * fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code
-   * and a new clientToken.</p><p><h3>See Also:</h3>   <a
+   * <p>Deletes a Continuum integration owned by the forwarded customer
+   * account.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteIntegration">AWS
    * API Reference</a></p>
    */
@@ -345,6 +417,64 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void DeleteIntegrationAsync(const DeleteIntegrationRequestT& request, const DeleteIntegrationResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::DeleteIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a policy and every policy exception that references it.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSupplyChainPolicyOutcome DeleteSupplyChainPolicy(const Model::DeleteSupplyChainPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSupplyChainPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteSupplyChainPolicyRequestT = Model::DeleteSupplyChainPolicyRequest>
+  Model::DeleteSupplyChainPolicyOutcomeCallable DeleteSupplyChainPolicyCallable(const DeleteSupplyChainPolicyRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::DeleteSupplyChainPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSupplyChainPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteSupplyChainPolicyRequestT = Model::DeleteSupplyChainPolicyRequest>
+  void DeleteSupplyChainPolicyAsync(const DeleteSupplyChainPolicyRequestT& request,
+                                    const DeleteSupplyChainPolicyResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::DeleteSupplyChainPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a policy exception. Subsequent decisions no longer consider this
+   * exception.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicyException">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSupplyChainPolicyExceptionOutcome DeleteSupplyChainPolicyException(
+      const Model::DeleteSupplyChainPolicyExceptionRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSupplyChainPolicyException that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DeleteSupplyChainPolicyExceptionRequestT = Model::DeleteSupplyChainPolicyExceptionRequest>
+  Model::DeleteSupplyChainPolicyExceptionOutcomeCallable DeleteSupplyChainPolicyExceptionCallable(
+      const DeleteSupplyChainPolicyExceptionRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::DeleteSupplyChainPolicyException, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSupplyChainPolicyException that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteSupplyChainPolicyExceptionRequestT = Model::DeleteSupplyChainPolicyExceptionRequest>
+  void DeleteSupplyChainPolicyExceptionAsync(const DeleteSupplyChainPolicyExceptionRequestT& request,
+                                             const DeleteSupplyChainPolicyExceptionResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::DeleteSupplyChainPolicyException, request, handler, context);
   }
 
   /**
@@ -576,7 +706,8 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Retrieves information about an integration.</p><p><h3>See Also:</h3>   <a
+   * <p>Reads a Continuum integration owned by the forwarded customer
+   * account.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetIntegration">AWS
    * API Reference</a></p>
    */
@@ -598,6 +729,34 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void GetIntegrationAsync(const GetIntegrationRequestT& request, const GetIntegrationResponseReceivedHandler& handler,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::GetIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Returns one package decision owned by the calling account. Never
+   * re-evaluates. Use ListDecisionEvidence to read the evidence recorded for the
+   * decision.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetPackageDecision">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPackageDecisionOutcome GetPackageDecision(const Model::GetPackageDecisionRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPackageDecision that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetPackageDecisionRequestT = Model::GetPackageDecisionRequest>
+  Model::GetPackageDecisionOutcomeCallable GetPackageDecisionCallable(const GetPackageDecisionRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::GetPackageDecision, request);
+  }
+
+  /**
+   * An Async wrapper for GetPackageDecision that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetPackageDecisionRequestT = Model::GetPackageDecisionRequest>
+  void GetPackageDecisionAsync(const GetPackageDecisionRequestT& request, const GetPackageDecisionResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::GetPackageDecision, request, handler, context);
   }
 
   /**
@@ -625,6 +784,123 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void GetResourcePolicyAsync(const GetResourcePolicyRequestT& request, const GetResourcePolicyResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::GetResourcePolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Returns one read-only policy created and managed by an AWS service, such as
+   * the malicious-package baseline. You can read a service-managed policy and create
+   * policy exceptions for it, but you can't change or delete it.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainManagedPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSupplyChainManagedPolicyOutcome GetSupplyChainManagedPolicy(
+      const Model::GetSupplyChainManagedPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSupplyChainManagedPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetSupplyChainManagedPolicyRequestT = Model::GetSupplyChainManagedPolicyRequest>
+  Model::GetSupplyChainManagedPolicyOutcomeCallable GetSupplyChainManagedPolicyCallable(
+      const GetSupplyChainManagedPolicyRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::GetSupplyChainManagedPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for GetSupplyChainManagedPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetSupplyChainManagedPolicyRequestT = Model::GetSupplyChainManagedPolicyRequest>
+  void GetSupplyChainManagedPolicyAsync(const GetSupplyChainManagedPolicyRequestT& request,
+                                        const GetSupplyChainManagedPolicyResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::GetSupplyChainManagedPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Returns one policy owned by the calling account. The path identifier is the
+   * opaque ID returned by CreateSupplyChainPolicy.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSupplyChainPolicyOutcome GetSupplyChainPolicy(const Model::GetSupplyChainPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSupplyChainPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetSupplyChainPolicyRequestT = Model::GetSupplyChainPolicyRequest>
+  Model::GetSupplyChainPolicyOutcomeCallable GetSupplyChainPolicyCallable(const GetSupplyChainPolicyRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::GetSupplyChainPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for GetSupplyChainPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetSupplyChainPolicyRequestT = Model::GetSupplyChainPolicyRequest>
+  void GetSupplyChainPolicyAsync(const GetSupplyChainPolicyRequestT& request, const GetSupplyChainPolicyResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::GetSupplyChainPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Returns one policy exception owned by the calling account, with its status
+   * computed from expiresAt. The path identifier is the opaque ID returned by
+   * CreateSupplyChainPolicyException.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicyException">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSupplyChainPolicyExceptionOutcome GetSupplyChainPolicyException(
+      const Model::GetSupplyChainPolicyExceptionRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSupplyChainPolicyException that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetSupplyChainPolicyExceptionRequestT = Model::GetSupplyChainPolicyExceptionRequest>
+  Model::GetSupplyChainPolicyExceptionOutcomeCallable GetSupplyChainPolicyExceptionCallable(
+      const GetSupplyChainPolicyExceptionRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::GetSupplyChainPolicyException, request);
+  }
+
+  /**
+   * An Async wrapper for GetSupplyChainPolicyException that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetSupplyChainPolicyExceptionRequestT = Model::GetSupplyChainPolicyExceptionRequest>
+  void GetSupplyChainPolicyExceptionAsync(const GetSupplyChainPolicyExceptionRequestT& request,
+                                          const GetSupplyChainPolicyExceptionResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::GetSupplyChainPolicyException, request, handler, context);
+  }
+
+  /**
+   * <p>Returns metadata for one vulnerability ID, such as an ID from
+   * MandatoryBaselineEvidence.vulnerabilityIds.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetVulnerability">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetVulnerabilityOutcome GetVulnerability(const Model::GetVulnerabilityRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetVulnerability that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetVulnerabilityRequestT = Model::GetVulnerabilityRequest>
+  Model::GetVulnerabilityOutcomeCallable GetVulnerabilityCallable(const GetVulnerabilityRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::GetVulnerability, request);
+  }
+
+  /**
+   * An Async wrapper for GetVulnerability that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetVulnerabilityRequestT = Model::GetVulnerabilityRequest>
+  void GetVulnerabilityAsync(const GetVulnerabilityRequestT& request, const GetVulnerabilityResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::GetVulnerability, request, handler, context);
   }
 
   /**
@@ -828,6 +1104,34 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns the immutable evidence recorded for one decision: which baseline,
+   * rules, and policy exceptions applied to the package. Never
+   * re-evaluates.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListDecisionEvidence">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListDecisionEvidenceOutcome ListDecisionEvidence(const Model::ListDecisionEvidenceRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListDecisionEvidence that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListDecisionEvidenceRequestT = Model::ListDecisionEvidenceRequest>
+  Model::ListDecisionEvidenceOutcomeCallable ListDecisionEvidenceCallable(const ListDecisionEvidenceRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListDecisionEvidence, request);
+  }
+
+  /**
+   * An Async wrapper for ListDecisionEvidence that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListDecisionEvidenceRequestT = Model::ListDecisionEvidenceRequest>
+  void ListDecisionEvidenceAsync(const ListDecisionEvidenceRequestT& request, const ListDecisionEvidenceResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListDecisionEvidence, request, handler, context);
+  }
+
+  /**
    * <p>Lists all environments in your account in descending environmentId order.
    * This complete-inventory operation intentionally has no response filters; see the
    * input documentation for the API standards justification.</p><p><h3>See
@@ -858,8 +1162,8 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Lists the integrations in your account in descending integrationId
-   * order.</p><p><h3>See Also:</h3>   <a
+   * <p>Lists Continuum integrations owned by the forwarded customer
+   * account.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrations">AWS
    * API Reference</a></p>
    */
@@ -883,6 +1187,118 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                              const ListIntegrationsRequestT& request = {}) const {
     return SubmitAsync(&ContinuumClient::ListIntegrations, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the package decisions made for the calling account, newest first by
+   * completedAt. Decisions are retained for 45 days.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPackageDecisions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPackageDecisionsOutcome ListPackageDecisions(const Model::ListPackageDecisionsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListPackageDecisions that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPackageDecisionsRequestT = Model::ListPackageDecisionsRequest>
+  Model::ListPackageDecisionsOutcomeCallable ListPackageDecisionsCallable(const ListPackageDecisionsRequestT& request = {}) const {
+    return SubmitCallable(&ContinuumClient::ListPackageDecisions, request);
+  }
+
+  /**
+   * An Async wrapper for ListPackageDecisions that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListPackageDecisionsRequestT = Model::ListPackageDecisionsRequest>
+  void ListPackageDecisionsAsync(const ListPackageDecisionsResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                 const ListPackageDecisionsRequestT& request = {}) const {
+    return SubmitAsync(&ContinuumClient::ListPackageDecisions, request, handler, context);
+  }
+
+  /**
+   * <p>Lists customer-managed and service-managed policies visible to the calling
+   * account in the current Region.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicies">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSupplyChainPoliciesOutcome ListSupplyChainPolicies(const Model::ListSupplyChainPoliciesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListSupplyChainPolicies that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListSupplyChainPoliciesRequestT = Model::ListSupplyChainPoliciesRequest>
+  Model::ListSupplyChainPoliciesOutcomeCallable ListSupplyChainPoliciesCallable(const ListSupplyChainPoliciesRequestT& request = {}) const {
+    return SubmitCallable(&ContinuumClient::ListSupplyChainPolicies, request);
+  }
+
+  /**
+   * An Async wrapper for ListSupplyChainPolicies that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListSupplyChainPoliciesRequestT = Model::ListSupplyChainPoliciesRequest>
+  void ListSupplyChainPoliciesAsync(const ListSupplyChainPoliciesResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                    const ListSupplyChainPoliciesRequestT& request = {}) const {
+    return SubmitAsync(&ContinuumClient::ListSupplyChainPolicies, request, handler, context);
+  }
+
+  /**
+   * <p>Lists policy exceptions owned by the calling account in the current
+   * Region.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicyExceptions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSupplyChainPolicyExceptionsOutcome ListSupplyChainPolicyExceptions(
+      const Model::ListSupplyChainPolicyExceptionsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListSupplyChainPolicyExceptions that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListSupplyChainPolicyExceptionsRequestT = Model::ListSupplyChainPolicyExceptionsRequest>
+  Model::ListSupplyChainPolicyExceptionsOutcomeCallable ListSupplyChainPolicyExceptionsCallable(
+      const ListSupplyChainPolicyExceptionsRequestT& request = {}) const {
+    return SubmitCallable(&ContinuumClient::ListSupplyChainPolicyExceptions, request);
+  }
+
+  /**
+   * An Async wrapper for ListSupplyChainPolicyExceptions that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListSupplyChainPolicyExceptionsRequestT = Model::ListSupplyChainPolicyExceptionsRequest>
+  void ListSupplyChainPolicyExceptionsAsync(const ListSupplyChainPolicyExceptionsResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                            const ListSupplyChainPolicyExceptionsRequestT& request = {}) const {
+    return SubmitAsync(&ContinuumClient::ListSupplyChainPolicyExceptions, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the tags on a Continuum resource.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTagsForResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListTagsForResourceOutcome ListTagsForResource(const Model::ListTagsForResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListTagsForResource that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListTagsForResourceRequestT = Model::ListTagsForResourceRequest>
+  Model::ListTagsForResourceOutcomeCallable ListTagsForResourceCallable(const ListTagsForResourceRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListTagsForResource, request);
+  }
+
+  /**
+   * An Async wrapper for ListTagsForResource that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListTagsForResourceRequestT = Model::ListTagsForResourceRequest>
+  void ListTagsForResourceAsync(const ListTagsForResourceRequestT& request, const ListTagsForResourceResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListTagsForResource, request, handler, context);
   }
 
   /**
@@ -913,11 +1329,11 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Starts an OAuth authorization for a new integration and returns the values
-   * the caller sends to the provider's authorization endpoint. The authorization
-   * belongs to the calling AWS account, can be redeemed once by CreateIntegration
-   * from that same account, and expires after ten minutes.</p><p><h3>See Also:</h3>
-   * <a
+   * <p>Starts an OAuth authorization for a new Continuum integration. Returns a
+   * server-stored OAuth <code>state</code> nonce and the PKCE code challenge for the
+   * matching code verifier HoFES retains. The caller sends the state and code
+   * challenge to the provider's authorize endpoint; CreateIntegration redeems the
+   * authorization code with the matching state.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartIntegrationAuthorization">AWS
    * API Reference</a></p>
    */
@@ -943,6 +1359,59 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
                                           const StartIntegrationAuthorizationResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::StartIntegrationAuthorization, request, handler, context);
+  }
+
+  /**
+   * <p>Adds tags to a Continuum resource, or changes the values of tags that it
+   * already has. Tags that the request doesn't name stay as they are.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TagResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::TagResourceOutcome TagResource(const Model::TagResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for TagResource that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename TagResourceRequestT = Model::TagResourceRequest>
+  Model::TagResourceOutcomeCallable TagResourceCallable(const TagResourceRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::TagResource, request);
+  }
+
+  /**
+   * An Async wrapper for TagResource that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename TagResourceRequestT = Model::TagResourceRequest>
+  void TagResourceAsync(const TagResourceRequestT& request, const TagResourceResponseReceivedHandler& handler,
+                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::TagResource, request, handler, context);
+  }
+
+  /**
+   * <p>Removes tags from a Continuum resource. A key that the resource doesn't have
+   * is ignored.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UntagResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UntagResourceOutcome UntagResource(const Model::UntagResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for UntagResource that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename UntagResourceRequestT = Model::UntagResourceRequest>
+  Model::UntagResourceOutcomeCallable UntagResourceCallable(const UntagResourceRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::UntagResource, request);
+  }
+
+  /**
+   * An Async wrapper for UntagResource that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename UntagResourceRequestT = Model::UntagResourceRequest>
+  void UntagResourceAsync(const UntagResourceRequestT& request, const UntagResourceResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::UntagResource, request, handler, context);
   }
 
   /**
@@ -975,8 +1444,8 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Updates the customer-controlled mutable properties of an environment. Only
    * the name, the environment's S3 integration source and repository selections, its
-   * scan frequency, its network policy, and its patch creation policy can be
-   * changed.</p><p><h3>See Also:</h3>   <a
+   * scan frequency, its network policy, its patch creation policy, its focus mode,
+   * and its pentest configuration can be changed.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironment">AWS
    * API Reference</a></p>
    */
@@ -1002,15 +1471,9 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Rotates the credentials used by an Amazon S3 integration. Only S3
-   * integrations can be updated; GitHub integrations cannot be modified. The
-   * integration's name, provider type, and bucket remain fixed.</p> <p>The caller
-   * must have iam:PassRole permission for the supplied role, including when only the
-   * external ID changes. Continuum verifies that the role can be assumed with the
-   * requested external ID and can access the existing bucket before saving both
-   * credentials atomically. Omitting externalId preserves its current value.
-   * Repeating both current credentials leaves updatedAt unchanged, but still
-   * requires authorization and access validation.</p><p><h3>See Also:</h3>   <a
+   * <p>Updates a Continuum integration. Only S3 integrations can be updated today;
+   * GitHub integrations cannot be modified. The integration's name, provider type,
+   * and bucket remain fixed.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateIntegration">AWS
    * API Reference</a></p>
    */
@@ -1033,6 +1496,70 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void UpdateIntegrationAsync(const UpdateIntegrationRequestT& request, const UpdateIntegrationResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::UpdateIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Updates an existing policy. You can change the description, add rules, and
+   * change rules that have no active policy exception. The name can't be changed,
+   * existing rules can't be removed, and rules with an active policy exception can't
+   * be changed until the exception expires or is deleted. The policy's ID, ARN, and
+   * tags don't change.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateSupplyChainPolicyOutcome UpdateSupplyChainPolicy(const Model::UpdateSupplyChainPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateSupplyChainPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateSupplyChainPolicyRequestT = Model::UpdateSupplyChainPolicyRequest>
+  Model::UpdateSupplyChainPolicyOutcomeCallable UpdateSupplyChainPolicyCallable(const UpdateSupplyChainPolicyRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::UpdateSupplyChainPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateSupplyChainPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateSupplyChainPolicyRequestT = Model::UpdateSupplyChainPolicyRequest>
+  void UpdateSupplyChainPolicyAsync(const UpdateSupplyChainPolicyRequestT& request,
+                                    const UpdateSupplyChainPolicyResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::UpdateSupplyChainPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Replaces the mutable fields of an active policy exception: the rules it
+   * suppresses, the package it applies to, the justification, and the expiry time.
+   * The name and the referenced policy can't be changed, and an expired exception
+   * can't be updated. The exception's ID, ARN, and tags don't change.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicyException">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateSupplyChainPolicyExceptionOutcome UpdateSupplyChainPolicyException(
+      const Model::UpdateSupplyChainPolicyExceptionRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateSupplyChainPolicyException that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename UpdateSupplyChainPolicyExceptionRequestT = Model::UpdateSupplyChainPolicyExceptionRequest>
+  Model::UpdateSupplyChainPolicyExceptionOutcomeCallable UpdateSupplyChainPolicyExceptionCallable(
+      const UpdateSupplyChainPolicyExceptionRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::UpdateSupplyChainPolicyException, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateSupplyChainPolicyException that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdateSupplyChainPolicyExceptionRequestT = Model::UpdateSupplyChainPolicyExceptionRequest>
+  void UpdateSupplyChainPolicyExceptionAsync(const UpdateSupplyChainPolicyExceptionRequestT& request,
+                                             const UpdateSupplyChainPolicyExceptionResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::UpdateSupplyChainPolicyException, request, handler, context);
   }
 
   virtual std::shared_ptr<ContinuumEndpointProviderBase>& accessEndpointProvider();

@@ -179,6 +179,7 @@
 #include <aws/drs/model/ListStagingAccountsResult.h>
 #include <aws/drs/model/ListTagsForResourceRequest.h>
 #include <aws/drs/model/ListTagsForResourceResult.h>
+#include <aws/drs/model/MultiAzEnabledType.h>
 #include <aws/drs/model/NetworkInterface.h>
 #include <aws/drs/model/OS.h>
 #include <aws/drs/model/OriginEnvironment.h>

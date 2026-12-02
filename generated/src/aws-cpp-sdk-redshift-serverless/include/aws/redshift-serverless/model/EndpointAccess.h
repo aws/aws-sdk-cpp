@@ -38,60 +38,6 @@ class EndpointAccess {
 
   ///@{
   /**
-   * <p>The DNS address of the endpoint.</p>
-   */
-  inline const Aws::String& GetAddress() const { return m_address; }
-  inline bool AddressHasBeenSet() const { return m_addressHasBeenSet; }
-  template <typename AddressT = Aws::String>
-  void SetAddress(AddressT&& value) {
-    m_addressHasBeenSet = true;
-    m_address = std::forward<AddressT>(value);
-  }
-  template <typename AddressT = Aws::String>
-  EndpointAccess& WithAddress(AddressT&& value) {
-    SetAddress(std::forward<AddressT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The Amazon Resource Name (ARN) of the VPC endpoint.</p>
-   */
-  inline const Aws::String& GetEndpointArn() const { return m_endpointArn; }
-  inline bool EndpointArnHasBeenSet() const { return m_endpointArnHasBeenSet; }
-  template <typename EndpointArnT = Aws::String>
-  void SetEndpointArn(EndpointArnT&& value) {
-    m_endpointArnHasBeenSet = true;
-    m_endpointArn = std::forward<EndpointArnT>(value);
-  }
-  template <typename EndpointArnT = Aws::String>
-  EndpointAccess& WithEndpointArn(EndpointArnT&& value) {
-    SetEndpointArn(std::forward<EndpointArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The time that the endpoint was created.</p>
-   */
-  inline const Aws::Utils::DateTime& GetEndpointCreateTime() const { return m_endpointCreateTime; }
-  inline bool EndpointCreateTimeHasBeenSet() const { return m_endpointCreateTimeHasBeenSet; }
-  template <typename EndpointCreateTimeT = Aws::Utils::DateTime>
-  void SetEndpointCreateTime(EndpointCreateTimeT&& value) {
-    m_endpointCreateTimeHasBeenSet = true;
-    m_endpointCreateTime = std::forward<EndpointCreateTimeT>(value);
-  }
-  template <typename EndpointCreateTimeT = Aws::Utils::DateTime>
-  EndpointAccess& WithEndpointCreateTime(EndpointCreateTimeT&& value) {
-    SetEndpointCreateTime(std::forward<EndpointCreateTimeT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the VPC endpoint.</p>
    */
   inline const Aws::String& GetEndpointName() const { return m_endpointName; }
@@ -128,6 +74,42 @@ class EndpointAccess {
 
   ///@{
   /**
+   * <p>The name of the workgroup associated with the endpoint.</p>
+   */
+  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
+  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
+  template <typename WorkgroupNameT = Aws::String>
+  void SetWorkgroupName(WorkgroupNameT&& value) {
+    m_workgroupNameHasBeenSet = true;
+    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  }
+  template <typename WorkgroupNameT = Aws::String>
+  EndpointAccess& WithWorkgroupName(WorkgroupNameT&& value) {
+    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The time that the endpoint was created.</p>
+   */
+  inline const Aws::Utils::DateTime& GetEndpointCreateTime() const { return m_endpointCreateTime; }
+  inline bool EndpointCreateTimeHasBeenSet() const { return m_endpointCreateTimeHasBeenSet; }
+  template <typename EndpointCreateTimeT = Aws::Utils::DateTime>
+  void SetEndpointCreateTime(EndpointCreateTimeT&& value) {
+    m_endpointCreateTimeHasBeenSet = true;
+    m_endpointCreateTime = std::forward<EndpointCreateTimeT>(value);
+  }
+  template <typename EndpointCreateTimeT = Aws::Utils::DateTime>
+  EndpointAccess& WithEndpointCreateTime(EndpointCreateTimeT&& value) {
+    SetEndpointCreateTime(std::forward<EndpointCreateTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The port number on which Amazon Redshift Serverless accepts incoming
    * connections.</p>
    */
@@ -139,6 +121,24 @@ class EndpointAccess {
   }
   inline EndpointAccess& WithPort(int value) {
     SetPort(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The DNS address of the endpoint.</p>
+   */
+  inline const Aws::String& GetAddress() const { return m_address; }
+  inline bool AddressHasBeenSet() const { return m_addressHasBeenSet; }
+  template <typename AddressT = Aws::String>
+  void SetAddress(AddressT&& value) {
+    m_addressHasBeenSet = true;
+    m_address = std::forward<AddressT>(value);
+  }
+  template <typename AddressT = Aws::String>
+  EndpointAccess& WithAddress(AddressT&& value) {
+    SetAddress(std::forward<AddressT>(value));
     return *this;
   }
   ///@}
@@ -170,24 +170,6 @@ class EndpointAccess {
 
   ///@{
   /**
-   * <p>The connection endpoint for connecting to Amazon Redshift Serverless.</p>
-   */
-  inline const VpcEndpoint& GetVpcEndpoint() const { return m_vpcEndpoint; }
-  inline bool VpcEndpointHasBeenSet() const { return m_vpcEndpointHasBeenSet; }
-  template <typename VpcEndpointT = VpcEndpoint>
-  void SetVpcEndpoint(VpcEndpointT&& value) {
-    m_vpcEndpointHasBeenSet = true;
-    m_vpcEndpoint = std::forward<VpcEndpointT>(value);
-  }
-  template <typename VpcEndpointT = VpcEndpoint>
-  EndpointAccess& WithVpcEndpoint(VpcEndpointT&& value) {
-    SetVpcEndpoint(std::forward<VpcEndpointT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The security groups associated with the endpoint.</p>
    */
   inline const Aws::Vector<VpcSecurityGroupMembership>& GetVpcSecurityGroups() const { return m_vpcSecurityGroups; }
@@ -212,51 +194,69 @@ class EndpointAccess {
 
   ///@{
   /**
-   * <p>The name of the workgroup associated with the endpoint.</p>
+   * <p>The connection endpoint for connecting to Amazon Redshift Serverless.</p>
    */
-  inline const Aws::String& GetWorkgroupName() const { return m_workgroupName; }
-  inline bool WorkgroupNameHasBeenSet() const { return m_workgroupNameHasBeenSet; }
-  template <typename WorkgroupNameT = Aws::String>
-  void SetWorkgroupName(WorkgroupNameT&& value) {
-    m_workgroupNameHasBeenSet = true;
-    m_workgroupName = std::forward<WorkgroupNameT>(value);
+  inline const VpcEndpoint& GetVpcEndpoint() const { return m_vpcEndpoint; }
+  inline bool VpcEndpointHasBeenSet() const { return m_vpcEndpointHasBeenSet; }
+  template <typename VpcEndpointT = VpcEndpoint>
+  void SetVpcEndpoint(VpcEndpointT&& value) {
+    m_vpcEndpointHasBeenSet = true;
+    m_vpcEndpoint = std::forward<VpcEndpointT>(value);
   }
-  template <typename WorkgroupNameT = Aws::String>
-  EndpointAccess& WithWorkgroupName(WorkgroupNameT&& value) {
-    SetWorkgroupName(std::forward<WorkgroupNameT>(value));
+  template <typename VpcEndpointT = VpcEndpoint>
+  EndpointAccess& WithVpcEndpoint(VpcEndpointT&& value) {
+    SetVpcEndpoint(std::forward<VpcEndpointT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the VPC endpoint.</p>
+   */
+  inline const Aws::String& GetEndpointArn() const { return m_endpointArn; }
+  inline bool EndpointArnHasBeenSet() const { return m_endpointArnHasBeenSet; }
+  template <typename EndpointArnT = Aws::String>
+  void SetEndpointArn(EndpointArnT&& value) {
+    m_endpointArnHasBeenSet = true;
+    m_endpointArn = std::forward<EndpointArnT>(value);
+  }
+  template <typename EndpointArnT = Aws::String>
+  EndpointAccess& WithEndpointArn(EndpointArnT&& value) {
+    SetEndpointArn(std::forward<EndpointArnT>(value));
     return *this;
   }
   ///@}
  private:
-  Aws::String m_address;
-
-  Aws::String m_endpointArn;
-
-  Aws::Utils::DateTime m_endpointCreateTime{};
-
   Aws::String m_endpointName;
 
   Aws::String m_endpointStatus;
 
+  Aws::String m_workgroupName;
+
+  Aws::Utils::DateTime m_endpointCreateTime{};
+
   int m_port{0};
+
+  Aws::String m_address;
 
   Aws::Vector<Aws::String> m_subnetIds;
 
-  VpcEndpoint m_vpcEndpoint;
-
   Aws::Vector<VpcSecurityGroupMembership> m_vpcSecurityGroups;
 
-  Aws::String m_workgroupName;
-  bool m_addressHasBeenSet = false;
-  bool m_endpointArnHasBeenSet = false;
-  bool m_endpointCreateTimeHasBeenSet = false;
+  VpcEndpoint m_vpcEndpoint;
+
+  Aws::String m_endpointArn;
   bool m_endpointNameHasBeenSet = false;
   bool m_endpointStatusHasBeenSet = false;
-  bool m_portHasBeenSet = false;
-  bool m_subnetIdsHasBeenSet = false;
-  bool m_vpcEndpointHasBeenSet = false;
-  bool m_vpcSecurityGroupsHasBeenSet = false;
   bool m_workgroupNameHasBeenSet = false;
+  bool m_endpointCreateTimeHasBeenSet = false;
+  bool m_portHasBeenSet = false;
+  bool m_addressHasBeenSet = false;
+  bool m_subnetIdsHasBeenSet = false;
+  bool m_vpcSecurityGroupsHasBeenSet = false;
+  bool m_vpcEndpointHasBeenSet = false;
+  bool m_endpointArnHasBeenSet = false;
 };
 
 }  // namespace Model

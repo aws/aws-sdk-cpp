@@ -54,7 +54,8 @@ class CreateMountTargetRequest : public EFSRequest {
   ///@{
   /**
    * <p>The ID of the subnet to add the mount target in. For One Zone file systems,
-   * use the subnet that is associated with the file system's Availability Zone.</p>
+   * use the subnet that is associated with the file system's Availability Zone. The
+   * subnet type must be the same type as the <code>IpAddressType</code>.</p>
    */
   inline const Aws::String& GetSubnetId() const { return m_subnetId; }
   inline bool SubnetIdHasBeenSet() const { return m_subnetIdHasBeenSet; }
@@ -72,8 +73,11 @@ class CreateMountTargetRequest : public EFSRequest {
 
   ///@{
   /**
-   * <p>If the IP address type for the mount target is IPv4, then specify the IPv4
-   * address within the address range of the specified subnet.</p>
+   * <p>If the <code>IpAddressType</code> for the mount target is IPv4 (
+   * <code>IPV4_ONLY</code> or <code>DUAL_STACK</code>), then specify the IPv4
+   * address to use. If you do not specify an <code>IpAddress</code>, then Amazon EFS
+   * selects an unused IP address from the subnet specified for
+   * <code>SubnetId</code>.</p>
    */
   inline const Aws::String& GetIpAddress() const { return m_ipAddress; }
   inline bool IpAddressHasBeenSet() const { return m_ipAddressHasBeenSet; }
@@ -91,8 +95,11 @@ class CreateMountTargetRequest : public EFSRequest {
 
   ///@{
   /**
-   * <p>If the IP address type for the mount target is IPv6, then specify the IPv6
-   * address within the address range of the specified subnet.</p>
+   * <p>If the <code>IPAddressType</code> for the mount target is IPv6
+   * (<code>IPV6_ONLY</code> or <code>DUAL_STACK</code>), then specify the IPv6
+   * address to use. If you do not specify an <code>Ipv6Address</code>, then Amazon
+   * EFS selects an unused IP address from the subnet specified for
+   * <code>SubnetId</code>.</p>
    */
   inline const Aws::String& GetIpv6Address() const { return m_ipv6Address; }
   inline bool Ipv6AddressHasBeenSet() const { return m_ipv6AddressHasBeenSet; }
@@ -110,13 +117,19 @@ class CreateMountTargetRequest : public EFSRequest {
 
   ///@{
   /**
-   * <p>Specify the type of IP address of the mount target you are creating. Options
-   * are IPv4, dual stack, or IPv6. If you don’t specify an IpAddressType, then IPv4
-   * is used.</p> <ul> <li> <p>IPV4_ONLY – Create mount target with IPv4 only subnet
-   * or dual-stack subnet.</p> </li> <li> <p>DUAL_STACK – Create mount target with
-   * dual-stack subnet.</p> </li> <li> <p>IPV6_ONLY – Create mount target with IPv6
-   * only subnet.</p> </li> </ul>  <p>Creating IPv6 mount target only ENI in
-   * dual-stack subnet is not supported.</p>
+   * <p>The IP address type for the mount target. The possible values are
+   * <code>IPV4_ONLY</code> (only IPv4 addresses), <code>IPV6_ONLY</code> (only IPv6
+   * addresses), and <code>DUAL_STACK</code> (dual-stack, both IPv4 and IPv6
+   * addresses). If you don’t specify an <code>IpAddressType</code>, then
+   * <code>IPV4_ONLY</code> is used.</p>  <p>The <code>IPAddressType</code>
+   * must match the IP type of the subnet. Additionally, the
+   * <code>IPAddressType</code> parameter overrides the value set as the default IP
+   * address for the subnet in the VPC. For example, if the
+   * <code>IPAddressType</code> is <code>IPV4_ONLY</code> and
+   * <code>AssignIpv6AddressOnCreation</code> is <code>true</code>, then IPv4 is used
+   * for the mount target. For more information, see <a
+   * href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html">Modify
+   * the IP addressing attributes of your subnet</a>.</p>
    */
   inline IpAddressType GetIpAddressType() const { return m_ipAddressType; }
   inline bool IpAddressTypeHasBeenSet() const { return m_ipAddressTypeHasBeenSet; }
@@ -137,7 +150,8 @@ class CreateMountTargetRequest : public EFSRequest {
    * depends on account quota. For more information, see <a
    * href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html">Amazon
    * VPC Quotas</a> in the <i>Amazon VPC User Guide</i> (see the <b>Security
-   * Groups</b> table). </p>
+   * Groups</b> table). If you don't specify a security group, then Amazon EFS uses
+   * the default security group for the subnet's VPC.</p>
    */
   inline const Aws::Vector<Aws::String>& GetSecurityGroups() const { return m_securityGroups; }
   inline bool SecurityGroupsHasBeenSet() const { return m_securityGroupsHasBeenSet; }

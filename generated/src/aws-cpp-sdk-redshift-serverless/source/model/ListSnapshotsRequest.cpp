@@ -15,24 +15,20 @@ using namespace Aws::Utils;
 Aws::String ListSnapshotsRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_endTimeHasBeenSet) {
-    payload.WithDouble("endTime", m_endTime.SecondsWithMSPrecision());
+  if (m_nextTokenHasBeenSet) {
+    payload.WithString("nextToken", m_nextToken);
   }
 
   if (m_maxResultsHasBeenSet) {
     payload.WithInteger("maxResults", m_maxResults);
   }
 
-  if (m_namespaceArnHasBeenSet) {
-    payload.WithString("namespaceArn", m_namespaceArn);
-  }
-
   if (m_namespaceNameHasBeenSet) {
     payload.WithString("namespaceName", m_namespaceName);
   }
 
-  if (m_nextTokenHasBeenSet) {
-    payload.WithString("nextToken", m_nextToken);
+  if (m_namespaceArnHasBeenSet) {
+    payload.WithString("namespaceArn", m_namespaceArn);
   }
 
   if (m_ownerAccountHasBeenSet) {
@@ -41,6 +37,10 @@ Aws::String ListSnapshotsRequest::SerializePayload() const {
 
   if (m_startTimeHasBeenSet) {
     payload.WithDouble("startTime", m_startTime.SecondsWithMSPrecision());
+  }
+
+  if (m_endTimeHasBeenSet) {
+    payload.WithDouble("endTime", m_endTime.SecondsWithMSPrecision());
   }
 
   return payload.View().WriteReadable();

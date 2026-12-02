@@ -47,6 +47,10 @@ Aws::String UpdateAgentRuntimeRequest::SerializePayload() const {
     payload.WithObject("lifecycleConfiguration", m_lifecycleConfiguration.Jsonize());
   }
 
+  if (m_hooksConfigurationHasBeenSet) {
+    payload.WithObject("hooksConfiguration", m_hooksConfiguration.Jsonize());
+  }
+
   if (m_metadataConfigurationHasBeenSet) {
     payload.WithObject("metadataConfiguration", m_metadataConfiguration.Jsonize());
   }
@@ -85,8 +89,29 @@ Aws::String UpdateAgentRuntimeRequest::SerializePayload() const {
     payload.WithArray("allowedPorts", std::move(allowedPortsJsonList));
   }
 
+  if (m_resourceConfigurationsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> resourceConfigurationsJsonList(m_resourceConfigurations.size());
+    for (unsigned resourceConfigurationsIndex = 0; resourceConfigurationsIndex < resourceConfigurationsJsonList.GetLength();
+         ++resourceConfigurationsIndex) {
+      resourceConfigurationsJsonList[resourceConfigurationsIndex].AsObject(m_resourceConfigurations[resourceConfigurationsIndex].Jsonize());
+    }
+    payload.WithArray("resourceConfigurations", std::move(resourceConfigurationsJsonList));
+  }
+
   if (m_clientTokenHasBeenSet) {
     payload.WithString("clientToken", m_clientToken);
+  }
+
+  if (m_cpuConfigurationsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> cpuConfigurationsJsonList(m_cpuConfigurations.size());
+    for (unsigned cpuConfigurationsIndex = 0; cpuConfigurationsIndex < cpuConfigurationsJsonList.GetLength(); ++cpuConfigurationsIndex) {
+      cpuConfigurationsJsonList[cpuConfigurationsIndex].AsObject(m_cpuConfigurations[cpuConfigurationsIndex].Jsonize());
+    }
+    payload.WithArray("cpuConfigurations", std::move(cpuConfigurationsJsonList));
+  }
+
+  if (m_workloadIdentityTemplateArnHasBeenSet) {
+    payload.WithString("workloadIdentityTemplateArn", m_workloadIdentityTemplateArn);
   }
 
   return payload.View().WriteReadable();

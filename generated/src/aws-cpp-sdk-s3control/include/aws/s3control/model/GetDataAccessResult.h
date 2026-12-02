@@ -66,10 +66,10 @@ class GetDataAccessResult {
 
   ///@{
   /**
-   * <p>The user, group, or role that was granted access to the S3 location scope.
-   * For directory identities, this API also returns the grants of the IAM role used
-   * for the identity-aware request. For more information on identity-aware sessions,
-   * see <a
+   * <p>The user, group, role, or attribute that you granted access to the S3
+   * location scope. For directory identities, this API also returns the grants of
+   * the IAM role used for the identity-aware request. For more information on
+   * identity-aware sessions, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_sts-setcontext.html">Granting
    * permissions to use identity-aware console sessions</a>. </p>
    */
@@ -82,6 +82,24 @@ class GetDataAccessResult {
   template <typename GranteeT = Grantee>
   GetDataAccessResult& WithGrantee(GranteeT&& value) {
     SetGrantee(std::forward<GranteeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the S3 Access Grants instance containing
+   * the grant that matched the requested S3 URI path.</p>
+   */
+  inline const Aws::String& GetMatchedInstanceArn() const { return m_matchedInstanceArn; }
+  template <typename MatchedInstanceArnT = Aws::String>
+  void SetMatchedInstanceArn(MatchedInstanceArnT&& value) {
+    m_matchedInstanceArnHasBeenSet = true;
+    m_matchedInstanceArn = std::forward<MatchedInstanceArnT>(value);
+  }
+  template <typename MatchedInstanceArnT = Aws::String>
+  GetDataAccessResult& WithMatchedInstanceArn(MatchedInstanceArnT&& value) {
+    SetMatchedInstanceArn(std::forward<MatchedInstanceArnT>(value));
     return *this;
   }
   ///@}
@@ -128,6 +146,8 @@ class GetDataAccessResult {
 
   Grantee m_grantee;
 
+  Aws::String m_matchedInstanceArn;
+
   Aws::String m_requestId;
 
   Aws::String m_hostId;
@@ -135,6 +155,7 @@ class GetDataAccessResult {
   bool m_credentialsHasBeenSet = false;
   bool m_matchedGrantTargetHasBeenSet = false;
   bool m_granteeHasBeenSet = false;
+  bool m_matchedInstanceArnHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
   bool m_hostIdHasBeenSet = false;
 };

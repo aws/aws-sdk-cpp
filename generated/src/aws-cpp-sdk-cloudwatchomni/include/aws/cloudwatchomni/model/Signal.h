@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CloudWatchOmni {
 namespace Model {
-enum class Signal { NOT_SET, LOGS, METRICS, TRACES, CONFIG, UNKNOWN };
+enum class Signal { NOT_SET, LOGS, METRICS, TRACES, CONFIG, UNKNOWN, PROFILES };
 
 namespace SignalMapper {
 AWS_CLOUDWATCHOMNI_API Signal GetSignalForName(const Aws::String& name);

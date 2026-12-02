@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CloudWatchOmni {
 namespace Model {
-enum class NotificationTargetType { NOT_SET, sns, slack, pagerduty };
+enum class NotificationTargetType { NOT_SET, sns, slack, pagerduty, investigation };
 
 namespace NotificationTargetTypeMapper {
 AWS_CLOUDWATCHOMNI_API NotificationTargetType GetNotificationTargetTypeForName(const Aws::String& name);

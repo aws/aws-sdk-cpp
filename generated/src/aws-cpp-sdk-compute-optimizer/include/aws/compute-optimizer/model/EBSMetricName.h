@@ -17,7 +17,8 @@ enum class EBSMetricName {
   VolumeReadBytesPerSecond,
   VolumeWriteBytesPerSecond,
   VolumeIOPSExceeded,
-  VolumeThroughputExceeded
+  VolumeThroughputExceeded,
+  VolumeConsumedBytes
 };
 
 namespace EBSMetricNameMapper {

@@ -32,6 +32,25 @@ class PutResourcePolicyRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The Amazon Resource Name (ARN) of the account to create or update a resource
+   * policy for.</p>
+   */
+  inline const Aws::String& GetResourceArn() const { return m_resourceArn; }
+  inline bool ResourceArnHasBeenSet() const { return m_resourceArnHasBeenSet; }
+  template <typename ResourceArnT = Aws::String>
+  void SetResourceArn(ResourceArnT&& value) {
+    m_resourceArnHasBeenSet = true;
+    m_resourceArn = std::forward<ResourceArnT>(value);
+  }
+  template <typename ResourceArnT = Aws::String>
+  PutResourcePolicyRequest& WithResourceArn(ResourceArnT&& value) {
+    SetResourceArn(std::forward<ResourceArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The policy to create or update. For example, the following policy grants a
    * user authorization to restore a snapshot.</p> <p> <code>"{\"Version\":
    * \"2012-10-17\", \"Statement\" : [{ \"Sid\": \"AllowUserRestoreFromSnapshot\",
@@ -52,31 +71,12 @@ class PutResourcePolicyRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The Amazon Resource Name (ARN) of the account to create or update a resource
-   * policy for.</p>
-   */
-  inline const Aws::String& GetResourceArn() const { return m_resourceArn; }
-  inline bool ResourceArnHasBeenSet() const { return m_resourceArnHasBeenSet; }
-  template <typename ResourceArnT = Aws::String>
-  void SetResourceArn(ResourceArnT&& value) {
-    m_resourceArnHasBeenSet = true;
-    m_resourceArn = std::forward<ResourceArnT>(value);
-  }
-  template <typename ResourceArnT = Aws::String>
-  PutResourcePolicyRequest& WithResourceArn(ResourceArnT&& value) {
-    SetResourceArn(std::forward<ResourceArnT>(value));
-    return *this;
-  }
-  ///@}
  private:
-  Aws::String m_policy;
-
   Aws::String m_resourceArn;
-  bool m_policyHasBeenSet = false;
+
+  Aws::String m_policy;
   bool m_resourceArnHasBeenSet = false;
+  bool m_policyHasBeenSet = false;
 };
 
 }  // namespace Model

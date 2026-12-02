@@ -20,11 +20,10 @@ namespace EFS {
 namespace Model {
 
 /**
- * <p>Returned if the Availability Zone that was specified for a mount target is
- * different from the Availability Zone that was specified for One Zone storage.
- * For more information, see <a
- * href="https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html">Regional
- * and One Zone storage redundancy</a>.</p><p><h3>See Also:</h3>   <a
+ * <p>Returned if the Availability Zone that was specified for the mount target is
+ * different from the file system's Availability Zone. For more information, see <a
+ * href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs">Regional and One
+ * Zone storage redundancy</a>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/AvailabilityZonesMismatch">AWS
  * API Reference</a></p>
  */

@@ -10,7 +10,7 @@
 namespace Aws {
 namespace IAM {
 namespace Model {
-enum class FeatureType { NOT_SET, RootCredentialsManagement, RootSessions };
+enum class FeatureType { NOT_SET, RootCredentialsManagement, RootSessions, OrganizationIamResources };
 
 namespace FeatureTypeMapper {
 AWS_IAM_API FeatureType GetFeatureTypeForName(const Aws::String& name);

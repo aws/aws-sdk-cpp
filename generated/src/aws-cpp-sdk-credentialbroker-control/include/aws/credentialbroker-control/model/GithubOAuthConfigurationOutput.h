@@ -1,0 +1,78 @@
+﻿/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#pragma once
+#include <aws/credentialbroker-control/CredentialBrokerControl_EXPORTS.h>
+#include <aws/credentialbroker-control/model/ClientAuthenticationConfigurationOutput.h>
+#include <aws/credentialbroker-control/model/OAuthDiscovery.h>
+
+#include <utility>
+
+namespace Aws {
+namespace Utils {
+namespace Json {
+class JsonValue;
+class JsonView;
+}  // namespace Json
+}  // namespace Utils
+namespace CredentialBrokerControl {
+namespace Model {
+
+/**
+ * <p>A GitHub provider's stored configuration.</p><p><h3>See Also:</h3>   <a
+ * href="http://docs.aws.amazon.com/goto/WebAPI/credentialbroker-control-2026-09-30/GithubOAuthConfigurationOutput">AWS
+ * API Reference</a></p>
+ */
+class GithubOAuthConfigurationOutput {
+ public:
+  AWS_CREDENTIALBROKERCONTROL_API GithubOAuthConfigurationOutput() = default;
+  AWS_CREDENTIALBROKERCONTROL_API GithubOAuthConfigurationOutput(Aws::Utils::Json::JsonView jsonValue);
+  AWS_CREDENTIALBROKERCONTROL_API GithubOAuthConfigurationOutput& operator=(Aws::Utils::Json::JsonView jsonValue);
+  AWS_CREDENTIALBROKERCONTROL_API Aws::Utils::Json::JsonValue Jsonize() const;
+
+  ///@{
+
+  inline const OAuthDiscovery& GetOauthDiscovery() const { return m_oauthDiscovery; }
+  inline bool OauthDiscoveryHasBeenSet() const { return m_oauthDiscoveryHasBeenSet; }
+  template <typename OauthDiscoveryT = OAuthDiscovery>
+  void SetOauthDiscovery(OauthDiscoveryT&& value) {
+    m_oauthDiscoveryHasBeenSet = true;
+    m_oauthDiscovery = std::forward<OauthDiscoveryT>(value);
+  }
+  template <typename OauthDiscoveryT = OAuthDiscovery>
+  GithubOAuthConfigurationOutput& WithOauthDiscovery(OauthDiscoveryT&& value) {
+    SetOauthDiscovery(std::forward<OauthDiscoveryT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+
+  inline const ClientAuthenticationConfigurationOutput& GetClientAuthenticationConfiguration() const {
+    return m_clientAuthenticationConfiguration;
+  }
+  inline bool ClientAuthenticationConfigurationHasBeenSet() const { return m_clientAuthenticationConfigurationHasBeenSet; }
+  template <typename ClientAuthenticationConfigurationT = ClientAuthenticationConfigurationOutput>
+  void SetClientAuthenticationConfiguration(ClientAuthenticationConfigurationT&& value) {
+    m_clientAuthenticationConfigurationHasBeenSet = true;
+    m_clientAuthenticationConfiguration = std::forward<ClientAuthenticationConfigurationT>(value);
+  }
+  template <typename ClientAuthenticationConfigurationT = ClientAuthenticationConfigurationOutput>
+  GithubOAuthConfigurationOutput& WithClientAuthenticationConfiguration(ClientAuthenticationConfigurationT&& value) {
+    SetClientAuthenticationConfiguration(std::forward<ClientAuthenticationConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+ private:
+  OAuthDiscovery m_oauthDiscovery;
+
+  ClientAuthenticationConfigurationOutput m_clientAuthenticationConfiguration;
+  bool m_oauthDiscoveryHasBeenSet = false;
+  bool m_clientAuthenticationConfigurationHasBeenSet = false;
+};
+
+}  // namespace Model
+}  // namespace CredentialBrokerControl
+}  // namespace Aws

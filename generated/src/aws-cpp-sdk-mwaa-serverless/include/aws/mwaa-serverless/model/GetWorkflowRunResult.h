@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/mwaa-serverless/MWAAServerless_EXPORTS.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfDetails.h>
 #include <aws/mwaa-serverless/model/RunType.h>
 #include <aws/mwaa-serverless/model/WorkflowRunDetail.h>
 
@@ -140,6 +141,29 @@ class GetWorkflowRunResult {
   ///@}
 
   ///@{
+  /**
+   * <p>Details about the identity context that the workflow run carries in addition
+   * to the execution role. Amazon Managed Workflows for Apache Airflow Serverless
+   * returns this field only for runs that execute with identity context, such as
+   * scheduled runs of a workflow that has <code>OnBehalfOf</code> set to
+   * <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include
+   * identity context can also return this field, whatever the
+   * <code>OnBehalfOf</code> value of the workflow is.</p>
+   */
+  inline const OnBehalfOfDetails& GetOnBehalfOf() const { return m_onBehalfOf; }
+  template <typename OnBehalfOfT = OnBehalfOfDetails>
+  void SetOnBehalfOf(OnBehalfOfT&& value) {
+    m_onBehalfOfHasBeenSet = true;
+    m_onBehalfOf = std::forward<OnBehalfOfT>(value);
+  }
+  template <typename OnBehalfOfT = OnBehalfOfDetails>
+  GetWorkflowRunResult& WithOnBehalfOf(OnBehalfOfT&& value) {
+    SetOnBehalfOf(std::forward<OnBehalfOfT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -168,6 +192,8 @@ class GetWorkflowRunResult {
 
   WorkflowRunDetail m_runDetail;
 
+  OnBehalfOfDetails m_onBehalfOf;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_workflowArnHasBeenSet = false;
@@ -176,6 +202,7 @@ class GetWorkflowRunResult {
   bool m_runTypeHasBeenSet = false;
   bool m_overrideParametersHasBeenSet = false;
   bool m_runDetailHasBeenSet = false;
+  bool m_onBehalfOfHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

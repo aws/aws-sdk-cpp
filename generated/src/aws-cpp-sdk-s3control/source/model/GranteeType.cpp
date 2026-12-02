@@ -18,6 +18,7 @@ namespace GranteeTypeMapper {
 static const int DIRECTORY_USER_HASH = HashingUtils::HashString("DIRECTORY_USER");
 static const int DIRECTORY_GROUP_HASH = HashingUtils::HashString("DIRECTORY_GROUP");
 static const int IAM_HASH = HashingUtils::HashString("IAM");
+static const int ATTRIBUTE_HASH = HashingUtils::HashString("ATTRIBUTE");
 
 GranteeType GetGranteeTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ GranteeType GetGranteeTypeForName(const Aws::String& name) {
     return GranteeType::DIRECTORY_GROUP;
   } else if (hashCode == IAM_HASH) {
     return GranteeType::IAM;
+  } else if (hashCode == ATTRIBUTE_HASH) {
+    return GranteeType::ATTRIBUTE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForGranteeType(GranteeType enumValue) {
       return "DIRECTORY_GROUP";
     case GranteeType::IAM:
       return "IAM";
+    case GranteeType::ATTRIBUTE:
+      return "ATTRIBUTE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

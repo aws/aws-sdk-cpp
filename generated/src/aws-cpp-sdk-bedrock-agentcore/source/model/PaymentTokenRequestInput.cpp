@@ -26,6 +26,14 @@ PaymentTokenRequestInput& PaymentTokenRequestInput::operator=(JsonView jsonValue
     m_stripePrivyTokenRequest = jsonValue.GetObject("stripePrivyTokenRequest");
     m_stripePrivyTokenRequestHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("stripeTokenRequest")) {
+    m_stripeTokenRequest = jsonValue.GetObject("stripeTokenRequest");
+    m_stripeTokenRequestHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("payPalTokenRequest")) {
+    m_payPalTokenRequest = jsonValue.GetObject("payPalTokenRequest");
+    m_payPalTokenRequestHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +46,14 @@ JsonValue PaymentTokenRequestInput::Jsonize() const {
 
   if (m_stripePrivyTokenRequestHasBeenSet) {
     payload.WithObject("stripePrivyTokenRequest", m_stripePrivyTokenRequest.Jsonize());
+  }
+
+  if (m_stripeTokenRequestHasBeenSet) {
+    payload.WithObject("stripeTokenRequest", m_stripeTokenRequest.Jsonize());
+  }
+
+  if (m_payPalTokenRequestHasBeenSet) {
+    payload.WithObject("payPalTokenRequest", m_payPalTokenRequest.Jsonize());
   }
 
   return payload;

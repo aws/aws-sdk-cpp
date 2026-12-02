@@ -15,10 +15,6 @@ using namespace Aws::Utils;
 Aws::String StartCalculationExecutionRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_sessionIdHasBeenSet) {
-    payload.WithString("SessionId", m_sessionId);
-  }
-
   if (m_descriptionHasBeenSet) {
     payload.WithString("Description", m_description);
   }
@@ -32,10 +28,4 @@ Aws::String StartCalculationExecutionRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection StartCalculationExecutionRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.StartCalculationExecution"));
-  return headers;
 }

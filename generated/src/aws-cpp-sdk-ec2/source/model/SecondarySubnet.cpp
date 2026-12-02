@@ -92,6 +92,17 @@ SecondarySubnet& SecondarySubnet::operator=(const XmlNode& xmlNode) {
 
       m_tagsHasBeenSet = true;
     }
+    XmlNode ipv6CidrBlockAssociationsNode = resultNode.FirstChild("ipv6CidrBlockAssociationSet");
+    if (!ipv6CidrBlockAssociationsNode.IsNull()) {
+      XmlNode ipv6CidrBlockAssociationsMember = ipv6CidrBlockAssociationsNode.FirstChild("item");
+      m_ipv6CidrBlockAssociationsHasBeenSet = !ipv6CidrBlockAssociationsMember.IsNull();
+      while (!ipv6CidrBlockAssociationsMember.IsNull()) {
+        m_ipv6CidrBlockAssociations.push_back(ipv6CidrBlockAssociationsMember);
+        ipv6CidrBlockAssociationsMember = ipv6CidrBlockAssociationsMember.NextNode("item");
+      }
+
+      m_ipv6CidrBlockAssociationsHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -154,6 +165,16 @@ void SecondarySubnet::OutputToStream(Aws::OStream& oStream, const char* location
       item.OutputToStream(oStream, tagsSs.str().c_str());
     }
   }
+
+  if (m_ipv6CidrBlockAssociationsHasBeenSet) {
+    unsigned ipv6CidrBlockAssociationsIdx = 1;
+    for (auto& item : m_ipv6CidrBlockAssociations) {
+      Aws::StringStream ipv6CidrBlockAssociationsSs;
+      ipv6CidrBlockAssociationsSs << location << index << locationValue << ".Ipv6CidrBlockAssociationSet."
+                                  << ipv6CidrBlockAssociationsIdx++;
+      item.OutputToStream(oStream, ipv6CidrBlockAssociationsSs.str().c_str());
+    }
+  }
 }
 
 void SecondarySubnet::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -199,6 +220,14 @@ void SecondarySubnet::OutputToStream(Aws::OStream& oStream, const char* location
       Aws::StringStream tagsSs;
       tagsSs << location << ".TagSet." << tagsIdx++;
       item.OutputToStream(oStream, tagsSs.str().c_str());
+    }
+  }
+  if (m_ipv6CidrBlockAssociationsHasBeenSet) {
+    unsigned ipv6CidrBlockAssociationsIdx = 1;
+    for (auto& item : m_ipv6CidrBlockAssociations) {
+      Aws::StringStream ipv6CidrBlockAssociationsSs;
+      ipv6CidrBlockAssociationsSs << location << ".Ipv6CidrBlockAssociationSet." << ipv6CidrBlockAssociationsIdx++;
+      item.OutputToStream(oStream, ipv6CidrBlockAssociationsSs.str().c_str());
     }
   }
 }

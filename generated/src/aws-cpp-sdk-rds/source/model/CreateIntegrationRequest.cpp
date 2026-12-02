@@ -60,6 +60,10 @@ Aws::String CreateIntegrationRequest::SerializePayload() const {
     ss << "Description=" << StringUtils::URLEncode(m_description.c_str()) << "&";
   }
 
+  if (m_dataRulesHasBeenSet) {
+    ss << "DataRules=" << StringUtils::URLEncode(m_dataRules.c_str()) << "&";
+  }
+
   ss << "Version=2014-10-31";
   return ss.str();
 }

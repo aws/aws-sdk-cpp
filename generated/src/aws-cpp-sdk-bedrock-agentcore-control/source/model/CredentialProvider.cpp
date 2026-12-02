@@ -30,6 +30,10 @@ CredentialProvider& CredentialProvider::operator=(JsonView jsonValue) {
     m_iamCredentialProvider = jsonValue.GetObject("iamCredentialProvider");
     m_iamCredentialProviderHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("svidCredentialProvider")) {
+    m_svidCredentialProvider = jsonValue.GetObject("svidCredentialProvider");
+    m_svidCredentialProviderHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue CredentialProvider::Jsonize() const {
 
   if (m_iamCredentialProviderHasBeenSet) {
     payload.WithObject("iamCredentialProvider", m_iamCredentialProvider.Jsonize());
+  }
+
+  if (m_svidCredentialProviderHasBeenSet) {
+    payload.WithObject("svidCredentialProvider", m_svidCredentialProvider.Jsonize());
   }
 
   return payload;

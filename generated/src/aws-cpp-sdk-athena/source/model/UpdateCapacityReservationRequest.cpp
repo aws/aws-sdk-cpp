@@ -19,15 +19,5 @@ Aws::String UpdateCapacityReservationRequest::SerializePayload() const {
     payload.WithInteger("TargetDpus", m_targetDpus);
   }
 
-  if (m_nameHasBeenSet) {
-    payload.WithString("Name", m_name);
-  }
-
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection UpdateCapacityReservationRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.UpdateCapacityReservation"));
-  return headers;
 }

@@ -19,6 +19,7 @@ static const int REGISTERED_HASH = HashingUtils::HashString("REGISTERED");
 static const int ACTIVATED_HASH = HashingUtils::HashString("ACTIVATED");
 static const int THIRD_PARTY_HASH = HashingUtils::HashString("THIRD_PARTY");
 static const int AWS_TYPES_HASH = HashingUtils::HashString("AWS_TYPES");
+static const int AWS_MANAGED_HASH = HashingUtils::HashString("AWS_MANAGED");
 
 Category GetCategoryForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ Category GetCategoryForName(const Aws::String& name) {
     return Category::THIRD_PARTY;
   } else if (hashCode == AWS_TYPES_HASH) {
     return Category::AWS_TYPES;
+  } else if (hashCode == AWS_MANAGED_HASH) {
+    return Category::AWS_MANAGED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForCategory(Category enumValue) {
       return "THIRD_PARTY";
     case Category::AWS_TYPES:
       return "AWS_TYPES";
+    case Category::AWS_MANAGED:
+      return "AWS_MANAGED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

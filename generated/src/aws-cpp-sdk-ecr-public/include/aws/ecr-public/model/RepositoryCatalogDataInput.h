@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ecr-public/ECRPublic_EXPORTS.h>
+#include <aws/ecr-public/model/RepositoryCategory.h>
 
 #include <utility>
 
@@ -175,6 +176,31 @@ class RepositoryCatalogDataInput {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The categories that the repository belongs to in the Amazon ECR Public
+   * Gallery. You can specify up to three categories, and each category can only be
+   * specified once.</p>
+   */
+  inline const Aws::Vector<RepositoryCategory>& GetCategories() const { return m_categories; }
+  inline bool CategoriesHasBeenSet() const { return m_categoriesHasBeenSet; }
+  template <typename CategoriesT = Aws::Vector<RepositoryCategory>>
+  void SetCategories(CategoriesT&& value) {
+    m_categoriesHasBeenSet = true;
+    m_categories = std::forward<CategoriesT>(value);
+  }
+  template <typename CategoriesT = Aws::Vector<RepositoryCategory>>
+  RepositoryCatalogDataInput& WithCategories(CategoriesT&& value) {
+    SetCategories(std::forward<CategoriesT>(value));
+    return *this;
+  }
+  inline RepositoryCatalogDataInput& AddCategories(RepositoryCategory value) {
+    m_categoriesHasBeenSet = true;
+    m_categories.push_back(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_description;
 
@@ -187,12 +213,15 @@ class RepositoryCatalogDataInput {
   Aws::String m_aboutText;
 
   Aws::String m_usageText;
+
+  Aws::Vector<RepositoryCategory> m_categories;
   bool m_descriptionHasBeenSet = false;
   bool m_architecturesHasBeenSet = false;
   bool m_operatingSystemsHasBeenSet = false;
   bool m_logoImageBlobHasBeenSet = false;
   bool m_aboutTextHasBeenSet = false;
   bool m_usageTextHasBeenSet = false;
+  bool m_categoriesHasBeenSet = false;
 };
 
 }  // namespace Model

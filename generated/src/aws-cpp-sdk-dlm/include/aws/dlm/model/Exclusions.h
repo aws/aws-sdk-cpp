@@ -22,10 +22,11 @@ namespace DLM {
 namespace Model {
 
 /**
- * <p> <b>[Default policies only]</b> Specifies exclusion parameters for volumes or
- * instances for which you do not want to create snapshots or AMIs. The policy will
- * not create snapshots or AMIs for target resources that match any of the
- * specified exclusion parameters.</p><p><h3>See Also:</h3>   <a
+ * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion
+ * parameters for volumes or instances for which you do not want to create
+ * snapshots or AMIs. The policy will not create snapshots or AMIs for target
+ * resources that match any of the specified exclusion parameters.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/Exclusions">AWS API
  * Reference</a></p>
  */
@@ -38,10 +39,11 @@ class Exclusions {
 
   ///@{
   /**
-   * <p> <b>[Default policies for EBS snapshots only]</b> Indicates whether to
-   * exclude volumes that are attached to instances as the boot volume. If you
-   * exclude boot volumes, only volumes attached as data (non-boot) volumes will be
-   * backed up by the policy. To exclude boot volumes, specify <code>true</code>.</p>
+   * <p> <b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b>
+   * Indicates whether to exclude volumes that are attached to instances as the boot
+   * volume. If you exclude boot volumes, only volumes attached as data (non-boot)
+   * volumes will be backed up by the policy. To exclude boot volumes, specify
+   * <code>true</code>.</p>
    */
   inline bool GetExcludeBootVolumes() const { return m_excludeBootVolumes; }
   inline bool ExcludeBootVolumesHasBeenSet() const { return m_excludeBootVolumesHasBeenSet; }
@@ -57,9 +59,9 @@ class Exclusions {
 
   ///@{
   /**
-   * <p> <b>[Default policies for EBS snapshots only]</b> Specifies the volume types
-   * to exclude. Volumes of the specified types will not be targeted by the
-   * policy.</p>
+   * <p> <b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b>
+   * Specifies the volume types to exclude. Volumes of the specified types will not
+   * be targeted by the policy.</p>
    */
   inline const Aws::Vector<Aws::String>& GetExcludeVolumeTypes() const { return m_excludeVolumeTypes; }
   inline bool ExcludeVolumeTypesHasBeenSet() const { return m_excludeVolumeTypesHasBeenSet; }
@@ -83,8 +85,9 @@ class Exclusions {
 
   ///@{
   /**
-   * <p> <b>[Default policies for EBS-backed AMIs only]</b> Specifies whether to
-   * exclude volumes that have specific tags. </p>
+   * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies the tags
+   * of the volumes or instances to exclude. Resources that have any of the specified
+   * tags are not targeted by the policy.</p>
    */
   inline const Aws::Vector<Tag>& GetExcludeTags() const { return m_excludeTags; }
   inline bool ExcludeTagsHasBeenSet() const { return m_excludeTagsHasBeenSet; }

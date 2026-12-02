@@ -4,12 +4,14 @@
  */
 
 #pragma once
+#include <aws/core/utils/UUID.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/mgn/MgnRequest.h>
 #include <aws/mgn/Mgn_EXPORTS.h>
 #include <aws/mgn/model/CidrMapping.h>
+#include <aws/mgn/model/DefinitionType.h>
 #include <aws/mgn/model/SourceConfiguration.h>
 #include <aws/mgn/model/TargetDeployment.h>
 #include <aws/mgn/model/TargetNetwork.h>
@@ -35,6 +37,25 @@ class CreateNetworkMigrationDefinitionRequest : public MgnRequest {
   inline virtual const char* GetServiceRequestName() const override { return "CreateNetworkMigrationDefinition"; }
 
   AWS_MGN_API Aws::String SerializePayload() const override;
+
+  ///@{
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
+   */
+  inline const Aws::String& GetClientToken() const { return m_clientToken; }
+  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
+  template <typename ClientTokenT = Aws::String>
+  void SetClientToken(ClientTokenT&& value) {
+    m_clientTokenHasBeenSet = true;
+    m_clientToken = std::forward<ClientTokenT>(value);
+  }
+  template <typename ClientTokenT = Aws::String>
+  CreateNetworkMigrationDefinitionRequest& WithClientToken(ClientTokenT&& value) {
+    SetClientToken(std::forward<ClientTokenT>(value));
+    return *this;
+  }
+  ///@}
 
   ///@{
   /**
@@ -92,6 +113,24 @@ class CreateNetworkMigrationDefinitionRequest : public MgnRequest {
   CreateNetworkMigrationDefinitionRequest& AddSourceConfigurations(SourceConfigurationsT&& value) {
     m_sourceConfigurationsHasBeenSet = true;
     m_sourceConfigurations.emplace_back(std::forward<SourceConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the type of the definition. <code>MIGRATION</code> migrates an
+   * existing network. <code>NEW_NETWORK</code> designs a new network. If you omit
+   * this value, the definition type is <code>MIGRATION</code>.</p>
+   */
+  inline DefinitionType GetDefinitionType() const { return m_definitionType; }
+  inline bool DefinitionTypeHasBeenSet() const { return m_definitionTypeHasBeenSet; }
+  inline void SetDefinitionType(DefinitionType value) {
+    m_definitionTypeHasBeenSet = true;
+    m_definitionType = value;
+  }
+  inline CreateNetworkMigrationDefinitionRequest& WithDefinitionType(DefinitionType value) {
+    SetDefinitionType(value);
     return *this;
   }
   ///@}
@@ -242,11 +281,15 @@ class CreateNetworkMigrationDefinitionRequest : public MgnRequest {
   }
   ///@}
  private:
+  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
   Aws::String m_name;
 
   Aws::String m_description;
 
   Aws::Vector<SourceConfiguration> m_sourceConfigurations;
+
+  DefinitionType m_definitionType{DefinitionType::NOT_SET};
 
   TargetS3Configuration m_targetS3Configuration;
 
@@ -261,9 +304,11 @@ class CreateNetworkMigrationDefinitionRequest : public MgnRequest {
   Aws::Map<Aws::String, Aws::String> m_tags;
 
   Aws::Map<Aws::String, Aws::String> m_scopeTags;
+  bool m_clientTokenHasBeenSet = true;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_sourceConfigurationsHasBeenSet = false;
+  bool m_definitionTypeHasBeenSet = false;
   bool m_targetS3ConfigurationHasBeenSet = false;
   bool m_targetNetworkHasBeenSet = false;
   bool m_targetDeploymentHasBeenSet = false;

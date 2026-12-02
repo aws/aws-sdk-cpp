@@ -19,5 +19,14 @@ Aws::String UpdatePolicyEngineRequest::SerializePayload() const {
     payload.WithObject("description", m_description.Jsonize());
   }
 
+  if (m_policyInformationProviderConfigurationHasBeenSet) {
+    JsonValue policyInformationProviderConfigurationJsonMap;
+    for (auto& policyInformationProviderConfigurationItem : m_policyInformationProviderConfiguration) {
+      policyInformationProviderConfigurationJsonMap.WithObject(policyInformationProviderConfigurationItem.first,
+                                                               policyInformationProviderConfigurationItem.second.Jsonize());
+    }
+    payload.WithObject("policyInformationProviderConfiguration", std::move(policyInformationProviderConfigurationJsonMap));
+  }
+
   return payload.View().WriteReadable();
 }

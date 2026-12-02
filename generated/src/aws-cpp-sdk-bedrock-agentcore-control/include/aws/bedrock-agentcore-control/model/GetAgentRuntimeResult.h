@@ -6,15 +6,19 @@
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeArtifact.h>
+#include <aws/bedrock-agentcore-control/model/AgentRuntimeQuarantineStatus.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeStatus.h>
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CapacityProviderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/CpuConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/FilesystemConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/LifecycleConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/NetworkConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/ProtocolConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/RequestHeaderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/ResourceConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/RuntimeHooksConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/RuntimeMetadataConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/WorkloadIdentityDetails.h>
 #include <aws/core/http/HttpResponse.h>
@@ -212,6 +216,23 @@ class GetAgentRuntimeResult {
 
   ///@{
   /**
+   * <p>The lifecycle hooks configuration for the AgentCore Runtime.</p>
+   */
+  inline const RuntimeHooksConfiguration& GetHooksConfiguration() const { return m_hooksConfiguration; }
+  template <typename HooksConfigurationT = RuntimeHooksConfiguration>
+  void SetHooksConfiguration(HooksConfigurationT&& value) {
+    m_hooksConfigurationHasBeenSet = true;
+    m_hooksConfiguration = std::forward<HooksConfigurationT>(value);
+  }
+  template <typename HooksConfigurationT = RuntimeHooksConfiguration>
+  GetAgentRuntimeResult& WithHooksConfiguration(HooksConfigurationT&& value) {
+    SetHooksConfiguration(std::forward<HooksConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The reason for failure if the AgentCore Runtime is in a failed state.</p>
    */
   inline const Aws::String& GetFailureReason() const { return m_failureReason; }
@@ -257,6 +278,26 @@ class GetAgentRuntimeResult {
   template <typename WorkloadIdentityDetailsT = WorkloadIdentityDetails>
   GetAgentRuntimeResult& WithWorkloadIdentityDetails(WorkloadIdentityDetailsT&& value) {
     SetWorkloadIdentityDetails(std::forward<WorkloadIdentityDetailsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that the
+   * AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an
+   * AgentCore Identity workload identity, so <code>workloadIdentityDetails</code>
+   * isn't returned for it.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  GetAgentRuntimeResult& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
     return *this;
   }
   ///@}
@@ -454,6 +495,69 @@ class GetAgentRuntimeResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The resource configurations for the AgentCore Runtime.</p>
+   */
+  inline const Aws::Vector<ResourceConfiguration>& GetResourceConfigurations() const { return m_resourceConfigurations; }
+  template <typename ResourceConfigurationsT = Aws::Vector<ResourceConfiguration>>
+  void SetResourceConfigurations(ResourceConfigurationsT&& value) {
+    m_resourceConfigurationsHasBeenSet = true;
+    m_resourceConfigurations = std::forward<ResourceConfigurationsT>(value);
+  }
+  template <typename ResourceConfigurationsT = Aws::Vector<ResourceConfiguration>>
+  GetAgentRuntimeResult& WithResourceConfigurations(ResourceConfigurationsT&& value) {
+    SetResourceConfigurations(std::forward<ResourceConfigurationsT>(value));
+    return *this;
+  }
+  template <typename ResourceConfigurationsT = ResourceConfiguration>
+  GetAgentRuntimeResult& AddResourceConfigurations(ResourceConfigurationsT&& value) {
+    m_resourceConfigurationsHasBeenSet = true;
+    m_resourceConfigurations.emplace_back(std::forward<ResourceConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime.</p>
+   */
+  inline const Aws::Vector<CpuConfiguration>& GetCpuConfigurations() const { return m_cpuConfigurations; }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  void SetCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations = std::forward<CpuConfigurationsT>(value);
+  }
+  template <typename CpuConfigurationsT = Aws::Vector<CpuConfiguration>>
+  GetAgentRuntimeResult& WithCpuConfigurations(CpuConfigurationsT&& value) {
+    SetCpuConfigurations(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  template <typename CpuConfigurationsT = CpuConfiguration>
+  GetAgentRuntimeResult& AddCpuConfigurations(CpuConfigurationsT&& value) {
+    m_cpuConfigurationsHasBeenSet = true;
+    m_cpuConfigurations.emplace_back(std::forward<CpuConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The quarantine status of the AgentCore Runtime. This field is present only
+   * when the runtime is quarantined or its quarantine is being applied or lifted. A
+   * quarantined AgentCore Runtime can't be invoked.</p>
+   */
+  inline AgentRuntimeQuarantineStatus GetQuarantineStatus() const { return m_quarantineStatus; }
+  inline void SetQuarantineStatus(AgentRuntimeQuarantineStatus value) {
+    m_quarantineStatusHasBeenSet = true;
+    m_quarantineStatus = value;
+  }
+  inline GetAgentRuntimeResult& WithQuarantineStatus(AgentRuntimeQuarantineStatus value) {
+    SetQuarantineStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -490,11 +594,15 @@ class GetAgentRuntimeResult {
 
   LifecycleConfiguration m_lifecycleConfiguration;
 
+  RuntimeHooksConfiguration m_hooksConfiguration;
+
   Aws::String m_failureReason;
 
   Aws::String m_description;
 
   WorkloadIdentityDetails m_workloadIdentityDetails;
+
+  Aws::String m_workloadIdentityTemplateArn;
 
   AgentRuntimeArtifact m_agentRuntimeArtifact;
 
@@ -516,6 +624,12 @@ class GetAgentRuntimeResult {
 
   Aws::Vector<AllowedPort> m_allowedPorts;
 
+  Aws::Vector<ResourceConfiguration> m_resourceConfigurations;
+
+  Aws::Vector<CpuConfiguration> m_cpuConfigurations;
+
+  AgentRuntimeQuarantineStatus m_quarantineStatus{AgentRuntimeQuarantineStatus::NOT_SET};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_agentRuntimeArnHasBeenSet = false;
@@ -528,9 +642,11 @@ class GetAgentRuntimeResult {
   bool m_networkConfigurationHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_lifecycleConfigurationHasBeenSet = false;
+  bool m_hooksConfigurationHasBeenSet = false;
   bool m_failureReasonHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_workloadIdentityDetailsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
   bool m_agentRuntimeArtifactHasBeenSet = false;
   bool m_protocolConfigurationHasBeenSet = false;
   bool m_environmentVariablesHasBeenSet = false;
@@ -541,6 +657,9 @@ class GetAgentRuntimeResult {
   bool m_capacityProviderConfigurationHasBeenSet = false;
   bool m_platformVersionHasBeenSet = false;
   bool m_allowedPortsHasBeenSet = false;
+  bool m_resourceConfigurationsHasBeenSet = false;
+  bool m_cpuConfigurationsHasBeenSet = false;
+  bool m_quarantineStatusHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

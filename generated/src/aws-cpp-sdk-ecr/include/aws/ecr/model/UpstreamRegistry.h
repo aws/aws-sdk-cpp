@@ -14,6 +14,7 @@ enum class UpstreamRegistry {
   NOT_SET,
   ecr,
   ecr_public,
+  ecr_public_premium,
   quay,
   k8s,
   docker_hub,

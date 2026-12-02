@@ -79,11 +79,12 @@ class CreateFileSystemRequest : public EFSRequest {
 
   ///@{
   /**
-   * <p>A Boolean value that, if true, creates an encrypted file system. When
-   * creating an encrypted file system, you have the option of specifying an existing
-   * Key Management Service key (KMS key). If you don't specify a KMS key, then the
-   * default KMS key for Amazon EFS, <code>/aws/elasticfilesystem</code>, is used to
-   * protect the encrypted file system. </p>
+   * <p>Specifies whether the file system is encrypted. As of September 4, 2026,
+   * Amazon EFS encrypts all new file systems. The file system is encrypted even if
+   * you set this value to <code>false</code>. When creating a file system, you can
+   * specify an existing Key Management Service key (KMS key). If you don't specify a
+   * KMS key, then the default KMS key for Amazon EFS,
+   * <code>/aws/elasticfilesystem</code>, protects the file system. </p>
    */
   inline bool GetEncrypted() const { return m_encrypted; }
   inline bool EncryptedHasBeenSet() const { return m_encryptedHasBeenSet; }
@@ -111,10 +112,8 @@ class CreateFileSystemRequest : public EFSRequest {
    * example <code>alias/projectKey1</code>.</p> </li> <li> <p>Key alias ARN - An ARN
    * for a key alias, for example
    * <code>arn:aws:kms:us-west-2:444455556666:alias/projectKey1</code>.</p> </li>
-   * </ul> <p>If you use <code>KmsKeyId</code>, you must set the
-   * <a>CreateFileSystemRequest$Encrypted</a> parameter to true.</p>
-   * <p>EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS keys with
-   * Amazon EFS file systems.</p>
+   * </ul>  <p>EFS accepts only symmetric KMS keys. You cannot use
+   * asymmetric KMS keys with Amazon EFS file systems.</p>
    */
   inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
   inline bool KmsKeyIdHasBeenSet() const { return m_kmsKeyIdHasBeenSet; }

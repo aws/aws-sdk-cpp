@@ -35,82 +35,34 @@ class CreateScheduledActionRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>Indicates whether the schedule is enabled. If false, the scheduled action
-   * does not trigger. For more information about <code>state</code> of the scheduled
-   * action, see <a
-   * href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html">ScheduledAction</a>.</p>
+   * <p>The name of the scheduled action.</p>
    */
-  inline bool GetEnabled() const { return m_enabled; }
-  inline bool EnabledHasBeenSet() const { return m_enabledHasBeenSet; }
-  inline void SetEnabled(bool value) {
-    m_enabledHasBeenSet = true;
-    m_enabled = value;
+  inline const Aws::String& GetScheduledActionName() const { return m_scheduledActionName; }
+  inline bool ScheduledActionNameHasBeenSet() const { return m_scheduledActionNameHasBeenSet; }
+  template <typename ScheduledActionNameT = Aws::String>
+  void SetScheduledActionName(ScheduledActionNameT&& value) {
+    m_scheduledActionNameHasBeenSet = true;
+    m_scheduledActionName = std::forward<ScheduledActionNameT>(value);
   }
-  inline CreateScheduledActionRequest& WithEnabled(bool value) {
-    SetEnabled(value);
+  template <typename ScheduledActionNameT = Aws::String>
+  CreateScheduledActionRequest& WithScheduledActionName(ScheduledActionNameT&& value) {
+    SetScheduledActionName(std::forward<ScheduledActionNameT>(value));
     return *this;
   }
   ///@}
 
   ///@{
-  /**
-   * <p>The end time in UTC when the schedule is no longer active. After this time,
-   * the scheduled action does not trigger.</p>
-   */
-  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
-  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  void SetEndTime(EndTimeT&& value) {
-    m_endTimeHasBeenSet = true;
-    m_endTime = std::forward<EndTimeT>(value);
-  }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  CreateScheduledActionRequest& WithEndTime(EndTimeT&& value) {
-    SetEndTime(std::forward<EndTimeT>(value));
-    return *this;
-  }
-  ///@}
 
-  ///@{
-  /**
-   * <p>The name of the namespace for which to create a scheduled action.</p>
-   */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
+  inline const TargetAction& GetTargetAction() const { return m_targetAction; }
+  inline bool TargetActionHasBeenSet() const { return m_targetActionHasBeenSet; }
+  template <typename TargetActionT = TargetAction>
+  void SetTargetAction(TargetActionT&& value) {
+    m_targetActionHasBeenSet = true;
+    m_targetAction = std::forward<TargetActionT>(value);
   }
-  template <typename NamespaceNameT = Aws::String>
-  CreateScheduledActionRequest& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role
-   * must have permission to run the Amazon Redshift Serverless API operation in the
-   * scheduled action. This IAM role must allow the Amazon Redshift scheduler to
-   * schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to
-   * assume permissions on your behalf. For more information about the IAM role to
-   * use with the Amazon Redshift scheduler, see <a
-   * href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using
-   * Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift
-   * Management Guide</p>
-   */
-  inline const Aws::String& GetRoleArn() const { return m_roleArn; }
-  inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
-  template <typename RoleArnT = Aws::String>
-  void SetRoleArn(RoleArnT&& value) {
-    m_roleArnHasBeenSet = true;
-    m_roleArn = std::forward<RoleArnT>(value);
-  }
-  template <typename RoleArnT = Aws::String>
-  CreateScheduledActionRequest& WithRoleArn(RoleArnT&& value) {
-    SetRoleArn(std::forward<RoleArnT>(value));
+  template <typename TargetActionT = TargetAction>
+  CreateScheduledActionRequest& WithTargetAction(TargetActionT&& value) {
+    SetTargetAction(std::forward<TargetActionT>(value));
     return *this;
   }
   ///@}
@@ -144,6 +96,69 @@ class CreateScheduledActionRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
+   * <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role
+   * must have permission to run the Amazon Redshift Serverless API operation in the
+   * scheduled action. This IAM role must allow the Amazon Redshift scheduler to
+   * schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to
+   * assume permissions on your behalf. For more information about the IAM role to
+   * use with the Amazon Redshift scheduler, see <a
+   * href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using
+   * Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift
+   * Management Guide</p>
+   */
+  inline const Aws::String& GetRoleArn() const { return m_roleArn; }
+  inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
+  template <typename RoleArnT = Aws::String>
+  void SetRoleArn(RoleArnT&& value) {
+    m_roleArnHasBeenSet = true;
+    m_roleArn = std::forward<RoleArnT>(value);
+  }
+  template <typename RoleArnT = Aws::String>
+  CreateScheduledActionRequest& WithRoleArn(RoleArnT&& value) {
+    SetRoleArn(std::forward<RoleArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The name of the namespace for which to create a scheduled action.</p>
+   */
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
+  }
+  template <typename NamespaceNameT = Aws::String>
+  CreateScheduledActionRequest& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether the schedule is enabled. If false, the scheduled action
+   * does not trigger. For more information about <code>state</code> of the scheduled
+   * action, see <a
+   * href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html">ScheduledAction</a>.</p>
+   */
+  inline bool GetEnabled() const { return m_enabled; }
+  inline bool EnabledHasBeenSet() const { return m_enabledHasBeenSet; }
+  inline void SetEnabled(bool value) {
+    m_enabledHasBeenSet = true;
+    m_enabled = value;
+  }
+  inline CreateScheduledActionRequest& WithEnabled(bool value) {
+    SetEnabled(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The description of the scheduled action.</p>
    */
   inline const Aws::String& GetScheduledActionDescription() const { return m_scheduledActionDescription; }
@@ -156,24 +171,6 @@ class CreateScheduledActionRequest : public RedshiftServerlessRequest {
   template <typename ScheduledActionDescriptionT = Aws::String>
   CreateScheduledActionRequest& WithScheduledActionDescription(ScheduledActionDescriptionT&& value) {
     SetScheduledActionDescription(std::forward<ScheduledActionDescriptionT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the scheduled action.</p>
-   */
-  inline const Aws::String& GetScheduledActionName() const { return m_scheduledActionName; }
-  inline bool ScheduledActionNameHasBeenSet() const { return m_scheduledActionNameHasBeenSet; }
-  template <typename ScheduledActionNameT = Aws::String>
-  void SetScheduledActionName(ScheduledActionNameT&& value) {
-    m_scheduledActionNameHasBeenSet = true;
-    m_scheduledActionName = std::forward<ScheduledActionNameT>(value);
-  }
-  template <typename ScheduledActionNameT = Aws::String>
-  CreateScheduledActionRequest& WithScheduledActionName(ScheduledActionNameT&& value) {
-    SetScheduledActionName(std::forward<ScheduledActionNameT>(value));
     return *this;
   }
   ///@}
@@ -198,47 +195,50 @@ class CreateScheduledActionRequest : public RedshiftServerlessRequest {
   ///@}
 
   ///@{
-
-  inline const TargetAction& GetTargetAction() const { return m_targetAction; }
-  inline bool TargetActionHasBeenSet() const { return m_targetActionHasBeenSet; }
-  template <typename TargetActionT = TargetAction>
-  void SetTargetAction(TargetActionT&& value) {
-    m_targetActionHasBeenSet = true;
-    m_targetAction = std::forward<TargetActionT>(value);
+  /**
+   * <p>The end time in UTC when the schedule is no longer active. After this time,
+   * the scheduled action does not trigger.</p>
+   */
+  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
+  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  void SetEndTime(EndTimeT&& value) {
+    m_endTimeHasBeenSet = true;
+    m_endTime = std::forward<EndTimeT>(value);
   }
-  template <typename TargetActionT = TargetAction>
-  CreateScheduledActionRequest& WithTargetAction(TargetActionT&& value) {
-    SetTargetAction(std::forward<TargetActionT>(value));
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  CreateScheduledActionRequest& WithEndTime(EndTimeT&& value) {
+    SetEndTime(std::forward<EndTimeT>(value));
     return *this;
   }
   ///@}
  private:
-  bool m_enabled{false};
+  Aws::String m_scheduledActionName;
 
-  Aws::Utils::DateTime m_endTime{};
-
-  Aws::String m_namespaceName;
-
-  Aws::String m_roleArn;
+  TargetAction m_targetAction;
 
   Schedule m_schedule;
 
-  Aws::String m_scheduledActionDescription;
+  Aws::String m_roleArn;
 
-  Aws::String m_scheduledActionName;
+  Aws::String m_namespaceName;
+
+  bool m_enabled{false};
+
+  Aws::String m_scheduledActionDescription;
 
   Aws::Utils::DateTime m_startTime{};
 
-  TargetAction m_targetAction;
-  bool m_enabledHasBeenSet = false;
-  bool m_endTimeHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
-  bool m_roleArnHasBeenSet = false;
-  bool m_scheduleHasBeenSet = false;
-  bool m_scheduledActionDescriptionHasBeenSet = false;
+  Aws::Utils::DateTime m_endTime{};
   bool m_scheduledActionNameHasBeenSet = false;
-  bool m_startTimeHasBeenSet = false;
   bool m_targetActionHasBeenSet = false;
+  bool m_scheduleHasBeenSet = false;
+  bool m_roleArnHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
+  bool m_enabledHasBeenSet = false;
+  bool m_scheduledActionDescriptionHasBeenSet = false;
+  bool m_startTimeHasBeenSet = false;
+  bool m_endTimeHasBeenSet = false;
 };
 
 }  // namespace Model

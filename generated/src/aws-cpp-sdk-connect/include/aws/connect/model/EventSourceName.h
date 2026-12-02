@@ -30,7 +30,8 @@ enum class EventSourceName {
   OnAlertUpdate,
   OnSchedulePublish,
   OnScheduleUpdate,
-  OnScheduleTimeOffRequestActivity
+  OnScheduleTimeOffRequestActivity,
+  OnAIAgentLogAvailable
 };
 
 namespace EventSourceNameMapper {

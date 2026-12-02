@@ -20,6 +20,8 @@
 #include <aws/mwaa-serverless/internal/MWAAServerlessEndpointRules.h>
 #include <aws/mwaa-serverless/model/Code.h>
 #include <aws/mwaa-serverless/model/ConflictException.h>
+#include <aws/mwaa-serverless/model/CreateAirflowUiUrlRequest.h>
+#include <aws/mwaa-serverless/model/CreateAirflowUiUrlResult.h>
 #include <aws/mwaa-serverless/model/CreateWorkflowRequest.h>
 #include <aws/mwaa-serverless/model/CreateWorkflowResult.h>
 #include <aws/mwaa-serverless/model/DefinitionS3Location.h>
@@ -27,12 +29,15 @@
 #include <aws/mwaa-serverless/model/DeleteWorkflowResult.h>
 #include <aws/mwaa-serverless/model/EncryptionConfiguration.h>
 #include <aws/mwaa-serverless/model/EncryptionType.h>
+#include <aws/mwaa-serverless/model/Environment.h>
 #include <aws/mwaa-serverless/model/GetTaskInstanceRequest.h>
 #include <aws/mwaa-serverless/model/GetTaskInstanceResult.h>
 #include <aws/mwaa-serverless/model/GetWorkflowRequest.h>
 #include <aws/mwaa-serverless/model/GetWorkflowResult.h>
 #include <aws/mwaa-serverless/model/GetWorkflowRunRequest.h>
 #include <aws/mwaa-serverless/model/GetWorkflowRunResult.h>
+#include <aws/mwaa-serverless/model/IdentityContextStatus.h>
+#include <aws/mwaa-serverless/model/IdentityContextStatusValue.h>
 #include <aws/mwaa-serverless/model/InternalServerException.h>
 #include <aws/mwaa-serverless/model/ListTagsForResourceRequest.h>
 #include <aws/mwaa-serverless/model/ListTagsForResourceResult.h>
@@ -50,6 +55,8 @@
 #include <aws/mwaa-serverless/model/ListWorkflowsResult.h>
 #include <aws/mwaa-serverless/model/LoggingConfiguration.h>
 #include <aws/mwaa-serverless/model/NetworkConfiguration.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfDetails.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfIdentity.h>
 #include <aws/mwaa-serverless/model/ResourceNotFoundException.h>
 #include <aws/mwaa-serverless/model/RunDetailSummary.h>
 #include <aws/mwaa-serverless/model/RunType.h>

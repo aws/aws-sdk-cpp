@@ -11,8 +11,12 @@
 #include <aws/continuum/model/ListCodeIssueArtifactsPaginationTraits.h>
 #include <aws/continuum/model/ListCodeIssuesPaginationTraits.h>
 #include <aws/continuum/model/ListCodeScansPaginationTraits.h>
+#include <aws/continuum/model/ListDecisionEvidencePaginationTraits.h>
 #include <aws/continuum/model/ListEnvironmentsPaginationTraits.h>
 #include <aws/continuum/model/ListIntegrationsPaginationTraits.h>
+#include <aws/continuum/model/ListPackageDecisionsPaginationTraits.h>
+#include <aws/continuum/model/ListSupplyChainPoliciesPaginationTraits.h>
+#include <aws/continuum/model/ListSupplyChainPolicyExceptionsPaginationTraits.h>
 #include <aws/core/utils/pagination/Paginator.h>
 
 namespace Aws {
@@ -33,10 +37,20 @@ using ListCodeIssuesPaginator = Aws::Utils::Pagination::Paginator<ContinuumClien
                                                                   Pagination::ListCodeIssuesPaginationTraits<ContinuumClient>>;
 using ListCodeScansPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListCodeScansRequest,
                                                                  Pagination::ListCodeScansPaginationTraits<ContinuumClient>>;
+using ListDecisionEvidencePaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListDecisionEvidenceRequest,
+                                                                        Pagination::ListDecisionEvidencePaginationTraits<ContinuumClient>>;
 using ListEnvironmentsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListEnvironmentsRequest,
                                                                     Pagination::ListEnvironmentsPaginationTraits<ContinuumClient>>;
 using ListIntegrationsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListIntegrationsRequest,
                                                                     Pagination::ListIntegrationsPaginationTraits<ContinuumClient>>;
+using ListPackageDecisionsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPackageDecisionsRequest,
+                                                                        Pagination::ListPackageDecisionsPaginationTraits<ContinuumClient>>;
+using ListSupplyChainPoliciesPaginator =
+    Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListSupplyChainPoliciesRequest,
+                                      Pagination::ListSupplyChainPoliciesPaginationTraits<ContinuumClient>>;
+using ListSupplyChainPolicyExceptionsPaginator =
+    Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListSupplyChainPolicyExceptionsRequest,
+                                      Pagination::ListSupplyChainPolicyExceptionsPaginationTraits<ContinuumClient>>;
 
 }  // namespace Continuum
 }  // namespace Aws

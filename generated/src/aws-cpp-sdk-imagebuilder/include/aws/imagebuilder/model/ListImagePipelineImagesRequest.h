@@ -33,7 +33,8 @@ class ListImagePipelineImagesRequest : public ImagebuilderRequest {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of the image pipeline whose images you want to
-   * view.</p>
+   * view.</p> <p>If the ARN that you specify doesn't exist, Image Builder returns an
+   * empty list rather than a <code>ResourceNotFoundException</code> error.</p>
    */
   inline const Aws::String& GetImagePipelineArn() const { return m_imagePipelineArn; }
   inline bool ImagePipelineArnHasBeenSet() const { return m_imagePipelineArnHasBeenSet; }
@@ -76,7 +77,10 @@ class ListImagePipelineImagesRequest : public ImagebuilderRequest {
 
   ///@{
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't
+   * specify a value, Image Builder returns up to 25 items. The largest page size
+   * that you can request is 100 items. A page can contain fewer items than the
+   * maximum, with a <code>nextToken</code> to continue paging.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }

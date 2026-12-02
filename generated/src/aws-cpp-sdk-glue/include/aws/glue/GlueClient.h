@@ -1031,6 +1031,42 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates a data quality evaluation configuration, which evaluates the data
+   * quality of a collection of tables in the Glue Data Catalog once, on a schedule,
+   * or when table metadata changes. A configuration applies to a catalog, a
+   * database, or a single table, and evaluates every table in scope, including
+   * tables added later, without per-table setup.</p> <p>When configurations at more
+   * than one level apply to the same table, the most specific configuration applies.
+   * Each table is evaluated at most once an hour, whichever triggers you
+   * choose.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/CreateDataQualityEvaluationConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateDataQualityEvaluationConfigOutcome CreateDataQualityEvaluationConfig(
+      const Model::CreateDataQualityEvaluationConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateDataQualityEvaluationConfig that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename CreateDataQualityEvaluationConfigRequestT = Model::CreateDataQualityEvaluationConfigRequest>
+  Model::CreateDataQualityEvaluationConfigOutcomeCallable CreateDataQualityEvaluationConfigCallable(
+      const CreateDataQualityEvaluationConfigRequestT& request) const {
+    return SubmitCallable(&GlueClient::CreateDataQualityEvaluationConfig, request);
+  }
+
+  /**
+   * An Async wrapper for CreateDataQualityEvaluationConfig that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateDataQualityEvaluationConfigRequestT = Model::CreateDataQualityEvaluationConfigRequest>
+  void CreateDataQualityEvaluationConfigAsync(const CreateDataQualityEvaluationConfigRequestT& request,
+                                              const CreateDataQualityEvaluationConfigResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::CreateDataQualityEvaluationConfig, request, handler, context);
+  }
+
+  /**
    * <p>Creates a data quality ruleset with DQDL rules applied to a specified Glue
    * table.</p> <p>You create the ruleset using the Data Quality Definition Language
    * (DQDL). For more information, see the Glue developer guide.</p><p><h3>See
@@ -1742,31 +1778,6 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Deletes an asset type from Glue Data Catalog.</p><p><h3>See Also:</h3>   <a
-   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAssetType">AWS
-   * API Reference</a></p>
-   */
-  virtual Model::DeleteAssetTypeOutcome DeleteAssetType(const Model::DeleteAssetTypeRequest& request) const;
-
-  /**
-   * A Callable wrapper for DeleteAssetType that returns a future to the operation so that it can be executed in parallel to other requests.
-   */
-  template <typename DeleteAssetTypeRequestT = Model::DeleteAssetTypeRequest>
-  Model::DeleteAssetTypeOutcomeCallable DeleteAssetTypeCallable(const DeleteAssetTypeRequestT& request) const {
-    return SubmitCallable(&GlueClient::DeleteAssetType, request);
-  }
-
-  /**
-   * An Async wrapper for DeleteAssetType that queues the request into a thread executor and triggers associated callback when operation has
-   * finished.
-   */
-  template <typename DeleteAssetTypeRequestT = Model::DeleteAssetTypeRequest>
-  void DeleteAssetTypeAsync(const DeleteAssetTypeRequestT& request, const DeleteAssetTypeResponseReceivedHandler& handler,
-                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
-    return SubmitAsync(&GlueClient::DeleteAssetType, request, handler, context);
-  }
-
-  /**
    * <p>Deletes a form attachment from an asset in Glue Data Catalog.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAttachment">AWS
@@ -2078,6 +2089,36 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
                                    const DeleteCustomEntityTypeResponseReceivedHandler& handler,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&GlueClient::DeleteCustomEntityType, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a data quality evaluation configuration.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteDataQualityEvaluationConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteDataQualityEvaluationConfigOutcome DeleteDataQualityEvaluationConfig(
+      const Model::DeleteDataQualityEvaluationConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteDataQualityEvaluationConfig that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DeleteDataQualityEvaluationConfigRequestT = Model::DeleteDataQualityEvaluationConfigRequest>
+  Model::DeleteDataQualityEvaluationConfigOutcomeCallable DeleteDataQualityEvaluationConfigCallable(
+      const DeleteDataQualityEvaluationConfigRequestT& request) const {
+    return SubmitCallable(&GlueClient::DeleteDataQualityEvaluationConfig, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteDataQualityEvaluationConfig that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DeleteDataQualityEvaluationConfigRequestT = Model::DeleteDataQualityEvaluationConfigRequest>
+  void DeleteDataQualityEvaluationConfigAsync(const DeleteDataQualityEvaluationConfigRequestT& request,
+                                              const DeleteDataQualityEvaluationConfigResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::DeleteDataQualityEvaluationConfig, request, handler, context);
   }
 
   /**
@@ -2505,7 +2546,11 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Deletes a specified policy.</p><p><h3>See Also:</h3>   <a
+   * <p>Deletes a specified policy.</p> <p>To restrict who can delete the Data
+   * Catalog resource policy, use a <code>Deny</code> statement for
+   * <code>glue:DeleteResourcePolicy</code> in an identity-based policy or a service
+   * control policy (SCP), not in the Data Catalog resource policy. This prevents a
+   * resource policy from blocking its own removal.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteResourcePolicy">AWS
    * API Reference</a></p>
    */
@@ -3153,6 +3198,35 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Retrieves the catalog discovery mode for the Glue Data Catalog in your
+   * account, and any problems with the last change to it.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCatalogDiscovery">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetCatalogDiscoveryOutcome GetCatalogDiscovery(const Model::GetCatalogDiscoveryRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetCatalogDiscovery that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetCatalogDiscoveryRequestT = Model::GetCatalogDiscoveryRequest>
+  Model::GetCatalogDiscoveryOutcomeCallable GetCatalogDiscoveryCallable(const GetCatalogDiscoveryRequestT& request = {}) const {
+    return SubmitCallable(&GlueClient::GetCatalogDiscovery, request);
+  }
+
+  /**
+   * An Async wrapper for GetCatalogDiscovery that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetCatalogDiscoveryRequestT = Model::GetCatalogDiscoveryRequest>
+  void GetCatalogDiscoveryAsync(const GetCatalogDiscoveryResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                const GetCatalogDiscoveryRequestT& request = {}) const {
+    return SubmitAsync(&GlueClient::GetCatalogDiscovery, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves the status of a migration operation.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCatalogImportStatus">AWS
    * API Reference</a></p>
@@ -3655,6 +3729,36 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                               const GetDataCatalogExportConfigurationRequestT& request = {}) const {
     return SubmitAsync(&GlueClient::GetDataCatalogExportConfiguration, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a data quality evaluation configuration.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetDataQualityEvaluationConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetDataQualityEvaluationConfigOutcome GetDataQualityEvaluationConfig(
+      const Model::GetDataQualityEvaluationConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetDataQualityEvaluationConfig that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetDataQualityEvaluationConfigRequestT = Model::GetDataQualityEvaluationConfigRequest>
+  Model::GetDataQualityEvaluationConfigOutcomeCallable GetDataQualityEvaluationConfigCallable(
+      const GetDataQualityEvaluationConfigRequestT& request) const {
+    return SubmitCallable(&GlueClient::GetDataQualityEvaluationConfig, request);
+  }
+
+  /**
+   * An Async wrapper for GetDataQualityEvaluationConfig that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename GetDataQualityEvaluationConfigRequestT = Model::GetDataQualityEvaluationConfigRequest>
+  void GetDataQualityEvaluationConfigAsync(const GetDataQualityEvaluationConfigRequestT& request,
+                                           const GetDataQualityEvaluationConfigResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::GetDataQualityEvaluationConfig, request, handler, context);
   }
 
   /**
@@ -4309,6 +4413,33 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Retrieves the current status and results of an upgrade
+   * analysis.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetJobUpgradeAnalysis">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetJobUpgradeAnalysisOutcome GetJobUpgradeAnalysis(const Model::GetJobUpgradeAnalysisRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetJobUpgradeAnalysis that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetJobUpgradeAnalysisRequestT = Model::GetJobUpgradeAnalysisRequest>
+  Model::GetJobUpgradeAnalysisOutcomeCallable GetJobUpgradeAnalysisCallable(const GetJobUpgradeAnalysisRequestT& request) const {
+    return SubmitCallable(&GlueClient::GetJobUpgradeAnalysis, request);
+  }
+
+  /**
+   * An Async wrapper for GetJobUpgradeAnalysis that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetJobUpgradeAnalysisRequestT = Model::GetJobUpgradeAnalysisRequest>
+  void GetJobUpgradeAnalysisAsync(const GetJobUpgradeAnalysisRequestT& request, const GetJobUpgradeAnalysisResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::GetJobUpgradeAnalysis, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves all current job definitions.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetJobs">AWS API
    * Reference</a></p>
@@ -4332,6 +4463,33 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                     const GetJobsRequestT& request = {}) const {
     return SubmitAsync(&GlueClient::GetJobs, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a lineage node from the Glue Data Catalog, with the nodes
+   * immediately upstream and downstream of it. A node represents one dataset or one
+   * run in the lineage graph.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetLineageNode">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetLineageNodeOutcome GetLineageNode(const Model::GetLineageNodeRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetLineageNode that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetLineageNodeRequestT = Model::GetLineageNodeRequest>
+  Model::GetLineageNodeOutcomeCallable GetLineageNodeCallable(const GetLineageNodeRequestT& request) const {
+    return SubmitCallable(&GlueClient::GetLineageNode, request);
+  }
+
+  /**
+   * An Async wrapper for GetLineageNode that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetLineageNodeRequestT = Model::GetLineageNodeRequest>
+  void GetLineageNodeAsync(const GetLineageNodeRequestT& request, const GetLineageNodeResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::GetLineageNode, request, handler, context);
   }
 
   /**
@@ -4999,6 +5157,32 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
                                     const GetSystemLogsForSessionResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&GlueClient::GetSystemLogsForSession, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the status and configuration of a single Glue system table for the
+   * account in the current Region.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetSystemTable">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSystemTableOutcome GetSystemTable(const Model::GetSystemTableRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSystemTable that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetSystemTableRequestT = Model::GetSystemTableRequest>
+  Model::GetSystemTableOutcomeCallable GetSystemTableCallable(const GetSystemTableRequestT& request) const {
+    return SubmitCallable(&GlueClient::GetSystemTable, request);
+  }
+
+  /**
+   * An Async wrapper for GetSystemTable that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetSystemTableRequestT = Model::GetSystemTableRequest>
+  void GetSystemTableAsync(const GetSystemTableRequestT& request, const GetSystemTableResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::GetSystemTable, request, handler, context);
   }
 
   /**
@@ -5726,6 +5910,36 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                   const ListCustomEntityTypesRequestT& request = {}) const {
     return SubmitAsync(&GlueClient::ListCustomEntityTypes, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the data quality evaluation configurations in your account, optionally
+   * filtered by level.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/ListDataQualityEvaluationConfigs">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListDataQualityEvaluationConfigsOutcome ListDataQualityEvaluationConfigs(
+      const Model::ListDataQualityEvaluationConfigsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListDataQualityEvaluationConfigs that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename ListDataQualityEvaluationConfigsRequestT = Model::ListDataQualityEvaluationConfigsRequest>
+  Model::ListDataQualityEvaluationConfigsOutcomeCallable ListDataQualityEvaluationConfigsCallable(
+      const ListDataQualityEvaluationConfigsRequestT& request = {}) const {
+    return SubmitCallable(&GlueClient::ListDataQualityEvaluationConfigs, request);
+  }
+
+  /**
+   * An Async wrapper for ListDataQualityEvaluationConfigs that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListDataQualityEvaluationConfigsRequestT = Model::ListDataQualityEvaluationConfigsRequest>
+  void ListDataQualityEvaluationConfigsAsync(const ListDataQualityEvaluationConfigsResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                             const ListDataQualityEvaluationConfigsRequestT& request = {}) const {
+    return SubmitAsync(&GlueClient::ListDataQualityEvaluationConfigs, request, handler, context);
   }
 
   /**
@@ -6534,6 +6748,35 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Publishes a lineage event to the Glue Data Catalog. The event describes a run
+   * and the datasets that it reads and writes. Glue uses the event to build the
+   * lineage graph that you retrieve with <code>GetLineageNode</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PostLineageEvent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PostLineageEventOutcome PostLineageEvent(const Model::PostLineageEventRequest& request) const;
+
+  /**
+   * A Callable wrapper for PostLineageEvent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PostLineageEventRequestT = Model::PostLineageEventRequest>
+  Model::PostLineageEventOutcomeCallable PostLineageEventCallable(const PostLineageEventRequestT& request) const {
+    return SubmitCallable(&GlueClient::PostLineageEvent, request);
+  }
+
+  /**
+   * An Async wrapper for PostLineageEvent that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename PostLineageEventRequestT = Model::PostLineageEventRequest>
+  void PostLineageEventAsync(const PostLineageEventRequestT& request, const PostLineageEventResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::PostLineageEvent, request, handler, context);
+  }
+
+  /**
    *  <p>This operation is intended for internal use. Do not call it
    * directly.</p>  <p>AWS Glue Data Quality uses this operation to publish a
    * data quality result.</p><p><h3>See Also:</h3>   <a
@@ -6592,33 +6835,6 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates or updates an asset type in Glue Data Catalog. An asset type defines
-   * the structure of assets by specifying which forms they include. If an asset type
-   * with the given name already exists, it is updated.</p><p><h3>See Also:</h3>   <a
-   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAssetType">AWS
-   * API Reference</a></p>
-   */
-  virtual Model::PutAssetTypeOutcome PutAssetType(const Model::PutAssetTypeRequest& request) const;
-
-  /**
-   * A Callable wrapper for PutAssetType that returns a future to the operation so that it can be executed in parallel to other requests.
-   */
-  template <typename PutAssetTypeRequestT = Model::PutAssetTypeRequest>
-  Model::PutAssetTypeOutcomeCallable PutAssetTypeCallable(const PutAssetTypeRequestT& request) const {
-    return SubmitCallable(&GlueClient::PutAssetType, request);
-  }
-
-  /**
-   * An Async wrapper for PutAssetType that queues the request into a thread executor and triggers associated callback when operation has
-   * finished.
-   */
-  template <typename PutAssetTypeRequestT = Model::PutAssetTypeRequest>
-  void PutAssetTypeAsync(const PutAssetTypeRequestT& request, const PutAssetTypeResponseReceivedHandler& handler,
-                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
-    return SubmitAsync(&GlueClient::PutAssetType, request, handler, context);
-  }
-
-  /**
    * <p>Attaches a form to an asset or an iterable form item in Glue Data Catalog. If
    * an attachment with the same name already exists, it is
    * overwritten.</p><p><h3>See Also:</h3>   <a
@@ -6643,6 +6859,38 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   void PutAttachmentAsync(const PutAttachmentRequestT& request, const PutAttachmentResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&GlueClient::PutAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Turns business context and search on or off for the Glue Data Catalog in your
+   * account. Set <code>Mode</code> to <code>OPTED_IN</code> to turn it on, or to
+   * <code>OPTED_OUT</code> to turn it off.</p> <p>A call with the mode that is
+   * already set has no effect, unless the last change failed. In that case the call
+   * runs the change again. If an earlier change is still in progress, the call fails
+   * with a <code>ConflictException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutCatalogDiscovery">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutCatalogDiscoveryOutcome PutCatalogDiscovery(const Model::PutCatalogDiscoveryRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for PutCatalogDiscovery that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutCatalogDiscoveryRequestT = Model::PutCatalogDiscoveryRequest>
+  Model::PutCatalogDiscoveryOutcomeCallable PutCatalogDiscoveryCallable(const PutCatalogDiscoveryRequestT& request = {}) const {
+    return SubmitCallable(&GlueClient::PutCatalogDiscovery, request);
+  }
+
+  /**
+   * An Async wrapper for PutCatalogDiscovery that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename PutCatalogDiscoveryRequestT = Model::PutCatalogDiscoveryRequest>
+  void PutCatalogDiscoveryAsync(const PutCatalogDiscoveryResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                const PutCatalogDiscoveryRequestT& request = {}) const {
+    return SubmitAsync(&GlueClient::PutCatalogDiscovery, request, handler, context);
   }
 
   /**
@@ -6684,7 +6932,7 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
    * API Reference</a></p>
    */
   virtual Model::PutDataCatalogExportConfigurationOutcome PutDataCatalogExportConfiguration(
-      const Model::PutDataCatalogExportConfigurationRequest& request) const;
+      const Model::PutDataCatalogExportConfigurationRequest& request = {}) const;
 
   /**
    * A Callable wrapper for PutDataCatalogExportConfiguration that returns a future to the operation so that it can be executed in parallel
@@ -6692,7 +6940,7 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
    */
   template <typename PutDataCatalogExportConfigurationRequestT = Model::PutDataCatalogExportConfigurationRequest>
   Model::PutDataCatalogExportConfigurationOutcomeCallable PutDataCatalogExportConfigurationCallable(
-      const PutDataCatalogExportConfigurationRequestT& request) const {
+      const PutDataCatalogExportConfigurationRequestT& request = {}) const {
     return SubmitCallable(&GlueClient::PutDataCatalogExportConfiguration, request);
   }
 
@@ -6701,9 +6949,9 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
    * when operation has finished.
    */
   template <typename PutDataCatalogExportConfigurationRequestT = Model::PutDataCatalogExportConfigurationRequest>
-  void PutDataCatalogExportConfigurationAsync(const PutDataCatalogExportConfigurationRequestT& request,
-                                              const PutDataCatalogExportConfigurationResponseReceivedHandler& handler,
-                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+  void PutDataCatalogExportConfigurationAsync(const PutDataCatalogExportConfigurationResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                              const PutDataCatalogExportConfigurationRequestT& request = {}) const {
     return SubmitAsync(&GlueClient::PutDataCatalogExportConfiguration, request, handler, context);
   }
 
@@ -7070,9 +7318,9 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches for assets in Glue Data Catalog using full-text search, filters,
-   * sorting, and aggregations. Returns matching assets with relevance-ranked
-   * results.</p><p><h3>See Also:</h3>   <a
+   * <p>Searches for assets in Glue Data Catalog using full-text search, filters, and
+   * sorting. Returns matching assets with relevance-ranked results.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/SearchAssets">AWS
    * API Reference</a></p>
    */
@@ -7450,6 +7698,34 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Resumes an analysis that is waiting for upgrade consent.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/StartJobUpgradeAnalysis">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartJobUpgradeAnalysisOutcome StartJobUpgradeAnalysis(const Model::StartJobUpgradeAnalysisRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartJobUpgradeAnalysis that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StartJobUpgradeAnalysisRequestT = Model::StartJobUpgradeAnalysisRequest>
+  Model::StartJobUpgradeAnalysisOutcomeCallable StartJobUpgradeAnalysisCallable(const StartJobUpgradeAnalysisRequestT& request) const {
+    return SubmitCallable(&GlueClient::StartJobUpgradeAnalysis, request);
+  }
+
+  /**
+   * An Async wrapper for StartJobUpgradeAnalysis that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartJobUpgradeAnalysisRequestT = Model::StartJobUpgradeAnalysisRequest>
+  void StartJobUpgradeAnalysisAsync(const StartJobUpgradeAnalysisRequestT& request,
+                                    const StartJobUpgradeAnalysisResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::StartJobUpgradeAnalysis, request, handler, context);
+  }
+
+  /**
    * <p>Starts a task to estimate the quality of the transform. </p> <p>When you
    * provide label sets as examples of truth, Glue machine learning uses some of
    * those examples to learn from them. The rest of the labels are used as a test to
@@ -7718,6 +7994,33 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   void StopCrawlerScheduleAsync(const StopCrawlerScheduleRequestT& request, const StopCrawlerScheduleResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&GlueClient::StopCrawlerSchedule, request, handler, context);
+  }
+
+  /**
+   * <p>Stops an in-progress upgrade analysis.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/StopJobUpgradeAnalysis">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StopJobUpgradeAnalysisOutcome StopJobUpgradeAnalysis(const Model::StopJobUpgradeAnalysisRequest& request) const;
+
+  /**
+   * A Callable wrapper for StopJobUpgradeAnalysis that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StopJobUpgradeAnalysisRequestT = Model::StopJobUpgradeAnalysisRequest>
+  Model::StopJobUpgradeAnalysisOutcomeCallable StopJobUpgradeAnalysisCallable(const StopJobUpgradeAnalysisRequestT& request) const {
+    return SubmitCallable(&GlueClient::StopJobUpgradeAnalysis, request);
+  }
+
+  /**
+   * An Async wrapper for StopJobUpgradeAnalysis that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StopJobUpgradeAnalysisRequestT = Model::StopJobUpgradeAnalysisRequest>
+  void StopJobUpgradeAnalysisAsync(const StopJobUpgradeAnalysisRequestT& request,
+                                   const StopJobUpgradeAnalysisResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::StopJobUpgradeAnalysis, request, handler, context);
   }
 
   /**
@@ -8190,6 +8493,36 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Updates a data quality evaluation configuration. Fields that you don't
+   * specify keep their current values.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateDataQualityEvaluationConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateDataQualityEvaluationConfigOutcome UpdateDataQualityEvaluationConfig(
+      const Model::UpdateDataQualityEvaluationConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateDataQualityEvaluationConfig that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename UpdateDataQualityEvaluationConfigRequestT = Model::UpdateDataQualityEvaluationConfigRequest>
+  Model::UpdateDataQualityEvaluationConfigOutcomeCallable UpdateDataQualityEvaluationConfigCallable(
+      const UpdateDataQualityEvaluationConfigRequestT& request) const {
+    return SubmitCallable(&GlueClient::UpdateDataQualityEvaluationConfig, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateDataQualityEvaluationConfig that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdateDataQualityEvaluationConfigRequestT = Model::UpdateDataQualityEvaluationConfigRequest>
+  void UpdateDataQualityEvaluationConfigAsync(const UpdateDataQualityEvaluationConfigRequestT& request,
+                                              const UpdateDataQualityEvaluationConfigResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::UpdateDataQualityEvaluationConfig, request, handler, context);
+  }
+
+  /**
    * <p>Updates the specified data quality ruleset.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateDataQualityRuleset">AWS
    * API Reference</a></p>
@@ -8629,6 +8962,35 @@ class AWS_GLUE_API GlueClient : public Aws::Client::AWSJsonClient,
                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                        const UpdateSourceControlFromJobRequestT& request = {}) const {
     return SubmitAsync(&GlueClient::UpdateSourceControlFromJob, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the status of a single Glue system table for the account in the
+   * current Region. Provisioning happens asynchronously; use
+   * <code>GetSystemTable</code> to retrieve the resulting state of the
+   * table.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateSystemTable">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateSystemTableOutcome UpdateSystemTable(const Model::UpdateSystemTableRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateSystemTable that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateSystemTableRequestT = Model::UpdateSystemTableRequest>
+  Model::UpdateSystemTableOutcomeCallable UpdateSystemTableCallable(const UpdateSystemTableRequestT& request) const {
+    return SubmitCallable(&GlueClient::UpdateSystemTable, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateSystemTable that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateSystemTableRequestT = Model::UpdateSystemTableRequest>
+  void UpdateSystemTableAsync(const UpdateSystemTableRequestT& request, const UpdateSystemTableResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&GlueClient::UpdateSystemTable, request, handler, context);
   }
 
   /**

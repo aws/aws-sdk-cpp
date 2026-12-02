@@ -15,6 +15,10 @@ using namespace Aws::Utils;
 Aws::String CreateNetworkMigrationDefinitionRequest::SerializePayload() const {
   JsonValue payload;
 
+  if (m_clientTokenHasBeenSet) {
+    payload.WithString("clientToken", m_clientToken);
+  }
+
   if (m_nameHasBeenSet) {
     payload.WithString("name", m_name);
   }
@@ -30,6 +34,10 @@ Aws::String CreateNetworkMigrationDefinitionRequest::SerializePayload() const {
       sourceConfigurationsJsonList[sourceConfigurationsIndex].AsObject(m_sourceConfigurations[sourceConfigurationsIndex].Jsonize());
     }
     payload.WithArray("sourceConfigurations", std::move(sourceConfigurationsJsonList));
+  }
+
+  if (m_definitionTypeHasBeenSet) {
+    payload.WithString("definitionType", DefinitionTypeMapper::GetNameForDefinitionType(m_definitionType));
   }
 
   if (m_targetS3ConfigurationHasBeenSet) {

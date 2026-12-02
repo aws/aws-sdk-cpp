@@ -27,10 +27,14 @@
 #include <aws/sts/model/DecodeAuthorizationMessageRequest.h>
 #include <aws/sts/model/GetAccessKeyInfoRequest.h>
 #include <aws/sts/model/GetCallerIdentityRequest.h>
+#include <aws/sts/model/GetCertificateRequest.h>
 #include <aws/sts/model/GetDelegatedAccessTokenRequest.h>
 #include <aws/sts/model/GetFederationTokenRequest.h>
+#include <aws/sts/model/GetScopedCredentialsRequest.h>
 #include <aws/sts/model/GetSessionTokenRequest.h>
+#include <aws/sts/model/GetTrustBundlesRequest.h>
 #include <aws/sts/model/GetWebIdentityTokenRequest.h>
+#include <aws/sts/model/IssueWorkloadIdentityContextRequest.h>
 #include <smithy/identity/resolver/built-in/AwsCredentialsProviderIdentityResolver.h>
 #include <smithy/identity/resolver/built-in/DefaultAwsCredentialIdentityResolver.h>
 #include <smithy/identity/resolver/built-in/SimpleAwsCredentialIdentityResolver.h>
@@ -204,6 +208,11 @@ GetCallerIdentityOutcome STSClient::GetCallerIdentity(const GetCallerIdentityReq
                             : GetCallerIdentityOutcome(std::move(result.GetError()));
 }
 
+GetCertificateOutcome STSClient::GetCertificate(const GetCertificateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetCertificateOutcome(result.GetResultWithOwnership()) : GetCertificateOutcome(std::move(result.GetError()));
+}
+
 GetDelegatedAccessTokenOutcome STSClient::GetDelegatedAccessToken(const GetDelegatedAccessTokenRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetDelegatedAccessTokenOutcome(result.GetResultWithOwnership())
@@ -216,14 +225,32 @@ GetFederationTokenOutcome STSClient::GetFederationToken(const GetFederationToken
                             : GetFederationTokenOutcome(std::move(result.GetError()));
 }
 
+GetScopedCredentialsOutcome STSClient::GetScopedCredentials(const GetScopedCredentialsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetScopedCredentialsOutcome(result.GetResultWithOwnership())
+                            : GetScopedCredentialsOutcome(std::move(result.GetError()));
+}
+
 GetSessionTokenOutcome STSClient::GetSessionToken(const GetSessionTokenRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetSessionTokenOutcome(result.GetResultWithOwnership())
                             : GetSessionTokenOutcome(std::move(result.GetError()));
 }
 
+GetTrustBundlesOutcome STSClient::GetTrustBundles(const GetTrustBundlesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetTrustBundlesOutcome(result.GetResultWithOwnership())
+                            : GetTrustBundlesOutcome(std::move(result.GetError()));
+}
+
 GetWebIdentityTokenOutcome STSClient::GetWebIdentityToken(const GetWebIdentityTokenRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetWebIdentityTokenOutcome(result.GetResultWithOwnership())
                             : GetWebIdentityTokenOutcome(std::move(result.GetError()));
+}
+
+IssueWorkloadIdentityContextOutcome STSClient::IssueWorkloadIdentityContext(const IssueWorkloadIdentityContextRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? IssueWorkloadIdentityContextOutcome(result.GetResultWithOwnership())
+                            : IssueWorkloadIdentityContextOutcome(std::move(result.GetError()));
 }

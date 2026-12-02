@@ -22,6 +22,7 @@
 #include <aws/core/NoResult.h>
 #include <aws/s3files/model/CreateAccessPointResult.h>
 #include <aws/s3files/model/CreateFileSystemResult.h>
+#include <aws/s3files/model/CreateMountSessionResult.h>
 #include <aws/s3files/model/CreateMountTargetResult.h>
 #include <aws/s3files/model/GetAccessPointResult.h>
 #include <aws/s3files/model/GetFileSystemPolicyResult.h>
@@ -71,6 +72,7 @@ namespace Model {
 /* Service model forward declarations required in S3FilesClient header */
 class CreateAccessPointRequest;
 class CreateFileSystemRequest;
+class CreateMountSessionRequest;
 class CreateMountTargetRequest;
 class DeleteAccessPointRequest;
 class DeleteFileSystemRequest;
@@ -95,6 +97,7 @@ class UpdateMountTargetRequest;
 /* Service model Outcome class definitions */
 typedef Aws::Utils::Outcome<CreateAccessPointResult, S3FilesError> CreateAccessPointOutcome;
 typedef Aws::Utils::Outcome<CreateFileSystemResult, S3FilesError> CreateFileSystemOutcome;
+typedef Aws::Utils::Outcome<CreateMountSessionResult, S3FilesError> CreateMountSessionOutcome;
 typedef Aws::Utils::Outcome<CreateMountTargetResult, S3FilesError> CreateMountTargetOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3FilesError> DeleteAccessPointOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, S3FilesError> DeleteFileSystemOutcome;
@@ -119,6 +122,7 @@ typedef Aws::Utils::Outcome<UpdateMountTargetResult, S3FilesError> UpdateMountTa
 /* Service model Outcome callable definitions */
 typedef std::future<CreateAccessPointOutcome> CreateAccessPointOutcomeCallable;
 typedef std::future<CreateFileSystemOutcome> CreateFileSystemOutcomeCallable;
+typedef std::future<CreateMountSessionOutcome> CreateMountSessionOutcomeCallable;
 typedef std::future<CreateMountTargetOutcome> CreateMountTargetOutcomeCallable;
 typedef std::future<DeleteAccessPointOutcome> DeleteAccessPointOutcomeCallable;
 typedef std::future<DeleteFileSystemOutcome> DeleteFileSystemOutcomeCallable;
@@ -150,6 +154,9 @@ typedef std::function<void(const S3FilesClient*, const Model::CreateAccessPointR
 typedef std::function<void(const S3FilesClient*, const Model::CreateFileSystemRequest&, const Model::CreateFileSystemOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateFileSystemResponseReceivedHandler;
+typedef std::function<void(const S3FilesClient*, const Model::CreateMountSessionRequest&, const Model::CreateMountSessionOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateMountSessionResponseReceivedHandler;
 typedef std::function<void(const S3FilesClient*, const Model::CreateMountTargetRequest&, const Model::CreateMountTargetOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateMountTargetResponseReceivedHandler;

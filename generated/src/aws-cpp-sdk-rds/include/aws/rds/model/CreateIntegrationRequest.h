@@ -203,6 +203,25 @@ class CreateIntegrationRequest : public RDSRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Data rules for the integration, provided as a JSON string. Data rules define
+   * how data is processed for the integration.</p>
+   */
+  inline const Aws::String& GetDataRules() const { return m_dataRules; }
+  inline bool DataRulesHasBeenSet() const { return m_dataRulesHasBeenSet; }
+  template <typename DataRulesT = Aws::String>
+  void SetDataRules(DataRulesT&& value) {
+    m_dataRulesHasBeenSet = true;
+    m_dataRules = std::forward<DataRulesT>(value);
+  }
+  template <typename DataRulesT = Aws::String>
+  CreateIntegrationRequest& WithDataRules(DataRulesT&& value) {
+    SetDataRules(std::forward<DataRulesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_sourceArn;
 
@@ -219,6 +238,8 @@ class CreateIntegrationRequest : public RDSRequest {
   Aws::String m_dataFilter;
 
   Aws::String m_description;
+
+  Aws::String m_dataRules;
   bool m_sourceArnHasBeenSet = false;
   bool m_targetArnHasBeenSet = false;
   bool m_integrationNameHasBeenSet = false;
@@ -227,6 +248,7 @@ class CreateIntegrationRequest : public RDSRequest {
   bool m_tagsHasBeenSet = false;
   bool m_dataFilterHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_dataRulesHasBeenSet = false;
 };
 
 }  // namespace Model

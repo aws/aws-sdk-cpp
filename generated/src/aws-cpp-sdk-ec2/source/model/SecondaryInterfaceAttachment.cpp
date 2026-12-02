@@ -46,6 +46,12 @@ SecondaryInterfaceAttachment& SecondaryInterfaceAttachment::operator=(const XmlN
           StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(deviceIndexNode.GetText()).c_str()).c_str());
       m_deviceIndexHasBeenSet = true;
     }
+    XmlNode enaQueueCountNode = resultNode.FirstChild("enaQueueCount");
+    if (!enaQueueCountNode.IsNull()) {
+      m_enaQueueCount = StringUtils::ConvertToInt32(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(enaQueueCountNode.GetText()).c_str()).c_str());
+      m_enaQueueCountHasBeenSet = true;
+    }
     XmlNode instanceIdNode = resultNode.FirstChild("instanceId");
     if (!instanceIdNode.IsNull()) {
       m_instanceId = Aws::Utils::Xml::DecodeEscapedXmlText(instanceIdNode.GetText());
@@ -92,6 +98,10 @@ void SecondaryInterfaceAttachment::OutputToStream(Aws::OStream& oStream, const c
     oStream << location << index << locationValue << ".DeviceIndex=" << m_deviceIndex << "&";
   }
 
+  if (m_enaQueueCountHasBeenSet) {
+    oStream << location << index << locationValue << ".EnaQueueCount=" << m_enaQueueCount << "&";
+  }
+
   if (m_instanceIdHasBeenSet) {
     oStream << location << index << locationValue << ".InstanceId=" << StringUtils::URLEncode(m_instanceId.c_str()) << "&";
   }
@@ -123,6 +133,9 @@ void SecondaryInterfaceAttachment::OutputToStream(Aws::OStream& oStream, const c
   }
   if (m_deviceIndexHasBeenSet) {
     oStream << location << ".DeviceIndex=" << m_deviceIndex << "&";
+  }
+  if (m_enaQueueCountHasBeenSet) {
+    oStream << location << ".EnaQueueCount=" << m_enaQueueCount << "&";
   }
   if (m_instanceIdHasBeenSet) {
     oStream << location << ".InstanceId=" << StringUtils::URLEncode(m_instanceId.c_str()) << "&";

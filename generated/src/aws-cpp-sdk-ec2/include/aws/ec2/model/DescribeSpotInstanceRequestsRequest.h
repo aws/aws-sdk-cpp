@@ -139,15 +139,16 @@ class DescribeSpotInstanceRequestsRequest : public EC2Request {
    * <code>launch.block-device-mapping.volume-size</code> - The size of the EBS
    * volume, in GiB.</p> </li> <li> <p>
    * <code>launch.block-device-mapping.volume-type</code> - The type of EBS volume:
-   * <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code>
-   * or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput
-   * Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for
-   * Magnetic.</p> </li> <li> <p> <code>launch.group-id</code> - The ID of the
-   * security group for the instance.</p> </li> <li> <p>
-   * <code>launch.group-name</code> - The name of the security group for the
-   * instance.</p> </li> <li> <p> <code>launch.image-id</code> - The ID of the
-   * AMI.</p> </li> <li> <p> <code>launch.instance-type</code> - The type of instance
-   * (for example, <code>m3.medium</code>).</p> </li> <li> <p>
+   * <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code>
+   * for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for
+   * Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD,
+   * <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or
+   * <code>standard</code> for Magnetic.</p> </li> <li> <p>
+   * <code>launch.group-id</code> - The ID of the security group for the
+   * instance.</p> </li> <li> <p> <code>launch.group-name</code> - The name of the
+   * security group for the instance.</p> </li> <li> <p> <code>launch.image-id</code>
+   * - The ID of the AMI.</p> </li> <li> <p> <code>launch.instance-type</code> - The
+   * type of instance (for example, <code>m3.medium</code>).</p> </li> <li> <p>
    * <code>launch.kernel-id</code> - The kernel ID.</p> </li> <li> <p>
    * <code>launch.key-name</code> - The name of the key pair the instance launched
    * with.</p> </li> <li> <p> <code>launch.monitoring-enabled</code> - Whether

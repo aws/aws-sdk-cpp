@@ -34,6 +34,10 @@ GetFormTypeResult& GetFormTypeResult::operator=(const Aws::AmazonWebServiceResul
     m_schema = jsonValue.GetString("Schema");
     m_schemaHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("UpdatedAt")) {
+    m_updatedAt = jsonValue.GetDouble("UpdatedAt");
+    m_updatedAtHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

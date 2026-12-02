@@ -23,6 +23,7 @@ AWS_S3_API InvalidObjectState S3Error::GetModeledError() {
 
 namespace S3ErrorMapper {
 
+static const int NO_SUCH_PART_HASH = HashingUtils::HashString("NoSuchPart");
 static const int ANNOTATION_LIMIT_EXCEEDED_HASH = HashingUtils::HashString("AnnotationLimitExceeded");
 static const int NO_SUCH_UPLOAD_HASH = HashingUtils::HashString("NoSuchUpload");
 static const int ENCRYPTION_TYPE_MISMATCH_HASH = HashingUtils::HashString("EncryptionTypeMismatch");
@@ -46,7 +47,9 @@ static const int INVALID_OBJECT_STATE_HASH = HashingUtils::HashString("InvalidOb
 AWSError<CoreErrors> GetErrorForName(const char* errorName) {
   int hashCode = HashingUtils::HashString(errorName);
 
-  if (hashCode == ANNOTATION_LIMIT_EXCEEDED_HASH) {
+  if (hashCode == NO_SUCH_PART_HASH) {
+    return AWSError<CoreErrors>(static_cast<CoreErrors>(S3Errors::NO_SUCH_PART), RetryableType::NOT_RETRYABLE);
+  } else if (hashCode == ANNOTATION_LIMIT_EXCEEDED_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(S3Errors::ANNOTATION_LIMIT_EXCEEDED), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == NO_SUCH_UPLOAD_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(S3Errors::NO_SUCH_UPLOAD), RetryableType::NOT_RETRYABLE);

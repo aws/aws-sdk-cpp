@@ -6,15 +6,21 @@
 #include <aws/cloudwatchomni/CloudWatchOmniClient.h>
 #include <aws/cloudwatchomni/CloudWatchOmniEndpointProvider.h>
 #include <aws/cloudwatchomni/CloudWatchOmniErrorMarshaller.h>
+#include <aws/cloudwatchomni/model/BatchGetOmniSloReportRequest.h>
+#include <aws/cloudwatchomni/model/CompleteExperimentRunRequest.h>
 #include <aws/cloudwatchomni/model/CreateAccessGrantRequest.h>
 #include <aws/cloudwatchomni/model/CreateAccessProfileRequest.h>
 #include <aws/cloudwatchomni/model/CreateAlertRequest.h>
 #include <aws/cloudwatchomni/model/CreateDomainAccessGrantForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/CreateDomainForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/CreateDomainRequest.h>
+#include <aws/cloudwatchomni/model/CreateExperimentRequest.h>
 #include <aws/cloudwatchomni/model/CreateIntegrationRequest.h>
+#include <aws/cloudwatchomni/model/CreateLookupRequest.h>
 #include <aws/cloudwatchomni/model/CreateOmniDashboardRequest.h>
+#include <aws/cloudwatchomni/model/CreateOmniSloRequest.h>
 #include <aws/cloudwatchomni/model/CreateOneTimeDeepLinkCodeRequest.h>
+#include <aws/cloudwatchomni/model/CreateProvisioningRolesForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/CreateSpaceRequest.h>
 #include <aws/cloudwatchomni/model/CreateViewRequest.h>
 #include <aws/cloudwatchomni/model/DeleteAccessGrantRequest.h>
@@ -23,8 +29,12 @@
 #include <aws/cloudwatchomni/model/DeleteDomainAccessGrantForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/DeleteDomainForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/DeleteDomainRequest.h>
+#include <aws/cloudwatchomni/model/DeleteExperimentRequest.h>
+#include <aws/cloudwatchomni/model/DeleteExperimentRunRequest.h>
 #include <aws/cloudwatchomni/model/DeleteIntegrationRequest.h>
+#include <aws/cloudwatchomni/model/DeleteLookupRequest.h>
 #include <aws/cloudwatchomni/model/DeleteOmniDashboardRequest.h>
+#include <aws/cloudwatchomni/model/DeleteOmniSloRequest.h>
 #include <aws/cloudwatchomni/model/DeleteSpaceRequest.h>
 #include <aws/cloudwatchomni/model/DeleteViewRequest.h>
 #include <aws/cloudwatchomni/model/GetAccessGrantRequest.h>
@@ -34,37 +44,56 @@
 #include <aws/cloudwatchomni/model/GetDomainAccessGrantForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/GetDomainForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/GetDomainRequest.h>
+#include <aws/cloudwatchomni/model/GetExperimentRequest.h>
+#include <aws/cloudwatchomni/model/GetExperimentRunRequest.h>
 #include <aws/cloudwatchomni/model/GetIntegrationRequest.h>
 #include <aws/cloudwatchomni/model/GetIntelligenceConfigurationRequest.h>
+#include <aws/cloudwatchomni/model/GetLookupDataRequest.h>
+#include <aws/cloudwatchomni/model/GetLookupRequest.h>
 #include <aws/cloudwatchomni/model/GetOmniDashboardRequest.h>
+#include <aws/cloudwatchomni/model/GetOmniSloRequest.h>
 #include <aws/cloudwatchomni/model/GetSpaceCredentialsForOrganizationRequest.h>
+#include <aws/cloudwatchomni/model/GetSpaceDataAccessRequest.h>
 #include <aws/cloudwatchomni/model/GetSpaceRequest.h>
 #include <aws/cloudwatchomni/model/GetTelemetryQueryResultsRequest.h>
 #include <aws/cloudwatchomni/model/GetViewRequest.h>
 #include <aws/cloudwatchomni/model/ListAccessGrantsRequest.h>
 #include <aws/cloudwatchomni/model/ListAccessProfilesRequest.h>
 #include <aws/cloudwatchomni/model/ListAlertsRequest.h>
+#include <aws/cloudwatchomni/model/ListAnomaliesRequest.h>
 #include <aws/cloudwatchomni/model/ListDomainAccessGrantsForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/ListDomainsRequest.h>
+#include <aws/cloudwatchomni/model/ListExperimentRunsRequest.h>
+#include <aws/cloudwatchomni/model/ListExperimentsRequest.h>
 #include <aws/cloudwatchomni/model/ListIntegrationsRequest.h>
+#include <aws/cloudwatchomni/model/ListLookupsRequest.h>
+#include <aws/cloudwatchomni/model/ListObservationsRequest.h>
 #include <aws/cloudwatchomni/model/ListOmniDashboardsRequest.h>
+#include <aws/cloudwatchomni/model/ListOmniSlosRequest.h>
 #include <aws/cloudwatchomni/model/ListSpacesForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/ListSpacesRequest.h>
 #include <aws/cloudwatchomni/model/ListTelemetryFieldsRequest.h>
 #include <aws/cloudwatchomni/model/ListTelemetryQuerySessionsRequest.h>
 #include <aws/cloudwatchomni/model/ListViewsRequest.h>
+#include <aws/cloudwatchomni/model/PutExperimentRunResultsRequest.h>
 #include <aws/cloudwatchomni/model/PutIntelligenceConfigurationRequest.h>
 #include <aws/cloudwatchomni/model/SearchPrincipalsRequest.h>
+#include <aws/cloudwatchomni/model/StartExperimentRunRequest.h>
 #include <aws/cloudwatchomni/model/StartTelemetryQueryRequest.h>
 #include <aws/cloudwatchomni/model/StartTelemetryQuerySessionRequest.h>
+#include <aws/cloudwatchomni/model/StopExperimentRunRequest.h>
 #include <aws/cloudwatchomni/model/StopTelemetryQueryRequest.h>
 #include <aws/cloudwatchomni/model/StopTelemetryQuerySessionRequest.h>
+#include <aws/cloudwatchomni/model/SubmitFeedbackRequest.h>
 #include <aws/cloudwatchomni/model/UpdateAccessProfileRequest.h>
 #include <aws/cloudwatchomni/model/UpdateAlertRequest.h>
 #include <aws/cloudwatchomni/model/UpdateDomainForOrganizationRequest.h>
 #include <aws/cloudwatchomni/model/UpdateDomainRequest.h>
+#include <aws/cloudwatchomni/model/UpdateExperimentRequest.h>
 #include <aws/cloudwatchomni/model/UpdateIntegrationRequest.h>
+#include <aws/cloudwatchomni/model/UpdateLookupRequest.h>
 #include <aws/cloudwatchomni/model/UpdateOmniDashboardRequest.h>
+#include <aws/cloudwatchomni/model/UpdateOmniSloRequest.h>
 #include <aws/cloudwatchomni/model/UpdateSpaceRequest.h>
 #include <aws/cloudwatchomni/model/UpdateViewRequest.h>
 #include <aws/core/auth/AWSAuthSigner.h>
@@ -197,6 +226,18 @@ CloudWatchOmniClient::InvokeOperationOutcome CloudWatchOmniClient::InvokeService
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+BatchGetOmniSloReportOutcome CloudWatchOmniClient::BatchGetOmniSloReport(const BatchGetOmniSloReportRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetOmniSloReportOutcome(result.GetResultWithOwnership())
+                            : BatchGetOmniSloReportOutcome(std::move(result.GetError()));
+}
+
+CompleteExperimentRunOutcome CloudWatchOmniClient::CompleteExperimentRun(const CompleteExperimentRunRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CompleteExperimentRunOutcome(result.GetResultWithOwnership())
+                            : CompleteExperimentRunOutcome(std::move(result.GetError()));
+}
+
 CreateAccessGrantOutcome CloudWatchOmniClient::CreateAccessGrant(const CreateAccessGrantRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateAccessGrantOutcome(result.GetResultWithOwnership())
@@ -233,10 +274,21 @@ CreateDomainForOrganizationOutcome CloudWatchOmniClient::CreateDomainForOrganiza
                             : CreateDomainForOrganizationOutcome(std::move(result.GetError()));
 }
 
+CreateExperimentOutcome CloudWatchOmniClient::CreateExperiment(const CreateExperimentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateExperimentOutcome(result.GetResultWithOwnership())
+                            : CreateExperimentOutcome(std::move(result.GetError()));
+}
+
 CreateIntegrationOutcome CloudWatchOmniClient::CreateIntegration(const CreateIntegrationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateIntegrationOutcome(result.GetResultWithOwnership())
                             : CreateIntegrationOutcome(std::move(result.GetError()));
+}
+
+CreateLookupOutcome CloudWatchOmniClient::CreateLookup(const CreateLookupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateLookupOutcome(result.GetResultWithOwnership()) : CreateLookupOutcome(std::move(result.GetError()));
 }
 
 CreateOmniDashboardOutcome CloudWatchOmniClient::CreateOmniDashboard(const CreateOmniDashboardRequest& request) const {
@@ -245,10 +297,22 @@ CreateOmniDashboardOutcome CloudWatchOmniClient::CreateOmniDashboard(const Creat
                             : CreateOmniDashboardOutcome(std::move(result.GetError()));
 }
 
+CreateOmniSloOutcome CloudWatchOmniClient::CreateOmniSlo(const CreateOmniSloRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateOmniSloOutcome(result.GetResultWithOwnership()) : CreateOmniSloOutcome(std::move(result.GetError()));
+}
+
 CreateOneTimeDeepLinkCodeOutcome CloudWatchOmniClient::CreateOneTimeDeepLinkCode(const CreateOneTimeDeepLinkCodeRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateOneTimeDeepLinkCodeOutcome(result.GetResultWithOwnership())
                             : CreateOneTimeDeepLinkCodeOutcome(std::move(result.GetError()));
+}
+
+CreateProvisioningRolesForOrganizationOutcome CloudWatchOmniClient::CreateProvisioningRolesForOrganization(
+    const CreateProvisioningRolesForOrganizationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateProvisioningRolesForOrganizationOutcome(result.GetResultWithOwnership())
+                            : CreateProvisioningRolesForOrganizationOutcome(std::move(result.GetError()));
 }
 
 CreateSpaceOutcome CloudWatchOmniClient::CreateSpace(const CreateSpaceRequest& request) const {
@@ -297,16 +361,38 @@ DeleteDomainForOrganizationOutcome CloudWatchOmniClient::DeleteDomainForOrganiza
                             : DeleteDomainForOrganizationOutcome(std::move(result.GetError()));
 }
 
+DeleteExperimentOutcome CloudWatchOmniClient::DeleteExperiment(const DeleteExperimentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteExperimentOutcome(result.GetResultWithOwnership())
+                            : DeleteExperimentOutcome(std::move(result.GetError()));
+}
+
+DeleteExperimentRunOutcome CloudWatchOmniClient::DeleteExperimentRun(const DeleteExperimentRunRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteExperimentRunOutcome(result.GetResultWithOwnership())
+                            : DeleteExperimentRunOutcome(std::move(result.GetError()));
+}
+
 DeleteIntegrationOutcome CloudWatchOmniClient::DeleteIntegration(const DeleteIntegrationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteIntegrationOutcome(result.GetResultWithOwnership())
                             : DeleteIntegrationOutcome(std::move(result.GetError()));
 }
 
+DeleteLookupOutcome CloudWatchOmniClient::DeleteLookup(const DeleteLookupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteLookupOutcome(result.GetResultWithOwnership()) : DeleteLookupOutcome(std::move(result.GetError()));
+}
+
 DeleteOmniDashboardOutcome CloudWatchOmniClient::DeleteOmniDashboard(const DeleteOmniDashboardRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteOmniDashboardOutcome(result.GetResultWithOwnership())
                             : DeleteOmniDashboardOutcome(std::move(result.GetError()));
+}
+
+DeleteOmniSloOutcome CloudWatchOmniClient::DeleteOmniSlo(const DeleteOmniSloRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteOmniSloOutcome(result.GetResultWithOwnership()) : DeleteOmniSloOutcome(std::move(result.GetError()));
 }
 
 DeleteSpaceOutcome CloudWatchOmniClient::DeleteSpace(const DeleteSpaceRequest& request) const {
@@ -359,6 +445,17 @@ GetDomainForOrganizationOutcome CloudWatchOmniClient::GetDomainForOrganization(c
                             : GetDomainForOrganizationOutcome(std::move(result.GetError()));
 }
 
+GetExperimentOutcome CloudWatchOmniClient::GetExperiment(const GetExperimentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetExperimentOutcome(result.GetResultWithOwnership()) : GetExperimentOutcome(std::move(result.GetError()));
+}
+
+GetExperimentRunOutcome CloudWatchOmniClient::GetExperimentRun(const GetExperimentRunRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetExperimentRunOutcome(result.GetResultWithOwnership())
+                            : GetExperimentRunOutcome(std::move(result.GetError()));
+}
+
 GetIntegrationOutcome CloudWatchOmniClient::GetIntegration(const GetIntegrationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetIntegrationOutcome(result.GetResultWithOwnership()) : GetIntegrationOutcome(std::move(result.GetError()));
@@ -371,10 +468,25 @@ GetIntelligenceConfigurationOutcome CloudWatchOmniClient::GetIntelligenceConfigu
                             : GetIntelligenceConfigurationOutcome(std::move(result.GetError()));
 }
 
+GetLookupOutcome CloudWatchOmniClient::GetLookup(const GetLookupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetLookupOutcome(result.GetResultWithOwnership()) : GetLookupOutcome(std::move(result.GetError()));
+}
+
+GetLookupDataOutcome CloudWatchOmniClient::GetLookupData(const GetLookupDataRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetLookupDataOutcome(result.GetResultWithOwnership()) : GetLookupDataOutcome(std::move(result.GetError()));
+}
+
 GetOmniDashboardOutcome CloudWatchOmniClient::GetOmniDashboard(const GetOmniDashboardRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetOmniDashboardOutcome(result.GetResultWithOwnership())
                             : GetOmniDashboardOutcome(std::move(result.GetError()));
+}
+
+GetOmniSloOutcome CloudWatchOmniClient::GetOmniSlo(const GetOmniSloRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetOmniSloOutcome(result.GetResultWithOwnership()) : GetOmniSloOutcome(std::move(result.GetError()));
 }
 
 GetSpaceOutcome CloudWatchOmniClient::GetSpace(const GetSpaceRequest& request) const {
@@ -387,6 +499,12 @@ GetSpaceCredentialsForOrganizationOutcome CloudWatchOmniClient::GetSpaceCredenti
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetSpaceCredentialsForOrganizationOutcome(result.GetResultWithOwnership())
                             : GetSpaceCredentialsForOrganizationOutcome(std::move(result.GetError()));
+}
+
+GetSpaceDataAccessOutcome CloudWatchOmniClient::GetSpaceDataAccess(const GetSpaceDataAccessRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetSpaceDataAccessOutcome(result.GetResultWithOwnership())
+                            : GetSpaceDataAccessOutcome(std::move(result.GetError()));
 }
 
 GetTelemetryQueryResultsOutcome CloudWatchOmniClient::GetTelemetryQueryResults(const GetTelemetryQueryResultsRequest& request) const {
@@ -417,6 +535,11 @@ ListAlertsOutcome CloudWatchOmniClient::ListAlerts(const ListAlertsRequest& requ
   return result.IsSuccess() ? ListAlertsOutcome(result.GetResultWithOwnership()) : ListAlertsOutcome(std::move(result.GetError()));
 }
 
+ListAnomaliesOutcome CloudWatchOmniClient::ListAnomalies(const ListAnomaliesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAnomaliesOutcome(result.GetResultWithOwnership()) : ListAnomaliesOutcome(std::move(result.GetError()));
+}
+
 ListDomainAccessGrantsForOrganizationOutcome CloudWatchOmniClient::ListDomainAccessGrantsForOrganization(
     const ListDomainAccessGrantsForOrganizationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -429,16 +552,44 @@ ListDomainsOutcome CloudWatchOmniClient::ListDomains(const ListDomainsRequest& r
   return result.IsSuccess() ? ListDomainsOutcome(result.GetResultWithOwnership()) : ListDomainsOutcome(std::move(result.GetError()));
 }
 
+ListExperimentRunsOutcome CloudWatchOmniClient::ListExperimentRuns(const ListExperimentRunsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListExperimentRunsOutcome(result.GetResultWithOwnership())
+                            : ListExperimentRunsOutcome(std::move(result.GetError()));
+}
+
+ListExperimentsOutcome CloudWatchOmniClient::ListExperiments(const ListExperimentsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListExperimentsOutcome(result.GetResultWithOwnership())
+                            : ListExperimentsOutcome(std::move(result.GetError()));
+}
+
 ListIntegrationsOutcome CloudWatchOmniClient::ListIntegrations(const ListIntegrationsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListIntegrationsOutcome(result.GetResultWithOwnership())
                             : ListIntegrationsOutcome(std::move(result.GetError()));
 }
 
+ListLookupsOutcome CloudWatchOmniClient::ListLookups(const ListLookupsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListLookupsOutcome(result.GetResultWithOwnership()) : ListLookupsOutcome(std::move(result.GetError()));
+}
+
+ListObservationsOutcome CloudWatchOmniClient::ListObservations(const ListObservationsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListObservationsOutcome(result.GetResultWithOwnership())
+                            : ListObservationsOutcome(std::move(result.GetError()));
+}
+
 ListOmniDashboardsOutcome CloudWatchOmniClient::ListOmniDashboards(const ListOmniDashboardsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListOmniDashboardsOutcome(result.GetResultWithOwnership())
                             : ListOmniDashboardsOutcome(std::move(result.GetError()));
+}
+
+ListOmniSlosOutcome CloudWatchOmniClient::ListOmniSlos(const ListOmniSlosRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListOmniSlosOutcome(result.GetResultWithOwnership()) : ListOmniSlosOutcome(std::move(result.GetError()));
 }
 
 ListSpacesOutcome CloudWatchOmniClient::ListSpaces(const ListSpacesRequest& request) const {
@@ -469,6 +620,12 @@ ListViewsOutcome CloudWatchOmniClient::ListViews(const ListViewsRequest& request
   return result.IsSuccess() ? ListViewsOutcome(result.GetResultWithOwnership()) : ListViewsOutcome(std::move(result.GetError()));
 }
 
+PutExperimentRunResultsOutcome CloudWatchOmniClient::PutExperimentRunResults(const PutExperimentRunResultsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutExperimentRunResultsOutcome(result.GetResultWithOwnership())
+                            : PutExperimentRunResultsOutcome(std::move(result.GetError()));
+}
+
 PutIntelligenceConfigurationOutcome CloudWatchOmniClient::PutIntelligenceConfiguration(
     const PutIntelligenceConfigurationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -480,6 +637,12 @@ SearchPrincipalsOutcome CloudWatchOmniClient::SearchPrincipals(const SearchPrinc
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? SearchPrincipalsOutcome(result.GetResultWithOwnership())
                             : SearchPrincipalsOutcome(std::move(result.GetError()));
+}
+
+StartExperimentRunOutcome CloudWatchOmniClient::StartExperimentRun(const StartExperimentRunRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartExperimentRunOutcome(result.GetResultWithOwnership())
+                            : StartExperimentRunOutcome(std::move(result.GetError()));
 }
 
 StartTelemetryQueryOutcome CloudWatchOmniClient::StartTelemetryQuery(const StartTelemetryQueryRequest& request) const {
@@ -494,6 +657,12 @@ StartTelemetryQuerySessionOutcome CloudWatchOmniClient::StartTelemetryQuerySessi
                             : StartTelemetryQuerySessionOutcome(std::move(result.GetError()));
 }
 
+StopExperimentRunOutcome CloudWatchOmniClient::StopExperimentRun(const StopExperimentRunRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StopExperimentRunOutcome(result.GetResultWithOwnership())
+                            : StopExperimentRunOutcome(std::move(result.GetError()));
+}
+
 StopTelemetryQueryOutcome CloudWatchOmniClient::StopTelemetryQuery(const StopTelemetryQueryRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StopTelemetryQueryOutcome(result.GetResultWithOwnership())
@@ -504,6 +673,11 @@ StopTelemetryQuerySessionOutcome CloudWatchOmniClient::StopTelemetryQuerySession
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StopTelemetryQuerySessionOutcome(result.GetResultWithOwnership())
                             : StopTelemetryQuerySessionOutcome(std::move(result.GetError()));
+}
+
+SubmitFeedbackOutcome CloudWatchOmniClient::SubmitFeedback(const SubmitFeedbackRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SubmitFeedbackOutcome(result.GetResultWithOwnership()) : SubmitFeedbackOutcome(std::move(result.GetError()));
 }
 
 UpdateAccessProfileOutcome CloudWatchOmniClient::UpdateAccessProfile(const UpdateAccessProfileRequest& request) const {
@@ -529,16 +703,32 @@ UpdateDomainForOrganizationOutcome CloudWatchOmniClient::UpdateDomainForOrganiza
                             : UpdateDomainForOrganizationOutcome(std::move(result.GetError()));
 }
 
+UpdateExperimentOutcome CloudWatchOmniClient::UpdateExperiment(const UpdateExperimentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateExperimentOutcome(result.GetResultWithOwnership())
+                            : UpdateExperimentOutcome(std::move(result.GetError()));
+}
+
 UpdateIntegrationOutcome CloudWatchOmniClient::UpdateIntegration(const UpdateIntegrationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateIntegrationOutcome(result.GetResultWithOwnership())
                             : UpdateIntegrationOutcome(std::move(result.GetError()));
 }
 
+UpdateLookupOutcome CloudWatchOmniClient::UpdateLookup(const UpdateLookupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateLookupOutcome(result.GetResultWithOwnership()) : UpdateLookupOutcome(std::move(result.GetError()));
+}
+
 UpdateOmniDashboardOutcome CloudWatchOmniClient::UpdateOmniDashboard(const UpdateOmniDashboardRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateOmniDashboardOutcome(result.GetResultWithOwnership())
                             : UpdateOmniDashboardOutcome(std::move(result.GetError()));
+}
+
+UpdateOmniSloOutcome CloudWatchOmniClient::UpdateOmniSlo(const UpdateOmniSloRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateOmniSloOutcome(result.GetResultWithOwnership()) : UpdateOmniSloOutcome(std::move(result.GetError()));
 }
 
 UpdateSpaceOutcome CloudWatchOmniClient::UpdateSpace(const UpdateSpaceRequest& request) const {

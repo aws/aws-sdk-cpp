@@ -35,7 +35,7 @@ class GitLabConfiguration {
 
   ///@{
   /**
-   * <p>The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).</p>
+   * <p>HTTPS base URL of the GitLab instance (gitlab.com or self-managed).</p>
    */
   inline const Aws::String& GetInstanceUrl() const { return m_instanceUrl; }
   inline bool InstanceUrlHasBeenSet() const { return m_instanceUrlHasBeenSet; }
@@ -69,7 +69,7 @@ class GitLabConfiguration {
 
   ///@{
   /**
-   * <p>The group or project path the integration targets.</p>
+   * <p>Group or project path the integration targets.</p>
    */
   inline const Aws::String& GetTargetPath() const { return m_targetPath; }
   inline bool TargetPathHasBeenSet() const { return m_targetPathHasBeenSet; }
@@ -87,9 +87,7 @@ class GitLabConfiguration {
 
   ///@{
   /**
-   * <p>The GitLab access token (personal, group or project). Write-only; not stored
-   * or returned after creation. If the token carries the self-rotate scope, rotation
-   * is opted in and Continuum manages the token thereafter.</p>
+   * <p>GitLab access token. Write-only; not stored or returned after creation.</p>
    */
   inline const Aws::String& GetAccessToken() const { return m_accessToken; }
   inline bool AccessTokenHasBeenSet() const { return m_accessTokenHasBeenSet; }

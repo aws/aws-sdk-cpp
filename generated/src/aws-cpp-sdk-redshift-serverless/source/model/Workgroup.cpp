@@ -18,9 +18,29 @@ namespace Model {
 Workgroup::Workgroup(JsonView jsonValue) { *this = jsonValue; }
 
 Workgroup& Workgroup::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("workgroupId")) {
+    m_workgroupId = jsonValue.GetString("workgroupId");
+    m_workgroupIdHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("workgroupArn")) {
+    m_workgroupArn = jsonValue.GetString("workgroupArn");
+    m_workgroupArnHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("workgroupName")) {
+    m_workgroupName = jsonValue.GetString("workgroupName");
+    m_workgroupNameHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("namespaceName")) {
+    m_namespaceName = jsonValue.GetString("namespaceName");
+    m_namespaceNameHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("baseCapacity")) {
     m_baseCapacity = jsonValue.GetInteger("baseCapacity");
     m_baseCapacityHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("enhancedVpcRouting")) {
+    m_enhancedVpcRouting = jsonValue.GetBool("enhancedVpcRouting");
+    m_enhancedVpcRoutingHasBeenSet = true;
   }
   if (jsonValue.ValueExists("configParameters")) {
     Aws::Utils::Array<JsonView> configParametersJsonList = jsonValue.GetArray("configParameters");
@@ -29,16 +49,43 @@ Workgroup& Workgroup::operator=(JsonView jsonValue) {
     }
     m_configParametersHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("securityGroupIds")) {
+    Aws::Utils::Array<JsonView> securityGroupIdsJsonList = jsonValue.GetArray("securityGroupIds");
+    for (unsigned securityGroupIdsIndex = 0; securityGroupIdsIndex < securityGroupIdsJsonList.GetLength(); ++securityGroupIdsIndex) {
+      m_securityGroupIds.push_back(securityGroupIdsJsonList[securityGroupIdsIndex].AsString());
+    }
+    m_securityGroupIdsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("subnetIds")) {
+    Aws::Utils::Array<JsonView> subnetIdsJsonList = jsonValue.GetArray("subnetIds");
+    for (unsigned subnetIdsIndex = 0; subnetIdsIndex < subnetIdsJsonList.GetLength(); ++subnetIdsIndex) {
+      m_subnetIds.push_back(subnetIdsJsonList[subnetIdsIndex].AsString());
+    }
+    m_subnetIdsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("status")) {
+    m_status = WorkgroupStatusMapper::GetWorkgroupStatusForName(jsonValue.GetString("status"));
+    m_statusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("endpoint")) {
+    m_endpoint = jsonValue.GetObject("endpoint");
+    m_endpointHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("publiclyAccessible")) {
+    m_publiclyAccessible = jsonValue.GetBool("publiclyAccessible");
+    m_publiclyAccessibleHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("creationDate")) {
     m_creationDate = jsonValue.GetString("creationDate");
     m_creationDateHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("crossAccountVpcs")) {
-    Aws::Utils::Array<JsonView> crossAccountVpcsJsonList = jsonValue.GetArray("crossAccountVpcs");
-    for (unsigned crossAccountVpcsIndex = 0; crossAccountVpcsIndex < crossAccountVpcsJsonList.GetLength(); ++crossAccountVpcsIndex) {
-      m_crossAccountVpcs.push_back(crossAccountVpcsJsonList[crossAccountVpcsIndex].AsString());
-    }
-    m_crossAccountVpcsHasBeenSet = true;
+  if (jsonValue.ValueExists("port")) {
+    m_port = jsonValue.GetInteger("port");
+    m_portHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("customDomainName")) {
+    m_customDomainName = jsonValue.GetString("customDomainName");
+    m_customDomainNameHasBeenSet = true;
   }
   if (jsonValue.ValueExists("customDomainCertificateArn")) {
     m_customDomainCertificateArn = jsonValue.GetString("customDomainCertificateArn");
@@ -48,91 +95,44 @@ Workgroup& Workgroup::operator=(JsonView jsonValue) {
     m_customDomainCertificateExpiryTime = jsonValue.GetString("customDomainCertificateExpiryTime");
     m_customDomainCertificateExpiryTimeHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("customDomainName")) {
-    m_customDomainName = jsonValue.GetString("customDomainName");
-    m_customDomainNameHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("endpoint")) {
-    m_endpoint = jsonValue.GetObject("endpoint");
-    m_endpointHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("enhancedVpcRouting")) {
-    m_enhancedVpcRouting = jsonValue.GetBool("enhancedVpcRouting");
-    m_enhancedVpcRoutingHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("extraComputeForAutomaticOptimization")) {
-    m_extraComputeForAutomaticOptimization = jsonValue.GetBool("extraComputeForAutomaticOptimization");
-    m_extraComputeForAutomaticOptimizationHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("ipAddressType")) {
-    m_ipAddressType = jsonValue.GetString("ipAddressType");
-    m_ipAddressTypeHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("maxCapacity")) {
-    m_maxCapacity = jsonValue.GetInteger("maxCapacity");
-    m_maxCapacityHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("namespaceName")) {
-    m_namespaceName = jsonValue.GetString("namespaceName");
-    m_namespaceNameHasBeenSet = true;
+  if (jsonValue.ValueExists("workgroupVersion")) {
+    m_workgroupVersion = jsonValue.GetString("workgroupVersion");
+    m_workgroupVersionHasBeenSet = true;
   }
   if (jsonValue.ValueExists("patchVersion")) {
     m_patchVersion = jsonValue.GetString("patchVersion");
     m_patchVersionHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("pendingTrackName")) {
-    m_pendingTrackName = jsonValue.GetString("pendingTrackName");
-    m_pendingTrackNameHasBeenSet = true;
+  if (jsonValue.ValueExists("maxCapacity")) {
+    m_maxCapacity = jsonValue.GetInteger("maxCapacity");
+    m_maxCapacityHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("port")) {
-    m_port = jsonValue.GetInteger("port");
-    m_portHasBeenSet = true;
+  if (jsonValue.ValueExists("crossAccountVpcs")) {
+    Aws::Utils::Array<JsonView> crossAccountVpcsJsonList = jsonValue.GetArray("crossAccountVpcs");
+    for (unsigned crossAccountVpcsIndex = 0; crossAccountVpcsIndex < crossAccountVpcsJsonList.GetLength(); ++crossAccountVpcsIndex) {
+      m_crossAccountVpcs.push_back(crossAccountVpcsJsonList[crossAccountVpcsIndex].AsString());
+    }
+    m_crossAccountVpcsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ipAddressType")) {
+    m_ipAddressType = jsonValue.GetString("ipAddressType");
+    m_ipAddressTypeHasBeenSet = true;
   }
   if (jsonValue.ValueExists("pricePerformanceTarget")) {
     m_pricePerformanceTarget = jsonValue.GetObject("pricePerformanceTarget");
     m_pricePerformanceTargetHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("publiclyAccessible")) {
-    m_publiclyAccessible = jsonValue.GetBool("publiclyAccessible");
-    m_publiclyAccessibleHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("securityGroupIds")) {
-    Aws::Utils::Array<JsonView> securityGroupIdsJsonList = jsonValue.GetArray("securityGroupIds");
-    for (unsigned securityGroupIdsIndex = 0; securityGroupIdsIndex < securityGroupIdsJsonList.GetLength(); ++securityGroupIdsIndex) {
-      m_securityGroupIds.push_back(securityGroupIdsJsonList[securityGroupIdsIndex].AsString());
-    }
-    m_securityGroupIdsHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("status")) {
-    m_status = WorkgroupStatusMapper::GetWorkgroupStatusForName(jsonValue.GetString("status"));
-    m_statusHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("subnetIds")) {
-    Aws::Utils::Array<JsonView> subnetIdsJsonList = jsonValue.GetArray("subnetIds");
-    for (unsigned subnetIdsIndex = 0; subnetIdsIndex < subnetIdsJsonList.GetLength(); ++subnetIdsIndex) {
-      m_subnetIds.push_back(subnetIdsJsonList[subnetIdsIndex].AsString());
-    }
-    m_subnetIdsHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("trackName")) {
     m_trackName = jsonValue.GetString("trackName");
     m_trackNameHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("workgroupArn")) {
-    m_workgroupArn = jsonValue.GetString("workgroupArn");
-    m_workgroupArnHasBeenSet = true;
+  if (jsonValue.ValueExists("pendingTrackName")) {
+    m_pendingTrackName = jsonValue.GetString("pendingTrackName");
+    m_pendingTrackNameHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("workgroupId")) {
-    m_workgroupId = jsonValue.GetString("workgroupId");
-    m_workgroupIdHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("workgroupName")) {
-    m_workgroupName = jsonValue.GetString("workgroupName");
-    m_workgroupNameHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("workgroupVersion")) {
-    m_workgroupVersion = jsonValue.GetString("workgroupVersion");
-    m_workgroupVersionHasBeenSet = true;
+  if (jsonValue.ValueExists("extraComputeForAutomaticOptimization")) {
+    m_extraComputeForAutomaticOptimization = jsonValue.GetBool("extraComputeForAutomaticOptimization");
+    m_extraComputeForAutomaticOptimizationHasBeenSet = true;
   }
   return *this;
 }
@@ -140,8 +140,28 @@ Workgroup& Workgroup::operator=(JsonView jsonValue) {
 JsonValue Workgroup::Jsonize() const {
   JsonValue payload;
 
+  if (m_workgroupIdHasBeenSet) {
+    payload.WithString("workgroupId", m_workgroupId);
+  }
+
+  if (m_workgroupArnHasBeenSet) {
+    payload.WithString("workgroupArn", m_workgroupArn);
+  }
+
+  if (m_workgroupNameHasBeenSet) {
+    payload.WithString("workgroupName", m_workgroupName);
+  }
+
+  if (m_namespaceNameHasBeenSet) {
+    payload.WithString("namespaceName", m_namespaceName);
+  }
+
   if (m_baseCapacityHasBeenSet) {
     payload.WithInteger("baseCapacity", m_baseCapacity);
+  }
+
+  if (m_enhancedVpcRoutingHasBeenSet) {
+    payload.WithBool("enhancedVpcRouting", m_enhancedVpcRouting);
   }
 
   if (m_configParametersHasBeenSet) {
@@ -152,16 +172,44 @@ JsonValue Workgroup::Jsonize() const {
     payload.WithArray("configParameters", std::move(configParametersJsonList));
   }
 
+  if (m_securityGroupIdsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> securityGroupIdsJsonList(m_securityGroupIds.size());
+    for (unsigned securityGroupIdsIndex = 0; securityGroupIdsIndex < securityGroupIdsJsonList.GetLength(); ++securityGroupIdsIndex) {
+      securityGroupIdsJsonList[securityGroupIdsIndex].AsString(m_securityGroupIds[securityGroupIdsIndex]);
+    }
+    payload.WithArray("securityGroupIds", std::move(securityGroupIdsJsonList));
+  }
+
+  if (m_subnetIdsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> subnetIdsJsonList(m_subnetIds.size());
+    for (unsigned subnetIdsIndex = 0; subnetIdsIndex < subnetIdsJsonList.GetLength(); ++subnetIdsIndex) {
+      subnetIdsJsonList[subnetIdsIndex].AsString(m_subnetIds[subnetIdsIndex]);
+    }
+    payload.WithArray("subnetIds", std::move(subnetIdsJsonList));
+  }
+
+  if (m_statusHasBeenSet) {
+    payload.WithString("status", WorkgroupStatusMapper::GetNameForWorkgroupStatus(m_status));
+  }
+
+  if (m_endpointHasBeenSet) {
+    payload.WithObject("endpoint", m_endpoint.Jsonize());
+  }
+
+  if (m_publiclyAccessibleHasBeenSet) {
+    payload.WithBool("publiclyAccessible", m_publiclyAccessible);
+  }
+
   if (m_creationDateHasBeenSet) {
     payload.WithString("creationDate", m_creationDate.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
   }
 
-  if (m_crossAccountVpcsHasBeenSet) {
-    Aws::Utils::Array<JsonValue> crossAccountVpcsJsonList(m_crossAccountVpcs.size());
-    for (unsigned crossAccountVpcsIndex = 0; crossAccountVpcsIndex < crossAccountVpcsJsonList.GetLength(); ++crossAccountVpcsIndex) {
-      crossAccountVpcsJsonList[crossAccountVpcsIndex].AsString(m_crossAccountVpcs[crossAccountVpcsIndex]);
-    }
-    payload.WithArray("crossAccountVpcs", std::move(crossAccountVpcsJsonList));
+  if (m_portHasBeenSet) {
+    payload.WithInteger("port", m_port);
+  }
+
+  if (m_customDomainNameHasBeenSet) {
+    payload.WithString("customDomainName", m_customDomainName);
   }
 
   if (m_customDomainCertificateArnHasBeenSet) {
@@ -173,92 +221,44 @@ JsonValue Workgroup::Jsonize() const {
                        m_customDomainCertificateExpiryTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
   }
 
-  if (m_customDomainNameHasBeenSet) {
-    payload.WithString("customDomainName", m_customDomainName);
-  }
-
-  if (m_endpointHasBeenSet) {
-    payload.WithObject("endpoint", m_endpoint.Jsonize());
-  }
-
-  if (m_enhancedVpcRoutingHasBeenSet) {
-    payload.WithBool("enhancedVpcRouting", m_enhancedVpcRouting);
-  }
-
-  if (m_extraComputeForAutomaticOptimizationHasBeenSet) {
-    payload.WithBool("extraComputeForAutomaticOptimization", m_extraComputeForAutomaticOptimization);
-  }
-
-  if (m_ipAddressTypeHasBeenSet) {
-    payload.WithString("ipAddressType", m_ipAddressType);
-  }
-
-  if (m_maxCapacityHasBeenSet) {
-    payload.WithInteger("maxCapacity", m_maxCapacity);
-  }
-
-  if (m_namespaceNameHasBeenSet) {
-    payload.WithString("namespaceName", m_namespaceName);
+  if (m_workgroupVersionHasBeenSet) {
+    payload.WithString("workgroupVersion", m_workgroupVersion);
   }
 
   if (m_patchVersionHasBeenSet) {
     payload.WithString("patchVersion", m_patchVersion);
   }
 
-  if (m_pendingTrackNameHasBeenSet) {
-    payload.WithString("pendingTrackName", m_pendingTrackName);
+  if (m_maxCapacityHasBeenSet) {
+    payload.WithInteger("maxCapacity", m_maxCapacity);
   }
 
-  if (m_portHasBeenSet) {
-    payload.WithInteger("port", m_port);
+  if (m_crossAccountVpcsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> crossAccountVpcsJsonList(m_crossAccountVpcs.size());
+    for (unsigned crossAccountVpcsIndex = 0; crossAccountVpcsIndex < crossAccountVpcsJsonList.GetLength(); ++crossAccountVpcsIndex) {
+      crossAccountVpcsJsonList[crossAccountVpcsIndex].AsString(m_crossAccountVpcs[crossAccountVpcsIndex]);
+    }
+    payload.WithArray("crossAccountVpcs", std::move(crossAccountVpcsJsonList));
+  }
+
+  if (m_ipAddressTypeHasBeenSet) {
+    payload.WithString("ipAddressType", m_ipAddressType);
   }
 
   if (m_pricePerformanceTargetHasBeenSet) {
     payload.WithObject("pricePerformanceTarget", m_pricePerformanceTarget.Jsonize());
   }
 
-  if (m_publiclyAccessibleHasBeenSet) {
-    payload.WithBool("publiclyAccessible", m_publiclyAccessible);
-  }
-
-  if (m_securityGroupIdsHasBeenSet) {
-    Aws::Utils::Array<JsonValue> securityGroupIdsJsonList(m_securityGroupIds.size());
-    for (unsigned securityGroupIdsIndex = 0; securityGroupIdsIndex < securityGroupIdsJsonList.GetLength(); ++securityGroupIdsIndex) {
-      securityGroupIdsJsonList[securityGroupIdsIndex].AsString(m_securityGroupIds[securityGroupIdsIndex]);
-    }
-    payload.WithArray("securityGroupIds", std::move(securityGroupIdsJsonList));
-  }
-
-  if (m_statusHasBeenSet) {
-    payload.WithString("status", WorkgroupStatusMapper::GetNameForWorkgroupStatus(m_status));
-  }
-
-  if (m_subnetIdsHasBeenSet) {
-    Aws::Utils::Array<JsonValue> subnetIdsJsonList(m_subnetIds.size());
-    for (unsigned subnetIdsIndex = 0; subnetIdsIndex < subnetIdsJsonList.GetLength(); ++subnetIdsIndex) {
-      subnetIdsJsonList[subnetIdsIndex].AsString(m_subnetIds[subnetIdsIndex]);
-    }
-    payload.WithArray("subnetIds", std::move(subnetIdsJsonList));
-  }
-
   if (m_trackNameHasBeenSet) {
     payload.WithString("trackName", m_trackName);
   }
 
-  if (m_workgroupArnHasBeenSet) {
-    payload.WithString("workgroupArn", m_workgroupArn);
+  if (m_pendingTrackNameHasBeenSet) {
+    payload.WithString("pendingTrackName", m_pendingTrackName);
   }
 
-  if (m_workgroupIdHasBeenSet) {
-    payload.WithString("workgroupId", m_workgroupId);
-  }
-
-  if (m_workgroupNameHasBeenSet) {
-    payload.WithString("workgroupName", m_workgroupName);
-  }
-
-  if (m_workgroupVersionHasBeenSet) {
-    payload.WithString("workgroupVersion", m_workgroupVersion);
+  if (m_extraComputeForAutomaticOptimizationHasBeenSet) {
+    payload.WithBool("extraComputeForAutomaticOptimization", m_extraComputeForAutomaticOptimization);
   }
 
   return payload;

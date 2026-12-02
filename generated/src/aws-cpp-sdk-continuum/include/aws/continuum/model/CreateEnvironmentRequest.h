@@ -17,8 +17,9 @@ namespace Model {
 
 /**
  * <p>Specifies the name and type-specific configuration of the new environment.
- * Source and operating-policy settings belong to
- * configuration.codeConfiguration.</p><p><h3>See Also:</h3>   <a
+ * Source and operating-policy settings belong to configuration.codeConfiguration.
+ * Pentest settings belong to configuration.pentestConfiguration.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateEnvironmentInput">AWS
  * API Reference</a></p>
  */

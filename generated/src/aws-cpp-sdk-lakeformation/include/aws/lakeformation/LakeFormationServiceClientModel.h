@@ -20,6 +20,7 @@
 
 /* Service model headers required in LakeFormationClient header */
 #include <aws/lakeformation/model/AddLFTagsToResourceResult.h>
+#include <aws/lakeformation/model/AnalyzeAccessResult.h>
 #include <aws/lakeformation/model/AssumeDecoratedRoleWithSAMLResult.h>
 #include <aws/lakeformation/model/AttachRLSPolicyResult.h>
 #include <aws/lakeformation/model/BatchGrantPermissionsResult.h>
@@ -56,6 +57,7 @@
 #include <aws/lakeformation/model/GetDataLakeSettingsRequest.h>
 #include <aws/lakeformation/model/GetDataLakeSettingsResult.h>
 #include <aws/lakeformation/model/GetEffectivePermissionsForPathResult.h>
+#include <aws/lakeformation/model/GetGlueFunctionSessionContextResult.h>
 #include <aws/lakeformation/model/GetLFTagExpressionResult.h>
 #include <aws/lakeformation/model/GetLFTagResult.h>
 #include <aws/lakeformation/model/GetQueryStateResult.h>
@@ -65,6 +67,7 @@
 #include <aws/lakeformation/model/GetTableObjectsResult.h>
 #include <aws/lakeformation/model/GetTemporaryDataLocationCredentialsRequest.h>
 #include <aws/lakeformation/model/GetTemporaryDataLocationCredentialsResult.h>
+#include <aws/lakeformation/model/GetTemporaryGlueFunctionCredentialsResult.h>
 #include <aws/lakeformation/model/GetTemporaryGluePartitionCredentialsResult.h>
 #include <aws/lakeformation/model/GetTemporaryGlueTableCredentialsResult.h>
 #include <aws/lakeformation/model/GetWorkUnitResultsResult.h>
@@ -140,6 +143,7 @@ using LakeFormationEndpointProvider = Aws::LakeFormation::Endpoint::LakeFormatio
 namespace Model {
 /* Service model forward declarations required in LakeFormationClient header */
 class AddLFTagsToResourceRequest;
+class AnalyzeAccessRequest;
 class AssumeDecoratedRoleWithSAMLRequest;
 class AttachRLSPolicyRequest;
 class BatchGrantPermissionsRequest;
@@ -169,6 +173,7 @@ class GetDataCellsFilterRequest;
 class GetDataLakePrincipalRequest;
 class GetDataLakeSettingsRequest;
 class GetEffectivePermissionsForPathRequest;
+class GetGlueFunctionSessionContextRequest;
 class GetLFTagRequest;
 class GetLFTagExpressionRequest;
 class GetQueryStateRequest;
@@ -177,6 +182,7 @@ class GetRLSPolicyRequest;
 class GetResourceLFTagsRequest;
 class GetTableObjectsRequest;
 class GetTemporaryDataLocationCredentialsRequest;
+class GetTemporaryGlueFunctionCredentialsRequest;
 class GetTemporaryGluePartitionCredentialsRequest;
 class GetTemporaryGlueTableCredentialsRequest;
 class GetWorkUnitResultsRequest;
@@ -212,6 +218,7 @@ class UpdateTableStorageOptimizerRequest;
 
 /* Service model Outcome class definitions */
 typedef Aws::Utils::Outcome<AddLFTagsToResourceResult, LakeFormationError> AddLFTagsToResourceOutcome;
+typedef Aws::Utils::Outcome<AnalyzeAccessResult, LakeFormationError> AnalyzeAccessOutcome;
 typedef Aws::Utils::Outcome<AssumeDecoratedRoleWithSAMLResult, LakeFormationError> AssumeDecoratedRoleWithSAMLOutcome;
 typedef Aws::Utils::Outcome<AttachRLSPolicyResult, LakeFormationError> AttachRLSPolicyOutcome;
 typedef Aws::Utils::Outcome<BatchGrantPermissionsResult, LakeFormationError> BatchGrantPermissionsOutcome;
@@ -244,6 +251,7 @@ typedef Aws::Utils::Outcome<GetDataCellsFilterResult, LakeFormationError> GetDat
 typedef Aws::Utils::Outcome<GetDataLakePrincipalResult, LakeFormationError> GetDataLakePrincipalOutcome;
 typedef Aws::Utils::Outcome<GetDataLakeSettingsResult, LakeFormationError> GetDataLakeSettingsOutcome;
 typedef Aws::Utils::Outcome<GetEffectivePermissionsForPathResult, LakeFormationError> GetEffectivePermissionsForPathOutcome;
+typedef Aws::Utils::Outcome<GetGlueFunctionSessionContextResult, LakeFormationError> GetGlueFunctionSessionContextOutcome;
 typedef Aws::Utils::Outcome<GetLFTagResult, LakeFormationError> GetLFTagOutcome;
 typedef Aws::Utils::Outcome<GetLFTagExpressionResult, LakeFormationError> GetLFTagExpressionOutcome;
 typedef Aws::Utils::Outcome<GetQueryStateResult, LakeFormationError> GetQueryStateOutcome;
@@ -252,6 +260,7 @@ typedef Aws::Utils::Outcome<GetRLSPolicyResult, LakeFormationError> GetRLSPolicy
 typedef Aws::Utils::Outcome<GetResourceLFTagsResult, LakeFormationError> GetResourceLFTagsOutcome;
 typedef Aws::Utils::Outcome<GetTableObjectsResult, LakeFormationError> GetTableObjectsOutcome;
 typedef Aws::Utils::Outcome<GetTemporaryDataLocationCredentialsResult, LakeFormationError> GetTemporaryDataLocationCredentialsOutcome;
+typedef Aws::Utils::Outcome<GetTemporaryGlueFunctionCredentialsResult, LakeFormationError> GetTemporaryGlueFunctionCredentialsOutcome;
 typedef Aws::Utils::Outcome<GetTemporaryGluePartitionCredentialsResult, LakeFormationError> GetTemporaryGluePartitionCredentialsOutcome;
 typedef Aws::Utils::Outcome<GetTemporaryGlueTableCredentialsResult, LakeFormationError> GetTemporaryGlueTableCredentialsOutcome;
 typedef Aws::Utils::Outcome<GetWorkUnitResultsResult, LakeFormationError> GetWorkUnitResultsOutcome;
@@ -288,6 +297,7 @@ typedef Aws::Utils::Outcome<UpdateTableStorageOptimizerResult, LakeFormationErro
 
 /* Service model Outcome callable definitions */
 typedef std::future<AddLFTagsToResourceOutcome> AddLFTagsToResourceOutcomeCallable;
+typedef std::future<AnalyzeAccessOutcome> AnalyzeAccessOutcomeCallable;
 typedef std::future<AssumeDecoratedRoleWithSAMLOutcome> AssumeDecoratedRoleWithSAMLOutcomeCallable;
 typedef std::future<AttachRLSPolicyOutcome> AttachRLSPolicyOutcomeCallable;
 typedef std::future<BatchGrantPermissionsOutcome> BatchGrantPermissionsOutcomeCallable;
@@ -318,6 +328,7 @@ typedef std::future<GetDataCellsFilterOutcome> GetDataCellsFilterOutcomeCallable
 typedef std::future<GetDataLakePrincipalOutcome> GetDataLakePrincipalOutcomeCallable;
 typedef std::future<GetDataLakeSettingsOutcome> GetDataLakeSettingsOutcomeCallable;
 typedef std::future<GetEffectivePermissionsForPathOutcome> GetEffectivePermissionsForPathOutcomeCallable;
+typedef std::future<GetGlueFunctionSessionContextOutcome> GetGlueFunctionSessionContextOutcomeCallable;
 typedef std::future<GetLFTagOutcome> GetLFTagOutcomeCallable;
 typedef std::future<GetLFTagExpressionOutcome> GetLFTagExpressionOutcomeCallable;
 typedef std::future<GetQueryStateOutcome> GetQueryStateOutcomeCallable;
@@ -326,6 +337,7 @@ typedef std::future<GetRLSPolicyOutcome> GetRLSPolicyOutcomeCallable;
 typedef std::future<GetResourceLFTagsOutcome> GetResourceLFTagsOutcomeCallable;
 typedef std::future<GetTableObjectsOutcome> GetTableObjectsOutcomeCallable;
 typedef std::future<GetTemporaryDataLocationCredentialsOutcome> GetTemporaryDataLocationCredentialsOutcomeCallable;
+typedef std::future<GetTemporaryGlueFunctionCredentialsOutcome> GetTemporaryGlueFunctionCredentialsOutcomeCallable;
 typedef std::future<GetTemporaryGluePartitionCredentialsOutcome> GetTemporaryGluePartitionCredentialsOutcomeCallable;
 typedef std::future<GetTemporaryGlueTableCredentialsOutcome> GetTemporaryGlueTableCredentialsOutcomeCallable;
 typedef std::future<GetWorkUnitResultsOutcome> GetWorkUnitResultsOutcomeCallable;
@@ -366,6 +378,9 @@ class LakeFormationClient;
 typedef std::function<void(const LakeFormationClient*, const Model::AddLFTagsToResourceRequest&, const Model::AddLFTagsToResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AddLFTagsToResourceResponseReceivedHandler;
+typedef std::function<void(const LakeFormationClient*, const Model::AnalyzeAccessRequest&, const Model::AnalyzeAccessOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AnalyzeAccessResponseReceivedHandler;
 typedef std::function<void(const LakeFormationClient*, const Model::AssumeDecoratedRoleWithSAMLRequest&,
                            const Model::AssumeDecoratedRoleWithSAMLOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AssumeDecoratedRoleWithSAMLResponseReceivedHandler;
@@ -457,6 +472,10 @@ typedef std::function<void(const LakeFormationClient*, const Model::GetEffective
                            const Model::GetEffectivePermissionsForPathOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetEffectivePermissionsForPathResponseReceivedHandler;
+typedef std::function<void(const LakeFormationClient*, const Model::GetGlueFunctionSessionContextRequest&,
+                           const Model::GetGlueFunctionSessionContextOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetGlueFunctionSessionContextResponseReceivedHandler;
 typedef std::function<void(const LakeFormationClient*, const Model::GetLFTagRequest&, const Model::GetLFTagOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetLFTagResponseReceivedHandler;
@@ -482,6 +501,10 @@ typedef std::function<void(const LakeFormationClient*, const Model::GetTemporary
                            const Model::GetTemporaryDataLocationCredentialsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetTemporaryDataLocationCredentialsResponseReceivedHandler;
+typedef std::function<void(const LakeFormationClient*, const Model::GetTemporaryGlueFunctionCredentialsRequest&,
+                           const Model::GetTemporaryGlueFunctionCredentialsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetTemporaryGlueFunctionCredentialsResponseReceivedHandler;
 typedef std::function<void(const LakeFormationClient*, const Model::GetTemporaryGluePartitionCredentialsRequest&,
                            const Model::GetTemporaryGluePartitionCredentialsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

@@ -5,16 +5,16 @@
 
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
 
 #include <utility>
 
 namespace Aws {
 namespace Utils {
-namespace Json {
-class JsonValue;
-class JsonView;
-}  // namespace Json
+namespace Cbor {
+class CborValue;
+}  // namespace Cbor
 }  // namespace Utils
 namespace WorkSpaces {
 namespace Model {
@@ -27,9 +27,9 @@ namespace Model {
 class ResourceNotFoundException {
  public:
   AWS_WORKSPACES_API ResourceNotFoundException() = default;
-  AWS_WORKSPACES_API ResourceNotFoundException(Aws::Utils::Json::JsonView jsonValue);
-  AWS_WORKSPACES_API ResourceNotFoundException& operator=(Aws::Utils::Json::JsonView jsonValue);
-  AWS_WORKSPACES_API Aws::Utils::Json::JsonValue Jsonize() const;
+  AWS_WORKSPACES_API ResourceNotFoundException(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decoder);
+  AWS_WORKSPACES_API ResourceNotFoundException& operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decoder);
+  AWS_WORKSPACES_API void CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const;
 
   ///@{
   /**
@@ -66,12 +66,34 @@ class ResourceNotFoundException {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The type of the resource that wasn't found. This field is present only when
+   * known.</p>
+   */
+  inline const Aws::String& GetResourceType() const { return m_resourceType; }
+  inline bool ResourceTypeHasBeenSet() const { return m_resourceTypeHasBeenSet; }
+  template <typename ResourceTypeT = Aws::String>
+  void SetResourceType(ResourceTypeT&& value) {
+    m_resourceTypeHasBeenSet = true;
+    m_resourceType = std::forward<ResourceTypeT>(value);
+  }
+  template <typename ResourceTypeT = Aws::String>
+  ResourceNotFoundException& WithResourceType(ResourceTypeT&& value) {
+    SetResourceType(std::forward<ResourceTypeT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_message;
 
   Aws::String m_resourceId;
+
+  Aws::String m_resourceType;
   bool m_messageHasBeenSet = false;
   bool m_resourceIdHasBeenSet = false;
+  bool m_resourceTypeHasBeenSet = false;
 };
 
 }  // namespace Model

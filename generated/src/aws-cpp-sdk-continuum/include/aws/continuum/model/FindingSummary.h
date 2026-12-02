@@ -9,6 +9,7 @@
 #include <aws/continuum/model/FindingSeverityId.h>
 #include <aws/continuum/model/FindingStatus.h>
 #include <aws/continuum/model/FindingType.h>
+#include <aws/continuum/model/NotPursuedReason.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
@@ -421,6 +422,24 @@ class FindingSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it.
+   * Only findings submitted with CreateCodeFinding are listed when not pursued, so
+   * in practice FOCUS_MODE.</p>
+   */
+  inline NotPursuedReason GetNotPursuedReason() const { return m_notPursuedReason; }
+  inline bool NotPursuedReasonHasBeenSet() const { return m_notPursuedReasonHasBeenSet; }
+  inline void SetNotPursuedReason(NotPursuedReason value) {
+    m_notPursuedReasonHasBeenSet = true;
+    m_notPursuedReason = value;
+  }
+  inline FindingSummary& WithNotPursuedReason(NotPursuedReason value) {
+    SetNotPursuedReason(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_findingId;
 
@@ -463,6 +482,8 @@ class FindingSummary {
   Aws::String m_category;
 
   Aws::String m_filePath;
+
+  NotPursuedReason m_notPursuedReason{NotPursuedReason::NOT_SET};
   bool m_findingIdHasBeenSet = false;
   bool m_findingArnHasBeenSet = false;
   bool m_environmentIdHasBeenSet = false;
@@ -484,6 +505,7 @@ class FindingSummary {
   bool m_severityHasBeenSet = false;
   bool m_categoryHasBeenSet = false;
   bool m_filePathHasBeenSet = false;
+  bool m_notPursuedReasonHasBeenSet = false;
 };
 
 }  // namespace Model

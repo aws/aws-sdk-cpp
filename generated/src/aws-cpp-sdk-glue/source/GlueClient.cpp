@@ -54,6 +54,7 @@
 #include <aws/glue/model/CreateConnectionRequest.h>
 #include <aws/glue/model/CreateCrawlerRequest.h>
 #include <aws/glue/model/CreateCustomEntityTypeRequest.h>
+#include <aws/glue/model/CreateDataQualityEvaluationConfigRequest.h>
 #include <aws/glue/model/CreateDataQualityRulesetRequest.h>
 #include <aws/glue/model/CreateDatabaseRequest.h>
 #include <aws/glue/model/CreateDevEndpointRequest.h>
@@ -79,7 +80,6 @@
 #include <aws/glue/model/CreateUserDefinedFunctionRequest.h>
 #include <aws/glue/model/CreateWorkflowRequest.h>
 #include <aws/glue/model/DeleteAssetRequest.h>
-#include <aws/glue/model/DeleteAssetTypeRequest.h>
 #include <aws/glue/model/DeleteAttachmentRequest.h>
 #include <aws/glue/model/DeleteBlueprintRequest.h>
 #include <aws/glue/model/DeleteCatalogRequest.h>
@@ -91,6 +91,7 @@
 #include <aws/glue/model/DeleteConnectionTypeRequest.h>
 #include <aws/glue/model/DeleteCrawlerRequest.h>
 #include <aws/glue/model/DeleteCustomEntityTypeRequest.h>
+#include <aws/glue/model/DeleteDataQualityEvaluationConfigRequest.h>
 #include <aws/glue/model/DeleteDataQualityRulesetRequest.h>
 #include <aws/glue/model/DeleteDatabaseRequest.h>
 #include <aws/glue/model/DeleteDevEndpointRequest.h>
@@ -119,7 +120,6 @@
 #include <aws/glue/model/DeleteUserDefinedFunctionRequest.h>
 #include <aws/glue/model/DeleteWorkflowRequest.h>
 #include <aws/glue/model/DescribeConnectionTypeRequest.h>
-#include <aws/glue/model/DescribeEntityRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -436,6 +436,13 @@ CreateCustomEntityTypeOutcome GlueClient::CreateCustomEntityType(const CreateCus
                             : CreateCustomEntityTypeOutcome(std::move(result.GetError()));
 }
 
+CreateDataQualityEvaluationConfigOutcome GlueClient::CreateDataQualityEvaluationConfig(
+    const CreateDataQualityEvaluationConfigRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateDataQualityEvaluationConfigOutcome(result.GetResultWithOwnership())
+                            : CreateDataQualityEvaluationConfigOutcome(std::move(result.GetError()));
+}
+
 CreateDataQualityRulesetOutcome GlueClient::CreateDataQualityRuleset(const CreateDataQualityRulesetRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateDataQualityRulesetOutcome(result.GetResultWithOwnership())
@@ -578,12 +585,6 @@ DeleteAssetOutcome GlueClient::DeleteAsset(const DeleteAssetRequest& request) co
   return result.IsSuccess() ? DeleteAssetOutcome(result.GetResultWithOwnership()) : DeleteAssetOutcome(std::move(result.GetError()));
 }
 
-DeleteAssetTypeOutcome GlueClient::DeleteAssetType(const DeleteAssetTypeRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DeleteAssetTypeOutcome(result.GetResultWithOwnership())
-                            : DeleteAssetTypeOutcome(std::move(result.GetError()));
-}
-
 DeleteAttachmentOutcome GlueClient::DeleteAttachment(const DeleteAttachmentRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteAttachmentOutcome(result.GetResultWithOwnership())
@@ -649,6 +650,13 @@ DeleteCustomEntityTypeOutcome GlueClient::DeleteCustomEntityType(const DeleteCus
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteCustomEntityTypeOutcome(result.GetResultWithOwnership())
                             : DeleteCustomEntityTypeOutcome(std::move(result.GetError()));
+}
+
+DeleteDataQualityEvaluationConfigOutcome GlueClient::DeleteDataQualityEvaluationConfig(
+    const DeleteDataQualityEvaluationConfigRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteDataQualityEvaluationConfigOutcome(result.GetResultWithOwnership())
+                            : DeleteDataQualityEvaluationConfigOutcome(std::move(result.GetError()));
 }
 
 DeleteDataQualityRulesetOutcome GlueClient::DeleteDataQualityRuleset(const DeleteDataQualityRulesetRequest& request) const {
@@ -810,9 +818,4 @@ DescribeConnectionTypeOutcome GlueClient::DescribeConnectionType(const DescribeC
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeConnectionTypeOutcome(result.GetResultWithOwnership())
                             : DescribeConnectionTypeOutcome(std::move(result.GetError()));
-}
-
-DescribeEntityOutcome GlueClient::DescribeEntity(const DescribeEntityRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? DescribeEntityOutcome(result.GetResultWithOwnership()) : DescribeEntityOutcome(std::move(result.GetError()));
 }

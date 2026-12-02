@@ -38,37 +38,63 @@ class ScheduledActionResponse {
 
   ///@{
   /**
-   * <p>The end time of </p>
+   * <p>The name of the scheduled action.</p>
    */
-  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
-  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  void SetEndTime(EndTimeT&& value) {
-    m_endTimeHasBeenSet = true;
-    m_endTime = std::forward<EndTimeT>(value);
+  inline const Aws::String& GetScheduledActionName() const { return m_scheduledActionName; }
+  inline bool ScheduledActionNameHasBeenSet() const { return m_scheduledActionNameHasBeenSet; }
+  template <typename ScheduledActionNameT = Aws::String>
+  void SetScheduledActionName(ScheduledActionNameT&& value) {
+    m_scheduledActionNameHasBeenSet = true;
+    m_scheduledActionName = std::forward<ScheduledActionNameT>(value);
   }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  ScheduledActionResponse& WithEndTime(EndTimeT&& value) {
-    SetEndTime(std::forward<EndTimeT>(value));
+  template <typename ScheduledActionNameT = Aws::String>
+  ScheduledActionResponse& WithScheduledActionName(ScheduledActionNameT&& value) {
+    SetScheduledActionName(std::forward<ScheduledActionNameT>(value));
     return *this;
   }
   ///@}
 
   ///@{
   /**
-   * <p>The end time in UTC when the schedule is no longer active. After this time,
-   * the scheduled action does not trigger.</p>
+   * <p>The schedule for a one-time (at timestamp format) or recurring (cron format)
+   * scheduled action. Schedule invocations must be separated by at least one hour.
+   * Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is
+   * <code>yyyy-mm-ddThh:mm:ss</code>. For example,
+   * <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is
+   * <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example,
+   * <code>"(0 10 ? * MON *)"</code>. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron
+   * Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li>
+   * </ul>
    */
-  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
-  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
-  template <typename NamespaceNameT = Aws::String>
-  void SetNamespaceName(NamespaceNameT&& value) {
-    m_namespaceNameHasBeenSet = true;
-    m_namespaceName = std::forward<NamespaceNameT>(value);
+  inline const Schedule& GetSchedule() const { return m_schedule; }
+  inline bool ScheduleHasBeenSet() const { return m_scheduleHasBeenSet; }
+  template <typename ScheduleT = Schedule>
+  void SetSchedule(ScheduleT&& value) {
+    m_scheduleHasBeenSet = true;
+    m_schedule = std::forward<ScheduleT>(value);
   }
-  template <typename NamespaceNameT = Aws::String>
-  ScheduledActionResponse& WithNamespaceName(NamespaceNameT&& value) {
-    SetNamespaceName(std::forward<NamespaceNameT>(value));
+  template <typename ScheduleT = Schedule>
+  ScheduledActionResponse& WithSchedule(ScheduleT&& value) {
+    SetSchedule(std::forward<ScheduleT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The description of the scheduled action.</p>
+   */
+  inline const Aws::String& GetScheduledActionDescription() const { return m_scheduledActionDescription; }
+  inline bool ScheduledActionDescriptionHasBeenSet() const { return m_scheduledActionDescriptionHasBeenSet; }
+  template <typename ScheduledActionDescriptionT = Aws::String>
+  void SetScheduledActionDescription(ScheduledActionDescriptionT&& value) {
+    m_scheduledActionDescriptionHasBeenSet = true;
+    m_scheduledActionDescription = std::forward<ScheduledActionDescriptionT>(value);
+  }
+  template <typename ScheduledActionDescriptionT = Aws::String>
+  ScheduledActionResponse& WithScheduledActionDescription(ScheduledActionDescriptionT&& value) {
+    SetScheduledActionDescription(std::forward<ScheduledActionDescriptionT>(value));
     return *this;
   }
   ///@}
@@ -125,81 +151,16 @@ class ScheduledActionResponse {
 
   ///@{
   /**
-   * <p>The schedule for a one-time (at timestamp format) or recurring (cron format)
-   * scheduled action. Schedule invocations must be separated by at least one hour.
-   * Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is
-   * <code>yyyy-mm-ddThh:mm:ss</code>. For example,
-   * <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is
-   * <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example,
-   * <code>"(0 10 ? * MON *)"</code>. For more information, see <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron
-   * Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li>
-   * </ul>
+   * <p>The state of the scheduled action.</p>
    */
-  inline const Schedule& GetSchedule() const { return m_schedule; }
-  inline bool ScheduleHasBeenSet() const { return m_scheduleHasBeenSet; }
-  template <typename ScheduleT = Schedule>
-  void SetSchedule(ScheduleT&& value) {
-    m_scheduleHasBeenSet = true;
-    m_schedule = std::forward<ScheduleT>(value);
+  inline State GetState() const { return m_state; }
+  inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
+  inline void SetState(State value) {
+    m_stateHasBeenSet = true;
+    m_state = value;
   }
-  template <typename ScheduleT = Schedule>
-  ScheduledActionResponse& WithSchedule(ScheduleT&& value) {
-    SetSchedule(std::forward<ScheduleT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The description of the scheduled action.</p>
-   */
-  inline const Aws::String& GetScheduledActionDescription() const { return m_scheduledActionDescription; }
-  inline bool ScheduledActionDescriptionHasBeenSet() const { return m_scheduledActionDescriptionHasBeenSet; }
-  template <typename ScheduledActionDescriptionT = Aws::String>
-  void SetScheduledActionDescription(ScheduledActionDescriptionT&& value) {
-    m_scheduledActionDescriptionHasBeenSet = true;
-    m_scheduledActionDescription = std::forward<ScheduledActionDescriptionT>(value);
-  }
-  template <typename ScheduledActionDescriptionT = Aws::String>
-  ScheduledActionResponse& WithScheduledActionDescription(ScheduledActionDescriptionT&& value) {
-    SetScheduledActionDescription(std::forward<ScheduledActionDescriptionT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The name of the scheduled action.</p>
-   */
-  inline const Aws::String& GetScheduledActionName() const { return m_scheduledActionName; }
-  inline bool ScheduledActionNameHasBeenSet() const { return m_scheduledActionNameHasBeenSet; }
-  template <typename ScheduledActionNameT = Aws::String>
-  void SetScheduledActionName(ScheduledActionNameT&& value) {
-    m_scheduledActionNameHasBeenSet = true;
-    m_scheduledActionName = std::forward<ScheduledActionNameT>(value);
-  }
-  template <typename ScheduledActionNameT = Aws::String>
-  ScheduledActionResponse& WithScheduledActionName(ScheduledActionNameT&& value) {
-    SetScheduledActionName(std::forward<ScheduledActionNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The uuid of the scheduled action.</p>
-   */
-  inline const Aws::String& GetScheduledActionUuid() const { return m_scheduledActionUuid; }
-  inline bool ScheduledActionUuidHasBeenSet() const { return m_scheduledActionUuidHasBeenSet; }
-  template <typename ScheduledActionUuidT = Aws::String>
-  void SetScheduledActionUuid(ScheduledActionUuidT&& value) {
-    m_scheduledActionUuidHasBeenSet = true;
-    m_scheduledActionUuid = std::forward<ScheduledActionUuidT>(value);
-  }
-  template <typename ScheduledActionUuidT = Aws::String>
-  ScheduledActionResponse& WithScheduledActionUuid(ScheduledActionUuidT&& value) {
-    SetScheduledActionUuid(std::forward<ScheduledActionUuidT>(value));
+  inline ScheduledActionResponse& WithState(State value) {
+    SetState(value);
     return *this;
   }
   ///@}
@@ -225,16 +186,18 @@ class ScheduledActionResponse {
 
   ///@{
   /**
-   * <p>The state of the scheduled action.</p>
+   * <p>The end time of </p>
    */
-  inline State GetState() const { return m_state; }
-  inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
-  inline void SetState(State value) {
-    m_stateHasBeenSet = true;
-    m_state = value;
+  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
+  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  void SetEndTime(EndTimeT&& value) {
+    m_endTimeHasBeenSet = true;
+    m_endTime = std::forward<EndTimeT>(value);
   }
-  inline ScheduledActionResponse& WithState(State value) {
-    SetState(value);
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  ScheduledActionResponse& WithEndTime(EndTimeT&& value) {
+    SetEndTime(std::forward<EndTimeT>(value));
     return *this;
   }
   ///@}
@@ -254,39 +217,76 @@ class ScheduledActionResponse {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The end time in UTC when the schedule is no longer active. After this time,
+   * the scheduled action does not trigger.</p>
+   */
+  inline const Aws::String& GetNamespaceName() const { return m_namespaceName; }
+  inline bool NamespaceNameHasBeenSet() const { return m_namespaceNameHasBeenSet; }
+  template <typename NamespaceNameT = Aws::String>
+  void SetNamespaceName(NamespaceNameT&& value) {
+    m_namespaceNameHasBeenSet = true;
+    m_namespaceName = std::forward<NamespaceNameT>(value);
+  }
+  template <typename NamespaceNameT = Aws::String>
+  ScheduledActionResponse& WithNamespaceName(NamespaceNameT&& value) {
+    SetNamespaceName(std::forward<NamespaceNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The uuid of the scheduled action.</p>
+   */
+  inline const Aws::String& GetScheduledActionUuid() const { return m_scheduledActionUuid; }
+  inline bool ScheduledActionUuidHasBeenSet() const { return m_scheduledActionUuidHasBeenSet; }
+  template <typename ScheduledActionUuidT = Aws::String>
+  void SetScheduledActionUuid(ScheduledActionUuidT&& value) {
+    m_scheduledActionUuidHasBeenSet = true;
+    m_scheduledActionUuid = std::forward<ScheduledActionUuidT>(value);
+  }
+  template <typename ScheduledActionUuidT = Aws::String>
+  ScheduledActionResponse& WithScheduledActionUuid(ScheduledActionUuidT&& value) {
+    SetScheduledActionUuid(std::forward<ScheduledActionUuidT>(value));
+    return *this;
+  }
+  ///@}
  private:
-  Aws::Utils::DateTime m_endTime{};
-
-  Aws::String m_namespaceName;
-
-  Aws::Vector<Aws::Utils::DateTime> m_nextInvocations;
-
-  Aws::String m_roleArn;
+  Aws::String m_scheduledActionName;
 
   Schedule m_schedule;
 
   Aws::String m_scheduledActionDescription;
 
-  Aws::String m_scheduledActionName;
+  Aws::Vector<Aws::Utils::DateTime> m_nextInvocations;
 
-  Aws::String m_scheduledActionUuid;
-
-  Aws::Utils::DateTime m_startTime{};
+  Aws::String m_roleArn;
 
   State m_state{State::NOT_SET};
 
+  Aws::Utils::DateTime m_startTime{};
+
+  Aws::Utils::DateTime m_endTime{};
+
   TargetAction m_targetAction;
-  bool m_endTimeHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
-  bool m_nextInvocationsHasBeenSet = false;
-  bool m_roleArnHasBeenSet = false;
+
+  Aws::String m_namespaceName;
+
+  Aws::String m_scheduledActionUuid;
+  bool m_scheduledActionNameHasBeenSet = false;
   bool m_scheduleHasBeenSet = false;
   bool m_scheduledActionDescriptionHasBeenSet = false;
-  bool m_scheduledActionNameHasBeenSet = false;
-  bool m_scheduledActionUuidHasBeenSet = false;
-  bool m_startTimeHasBeenSet = false;
+  bool m_nextInvocationsHasBeenSet = false;
+  bool m_roleArnHasBeenSet = false;
   bool m_stateHasBeenSet = false;
+  bool m_startTimeHasBeenSet = false;
+  bool m_endTimeHasBeenSet = false;
   bool m_targetActionHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
+  bool m_scheduledActionUuidHasBeenSet = false;
 };
 
 }  // namespace Model

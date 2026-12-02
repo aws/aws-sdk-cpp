@@ -10,7 +10,7 @@
 namespace Aws {
 namespace EMRContainers {
 namespace Model {
-enum class VirtualClusterState { NOT_SET, RUNNING, TERMINATING, TERMINATED, ARRESTED };
+enum class VirtualClusterState { NOT_SET, RUNNING, TERMINATING, TERMINATED, ARRESTED, SUBMITTED, BOOTSTRAPPING, TERMINATED_WITH_ERRORS };
 
 namespace VirtualClusterStateMapper {
 AWS_EMRCONTAINERS_API VirtualClusterState GetVirtualClusterStateForName(const Aws::String& name);

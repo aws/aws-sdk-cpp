@@ -23,6 +23,10 @@ Aws::String StartContactEvaluationRequest::SerializePayload() const {
     payload.WithString("EvaluationFormId", m_evaluationFormId);
   }
 
+  if (m_contactParticipantHasBeenSet) {
+    payload.WithObject("ContactParticipant", m_contactParticipant.Jsonize());
+  }
+
   if (m_autoEvaluationConfigurationHasBeenSet) {
     payload.WithObject("AutoEvaluationConfiguration", m_autoEvaluationConfiguration.Jsonize());
   }

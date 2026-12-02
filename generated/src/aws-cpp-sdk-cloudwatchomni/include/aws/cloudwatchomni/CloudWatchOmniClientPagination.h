@@ -10,10 +10,16 @@
 #include <aws/cloudwatchomni/model/ListAccessGrantsPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListAccessProfilesPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListAlertsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListAnomaliesPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListDomainAccessGrantsForOrganizationPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListDomainsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListExperimentRunsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListExperimentsPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListIntegrationsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListLookupsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListObservationsPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListOmniDashboardsPaginationTraits.h>
+#include <aws/cloudwatchomni/model/ListOmniSlosPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListSpacesForOrganizationPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListSpacesPaginationTraits.h>
 #include <aws/cloudwatchomni/model/ListTelemetryFieldsPaginationTraits.h>
@@ -36,15 +42,27 @@ using ListAccessProfilesPaginator = Aws::Utils::Pagination::Paginator<CloudWatch
                                                                       Pagination::ListAccessProfilesPaginationTraits<CloudWatchOmniClient>>;
 using ListAlertsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListAlertsRequest,
                                                               Pagination::ListAlertsPaginationTraits<CloudWatchOmniClient>>;
+using ListAnomaliesPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListAnomaliesRequest,
+                                                                 Pagination::ListAnomaliesPaginationTraits<CloudWatchOmniClient>>;
 using ListDomainAccessGrantsForOrganizationPaginator =
     Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListDomainAccessGrantsForOrganizationRequest,
                                       Pagination::ListDomainAccessGrantsForOrganizationPaginationTraits<CloudWatchOmniClient>>;
 using ListDomainsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListDomainsRequest,
                                                                Pagination::ListDomainsPaginationTraits<CloudWatchOmniClient>>;
+using ListExperimentRunsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListExperimentRunsRequest,
+                                                                      Pagination::ListExperimentRunsPaginationTraits<CloudWatchOmniClient>>;
+using ListExperimentsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListExperimentsRequest,
+                                                                   Pagination::ListExperimentsPaginationTraits<CloudWatchOmniClient>>;
 using ListIntegrationsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListIntegrationsRequest,
                                                                     Pagination::ListIntegrationsPaginationTraits<CloudWatchOmniClient>>;
+using ListLookupsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListLookupsRequest,
+                                                               Pagination::ListLookupsPaginationTraits<CloudWatchOmniClient>>;
+using ListObservationsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListObservationsRequest,
+                                                                    Pagination::ListObservationsPaginationTraits<CloudWatchOmniClient>>;
 using ListOmniDashboardsPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListOmniDashboardsRequest,
                                                                       Pagination::ListOmniDashboardsPaginationTraits<CloudWatchOmniClient>>;
+using ListOmniSlosPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListOmniSlosRequest,
+                                                                Pagination::ListOmniSlosPaginationTraits<CloudWatchOmniClient>>;
 using ListSpacesPaginator = Aws::Utils::Pagination::Paginator<CloudWatchOmniClient, Model::ListSpacesRequest,
                                                               Pagination::ListSpacesPaginationTraits<CloudWatchOmniClient>>;
 using ListSpacesForOrganizationPaginator =

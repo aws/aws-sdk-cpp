@@ -22,6 +22,7 @@
 #include <aws/core/NoResult.h>
 #include <aws/elasticfilesystem/model/CreateAccessPointResult.h>
 #include <aws/elasticfilesystem/model/CreateFileSystemResult.h>
+#include <aws/elasticfilesystem/model/CreateMountSessionResult.h>
 #include <aws/elasticfilesystem/model/CreateMountTargetResult.h>
 #include <aws/elasticfilesystem/model/CreateReplicationConfigurationResult.h>
 #include <aws/elasticfilesystem/model/DescribeAccessPointsRequest.h>
@@ -79,6 +80,7 @@ namespace Model {
 /* Service model forward declarations required in EFSClient header */
 class CreateAccessPointRequest;
 class CreateFileSystemRequest;
+class CreateMountSessionRequest;
 class CreateMountTargetRequest;
 class CreateReplicationConfigurationRequest;
 class DeleteAccessPointRequest;
@@ -110,6 +112,7 @@ class UpdateFileSystemProtectionRequest;
 /* Service model Outcome class definitions */
 typedef Aws::Utils::Outcome<CreateAccessPointResult, EFSError> CreateAccessPointOutcome;
 typedef Aws::Utils::Outcome<CreateFileSystemResult, EFSError> CreateFileSystemOutcome;
+typedef Aws::Utils::Outcome<CreateMountSessionResult, EFSError> CreateMountSessionOutcome;
 typedef Aws::Utils::Outcome<CreateMountTargetResult, EFSError> CreateMountTargetOutcome;
 typedef Aws::Utils::Outcome<CreateReplicationConfigurationResult, EFSError> CreateReplicationConfigurationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EFSError> DeleteAccessPointOutcome;
@@ -141,6 +144,7 @@ typedef Aws::Utils::Outcome<UpdateFileSystemProtectionResult, EFSError> UpdateFi
 /* Service model Outcome callable definitions */
 typedef std::future<CreateAccessPointOutcome> CreateAccessPointOutcomeCallable;
 typedef std::future<CreateFileSystemOutcome> CreateFileSystemOutcomeCallable;
+typedef std::future<CreateMountSessionOutcome> CreateMountSessionOutcomeCallable;
 typedef std::future<CreateMountTargetOutcome> CreateMountTargetOutcomeCallable;
 typedef std::future<CreateReplicationConfigurationOutcome> CreateReplicationConfigurationOutcomeCallable;
 typedef std::future<DeleteAccessPointOutcome> DeleteAccessPointOutcomeCallable;
@@ -179,6 +183,9 @@ typedef std::function<void(const EFSClient*, const Model::CreateAccessPointReque
 typedef std::function<void(const EFSClient*, const Model::CreateFileSystemRequest&, const Model::CreateFileSystemOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateFileSystemResponseReceivedHandler;
+typedef std::function<void(const EFSClient*, const Model::CreateMountSessionRequest&, const Model::CreateMountSessionOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateMountSessionResponseReceivedHandler;
 typedef std::function<void(const EFSClient*, const Model::CreateMountTargetRequest&, const Model::CreateMountTargetOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateMountTargetResponseReceivedHandler;

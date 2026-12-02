@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/backup/Backup_EXPORTS.h>
 #include <aws/backup/model/BackupVaultEvent.h>
+#include <aws/backup/model/ReportsInS3Configuration.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -110,6 +111,25 @@ class GetBackupVaultNotificationsResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The configuration that Backup uses to deliver file-level error reports for
+   * jobs in this local backup vault to an Amazon S3 bucket. This value is returned
+   * only for local backup vaults that have reports configured.</p>
+   */
+  inline const ReportsInS3Configuration& GetReportsInS3() const { return m_reportsInS3; }
+  template <typename ReportsInS3T = ReportsInS3Configuration>
+  void SetReportsInS3(ReportsInS3T&& value) {
+    m_reportsInS3HasBeenSet = true;
+    m_reportsInS3 = std::forward<ReportsInS3T>(value);
+  }
+  template <typename ReportsInS3T = ReportsInS3Configuration>
+  GetBackupVaultNotificationsResult& WithReportsInS3(ReportsInS3T&& value) {
+    SetReportsInS3(std::forward<ReportsInS3T>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -134,12 +154,15 @@ class GetBackupVaultNotificationsResult {
 
   Aws::Vector<BackupVaultEvent> m_backupVaultEvents;
 
+  ReportsInS3Configuration m_reportsInS3;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_backupVaultNameHasBeenSet = false;
   bool m_backupVaultArnHasBeenSet = false;
   bool m_sNSTopicArnHasBeenSet = false;
   bool m_backupVaultEventsHasBeenSet = false;
+  bool m_reportsInS3HasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

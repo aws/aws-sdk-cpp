@@ -9,11 +9,13 @@
 #include <aws/sagemaker/SageMakerRequest.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/AsyncInferenceConfig.h>
+#include <aws/sagemaker/model/CrossRegionTrafficConfig.h>
 #include <aws/sagemaker/model/DataCaptureConfig.h>
 #include <aws/sagemaker/model/ExplainerConfig.h>
 #include <aws/sagemaker/model/MetricsConfig.h>
 #include <aws/sagemaker/model/ProductionVariant.h>
 #include <aws/sagemaker/model/Tag.h>
+#include <aws/sagemaker/model/TracingConfig.h>
 #include <aws/sagemaker/model/VpcConfig.h>
 
 #include <utility>
@@ -311,6 +313,50 @@ class CreateEndpointConfigRequest : public SageMakerRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The configuration for tracing the inference requests that the endpoint
+   * receives.</p>
+   */
+  inline const TracingConfig& GetTracingConfig() const { return m_tracingConfig; }
+  inline bool TracingConfigHasBeenSet() const { return m_tracingConfigHasBeenSet; }
+  template <typename TracingConfigT = TracingConfig>
+  void SetTracingConfig(TracingConfigT&& value) {
+    m_tracingConfigHasBeenSet = true;
+    m_tracingConfig = std::forward<TracingConfigT>(value);
+  }
+  template <typename TracingConfigT = TracingConfig>
+  CreateEndpointConfigRequest& WithTracingConfig(TracingConfigT&& value) {
+    SetTracingConfig(std::forward<TracingConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The cross-Region traffic cap for the endpoint. The cap limits the requests
+   * per second that the endpoint accepts from inference routers in other Amazon Web
+   * Services Regions. If you don't specify it, these requests aren't limited. You
+   * can't specify it with serverless variants or with
+   * <code>AsyncInferenceConfig</code>. For information about the cross-Region
+   * traffic cap, see <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit">Limit
+   * requests from other Regions</a>.</p>
+   */
+  inline const CrossRegionTrafficConfig& GetCrossRegionTrafficConfig() const { return m_crossRegionTrafficConfig; }
+  inline bool CrossRegionTrafficConfigHasBeenSet() const { return m_crossRegionTrafficConfigHasBeenSet; }
+  template <typename CrossRegionTrafficConfigT = CrossRegionTrafficConfig>
+  void SetCrossRegionTrafficConfig(CrossRegionTrafficConfigT&& value) {
+    m_crossRegionTrafficConfigHasBeenSet = true;
+    m_crossRegionTrafficConfig = std::forward<CrossRegionTrafficConfigT>(value);
+  }
+  template <typename CrossRegionTrafficConfigT = CrossRegionTrafficConfig>
+  CreateEndpointConfigRequest& WithCrossRegionTrafficConfig(CrossRegionTrafficConfigT&& value) {
+    SetCrossRegionTrafficConfig(std::forward<CrossRegionTrafficConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_endpointConfigName;
 
@@ -335,6 +381,10 @@ class CreateEndpointConfigRequest : public SageMakerRequest {
   bool m_enableNetworkIsolation{false};
 
   MetricsConfig m_metricsConfig;
+
+  TracingConfig m_tracingConfig;
+
+  CrossRegionTrafficConfig m_crossRegionTrafficConfig;
   bool m_endpointConfigNameHasBeenSet = false;
   bool m_productionVariantsHasBeenSet = false;
   bool m_dataCaptureConfigHasBeenSet = false;
@@ -347,6 +397,8 @@ class CreateEndpointConfigRequest : public SageMakerRequest {
   bool m_vpcConfigHasBeenSet = false;
   bool m_enableNetworkIsolationHasBeenSet = false;
   bool m_metricsConfigHasBeenSet = false;
+  bool m_tracingConfigHasBeenSet = false;
+  bool m_crossRegionTrafficConfigHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -11,8 +11,11 @@
 #include <aws/mwaa-serverless/model/Code.h>
 #include <aws/mwaa-serverless/model/DefinitionS3Location.h>
 #include <aws/mwaa-serverless/model/EncryptionConfiguration.h>
+#include <aws/mwaa-serverless/model/Environment.h>
+#include <aws/mwaa-serverless/model/IdentityContextStatus.h>
 #include <aws/mwaa-serverless/model/LoggingConfiguration.h>
 #include <aws/mwaa-serverless/model/NetworkConfiguration.h>
+#include <aws/mwaa-serverless/model/OnBehalfOfDetails.h>
 #include <aws/mwaa-serverless/model/ScheduleConfiguration.h>
 #include <aws/mwaa-serverless/model/WorkflowStatus.h>
 
@@ -259,12 +262,8 @@ class GetWorkflowResult {
 
   ///@{
   /**
-   * <p>The schedule configuration for the workflow, including cron expressions for
-   * automated execution. Amazon Managed Workflows for Apache Airflow Serverless uses
-   * EventBridge Scheduler for cost-effective, timezone-aware scheduling. When a
-   * workflow includes schedule information in its YAML definition, the service
-   * automatically configures the appropriate triggers for automated execution. Only
-   * one version of a workflow can have an active schedule at any given time.</p>
+   * <p>The schedule configuration for the workflow. Only one version of a workflow
+   * can have an active schedule at any given time.</p>
    */
   inline const ScheduleConfiguration& GetScheduleConfiguration() const { return m_scheduleConfiguration; }
   template <typename ScheduleConfigurationT = ScheduleConfiguration>
@@ -316,6 +315,24 @@ class GetWorkflowResult {
 
   ///@{
   /**
+   * <p>The environment variables that tasks in the workflow use during
+   * execution.</p>
+   */
+  inline const Environment& GetEnvironment() const { return m_environment; }
+  template <typename EnvironmentT = Environment>
+  void SetEnvironment(EnvironmentT&& value) {
+    m_environmentHasBeenSet = true;
+    m_environment = std::forward<EnvironmentT>(value);
+  }
+  template <typename EnvironmentT = Environment>
+  GetWorkflowResult& WithEnvironment(EnvironmentT&& value) {
+    SetEnvironment(std::forward<EnvironmentT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The trigger mode for the workflow execution.</p>
    */
   inline const Aws::String& GetTriggerMode() const { return m_triggerMode; }
@@ -344,6 +361,46 @@ class GetWorkflowResult {
   template <typename WorkflowDefinitionT = Aws::String>
   GetWorkflowResult& WithWorkflowDefinition(WorkflowDefinitionT&& value) {
     SetWorkflowDefinition(std::forward<WorkflowDefinitionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Details about the identity context that scheduled runs of the workflow carry
+   * in addition to the execution role. Amazon Managed Workflows for Apache Airflow
+   * Serverless returns this field only when the workflow has <code>OnBehalfOf</code>
+   * set to <code>ORIGIN_IDENTITY</code>.</p>
+   */
+  inline const OnBehalfOfDetails& GetOnBehalfOf() const { return m_onBehalfOf; }
+  template <typename OnBehalfOfT = OnBehalfOfDetails>
+  void SetOnBehalfOf(OnBehalfOfT&& value) {
+    m_onBehalfOfHasBeenSet = true;
+    m_onBehalfOf = std::forward<OnBehalfOfT>(value);
+  }
+  template <typename OnBehalfOfT = OnBehalfOfDetails>
+  GetWorkflowResult& WithOnBehalfOf(OnBehalfOfT&& value) {
+    SetOnBehalfOf(std::forward<OnBehalfOfT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The status of the identity context that scheduled runs of the workflow carry.
+   * Amazon Managed Workflows for Apache Airflow Serverless returns this field only
+   * when the workflow has <code>OnBehalfOf</code> set to
+   * <code>ORIGIN_IDENTITY</code>.</p>
+   */
+  inline const IdentityContextStatus& GetIdentityContextStatus() const { return m_identityContextStatus; }
+  template <typename IdentityContextStatusT = IdentityContextStatus>
+  void SetIdentityContextStatus(IdentityContextStatusT&& value) {
+    m_identityContextStatusHasBeenSet = true;
+    m_identityContextStatus = std::forward<IdentityContextStatusT>(value);
+  }
+  template <typename IdentityContextStatusT = IdentityContextStatus>
+  GetWorkflowResult& WithIdentityContextStatus(IdentityContextStatusT&& value) {
+    SetIdentityContextStatus(std::forward<IdentityContextStatusT>(value));
     return *this;
   }
   ///@}
@@ -397,9 +454,15 @@ class GetWorkflowResult {
 
   NetworkConfiguration m_networkConfiguration;
 
+  Environment m_environment;
+
   Aws::String m_triggerMode;
 
   Aws::String m_workflowDefinition;
+
+  OnBehalfOfDetails m_onBehalfOf;
+
+  IdentityContextStatus m_identityContextStatus;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
@@ -419,8 +482,11 @@ class GetWorkflowResult {
   bool m_scheduleConfigurationHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
   bool m_networkConfigurationHasBeenSet = false;
+  bool m_environmentHasBeenSet = false;
   bool m_triggerModeHasBeenSet = false;
   bool m_workflowDefinitionHasBeenSet = false;
+  bool m_onBehalfOfHasBeenSet = false;
+  bool m_identityContextStatusHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

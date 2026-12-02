@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/crt/cbor/Cbor.h>
 #include <aws/network-firewall/NetworkFirewall_EXPORTS.h>
 #include <aws/network-firewall/model/AttachmentStatus.h>
 
@@ -12,10 +13,9 @@
 
 namespace Aws {
 namespace Utils {
-namespace Json {
-class JsonValue;
-class JsonView;
-}  // namespace Json
+namespace Cbor {
+class CborValue;
+}  // namespace Cbor
 }  // namespace Utils
 namespace NetworkFirewall {
 namespace Model {
@@ -38,9 +38,9 @@ namespace Model {
 class Attachment {
  public:
   AWS_NETWORKFIREWALL_API Attachment() = default;
-  AWS_NETWORKFIREWALL_API Attachment(Aws::Utils::Json::JsonView jsonValue);
-  AWS_NETWORKFIREWALL_API Attachment& operator=(Aws::Utils::Json::JsonView jsonValue);
-  AWS_NETWORKFIREWALL_API Aws::Utils::Json::JsonValue Jsonize() const;
+  AWS_NETWORKFIREWALL_API Attachment(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decoder);
+  AWS_NETWORKFIREWALL_API Attachment& operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& decoder);
+  AWS_NETWORKFIREWALL_API void CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const;
 
   ///@{
   /**
@@ -87,7 +87,10 @@ class Attachment {
    * <p>The current status of the firewall endpoint instantiation in the subnet. </p>
    * <p>When this value is <code>READY</code>, the endpoint is available to handle
    * network traffic. Otherwise, this value reflects its state, for example
-   * <code>CREATING</code> or <code>DELETING</code>.</p>
+   * <code>CREATING</code> or <code>DELETING</code>.</p> <p>For an internet gateway
+   * firewall, <code>STANDBY</code> indicates an Availability Zone that has no
+   * resources yet. Network Firewall provisions the endpoint there when the first
+   * resource is launched in that Availability Zone.</p>
    */
   inline AttachmentStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -130,9 +133,15 @@ class Attachment {
 
   ///@{
   /**
-   * <p>The DNS name that resolves to the firewall endpoint in the subnet. This is
-   * populated for proxy mode firewalls, where clients direct traffic to the
-   * firewall's proxy using this name. </p>
+   * <p>The proxy DNS name of a proxy mode firewall. Your clients send proxy requests
+   * to the firewall at this name. It's your <code>ProxySettings</code>
+   * <code>DomainName</code> if you specified one, or a name that Network Firewall
+   * generates in the format
+   * <code>proxy-<i>id</i>.nfw.<i>region</i>.amazonaws.com</code>.</p> <p>The
+   * firewall has one proxy DNS name for every Availability Zone and VPC that it
+   * serves. In each Availability Zone, the name resolves to the firewall endpoint in
+   * that Availability Zone, so traffic stays in your client's Availability Zone.
+   * Your clients must use the VPC's Route 53 Resolver.</p>
    */
   inline const Aws::String& GetDnsName() const { return m_dnsName; }
   inline bool DnsNameHasBeenSet() const { return m_dnsNameHasBeenSet; }

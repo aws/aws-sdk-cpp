@@ -34,37 +34,36 @@ class SnapshotCopyConfiguration {
 
   ///@{
   /**
-   * <p>The ID of the KMS key to use to encrypt your snapshots in the destination
-   * Amazon Web Services Region.</p>
+   * <p>The ID of the snapshot copy configuration object.</p>
    */
-  inline const Aws::String& GetDestinationKmsKeyId() const { return m_destinationKmsKeyId; }
-  inline bool DestinationKmsKeyIdHasBeenSet() const { return m_destinationKmsKeyIdHasBeenSet; }
-  template <typename DestinationKmsKeyIdT = Aws::String>
-  void SetDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
-    m_destinationKmsKeyIdHasBeenSet = true;
-    m_destinationKmsKeyId = std::forward<DestinationKmsKeyIdT>(value);
+  inline const Aws::String& GetSnapshotCopyConfigurationId() const { return m_snapshotCopyConfigurationId; }
+  inline bool SnapshotCopyConfigurationIdHasBeenSet() const { return m_snapshotCopyConfigurationIdHasBeenSet; }
+  template <typename SnapshotCopyConfigurationIdT = Aws::String>
+  void SetSnapshotCopyConfigurationId(SnapshotCopyConfigurationIdT&& value) {
+    m_snapshotCopyConfigurationIdHasBeenSet = true;
+    m_snapshotCopyConfigurationId = std::forward<SnapshotCopyConfigurationIdT>(value);
   }
-  template <typename DestinationKmsKeyIdT = Aws::String>
-  SnapshotCopyConfiguration& WithDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
-    SetDestinationKmsKeyId(std::forward<DestinationKmsKeyIdT>(value));
+  template <typename SnapshotCopyConfigurationIdT = Aws::String>
+  SnapshotCopyConfiguration& WithSnapshotCopyConfigurationId(SnapshotCopyConfigurationIdT&& value) {
+    SetSnapshotCopyConfigurationId(std::forward<SnapshotCopyConfigurationIdT>(value));
     return *this;
   }
   ///@}
 
   ///@{
   /**
-   * <p>The destination Amazon Web Services Region to copy snapshots to.</p>
+   * <p>The ARN of the snapshot copy configuration object.</p>
    */
-  inline const Aws::String& GetDestinationRegion() const { return m_destinationRegion; }
-  inline bool DestinationRegionHasBeenSet() const { return m_destinationRegionHasBeenSet; }
-  template <typename DestinationRegionT = Aws::String>
-  void SetDestinationRegion(DestinationRegionT&& value) {
-    m_destinationRegionHasBeenSet = true;
-    m_destinationRegion = std::forward<DestinationRegionT>(value);
+  inline const Aws::String& GetSnapshotCopyConfigurationArn() const { return m_snapshotCopyConfigurationArn; }
+  inline bool SnapshotCopyConfigurationArnHasBeenSet() const { return m_snapshotCopyConfigurationArnHasBeenSet; }
+  template <typename SnapshotCopyConfigurationArnT = Aws::String>
+  void SetSnapshotCopyConfigurationArn(SnapshotCopyConfigurationArnT&& value) {
+    m_snapshotCopyConfigurationArnHasBeenSet = true;
+    m_snapshotCopyConfigurationArn = std::forward<SnapshotCopyConfigurationArnT>(value);
   }
-  template <typename DestinationRegionT = Aws::String>
-  SnapshotCopyConfiguration& WithDestinationRegion(DestinationRegionT&& value) {
-    SetDestinationRegion(std::forward<DestinationRegionT>(value));
+  template <typename SnapshotCopyConfigurationArnT = Aws::String>
+  SnapshotCopyConfiguration& WithSnapshotCopyConfigurationArn(SnapshotCopyConfigurationArnT&& value) {
+    SetSnapshotCopyConfigurationArn(std::forward<SnapshotCopyConfigurationArnT>(value));
     return *this;
   }
   ///@}
@@ -90,36 +89,18 @@ class SnapshotCopyConfiguration {
 
   ///@{
   /**
-   * <p>The ARN of the snapshot copy configuration object.</p>
+   * <p>The destination Amazon Web Services Region to copy snapshots to.</p>
    */
-  inline const Aws::String& GetSnapshotCopyConfigurationArn() const { return m_snapshotCopyConfigurationArn; }
-  inline bool SnapshotCopyConfigurationArnHasBeenSet() const { return m_snapshotCopyConfigurationArnHasBeenSet; }
-  template <typename SnapshotCopyConfigurationArnT = Aws::String>
-  void SetSnapshotCopyConfigurationArn(SnapshotCopyConfigurationArnT&& value) {
-    m_snapshotCopyConfigurationArnHasBeenSet = true;
-    m_snapshotCopyConfigurationArn = std::forward<SnapshotCopyConfigurationArnT>(value);
+  inline const Aws::String& GetDestinationRegion() const { return m_destinationRegion; }
+  inline bool DestinationRegionHasBeenSet() const { return m_destinationRegionHasBeenSet; }
+  template <typename DestinationRegionT = Aws::String>
+  void SetDestinationRegion(DestinationRegionT&& value) {
+    m_destinationRegionHasBeenSet = true;
+    m_destinationRegion = std::forward<DestinationRegionT>(value);
   }
-  template <typename SnapshotCopyConfigurationArnT = Aws::String>
-  SnapshotCopyConfiguration& WithSnapshotCopyConfigurationArn(SnapshotCopyConfigurationArnT&& value) {
-    SetSnapshotCopyConfigurationArn(std::forward<SnapshotCopyConfigurationArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The ID of the snapshot copy configuration object.</p>
-   */
-  inline const Aws::String& GetSnapshotCopyConfigurationId() const { return m_snapshotCopyConfigurationId; }
-  inline bool SnapshotCopyConfigurationIdHasBeenSet() const { return m_snapshotCopyConfigurationIdHasBeenSet; }
-  template <typename SnapshotCopyConfigurationIdT = Aws::String>
-  void SetSnapshotCopyConfigurationId(SnapshotCopyConfigurationIdT&& value) {
-    m_snapshotCopyConfigurationIdHasBeenSet = true;
-    m_snapshotCopyConfigurationId = std::forward<SnapshotCopyConfigurationIdT>(value);
-  }
-  template <typename SnapshotCopyConfigurationIdT = Aws::String>
-  SnapshotCopyConfiguration& WithSnapshotCopyConfigurationId(SnapshotCopyConfigurationIdT&& value) {
-    SetSnapshotCopyConfigurationId(std::forward<SnapshotCopyConfigurationIdT>(value));
+  template <typename DestinationRegionT = Aws::String>
+  SnapshotCopyConfiguration& WithDestinationRegion(DestinationRegionT&& value) {
+    SetDestinationRegion(std::forward<DestinationRegionT>(value));
     return *this;
   }
   ///@}
@@ -140,24 +121,43 @@ class SnapshotCopyConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the KMS key to use to encrypt your snapshots in the destination
+   * Amazon Web Services Region.</p>
+   */
+  inline const Aws::String& GetDestinationKmsKeyId() const { return m_destinationKmsKeyId; }
+  inline bool DestinationKmsKeyIdHasBeenSet() const { return m_destinationKmsKeyIdHasBeenSet; }
+  template <typename DestinationKmsKeyIdT = Aws::String>
+  void SetDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
+    m_destinationKmsKeyIdHasBeenSet = true;
+    m_destinationKmsKeyId = std::forward<DestinationKmsKeyIdT>(value);
+  }
+  template <typename DestinationKmsKeyIdT = Aws::String>
+  SnapshotCopyConfiguration& WithDestinationKmsKeyId(DestinationKmsKeyIdT&& value) {
+    SetDestinationKmsKeyId(std::forward<DestinationKmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
-  Aws::String m_destinationKmsKeyId;
-
-  Aws::String m_destinationRegion;
-
-  Aws::String m_namespaceName;
+  Aws::String m_snapshotCopyConfigurationId;
 
   Aws::String m_snapshotCopyConfigurationArn;
 
-  Aws::String m_snapshotCopyConfigurationId;
+  Aws::String m_namespaceName;
+
+  Aws::String m_destinationRegion;
 
   int m_snapshotRetentionPeriod{0};
-  bool m_destinationKmsKeyIdHasBeenSet = false;
-  bool m_destinationRegionHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
-  bool m_snapshotCopyConfigurationArnHasBeenSet = false;
+
+  Aws::String m_destinationKmsKeyId;
   bool m_snapshotCopyConfigurationIdHasBeenSet = false;
+  bool m_snapshotCopyConfigurationArnHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
+  bool m_destinationRegionHasBeenSet = false;
   bool m_snapshotRetentionPeriodHasBeenSet = false;
+  bool m_destinationKmsKeyIdHasBeenSet = false;
 };
 
 }  // namespace Model

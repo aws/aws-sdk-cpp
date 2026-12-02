@@ -6,7 +6,9 @@
 #pragma once
 #include <aws/bedrock-agentcore/BedrockAgentCore_EXPORTS.h>
 #include <aws/bedrock-agentcore/model/CoinbaseCdpTokenResponseOutput.h>
+#include <aws/bedrock-agentcore/model/PayPalTokenResponseOutput.h>
 #include <aws/bedrock-agentcore/model/StripePrivyTokenResponseOutput.h>
+#include <aws/bedrock-agentcore/model/StripeTokenResponseOutput.h>
 
 #include <utility>
 
@@ -67,12 +69,55 @@ class PaymentTokenResponseOutput {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Stripe restricted key that the credential provider stores.</p>
+   */
+  inline const StripeTokenResponseOutput& GetStripeTokenResponse() const { return m_stripeTokenResponse; }
+  inline bool StripeTokenResponseHasBeenSet() const { return m_stripeTokenResponseHasBeenSet; }
+  template <typename StripeTokenResponseT = StripeTokenResponseOutput>
+  void SetStripeTokenResponse(StripeTokenResponseT&& value) {
+    m_stripeTokenResponseHasBeenSet = true;
+    m_stripeTokenResponse = std::forward<StripeTokenResponseT>(value);
+  }
+  template <typename StripeTokenResponseT = StripeTokenResponseOutput>
+  PaymentTokenResponseOutput& WithStripeTokenResponse(StripeTokenResponseT&& value) {
+    SetStripeTokenResponse(std::forward<StripeTokenResponseT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The short-lived PayPal OAuth2 access token and the environment it is valid
+   * in.</p>
+   */
+  inline const PayPalTokenResponseOutput& GetPayPalTokenResponse() const { return m_payPalTokenResponse; }
+  inline bool PayPalTokenResponseHasBeenSet() const { return m_payPalTokenResponseHasBeenSet; }
+  template <typename PayPalTokenResponseT = PayPalTokenResponseOutput>
+  void SetPayPalTokenResponse(PayPalTokenResponseT&& value) {
+    m_payPalTokenResponseHasBeenSet = true;
+    m_payPalTokenResponse = std::forward<PayPalTokenResponseT>(value);
+  }
+  template <typename PayPalTokenResponseT = PayPalTokenResponseOutput>
+  PaymentTokenResponseOutput& WithPayPalTokenResponse(PayPalTokenResponseT&& value) {
+    SetPayPalTokenResponse(std::forward<PayPalTokenResponseT>(value));
+    return *this;
+  }
+  ///@}
  private:
   CoinbaseCdpTokenResponseOutput m_coinbaseCdpTokenResponse;
 
   StripePrivyTokenResponseOutput m_stripePrivyTokenResponse;
+
+  StripeTokenResponseOutput m_stripeTokenResponse;
+
+  PayPalTokenResponseOutput m_payPalTokenResponse;
   bool m_coinbaseCdpTokenResponseHasBeenSet = false;
   bool m_stripePrivyTokenResponseHasBeenSet = false;
+  bool m_stripeTokenResponseHasBeenSet = false;
+  bool m_payPalTokenResponseHasBeenSet = false;
 };
 
 }  // namespace Model

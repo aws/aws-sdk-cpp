@@ -77,6 +77,14 @@ Aws::String CreateVolumeRequest::SerializePayload() const {
     m_operator.OutputToStream(ss, "Operator");
   }
 
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    m_multiAvailabilityZoneConfiguration.OutputToStream(ss, "MultiAvailabilityZoneConfiguration");
+  }
+
+  if (m_trimOnAttachHasBeenSet) {
+    ss << "TrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_trimOnAttach)) << "&";
+  }
+
   if (m_dryRunHasBeenSet) {
     ss << "DryRun=" << std::boolalpha << m_dryRun << "&";
   }

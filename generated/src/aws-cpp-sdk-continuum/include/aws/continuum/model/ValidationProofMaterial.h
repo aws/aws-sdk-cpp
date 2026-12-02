@@ -34,7 +34,8 @@ class ValidationProofMaterial {
 
   ///@{
   /**
-   * <p>The file's non-blank text, exactly as retained.</p>
+   * <p>Pre-gate file text, including whitespace-only files, or the actual command
+   * for command-only.</p>
    */
   inline const Aws::String& GetContent() const { return m_content; }
   inline bool ContentHasBeenSet() const { return m_contentHasBeenSet; }
@@ -49,9 +50,32 @@ class ValidationProofMaterial {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Where the file lived, relative to the validation workspace root, e.g.
+   * &quot;.scanner/harness/ctxmod.py&quot;. Absent on command-only entries or when
+   * not recorded.</p>
+   */
+  inline const Aws::String& GetPath() const { return m_path; }
+  inline bool PathHasBeenSet() const { return m_pathHasBeenSet; }
+  template <typename PathT = Aws::String>
+  void SetPath(PathT&& value) {
+    m_pathHasBeenSet = true;
+    m_path = std::forward<PathT>(value);
+  }
+  template <typename PathT = Aws::String>
+  ValidationProofMaterial& WithPath(PathT&& value) {
+    SetPath(std::forward<PathT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_content;
+
+  Aws::String m_path;
   bool m_contentHasBeenSet = false;
+  bool m_pathHasBeenSet = false;
 };
 
 }  // namespace Model

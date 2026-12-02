@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/glue/Glue_EXPORTS.h>
+#include <aws/glue/model/AutoUpgradeMetadata.h>
 #include <aws/glue/model/CodeGenConfigurationNode.h>
 #include <aws/glue/model/ConnectionsList.h>
 #include <aws/glue/model/ExecutionClass.h>
@@ -487,7 +488,14 @@ class Job {
    * versions, see <a
    * href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Glue version</a>
    * in the developer guide.</p> <p>Jobs that are created without specifying a Glue
-   * version default to Glue 5.1.</p>
+   * version default to Glue 6.0.</p> <p>Set <code>GlueVersion</code> to
+   * <code>auto</code> to turn on automatic version upgrades for the job. For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/glue/latest/dg/auto-version-upgrades.html">Automatic
+   * version upgrades for Glue jobs</a> in the developer guide. For the job
+   * requirements, see <a
+   * href="https://docs.aws.amazon.com/glue/latest/dg/auto-version-upgrades.html#auto-version-upgrades-before-you-start">Before
+   * you start</a>.</p>
    */
   inline const Aws::String& GetGlueVersion() const { return m_glueVersion; }
   inline bool GlueVersionHasBeenSet() const { return m_glueVersionHasBeenSet; }
@@ -610,6 +618,26 @@ class Job {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <text>The auto-upgrade assessment information for a job configured with
+   * glueVersion=auto. This field is null when the job is not configured to
+   * auto.</text>
+   */
+  inline const AutoUpgradeMetadata& GetAutoUpgradeMetadata() const { return m_autoUpgradeMetadata; }
+  inline bool AutoUpgradeMetadataHasBeenSet() const { return m_autoUpgradeMetadataHasBeenSet; }
+  template <typename AutoUpgradeMetadataT = AutoUpgradeMetadata>
+  void SetAutoUpgradeMetadata(AutoUpgradeMetadataT&& value) {
+    m_autoUpgradeMetadataHasBeenSet = true;
+    m_autoUpgradeMetadata = std::forward<AutoUpgradeMetadataT>(value);
+  }
+  template <typename AutoUpgradeMetadataT = AutoUpgradeMetadata>
+  Job& WithAutoUpgradeMetadata(AutoUpgradeMetadataT&& value) {
+    SetAutoUpgradeMetadata(std::forward<AutoUpgradeMetadataT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -662,6 +690,8 @@ class Job {
   Aws::String m_maintenanceWindow;
 
   Aws::String m_profileName;
+
+  AutoUpgradeMetadata m_autoUpgradeMetadata;
   bool m_nameHasBeenSet = false;
   bool m_jobModeHasBeenSet = false;
   bool m_jobRunQueuingEnabledHasBeenSet = false;
@@ -688,6 +718,7 @@ class Job {
   bool m_sourceControlDetailsHasBeenSet = false;
   bool m_maintenanceWindowHasBeenSet = false;
   bool m_profileNameHasBeenSet = false;
+  bool m_autoUpgradeMetadataHasBeenSet = false;
 };
 
 }  // namespace Model

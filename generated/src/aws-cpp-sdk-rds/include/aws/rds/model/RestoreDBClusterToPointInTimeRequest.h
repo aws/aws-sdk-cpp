@@ -10,6 +10,7 @@
 #include <aws/rds/RDSRequest.h>
 #include <aws/rds/RDS_EXPORTS.h>
 #include <aws/rds/model/DBClusterAssociatedRole.h>
+#include <aws/rds/model/DataGroupRestoreConfiguration.h>
 #include <aws/rds/model/RdsCustomClusterConfiguration.h>
 #include <aws/rds/model/ScalingConfiguration.h>
 #include <aws/rds/model/ServerlessV2ScalingConfiguration.h>
@@ -1004,6 +1005,35 @@ class RestoreDBClusterToPointInTimeRequest : public RDSRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>A list of the data groups to restore, with optional encryption settings for
+   * each one.</p> <p>If you don't specify this parameter, Amazon RDS restores all of
+   * the data groups. If you specify it, Amazon RDS restores only the data groups in
+   * the list. Restored data groups get new identifiers.</p>
+   */
+  inline const Aws::Vector<DataGroupRestoreConfiguration>& GetDataGroupRestoreConfigurations() const {
+    return m_dataGroupRestoreConfigurations;
+  }
+  inline bool DataGroupRestoreConfigurationsHasBeenSet() const { return m_dataGroupRestoreConfigurationsHasBeenSet; }
+  template <typename DataGroupRestoreConfigurationsT = Aws::Vector<DataGroupRestoreConfiguration>>
+  void SetDataGroupRestoreConfigurations(DataGroupRestoreConfigurationsT&& value) {
+    m_dataGroupRestoreConfigurationsHasBeenSet = true;
+    m_dataGroupRestoreConfigurations = std::forward<DataGroupRestoreConfigurationsT>(value);
+  }
+  template <typename DataGroupRestoreConfigurationsT = Aws::Vector<DataGroupRestoreConfiguration>>
+  RestoreDBClusterToPointInTimeRequest& WithDataGroupRestoreConfigurations(DataGroupRestoreConfigurationsT&& value) {
+    SetDataGroupRestoreConfigurations(std::forward<DataGroupRestoreConfigurationsT>(value));
+    return *this;
+  }
+  template <typename DataGroupRestoreConfigurationsT = DataGroupRestoreConfiguration>
+  RestoreDBClusterToPointInTimeRequest& AddDataGroupRestoreConfigurations(DataGroupRestoreConfigurationsT&& value) {
+    m_dataGroupRestoreConfigurationsHasBeenSet = true;
+    m_dataGroupRestoreConfigurations.emplace_back(std::forward<DataGroupRestoreConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_dBClusterIdentifier;
 
@@ -1086,6 +1116,8 @@ class RestoreDBClusterToPointInTimeRequest : public RDSRequest {
   bool m_enableInternetAccessGateway{false};
 
   Aws::Vector<DBClusterAssociatedRole> m_associatedRoles;
+
+  Aws::Vector<DataGroupRestoreConfiguration> m_dataGroupRestoreConfigurations;
   bool m_dBClusterIdentifierHasBeenSet = false;
   bool m_restoreTypeHasBeenSet = false;
   bool m_sourceDBClusterIdentifierHasBeenSet = false;
@@ -1127,6 +1159,7 @@ class RestoreDBClusterToPointInTimeRequest : public RDSRequest {
   bool m_enableVPCNetworkingHasBeenSet = false;
   bool m_enableInternetAccessGatewayHasBeenSet = false;
   bool m_associatedRolesHasBeenSet = false;
+  bool m_dataGroupRestoreConfigurationsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -176,10 +176,12 @@ class FieldToMatch {
    * the web request body if the body exceeds the limit for the resource type. When a
    * web request body is larger than the limit, the underlying host service only
    * forwards the contents that are within the limit to WAF for inspection. </p> <ul>
-   * <li> <p>For Application Load Balancer and AppSync, the limit is fixed at 8 KB
-   * (8,192 bytes).</p> </li> <li> <p>For CloudFront, API Gateway, Amazon Cognito,
-   * App Runner, and Verified Access, the default limit is 16 KB (16,384 bytes), and
-   * you can increase the limit for each resource type in the web ACL
+   * <li> <p>For AppSync, the limit is fixed at 8 KB (8,192 bytes).</p> </li> <li>
+   * <p>For Application Load Balancer, the default limit is 8 KB (8,192 bytes), and
+   * you can change the limit in the web ACL <code>AssociationConfig</code>. </p>
+   * </li> <li> <p>For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
+   * Access, and Elastic Load Balancing for Envoy, the default limit is 16 KB (16,384
+   * bytes), and you can increase the limit for each resource type in the web ACL
    * <code>AssociationConfig</code>, for additional processing fees. </p> </li> <li>
    * <p>For Amplify, use the CloudFront limit.</p> </li> </ul> <p>For information
    * about how to handle oversized request bodies, see the <code>Body</code> object
@@ -227,10 +229,12 @@ class FieldToMatch {
    * web request body if the body exceeds the limit for the resource type. When a web
    * request body is larger than the limit, the underlying host service only forwards
    * the contents that are within the limit to WAF for inspection. </p> <ul> <li>
-   * <p>For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192
-   * bytes).</p> </li> <li> <p>For CloudFront, API Gateway, Amazon Cognito, App
-   * Runner, and Verified Access, the default limit is 16 KB (16,384 bytes), and you
-   * can increase the limit for each resource type in the web ACL
+   * <p>For AppSync, the limit is fixed at 8 KB (8,192 bytes).</p> </li> <li> <p>For
+   * Application Load Balancer, the default limit is 8 KB (8,192 bytes), and you can
+   * change the limit in the web ACL <code>AssociationConfig</code>. </p> </li> <li>
+   * <p>For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified Access, and
+   * Elastic Load Balancing for Envoy, the default limit is 16 KB (16,384 bytes), and
+   * you can increase the limit for each resource type in the web ACL
    * <code>AssociationConfig</code>, for additional processing fees. </p> </li> <li>
    * <p>For Amplify, use the CloudFront limit.</p> </li> </ul> <p>For information
    * about how to handle oversized request bodies, see the <code>JsonBody</code>
@@ -325,22 +329,26 @@ class FieldToMatch {
 
   ///@{
   /**
-   * <p>Available for use with Amazon CloudFront distributions and Application Load
-   * Balancers. Match against the request's JA3 fingerprint. The JA3 fingerprint is a
-   * 32-character hash derived from the TLS Client Hello of an incoming request. This
-   * fingerprint serves as a unique identifier for the client's TLS configuration.
-   * WAF calculates and logs this fingerprint for each request that has enough TLS
-   * Client Hello information for the calculation. Almost all web requests include
-   * this information.</p>  <p>You can use this choice only with a string match
-   * <code>ByteMatchStatement</code> with the <code>PositionalConstraint</code> set
-   * to <code>EXACTLY</code>. </p>  <p>You can obtain the JA3 fingerprint for
-   * client requests from the web ACL logs. If WAF is able to calculate the
-   * fingerprint, it includes it in the logs. For information about the logging
-   * fields, see <a
+   * <p>Available for use with Amazon CloudFront distributions, Application Load
+   * Balancers, and Elastic Load Balancing for Envoy proxies. Match against the
+   * request's JA3 fingerprint. The JA3 fingerprint is a 32-character hash derived
+   * from the TLS Client Hello of an incoming request. This fingerprint serves as a
+   * unique identifier for the client's TLS configuration. WAF calculates and logs
+   * this fingerprint for each request that has enough TLS Client Hello information
+   * for the calculation. Almost all web requests include this information.</p>
+   *  <p>You can use this choice with a <code>ByteMatchStatement</code>,
+   * <code>RegexMatchStatement</code>,
+   * <code>RegexPatternSetReferenceStatement</code>, or
+   * <code>SizeConstraintStatement</code>. You can't use it with
+   * <code>SqliMatchStatement</code> or <code>XssMatchStatement</code>. </p>
+   * <p>You can obtain the JA3 fingerprint for client requests from the web ACL logs.
+   * If WAF is able to calculate the fingerprint, it includes it in the logs. For
+   * information about the logging fields, see <a
    * href="https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html">Log
    * fields</a> in the <i>WAF Developer Guide</i>. </p> <p>Provide the JA3
    * fingerprint string from the logs in your string match statement specification,
-   * to match with any future requests that have the same TLS configuration.</p>
+   * to match with any future requests that have the same TLS configuration. To match
+   * a group of TLS configurations with a single pattern, use a regex statement.</p>
    */
   inline const JA3Fingerprint& GetJA3Fingerprint() const { return m_jA3Fingerprint; }
   inline bool JA3FingerprintHasBeenSet() const { return m_jA3FingerprintHasBeenSet; }
@@ -358,22 +366,26 @@ class FieldToMatch {
 
   ///@{
   /**
-   * <p>Available for use with Amazon CloudFront distributions and Application Load
-   * Balancers. Match against the request's JA4 fingerprint. The JA4 fingerprint is a
-   * 36-character hash derived from the TLS Client Hello of an incoming request. This
-   * fingerprint serves as a unique identifier for the client's TLS configuration.
-   * WAF calculates and logs this fingerprint for each request that has enough TLS
-   * Client Hello information for the calculation. Almost all web requests include
-   * this information.</p>  <p>You can use this choice only with a string match
-   * <code>ByteMatchStatement</code> with the <code>PositionalConstraint</code> set
-   * to <code>EXACTLY</code>. </p>  <p>You can obtain the JA4 fingerprint for
-   * client requests from the web ACL logs. If WAF is able to calculate the
-   * fingerprint, it includes it in the logs. For information about the logging
-   * fields, see <a
+   * <p>Available for use with Amazon CloudFront distributions, Application Load
+   * Balancers, and Elastic Load Balancing for Envoy proxies. Match against the
+   * request's JA4 fingerprint. The JA4 fingerprint is a 36-character hash derived
+   * from the TLS Client Hello of an incoming request. This fingerprint serves as a
+   * unique identifier for the client's TLS configuration. WAF calculates and logs
+   * this fingerprint for each request that has enough TLS Client Hello information
+   * for the calculation. Almost all web requests include this information.</p>
+   *  <p>You can use this choice with a <code>ByteMatchStatement</code>,
+   * <code>RegexMatchStatement</code>,
+   * <code>RegexPatternSetReferenceStatement</code>, or
+   * <code>SizeConstraintStatement</code>. You can't use it with
+   * <code>SqliMatchStatement</code> or <code>XssMatchStatement</code>. </p>
+   * <p>You can obtain the JA4 fingerprint for client requests from the web ACL logs.
+   * If WAF is able to calculate the fingerprint, it includes it in the logs. For
+   * information about the logging fields, see <a
    * href="https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html">Log
    * fields</a> in the <i>WAF Developer Guide</i>. </p> <p>Provide the JA4
    * fingerprint string from the logs in your string match statement specification,
-   * to match with any future requests that have the same TLS configuration.</p>
+   * to match with any future requests that have the same TLS configuration. To match
+   * a group of TLS configurations with a single pattern, use a regex statement.</p>
    */
   inline const JA4Fingerprint& GetJA4Fingerprint() const { return m_jA4Fingerprint; }
   inline bool JA4FingerprintHasBeenSet() const { return m_jA4FingerprintHasBeenSet; }

@@ -41,6 +41,14 @@ NetworkRoute& NetworkRoute::operator=(JsonView jsonValue) {
     m_type = RouteTypeMapper::GetRouteTypeForName(jsonValue.GetString("Type"));
     m_typeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("IsOverlappingRoute")) {
+    m_isOverlappingRoute = jsonValue.GetBool("IsOverlappingRoute");
+    m_isOverlappingRouteHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("DryRunChangeState")) {
+    m_dryRunChangeState = DryRunChangeStateMapper::GetDryRunChangeStateForName(jsonValue.GetString("DryRunChangeState"));
+    m_dryRunChangeStateHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -69,6 +77,14 @@ JsonValue NetworkRoute::Jsonize() const {
 
   if (m_typeHasBeenSet) {
     payload.WithString("Type", RouteTypeMapper::GetNameForRouteType(m_type));
+  }
+
+  if (m_isOverlappingRouteHasBeenSet) {
+    payload.WithBool("IsOverlappingRoute", m_isOverlappingRoute);
+  }
+
+  if (m_dryRunChangeStateHasBeenSet) {
+    payload.WithString("DryRunChangeState", DryRunChangeStateMapper::GetNameForDryRunChangeState(m_dryRunChangeState));
   }
 
   return payload;

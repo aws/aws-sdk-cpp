@@ -33,18 +33,20 @@ class ListSnapshotsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The timestamp showing when the snapshot creation finished.</p>
+   * <p>If <code>nextToken</code> is returned, there are more results available. The
+   * value of <code>nextToken</code> is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page.</p>
    */
-  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
-  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  void SetEndTime(EndTimeT&& value) {
-    m_endTimeHasBeenSet = true;
-    m_endTime = std::forward<EndTimeT>(value);
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
   }
-  template <typename EndTimeT = Aws::Utils::DateTime>
-  ListSnapshotsRequest& WithEndTime(EndTimeT&& value) {
-    SetEndTime(std::forward<EndTimeT>(value));
+  template <typename NextTokenT = Aws::String>
+  ListSnapshotsRequest& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
     return *this;
   }
   ///@}
@@ -62,25 +64,6 @@ class ListSnapshotsRequest : public RedshiftServerlessRequest {
   }
   inline ListSnapshotsRequest& WithMaxResults(int value) {
     SetMaxResults(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The Amazon Resource Name (ARN) of the namespace from which to list all
-   * snapshots.</p>
-   */
-  inline const Aws::String& GetNamespaceArn() const { return m_namespaceArn; }
-  inline bool NamespaceArnHasBeenSet() const { return m_namespaceArnHasBeenSet; }
-  template <typename NamespaceArnT = Aws::String>
-  void SetNamespaceArn(NamespaceArnT&& value) {
-    m_namespaceArnHasBeenSet = true;
-    m_namespaceArn = std::forward<NamespaceArnT>(value);
-  }
-  template <typename NamespaceArnT = Aws::String>
-  ListSnapshotsRequest& WithNamespaceArn(NamespaceArnT&& value) {
-    SetNamespaceArn(std::forward<NamespaceArnT>(value));
     return *this;
   }
   ///@}
@@ -105,20 +88,19 @@ class ListSnapshotsRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The
-   * value of <code>nextToken</code> is a unique pagination token for each page. Make
-   * the call again using the returned token to retrieve the next page.</p>
+   * <p>The Amazon Resource Name (ARN) of the namespace from which to list all
+   * snapshots.</p>
    */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
+  inline const Aws::String& GetNamespaceArn() const { return m_namespaceArn; }
+  inline bool NamespaceArnHasBeenSet() const { return m_namespaceArnHasBeenSet; }
+  template <typename NamespaceArnT = Aws::String>
+  void SetNamespaceArn(NamespaceArnT&& value) {
+    m_namespaceArnHasBeenSet = true;
+    m_namespaceArn = std::forward<NamespaceArnT>(value);
   }
-  template <typename NextTokenT = Aws::String>
-  ListSnapshotsRequest& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
+  template <typename NamespaceArnT = Aws::String>
+  ListSnapshotsRequest& WithNamespaceArn(NamespaceArnT&& value) {
+    SetNamespaceArn(std::forward<NamespaceArnT>(value));
     return *this;
   }
   ///@}
@@ -158,27 +140,45 @@ class ListSnapshotsRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The timestamp showing when the snapshot creation finished.</p>
+   */
+  inline const Aws::Utils::DateTime& GetEndTime() const { return m_endTime; }
+  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  void SetEndTime(EndTimeT&& value) {
+    m_endTimeHasBeenSet = true;
+    m_endTime = std::forward<EndTimeT>(value);
+  }
+  template <typename EndTimeT = Aws::Utils::DateTime>
+  ListSnapshotsRequest& WithEndTime(EndTimeT&& value) {
+    SetEndTime(std::forward<EndTimeT>(value));
+    return *this;
+  }
+  ///@}
  private:
-  Aws::Utils::DateTime m_endTime{};
+  Aws::String m_nextToken;
 
   int m_maxResults{0};
 
-  Aws::String m_namespaceArn;
-
   Aws::String m_namespaceName;
 
-  Aws::String m_nextToken;
+  Aws::String m_namespaceArn;
 
   Aws::String m_ownerAccount;
 
   Aws::Utils::DateTime m_startTime{};
-  bool m_endTimeHasBeenSet = false;
-  bool m_maxResultsHasBeenSet = false;
-  bool m_namespaceArnHasBeenSet = false;
-  bool m_namespaceNameHasBeenSet = false;
+
+  Aws::Utils::DateTime m_endTime{};
   bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
+  bool m_namespaceNameHasBeenSet = false;
+  bool m_namespaceArnHasBeenSet = false;
   bool m_ownerAccountHasBeenSet = false;
   bool m_startTimeHasBeenSet = false;
+  bool m_endTimeHasBeenSet = false;
 };
 
 }  // namespace Model

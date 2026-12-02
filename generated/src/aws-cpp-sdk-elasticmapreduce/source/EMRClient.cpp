@@ -48,6 +48,7 @@
 #include <aws/elasticmapreduce/model/GetSessionEndpointRequest.h>
 #include <aws/elasticmapreduce/model/GetSessionRequest.h>
 #include <aws/elasticmapreduce/model/GetStudioSessionMappingRequest.h>
+#include <aws/elasticmapreduce/model/GetSystemTablesConfigurationRequest.h>
 #include <aws/elasticmapreduce/model/ListBootstrapActionsRequest.h>
 #include <aws/elasticmapreduce/model/ListClustersRequest.h>
 #include <aws/elasticmapreduce/model/ListInstanceFleetsRequest.h>
@@ -68,6 +69,7 @@
 #include <aws/elasticmapreduce/model/PutAutoTerminationPolicyRequest.h>
 #include <aws/elasticmapreduce/model/PutBlockPublicAccessConfigurationRequest.h>
 #include <aws/elasticmapreduce/model/PutManagedScalingPolicyRequest.h>
+#include <aws/elasticmapreduce/model/PutSystemTablesConfigurationRequest.h>
 #include <aws/elasticmapreduce/model/RemoveAutoScalingPolicyRequest.h>
 #include <aws/elasticmapreduce/model/RemoveAutoTerminationPolicyRequest.h>
 #include <aws/elasticmapreduce/model/RemoveManagedScalingPolicyRequest.h>
@@ -357,6 +359,12 @@ GetStudioSessionMappingOutcome EMRClient::GetStudioSessionMapping(const GetStudi
                             : GetStudioSessionMappingOutcome(std::move(result.GetError()));
 }
 
+GetSystemTablesConfigurationOutcome EMRClient::GetSystemTablesConfiguration(const GetSystemTablesConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetSystemTablesConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetSystemTablesConfigurationOutcome(std::move(result.GetError()));
+}
+
 ListBootstrapActionsOutcome EMRClient::ListBootstrapActions(const ListBootstrapActionsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListBootstrapActionsOutcome(result.GetResultWithOwnership())
@@ -470,6 +478,12 @@ PutManagedScalingPolicyOutcome EMRClient::PutManagedScalingPolicy(const PutManag
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PutManagedScalingPolicyOutcome(result.GetResultWithOwnership())
                             : PutManagedScalingPolicyOutcome(std::move(result.GetError()));
+}
+
+PutSystemTablesConfigurationOutcome EMRClient::PutSystemTablesConfiguration(const PutSystemTablesConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutSystemTablesConfigurationOutcome(result.GetResultWithOwnership())
+                            : PutSystemTablesConfigurationOutcome(std::move(result.GetError()));
 }
 
 RemoveAutoScalingPolicyOutcome EMRClient::RemoveAutoScalingPolicy(const RemoveAutoScalingPolicyRequest& request) const {

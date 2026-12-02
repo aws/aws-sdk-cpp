@@ -9,7 +9,9 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/AttachmentStatus.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
 #include <aws/ec2/model/OperatorResponse.h>
+#include <aws/ec2/model/TrimState.h>
 
 #include <utility>
 
@@ -178,6 +180,53 @@ class EbsInstanceBlockDevice {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for
+   * Multi-Availability Zone volumes.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  EbsInstanceBlockDevice& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A read-only value that indicates whether the volume is reporting TRIM support
+   * to the operating system for this attachment. Amazon EBS sets this value from the
+   * volume's <code>TrimOnAttach</code> setting when the volume attaches, and the
+   * value doesn't change for the life of the attachment. You can't set
+   * <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>,
+   * then detach and reattach the volume. For volumes with Multi-Attach enabled, each
+   * attachment has its own <code>TrimState</code>. This value isn't returned for
+   * unattached volumes.</p> <p>Valid values:</p> <ul> <li> <p> <code>enabled</code>:
+   * The volume reports TRIM support to the operating system.</p> </li> <li> <p>
+   * <code>disabled</code>: The volume does not report TRIM support to the operating
+   * system.</p> </li> </ul>
+   */
+  inline TrimState GetTrimState() const { return m_trimState; }
+  inline bool TrimStateHasBeenSet() const { return m_trimStateHasBeenSet; }
+  inline void SetTrimState(TrimState value) {
+    m_trimStateHasBeenSet = true;
+    m_trimState = value;
+  }
+  inline EbsInstanceBlockDevice& WithTrimState(TrimState value) {
+    SetTrimState(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Utils::DateTime m_attachTime{};
 
@@ -194,6 +243,10 @@ class EbsInstanceBlockDevice {
   OperatorResponse m_operator;
 
   int m_ebsCardIndex{0};
+
+  MultiAvailabilityZoneVolumeConfiguration m_multiAvailabilityZoneConfiguration;
+
+  TrimState m_trimState{TrimState::NOT_SET};
   bool m_attachTimeHasBeenSet = false;
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_statusHasBeenSet = false;
@@ -202,6 +255,8 @@ class EbsInstanceBlockDevice {
   bool m_volumeOwnerIdHasBeenSet = false;
   bool m_operatorHasBeenSet = false;
   bool m_ebsCardIndexHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
+  bool m_trimStateHasBeenSet = false;
 };
 
 }  // namespace Model

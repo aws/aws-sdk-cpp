@@ -23,6 +23,9 @@ Aws::String CreateSpaceRequest::SerializePayload() const {
   if (m_domainIdHasBeenSet) {
     mapSize++;
   }
+  if (m_identityCenterConfigurationHasBeenSet) {
+    mapSize++;
+  }
   if (m_dataAccessRoleArnHasBeenSet) {
     mapSize++;
   }
@@ -49,6 +52,11 @@ Aws::String CreateSpaceRequest::SerializePayload() const {
   if (m_domainIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("domainId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_domainId.c_str()));
+  }
+
+  if (m_identityCenterConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("identityCenterConfiguration"));
+    m_identityCenterConfiguration.CborEncode(encoder);
   }
 
   if (m_dataAccessRoleArnHasBeenSet) {

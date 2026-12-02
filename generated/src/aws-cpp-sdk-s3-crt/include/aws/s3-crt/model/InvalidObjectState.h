@@ -20,9 +20,10 @@ namespace S3Crt {
 namespace Model {
 
 /**
- * <p>Object is archived and inaccessible until restored.</p> <p>If the object you
- * are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the
- * S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access
+ * <p>Object is archived and inaccessible until restored. Use
+ * <code>GetObject</code> to retrieve once restored.</p> <p>If the object you are
+ * retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3
+ * Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access
  * tier, or the S3 Intelligent-Tiering Deep Archive Access tier, before you can
  * retrieve the object you must first restore a copy using <a
  * href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html">RestoreObject</a>.

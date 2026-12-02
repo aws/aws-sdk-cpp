@@ -1,0 +1,59 @@
+﻿/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#pragma once
+#include <aws/assurance/AssuranceRequest.h>
+#include <aws/assurance/Assurance_EXPORTS.h>
+#include <aws/core/utils/memory/stl/AWSString.h>
+
+#include <utility>
+
+namespace Aws {
+namespace Assurance {
+namespace Model {
+
+/**
+ */
+class DeregisterOrganizationDelegatedAdminRequest : public AssuranceRequest {
+ public:
+  AWS_ASSURANCE_API DeregisterOrganizationDelegatedAdminRequest() = default;
+
+  // Service request name is the Operation name which will send this request out,
+  // each operation should has unique request name, so that we can get operation's name from this request.
+  // Note: this is not true for response, multiple operations may have the same response name,
+  // so we can not get operation's name from response.
+  inline virtual const char* GetServiceRequestName() const override { return "DeregisterOrganizationDelegatedAdmin"; }
+
+  AWS_ASSURANCE_API Aws::String SerializePayload() const override;
+
+  AWS_ASSURANCE_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
+
+  ///@{
+  /**
+   * <p>The 12-digit AWS account ID of the delegated administrator to deregister.
+   * Must currently be registered as a delegated administrator for AWS Assurance in
+   * the caller's organization.</p>
+   */
+  inline const Aws::String& GetAccountId() const { return m_accountId; }
+  inline bool AccountIdHasBeenSet() const { return m_accountIdHasBeenSet; }
+  template <typename AccountIdT = Aws::String>
+  void SetAccountId(AccountIdT&& value) {
+    m_accountIdHasBeenSet = true;
+    m_accountId = std::forward<AccountIdT>(value);
+  }
+  template <typename AccountIdT = Aws::String>
+  DeregisterOrganizationDelegatedAdminRequest& WithAccountId(AccountIdT&& value) {
+    SetAccountId(std::forward<AccountIdT>(value));
+    return *this;
+  }
+  ///@}
+ private:
+  Aws::String m_accountId;
+  bool m_accountIdHasBeenSet = false;
+};
+
+}  // namespace Model
+}  // namespace Assurance
+}  // namespace Aws

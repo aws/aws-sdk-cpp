@@ -102,6 +102,7 @@
 #include <aws/securityagent/model/ClientCertificate.h>
 #include <aws/securityagent/model/CloudWatchLog.h>
 #include <aws/securityagent/model/CodeLocation.h>
+#include <aws/securityagent/model/CodeRemediationJobStatus.h>
 #include <aws/securityagent/model/CodeRemediationStrategy.h>
 #include <aws/securityagent/model/CodeRemediationTask.h>
 #include <aws/securityagent/model/CodeRemediationTaskDetails.h>
@@ -193,6 +194,7 @@
 #include <aws/securityagent/model/GitLabRepositoryResource.h>
 #include <aws/securityagent/model/GitLabResourceCapabilities.h>
 #include <aws/securityagent/model/GitLabTokenType.h>
+#include <aws/securityagent/model/GroupMetadata.h>
 #include <aws/securityagent/model/HttpVerification.h>
 #include <aws/securityagent/model/IdCConfiguration.h>
 #include <aws/securityagent/model/ImportSecurityRequirementsRequest.h>
@@ -317,6 +319,8 @@
 #include <aws/securityagent/model/ReportFilters.h>
 #include <aws/securityagent/model/ResourceConfigDnsResolution.h>
 #include <aws/securityagent/model/ResourceType.h>
+#include <aws/securityagent/model/ResumePentestJobRequest.h>
+#include <aws/securityagent/model/ResumePentestJobResult.h>
 #include <aws/securityagent/model/RiskLevel.h>
 #include <aws/securityagent/model/RiskType.h>
 #include <aws/securityagent/model/ScopeChange.h>

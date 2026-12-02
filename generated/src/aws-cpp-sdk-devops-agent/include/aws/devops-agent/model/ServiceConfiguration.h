@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/devops-agent/DevOpsAgent_EXPORTS.h>
 #include <aws/devops-agent/model/AWSConfiguration.h>
+#include <aws/devops-agent/model/AgentSpaceConfiguration.h>
 #include <aws/devops-agent/model/AzureConfiguration.h>
 #include <aws/devops-agent/model/AzureDevOpsConfiguration.h>
 #include <aws/devops-agent/model/DynatraceConfiguration.h>
@@ -26,6 +27,7 @@
 #include <aws/devops-agent/model/ServiceNowConfiguration.h>
 #include <aws/devops-agent/model/SlackConfiguration.h>
 #include <aws/devops-agent/model/SourceAwsConfiguration.h>
+#include <aws/devops-agent/model/SourceAwsOrgConfiguration.h>
 
 #include <utility>
 
@@ -66,6 +68,26 @@ class ServiceConfiguration {
   template <typename SourceAwsT = SourceAwsConfiguration>
   ServiceConfiguration& WithSourceAws(SourceAwsT&& value) {
     SetSourceAws(std::forward<SourceAwsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Web Services Organization source configuration used to monitor
+   * resources across an entire Amazon Web Services Organization or specified
+   * organizational units.</p>
+   */
+  inline const SourceAwsOrgConfiguration& GetSourceAwsOrg() const { return m_sourceAwsOrg; }
+  inline bool SourceAwsOrgHasBeenSet() const { return m_sourceAwsOrgHasBeenSet; }
+  template <typename SourceAwsOrgT = SourceAwsOrgConfiguration>
+  void SetSourceAwsOrg(SourceAwsOrgT&& value) {
+    m_sourceAwsOrgHasBeenSet = true;
+    m_sourceAwsOrg = std::forward<SourceAwsOrgT>(value);
+  }
+  template <typename SourceAwsOrgT = SourceAwsOrgConfiguration>
+  ServiceConfiguration& WithSourceAwsOrg(SourceAwsOrgT&& value) {
+    SetSourceAwsOrg(std::forward<SourceAwsOrgT>(value));
     return *this;
   }
   ///@}
@@ -415,6 +437,26 @@ class ServiceConfiguration {
 
   ///@{
   /**
+   * <p>The configuration for a service of type AgentSpace. Specify this
+   * configuration when associating or registering another AgentSpace as a
+   * service.</p>
+   */
+  inline const AgentSpaceConfiguration& GetAgentspace() const { return m_agentspace; }
+  inline bool AgentspaceHasBeenSet() const { return m_agentspaceHasBeenSet; }
+  template <typename AgentspaceT = AgentSpaceConfiguration>
+  void SetAgentspace(AgentspaceT&& value) {
+    m_agentspaceHasBeenSet = true;
+    m_agentspace = std::forward<AgentspaceT>(value);
+  }
+  template <typename AgentspaceT = AgentSpaceConfiguration>
+  ServiceConfiguration& WithAgentspace(AgentspaceT&& value) {
+    SetAgentspace(std::forward<AgentspaceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Release management network environment configuration</p>
    */
   inline const ReleaseManagementConfiguration& GetReleaseManagement() const { return m_releaseManagement; }
@@ -432,6 +474,8 @@ class ServiceConfiguration {
   ///@}
  private:
   SourceAwsConfiguration m_sourceAws;
+
+  SourceAwsOrgConfiguration m_sourceAwsOrg;
 
   AWSConfiguration m_aws;
 
@@ -471,8 +515,11 @@ class ServiceConfiguration {
 
   MSTeamsConfiguration m_msteams;
 
+  AgentSpaceConfiguration m_agentspace;
+
   ReleaseManagementConfiguration m_releaseManagement;
   bool m_sourceAwsHasBeenSet = false;
+  bool m_sourceAwsOrgHasBeenSet = false;
   bool m_awsHasBeenSet = false;
   bool m_githubHasBeenSet = false;
   bool m_slackHasBeenSet = false;
@@ -492,6 +539,7 @@ class ServiceConfiguration {
   bool m_remoteagentHasBeenSet = false;
   bool m_remoteagentsigv4HasBeenSet = false;
   bool m_msteamsHasBeenSet = false;
+  bool m_agentspaceHasBeenSet = false;
   bool m_releaseManagementHasBeenSet = false;
 };
 

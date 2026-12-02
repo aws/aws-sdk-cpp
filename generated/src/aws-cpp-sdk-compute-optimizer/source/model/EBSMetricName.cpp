@@ -21,6 +21,7 @@ static const int VolumeReadBytesPerSecond_HASH = HashingUtils::HashString("Volum
 static const int VolumeWriteBytesPerSecond_HASH = HashingUtils::HashString("VolumeWriteBytesPerSecond");
 static const int VolumeIOPSExceeded_HASH = HashingUtils::HashString("VolumeIOPSExceeded");
 static const int VolumeThroughputExceeded_HASH = HashingUtils::HashString("VolumeThroughputExceeded");
+static const int VolumeConsumedBytes_HASH = HashingUtils::HashString("VolumeConsumedBytes");
 
 EBSMetricName GetEBSMetricNameForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -36,6 +37,8 @@ EBSMetricName GetEBSMetricNameForName(const Aws::String& name) {
     return EBSMetricName::VolumeIOPSExceeded;
   } else if (hashCode == VolumeThroughputExceeded_HASH) {
     return EBSMetricName::VolumeThroughputExceeded;
+  } else if (hashCode == VolumeConsumedBytes_HASH) {
+    return EBSMetricName::VolumeConsumedBytes;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -62,6 +65,8 @@ Aws::String GetNameForEBSMetricName(EBSMetricName enumValue) {
       return "VolumeIOPSExceeded";
     case EBSMetricName::VolumeThroughputExceeded:
       return "VolumeThroughputExceeded";
+    case EBSMetricName::VolumeConsumedBytes:
+      return "VolumeConsumedBytes";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

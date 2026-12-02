@@ -64,6 +64,36 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   virtual ~ECRPublicClient();
 
   /**
+   * <p>Associates a repository with another repository of a different type in the
+   * same public registry, so that the Amazon ECR Public Gallery shows them side by
+   * side. One repository must be <code>FREE</code> and the other must be
+   * <code>PREMIUM</code>. Both repositories must already exist, and each repository
+   * can have at most one associated repository.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/AssociateRepositories">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateRepositoriesOutcome AssociateRepositories(const Model::AssociateRepositoriesRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateRepositories that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AssociateRepositoriesRequestT = Model::AssociateRepositoriesRequest>
+  Model::AssociateRepositoriesOutcomeCallable AssociateRepositoriesCallable(const AssociateRepositoriesRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::AssociateRepositories, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateRepositories that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AssociateRepositoriesRequestT = Model::AssociateRepositoriesRequest>
+  void AssociateRepositoriesAsync(const AssociateRepositoriesRequestT& request, const AssociateRepositoriesResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::AssociateRepositories, request, handler, context);
+  }
+
+  /**
    * <p>Checks the availability of one or more image layers that are within a
    * repository in a public registry. When an image is pushed to a repository, each
    * image layer is checked to verify if it has been uploaded before. If it has been
@@ -165,9 +195,41 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates a premium repository in a public registry for paid content that's
+   * sold through Amazon Web Services Marketplace. Your registry must be verified and
+   * have an approved custom registry alias; otherwise, the request fails with
+   * <code>ValidationException</code>. The repository starts in the
+   * <code>DRAFT</code> state, and you make it available with
+   * <code>SetRepositoryState</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/CreatePremiumRepository">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreatePremiumRepositoryOutcome CreatePremiumRepository(const Model::CreatePremiumRepositoryRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreatePremiumRepository that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreatePremiumRepositoryRequestT = Model::CreatePremiumRepositoryRequest>
+  Model::CreatePremiumRepositoryOutcomeCallable CreatePremiumRepositoryCallable(const CreatePremiumRepositoryRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::CreatePremiumRepository, request);
+  }
+
+  /**
+   * An Async wrapper for CreatePremiumRepository that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreatePremiumRepositoryRequestT = Model::CreatePremiumRepositoryRequest>
+  void CreatePremiumRepositoryAsync(const CreatePremiumRepositoryRequestT& request,
+                                    const CreatePremiumRepositoryResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::CreatePremiumRepository, request, handler, context);
+  }
+
+  /**
    * <p>Creates a repository in a public registry. For more information, see <a
-   * href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html">Amazon
-   * ECR repositories</a> in the <i>Amazon Elastic Container Registry User
+   * href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html">Public
+   * repositories</a> in the <i>Amazon Elastic Container Registry Public User
    * Guide</i>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/CreateRepository">AWS
    * API Reference</a></p>
@@ -191,6 +253,67 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   void CreateRepositoryAsync(const CreateRepositoryRequestT& request, const CreateRepositoryResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ECRPublicClient::CreateRepository, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a premium repository in a public registry. The repository must be
+   * empty before you can delete it. While the repository is in the
+   * <code>DRAFT</code> state, you can remove images with
+   * <code>BatchDeleteImage</code>; after it leaves the <code>DRAFT</code> state,
+   * deprecate images with <code>SetImageStatus</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeletePremiumRepository">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeletePremiumRepositoryOutcome DeletePremiumRepository(const Model::DeletePremiumRepositoryRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeletePremiumRepository that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeletePremiumRepositoryRequestT = Model::DeletePremiumRepositoryRequest>
+  Model::DeletePremiumRepositoryOutcomeCallable DeletePremiumRepositoryCallable(const DeletePremiumRepositoryRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::DeletePremiumRepository, request);
+  }
+
+  /**
+   * An Async wrapper for DeletePremiumRepository that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeletePremiumRepositoryRequestT = Model::DeletePremiumRepositoryRequest>
+  void DeletePremiumRepositoryAsync(const DeletePremiumRepositoryRequestT& request,
+                                    const DeletePremiumRepositoryResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::DeletePremiumRepository, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes the repository policy that's associated with the specified premium
+   * repository.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeletePremiumRepositoryPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeletePremiumRepositoryPolicyOutcome DeletePremiumRepositoryPolicy(
+      const Model::DeletePremiumRepositoryPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeletePremiumRepositoryPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeletePremiumRepositoryPolicyRequestT = Model::DeletePremiumRepositoryPolicyRequest>
+  Model::DeletePremiumRepositoryPolicyOutcomeCallable DeletePremiumRepositoryPolicyCallable(
+      const DeletePremiumRepositoryPolicyRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::DeletePremiumRepositoryPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeletePremiumRepositoryPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeletePremiumRepositoryPolicyRequestT = Model::DeletePremiumRepositoryPolicyRequest>
+  void DeletePremiumRepositoryPolicyAsync(const DeletePremiumRepositoryPolicyRequestT& request,
+                                          const DeletePremiumRepositoryPolicyResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::DeletePremiumRepositoryPolicy, request, handler, context);
   }
 
   /**
@@ -251,6 +374,132 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns the image tag details for a premium repository that you're entitled
+   * to through an Amazon Web Services Marketplace purchase.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledImageTags">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeEntitledImageTagsOutcome DescribeEntitledImageTags(const Model::DescribeEntitledImageTagsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeEntitledImageTags that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeEntitledImageTagsRequestT = Model::DescribeEntitledImageTagsRequest>
+  Model::DescribeEntitledImageTagsOutcomeCallable DescribeEntitledImageTagsCallable(
+      const DescribeEntitledImageTagsRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::DescribeEntitledImageTags, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeEntitledImageTags that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeEntitledImageTagsRequestT = Model::DescribeEntitledImageTagsRequest>
+  void DescribeEntitledImageTagsAsync(const DescribeEntitledImageTagsRequestT& request,
+                                      const DescribeEntitledImageTagsResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::DescribeEntitledImageTags, request, handler, context);
+  }
+
+  /**
+   * <p>Returns metadata about the images in a premium repository that you're
+   * entitled to through an Amazon Web Services Marketplace purchase.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledImages">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeEntitledImagesOutcome DescribeEntitledImages(const Model::DescribeEntitledImagesRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeEntitledImages that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeEntitledImagesRequestT = Model::DescribeEntitledImagesRequest>
+  Model::DescribeEntitledImagesOutcomeCallable DescribeEntitledImagesCallable(const DescribeEntitledImagesRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::DescribeEntitledImages, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeEntitledImages that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeEntitledImagesRequestT = Model::DescribeEntitledImagesRequest>
+  void DescribeEntitledImagesAsync(const DescribeEntitledImagesRequestT& request,
+                                   const DescribeEntitledImagesResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::DescribeEntitledImages, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the premium repositories that you're entitled to through your active
+   * Amazon Web Services Marketplace purchases. Amazon ECR looks up your purchases by
+   * calling the Amazon Web Services Marketplace <code>SearchAgreements</code>
+   * operation on your behalf, so you need permission for the
+   * <code>aws-marketplace:SearchAgreements</code> action in addition to
+   * <code>ecr-public:DescribeEntitledRepositories</code>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledRepositories">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeEntitledRepositoriesOutcome DescribeEntitledRepositories(
+      const Model::DescribeEntitledRepositoriesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeEntitledRepositories that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeEntitledRepositoriesRequestT = Model::DescribeEntitledRepositoriesRequest>
+  Model::DescribeEntitledRepositoriesOutcomeCallable DescribeEntitledRepositoriesCallable(
+      const DescribeEntitledRepositoriesRequestT& request = {}) const {
+    return SubmitCallable(&ECRPublicClient::DescribeEntitledRepositories, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeEntitledRepositories that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeEntitledRepositoriesRequestT = Model::DescribeEntitledRepositoriesRequest>
+  void DescribeEntitledRepositoriesAsync(const DescribeEntitledRepositoriesResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                         const DescribeEntitledRepositoriesRequestT& request = {}) const {
+    return SubmitAsync(&ECRPublicClient::DescribeEntitledRepositories, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the scan status and vulnerability findings for an image in a premium
+   * repository. Images in premium repositories are scanned automatically when
+   * they're pushed, and are rescanned as new vulnerabilities are published. Image
+   * scanning isn't currently supported for free repositories.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImageScanFindings">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeImageScanFindingsOutcome DescribeImageScanFindings(const Model::DescribeImageScanFindingsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeImageScanFindings that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeImageScanFindingsRequestT = Model::DescribeImageScanFindingsRequest>
+  Model::DescribeImageScanFindingsOutcomeCallable DescribeImageScanFindingsCallable(
+      const DescribeImageScanFindingsRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::DescribeImageScanFindings, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeImageScanFindings that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeImageScanFindingsRequestT = Model::DescribeImageScanFindingsRequest>
+  void DescribeImageScanFindingsAsync(const DescribeImageScanFindingsRequestT& request,
+                                      const DescribeImageScanFindingsResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::DescribeImageScanFindings, request, handler, context);
+  }
+
+  /**
    * <p>Returns the image tag details for a repository in a public
    * registry.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImageTags">AWS
@@ -283,7 +532,7 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
    * compresses image layers before pushing them to a V2 Docker registry. The output
    * of the <code>docker images</code> command shows the uncompressed image size.
    * Therefore, it might return a larger image size than the image sizes that are
-   * returned by <a>DescribeImages</a>.</p> <p><h3>See Also:</h3>   <a
+   * returned by <code>DescribeImages</code>.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImages">AWS
    * API Reference</a></p>
    */
@@ -305,6 +554,38 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   void DescribeImagesAsync(const DescribeImagesRequestT& request, const DescribeImagesResponseReceivedHandler& handler,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ECRPublicClient::DescribeImages, request, handler, context);
+  }
+
+  /**
+   * <p>Describes the premium repositories in a public registry, including their
+   * Amazon Web Services Marketplace products, associated repositories, and state.
+   * Repositories in the <code>DRAFT</code>, <code>AVAILABLE</code>, and
+   * <code>HIDDEN</code> states are returned.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribePremiumRepositories">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribePremiumRepositoriesOutcome DescribePremiumRepositories(
+      const Model::DescribePremiumRepositoriesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribePremiumRepositories that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribePremiumRepositoriesRequestT = Model::DescribePremiumRepositoriesRequest>
+  Model::DescribePremiumRepositoriesOutcomeCallable DescribePremiumRepositoriesCallable(
+      const DescribePremiumRepositoriesRequestT& request = {}) const {
+    return SubmitCallable(&ECRPublicClient::DescribePremiumRepositories, request);
+  }
+
+  /**
+   * An Async wrapper for DescribePremiumRepositories that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribePremiumRepositoriesRequestT = Model::DescribePremiumRepositoriesRequest>
+  void DescribePremiumRepositoriesAsync(const DescribePremiumRepositoriesResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                        const DescribePremiumRepositoriesRequestT& request = {}) const {
+    return SubmitAsync(&ECRPublicClient::DescribePremiumRepositories, request, handler, context);
   }
 
   /**
@@ -363,6 +644,35 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Removes the association between two repositories in a public registry. One
+   * repository must be <code>FREE</code> and the other must be
+   * <code>PREMIUM</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DisassociateRepositories">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateRepositoriesOutcome DisassociateRepositories(const Model::DisassociateRepositoriesRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateRepositories that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DisassociateRepositoriesRequestT = Model::DisassociateRepositoriesRequest>
+  Model::DisassociateRepositoriesOutcomeCallable DisassociateRepositoriesCallable(const DisassociateRepositoriesRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::DisassociateRepositories, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateRepositories that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DisassociateRepositoriesRequestT = Model::DisassociateRepositoriesRequest>
+  void DisassociateRepositoriesAsync(const DisassociateRepositoriesRequestT& request,
+                                     const DisassociateRepositoriesResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::DisassociateRepositories, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves an authorization token. An authorization token represents your IAM
    * authentication credentials. You can use it to access any Amazon ECR registry
    * that your IAM principal has access to. The authorization token is valid for 12
@@ -392,6 +702,98 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                   const GetAuthorizationTokenRequestT& request = {}) const {
     return SubmitAsync(&ECRPublicClient::GetAuthorizationToken, request, handler, context);
+  }
+
+  /**
+   * <p>Returns a URL that you can use to download a publisher report as a compressed
+   * CSV file. You can download only reports for your own account. Use
+   * <code>ListPublisherReports</code> to get the report IDs.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetDownloadUrlForPublisherReport">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetDownloadUrlForPublisherReportOutcome GetDownloadUrlForPublisherReport(
+      const Model::GetDownloadUrlForPublisherReportRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetDownloadUrlForPublisherReport that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename GetDownloadUrlForPublisherReportRequestT = Model::GetDownloadUrlForPublisherReportRequest>
+  Model::GetDownloadUrlForPublisherReportOutcomeCallable GetDownloadUrlForPublisherReportCallable(
+      const GetDownloadUrlForPublisherReportRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::GetDownloadUrlForPublisherReport, request);
+  }
+
+  /**
+   * An Async wrapper for GetDownloadUrlForPublisherReport that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename GetDownloadUrlForPublisherReportRequestT = Model::GetDownloadUrlForPublisherReportRequest>
+  void GetDownloadUrlForPublisherReportAsync(const GetDownloadUrlForPublisherReportRequestT& request,
+                                             const GetDownloadUrlForPublisherReportResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::GetDownloadUrlForPublisherReport, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the catalog data that's associated with a premium
+   * repository.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetPremiumRepositoryCatalogData">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPremiumRepositoryCatalogDataOutcome GetPremiumRepositoryCatalogData(
+      const Model::GetPremiumRepositoryCatalogDataRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPremiumRepositoryCatalogData that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetPremiumRepositoryCatalogDataRequestT = Model::GetPremiumRepositoryCatalogDataRequest>
+  Model::GetPremiumRepositoryCatalogDataOutcomeCallable GetPremiumRepositoryCatalogDataCallable(
+      const GetPremiumRepositoryCatalogDataRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::GetPremiumRepositoryCatalogData, request);
+  }
+
+  /**
+   * An Async wrapper for GetPremiumRepositoryCatalogData that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename GetPremiumRepositoryCatalogDataRequestT = Model::GetPremiumRepositoryCatalogDataRequest>
+  void GetPremiumRepositoryCatalogDataAsync(const GetPremiumRepositoryCatalogDataRequestT& request,
+                                            const GetPremiumRepositoryCatalogDataResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::GetPremiumRepositoryCatalogData, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the repository policy for the specified premium
+   * repository.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetPremiumRepositoryPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPremiumRepositoryPolicyOutcome GetPremiumRepositoryPolicy(
+      const Model::GetPremiumRepositoryPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPremiumRepositoryPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetPremiumRepositoryPolicyRequestT = Model::GetPremiumRepositoryPolicyRequest>
+  Model::GetPremiumRepositoryPolicyOutcomeCallable GetPremiumRepositoryPolicyCallable(
+      const GetPremiumRepositoryPolicyRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::GetPremiumRepositoryPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for GetPremiumRepositoryPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetPremiumRepositoryPolicyRequestT = Model::GetPremiumRepositoryPolicyRequest>
+  void GetPremiumRepositoryPolicyAsync(const GetPremiumRepositoryPolicyRequestT& request,
+                                       const GetPremiumRepositoryPolicyResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::GetPremiumRepositoryPolicy, request, handler, context);
   }
 
   /**
@@ -511,6 +913,36 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists the publisher reports for your public registry that were created in the
+   * last 365 days. Each report is a compressed CSV file. Reports include images in
+   * your premium repositories and in free repositories that are associated with a
+   * premium repository.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/ListPublisherReports">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPublisherReportsOutcome ListPublisherReports(const Model::ListPublisherReportsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListPublisherReports that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPublisherReportsRequestT = Model::ListPublisherReportsRequest>
+  Model::ListPublisherReportsOutcomeCallable ListPublisherReportsCallable(const ListPublisherReportsRequestT& request = {}) const {
+    return SubmitCallable(&ECRPublicClient::ListPublisherReports, request);
+  }
+
+  /**
+   * An Async wrapper for ListPublisherReports that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListPublisherReportsRequestT = Model::ListPublisherReportsRequest>
+  void ListPublisherReportsAsync(const ListPublisherReportsResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                 const ListPublisherReportsRequestT& request = {}) const {
+    return SubmitAsync(&ECRPublicClient::ListPublisherReports, request, handler, context);
+  }
+
+  /**
    * <p>List the tags for an Amazon ECR Public resource.</p><p><h3>See Also:</h3>
    * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/ListTagsForResource">AWS
@@ -566,6 +998,74 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   void PutImageAsync(const PutImageRequestT& request, const PutImageResponseReceivedHandler& handler,
                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ECRPublicClient::PutImage, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the catalog data for a premium repository. Fields that you include
+   * replace the stored values, and fields that you leave out aren't changed. A
+   * premium repository is listed in the Amazon ECR Public Gallery when it's
+   * <code>AVAILABLE</code> and at least one of its Amazon Web Services Marketplace
+   * products is public.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutPremiumRepositoryCatalogData">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutPremiumRepositoryCatalogDataOutcome PutPremiumRepositoryCatalogData(
+      const Model::PutPremiumRepositoryCatalogDataRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutPremiumRepositoryCatalogData that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename PutPremiumRepositoryCatalogDataRequestT = Model::PutPremiumRepositoryCatalogDataRequest>
+  Model::PutPremiumRepositoryCatalogDataOutcomeCallable PutPremiumRepositoryCatalogDataCallable(
+      const PutPremiumRepositoryCatalogDataRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::PutPremiumRepositoryCatalogData, request);
+  }
+
+  /**
+   * An Async wrapper for PutPremiumRepositoryCatalogData that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename PutPremiumRepositoryCatalogDataRequestT = Model::PutPremiumRepositoryCatalogDataRequest>
+  void PutPremiumRepositoryCatalogDataAsync(const PutPremiumRepositoryCatalogDataRequestT& request,
+                                            const PutPremiumRepositoryCatalogDataResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::PutPremiumRepositoryCatalogData, request, handler, context);
+  }
+
+  /**
+   * <p>Replaces the list of Amazon Web Services Marketplace products for a premium
+   * repository. You must specify the full list of products, from one to five. To add
+   * a product, include it with the existing products.</p> <p>You can remove a
+   * product only while the repository is in the <code>DRAFT</code> state. After the
+   * repository leaves the <code>DRAFT</code> state, you can only add products. A
+   * request that leaves out an existing product fails with
+   * <code>InvalidParameterException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutPremiumRepositoryProducts">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutPremiumRepositoryProductsOutcome PutPremiumRepositoryProducts(
+      const Model::PutPremiumRepositoryProductsRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutPremiumRepositoryProducts that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename PutPremiumRepositoryProductsRequestT = Model::PutPremiumRepositoryProductsRequest>
+  Model::PutPremiumRepositoryProductsOutcomeCallable PutPremiumRepositoryProductsCallable(
+      const PutPremiumRepositoryProductsRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::PutPremiumRepositoryProducts, request);
+  }
+
+  /**
+   * An Async wrapper for PutPremiumRepositoryProducts that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutPremiumRepositoryProductsRequestT = Model::PutPremiumRepositoryProductsRequest>
+  void PutPremiumRepositoryProductsAsync(const PutPremiumRepositoryProductsRequestT& request,
+                                         const PutPremiumRepositoryProductsResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::PutPremiumRepositoryProducts, request, handler, context);
   }
 
   /**
@@ -625,11 +1125,72 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Sets the status of an image in a premium repository to <code>ACTIVE</code> or
+   * <code>DEPRECATED</code>. When you deprecate an image, Amazon ECR deletes it
+   * after the deprecation period ends. You can't use this operation while the
+   * repository is in the <code>DRAFT</code> state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetImageStatus">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SetImageStatusOutcome SetImageStatus(const Model::SetImageStatusRequest& request) const;
+
+  /**
+   * A Callable wrapper for SetImageStatus that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename SetImageStatusRequestT = Model::SetImageStatusRequest>
+  Model::SetImageStatusOutcomeCallable SetImageStatusCallable(const SetImageStatusRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::SetImageStatus, request);
+  }
+
+  /**
+   * An Async wrapper for SetImageStatus that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename SetImageStatusRequestT = Model::SetImageStatusRequest>
+  void SetImageStatusAsync(const SetImageStatusRequestT& request, const SetImageStatusResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::SetImageStatus, request, handler, context);
+  }
+
+  /**
+   * <p>Applies a repository policy to the specified premium repository to control
+   * access permissions. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+   * ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public
+   * User Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetPremiumRepositoryPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SetPremiumRepositoryPolicyOutcome SetPremiumRepositoryPolicy(
+      const Model::SetPremiumRepositoryPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for SetPremiumRepositoryPolicy that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename SetPremiumRepositoryPolicyRequestT = Model::SetPremiumRepositoryPolicyRequest>
+  Model::SetPremiumRepositoryPolicyOutcomeCallable SetPremiumRepositoryPolicyCallable(
+      const SetPremiumRepositoryPolicyRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::SetPremiumRepositoryPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for SetPremiumRepositoryPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename SetPremiumRepositoryPolicyRequestT = Model::SetPremiumRepositoryPolicyRequest>
+  void SetPremiumRepositoryPolicyAsync(const SetPremiumRepositoryPolicyRequestT& request,
+                                       const SetPremiumRepositoryPolicyResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::SetPremiumRepositoryPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Applies a repository policy to the specified public repository to control
    * access permissions. For more information, see <a
-   * href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html">Amazon
-   * ECR Repository Policies</a> in the <i>Amazon Elastic Container Registry User
-   * Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+   * ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public
+   * User Guide</i>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetRepositoryPolicy">AWS
    * API Reference</a></p>
    */
@@ -652,6 +1213,36 @@ class AWS_ECRPUBLIC_API ECRPublicClient : public Aws::Client::AWSJsonClient,
   void SetRepositoryPolicyAsync(const SetRepositoryPolicyRequestT& request, const SetRepositoryPolicyResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ECRPublicClient::SetRepositoryPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Sets the state of a premium repository. Use the state to control whether the
+   * repository is shown in the Amazon ECR Public Gallery. A premium repository is
+   * listed in the Amazon ECR Public Gallery when it's <code>AVAILABLE</code> and at
+   * least one of its Amazon Web Services Marketplace products is
+   * public.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetRepositoryState">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SetRepositoryStateOutcome SetRepositoryState(const Model::SetRepositoryStateRequest& request) const;
+
+  /**
+   * A Callable wrapper for SetRepositoryState that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename SetRepositoryStateRequestT = Model::SetRepositoryStateRequest>
+  Model::SetRepositoryStateOutcomeCallable SetRepositoryStateCallable(const SetRepositoryStateRequestT& request) const {
+    return SubmitCallable(&ECRPublicClient::SetRepositoryState, request);
+  }
+
+  /**
+   * An Async wrapper for SetRepositoryState that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename SetRepositoryStateRequestT = Model::SetRepositoryStateRequest>
+  void SetRepositoryStateAsync(const SetRepositoryStateRequestT& request, const SetRepositoryStateResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ECRPublicClient::SetRepositoryState, request, handler, context);
   }
 
   /**

@@ -7,6 +7,8 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2Request.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfigurationModifyRequest.h>
+#include <aws/ec2/model/TrimOnAttach.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -76,10 +78,12 @@ class ModifyVolumeRequest : public EC2Request {
    * than or equal to the existing size of the volume.</p> <p>The following are the
    * supported volumes sizes for each volume type:</p> <ul> <li> <p>
    * <code>gp2</code>: 1 - 16,384 GiB</p> </li> <li> <p> <code>gp3</code>: 1 - 65,536
-   * GiB</p> </li> <li> <p> <code>io1</code>: 4 - 16,384 GiB</p> </li> <li> <p>
-   * <code>io2</code>: 4 - 65,536 GiB</p> </li> <li> <p> <code>st1</code> and
-   * <code>sc1</code>: 125 - 16,384 GiB</p> </li> <li> <p> <code>standard</code>: 1 -
-   * 1024 GiB</p> </li> </ul> <p>Default: The existing size is retained.</p>
+   * GiB</p> </li> <li> <p> <code>gp3a</code>: 1 - 65,536 GiB</p> </li> <li> <p>
+   * <code>io1</code>: 4 - 16,384 GiB</p> </li> <li> <p> <code>io2</code>: 4 - 65,536
+   * GiB</p> </li> <li> <p> <code>io2a</code>: 4 - 65,536 GiB</p> </li> <li> <p>
+   * <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p> </li> <li> <p>
+   * <code>standard</code>: 1 - 1024 GiB</p> </li> </ul> <p>Default: The existing
+   * size is retained.</p>
    */
   inline int GetSize() const { return m_size; }
   inline bool SizeHasBeenSet() const { return m_sizeHasBeenSet; }
@@ -115,17 +119,19 @@ class ModifyVolumeRequest : public EC2Request {
   ///@{
   /**
    * <p>The target IOPS rate of the volume. This parameter is valid only for
-   * <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p> <p>The
-   * following are the supported values for each volume type:</p> <ul> <li> <p>
-   * <code>gp3</code>: 3,000 - 80,000 IOPS</p> </li> <li> <p> <code>io1</code>: 100 -
-   * 64,000 IOPS</p> </li> <li> <p> <code>io2</code>: 100 - 256,000 IOPS</p> </li>
+   * <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and
+   * <code>io2a</code> volumes.</p> <p>The following are the supported values for
+   * each volume type:</p> <ul> <li> <p> <code>gp3</code>: 3,000 - 80,000 IOPS</p>
+   * </li> <li> <p> <code>gp3a</code>: 1,000 - 80,000 IOPS</p> </li> <li> <p>
+   * <code>io1</code>: 100 - 64,000 IOPS</p> </li> <li> <p> <code>io2</code>: 100 -
+   * 256,000 IOPS</p> </li> <li> <p> <code>io2a</code>: 100 - 256,000 IOPS</p> </li>
    * </ul>  <p> <a
    * href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
    * Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other
    * instances can support up to 32,000 IOPS.</p>  <p>Default: The existing
    * value is retained if you keep the same volume type. If you change the volume
-   * type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is
-   * 3,000.</p>
+   * type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>,
+   * or <code>gp3a</code>, the default is 3,000.</p>
    */
   inline int GetIops() const { return m_iops; }
   inline bool IopsHasBeenSet() const { return m_iopsHasBeenSet; }
@@ -142,10 +148,11 @@ class ModifyVolumeRequest : public EC2Request {
   ///@{
   /**
    * <p>The target throughput of the volume, in MiB/s. This parameter is valid only
-   * for <code>gp3</code> volumes. The maximum value is 2,000.</p> <p>Default: The
-   * existing value is retained if the source and target volume type is
-   * <code>gp3</code>. Otherwise, the default value is 125.</p> <p>Valid Range:
-   * Minimum value of 125. Maximum value of 2,000.</p>
+   * for <code>gp3</code> and <code>gp3a</code> volumes. The maximum value is
+   * 2,000.</p> <p>Default: The existing value is retained if the source and target
+   * volume type is <code>gp3</code> or <code>gp3a</code>. Otherwise, the default
+   * value is 125.</p> <p>Valid Range: Minimum value of 125. Maximum value of
+   * 2,000.</p>
    */
   inline int GetThroughput() const { return m_throughput; }
   inline bool ThroughputHasBeenSet() const { return m_throughputHasBeenSet; }
@@ -165,8 +172,8 @@ class ModifyVolumeRequest : public EC2Request {
    * Multi-Attach, you can attach the volume to up to 16 <a
    * href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
    * Nitro-based instances</a> in the same Availability Zone. This parameter is
-   * supported with <code>io1</code> and <code>io2</code> volumes only. For more
-   * information, see <a
+   * supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes
+   * only. For more information, see <a
    * href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
    * Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
    */
@@ -178,6 +185,57 @@ class ModifyVolumeRequest : public EC2Request {
   }
   inline ModifyVolumeRequest& WithMultiAttachEnabled(bool value) {
     SetMultiAttachEnabled(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration for the volume. To move the standby
+   * replica to a different Availability Zone, specify the new standby Availability
+   * Zone in <code>StandbyAvailabilityZones</code>.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfigurationModifyRequest& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfigurationModifyRequest>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfigurationModifyRequest>
+  ModifyVolumeRequest& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the volume reports TRIM support to the operating system
+   * when the volume is attached to an EC2 instance. Amazon EBS applies this intent
+   * only when the volume attaches to an EC2 instance, and TRIM support on the volume
+   * stays the same for the life of the attachment. To check whether an attached
+   * volume is reporting TRIM support, use <code>TrimState</code> in the attachments
+   * of the volume using <code>DescribeVolumes</code>. Volumes created from a
+   * snapshot don't inherit the source volume's setting. For more information, see <a
+   * href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS
+   * TRIM</a> in the <i>Amazon EBS User Guide</i>.</p> <p>If you use
+   * <code>ModifyVolume</code> to change this setting, you must detach and reattach
+   * the volume to the EC2 instance.</p> <p>Valid values:</p> <ul> <li> <p>
+   * <code>enabled</code>: The volume reports TRIM support to the operating
+   * system.</p> </li> <li> <p> <code>disabled</code>: The volume does not report
+   * TRIM support to the operating system.</p> </li> </ul>
+   */
+  inline TrimOnAttach GetTrimOnAttach() const { return m_trimOnAttach; }
+  inline bool TrimOnAttachHasBeenSet() const { return m_trimOnAttachHasBeenSet; }
+  inline void SetTrimOnAttach(TrimOnAttach value) {
+    m_trimOnAttachHasBeenSet = true;
+    m_trimOnAttach = value;
+  }
+  inline ModifyVolumeRequest& WithTrimOnAttach(TrimOnAttach value) {
+    SetTrimOnAttach(value);
     return *this;
   }
   ///@}
@@ -195,6 +253,10 @@ class ModifyVolumeRequest : public EC2Request {
   int m_throughput{0};
 
   bool m_multiAttachEnabled{false};
+
+  MultiAvailabilityZoneVolumeConfigurationModifyRequest m_multiAvailabilityZoneConfiguration;
+
+  TrimOnAttach m_trimOnAttach{TrimOnAttach::NOT_SET};
   bool m_dryRunHasBeenSet = false;
   bool m_volumeIdHasBeenSet = false;
   bool m_sizeHasBeenSet = false;
@@ -202,6 +264,8 @@ class ModifyVolumeRequest : public EC2Request {
   bool m_iopsHasBeenSet = false;
   bool m_throughputHasBeenSet = false;
   bool m_multiAttachEnabledHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
+  bool m_trimOnAttachHasBeenSet = false;
 };
 
 }  // namespace Model

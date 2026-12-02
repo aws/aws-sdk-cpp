@@ -19,12 +19,12 @@ Aws::String CreateReservationRequest::SerializePayload() const {
     payload.WithInteger("capacity", m_capacity);
   }
 
-  if (m_clientTokenHasBeenSet) {
-    payload.WithString("clientToken", m_clientToken);
-  }
-
   if (m_offeringIdHasBeenSet) {
     payload.WithString("offeringId", m_offeringId);
+  }
+
+  if (m_clientTokenHasBeenSet) {
+    payload.WithString("clientToken", m_clientToken);
   }
 
   return payload.View().WriteReadable();

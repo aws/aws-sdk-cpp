@@ -6,27 +6,27 @@
 #pragma once
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/crt/cbor/Cbor.h>
 #include <aws/network-firewall/NetworkFirewall_EXPORTS.h>
 #include <aws/network-firewall/model/ProxySettings.h>
 
 #include <utility>
-
 namespace Aws {
 template <typename RESULT_TYPE>
 class AmazonWebServiceResult;
 
 namespace Utils {
-namespace Json {
-class JsonValue;
-}  // namespace Json
+namespace Cbor {
+class CborValue;
+}  // namespace Cbor
 }  // namespace Utils
 namespace NetworkFirewall {
 namespace Model {
 class UpdateProxySettingsResult {
  public:
   AWS_NETWORKFIREWALL_API UpdateProxySettingsResult() = default;
-  AWS_NETWORKFIREWALL_API UpdateProxySettingsResult(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
-  AWS_NETWORKFIREWALL_API UpdateProxySettingsResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
+  AWS_NETWORKFIREWALL_API UpdateProxySettingsResult(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
+  AWS_NETWORKFIREWALL_API UpdateProxySettingsResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
 
   ///@{
   /**
@@ -93,7 +93,7 @@ class UpdateProxySettingsResult {
 
   ///@{
   /**
-   * <p>The updated proxy listener configuration on the firewall. </p>
+   * <p>The updated proxy settings for the firewall. </p>
    */
   inline const ProxySettings& GetProxySettings() const { return m_proxySettings; }
   template <typename ProxySettingsT = ProxySettings>

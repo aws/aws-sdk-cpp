@@ -15,10 +15,6 @@ using namespace Aws::Utils;
 Aws::String UpdateDataCatalogRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_nameHasBeenSet) {
-    payload.WithString("Name", m_name);
-  }
-
   if (m_typeHasBeenSet) {
     payload.WithString("Type", DataCatalogTypeMapper::GetNameForDataCatalogType(m_type));
   }
@@ -36,10 +32,4 @@ Aws::String UpdateDataCatalogRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection UpdateDataCatalogRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.UpdateDataCatalog"));
-  return headers;
 }

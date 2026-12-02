@@ -43,6 +43,10 @@ Aws::String CreateLifecyclePolicyRequest::SerializePayload() const {
     payload.WithString("DefaultPolicy", DefaultPolicyTypeValuesMapper::GetNameForDefaultPolicyTypeValues(m_defaultPolicy));
   }
 
+  if (m_policyClassHasBeenSet) {
+    payload.WithString("PolicyClass", PolicyClassValuesMapper::GetNameForPolicyClassValues(m_policyClass));
+  }
+
   if (m_createIntervalHasBeenSet) {
     payload.WithInteger("CreateInterval", m_createInterval);
   }
@@ -66,6 +70,10 @@ Aws::String CreateLifecyclePolicyRequest::SerializePayload() const {
       crossRegionCopyTargetsJsonList[crossRegionCopyTargetsIndex].AsObject(m_crossRegionCopyTargets[crossRegionCopyTargetsIndex].Jsonize());
     }
     payload.WithArray("CrossRegionCopyTargets", std::move(crossRegionCopyTargetsJsonList));
+  }
+
+  if (m_crossRegionCopyConfigurationHasBeenSet) {
+    payload.WithObject("CrossRegionCopyConfiguration", m_crossRegionCopyConfiguration.Jsonize());
   }
 
   if (m_exclusionsHasBeenSet) {

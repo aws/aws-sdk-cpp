@@ -84,6 +84,11 @@ EvaluationFormSearchSummary& EvaluationFormSearchSummary::operator=(JsonView jso
         ContactInteractionTypeMapper::GetContactInteractionTypeForName(jsonValue.GetString("ContactInteractionType"));
     m_contactInteractionTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AutomatedParticipantRole")) {
+    m_automatedParticipantRole = EvaluationFormAutomatedParticipantRoleMapper::GetEvaluationFormAutomatedParticipantRoleForName(
+        jsonValue.GetString("AutomatedParticipantRole"));
+    m_automatedParticipantRoleHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("Tags")) {
     Aws::Map<Aws::String, JsonView> tagsJsonMap = jsonValue.GetObject("Tags").GetAllObjects();
     for (auto& tagsItem : tagsJsonMap) {
@@ -164,6 +169,12 @@ JsonValue EvaluationFormSearchSummary::Jsonize() const {
 
   if (m_contactInteractionTypeHasBeenSet) {
     payload.WithString("ContactInteractionType", ContactInteractionTypeMapper::GetNameForContactInteractionType(m_contactInteractionType));
+  }
+
+  if (m_automatedParticipantRoleHasBeenSet) {
+    payload.WithString(
+        "AutomatedParticipantRole",
+        EvaluationFormAutomatedParticipantRoleMapper::GetNameForEvaluationFormAutomatedParticipantRole(m_automatedParticipantRole));
   }
 
   if (m_tagsHasBeenSet) {

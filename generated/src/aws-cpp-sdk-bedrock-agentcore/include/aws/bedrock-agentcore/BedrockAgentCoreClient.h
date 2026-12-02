@@ -61,6 +61,42 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   virtual ~BedrockAgentCoreClient();
 
   /**
+   * <p>Authorize a payment intent with its stored payment connector.</p>
+   * <p>Completes provider authorization and transitions the intent to AUTHORIZED
+   * (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT —
+   * funds captured). For Stripe this is a server-side verify of the
+   * browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server
+   * call that produces the authorization/charge-permission.</p> <p>The
+   * partnerCallbackResult varies by partner:</p> <ul> <li>Stripe: not required
+   * (confirmed client-side)</li> <li>PayPal: not required</li> <li>Amazon Pay:
+   * amazonCheckoutSessionId (required)</li> </ul> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AuthorizePaymentIntentOutcome AuthorizePaymentIntent(const Model::AuthorizePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for AuthorizePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AuthorizePaymentIntentRequestT = Model::AuthorizePaymentIntentRequest>
+  Model::AuthorizePaymentIntentOutcomeCallable AuthorizePaymentIntentCallable(const AuthorizePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::AuthorizePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for AuthorizePaymentIntent that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AuthorizePaymentIntentRequestT = Model::AuthorizePaymentIntentRequest>
+  void AuthorizePaymentIntentAsync(const AuthorizePaymentIntentRequestT& request,
+                                   const AuthorizePaymentIntentResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::AuthorizePaymentIntent, request, handler, context);
+  }
+
+  /**
    * <p>Creates multiple memory records in a single batch operation for the specified
    * memory with custom content.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/BatchCreateMemoryRecords">AWS
@@ -145,6 +181,72 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Cancel a payment intent.</p> <p>Cancels an intent that has not been captured:
+   * a pre-authorization intent is abandoned (CANCELLED), and an authorized (held)
+   * intent has its authorization released / voided. Terminal intents (CAPTURED,
+   * FAILED, already CANCELLED) cannot be cancelled.</p> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CancelPaymentIntentOutcome CancelPaymentIntent(const Model::CancelPaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CancelPaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CancelPaymentIntentRequestT = Model::CancelPaymentIntentRequest>
+  Model::CancelPaymentIntentOutcomeCallable CancelPaymentIntentCallable(const CancelPaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CancelPaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for CancelPaymentIntent that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CancelPaymentIntentRequestT = Model::CancelPaymentIntentRequest>
+  void CancelPaymentIntentAsync(const CancelPaymentIntentRequestT& request, const CancelPaymentIntentResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CancelPaymentIntent, request, handler, context);
+  }
+
+  /**
+   * <p>Capture previously-authorized funds for a payment intent (FUTURE capture
+   * strategy).</p> <p>Settles funds held at Authorize using the intent's
+   * partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final)
+   * or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at
+   * Authorize). Supported for Stripe and PayPal.</p> <p>If the provider accepts the
+   * capture but has not settled it yet (e.g. PayPal capture status PENDING), the
+   * capture is returned with status CAPTURE_PENDING, it is not counted in the
+   * intent's capturedAmount, and the intent status is unchanged. Do not retry with a
+   * new clientToken: the capture already exists at the provider. Any later
+   * CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent
+   * lists them.</p> <p>Authentication: IAM or OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CapturePaymentIntentOutcome CapturePaymentIntent(const Model::CapturePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CapturePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CapturePaymentIntentRequestT = Model::CapturePaymentIntentRequest>
+  Model::CapturePaymentIntentOutcomeCallable CapturePaymentIntentCallable(const CapturePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CapturePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for CapturePaymentIntent that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CapturePaymentIntentRequestT = Model::CapturePaymentIntentRequest>
+  void CapturePaymentIntentAsync(const CapturePaymentIntentRequestT& request, const CapturePaymentIntentResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CapturePaymentIntent, request, handler, context);
+  }
+
+  /**
    * <p>Confirms the user authentication session for obtaining OAuth2.0 tokens for a
    * resource.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CompleteResourceTokenAuth">AWS
@@ -202,6 +304,35 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Create an opaque URL for collecting buyer approval of the current
+   * PaymentIntent version.</p> <p>Authentication: IAM or OAuth</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrl">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateBuyerApprovalUrlOutcome CreateBuyerApprovalUrl(const Model::CreateBuyerApprovalUrlRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateBuyerApprovalUrl that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateBuyerApprovalUrlRequestT = Model::CreateBuyerApprovalUrlRequest>
+  Model::CreateBuyerApprovalUrlOutcomeCallable CreateBuyerApprovalUrlCallable(const CreateBuyerApprovalUrlRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CreateBuyerApprovalUrl, request);
+  }
+
+  /**
+   * An Async wrapper for CreateBuyerApprovalUrl that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateBuyerApprovalUrlRequestT = Model::CreateBuyerApprovalUrlRequest>
+  void CreateBuyerApprovalUrlAsync(const CreateBuyerApprovalUrlRequestT& request,
+                                   const CreateBuyerApprovalUrlResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CreateBuyerApprovalUrl, request, handler, context);
+  }
+
+  /**
    * <p>Creates an event in an AgentCore Memory resource. Events represent
    * interactions or activities that occur within a session and are associated with
    * specific actors.</p> <p>To use this operation, you must have the
@@ -256,6 +387,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
                                     const CreatePaymentInstrumentResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::CreatePaymentInstrument, request, handler, context);
+  }
+
+  /**
+   * <p>Create a new payment intent.</p> <p>A payment intent represents a customer's
+   * intention to make a payment. It captures the checkout details (line items, total
+   * amount, return URL) and serves as the entry point for the traditional payment
+   * flow before a specific connector is selected.</p> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreatePaymentIntentOutcome CreatePaymentIntent(const Model::CreatePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreatePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreatePaymentIntentRequestT = Model::CreatePaymentIntentRequest>
+  Model::CreatePaymentIntentOutcomeCallable CreatePaymentIntentCallable(const CreatePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::CreatePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for CreatePaymentIntent that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreatePaymentIntentRequestT = Model::CreatePaymentIntentRequest>
+  void CreatePaymentIntentAsync(const CreatePaymentIntentRequestT& request, const CreatePaymentIntentResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::CreatePaymentIntent, request, handler, context);
   }
 
   /**
@@ -368,6 +529,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
                                           const DeleteCapacityProviderSessionResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::DeleteCapacityProviderSession, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes the record of a dataset generation. The examples the generation added
+   * stay in the dataset's draft. To remove them, find them with the
+   * <code>generationIds</code> filter of <code>ListDatasetExamples</code>, then call
+   * <code>DeleteDatasetExamples</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/DeleteDatasetGeneration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteDatasetGenerationOutcome DeleteDatasetGeneration(const Model::DeleteDatasetGenerationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteDatasetGeneration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteDatasetGenerationRequestT = Model::DeleteDatasetGenerationRequest>
+  Model::DeleteDatasetGenerationOutcomeCallable DeleteDatasetGenerationCallable(const DeleteDatasetGenerationRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::DeleteDatasetGeneration, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteDatasetGeneration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteDatasetGenerationRequestT = Model::DeleteDatasetGenerationRequest>
+  void DeleteDatasetGenerationAsync(const DeleteDatasetGenerationRequestT& request,
+                                    const DeleteDatasetGenerationResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::DeleteDatasetGeneration, request, handler, context);
   }
 
   /**
@@ -590,6 +781,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Amazon Bedrock AgentCore Agent Insights identifies patterns detected across
+   * your agent sessions. Use Agent Insights to identify recurring issues and
+   * prioritize fixes.</p> <p>Retrieves detailed information about an Amazon Bedrock
+   * AgentCore Agent Insight, including its archive status, affected sessions, and,
+   * when applicable, the batch evaluation that produced it.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetAgentInsight">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetAgentInsightOutcome GetAgentInsight(const Model::GetAgentInsightRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetAgentInsight that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetAgentInsightRequestT = Model::GetAgentInsightRequest>
+  Model::GetAgentInsightOutcomeCallable GetAgentInsightCallable(const GetAgentInsightRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::GetAgentInsight, request);
+  }
+
+  /**
+   * An Async wrapper for GetAgentInsight that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetAgentInsightRequestT = Model::GetAgentInsightRequest>
+  void GetAgentInsightAsync(const GetAgentInsightRequestT& request, const GetAgentInsightResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::GetAgentInsight, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves detailed information about a batch evaluation, including its
    * status, configuration, results, and any error details.</p><p><h3>See Also:</h3>
    * <a
@@ -693,6 +914,35 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
                                       const GetCodeInterpreterSessionResponseReceivedHandler& handler,
                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::GetCodeInterpreterSession, request, handler, context);
+  }
+
+  /**
+   * <p>Gets a dataset generation, including its status, the request it was started
+   * with, its progress counts, its redaction summary and its errors. Call this
+   * operation to track a generation that you started with
+   * <code>StartDatasetGeneration</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetDatasetGeneration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetDatasetGenerationOutcome GetDatasetGeneration(const Model::GetDatasetGenerationRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetDatasetGeneration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetDatasetGenerationRequestT = Model::GetDatasetGenerationRequest>
+  Model::GetDatasetGenerationOutcomeCallable GetDatasetGenerationCallable(const GetDatasetGenerationRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::GetDatasetGeneration, request);
+  }
+
+  /**
+   * An Async wrapper for GetDatasetGeneration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetDatasetGenerationRequestT = Model::GetDatasetGenerationRequest>
+  void GetDatasetGenerationAsync(const GetDatasetGenerationRequestT& request, const GetDatasetGenerationResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::GetDatasetGeneration, request, handler, context);
   }
 
   /**
@@ -804,6 +1054,34 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
                                         const GetPaymentInstrumentBalanceResponseReceivedHandler& handler,
                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::GetPaymentInstrumentBalance, request, handler, context);
+  }
+
+  /**
+   * <p>Get a payment intent by ID.</p> <p>Returns the full payment intent record
+   * from the database.</p> <p>Authentication: IAM or OAuth</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPaymentIntentOutcome GetPaymentIntent(const Model::GetPaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetPaymentIntentRequestT = Model::GetPaymentIntentRequest>
+  Model::GetPaymentIntentOutcomeCallable GetPaymentIntentCallable(const GetPaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::GetPaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for GetPaymentIntent that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetPaymentIntentRequestT = Model::GetPaymentIntentRequest>
+  void GetPaymentIntentAsync(const GetPaymentIntentRequestT& request, const GetPaymentIntentResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::GetPaymentIntent, request, handler, context);
   }
 
   /**
@@ -1059,6 +1337,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Initiate the approved payment intent with its stored payment connector.</p>
+   * <p>Creates a partner-side payment session only after Buyer Approval is confirmed
+   * for the current PaymentIntent version. The connector is selected at
+   * CreatePaymentIntent and loaded by the service.</p> <p>Authentication: IAM or
+   * OAuth</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::InitiatePaymentIntentOutcome InitiatePaymentIntent(const Model::InitiatePaymentIntentRequest& request) const;
+
+  /**
+   * A Callable wrapper for InitiatePaymentIntent that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename InitiatePaymentIntentRequestT = Model::InitiatePaymentIntentRequest>
+  Model::InitiatePaymentIntentOutcomeCallable InitiatePaymentIntentCallable(const InitiatePaymentIntentRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::InitiatePaymentIntent, request);
+  }
+
+  /**
+   * An Async wrapper for InitiatePaymentIntent that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename InitiatePaymentIntentRequestT = Model::InitiatePaymentIntentRequest>
+  void InitiatePaymentIntentAsync(const InitiatePaymentIntentRequestT& request, const InitiatePaymentIntentResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::InitiatePaymentIntent, request, handler, context);
+  }
+
+  /**
    * <p>Sends a request to an agent or tool hosted in an Amazon Bedrock AgentCore
    * Runtime and receives responses in real-time. </p> <p>To invoke an agent, you can
    * specify either the AgentCore Runtime ARN or the agent ID with an account ID, and
@@ -1247,6 +1555,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Searches the web and returns a ranked list of results. Each result includes a
+   * text extract from the page.</p> <p>You can filter the results by domain and by
+   * publication date.</p> <p>To use this operation, you must have the
+   * <code>bedrock-agentcore:InvokeWebSearch</code> permission on the resource
+   * <code>arn:${Partition}:bedrock-agentcore:${Region}:aws:tool/web-search.v1</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InvokeWebSearch">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::InvokeWebSearchOutcome InvokeWebSearch(const Model::InvokeWebSearchRequest& request) const;
+
+  /**
+   * A Callable wrapper for InvokeWebSearch that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename InvokeWebSearchRequestT = Model::InvokeWebSearchRequest>
+  Model::InvokeWebSearchOutcomeCallable InvokeWebSearchCallable(const InvokeWebSearchRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::InvokeWebSearch, request);
+  }
+
+  /**
+   * An Async wrapper for InvokeWebSearch that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename InvokeWebSearchRequestT = Model::InvokeWebSearchRequest>
+  void InvokeWebSearchAsync(const InvokeWebSearchRequestT& request, const InvokeWebSearchResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::InvokeWebSearch, request, handler, context);
+  }
+
+  /**
    * <p>Lists all A/B tests in the account.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/ListABTests">AWS
    * API Reference</a></p>
@@ -1299,6 +1637,37 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   void ListActorsAsync(const ListActorsRequestT& request, const ListActorsResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::ListActors, request, handler, context);
+  }
+
+  /**
+   * <p>Lists Amazon Bedrock AgentCore Agent Insight summaries in your account and
+   * Region. Use this operation to review patterns across sessions before you
+   * investigate or archive an insight. The response paginates the results. Use the
+   * <code>nextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/ListAgentInsights">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAgentInsightsOutcome ListAgentInsights(const Model::ListAgentInsightsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAgentInsights that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAgentInsightsRequestT = Model::ListAgentInsightsRequest>
+  Model::ListAgentInsightsOutcomeCallable ListAgentInsightsCallable(const ListAgentInsightsRequestT& request = {}) const {
+    return SubmitCallable(&BedrockAgentCoreClient::ListAgentInsights, request);
+  }
+
+  /**
+   * An Async wrapper for ListAgentInsights that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListAgentInsightsRequestT = Model::ListAgentInsightsRequest>
+  void ListAgentInsightsAsync(const ListAgentInsightsResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                              const ListAgentInsightsRequestT& request = {}) const {
+    return SubmitAsync(&BedrockAgentCoreClient::ListAgentInsights, request, handler, context);
   }
 
   /**
@@ -1405,6 +1774,36 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
                                         const ListCodeInterpreterSessionsResponseReceivedHandler& handler,
                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::ListCodeInterpreterSessions, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the generations for a dataset. AgentCore keeps a generation until you
+   * delete it with <code>DeleteDatasetGeneration</code> or delete the dataset. To
+   * get a generation's counts and the request it was started with, call
+   * <code>GetDatasetGeneration</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/ListDatasetGenerations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListDatasetGenerationsOutcome ListDatasetGenerations(const Model::ListDatasetGenerationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListDatasetGenerations that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListDatasetGenerationsRequestT = Model::ListDatasetGenerationsRequest>
+  Model::ListDatasetGenerationsOutcomeCallable ListDatasetGenerationsCallable(const ListDatasetGenerationsRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::ListDatasetGenerations, request);
+  }
+
+  /**
+   * An Async wrapper for ListDatasetGenerations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListDatasetGenerationsRequestT = Model::ListDatasetGenerationsRequest>
+  void ListDatasetGenerationsAsync(const ListDatasetGenerationsRequestT& request,
+                                   const ListDatasetGenerationsResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::ListDatasetGenerations, request, handler, context);
   }
 
   /**
@@ -1851,6 +2250,46 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Starts a dataset generation, which creates examples for an existing dataset
+   * from your agent's traces. The dataset must be <code>ACTIVE</code>. Each
+   * generation produces one scenario type, set by <code>scenarioType</code>. When
+   * the generation finishes, AgentCore adds the examples to the dataset's draft.
+   * Examples that duplicate each other, or that duplicate examples already in the
+   * draft, are left out.</p> <p>A dataset can have only one generation in progress
+   * at a time. While it runs, requests that change the dataset's draft or publish a
+   * version are rejected with a <code>ConflictException</code>.</p> <p>AgentCore
+   * reads the traces with your credentials, so you need read access to the trace log
+   * groups, and to the dataset's KMS key if the dataset uses a customer managed key.
+   * The draft can hold at most 1,000 examples, including the examples this
+   * generation can add (<code>maxScenarios</code>).</p> <p>The operation returns
+   * immediately. To track progress, call
+   * <code>GetDatasetGeneration</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/StartDatasetGeneration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartDatasetGenerationOutcome StartDatasetGeneration(const Model::StartDatasetGenerationRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartDatasetGeneration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StartDatasetGenerationRequestT = Model::StartDatasetGenerationRequest>
+  Model::StartDatasetGenerationOutcomeCallable StartDatasetGenerationCallable(const StartDatasetGenerationRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::StartDatasetGeneration, request);
+  }
+
+  /**
+   * An Async wrapper for StartDatasetGeneration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartDatasetGenerationRequestT = Model::StartDatasetGenerationRequest>
+  void StartDatasetGenerationAsync(const StartDatasetGenerationRequestT& request,
+                                   const StartDatasetGenerationResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::StartDatasetGeneration, request, handler, context);
+  }
+
+  /**
    * <p> Starts a memory extraction job that processes events that failed extraction
    * previously in an AgentCore Memory resource and produces structured memory
    * records. When earlier extraction attempts have left events unprocessed, this job
@@ -2063,6 +2502,33 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   void UpdateABTestAsync(const UpdateABTestRequestT& request, const UpdateABTestResponseReceivedHandler& handler,
                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&BedrockAgentCoreClient::UpdateABTest, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the archive status of an Amazon Bedrock AgentCore Agent
+   * Insight.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/UpdateAgentInsight">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateAgentInsightOutcome UpdateAgentInsight(const Model::UpdateAgentInsightRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateAgentInsight that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateAgentInsightRequestT = Model::UpdateAgentInsightRequest>
+  Model::UpdateAgentInsightOutcomeCallable UpdateAgentInsightCallable(const UpdateAgentInsightRequestT& request) const {
+    return SubmitCallable(&BedrockAgentCoreClient::UpdateAgentInsight, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateAgentInsight that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateAgentInsightRequestT = Model::UpdateAgentInsightRequest>
+  void UpdateAgentInsightAsync(const UpdateAgentInsightRequestT& request, const UpdateAgentInsightResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&BedrockAgentCoreClient::UpdateAgentInsight, request, handler, context);
   }
 
   /**

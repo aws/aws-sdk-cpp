@@ -19,6 +19,7 @@ static const int REDSHIFT_HASH = HashingUtils::HashString("REDSHIFT");
 static const int QBUSINESS_HASH = HashingUtils::HashString("QBUSINESS");
 static const int ATHENA_HASH = HashingUtils::HashString("ATHENA");
 static const int GLUE_DATA_CATALOG_HASH = HashingUtils::HashString("GLUE_DATA_CATALOG");
+static const int KIRO_HASH = HashingUtils::HashString("KIRO");
 
 ServiceType GetServiceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ ServiceType GetServiceTypeForName(const Aws::String& name) {
     return ServiceType::ATHENA;
   } else if (hashCode == GLUE_DATA_CATALOG_HASH) {
     return ServiceType::GLUE_DATA_CATALOG;
+  } else if (hashCode == KIRO_HASH) {
+    return ServiceType::KIRO;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForServiceType(ServiceType enumValue) {
       return "ATHENA";
     case ServiceType::GLUE_DATA_CATALOG:
       return "GLUE_DATA_CATALOG";
+    case ServiceType::KIRO:
+      return "KIRO";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

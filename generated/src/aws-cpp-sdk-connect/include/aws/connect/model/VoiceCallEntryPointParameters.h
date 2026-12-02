@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
@@ -84,15 +85,45 @@ class VoiceCallEntryPointParameters {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The language codes that Amazon Connect uses to transcribe the voice call
+   * during the test, for example <code>en-US</code>. You can specify up to 5 unique
+   * codes. If you specify more than one code, Amazon Connect identifies the language
+   * automatically from those codes.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetTranscriptionLanguageCodes() const { return m_transcriptionLanguageCodes; }
+  inline bool TranscriptionLanguageCodesHasBeenSet() const { return m_transcriptionLanguageCodesHasBeenSet; }
+  template <typename TranscriptionLanguageCodesT = Aws::Vector<Aws::String>>
+  void SetTranscriptionLanguageCodes(TranscriptionLanguageCodesT&& value) {
+    m_transcriptionLanguageCodesHasBeenSet = true;
+    m_transcriptionLanguageCodes = std::forward<TranscriptionLanguageCodesT>(value);
+  }
+  template <typename TranscriptionLanguageCodesT = Aws::Vector<Aws::String>>
+  VoiceCallEntryPointParameters& WithTranscriptionLanguageCodes(TranscriptionLanguageCodesT&& value) {
+    SetTranscriptionLanguageCodes(std::forward<TranscriptionLanguageCodesT>(value));
+    return *this;
+  }
+  template <typename TranscriptionLanguageCodesT = Aws::String>
+  VoiceCallEntryPointParameters& AddTranscriptionLanguageCodes(TranscriptionLanguageCodesT&& value) {
+    m_transcriptionLanguageCodesHasBeenSet = true;
+    m_transcriptionLanguageCodes.emplace_back(std::forward<TranscriptionLanguageCodesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_sourcePhoneNumber;
 
   Aws::String m_destinationPhoneNumber;
 
   Aws::String m_flowId;
+
+  Aws::Vector<Aws::String> m_transcriptionLanguageCodes;
   bool m_sourcePhoneNumberHasBeenSet = false;
   bool m_destinationPhoneNumberHasBeenSet = false;
   bool m_flowIdHasBeenSet = false;
+  bool m_transcriptionLanguageCodesHasBeenSet = false;
 };
 
 }  // namespace Model

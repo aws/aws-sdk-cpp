@@ -57,6 +57,7 @@
 #include <aws/qconnect/model/AssistantCapabilityConfiguration.h>
 #include <aws/qconnect/model/AssistantCapabilityType.h>
 #include <aws/qconnect/model/AssistantData.h>
+#include <aws/qconnect/model/AssistantGlobalResiliencyStatus.h>
 #include <aws/qconnect/model/AssistantIntegrationConfiguration.h>
 #include <aws/qconnect/model/AssistantStatus.h>
 #include <aws/qconnect/model/AssistantSummary.h>
@@ -86,6 +87,11 @@
 #include <aws/qconnect/model/ContentReference.h>
 #include <aws/qconnect/model/ContentStatus.h>
 #include <aws/qconnect/model/ContentSummary.h>
+#include <aws/qconnect/model/ContextConfiguration.h>
+#include <aws/qconnect/model/ContextConfigurationEntry.h>
+#include <aws/qconnect/model/ContextDataDestinationConfiguration.h>
+#include <aws/qconnect/model/ContextFulfillmentConfiguration.h>
+#include <aws/qconnect/model/ContextFulfillmentTiming.h>
 #include <aws/qconnect/model/ConversationContext.h>
 #include <aws/qconnect/model/ConversationState.h>
 #include <aws/qconnect/model/ConversationStatus.h>
@@ -124,8 +130,11 @@
 #include <aws/qconnect/model/CreateSessionResult.h>
 #include <aws/qconnect/model/CrossRegionStatus.h>
 #include <aws/qconnect/model/CustomerProfileAttributes.h>
+#include <aws/qconnect/model/DataConfiguration.h>
 #include <aws/qconnect/model/DataDetails.h>
 #include <aws/qconnect/model/DataReference.h>
+#include <aws/qconnect/model/DataRequestFulfillmentConfiguration.h>
+#include <aws/qconnect/model/DataRequestType.h>
 #include <aws/qconnect/model/DataSummary.h>
 #include <aws/qconnect/model/DeactivateMessageTemplateRequest.h>
 #include <aws/qconnect/model/DeactivateMessageTemplateResult.h>
@@ -160,6 +169,9 @@
 #include <aws/qconnect/model/DeleteMessageTemplateResult.h>
 #include <aws/qconnect/model/DeleteQuickResponseRequest.h>
 #include <aws/qconnect/model/DeleteQuickResponseResult.h>
+#include <aws/qconnect/model/DestinationConfiguration.h>
+#include <aws/qconnect/model/DestinationType.h>
+#include <aws/qconnect/model/DestinationTypeConfiguration.h>
 #include <aws/qconnect/model/Document.h>
 #include <aws/qconnect/model/DocumentText.h>
 #include <aws/qconnect/model/EmailGenerativeAnswerAIAgentConfiguration.h>
@@ -212,6 +224,7 @@
 #include <aws/qconnect/model/GetQuickResponseResult.h>
 #include <aws/qconnect/model/GetSessionRequest.h>
 #include <aws/qconnect/model/GetSessionResult.h>
+#include <aws/qconnect/model/GlobalResiliencyStatus.h>
 #include <aws/qconnect/model/GroupingConfiguration.h>
 #include <aws/qconnect/model/GuardrailAction.h>
 #include <aws/qconnect/model/GuardrailContentFilterConfig.h>
@@ -352,6 +365,8 @@
 #include <aws/qconnect/model/Participant.h>
 #include <aws/qconnect/model/Priority.h>
 #include <aws/qconnect/model/ProactiveRecommendationDataDetails.h>
+#include <aws/qconnect/model/ProfileCatalogItem.h>
+#include <aws/qconnect/model/ProfileRecommendation.h>
 #include <aws/qconnect/model/PushADMMessageTemplateContent.h>
 #include <aws/qconnect/model/PushAPNSMessageTemplateContent.h>
 #include <aws/qconnect/model/PushBaiduMessageTemplateContent.h>
@@ -389,6 +404,10 @@
 #include <aws/qconnect/model/RecommendationTriggerType.h>
 #include <aws/qconnect/model/RecommendationType.h>
 #include <aws/qconnect/model/ReferenceType.h>
+#include <aws/qconnect/model/RegisterAssistantReplicaKeyRequest.h>
+#include <aws/qconnect/model/RegisterAssistantReplicaKeyResult.h>
+#include <aws/qconnect/model/RegisterKnowledgeBaseReplicaKeyRequest.h>
+#include <aws/qconnect/model/RegisterKnowledgeBaseReplicaKeyResult.h>
 #include <aws/qconnect/model/Relevance.h>
 #include <aws/qconnect/model/RelevanceLevel.h>
 #include <aws/qconnect/model/RemoveAssistantAIAgentRequest.h>
@@ -398,6 +417,7 @@
 #include <aws/qconnect/model/RenderMessageTemplateRequest.h>
 #include <aws/qconnect/model/RenderMessageTemplateResult.h>
 #include <aws/qconnect/model/RenderingConfiguration.h>
+#include <aws/qconnect/model/ReplicaKmsKey.h>
 #include <aws/qconnect/model/ResourceNotFoundException.h>
 #include <aws/qconnect/model/ResultData.h>
 #include <aws/qconnect/model/RetrievalConfiguration.h>
@@ -480,6 +500,8 @@
 #include <aws/qconnect/model/ToolOverrideInputValueType.h>
 #include <aws/qconnect/model/ToolType.h>
 #include <aws/qconnect/model/ToolUseResultData.h>
+#include <aws/qconnect/model/UnprocessableContentException.h>
+#include <aws/qconnect/model/UnprocessableContentReason.h>
 #include <aws/qconnect/model/UntagResourceRequest.h>
 #include <aws/qconnect/model/UntagResourceResult.h>
 #include <aws/qconnect/model/UpdateAIAgentRequest.h>

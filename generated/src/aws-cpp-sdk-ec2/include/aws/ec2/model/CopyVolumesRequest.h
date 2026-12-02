@@ -57,12 +57,15 @@ class CopyVolumesRequest : public EC2Request {
   ///@{
   /**
    * <p>The number of I/O operations per second (IOPS) to provision for the volume
-   * copy. Required for <code>io1</code> and <code>io2</code> volumes. Optional for
-   * <code>gp3</code> volumes. Omit for all other volume types. Full provisioned IOPS
-   * performance can be achieved only once the volume copy is fully initialized. </p>
-   * <p>Valid ranges:</p> <ul> <li> <p>gp3: <code>3,000 </code>(<i>default</i>)<code>
-   * - 80,000</code> IOPS</p> </li> <li> <p>io1: <code>100 - 64,000</code> IOPS</p>
-   * </li> <li> <p>io2: <code>100 - 256,000</code> IOPS</p> </li> </ul>  <p> <a
+   * copy. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   * volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for
+   * all other volume types. Full provisioned IOPS performance can be achieved only
+   * once the volume copy is fully initialized. </p> <p>Valid ranges:</p> <ul> <li>
+   * <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p> </li>
+   * <li> <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code> </p>
+   * </li> <li> <p>io1: <code>100 - 64,000</code> IOPS</p> </li> <li> <p>io2:
+   * <code>100 - 256,000</code> IOPS</p> </li> <li> <p>io2a: <code>100 -
+   * 256,000</code> IOPS</p> </li> </ul>  <p> <a
    * href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
    * Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other
    * instances can support up to 32,000 IOPS.</p>
@@ -85,9 +88,10 @@ class CopyVolumesRequest : public EC2Request {
    * than the size of the source volume. If not specified, the size defaults to the
    * size of the source volume.</p> <p>Maximum supported sizes:</p> <ul> <li> <p>gp2:
    * <code>16,384</code> GiB</p> </li> <li> <p>gp3: <code>65,536</code> GiB</p> </li>
-   * <li> <p>io1: <code>16,384</code> GiB</p> </li> <li> <p>io2: <code>65,536</code>
-   * GiB</p> </li> <li> <p>st1 and sc1: <code>16,384</code> GiB</p> </li> <li>
-   * <p>standard: <code>1024</code> GiB</p> </li> </ul>
+   * <li> <p>gp3a: <code>65,536</code> GiB</p> </li> <li> <p>io1: <code>16,384</code>
+   * GiB</p> </li> <li> <p>io2: <code>65,536</code> GiB</p> </li> <li> <p>io2a:
+   * <code>65,536</code> GiB</p> </li> <li> <p>st1 and sc1: <code>16,384</code>
+   * GiB</p> </li> <li> <p>standard: <code>1024</code> GiB</p> </li> </ul>
    */
   inline int GetSize() const { return m_size; }
   inline bool SizeHasBeenSet() const { return m_sizeHasBeenSet; }
@@ -165,8 +169,9 @@ class CopyVolumesRequest : public EC2Request {
   /**
    * <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If
    * you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances
-   * in the same Availability Zone simultaneously. Supported with <code>io1</code>
-   * and <code>io2</code> volumes only. For more information, see <a
+   * in the same Availability Zone simultaneously. Supported with <code>io1</code>,
+   * <code>io2</code>, and <code>io2a</code> volumes only. For more information, see
+   * <a
    * href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
    * Amazon EBS Multi-Attach</a>.</p>
    */
@@ -185,9 +190,10 @@ class CopyVolumesRequest : public EC2Request {
   ///@{
   /**
    * <p>The throughput to provision for the volume copy, in MiB/s. Supported for
-   * <code>gp3</code> volumes only. Omit for all other volume types. Full provisioned
-   * throughput performance can be achieved only once the volume copy is fully
-   * initialized.</p> <p>Valid Range: <code>125 - 2000</code> MiB/s</p> <p/>
+   * <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume
+   * types. Full provisioned throughput performance can be achieved only once the
+   * volume copy is fully initialized.</p> <p>Valid Range: <code>125 - 2000</code>
+   * MiB/s</p> <p/>
    */
   inline int GetThroughput() const { return m_throughput; }
   inline bool ThroughputHasBeenSet() const { return m_throughputHasBeenSet; }

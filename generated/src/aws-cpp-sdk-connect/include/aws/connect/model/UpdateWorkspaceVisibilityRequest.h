@@ -71,7 +71,8 @@ class UpdateWorkspaceVisibilityRequest : public ConnectRequest {
   /**
    * <p>The visibility setting for the workspace. Valid values are: <code>ALL</code>
    * (available to all users), <code>ASSIGNED</code> (available only to assigned
-   * users and routing profiles), and <code>NONE</code> (not visible to any
+   * users and routing profiles), <code>PUBLIC</code> (available to end customers who
+   * sign in with a customer profile), and <code>NONE</code> (not visible to any
    * users).</p>
    */
   inline Visibility GetVisibility() const { return m_visibility; }

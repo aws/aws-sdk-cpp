@@ -161,6 +161,54 @@ class CrawlerMetrics {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The number of assets created by this crawler.</p>
+   */
+  inline int GetAssetsCreated() const { return m_assetsCreated; }
+  inline bool AssetsCreatedHasBeenSet() const { return m_assetsCreatedHasBeenSet; }
+  inline void SetAssetsCreated(int value) {
+    m_assetsCreatedHasBeenSet = true;
+    m_assetsCreated = value;
+  }
+  inline CrawlerMetrics& WithAssetsCreated(int value) {
+    SetAssetsCreated(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The number of assets updated by this crawler.</p>
+   */
+  inline int GetAssetsUpdated() const { return m_assetsUpdated; }
+  inline bool AssetsUpdatedHasBeenSet() const { return m_assetsUpdatedHasBeenSet; }
+  inline void SetAssetsUpdated(int value) {
+    m_assetsUpdatedHasBeenSet = true;
+    m_assetsUpdated = value;
+  }
+  inline CrawlerMetrics& WithAssetsUpdated(int value) {
+    SetAssetsUpdated(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The number of assets deleted by this crawler.</p>
+   */
+  inline int GetAssetsDeleted() const { return m_assetsDeleted; }
+  inline bool AssetsDeletedHasBeenSet() const { return m_assetsDeletedHasBeenSet; }
+  inline void SetAssetsDeleted(int value) {
+    m_assetsDeletedHasBeenSet = true;
+    m_assetsDeleted = value;
+  }
+  inline CrawlerMetrics& WithAssetsDeleted(int value) {
+    SetAssetsDeleted(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_crawlerName;
 
@@ -177,6 +225,12 @@ class CrawlerMetrics {
   int m_tablesUpdated{0};
 
   int m_tablesDeleted{0};
+
+  int m_assetsCreated{0};
+
+  int m_assetsUpdated{0};
+
+  int m_assetsDeleted{0};
   bool m_crawlerNameHasBeenSet = false;
   bool m_timeLeftSecondsHasBeenSet = false;
   bool m_stillEstimatingHasBeenSet = false;
@@ -185,6 +239,9 @@ class CrawlerMetrics {
   bool m_tablesCreatedHasBeenSet = false;
   bool m_tablesUpdatedHasBeenSet = false;
   bool m_tablesDeletedHasBeenSet = false;
+  bool m_assetsCreatedHasBeenSet = false;
+  bool m_assetsUpdatedHasBeenSet = false;
+  bool m_assetsDeletedHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -120,6 +120,35 @@ Metadata& Metadata::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                   }
                 }
                 m_tracesHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "profiles") {
+                auto peekType_0 = decoder->PeekType();
+                if (peekType_0.has_value() &&
+                    (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                  if (peekType_0.value() == CborType::ArrayStart) {
+                    auto listSize_0 = decoder->PopNextArrayStart();
+                    if (listSize_0.has_value()) {
+                      for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                        m_profiles.push_back(ProfileMetadata(decoder));
+                      }
+                    }
+                  } else  // IndefArrayStart
+                  {
+                    decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType_0 = decoder->PeekType();
+                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                        if (nextType_0.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      m_profiles.push_back(ProfileMetadata(decoder));
+                    }
+                  }
+                }
+                m_profilesHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -237,6 +266,35 @@ Metadata& Metadata::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                 }
               }
               m_tracesHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "profiles") {
+              auto peekType_0 = decoder->PeekType();
+              if (peekType_0.has_value() &&
+                  (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                if (peekType_0.value() == CborType::ArrayStart) {
+                  auto listSize_0 = decoder->PopNextArrayStart();
+                  if (listSize_0.has_value()) {
+                    for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                      m_profiles.push_back(ProfileMetadata(decoder));
+                    }
+                  }
+                } else  // IndefArrayStart
+                {
+                  decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType_0 = decoder->PeekType();
+                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                      if (nextType_0.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    m_profiles.push_back(ProfileMetadata(decoder));
+                  }
+                }
+              }
+              m_profilesHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -263,6 +321,9 @@ void Metadata::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_tracesHasBeenSet) {
+    mapSize++;
+  }
+  if (m_profilesHasBeenSet) {
     mapSize++;
   }
 
@@ -293,6 +354,14 @@ void Metadata::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("traces"));
     encoder.WriteArrayStart(m_traces.size());
     for (const auto& item_0 : m_traces) {
+      item_0.CborEncode(encoder);
+    }
+  }
+
+  if (m_profilesHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("profiles"));
+    encoder.WriteArrayStart(m_profiles.size());
+    for (const auto& item_0 : m_profiles) {
       item_0.CborEncode(encoder);
     }
   }

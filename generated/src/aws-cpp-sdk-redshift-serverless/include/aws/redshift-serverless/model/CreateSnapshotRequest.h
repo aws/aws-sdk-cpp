@@ -52,22 +52,6 @@ class CreateSnapshotRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>How long to retain the created snapshot.</p>
-   */
-  inline int GetRetentionPeriod() const { return m_retentionPeriod; }
-  inline bool RetentionPeriodHasBeenSet() const { return m_retentionPeriodHasBeenSet; }
-  inline void SetRetentionPeriod(int value) {
-    m_retentionPeriodHasBeenSet = true;
-    m_retentionPeriod = value;
-  }
-  inline CreateSnapshotRequest& WithRetentionPeriod(int value) {
-    SetRetentionPeriod(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The name of the snapshot.</p>
    */
   inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
@@ -80,6 +64,22 @@ class CreateSnapshotRequest : public RedshiftServerlessRequest {
   template <typename SnapshotNameT = Aws::String>
   CreateSnapshotRequest& WithSnapshotName(SnapshotNameT&& value) {
     SetSnapshotName(std::forward<SnapshotNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>How long to retain the created snapshot.</p>
+   */
+  inline int GetRetentionPeriod() const { return m_retentionPeriod; }
+  inline bool RetentionPeriodHasBeenSet() const { return m_retentionPeriodHasBeenSet; }
+  inline void SetRetentionPeriod(int value) {
+    m_retentionPeriodHasBeenSet = true;
+    m_retentionPeriod = value;
+  }
+  inline CreateSnapshotRequest& WithRetentionPeriod(int value) {
+    SetRetentionPeriod(value);
     return *this;
   }
   ///@}
@@ -112,14 +112,14 @@ class CreateSnapshotRequest : public RedshiftServerlessRequest {
  private:
   Aws::String m_namespaceName;
 
-  int m_retentionPeriod{0};
-
   Aws::String m_snapshotName;
+
+  int m_retentionPeriod{0};
 
   Aws::Vector<Tag> m_tags;
   bool m_namespaceNameHasBeenSet = false;
-  bool m_retentionPeriodHasBeenSet = false;
   bool m_snapshotNameHasBeenSet = false;
+  bool m_retentionPeriodHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
 };
 

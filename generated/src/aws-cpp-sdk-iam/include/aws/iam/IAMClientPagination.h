@@ -38,6 +38,11 @@
 #include <aws/iam/model/ListUserTagsPaginationTraits.h>
 #include <aws/iam/model/ListUsersPaginationTraits.h>
 #include <aws/iam/model/ListVirtualMFADevicesPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityProviderOutboundSignersPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityProviderTagsPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityProvidersPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityTemplateTagsPaginationTraits.h>
+#include <aws/iam/model/ListWorkloadIdentityTemplatesPaginationTraits.h>
 #include <aws/iam/model/SimulateCustomPolicyPaginationTraits.h>
 #include <aws/iam/model/SimulatePrincipalPolicyPaginationTraits.h>
 
@@ -115,6 +120,21 @@ using ListUserTagsPaginator =
     Aws::Utils::Pagination::Paginator<IAMClient, Model::ListUserTagsRequest, Pagination::ListUserTagsPaginationTraits<IAMClient>>;
 using ListVirtualMFADevicesPaginator = Aws::Utils::Pagination::Paginator<IAMClient, Model::ListVirtualMFADevicesRequest,
                                                                          Pagination::ListVirtualMFADevicesPaginationTraits<IAMClient>>;
+using ListWorkloadIdentityProviderOutboundSignersPaginator =
+    Aws::Utils::Pagination::Paginator<IAMClient, Model::ListWorkloadIdentityProviderOutboundSignersRequest,
+                                      Pagination::ListWorkloadIdentityProviderOutboundSignersPaginationTraits<IAMClient>>;
+using ListWorkloadIdentityProvidersPaginator =
+    Aws::Utils::Pagination::Paginator<IAMClient, Model::ListWorkloadIdentityProvidersRequest,
+                                      Pagination::ListWorkloadIdentityProvidersPaginationTraits<IAMClient>>;
+using ListWorkloadIdentityProviderTagsPaginator =
+    Aws::Utils::Pagination::Paginator<IAMClient, Model::ListWorkloadIdentityProviderTagsRequest,
+                                      Pagination::ListWorkloadIdentityProviderTagsPaginationTraits<IAMClient>>;
+using ListWorkloadIdentityTemplatesPaginator =
+    Aws::Utils::Pagination::Paginator<IAMClient, Model::ListWorkloadIdentityTemplatesRequest,
+                                      Pagination::ListWorkloadIdentityTemplatesPaginationTraits<IAMClient>>;
+using ListWorkloadIdentityTemplateTagsPaginator =
+    Aws::Utils::Pagination::Paginator<IAMClient, Model::ListWorkloadIdentityTemplateTagsRequest,
+                                      Pagination::ListWorkloadIdentityTemplateTagsPaginationTraits<IAMClient>>;
 using SimulateCustomPolicyPaginator = Aws::Utils::Pagination::Paginator<IAMClient, Model::SimulateCustomPolicyRequest,
                                                                         Pagination::SimulateCustomPolicyPaginationTraits<IAMClient>>;
 using SimulatePrincipalPolicyPaginator = Aws::Utils::Pagination::Paginator<IAMClient, Model::SimulatePrincipalPolicyRequest,

@@ -122,6 +122,28 @@ VolumeModification& VolumeModification::operator=(const XmlNode& xmlNode) {
       m_operator = operatorNode;
       m_operatorHasBeenSet = true;
     }
+    XmlNode originalMultiAvailabilityZoneConfigurationNode = resultNode.FirstChild("originalMultiAvailabilityZoneConfiguration");
+    if (!originalMultiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_originalMultiAvailabilityZoneConfiguration = originalMultiAvailabilityZoneConfigurationNode;
+      m_originalMultiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
+    XmlNode targetMultiAvailabilityZoneConfigurationNode = resultNode.FirstChild("targetMultiAvailabilityZoneConfiguration");
+    if (!targetMultiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_targetMultiAvailabilityZoneConfiguration = targetMultiAvailabilityZoneConfigurationNode;
+      m_targetMultiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
+    XmlNode targetTrimOnAttachNode = resultNode.FirstChild("targetTrimOnAttach");
+    if (!targetTrimOnAttachNode.IsNull()) {
+      m_targetTrimOnAttach = TrimOnAttachMapper::GetTrimOnAttachForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(targetTrimOnAttachNode.GetText()).c_str()));
+      m_targetTrimOnAttachHasBeenSet = true;
+    }
+    XmlNode originalTrimOnAttachNode = resultNode.FirstChild("originalTrimOnAttach");
+    if (!originalTrimOnAttachNode.IsNull()) {
+      m_originalTrimOnAttach = TrimOnAttachMapper::GetTrimOnAttachForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(originalTrimOnAttachNode.GetText()).c_str()));
+      m_originalTrimOnAttachHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -203,6 +225,33 @@ void VolumeModification::OutputToStream(Aws::OStream& oStream, const char* locat
     operatorLocationAndMemberSs << location << index << locationValue << ".Operator";
     m_operator.OutputToStream(oStream, operatorLocationAndMemberSs.str().c_str());
   }
+
+  if (m_originalMultiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::StringStream originalMultiAvailabilityZoneConfigurationLocationAndMemberSs;
+    originalMultiAvailabilityZoneConfigurationLocationAndMemberSs << location << index << locationValue
+                                                                  << ".OriginalMultiAvailabilityZoneConfiguration";
+    m_originalMultiAvailabilityZoneConfiguration.OutputToStream(
+        oStream, originalMultiAvailabilityZoneConfigurationLocationAndMemberSs.str().c_str());
+  }
+
+  if (m_targetMultiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::StringStream targetMultiAvailabilityZoneConfigurationLocationAndMemberSs;
+    targetMultiAvailabilityZoneConfigurationLocationAndMemberSs << location << index << locationValue
+                                                                << ".TargetMultiAvailabilityZoneConfiguration";
+    m_targetMultiAvailabilityZoneConfiguration.OutputToStream(oStream,
+                                                              targetMultiAvailabilityZoneConfigurationLocationAndMemberSs.str().c_str());
+  }
+
+  if (m_targetTrimOnAttachHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".TargetTrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_targetTrimOnAttach)) << "&";
+  }
+
+  if (m_originalTrimOnAttachHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".OriginalTrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_originalTrimOnAttach))
+            << "&";
+  }
 }
 
 void VolumeModification::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -262,6 +311,26 @@ void VolumeModification::OutputToStream(Aws::OStream& oStream, const char* locat
     Aws::String operatorLocationAndMember(location);
     operatorLocationAndMember += ".Operator";
     m_operator.OutputToStream(oStream, operatorLocationAndMember.c_str());
+  }
+  if (m_originalMultiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::String originalMultiAvailabilityZoneConfigurationLocationAndMember(location);
+    originalMultiAvailabilityZoneConfigurationLocationAndMember += ".OriginalMultiAvailabilityZoneConfiguration";
+    m_originalMultiAvailabilityZoneConfiguration.OutputToStream(oStream,
+                                                                originalMultiAvailabilityZoneConfigurationLocationAndMember.c_str());
+  }
+  if (m_targetMultiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::String targetMultiAvailabilityZoneConfigurationLocationAndMember(location);
+    targetMultiAvailabilityZoneConfigurationLocationAndMember += ".TargetMultiAvailabilityZoneConfiguration";
+    m_targetMultiAvailabilityZoneConfiguration.OutputToStream(oStream, targetMultiAvailabilityZoneConfigurationLocationAndMember.c_str());
+  }
+  if (m_targetTrimOnAttachHasBeenSet) {
+    oStream << location
+            << ".TargetTrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_targetTrimOnAttach)) << "&";
+  }
+  if (m_originalTrimOnAttachHasBeenSet) {
+    oStream << location
+            << ".OriginalTrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_originalTrimOnAttach))
+            << "&";
   }
 }
 

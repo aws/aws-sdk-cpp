@@ -15,6 +15,7 @@
 #include <aws/continuum/model/FindingType.h>
 #include <aws/continuum/model/FindingValidation.h>
 #include <aws/continuum/model/FindingVulnerability.h>
+#include <aws/continuum/model/NotPursuedReason.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -966,6 +967,23 @@ class GetCodeFindingResult {
   ///@}
 
   ///@{
+  /**
+   * <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it.
+   * Only findings submitted with CreateCodeFinding are returned when not pursued, so
+   * in practice FOCUS_MODE.</p>
+   */
+  inline NotPursuedReason GetNotPursuedReason() const { return m_notPursuedReason; }
+  inline void SetNotPursuedReason(NotPursuedReason value) {
+    m_notPursuedReasonHasBeenSet = true;
+    m_notPursuedReason = value;
+  }
+  inline GetCodeFindingResult& WithNotPursuedReason(NotPursuedReason value) {
+    SetNotPursuedReason(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -1082,6 +1100,8 @@ class GetCodeFindingResult {
 
   Aws::Utils::DateTime m_completedAt{};
 
+  NotPursuedReason m_notPursuedReason{NotPursuedReason::NOT_SET};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_typeHasBeenSet = false;
@@ -1134,6 +1154,7 @@ class GetCodeFindingResult {
   bool m_duplicateOfIssueIdHasBeenSet = false;
   bool m_createdIssueIdHasBeenSet = false;
   bool m_completedAtHasBeenSet = false;
+  bool m_notPursuedReasonHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

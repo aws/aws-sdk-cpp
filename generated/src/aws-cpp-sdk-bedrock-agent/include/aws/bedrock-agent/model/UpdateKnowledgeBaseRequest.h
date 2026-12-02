@@ -7,8 +7,12 @@
 #include <aws/bedrock-agent/BedrockAgentRequest.h>
 #include <aws/bedrock-agent/BedrockAgent_EXPORTS.h>
 #include <aws/bedrock-agent/model/KnowledgeBaseConfiguration.h>
+#include <aws/bedrock-agent/model/MetadataConfiguration.h>
 #include <aws/bedrock-agent/model/StorageConfiguration.h>
+#include <aws/bedrock-agent/model/TrustedIdentitySource.h>
+#include <aws/bedrock-agent/model/UserContextModeForRetrieval.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
@@ -141,6 +145,81 @@ class UpdateKnowledgeBaseRequest : public BedrockAgentRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies up to 30 custom metadata field configurations for a managed
+   * knowledge base.</p> <p>The list that you specify replaces the existing
+   * configurations. The update removes any configuration that you leave out, and its
+   * field is no longer searchable. An empty list removes all configurations. If you
+   * don't specify a list, the existing configurations don't change.</p>
+   */
+  inline const Aws::Vector<MetadataConfiguration>& GetMetadataConfigurations() const { return m_metadataConfigurations; }
+  inline bool MetadataConfigurationsHasBeenSet() const { return m_metadataConfigurationsHasBeenSet; }
+  template <typename MetadataConfigurationsT = Aws::Vector<MetadataConfiguration>>
+  void SetMetadataConfigurations(MetadataConfigurationsT&& value) {
+    m_metadataConfigurationsHasBeenSet = true;
+    m_metadataConfigurations = std::forward<MetadataConfigurationsT>(value);
+  }
+  template <typename MetadataConfigurationsT = Aws::Vector<MetadataConfiguration>>
+  UpdateKnowledgeBaseRequest& WithMetadataConfigurations(MetadataConfigurationsT&& value) {
+    SetMetadataConfigurations(std::forward<MetadataConfigurationsT>(value));
+    return *this;
+  }
+  template <typename MetadataConfigurationsT = MetadataConfiguration>
+  UpdateKnowledgeBaseRequest& AddMetadataConfigurations(MetadataConfigurationsT&& value) {
+    m_metadataConfigurationsHasBeenSet = true;
+    m_metadataConfigurations.emplace_back(std::forward<MetadataConfigurationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the end-user identity that you want the knowledge base to use to
+   * filter retrieval results by document access controls. If you don't specify a
+   * value, the knowledge base keeps its current value.</p>
+   */
+  inline UserContextModeForRetrieval GetUserContextModeForRetrieval() const { return m_userContextModeForRetrieval; }
+  inline bool UserContextModeForRetrievalHasBeenSet() const { return m_userContextModeForRetrievalHasBeenSet; }
+  inline void SetUserContextModeForRetrieval(UserContextModeForRetrieval value) {
+    m_userContextModeForRetrievalHasBeenSet = true;
+    m_userContextModeForRetrieval = value;
+  }
+  inline UpdateKnowledgeBaseRequest& WithUserContextModeForRetrieval(UserContextModeForRetrieval value) {
+    SetUserContextModeForRetrieval(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies up to 5 identity sources that you want the knowledge base to trust
+   * for identity-enhanced sessions. An identity source is an AWS IAM Identity Center
+   * identity store or an AWS Identity and Access Management (IAM) identity
+   * provider.</p> <p>The list that you specify replaces the existing list. To remove
+   * all identity sources, specify an empty list. If you don't specify a list, the
+   * knowledge base keeps its current identity sources.</p>
+   */
+  inline const Aws::Vector<TrustedIdentitySource>& GetTrustedIdentitySources() const { return m_trustedIdentitySources; }
+  inline bool TrustedIdentitySourcesHasBeenSet() const { return m_trustedIdentitySourcesHasBeenSet; }
+  template <typename TrustedIdentitySourcesT = Aws::Vector<TrustedIdentitySource>>
+  void SetTrustedIdentitySources(TrustedIdentitySourcesT&& value) {
+    m_trustedIdentitySourcesHasBeenSet = true;
+    m_trustedIdentitySources = std::forward<TrustedIdentitySourcesT>(value);
+  }
+  template <typename TrustedIdentitySourcesT = Aws::Vector<TrustedIdentitySource>>
+  UpdateKnowledgeBaseRequest& WithTrustedIdentitySources(TrustedIdentitySourcesT&& value) {
+    SetTrustedIdentitySources(std::forward<TrustedIdentitySourcesT>(value));
+    return *this;
+  }
+  template <typename TrustedIdentitySourcesT = TrustedIdentitySource>
+  UpdateKnowledgeBaseRequest& AddTrustedIdentitySources(TrustedIdentitySourcesT&& value) {
+    m_trustedIdentitySourcesHasBeenSet = true;
+    m_trustedIdentitySources.emplace_back(std::forward<TrustedIdentitySourcesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_knowledgeBaseId;
 
@@ -153,12 +232,21 @@ class UpdateKnowledgeBaseRequest : public BedrockAgentRequest {
   KnowledgeBaseConfiguration m_knowledgeBaseConfiguration;
 
   StorageConfiguration m_storageConfiguration;
+
+  Aws::Vector<MetadataConfiguration> m_metadataConfigurations;
+
+  UserContextModeForRetrieval m_userContextModeForRetrieval{UserContextModeForRetrieval::NOT_SET};
+
+  Aws::Vector<TrustedIdentitySource> m_trustedIdentitySources;
   bool m_knowledgeBaseIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;
   bool m_knowledgeBaseConfigurationHasBeenSet = false;
   bool m_storageConfigurationHasBeenSet = false;
+  bool m_metadataConfigurationsHasBeenSet = false;
+  bool m_userContextModeForRetrievalHasBeenSet = false;
+  bool m_trustedIdentitySourcesHasBeenSet = false;
 };
 
 }  // namespace Model

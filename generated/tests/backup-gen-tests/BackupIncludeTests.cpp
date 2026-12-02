@@ -65,6 +65,8 @@
 #include <aws/backup/model/CreateFrameworkResult.h>
 #include <aws/backup/model/CreateLegalHoldRequest.h>
 #include <aws/backup/model/CreateLegalHoldResult.h>
+#include <aws/backup/model/CreateLocalBackupVaultRequest.h>
+#include <aws/backup/model/CreateLocalBackupVaultResult.h>
 #include <aws/backup/model/CreateLogicallyAirGappedBackupVaultRequest.h>
 #include <aws/backup/model/CreateLogicallyAirGappedBackupVaultResult.h>
 #include <aws/backup/model/CreateReportPlanRequest.h>
@@ -272,6 +274,7 @@
 #include <aws/backup/model/ListTieringConfigurationsPaginationTraits.h>
 #include <aws/backup/model/ListTieringConfigurationsRequest.h>
 #include <aws/backup/model/ListTieringConfigurationsResult.h>
+#include <aws/backup/model/LocalBackupConfiguration.h>
 #include <aws/backup/model/MalwareScanner.h>
 #include <aws/backup/model/MissingParameterValueException.h>
 #include <aws/backup/model/MpaRevokeSessionStatus.h>
@@ -293,6 +296,7 @@
 #include <aws/backup/model/ReportJob.h>
 #include <aws/backup/model/ReportPlan.h>
 #include <aws/backup/model/ReportSetting.h>
+#include <aws/backup/model/ReportsInS3Configuration.h>
 #include <aws/backup/model/ResourceNotFoundException.h>
 #include <aws/backup/model/ResourceSelection.h>
 #include <aws/backup/model/RestoreAccessBackupVaultListMember.h>

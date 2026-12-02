@@ -54,8 +54,8 @@ class GitHubConfiguration {
 
   ///@{
   /**
-   * <p>The name of the GitHub organization to associate with the integration. If not
-   * specified, the integration is associated with the authenticated user's personal
+   * <p>Optional name of the GitHub organization to associate with the integration.
+   * If omitted, the integration is associated with the authenticated user's personal
    * account.</p>
    */
   inline const Aws::String& GetOrganizationName() const { return m_organizationName; }

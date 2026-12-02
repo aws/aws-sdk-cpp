@@ -119,6 +119,37 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Associates a transit gateway with a context store. The transit gateway must
+   * be registered with the global network of the context store, and can't be
+   * associated with more than one context store. The context store must be in the
+   * <code>AVAILABLE</code> state.</p> <p>The association is in the
+   * <code>ASSOCIATING</code> state when it's created, and changes to
+   * <code>ASSOCIATED</code> when it's complete.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateContextStore">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateContextStoreOutcome AssociateContextStore(const Model::AssociateContextStoreRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateContextStore that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AssociateContextStoreRequestT = Model::AssociateContextStoreRequest>
+  Model::AssociateContextStoreOutcomeCallable AssociateContextStoreCallable(const AssociateContextStoreRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::AssociateContextStore, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateContextStore that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AssociateContextStoreRequestT = Model::AssociateContextStoreRequest>
+  void AssociateContextStoreAsync(const AssociateContextStoreRequestT& request, const AssociateContextStoreResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::AssociateContextStore, request, handler, context);
+  }
+
+  /**
    * <p>Associates a customer gateway with a device and optionally, with a link. If
    * you specify a link, it must be associated with the specified device. </p> <p>You
    * can only associate customer gateways that are connected to a VPN attachment on a
@@ -180,6 +211,42 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void AssociateLinkAsync(const AssociateLinkRequestT& request, const AssociateLinkResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::AssociateLink, request, handler, context);
+  }
+
+  /**
+   * <p>Associates an AWS account with a network scope as a principal. The network
+   * scope must be in the <code>AVAILABLE</code> state, and the account can't already
+   * be a principal of the network scope in any state. To associate a principal
+   * again, disassociate it and wait until <code>ListNetworkScopePrincipals</code> no
+   * longer returns it. The principal is returned in a transitional state. To track
+   * it, call <code>ListNetworkScopePrincipals</code>. An association becomes
+   * <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is
+   * removed and is no longer returned.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateNetworkScopePrincipalOutcome AssociateNetworkScopePrincipal(
+      const Model::AssociateNetworkScopePrincipalRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateNetworkScopePrincipal that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename AssociateNetworkScopePrincipalRequestT = Model::AssociateNetworkScopePrincipalRequest>
+  Model::AssociateNetworkScopePrincipalOutcomeCallable AssociateNetworkScopePrincipalCallable(
+      const AssociateNetworkScopePrincipalRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::AssociateNetworkScopePrincipal, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateNetworkScopePrincipal that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename AssociateNetworkScopePrincipalRequestT = Model::AssociateNetworkScopePrincipalRequest>
+  void AssociateNetworkScopePrincipalAsync(const AssociateNetworkScopePrincipalRequestT& request,
+                                           const AssociateNetworkScopePrincipalResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::AssociateNetworkScopePrincipal, request, handler, context);
   }
 
   /**
@@ -303,6 +370,37 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void CreateConnectionAsync(const CreateConnectionRequestT& request, const CreateConnectionResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::CreateConnection, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a context store in a global network. A context store maintains
+   * context entries, such as security groups, subnets, and attachments, for the
+   * resources connected to the transit gateways that you associate with it.</p>
+   * <p>The context store is in the <code>PENDING</code> state when it's created, and
+   * changes to <code>AVAILABLE</code> when it's ready to use.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateContextStore">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateContextStoreOutcome CreateContextStore(const Model::CreateContextStoreRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateContextStore that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateContextStoreRequestT = Model::CreateContextStoreRequest>
+  Model::CreateContextStoreOutcomeCallable CreateContextStoreCallable(const CreateContextStoreRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateContextStore, request);
+  }
+
+  /**
+   * An Async wrapper for CreateContextStore that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateContextStoreRequestT = Model::CreateContextStoreRequest>
+  void CreateContextStoreAsync(const CreateContextStoreRequestT& request, const CreateContextStoreResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateContextStore, request, handler, context);
   }
 
   /**
@@ -472,6 +570,37 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Creates a network scope for AWS Ops Agent for networking. A network scope
+   * defines the AWS accounts and Regions that AWS Ops Agent for networking
+   * analyzes.</p> <p>The network scope starts in the <code>PENDING</code> state and
+   * moves to <code>AVAILABLE</code> when it's ready, or to <code>FAILED</code> if a
+   * prerequisite is missing. To associate accounts with it, call
+   * <code>AssociateNetworkScopePrincipal</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateNetworkScopeOutcome CreateNetworkScope(const Model::CreateNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateNetworkScope that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateNetworkScopeRequestT = Model::CreateNetworkScopeRequest>
+  Model::CreateNetworkScopeOutcomeCallable CreateNetworkScopeCallable(const CreateNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for CreateNetworkScope that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateNetworkScopeRequestT = Model::CreateNetworkScopeRequest>
+  void CreateNetworkScopeAsync(const CreateNetworkScopeRequestT& request, const CreateNetworkScopeResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateNetworkScope, request, handler, context);
+  }
+
+  /**
    * <p>Creates a new site in a global network.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSite">AWS
    * API Reference</a></p>
@@ -524,6 +653,110 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
                                           const CreateSiteToSiteVpnAttachmentResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::CreateSiteToSiteVpnAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic
+   * from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN
+   * network through a third-party Security Service Edge (SSE) provider for
+   * inspection, policy enforcement, and internet egress.</p> <p>You can create one
+   * SSE connect for each SSE provider in your account. The SSE provider must be
+   * available in each Amazon Web Services Region that you specify. To find these
+   * Regions, use <a>ListSSERegions</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSseConnectOutcome CreateSseConnect(const Model::CreateSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSseConnect that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateSseConnectRequestT = Model::CreateSseConnectRequest>
+  Model::CreateSseConnectOutcomeCallable CreateSseConnectCallable(const CreateSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSseConnect that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateSseConnectRequestT = Model::CreateSseConnectRequest>
+  void CreateSseConnectAsync(const CreateSseConnectRequestT& request, const CreateSseConnectResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateSseConnect, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an attachment between an SSE connect and a Cloud WAN core network. A
+   * core network uses a single attachment to an SSE connect for all Regions, so you
+   * don't specify an edge location. The SSE connect must be in the
+   * <code>AVAILABLE</code> state.</p> <p>The attachment propagates default routes
+   * (<code>0.0.0.0/0</code> and <code>::/0</code>) toward your core network. To send
+   * traffic to the SSE provider, place the attachment in a network function group
+   * and use a <code>send-to</code> segment action in your core network
+   * policy.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSseConnectAttachmentOutcome CreateSseConnectAttachment(
+      const Model::CreateSseConnectAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSseConnectAttachment that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateSseConnectAttachmentRequestT = Model::CreateSseConnectAttachmentRequest>
+  Model::CreateSseConnectAttachmentOutcomeCallable CreateSseConnectAttachmentCallable(
+      const CreateSseConnectAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateSseConnectAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSseConnectAttachment that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateSseConnectAttachmentRequestT = Model::CreateSseConnectAttachmentRequest>
+  void CreateSseConnectAttachmentAsync(const CreateSseConnectAttachmentRequestT& request,
+                                       const CreateSseConnectAttachmentResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateSseConnectAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an attachment between an SSE connect and a transit gateway. The
+   * attachment is in the Region of the transit gateway, which doesn't need to be one
+   * of the Regions of the SSE connect. The SSE connect must be in the
+   * <code>AVAILABLE</code> state.</p> <p>If another account owns the transit
+   * gateway, the attachment is in the <code>PENDING_ATTACHMENT_ACCEPTANCE</code>
+   * state until the transit gateway owner accepts it. You can't change the transit
+   * gateway of an attachment.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateSseConnectTransitGatewayAttachmentOutcome CreateSseConnectTransitGatewayAttachment(
+      const Model::CreateSseConnectTransitGatewayAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateSseConnectTransitGatewayAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateSseConnectTransitGatewayAttachmentRequestT = Model::CreateSseConnectTransitGatewayAttachmentRequest>
+  Model::CreateSseConnectTransitGatewayAttachmentOutcomeCallable CreateSseConnectTransitGatewayAttachmentCallable(
+      const CreateSseConnectTransitGatewayAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateSseConnectTransitGatewayAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for CreateSseConnectTransitGatewayAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateSseConnectTransitGatewayAttachmentRequestT = Model::CreateSseConnectTransitGatewayAttachmentRequest>
+  void CreateSseConnectTransitGatewayAttachmentAsync(
+      const CreateSseConnectTransitGatewayAttachmentRequestT& request,
+      const CreateSseConnectTransitGatewayAttachmentResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateSseConnectTransitGatewayAttachment, request, handler, context);
   }
 
   /**
@@ -691,6 +924,34 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void DeleteConnectionAsync(const DeleteConnectionRequestT& request, const DeleteConnectionResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::DeleteConnection, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a context store. The context store must be in the
+   * <code>AVAILABLE</code> state. You must disassociate all transit gateways from
+   * the context store before you can delete it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteContextStore">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteContextStoreOutcome DeleteContextStore(const Model::DeleteContextStoreRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteContextStore that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteContextStoreRequestT = Model::DeleteContextStoreRequest>
+  Model::DeleteContextStoreOutcomeCallable DeleteContextStoreCallable(const DeleteContextStoreRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DeleteContextStore, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteContextStore that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteContextStoreRequestT = Model::DeleteContextStoreRequest>
+  void DeleteContextStoreAsync(const DeleteContextStoreRequestT& request, const DeleteContextStoreResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DeleteContextStore, request, handler, context);
   }
 
   /**
@@ -862,6 +1123,40 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Deletes a network scope. You can delete a network scope that is in the
+   * <code>AVAILABLE</code>, <code>UPDATING</code>, or <code>FAILED</code> state. The
+   * response returns the network scope in the <code>DELETING</code> state.
+   * <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return the
+   * network scope while it's being deleted and for 2 hours after it's deleted. This
+   * operation is idempotent: if the network scope is already <code>DELETING</code>,
+   * or it became <code>DELETED</code> less than 2 hours ago, the operation returns
+   * it unchanged. After that, the operation returns
+   * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteNetworkScopeOutcome DeleteNetworkScope(const Model::DeleteNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteNetworkScope that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteNetworkScopeRequestT = Model::DeleteNetworkScopeRequest>
+  Model::DeleteNetworkScopeOutcomeCallable DeleteNetworkScopeCallable(const DeleteNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DeleteNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteNetworkScope that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteNetworkScopeRequestT = Model::DeleteNetworkScopeRequest>
+  void DeleteNetworkScopeAsync(const DeleteNetworkScopeRequestT& request, const DeleteNetworkScopeResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DeleteNetworkScope, request, handler, context);
+  }
+
+  /**
    * <p>Deletes an existing peering connection.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeletePeering">AWS
    * API Reference</a></p>
@@ -938,6 +1233,66 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void DeleteSiteAsync(const DeleteSiteRequestT& request, const DeleteSiteResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::DeleteSite, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an SSE connect. You must delete all attachments of the SSE connect
+   * before you delete it. Deleting an SSE connect doesn't cancel your subscription
+   * with the SSE provider.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSseConnectOutcome DeleteSseConnect(const Model::DeleteSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSseConnect that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteSseConnectRequestT = Model::DeleteSseConnectRequest>
+  Model::DeleteSseConnectOutcomeCallable DeleteSseConnectCallable(const DeleteSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DeleteSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSseConnect that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteSseConnectRequestT = Model::DeleteSseConnectRequest>
+  void DeleteSseConnectAsync(const DeleteSseConnectRequestT& request, const DeleteSseConnectResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DeleteSseConnect, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an SSE connect transit gateway attachment. Before you delete the
+   * attachment, update the transit gateway route tables that direct traffic to
+   * it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteSseConnectTransitGatewayAttachmentOutcome DeleteSseConnectTransitGatewayAttachment(
+      const Model::DeleteSseConnectTransitGatewayAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteSseConnectTransitGatewayAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteSseConnectTransitGatewayAttachmentRequestT = Model::DeleteSseConnectTransitGatewayAttachmentRequest>
+  Model::DeleteSseConnectTransitGatewayAttachmentOutcomeCallable DeleteSseConnectTransitGatewayAttachmentCallable(
+      const DeleteSseConnectTransitGatewayAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DeleteSseConnectTransitGatewayAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteSseConnectTransitGatewayAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteSseConnectTransitGatewayAttachmentRequestT = Model::DeleteSseConnectTransitGatewayAttachmentRequest>
+  void DeleteSseConnectTransitGatewayAttachmentAsync(
+      const DeleteSseConnectTransitGatewayAttachmentRequestT& request,
+      const DeleteSseConnectTransitGatewayAttachmentResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DeleteSseConnectTransitGatewayAttachment, request, handler, context);
   }
 
   /**
@@ -1029,6 +1384,36 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Disassociates a transit gateway from a context store. The association must be
+   * in the <code>ASSOCIATED</code> or <code>FAILED</code> state. The association
+   * stays in the <code>DISASSOCIATING</code> state until the disassociation
+   * completes.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateContextStore">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateContextStoreOutcome DisassociateContextStore(const Model::DisassociateContextStoreRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateContextStore that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DisassociateContextStoreRequestT = Model::DisassociateContextStoreRequest>
+  Model::DisassociateContextStoreOutcomeCallable DisassociateContextStoreCallable(const DisassociateContextStoreRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DisassociateContextStore, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateContextStore that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DisassociateContextStoreRequestT = Model::DisassociateContextStoreRequest>
+  void DisassociateContextStoreAsync(const DisassociateContextStoreRequestT& request,
+                                     const DisassociateContextStoreResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DisassociateContextStore, request, handler, context);
+  }
+
+  /**
    * <p>Disassociates a customer gateway from a device and a link.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateCustomerGateway">AWS
@@ -1084,6 +1469,43 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void DisassociateLinkAsync(const DisassociateLinkRequestT& request, const DisassociateLinkResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::DisassociateLink, request, handler, context);
+  }
+
+  /**
+   * <p>Disassociates a principal from a network scope. The network scope must be in
+   * the <code>AVAILABLE</code> state. This operation is idempotent: if the principal
+   * is already <code>DISASSOCIATING</code>, the operation returns it unchanged. When
+   * the removal is complete, the principal is deleted, and later requests return
+   * <code>ResourceNotFoundException</code>. The principal is returned in a
+   * transitional state. To track it, call <code>ListNetworkScopePrincipals</code>.
+   * An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A
+   * disassociated principal is removed and is no longer returned.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateNetworkScopePrincipalOutcome DisassociateNetworkScopePrincipal(
+      const Model::DisassociateNetworkScopePrincipalRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateNetworkScopePrincipal that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DisassociateNetworkScopePrincipalRequestT = Model::DisassociateNetworkScopePrincipalRequest>
+  Model::DisassociateNetworkScopePrincipalOutcomeCallable DisassociateNetworkScopePrincipalCallable(
+      const DisassociateNetworkScopePrincipalRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DisassociateNetworkScopePrincipal, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateNetworkScopePrincipal that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DisassociateNetworkScopePrincipalRequestT = Model::DisassociateNetworkScopePrincipalRequest>
+  void DisassociateNetworkScopePrincipalAsync(const DisassociateNetworkScopePrincipalRequestT& request,
+                                              const DisassociateNetworkScopePrincipalResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DisassociateNetworkScopePrincipal, request, handler, context);
   }
 
   /**
@@ -1253,6 +1675,89 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void GetConnectionsAsync(const GetConnectionsRequestT& request, const GetConnectionsResponseReceivedHandler& handler,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::GetConnections, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about a context store.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStore">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetContextStoreOutcome GetContextStore(const Model::GetContextStoreRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetContextStore that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetContextStoreRequestT = Model::GetContextStoreRequest>
+  Model::GetContextStoreOutcomeCallable GetContextStoreCallable(const GetContextStoreRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetContextStore, request);
+  }
+
+  /**
+   * An Async wrapper for GetContextStore that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetContextStoreRequestT = Model::GetContextStoreRequest>
+  void GetContextStoreAsync(const GetContextStoreRequestT& request, const GetContextStoreResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetContextStore, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about the association between a context store and a
+   * transit gateway.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStoreAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetContextStoreAssociationOutcome GetContextStoreAssociation(
+      const Model::GetContextStoreAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetContextStoreAssociation that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetContextStoreAssociationRequestT = Model::GetContextStoreAssociationRequest>
+  Model::GetContextStoreAssociationOutcomeCallable GetContextStoreAssociationCallable(
+      const GetContextStoreAssociationRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetContextStoreAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for GetContextStoreAssociation that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetContextStoreAssociationRequestT = Model::GetContextStoreAssociationRequest>
+  void GetContextStoreAssociationAsync(const GetContextStoreAssociationRequestT& request,
+                                       const GetContextStoreAssociationResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetContextStoreAssociation, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the current version of the context entries of a context store. The
+   * context store must be in the <code>AVAILABLE</code> state.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextVersion">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetContextVersionOutcome GetContextVersion(const Model::GetContextVersionRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetContextVersion that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetContextVersionRequestT = Model::GetContextVersionRequest>
+  Model::GetContextVersionOutcomeCallable GetContextVersionCallable(const GetContextVersionRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetContextVersion, request);
+  }
+
+  /**
+   * An Async wrapper for GetContextVersion that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetContextVersionRequestT = Model::GetContextVersionRequest>
+  void GetContextVersionAsync(const GetContextVersionRequestT& request, const GetContextVersionResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetContextVersion, request, handler, context);
   }
 
   /**
@@ -1623,6 +2128,31 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Returns information about a network scope.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetNetworkScopeOutcome GetNetworkScope(const Model::GetNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetNetworkScope that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetNetworkScopeRequestT = Model::GetNetworkScopeRequest>
+  Model::GetNetworkScopeOutcomeCallable GetNetworkScopeCallable(const GetNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for GetNetworkScope that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetNetworkScopeRequestT = Model::GetNetworkScopeRequest>
+  void GetNetworkScopeAsync(const GetNetworkScopeRequestT& request, const GetNetworkScopeResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetNetworkScope, request, handler, context);
+  }
+
+  /**
    * <p>Gets the network telemetry of the specified global network.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkTelemetry">AWS
@@ -1756,6 +2286,120 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void GetSitesAsync(const GetSitesRequestT& request, const GetSitesResponseReceivedHandler& handler,
                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::GetSites, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about an SSE connect, including its state, link status,
+   * Regions, and peer health.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectOutcome GetSseConnect(const Model::GetSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnect that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetSseConnectRequestT = Model::GetSseConnectRequest>
+  Model::GetSseConnectOutcomeCallable GetSseConnectCallable(const GetSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnect that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetSseConnectRequestT = Model::GetSseConnectRequest>
+  void GetSseConnectAsync(const GetSseConnectRequestT& request, const GetSseConnectResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnect, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about an attachment between an SSE connect and a Cloud
+   * WAN core network.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectAttachmentOutcome GetSseConnectAttachment(const Model::GetSseConnectAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnectAttachment that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetSseConnectAttachmentRequestT = Model::GetSseConnectAttachmentRequest>
+  Model::GetSseConnectAttachmentOutcomeCallable GetSseConnectAttachmentCallable(const GetSseConnectAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnectAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnectAttachment that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetSseConnectAttachmentRequestT = Model::GetSseConnectAttachmentRequest>
+  void GetSseConnectAttachmentAsync(const GetSseConnectAttachmentRequestT& request,
+                                    const GetSseConnectAttachmentResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnectAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the routes of an SSE connect in a Region. You can filter the routes by
+   * destination CIDR block or by route destination. Results are paginated. Use the
+   * <code>NextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectRoutesOutcome GetSseConnectRoutes(const Model::GetSseConnectRoutesRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnectRoutes that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetSseConnectRoutesRequestT = Model::GetSseConnectRoutesRequest>
+  Model::GetSseConnectRoutesOutcomeCallable GetSseConnectRoutesCallable(const GetSseConnectRoutesRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnectRoutes, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnectRoutes that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetSseConnectRoutesRequestT = Model::GetSseConnectRoutesRequest>
+  void GetSseConnectRoutesAsync(const GetSseConnectRoutesRequestT& request, const GetSseConnectRoutesResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnectRoutes, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about an SSE connect transit gateway attachment,
+   * including the ID of the underlying transit gateway attachment.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSseConnectTransitGatewayAttachmentOutcome GetSseConnectTransitGatewayAttachment(
+      const Model::GetSseConnectTransitGatewayAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetSseConnectTransitGatewayAttachment that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename GetSseConnectTransitGatewayAttachmentRequestT = Model::GetSseConnectTransitGatewayAttachmentRequest>
+  Model::GetSseConnectTransitGatewayAttachmentOutcomeCallable GetSseConnectTransitGatewayAttachmentCallable(
+      const GetSseConnectTransitGatewayAttachmentRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetSseConnectTransitGatewayAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for GetSseConnectTransitGatewayAttachment that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename GetSseConnectTransitGatewayAttachmentRequestT = Model::GetSseConnectTransitGatewayAttachmentRequest>
+  void GetSseConnectTransitGatewayAttachmentAsync(const GetSseConnectTransitGatewayAttachmentRequestT& request,
+                                                  const GetSseConnectTransitGatewayAttachmentResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetSseConnectTransitGatewayAttachment, request, handler, context);
   }
 
   /**
@@ -2018,6 +2662,155 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Returns the context entries that were added to or removed from a context
+   * store after the specified version. The context store must be in the
+   * <code>AVAILABLE</code> state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextChanges">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListContextChangesOutcome ListContextChanges(const Model::ListContextChangesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListContextChanges that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListContextChangesRequestT = Model::ListContextChangesRequest>
+  Model::ListContextChangesOutcomeCallable ListContextChangesCallable(const ListContextChangesRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListContextChanges, request);
+  }
+
+  /**
+   * An Async wrapper for ListContextChanges that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListContextChangesRequestT = Model::ListContextChangesRequest>
+  void ListContextChangesAsync(const ListContextChangesRequestT& request, const ListContextChangesResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListContextChanges, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the transit gateway associations of a context store.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStoreAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListContextStoreAssociationsOutcome ListContextStoreAssociations(
+      const Model::ListContextStoreAssociationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListContextStoreAssociations that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListContextStoreAssociationsRequestT = Model::ListContextStoreAssociationsRequest>
+  Model::ListContextStoreAssociationsOutcomeCallable ListContextStoreAssociationsCallable(
+      const ListContextStoreAssociationsRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListContextStoreAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for ListContextStoreAssociations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListContextStoreAssociationsRequestT = Model::ListContextStoreAssociationsRequest>
+  void ListContextStoreAssociationsAsync(const ListContextStoreAssociationsRequestT& request,
+                                         const ListContextStoreAssociationsResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListContextStoreAssociations, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the context stores in your account. You can optionally return only
+   * the context stores in a specific global network.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStores">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListContextStoresOutcome ListContextStores(const Model::ListContextStoresRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListContextStores that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListContextStoresRequestT = Model::ListContextStoresRequest>
+  Model::ListContextStoresOutcomeCallable ListContextStoresCallable(const ListContextStoresRequestT& request = {}) const {
+    return SubmitCallable(&NetworkManagerClient::ListContextStores, request);
+  }
+
+  /**
+   * An Async wrapper for ListContextStores that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListContextStoresRequestT = Model::ListContextStoresRequest>
+  void ListContextStoresAsync(const ListContextStoresResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                              const ListContextStoresRequestT& request = {}) const {
+    return SubmitAsync(&NetworkManagerClient::ListContextStores, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the context entries of a context store, and the version of the
+   * context entries. To get the context entries that were added or removed after
+   * this version, specify the returned <code>VersionId</code> in a
+   * <code>ListContextChanges</code> request. The context store must be in the
+   * <code>AVAILABLE</code> state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContexts">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListContextsOutcome ListContexts(const Model::ListContextsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListContexts that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListContextsRequestT = Model::ListContextsRequest>
+  Model::ListContextsOutcomeCallable ListContextsCallable(const ListContextsRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListContexts, request);
+  }
+
+  /**
+   * An Async wrapper for ListContexts that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListContextsRequestT = Model::ListContextsRequest>
+  void ListContextsAsync(const ListContextsRequestT& request, const ListContextsResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListContexts, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the routes that a core network policy version produces in a segment
+   * or network function group at an edge location. Each route shows how it changes
+   * compared to the current routes of the core network.</p> <p>Before you call this
+   * operation, use <code>StartCoreNetworkPolicyDryRun</code> to start a dry run of
+   * the policy version, and wait for the dry run to reach the <code>AVAILABLE</code>
+   * state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListCoreNetworkDryRunRoutesOutcome ListCoreNetworkDryRunRoutes(
+      const Model::ListCoreNetworkDryRunRoutesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListCoreNetworkDryRunRoutes that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListCoreNetworkDryRunRoutesRequestT = Model::ListCoreNetworkDryRunRoutesRequest>
+  Model::ListCoreNetworkDryRunRoutesOutcomeCallable ListCoreNetworkDryRunRoutesCallable(
+      const ListCoreNetworkDryRunRoutesRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListCoreNetworkDryRunRoutes, request);
+  }
+
+  /**
+   * An Async wrapper for ListCoreNetworkDryRunRoutes that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListCoreNetworkDryRunRoutesRequestT = Model::ListCoreNetworkDryRunRoutesRequest>
+  void ListCoreNetworkDryRunRoutesAsync(const ListCoreNetworkDryRunRoutesRequestT& request,
+                                        const ListCoreNetworkDryRunRoutesResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListCoreNetworkDryRunRoutes, request, handler, context);
+  }
+
+  /**
    * <p>Returns a list of core network policy versions.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkPolicyVersions">AWS
    * API Reference</a></p>
@@ -2135,6 +2928,66 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Lists the principals associated with a network scope. Results are paginated.
+   * To get the next page of results, use <code>NextToken</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListNetworkScopePrincipalsOutcome ListNetworkScopePrincipals(
+      const Model::ListNetworkScopePrincipalsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListNetworkScopePrincipals that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListNetworkScopePrincipalsRequestT = Model::ListNetworkScopePrincipalsRequest>
+  Model::ListNetworkScopePrincipalsOutcomeCallable ListNetworkScopePrincipalsCallable(
+      const ListNetworkScopePrincipalsRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListNetworkScopePrincipals, request);
+  }
+
+  /**
+   * An Async wrapper for ListNetworkScopePrincipals that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListNetworkScopePrincipalsRequestT = Model::ListNetworkScopePrincipalsRequest>
+  void ListNetworkScopePrincipalsAsync(const ListNetworkScopePrincipalsRequestT& request,
+                                       const ListNetworkScopePrincipalsResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListNetworkScopePrincipals, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the network scopes owned by your AWS account in the current Region.
+   * Results are paginated. To get the next page of results, use
+   * <code>NextToken</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListNetworkScopesOutcome ListNetworkScopes(const Model::ListNetworkScopesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListNetworkScopes that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListNetworkScopesRequestT = Model::ListNetworkScopesRequest>
+  Model::ListNetworkScopesOutcomeCallable ListNetworkScopesCallable(const ListNetworkScopesRequestT& request = {}) const {
+    return SubmitCallable(&NetworkManagerClient::ListNetworkScopes, request);
+  }
+
+  /**
+   * An Async wrapper for ListNetworkScopes that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListNetworkScopesRequestT = Model::ListNetworkScopesRequest>
+  void ListNetworkScopesAsync(const ListNetworkScopesResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                              const ListNetworkScopesRequestT& request = {}) const {
+    return SubmitAsync(&NetworkManagerClient::ListNetworkScopes, request, handler, context);
+  }
+
+  /**
    * <p>Gets the status of the Service Linked Role (SLR) deployment for the accounts
    * in a given Amazon Web Services Organization.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListOrganizationServiceAccessStatus">AWS
@@ -2188,6 +3041,94 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                          const ListPeeringsRequestT& request = {}) const {
     return SubmitAsync(&NetworkManagerClient::ListPeerings, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the Regions where an SSE provider is available. You can specify these
+   * Regions when you create or update an SSE connect. Results are paginated. Use the
+   * <code>NextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSSERegionsOutcome ListSSERegions(const Model::ListSSERegionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListSSERegions that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListSSERegionsRequestT = Model::ListSSERegionsRequest>
+  Model::ListSSERegionsOutcomeCallable ListSSERegionsCallable(const ListSSERegionsRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListSSERegions, request);
+  }
+
+  /**
+   * An Async wrapper for ListSSERegions that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListSSERegionsRequestT = Model::ListSSERegionsRequest>
+  void ListSSERegionsAsync(const ListSSERegionsRequestT& request, const ListSSERegionsResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListSSERegions, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the SSE connect transit gateway attachments in your account. You can
+   * return only the attachments of a specific SSE connect. Results are paginated.
+   * Use the <code>NextToken</code> parameter to retrieve additional
+   * results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSseConnectTransitGatewayAttachmentsOutcome ListSseConnectTransitGatewayAttachments(
+      const Model::ListSseConnectTransitGatewayAttachmentsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListSseConnectTransitGatewayAttachments that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename ListSseConnectTransitGatewayAttachmentsRequestT = Model::ListSseConnectTransitGatewayAttachmentsRequest>
+  Model::ListSseConnectTransitGatewayAttachmentsOutcomeCallable ListSseConnectTransitGatewayAttachmentsCallable(
+      const ListSseConnectTransitGatewayAttachmentsRequestT& request = {}) const {
+    return SubmitCallable(&NetworkManagerClient::ListSseConnectTransitGatewayAttachments, request);
+  }
+
+  /**
+   * An Async wrapper for ListSseConnectTransitGatewayAttachments that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename ListSseConnectTransitGatewayAttachmentsRequestT = Model::ListSseConnectTransitGatewayAttachmentsRequest>
+  void ListSseConnectTransitGatewayAttachmentsAsync(const ListSseConnectTransitGatewayAttachmentsResponseReceivedHandler& handler,
+                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                    const ListSseConnectTransitGatewayAttachmentsRequestT& request = {}) const {
+    return SubmitAsync(&NetworkManagerClient::ListSseConnectTransitGatewayAttachments, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the SSE connects in your account. Results are paginated. Use the
+   * <code>NextToken</code> parameter to retrieve additional results.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListSseConnectsOutcome ListSseConnects(const Model::ListSseConnectsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListSseConnects that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListSseConnectsRequestT = Model::ListSseConnectsRequest>
+  Model::ListSseConnectsOutcomeCallable ListSseConnectsCallable(const ListSseConnectsRequestT& request = {}) const {
+    return SubmitCallable(&NetworkManagerClient::ListSseConnects, request);
+  }
+
+  /**
+   * An Async wrapper for ListSseConnects that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListSseConnectsRequestT = Model::ListSseConnectsRequest>
+  void ListSseConnectsAsync(const ListSseConnectsResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                            const ListSseConnectsRequestT& request = {}) const {
+    return SubmitAsync(&NetworkManagerClient::ListSseConnects, request, handler, context);
   }
 
   /**
@@ -2423,6 +3364,42 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Starts a dry run of a core network policy version. A dry run calculates the
+   * routes that the policy version produces, without applying the policy version to
+   * your core network. Use <code>ListCoreNetworkDryRunRoutes</code> to compare these
+   * routes to the current routes of your core network.</p> <p>The dry run is in the
+   * <code>PENDING</code> state when it starts, and changes to <code>AVAILABLE</code>
+   * when its results are ready. To check the state of a dry run, call
+   * <code>GetCoreNetworkPolicy</code> and check the <code>DryRunState</code> of the
+   * policy version.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartCoreNetworkPolicyDryRunOutcome StartCoreNetworkPolicyDryRun(
+      const Model::StartCoreNetworkPolicyDryRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartCoreNetworkPolicyDryRun that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StartCoreNetworkPolicyDryRunRequestT = Model::StartCoreNetworkPolicyDryRunRequest>
+  Model::StartCoreNetworkPolicyDryRunOutcomeCallable StartCoreNetworkPolicyDryRunCallable(
+      const StartCoreNetworkPolicyDryRunRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::StartCoreNetworkPolicyDryRun, request);
+  }
+
+  /**
+   * An Async wrapper for StartCoreNetworkPolicyDryRun that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartCoreNetworkPolicyDryRunRequestT = Model::StartCoreNetworkPolicyDryRunRequest>
+  void StartCoreNetworkPolicyDryRunAsync(const StartCoreNetworkPolicyDryRunRequestT& request,
+                                         const StartCoreNetworkPolicyDryRunResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::StartCoreNetworkPolicyDryRun, request, handler, context);
+  }
+
+  /**
    * <p>Enables the Network Manager service for an Amazon Web Services Organization.
    * This can only be called by a management account within the organization.
    * </p><p><h3>See Also:</h3>   <a
@@ -2600,6 +3577,33 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Updates the description of a context store. The context store must be in the
+   * <code>AVAILABLE</code> state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateContextStore">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateContextStoreOutcome UpdateContextStore(const Model::UpdateContextStoreRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateContextStore that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateContextStoreRequestT = Model::UpdateContextStoreRequest>
+  Model::UpdateContextStoreOutcomeCallable UpdateContextStoreCallable(const UpdateContextStoreRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::UpdateContextStore, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateContextStore that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateContextStoreRequestT = Model::UpdateContextStoreRequest>
+  void UpdateContextStoreAsync(const UpdateContextStoreRequestT& request, const UpdateContextStoreResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::UpdateContextStore, request, handler, context);
+  }
+
+  /**
    * <p>Updates the description of a core network.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateCoreNetwork">AWS
    * API Reference</a></p>
@@ -2765,6 +3769,38 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Updates the name or the Regions of a network scope. You must specify at least
+   * one of <code>Name</code> or <code>NetworkScopeRegions</code>. The network scope
+   * must be in the <code>AVAILABLE</code> state. You can't change the access mode of
+   * a network scope.</p> <p>A change to the Regions takes effect asynchronously, and
+   * the network scope is in the <code>UPDATING</code> state until the change is
+   * complete. A change to the name only takes effect immediately.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateNetworkScopeOutcome UpdateNetworkScope(const Model::UpdateNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateNetworkScope that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateNetworkScopeRequestT = Model::UpdateNetworkScopeRequest>
+  Model::UpdateNetworkScopeOutcomeCallable UpdateNetworkScopeCallable(const UpdateNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::UpdateNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateNetworkScope that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateNetworkScopeRequestT = Model::UpdateNetworkScopeRequest>
+  void UpdateNetworkScopeAsync(const UpdateNetworkScopeRequestT& request, const UpdateNetworkScopeResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::UpdateNetworkScope, request, handler, context);
+  }
+
+  /**
    * <p>Updates the information for an existing site. To remove information for any
    * of the parameters, specify an empty string.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSite">AWS
@@ -2788,6 +3824,37 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void UpdateSiteAsync(const UpdateSiteRequestT& request, const UpdateSiteResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::UpdateSite, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the description or the Regions of an SSE connect. Specify at least
+   * one of <code>Description</code> or <code>SseRegions</code>. You can't change the
+   * SSE provider. The SSE connect must be in the <code>AVAILABLE</code> state.</p>
+   * <p>You can't remove a Region while a core network is attached to the SSE connect
+   * in that Region. Update the core network attachment first.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateSseConnectOutcome UpdateSseConnect(const Model::UpdateSseConnectRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateSseConnect that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateSseConnectRequestT = Model::UpdateSseConnectRequest>
+  Model::UpdateSseConnectOutcomeCallable UpdateSseConnectCallable(const UpdateSseConnectRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::UpdateSseConnect, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateSseConnect that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateSseConnectRequestT = Model::UpdateSseConnectRequest>
+  void UpdateSseConnectAsync(const UpdateSseConnectRequestT& request, const UpdateSseConnectResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::UpdateSseConnect, request, handler, context);
   }
 
   /**

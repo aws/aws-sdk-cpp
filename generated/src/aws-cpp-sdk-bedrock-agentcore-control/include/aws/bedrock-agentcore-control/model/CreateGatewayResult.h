@@ -8,6 +8,7 @@
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerType.h>
 #include <aws/bedrock-agentcore-control/model/CustomTransformConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/DomainOverride.h>
 #include <aws/bedrock-agentcore-control/model/ExceptionLevel.h>
 #include <aws/bedrock-agentcore-control/model/GatewayInterceptorConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/GatewayPolicyEngineConfiguration.h>
@@ -426,6 +427,43 @@ class CreateGatewayResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The public domain names that the gateway advertises in its OAuth discovery
+   * URLs instead of the inbound Host header.</p>
+   */
+  inline const DomainOverride& GetDomainOverride() const { return m_domainOverride; }
+  template <typename DomainOverrideT = DomainOverride>
+  void SetDomainOverride(DomainOverrideT&& value) {
+    m_domainOverrideHasBeenSet = true;
+    m_domainOverride = std::forward<DomainOverrideT>(value);
+  }
+  template <typename DomainOverrideT = DomainOverride>
+  CreateGatewayResult& WithDomainOverride(DomainOverrideT&& value) {
+    SetDomainOverride(std::forward<DomainOverrideT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the
+   * gateway. The template defines the workload identity format of the gateway and
+   * grants permission for the gateway to render the workload identity.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  CreateGatewayResult& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -486,6 +524,10 @@ class CreateGatewayResult {
 
   WafConfiguration m_wafConfiguration;
 
+  DomainOverride m_domainOverride;
+
+  Aws::String m_workloadIdentityTemplateArn;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_gatewayArnHasBeenSet = false;
@@ -510,6 +552,8 @@ class CreateGatewayResult {
   bool m_exceptionLevelHasBeenSet = false;
   bool m_webAclArnHasBeenSet = false;
   bool m_wafConfigurationHasBeenSet = false;
+  bool m_domainOverrideHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

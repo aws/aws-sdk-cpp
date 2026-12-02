@@ -98,6 +98,39 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   virtual Aws::String GenerateConnectAuthToken(const char* dbHostName, const char* dbRegion, unsigned port, const char* dbUserName) const;
 
   /**
+   * <p>Adds an Aurora DB cluster to a DB cluster group.</p> <p>The DB cluster must
+   * use the same database engine as the DB cluster group. The DB cluster's
+   * maintenance window can't overlap the backup window of the DB cluster group, and
+   * its backup retention period must be at least the backup retention period of the
+   * DB cluster group.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/AddDBClusterToDBClusterGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AddDBClusterToDBClusterGroupOutcome AddDBClusterToDBClusterGroup(
+      const Model::AddDBClusterToDBClusterGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for AddDBClusterToDBClusterGroup that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename AddDBClusterToDBClusterGroupRequestT = Model::AddDBClusterToDBClusterGroupRequest>
+  Model::AddDBClusterToDBClusterGroupOutcomeCallable AddDBClusterToDBClusterGroupCallable(
+      const AddDBClusterToDBClusterGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::AddDBClusterToDBClusterGroup, request);
+  }
+
+  /**
+   * An Async wrapper for AddDBClusterToDBClusterGroup that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AddDBClusterToDBClusterGroupRequestT = Model::AddDBClusterToDBClusterGroupRequest>
+  void AddDBClusterToDBClusterGroupAsync(const AddDBClusterToDBClusterGroupRequestT& request,
+                                         const AddDBClusterToDBClusterGroupResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::AddDBClusterToDBClusterGroup, request, handler, context);
+  }
+
+  /**
    * <p>Associates an Identity and Access Management (IAM) role with a DB
    * cluster.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/AddRoleToDBCluster">AWS
@@ -622,6 +655,42 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root
+   * DB cluster of the branch. Amazon Relational Database Service (Amazon RDS)
+   * creates the branch as an isolated, writable copy of the DB cluster with its own
+   * endpoint, for development and testing.</p> <p>Every branch has a time to live
+   * (TTL). When the TTL ends, Amazon RDS deletes the branch.</p> <p>A DB cluster can
+   * have up to 50 branches, or up to 10 branches for a free plan account. Branches
+   * that are being deleted count toward this quota. For the quota on branches per
+   * account, see <a
+   * href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html">Quotas
+   * for Amazon Aurora</a> in the <i>Amazon Aurora User Guide</i>.</p>
+   * <p>CreateBranch returns the branch with the status
+   * <code>creating</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateBranch">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateBranchOutcome CreateBranch(const Model::CreateBranchRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateBranch that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename CreateBranchRequestT = Model::CreateBranchRequest>
+  Model::CreateBranchOutcomeCallable CreateBranchCallable(const CreateBranchRequestT& request) const {
+    return SubmitCallable(&RDSClient::CreateBranch, request);
+  }
+
+  /**
+   * An Async wrapper for CreateBranch that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename CreateBranchRequestT = Model::CreateBranchRequest>
+  void CreateBranchAsync(const CreateBranchRequestT& request, const CreateBranchResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::CreateBranch, request, handler, context);
+  }
+
+  /**
    * <p>Creates a custom DB engine version (CEV).</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateCustomDBEngineVersion">AWS
    * API Reference</a></p>
@@ -740,7 +809,9 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
    * use the <code>WithExpressConfiguration</code> parameter to create an Aurora DB
    * Cluster with express configuration and create cluster in seconds. Express
    * configuration provides a cluster with a writer instance and feature specific
-   * values set to all other input parameters of this API. </p> <p>You can use the
+   * values set to all other input parameters of this API. </p> <p>To create an
+   * Aurora PostgreSQL DB cluster without VPC networking, see
+   * <code>EnableVPCNetworking</code>.</p> <p>You can use the
    * <code>AssociatedRoles</code> parameter to associate one or more Amazon Web
    * Services Identity and Access Management (IAM) roles with an Aurora DB cluster.
    * Each associated role lets the DB cluster access other Amazon Web Services on
@@ -796,6 +867,65 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
                                     const CreateDBClusterEndpointResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RDSClient::CreateDBClusterEndpoint, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters
+   * that Amazon RDS backs up, restores, and upgrades together. After you create a DB
+   * cluster group, use <code>AddDBClusterToDBClusterGroup</code> to add DB clusters
+   * to it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateDBClusterGroupOutcome CreateDBClusterGroup(const Model::CreateDBClusterGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateDBClusterGroup that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateDBClusterGroupRequestT = Model::CreateDBClusterGroupRequest>
+  Model::CreateDBClusterGroupOutcomeCallable CreateDBClusterGroupCallable(const CreateDBClusterGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::CreateDBClusterGroup, request);
+  }
+
+  /**
+   * An Async wrapper for CreateDBClusterGroup that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateDBClusterGroupRequestT = Model::CreateDBClusterGroupRequest>
+  void CreateDBClusterGroupAsync(const CreateDBClusterGroupRequestT& request, const CreateDBClusterGroupResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::CreateDBClusterGroup, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a snapshot of a DB cluster group. The snapshot contains a consistent
+   * snapshot of each member DB cluster.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupSnapshot">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateDBClusterGroupSnapshotOutcome CreateDBClusterGroupSnapshot(
+      const Model::CreateDBClusterGroupSnapshotRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateDBClusterGroupSnapshot that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateDBClusterGroupSnapshotRequestT = Model::CreateDBClusterGroupSnapshotRequest>
+  Model::CreateDBClusterGroupSnapshotOutcomeCallable CreateDBClusterGroupSnapshotCallable(
+      const CreateDBClusterGroupSnapshotRequestT& request) const {
+    return SubmitCallable(&RDSClient::CreateDBClusterGroupSnapshot, request);
+  }
+
+  /**
+   * An Async wrapper for CreateDBClusterGroupSnapshot that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateDBClusterGroupSnapshotRequestT = Model::CreateDBClusterGroupSnapshotRequest>
+  void CreateDBClusterGroupSnapshotAsync(const CreateDBClusterGroupSnapshotRequestT& request,
+                                         const CreateDBClusterGroupSnapshotResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::CreateDBClusterGroupSnapshot, request, handler, context);
   }
 
   /**
@@ -1185,6 +1315,35 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Creates a data group in an Aurora DB cluster. A data group is a container for
+   * one or more databases in an Aurora DB cluster that you manage as a single
+   * unit.</p> <p>Creating a data group is asynchronous. The data group has the
+   * status <code>creating</code> until it becomes <code>active</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDataGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateDataGroupOutcome CreateDataGroup(const Model::CreateDataGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateDataGroup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename CreateDataGroupRequestT = Model::CreateDataGroupRequest>
+  Model::CreateDataGroupOutcomeCallable CreateDataGroupCallable(const CreateDataGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::CreateDataGroup, request);
+  }
+
+  /**
+   * An Async wrapper for CreateDataGroup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename CreateDataGroupRequestT = Model::CreateDataGroupRequest>
+  void CreateDataGroupAsync(const CreateDataGroupRequestT& request, const CreateDataGroupResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::CreateDataGroup, request, handler, context);
+  }
+
+  /**
    * <p>Creates an RDS event notification subscription. This operation requires a
    * topic Amazon Resource Name (ARN) created by either the RDS console, the SNS
    * console, or the SNS API. To obtain an ARN with SNS, you must create a topic in
@@ -1390,6 +1549,34 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Deletes a branch. Amazon RDS sets the status of the branch to
+   * <code>deleting</code> and deletes it asynchronously.</p> <p>You can't delete a
+   * branch that other branches were created from. Delete those branches
+   * first.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteBranch">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteBranchOutcome DeleteBranch(const Model::DeleteBranchRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteBranch that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename DeleteBranchRequestT = Model::DeleteBranchRequest>
+  Model::DeleteBranchOutcomeCallable DeleteBranchCallable(const DeleteBranchRequestT& request) const {
+    return SubmitCallable(&RDSClient::DeleteBranch, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteBranch that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename DeleteBranchRequestT = Model::DeleteBranchRequest>
+  void DeleteBranchAsync(const DeleteBranchRequestT& request, const DeleteBranchResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::DeleteBranch, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a custom engine version. To run this command, make sure you meet the
    * following prerequisites:</p> <ul> <li> <p>The CEV must not be the default for
    * RDS Custom. If it is, change the default before running this command.</p> </li>
@@ -1438,7 +1625,10 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
    * and can't be recovered. Manual DB cluster snapshots of the specified DB cluster
    * are not deleted.</p> <p>If you're deleting a Multi-AZ DB cluster with read
    * replicas, all cluster members are terminated and read replicas are promoted to
-   * standalone instances.</p> <p>For more information on Amazon Aurora, see <a
+   * standalone instances.</p> <p>To delete an Amazon Aurora DB cluster and all of
+   * its DB instances in a single call, set <code>DeleteDBInstances</code> to
+   * <code>true</code>. Otherwise, delete each DB instance in the DB cluster before
+   * you delete the DB cluster.</p> <p>For more information on Amazon Aurora, see <a
    * href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">
    * What is Amazon Aurora?</a> in the <i>Amazon Aurora User Guide</i>.</p> <p>For
    * more information on Multi-AZ DB clusters, see <a
@@ -1526,6 +1716,94 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
                                     const DeleteDBClusterEndpointResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RDSClient::DeleteDBClusterEndpoint, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a DB cluster group. You can't delete a DB cluster group that has
+   * deletion protection enabled.</p> <p>Remove all DB clusters from the DB cluster
+   * group with <code>RemoveDBClusterFromDBClusterGroup</code> before you delete
+   * it.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteDBClusterGroupOutcome DeleteDBClusterGroup(const Model::DeleteDBClusterGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteDBClusterGroup that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteDBClusterGroupRequestT = Model::DeleteDBClusterGroupRequest>
+  Model::DeleteDBClusterGroupOutcomeCallable DeleteDBClusterGroupCallable(const DeleteDBClusterGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::DeleteDBClusterGroup, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteDBClusterGroup that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteDBClusterGroupRequestT = Model::DeleteDBClusterGroupRequest>
+  void DeleteDBClusterGroupAsync(const DeleteDBClusterGroupRequestT& request, const DeleteDBClusterGroupResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::DeleteDBClusterGroup, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes the automated backups of a DB cluster group.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupAutomatedBackup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteDBClusterGroupAutomatedBackupOutcome DeleteDBClusterGroupAutomatedBackup(
+      const Model::DeleteDBClusterGroupAutomatedBackupRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteDBClusterGroupAutomatedBackup that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteDBClusterGroupAutomatedBackupRequestT = Model::DeleteDBClusterGroupAutomatedBackupRequest>
+  Model::DeleteDBClusterGroupAutomatedBackupOutcomeCallable DeleteDBClusterGroupAutomatedBackupCallable(
+      const DeleteDBClusterGroupAutomatedBackupRequestT& request) const {
+    return SubmitCallable(&RDSClient::DeleteDBClusterGroupAutomatedBackup, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteDBClusterGroupAutomatedBackup that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteDBClusterGroupAutomatedBackupRequestT = Model::DeleteDBClusterGroupAutomatedBackupRequest>
+  void DeleteDBClusterGroupAutomatedBackupAsync(const DeleteDBClusterGroupAutomatedBackupRequestT& request,
+                                                const DeleteDBClusterGroupAutomatedBackupResponseReceivedHandler& handler,
+                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::DeleteDBClusterGroupAutomatedBackup, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a DB cluster group snapshot.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupSnapshot">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteDBClusterGroupSnapshotOutcome DeleteDBClusterGroupSnapshot(
+      const Model::DeleteDBClusterGroupSnapshotRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteDBClusterGroupSnapshot that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteDBClusterGroupSnapshotRequestT = Model::DeleteDBClusterGroupSnapshotRequest>
+  Model::DeleteDBClusterGroupSnapshotOutcomeCallable DeleteDBClusterGroupSnapshotCallable(
+      const DeleteDBClusterGroupSnapshotRequestT& request) const {
+    return SubmitCallable(&RDSClient::DeleteDBClusterGroupSnapshot, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteDBClusterGroupSnapshot that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteDBClusterGroupSnapshotRequestT = Model::DeleteDBClusterGroupSnapshotRequest>
+  void DeleteDBClusterGroupSnapshotAsync(const DeleteDBClusterGroupSnapshotRequestT& request,
+                                         const DeleteDBClusterGroupSnapshotResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::DeleteDBClusterGroupSnapshot, request, handler, context);
   }
 
   /**
@@ -1884,6 +2162,34 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Deletes a data group. Before you delete a data group, drop the databases in
+   * it.</p> <p>You can delete a data group only when its status is
+   * <code>active</code>, <code>create-failed</code>, or
+   * <code>inaccessible-encryption-credentials</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDataGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteDataGroupOutcome DeleteDataGroup(const Model::DeleteDataGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteDataGroup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename DeleteDataGroupRequestT = Model::DeleteDataGroupRequest>
+  Model::DeleteDataGroupOutcomeCallable DeleteDataGroupCallable(const DeleteDataGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::DeleteDataGroup, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteDataGroup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename DeleteDataGroupRequestT = Model::DeleteDataGroupRequest>
+  void DeleteDataGroupAsync(const DeleteDataGroupRequestT& request, const DeleteDataGroupResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::DeleteDataGroup, request, handler, context);
+  }
+
+  /**
    * <p>Deletes an RDS event notification subscription.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteEventSubscription">AWS
    * API Reference</a></p>
@@ -2118,6 +2424,37 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Describes branches. You can describe one branch, the branches of a DB
+   * cluster, or all of your branches in the Amazon Web Services Region.</p>
+   * <p>Results are paginated. If more results are available, the response includes a
+   * <code>Marker</code>. To get the next page, call <code>DescribeBranches</code>
+   * again with that <code>Marker</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeBranches">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeBranchesOutcome DescribeBranches(const Model::DescribeBranchesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeBranches that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeBranchesRequestT = Model::DescribeBranchesRequest>
+  Model::DescribeBranchesOutcomeCallable DescribeBranchesCallable(const DescribeBranchesRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeBranches, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeBranches that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DescribeBranchesRequestT = Model::DescribeBranchesRequest>
+  void DescribeBranchesAsync(const DescribeBranchesResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                             const DescribeBranchesRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeBranches, request, handler, context);
+  }
+
+  /**
    * <p>Lists the set of certificate authority (CA) certificates provided by Amazon
    * RDS for this Amazon Web Services account.</p> <p>For more information, see <a
    * href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html">Using
@@ -2285,6 +2622,128 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Returns the DB clusters that were members of a DB cluster group at a
+   * specified point in time, from the automated backups of the DB cluster group, and
+   * the time interval during which each DB cluster was a member. Use this operation
+   * to find the DB clusters that you can restore to that point in time.</p> <p>You
+   * must specify <code>RestoreToTime</code>, and either
+   * <code>DBClusterGroupIdentifier</code> or
+   * <code>DBClusterGroupResourceId</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupMembers">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeDBClusterGroupAutomatedBackupMembersOutcome DescribeDBClusterGroupAutomatedBackupMembers(
+      const Model::DescribeDBClusterGroupAutomatedBackupMembersRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeDBClusterGroupAutomatedBackupMembers that returns a future to the operation so that it can be executed
+   * in parallel to other requests.
+   */
+  template <typename DescribeDBClusterGroupAutomatedBackupMembersRequestT = Model::DescribeDBClusterGroupAutomatedBackupMembersRequest>
+  Model::DescribeDBClusterGroupAutomatedBackupMembersOutcomeCallable DescribeDBClusterGroupAutomatedBackupMembersCallable(
+      const DescribeDBClusterGroupAutomatedBackupMembersRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeDBClusterGroupAutomatedBackupMembers, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeDBClusterGroupAutomatedBackupMembers that queues the request into a thread executor and triggers
+   * associated callback when operation has finished.
+   */
+  template <typename DescribeDBClusterGroupAutomatedBackupMembersRequestT = Model::DescribeDBClusterGroupAutomatedBackupMembersRequest>
+  void DescribeDBClusterGroupAutomatedBackupMembersAsync(const DescribeDBClusterGroupAutomatedBackupMembersResponseReceivedHandler& handler,
+                                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                         const DescribeDBClusterGroupAutomatedBackupMembersRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeDBClusterGroupAutomatedBackupMembers, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the automated backups of DB cluster groups, including retained
+   * automated backups of deleted DB cluster groups.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackups">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeDBClusterGroupAutomatedBackupsOutcome DescribeDBClusterGroupAutomatedBackups(
+      const Model::DescribeDBClusterGroupAutomatedBackupsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeDBClusterGroupAutomatedBackups that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DescribeDBClusterGroupAutomatedBackupsRequestT = Model::DescribeDBClusterGroupAutomatedBackupsRequest>
+  Model::DescribeDBClusterGroupAutomatedBackupsOutcomeCallable DescribeDBClusterGroupAutomatedBackupsCallable(
+      const DescribeDBClusterGroupAutomatedBackupsRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeDBClusterGroupAutomatedBackups, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeDBClusterGroupAutomatedBackups that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DescribeDBClusterGroupAutomatedBackupsRequestT = Model::DescribeDBClusterGroupAutomatedBackupsRequest>
+  void DescribeDBClusterGroupAutomatedBackupsAsync(const DescribeDBClusterGroupAutomatedBackupsResponseReceivedHandler& handler,
+                                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                   const DescribeDBClusterGroupAutomatedBackupsRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeDBClusterGroupAutomatedBackups, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about DB cluster group snapshots.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupSnapshots">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeDBClusterGroupSnapshotsOutcome DescribeDBClusterGroupSnapshots(
+      const Model::DescribeDBClusterGroupSnapshotsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeDBClusterGroupSnapshots that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeDBClusterGroupSnapshotsRequestT = Model::DescribeDBClusterGroupSnapshotsRequest>
+  Model::DescribeDBClusterGroupSnapshotsOutcomeCallable DescribeDBClusterGroupSnapshotsCallable(
+      const DescribeDBClusterGroupSnapshotsRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeDBClusterGroupSnapshots, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeDBClusterGroupSnapshots that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DescribeDBClusterGroupSnapshotsRequestT = Model::DescribeDBClusterGroupSnapshotsRequest>
+  void DescribeDBClusterGroupSnapshotsAsync(const DescribeDBClusterGroupSnapshotsResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                            const DescribeDBClusterGroupSnapshotsRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeDBClusterGroupSnapshots, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about DB cluster groups.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroups">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeDBClusterGroupsOutcome DescribeDBClusterGroups(const Model::DescribeDBClusterGroupsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeDBClusterGroups that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeDBClusterGroupsRequestT = Model::DescribeDBClusterGroupsRequest>
+  Model::DescribeDBClusterGroupsOutcomeCallable DescribeDBClusterGroupsCallable(const DescribeDBClusterGroupsRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeDBClusterGroups, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeDBClusterGroups that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeDBClusterGroupsRequestT = Model::DescribeDBClusterGroupsRequest>
+  void DescribeDBClusterGroupsAsync(const DescribeDBClusterGroupsResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                    const DescribeDBClusterGroupsRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeDBClusterGroups, request, handler, context);
+  }
+
+  /**
    * <p>Returns a list of <code>DBClusterParameterGroup</code> descriptions. If a
    * <code>DBClusterParameterGroupName</code> parameter is specified, the list will
    * contain only the description of the specified DB cluster parameter group.</p>
@@ -2396,6 +2855,36 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
                                                 const DescribeDBClusterSnapshotAttributesResponseReceivedHandler& handler,
                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RDSClient::DescribeDBClusterSnapshotAttributes, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about the data groups in DB cluster
+   * snapshots.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterSnapshotDataGroups">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeDBClusterSnapshotDataGroupsOutcome DescribeDBClusterSnapshotDataGroups(
+      const Model::DescribeDBClusterSnapshotDataGroupsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeDBClusterSnapshotDataGroups that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DescribeDBClusterSnapshotDataGroupsRequestT = Model::DescribeDBClusterSnapshotDataGroupsRequest>
+  Model::DescribeDBClusterSnapshotDataGroupsOutcomeCallable DescribeDBClusterSnapshotDataGroupsCallable(
+      const DescribeDBClusterSnapshotDataGroupsRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeDBClusterSnapshotDataGroups, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeDBClusterSnapshotDataGroups that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DescribeDBClusterSnapshotDataGroupsRequestT = Model::DescribeDBClusterSnapshotDataGroupsRequest>
+  void DescribeDBClusterSnapshotDataGroupsAsync(const DescribeDBClusterSnapshotDataGroupsResponseReceivedHandler& handler,
+                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                                const DescribeDBClusterSnapshotDataGroupsRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeDBClusterSnapshotDataGroups, request, handler, context);
   }
 
   /**
@@ -3018,6 +3507,67 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                    const DescribeDBSubnetGroupsRequestT& request = {}) const {
     return SubmitAsync(&RDSClient::DescribeDBSubnetGroups, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the times to which you can restore a data group.</p> <p>Specify
+   * <code>DataGroupIdentifier</code> to return the restore windows of a data group.
+   * To return only the restore window that contains a specific time, also specify
+   * <code>RestoreToTime</code>. Or specify <code>DBClusterAutomatedBackupsArn</code>
+   * and <code>RestoreToTime</code> to return the data groups that an automated
+   * backup contains at that time.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupRestoreWindows">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeDataGroupRestoreWindowsOutcome DescribeDataGroupRestoreWindows(
+      const Model::DescribeDataGroupRestoreWindowsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeDataGroupRestoreWindows that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeDataGroupRestoreWindowsRequestT = Model::DescribeDataGroupRestoreWindowsRequest>
+  Model::DescribeDataGroupRestoreWindowsOutcomeCallable DescribeDataGroupRestoreWindowsCallable(
+      const DescribeDataGroupRestoreWindowsRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeDataGroupRestoreWindows, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeDataGroupRestoreWindows that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DescribeDataGroupRestoreWindowsRequestT = Model::DescribeDataGroupRestoreWindowsRequest>
+  void DescribeDataGroupRestoreWindowsAsync(const DescribeDataGroupRestoreWindowsResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                            const DescribeDataGroupRestoreWindowsRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeDataGroupRestoreWindows, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about data groups.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroups">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeDataGroupsOutcome DescribeDataGroups(const Model::DescribeDataGroupsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DescribeDataGroups that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeDataGroupsRequestT = Model::DescribeDataGroupsRequest>
+  Model::DescribeDataGroupsOutcomeCallable DescribeDataGroupsCallable(const DescribeDataGroupsRequestT& request = {}) const {
+    return SubmitCallable(&RDSClient::DescribeDataGroups, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeDataGroups that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DescribeDataGroupsRequestT = Model::DescribeDataGroupsRequest>
+  void DescribeDataGroupsAsync(const DescribeDataGroupsResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                               const DescribeDataGroupsRequestT& request = {}) const {
+    return SubmitAsync(&RDSClient::DescribeDataGroups, request, handler, context);
   }
 
   /**
@@ -4033,7 +4583,11 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   /**
    * <p>Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB
    * cluster. You can change one or more settings by specifying these parameters and
-   * the new values in the request.</p> <p>For more information on Amazon Aurora DB
+   * the new values in the request.</p> <p>To change the VPC networking configuration
+   * of an Aurora PostgreSQL DB cluster, see <code>EnableVPCNetworking</code>. To
+   * move an Aurora MySQL or Aurora PostgreSQL DB cluster to a different DB subnet
+   * group, in the same VPC or a different VPC, see
+   * <code>DBSubnetGroupName</code>.</p> <p>For more information on Amazon Aurora DB
    * clusters, see <a
    * href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">
    * What is Amazon Aurora?</a> in the <i>Amazon Aurora User Guide</i>.</p> <p>For
@@ -4091,6 +4645,32 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
                                     const ModifyDBClusterEndpointResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RDSClient::ModifyDBClusterEndpoint, request, handler, context);
+  }
+
+  /**
+   * <p>Modifies the settings of a DB cluster group.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ModifyDBClusterGroupOutcome ModifyDBClusterGroup(const Model::ModifyDBClusterGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for ModifyDBClusterGroup that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ModifyDBClusterGroupRequestT = Model::ModifyDBClusterGroupRequest>
+  Model::ModifyDBClusterGroupOutcomeCallable ModifyDBClusterGroupCallable(const ModifyDBClusterGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::ModifyDBClusterGroup, request);
+  }
+
+  /**
+   * An Async wrapper for ModifyDBClusterGroup that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ModifyDBClusterGroupRequestT = Model::ModifyDBClusterGroupRequest>
+  void ModifyDBClusterGroupAsync(const ModifyDBClusterGroupRequestT& request, const ModifyDBClusterGroupResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::ModifyDBClusterGroup, request, handler, context);
   }
 
   /**
@@ -4498,6 +5078,34 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Modifies the settings of a data group. You can enable the data group
+   * endpoint, rename it, or disable it.</p> <p>You can modify a data group only when
+   * its status is <code>active</code>. To move a data group to another DB cluster,
+   * use <code>MoveDataGroup</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDataGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ModifyDataGroupOutcome ModifyDataGroup(const Model::ModifyDataGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for ModifyDataGroup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ModifyDataGroupRequestT = Model::ModifyDataGroupRequest>
+  Model::ModifyDataGroupOutcomeCallable ModifyDataGroupCallable(const ModifyDataGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::ModifyDataGroup, request);
+  }
+
+  /**
+   * An Async wrapper for ModifyDataGroup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ModifyDataGroupRequestT = Model::ModifyDataGroupRequest>
+  void ModifyDataGroupAsync(const ModifyDataGroupRequestT& request, const ModifyDataGroupResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::ModifyDataGroup, request, handler, context);
+  }
+
+  /**
    * <p>Modifies an existing RDS event notification subscription. You can't modify
    * the source identifiers using this call. To change source identifiers for a
    * subscription, use the <code>AddSourceIdentifierToSubscription</code> and
@@ -4645,6 +5253,37 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   void ModifyTenantDatabaseAsync(const ModifyTenantDatabaseRequestT& request, const ModifyTenantDatabaseResponseReceivedHandler& handler,
                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RDSClient::ModifyTenantDatabase, request, handler, context);
+  }
+
+  /**
+   * <p>Runs one step of moving a data group from its DB cluster to another Aurora DB
+   * cluster in the same Amazon Web Services account and Amazon Web Services
+   * Region.</p> <p>A move has two steps. First, run <code>prepare-move</code>. When
+   * the data group status is <code>ready-to-move</code>, run
+   * <code>execute-move</code> with the same target DB cluster to complete the move.
+   * To cancel a move before you execute it, run
+   * <code>cancel-move</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MoveDataGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::MoveDataGroupOutcome MoveDataGroup(const Model::MoveDataGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for MoveDataGroup that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename MoveDataGroupRequestT = Model::MoveDataGroupRequest>
+  Model::MoveDataGroupOutcomeCallable MoveDataGroupCallable(const MoveDataGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::MoveDataGroup, request);
+  }
+
+  /**
+   * An Async wrapper for MoveDataGroup that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename MoveDataGroupRequestT = Model::MoveDataGroupRequest>
+  void MoveDataGroupAsync(const MoveDataGroupRequestT& request, const MoveDataGroupResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::MoveDataGroup, request, handler, context);
   }
 
   /**
@@ -4868,6 +5507,36 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
                                    const RegisterDBProxyTargetsResponseReceivedHandler& handler,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RDSClient::RegisterDBProxyTargets, request, handler, context);
+  }
+
+  /**
+   * <p>Removes a DB cluster from a DB cluster group. The DB cluster continues to run
+   * as a standalone DB cluster.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RemoveDBClusterFromDBClusterGroup">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RemoveDBClusterFromDBClusterGroupOutcome RemoveDBClusterFromDBClusterGroup(
+      const Model::RemoveDBClusterFromDBClusterGroupRequest& request) const;
+
+  /**
+   * A Callable wrapper for RemoveDBClusterFromDBClusterGroup that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename RemoveDBClusterFromDBClusterGroupRequestT = Model::RemoveDBClusterFromDBClusterGroupRequest>
+  Model::RemoveDBClusterFromDBClusterGroupOutcomeCallable RemoveDBClusterFromDBClusterGroupCallable(
+      const RemoveDBClusterFromDBClusterGroupRequestT& request) const {
+    return SubmitCallable(&RDSClient::RemoveDBClusterFromDBClusterGroup, request);
+  }
+
+  /**
+   * An Async wrapper for RemoveDBClusterFromDBClusterGroup that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename RemoveDBClusterFromDBClusterGroupRequestT = Model::RemoveDBClusterFromDBClusterGroupRequest>
+  void RemoveDBClusterFromDBClusterGroupAsync(const RemoveDBClusterFromDBClusterGroupRequestT& request,
+                                              const RemoveDBClusterFromDBClusterGroupResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::RemoveDBClusterFromDBClusterGroup, request, handler, context);
   }
 
   /**
@@ -5209,6 +5878,71 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
   }
 
   /**
+   * <p>Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS
+   * creates a DB cluster for each member DB cluster in the snapshot. The restored DB
+   * clusters have no DB instances. Add DB instances to them with
+   * <code>CreateDBInstance</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupFromSnapshot">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RestoreDBClusterGroupFromSnapshotOutcome RestoreDBClusterGroupFromSnapshot(
+      const Model::RestoreDBClusterGroupFromSnapshotRequest& request) const;
+
+  /**
+   * A Callable wrapper for RestoreDBClusterGroupFromSnapshot that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename RestoreDBClusterGroupFromSnapshotRequestT = Model::RestoreDBClusterGroupFromSnapshotRequest>
+  Model::RestoreDBClusterGroupFromSnapshotOutcomeCallable RestoreDBClusterGroupFromSnapshotCallable(
+      const RestoreDBClusterGroupFromSnapshotRequestT& request) const {
+    return SubmitCallable(&RDSClient::RestoreDBClusterGroupFromSnapshot, request);
+  }
+
+  /**
+   * An Async wrapper for RestoreDBClusterGroupFromSnapshot that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename RestoreDBClusterGroupFromSnapshotRequestT = Model::RestoreDBClusterGroupFromSnapshotRequest>
+  void RestoreDBClusterGroupFromSnapshotAsync(const RestoreDBClusterGroupFromSnapshotRequestT& request,
+                                              const RestoreDBClusterGroupFromSnapshotResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::RestoreDBClusterGroupFromSnapshot, request, handler, context);
+  }
+
+  /**
+   * <p>Restores a DB cluster group to a specified point in time. Amazon RDS creates
+   * a new DB cluster group and a new DB cluster for each DB cluster that was a
+   * member of the source DB cluster group at that time. The source DB cluster group
+   * is not affected. The restored DB clusters have no DB instances. Add DB instances
+   * to them with <code>CreateDBInstance</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupToPointInTime">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RestoreDBClusterGroupToPointInTimeOutcome RestoreDBClusterGroupToPointInTime(
+      const Model::RestoreDBClusterGroupToPointInTimeRequest& request) const;
+
+  /**
+   * A Callable wrapper for RestoreDBClusterGroupToPointInTime that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename RestoreDBClusterGroupToPointInTimeRequestT = Model::RestoreDBClusterGroupToPointInTimeRequest>
+  Model::RestoreDBClusterGroupToPointInTimeOutcomeCallable RestoreDBClusterGroupToPointInTimeCallable(
+      const RestoreDBClusterGroupToPointInTimeRequestT& request) const {
+    return SubmitCallable(&RDSClient::RestoreDBClusterGroupToPointInTime, request);
+  }
+
+  /**
+   * An Async wrapper for RestoreDBClusterGroupToPointInTime that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename RestoreDBClusterGroupToPointInTimeRequestT = Model::RestoreDBClusterGroupToPointInTimeRequest>
+  void RestoreDBClusterGroupToPointInTimeAsync(const RestoreDBClusterGroupToPointInTimeRequestT& request,
+                                               const RestoreDBClusterGroupToPointInTimeResponseReceivedHandler& handler,
+                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::RestoreDBClusterGroupToPointInTime, request, handler, context);
+  }
+
+  /**
    * <p>Restores a DB cluster to an arbitrary point in time. Users can restore to any
    * point in time before <code>LatestRestorableTime</code> for up to
    * <code>BackupRetentionPeriod</code> days. The target DB cluster is created from
@@ -5400,6 +6134,34 @@ class AWS_RDS_API RDSClient : public Aws::Client::AWSXMLClient, public Aws::Clie
                                            const RestoreDBInstanceToPointInTimeResponseReceivedHandler& handler,
                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&RDSClient::RestoreDBInstanceToPointInTime, request, handler, context);
+  }
+
+  /**
+   * <p>Resynchronizes the data in an integration with an Amazon S3 Tables target.
+   * You can resynchronize all tables in the integration, or specify individual
+   * tables to resynchronize.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ResyncIntegration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ResyncIntegrationOutcome ResyncIntegration(const Model::ResyncIntegrationRequest& request) const;
+
+  /**
+   * A Callable wrapper for ResyncIntegration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ResyncIntegrationRequestT = Model::ResyncIntegrationRequest>
+  Model::ResyncIntegrationOutcomeCallable ResyncIntegrationCallable(const ResyncIntegrationRequestT& request) const {
+    return SubmitCallable(&RDSClient::ResyncIntegration, request);
+  }
+
+  /**
+   * An Async wrapper for ResyncIntegration that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ResyncIntegrationRequestT = Model::ResyncIntegrationRequest>
+  void ResyncIntegrationAsync(const ResyncIntegrationRequestT& request, const ResyncIntegrationResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&RDSClient::ResyncIntegration, request, handler, context);
   }
 
   /**

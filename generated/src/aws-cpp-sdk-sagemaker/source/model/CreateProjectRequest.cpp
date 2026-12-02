@@ -43,6 +43,10 @@ Aws::String CreateProjectRequest::SerializePayload() const {
     payload.WithArray("TemplateProviders", std::move(templateProvidersJsonList));
   }
 
+  if (m_projectConfigHasBeenSet) {
+    payload.WithObject("ProjectConfig", m_projectConfig.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }
 

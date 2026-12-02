@@ -10,6 +10,7 @@
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/ProjectSortBy.h>
 #include <aws/sagemaker/model/ProjectSortOrder.h>
+#include <aws/sagemaker/model/ProjectType.h>
 
 #include <utility>
 
@@ -158,6 +159,23 @@ class ListProjectsRequest : public SageMakerRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>A filter that returns only projects of the specified type. A
+   * <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+   */
+  inline ProjectType GetProjectType() const { return m_projectType; }
+  inline bool ProjectTypeHasBeenSet() const { return m_projectTypeHasBeenSet; }
+  inline void SetProjectType(ProjectType value) {
+    m_projectTypeHasBeenSet = true;
+    m_projectType = value;
+  }
+  inline ListProjectsRequest& WithProjectType(ProjectType value) {
+    SetProjectType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Utils::DateTime m_creationTimeAfter{};
 
@@ -172,6 +190,8 @@ class ListProjectsRequest : public SageMakerRequest {
   ProjectSortBy m_sortBy{ProjectSortBy::NOT_SET};
 
   ProjectSortOrder m_sortOrder{ProjectSortOrder::NOT_SET};
+
+  ProjectType m_projectType{ProjectType::NOT_SET};
   bool m_creationTimeAfterHasBeenSet = false;
   bool m_creationTimeBeforeHasBeenSet = false;
   bool m_maxResultsHasBeenSet = false;
@@ -179,6 +199,7 @@ class ListProjectsRequest : public SageMakerRequest {
   bool m_nextTokenHasBeenSet = false;
   bool m_sortByHasBeenSet = false;
   bool m_sortOrderHasBeenSet = false;
+  bool m_projectTypeHasBeenSet = false;
 };
 
 }  // namespace Model

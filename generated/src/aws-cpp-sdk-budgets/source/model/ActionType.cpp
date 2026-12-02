@@ -18,6 +18,7 @@ namespace ActionTypeMapper {
 static const int APPLY_IAM_POLICY_HASH = HashingUtils::HashString("APPLY_IAM_POLICY");
 static const int APPLY_SCP_POLICY_HASH = HashingUtils::HashString("APPLY_SCP_POLICY");
 static const int RUN_SSM_DOCUMENTS_HASH = HashingUtils::HashString("RUN_SSM_DOCUMENTS");
+static const int BLOCK_SERVICE_HASH = HashingUtils::HashString("BLOCK_SERVICE");
 
 ActionType GetActionTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ ActionType GetActionTypeForName(const Aws::String& name) {
     return ActionType::APPLY_SCP_POLICY;
   } else if (hashCode == RUN_SSM_DOCUMENTS_HASH) {
     return ActionType::RUN_SSM_DOCUMENTS;
+  } else if (hashCode == BLOCK_SERVICE_HASH) {
+    return ActionType::BLOCK_SERVICE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForActionType(ActionType enumValue) {
       return "APPLY_SCP_POLICY";
     case ActionType::RUN_SSM_DOCUMENTS:
       return "RUN_SSM_DOCUMENTS";
+    case ActionType::BLOCK_SERVICE:
+      return "BLOCK_SERVICE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

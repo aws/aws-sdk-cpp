@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/devops-agent/DevOpsAgent_EXPORTS.h>
+#include <aws/devops-agent/model/AgentSpaceServiceDetails.h>
 #include <aws/devops-agent/model/DatadogServiceDetails.h>
 #include <aws/devops-agent/model/DynatraceServiceDetails.h>
 #include <aws/devops-agent/model/EventChannelDetails.h>
@@ -296,6 +297,25 @@ class ServiceDetails {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The service-specific configuration details to use when registering a service
+   * of type AgentSpace.</p>
+   */
+  inline const AgentSpaceServiceDetails& GetAgentspace() const { return m_agentspace; }
+  inline bool AgentspaceHasBeenSet() const { return m_agentspaceHasBeenSet; }
+  template <typename AgentspaceT = AgentSpaceServiceDetails>
+  void SetAgentspace(AgentspaceT&& value) {
+    m_agentspaceHasBeenSet = true;
+    m_agentspace = std::forward<AgentspaceT>(value);
+  }
+  template <typename AgentspaceT = AgentSpaceServiceDetails>
+  ServiceDetails& WithAgentspace(AgentspaceT&& value) {
+    SetAgentspace(std::forward<AgentspaceT>(value));
+    return *this;
+  }
+  ///@}
  private:
   DynatraceServiceDetails m_dynatrace;
 
@@ -324,6 +344,8 @@ class ServiceDetails {
   RemoteAgentServiceDetails m_remoteagent;
 
   RemoteAgentSigV4ServiceDetails m_remoteagentsigv4;
+
+  AgentSpaceServiceDetails m_agentspace;
   bool m_dynatraceHasBeenSet = false;
   bool m_servicenowHasBeenSet = false;
   bool m_mcpserverdatadogHasBeenSet = false;
@@ -338,6 +360,7 @@ class ServiceDetails {
   bool m_mcpserversigv4HasBeenSet = false;
   bool m_remoteagentHasBeenSet = false;
   bool m_remoteagentsigv4HasBeenSet = false;
+  bool m_agentspaceHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -57,8 +57,10 @@ class UpdateCodeConfiguration {
    * <p>Operating-policy changes. network replaces the environment's network policy;
    * a network without allowedDomains allows no domains. Builds accepted before the
    * change keep the domains they were accepted with. patchCreationPolicy replaces
-   * the patch creation policy. scanFrequency updates scan cadence. Omitted members
-   * preserve their stored values.</p>
+   * the patch creation policy. scanFrequency updates scan cadence. focusMode
+   * replaces the focus mode and applies only to findings created after the change;
+   * findings created before it are unaffected. Omitted members preserve their stored
+   * values.</p>
    */
   inline const EnvironmentConfiguration& GetEnvironmentConfiguration() const { return m_environmentConfiguration; }
   inline bool EnvironmentConfigurationHasBeenSet() const { return m_environmentConfigurationHasBeenSet; }

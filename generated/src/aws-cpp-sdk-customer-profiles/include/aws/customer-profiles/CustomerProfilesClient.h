@@ -161,6 +161,43 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Returns intents for a profile. Predictive Intent analyzes the recent web
+   * clickstream activity of the profile to generate the requested intents. The
+   * profile is identified using a search key, which consists of a
+   * <code>KeyName</code> and a <code>KeyValues</code> list.</p> <p>The search key
+   * must match exactly one profile. If no profile matches the search key, the
+   * operation returns a <code>ResourceNotFoundException</code>. If more than one
+   * profile matches the search key, the operation returns a
+   * <code>BadRequestException</code>.</p> <p>The operation supports partial success.
+   * Intents that can't be generated, for example because the intent type isn't
+   * enabled in the intent definition or the profile doesn't have enough recent
+   * activity, are returned in <code>Errors</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/BatchGetIntentForProfile">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetIntentForProfileOutcome BatchGetIntentForProfile(const Model::BatchGetIntentForProfileRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetIntentForProfile that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetIntentForProfileRequestT = Model::BatchGetIntentForProfileRequest>
+  Model::BatchGetIntentForProfileOutcomeCallable BatchGetIntentForProfileCallable(const BatchGetIntentForProfileRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::BatchGetIntentForProfile, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetIntentForProfile that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetIntentForProfileRequestT = Model::BatchGetIntentForProfileRequest>
+  void BatchGetIntentForProfileAsync(const BatchGetIntentForProfileRequestT& request,
+                                     const BatchGetIntentForProfileResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::BatchGetIntentForProfile, request, handler, context);
+  }
+
+  /**
    * <p>Get a batch of profiles.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/BatchGetProfile">AWS
    * API Reference</a></p>
@@ -832,6 +869,34 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Deletes the intent definition for an intent domain in a domain.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DeleteIntentDefinition">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteIntentDefinitionOutcome DeleteIntentDefinition(const Model::DeleteIntentDefinitionRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteIntentDefinition that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteIntentDefinitionRequestT = Model::DeleteIntentDefinitionRequest>
+  Model::DeleteIntentDefinitionOutcomeCallable DeleteIntentDefinitionCallable(const DeleteIntentDefinitionRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::DeleteIntentDefinition, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteIntentDefinition that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteIntentDefinitionRequestT = Model::DeleteIntentDefinitionRequest>
+  void DeleteIntentDefinitionAsync(const DeleteIntentDefinitionRequestT& request,
+                                   const DeleteIntentDefinitionResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::DeleteIntentDefinition, request, handler, context);
+  }
+
+  /**
    * <p>Deletes the standard customer profile and all data pertaining to the
    * profile.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DeleteProfile">AWS
@@ -1445,6 +1510,33 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   void GetIntegrationAsync(const GetIntegrationRequestT& request, const GetIntegrationResponseReceivedHandler& handler,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CustomerProfilesClient::GetIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the intent definition for an intent domain in a domain.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetIntentDefinition">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetIntentDefinitionOutcome GetIntentDefinition(const Model::GetIntentDefinitionRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetIntentDefinition that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetIntentDefinitionRequestT = Model::GetIntentDefinitionRequest>
+  Model::GetIntentDefinitionOutcomeCallable GetIntentDefinitionCallable(const GetIntentDefinitionRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::GetIntentDefinition, request);
+  }
+
+  /**
+   * An Async wrapper for GetIntentDefinition that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetIntentDefinitionRequestT = Model::GetIntentDefinitionRequest>
+  void GetIntentDefinitionAsync(const GetIntentDefinitionRequestT& request, const GetIntentDefinitionResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::GetIntentDefinition, request, handler, context);
   }
 
   /**
@@ -2309,6 +2401,33 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Returns the Predictive Intent types that you can enable in an intent
+   * definition, grouped by intent domain.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListIntentTypes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListIntentTypesOutcome ListIntentTypes(const Model::ListIntentTypesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListIntentTypes that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListIntentTypesRequestT = Model::ListIntentTypesRequest>
+  Model::ListIntentTypesOutcomeCallable ListIntentTypesCallable(const ListIntentTypesRequestT& request = {}) const {
+    return SubmitCallable(&CustomerProfilesClient::ListIntentTypes, request);
+  }
+
+  /**
+   * An Async wrapper for ListIntentTypes that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListIntentTypesRequestT = Model::ListIntentTypesRequest>
+  void ListIntentTypesAsync(const ListIntentTypesResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                            const ListIntentTypesRequestT& request = {}) const {
+    return SubmitAsync(&CustomerProfilesClient::ListIntentTypes, request, handler, context);
+  }
+
+  /**
    * <p>The ListObjectTypeAttributeValues API provides access to the most recent
    * distinct values for any specified attribute, making it valuable for real-time
    * data validation and consistency checks within your object types. This API works
@@ -2889,6 +3008,39 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   void PutIntegrationAsync(const PutIntegrationRequestT& request, const PutIntegrationResponseReceivedHandler& handler,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CustomerProfilesClient::PutIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Creates or updates the intent definition for an intent domain in a domain.
+   * The intent definition specifies which Predictive Intent types are enabled. Each
+   * request replaces the full set of intent configurations, so include every intent
+   * type that you want to keep.</p> <p>To add or remove tags on an existing intent
+   * definition, see <a
+   * href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html">TagResource</a>/<a
+   * href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html">UntagResource</a>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PutIntentDefinition">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutIntentDefinitionOutcome PutIntentDefinition(const Model::PutIntentDefinitionRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutIntentDefinition that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutIntentDefinitionRequestT = Model::PutIntentDefinitionRequest>
+  Model::PutIntentDefinitionOutcomeCallable PutIntentDefinitionCallable(const PutIntentDefinitionRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::PutIntentDefinition, request);
+  }
+
+  /**
+   * An Async wrapper for PutIntentDefinition that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename PutIntentDefinitionRequestT = Model::PutIntentDefinitionRequest>
+  void PutIntentDefinitionAsync(const PutIntentDefinitionRequestT& request, const PutIntentDefinitionResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::PutIntentDefinition, request, handler, context);
   }
 
   /**

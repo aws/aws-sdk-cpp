@@ -62,6 +62,10 @@ GetAgentRuntimeResult& GetAgentRuntimeResult::operator=(const Aws::AmazonWebServ
     m_lifecycleConfiguration = jsonValue.GetObject("lifecycleConfiguration");
     m_lifecycleConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("hooksConfiguration")) {
+    m_hooksConfiguration = jsonValue.GetObject("hooksConfiguration");
+    m_hooksConfigurationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("failureReason")) {
     m_failureReason = jsonValue.GetString("failureReason");
     m_failureReasonHasBeenSet = true;
@@ -73,6 +77,10 @@ GetAgentRuntimeResult& GetAgentRuntimeResult::operator=(const Aws::AmazonWebServ
   if (jsonValue.ValueExists("workloadIdentityDetails")) {
     m_workloadIdentityDetails = jsonValue.GetObject("workloadIdentityDetails");
     m_workloadIdentityDetailsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("workloadIdentityTemplateArn")) {
+    m_workloadIdentityTemplateArn = jsonValue.GetString("workloadIdentityTemplateArn");
+    m_workloadIdentityTemplateArnHasBeenSet = true;
   }
   if (jsonValue.ValueExists("agentRuntimeArtifact")) {
     m_agentRuntimeArtifact = jsonValue.GetObject("agentRuntimeArtifact");
@@ -123,6 +131,26 @@ GetAgentRuntimeResult& GetAgentRuntimeResult::operator=(const Aws::AmazonWebServ
       m_allowedPorts.push_back(allowedPortsJsonList[allowedPortsIndex].AsObject());
     }
     m_allowedPortsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("resourceConfigurations")) {
+    Aws::Utils::Array<JsonView> resourceConfigurationsJsonList = jsonValue.GetArray("resourceConfigurations");
+    for (unsigned resourceConfigurationsIndex = 0; resourceConfigurationsIndex < resourceConfigurationsJsonList.GetLength();
+         ++resourceConfigurationsIndex) {
+      m_resourceConfigurations.push_back(resourceConfigurationsJsonList[resourceConfigurationsIndex].AsObject());
+    }
+    m_resourceConfigurationsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("cpuConfigurations")) {
+    Aws::Utils::Array<JsonView> cpuConfigurationsJsonList = jsonValue.GetArray("cpuConfigurations");
+    for (unsigned cpuConfigurationsIndex = 0; cpuConfigurationsIndex < cpuConfigurationsJsonList.GetLength(); ++cpuConfigurationsIndex) {
+      m_cpuConfigurations.push_back(cpuConfigurationsJsonList[cpuConfigurationsIndex].AsObject());
+    }
+    m_cpuConfigurationsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("quarantineStatus")) {
+    m_quarantineStatus =
+        AgentRuntimeQuarantineStatusMapper::GetAgentRuntimeQuarantineStatusForName(jsonValue.GetString("quarantineStatus"));
+    m_quarantineStatusHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

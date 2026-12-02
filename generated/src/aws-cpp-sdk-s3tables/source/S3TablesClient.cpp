@@ -20,10 +20,12 @@
 #include <aws/s3tables/S3TablesClient.h>
 #include <aws/s3tables/S3TablesEndpointProvider.h>
 #include <aws/s3tables/S3TablesErrorMarshaller.h>
+#include <aws/s3tables/model/CompleteTableMigrationRequest.h>
 #include <aws/s3tables/model/CreateNamespaceRequest.h>
 #include <aws/s3tables/model/CreateTableBucketRequest.h>
 #include <aws/s3tables/model/CreateTableRequest.h>
 #include <aws/s3tables/model/DeleteNamespaceRequest.h>
+#include <aws/s3tables/model/DeleteStorageLensConfigurationRequest.h>
 #include <aws/s3tables/model/DeleteTableBucketEncryptionRequest.h>
 #include <aws/s3tables/model/DeleteTableBucketMetricsConfigurationRequest.h>
 #include <aws/s3tables/model/DeleteTableBucketPolicyRequest.h>
@@ -32,8 +34,12 @@
 #include <aws/s3tables/model/DeleteTablePolicyRequest.h>
 #include <aws/s3tables/model/DeleteTableReplicationRequest.h>
 #include <aws/s3tables/model/DeleteTableRequest.h>
+#include <aws/s3tables/model/DisassociateTableReplicationRequest.h>
+#include <aws/s3tables/model/GetChannelRequest.h>
 #include <aws/s3tables/model/GetNamespaceRequest.h>
+#include <aws/s3tables/model/GetStorageLensConfigurationRequest.h>
 #include <aws/s3tables/model/GetTableBucketEncryptionRequest.h>
+#include <aws/s3tables/model/GetTableBucketLoggingRequest.h>
 #include <aws/s3tables/model/GetTableBucketMaintenanceConfigurationRequest.h>
 #include <aws/s3tables/model/GetTableBucketMetricsConfigurationRequest.h>
 #include <aws/s3tables/model/GetTableBucketPolicyRequest.h>
@@ -44,6 +50,7 @@
 #include <aws/s3tables/model/GetTableMaintenanceConfigurationRequest.h>
 #include <aws/s3tables/model/GetTableMaintenanceJobStatusRequest.h>
 #include <aws/s3tables/model/GetTableMetadataLocationRequest.h>
+#include <aws/s3tables/model/GetTableMigrationRequest.h>
 #include <aws/s3tables/model/GetTablePolicyRequest.h>
 #include <aws/s3tables/model/GetTableRecordExpirationConfigurationRequest.h>
 #include <aws/s3tables/model/GetTableRecordExpirationJobStatusRequest.h>
@@ -52,10 +59,15 @@
 #include <aws/s3tables/model/GetTableRequest.h>
 #include <aws/s3tables/model/GetTableStorageClassRequest.h>
 #include <aws/s3tables/model/ListNamespacesRequest.h>
+#include <aws/s3tables/model/ListStorageLensConfigurationsRequest.h>
 #include <aws/s3tables/model/ListTableBucketsRequest.h>
+#include <aws/s3tables/model/ListTableMigrationsRequest.h>
 #include <aws/s3tables/model/ListTablesRequest.h>
 #include <aws/s3tables/model/ListTagsForResourceRequest.h>
+#include <aws/s3tables/model/PutRowsRequest.h>
+#include <aws/s3tables/model/PutStorageLensConfigurationRequest.h>
 #include <aws/s3tables/model/PutTableBucketEncryptionRequest.h>
+#include <aws/s3tables/model/PutTableBucketLoggingRequest.h>
 #include <aws/s3tables/model/PutTableBucketMaintenanceConfigurationRequest.h>
 #include <aws/s3tables/model/PutTableBucketMetricsConfigurationRequest.h>
 #include <aws/s3tables/model/PutTableBucketPolicyRequest.h>
@@ -66,9 +78,12 @@
 #include <aws/s3tables/model/PutTableRecordExpirationConfigurationRequest.h>
 #include <aws/s3tables/model/PutTableReplicationRequest.h>
 #include <aws/s3tables/model/RenameTableRequest.h>
+#include <aws/s3tables/model/StartTableMigrationRequest.h>
+#include <aws/s3tables/model/SyncTableMigrationRequest.h>
 #include <aws/s3tables/model/TagResourceRequest.h>
 #include <aws/s3tables/model/UntagResourceRequest.h>
 #include <aws/s3tables/model/UpdateTableMetadataLocationRequest.h>
+#include <aws/s3tables/model/UpdateTableMigrationRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -92,12 +107,13 @@ const char* S3TablesClient::GetAllocationTag() { return ALLOCATION_TAG; }
 
 S3TablesClient::S3TablesClient(const S3Tables::S3TablesClientConfiguration& clientConfiguration,
                                std::shared_ptr<S3TablesEndpointProviderBase> endpointProvider)
-    : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG,
-                                                 Aws::MakeShared<DefaultAWSCredentialsProviderChain>(
-                                                     ALLOCATION_TAG, clientConfiguration.ResolveCredentialProviderConfig()),
-                                                 SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
-                Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
+    : BASECLASS(
+          clientConfiguration,
+          Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
+              ALLOCATION_TAG,
+              Aws::MakeShared<DefaultAWSCredentialsProviderChain>(ALLOCATION_TAG, clientConfiguration.ResolveCredentialProviderConfig()),
+              SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+          Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(endpointProvider ? std::move(endpointProvider) : Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
   init(m_clientConfiguration);
@@ -106,8 +122,9 @@ S3TablesClient::S3TablesClient(const S3Tables::S3TablesClientConfiguration& clie
 S3TablesClient::S3TablesClient(const AWSCredentials& credentials, std::shared_ptr<S3TablesEndpointProviderBase> endpointProvider,
                                const S3Tables::S3TablesClientConfiguration& clientConfiguration)
     : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials),
-                                                 SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
+                    ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials), SERVICE_NAME,
+                    Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
                 Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(endpointProvider ? std::move(endpointProvider) : Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
@@ -118,8 +135,8 @@ S3TablesClient::S3TablesClient(const std::shared_ptr<AWSCredentialsProvider>& cr
                                std::shared_ptr<S3TablesEndpointProviderBase> endpointProvider,
                                const S3Tables::S3TablesClientConfiguration& clientConfiguration)
     : BASECLASS(clientConfiguration,
-                Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG, credentialsProvider, SERVICE_NAME,
-                                                 Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
+                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(ALLOCATION_TAG, credentialsProvider, SERVICE_NAME,
+                                                                      Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
                 Aws::MakeShared<S3TablesErrorMarshaller>(ALLOCATION_TAG)),
       m_clientConfiguration(clientConfiguration),
       m_endpointProvider(endpointProvider ? std::move(endpointProvider) : Aws::MakeShared<S3TablesEndpointProvider>(ALLOCATION_TAG)) {
@@ -182,6 +199,23 @@ S3TablesClient::InvokeOperationOutcome S3TablesClient::InvokeServiceOperation(
       },
       TracingUtils::SMITHY_CLIENT_DURATION_METRIC, meter,
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
+}
+
+CompleteTableMigrationOutcome S3TablesClient::CompleteTableMigration(const CompleteTableMigrationRequest& request) const {
+  if (!request.TableARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CompleteTableMigration", "Required field: TableARN, is not set");
+    return CompleteTableMigrationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                               "Missing required field [TableARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/complete-table-migration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CompleteTableMigrationOutcome(result.GetResultWithOwnership())
+                            : CompleteTableMigrationOutcome(std::move(result.GetError()));
 }
 
 CreateNamespaceOutcome S3TablesClient::CreateNamespace(const CreateNamespaceRequest& request) const {
@@ -258,6 +292,25 @@ DeleteNamespaceOutcome S3TablesClient::DeleteNamespace(const DeleteNamespaceRequ
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteNamespaceOutcome(result.GetResultWithOwnership())
                             : DeleteNamespaceOutcome(std::move(result.GetError()));
+}
+
+DeleteStorageLensConfigurationOutcome S3TablesClient::DeleteStorageLensConfiguration(
+    const DeleteStorageLensConfigurationRequest& request) const {
+  if (!request.StorageLensIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteStorageLensConfiguration", "Required field: StorageLensId, is not set");
+    return DeleteStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StorageLensId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStorageLensId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteStorageLensConfigurationOutcome(result.GetResultWithOwnership())
+                            : DeleteStorageLensConfigurationOutcome(std::move(result.GetError()));
 }
 
 DeleteTableOutcome S3TablesClient::DeleteTable(const DeleteTableRequest& request) const {
@@ -435,6 +488,39 @@ DeleteTableReplicationOutcome S3TablesClient::DeleteTableReplication(const Delet
                             : DeleteTableReplicationOutcome(std::move(result.GetError()));
 }
 
+DisassociateTableReplicationOutcome S3TablesClient::DisassociateTableReplication(const DisassociateTableReplicationRequest& request) const {
+  if (!request.TableArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DisassociateTableReplication", "Required field: TableArn, is not set");
+    return DisassociateTableReplicationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [TableArn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/table-replication/disassociate");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? DisassociateTableReplicationOutcome(result.GetResultWithOwnership())
+                            : DisassociateTableReplicationOutcome(std::move(result.GetError()));
+}
+
+GetChannelOutcome S3TablesClient::GetChannel(const GetChannelRequest& request) const {
+  if (!request.TableARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetChannel", "Required field: TableARN, is not set");
+    return GetChannelOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                   "Missing required field [TableARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tables/channel");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetChannelOutcome(result.GetResultWithOwnership()) : GetChannelOutcome(std::move(result.GetError()));
+}
+
 GetNamespaceOutcome S3TablesClient::GetNamespace(const GetNamespaceRequest& request) const {
   if (!request.TableBucketARNHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNamespace", "Required field: TableBucketARN, is not set");
@@ -456,6 +542,24 @@ GetNamespaceOutcome S3TablesClient::GetNamespace(const GetNamespaceRequest& requ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetNamespaceOutcome(result.GetResultWithOwnership()) : GetNamespaceOutcome(std::move(result.GetError()));
+}
+
+GetStorageLensConfigurationOutcome S3TablesClient::GetStorageLensConfiguration(const GetStorageLensConfigurationRequest& request) const {
+  if (!request.StorageLensIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetStorageLensConfiguration", "Required field: StorageLensId, is not set");
+    return GetStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                    "Missing required field [StorageLensId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStorageLensId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetStorageLensConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetStorageLensConfigurationOutcome(std::move(result.GetError()));
 }
 
 GetTableOutcome S3TablesClient::GetTable(const GetTableRequest& request) const {
@@ -502,6 +606,25 @@ GetTableBucketEncryptionOutcome S3TablesClient::GetTableBucketEncryption(const G
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetTableBucketEncryptionOutcome(result.GetResultWithOwnership())
                             : GetTableBucketEncryptionOutcome(std::move(result.GetError()));
+}
+
+GetTableBucketLoggingOutcome S3TablesClient::GetTableBucketLogging(const GetTableBucketLoggingRequest& request) const {
+  if (!request.TableBucketARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucketLogging", "Required field: TableBucketARN, is not set");
+    return GetTableBucketLoggingOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [TableBucketARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/buckets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTableBucketARN());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/logging");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetTableBucketLoggingOutcome(result.GetResultWithOwnership())
+                            : GetTableBucketLoggingOutcome(std::move(result.GetError()));
 }
 
 GetTableBucketMaintenanceConfigurationOutcome S3TablesClient::GetTableBucketMaintenanceConfiguration(
@@ -724,6 +847,17 @@ GetTableMetadataLocationOutcome S3TablesClient::GetTableMetadataLocation(const G
                             : GetTableMetadataLocationOutcome(std::move(result.GetError()));
 }
 
+GetTableMigrationOutcome S3TablesClient::GetTableMigration(const GetTableMigrationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/get-table-migration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetTableMigrationOutcome(result.GetResultWithOwnership())
+                            : GetTableMigrationOutcome(std::move(result.GetError()));
+}
+
 GetTablePolicyOutcome S3TablesClient::GetTablePolicy(const GetTablePolicyRequest& request) const {
   if (!request.TableBucketARNHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTablePolicy", "Required field: TableBucketARN, is not set");
@@ -872,6 +1006,18 @@ ListNamespacesOutcome S3TablesClient::ListNamespaces(const ListNamespacesRequest
   return result.IsSuccess() ? ListNamespacesOutcome(result.GetResultWithOwnership()) : ListNamespacesOutcome(std::move(result.GetError()));
 }
 
+ListStorageLensConfigurationsOutcome S3TablesClient::ListStorageLensConfigurations(
+    const ListStorageLensConfigurationsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListStorageLensConfigurationsOutcome(result.GetResultWithOwnership())
+                            : ListStorageLensConfigurationsOutcome(std::move(result.GetError()));
+}
+
 ListTableBucketsOutcome S3TablesClient::ListTableBuckets(const ListTableBucketsRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -881,6 +1027,17 @@ ListTableBucketsOutcome S3TablesClient::ListTableBuckets(const ListTableBucketsR
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListTableBucketsOutcome(result.GetResultWithOwnership())
                             : ListTableBucketsOutcome(std::move(result.GetError()));
+}
+
+ListTableMigrationsOutcome S3TablesClient::ListTableMigrations(const ListTableMigrationsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/list-table-migrations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListTableMigrationsOutcome(result.GetResultWithOwnership())
+                            : ListTableMigrationsOutcome(std::move(result.GetError()));
 }
 
 ListTablesOutcome S3TablesClient::ListTables(const ListTablesRequest& request) const {
@@ -918,6 +1075,45 @@ ListTagsForResourceOutcome S3TablesClient::ListTagsForResource(const ListTagsFor
                             : ListTagsForResourceOutcome(std::move(result.GetError()));
 }
 
+PutRowsOutcome S3TablesClient::PutRows(const PutRowsRequest& request) const {
+  if (!request.TableARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutRows", "Required field: TableARN, is not set");
+    return PutRowsOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                "Missing required field [TableARN]", false));
+  }
+  if (!request.PayloadFormatHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutRows", "Required field: PayloadFormat, is not set");
+    return PutRowsOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                "Missing required field [PayloadFormat]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tables/rows");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutRowsOutcome(result.GetResultWithOwnership()) : PutRowsOutcome(std::move(result.GetError()));
+}
+
+PutStorageLensConfigurationOutcome S3TablesClient::PutStorageLensConfiguration(const PutStorageLensConfigurationRequest& request) const {
+  if (!request.StorageLensIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutStorageLensConfiguration", "Required field: StorageLensId, is not set");
+    return PutStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                    "Missing required field [StorageLensId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/storagelens/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStorageLensId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? PutStorageLensConfigurationOutcome(result.GetResultWithOwnership())
+                            : PutStorageLensConfigurationOutcome(std::move(result.GetError()));
+}
+
 PutTableBucketEncryptionOutcome S3TablesClient::PutTableBucketEncryption(const PutTableBucketEncryptionRequest& request) const {
   if (!request.TableBucketARNHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTableBucketEncryption", "Required field: TableBucketARN, is not set");
@@ -935,6 +1131,25 @@ PutTableBucketEncryptionOutcome S3TablesClient::PutTableBucketEncryption(const P
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? PutTableBucketEncryptionOutcome(result.GetResultWithOwnership())
                             : PutTableBucketEncryptionOutcome(std::move(result.GetError()));
+}
+
+PutTableBucketLoggingOutcome S3TablesClient::PutTableBucketLogging(const PutTableBucketLoggingRequest& request) const {
+  if (!request.TableBucketARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutTableBucketLogging", "Required field: TableBucketARN, is not set");
+    return PutTableBucketLoggingOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [TableBucketARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/buckets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTableBucketARN());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/logging");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? PutTableBucketLoggingOutcome(result.GetResultWithOwnership())
+                            : PutTableBucketLoggingOutcome(std::move(result.GetError()));
 }
 
 PutTableBucketMaintenanceConfigurationOutcome S3TablesClient::PutTableBucketMaintenanceConfiguration(
@@ -1172,6 +1387,28 @@ RenameTableOutcome S3TablesClient::RenameTable(const RenameTableRequest& request
   return result.IsSuccess() ? RenameTableOutcome(result.GetResultWithOwnership()) : RenameTableOutcome(std::move(result.GetError()));
 }
 
+StartTableMigrationOutcome S3TablesClient::StartTableMigration(const StartTableMigrationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/start-table-migration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartTableMigrationOutcome(result.GetResultWithOwnership())
+                            : StartTableMigrationOutcome(std::move(result.GetError()));
+}
+
+SyncTableMigrationOutcome S3TablesClient::SyncTableMigration(const SyncTableMigrationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sync-table-migration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SyncTableMigrationOutcome(result.GetResultWithOwnership())
+                            : SyncTableMigrationOutcome(std::move(result.GetError()));
+}
+
 TagResourceOutcome S3TablesClient::TagResource(const TagResourceRequest& request) const {
   if (!request.ResourceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, is not set");
@@ -1240,4 +1477,15 @@ UpdateTableMetadataLocationOutcome S3TablesClient::UpdateTableMetadataLocation(c
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? UpdateTableMetadataLocationOutcome(result.GetResultWithOwnership())
                             : UpdateTableMetadataLocationOutcome(std::move(result.GetError()));
+}
+
+UpdateTableMigrationOutcome S3TablesClient::UpdateTableMigration(const UpdateTableMigrationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/update-table-migration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateTableMigrationOutcome(result.GetResultWithOwnership())
+                            : UpdateTableMigrationOutcome(std::move(result.GetError()));
 }

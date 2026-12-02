@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSStreamFwd.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfigurationRequest.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -72,18 +73,22 @@ class LaunchTemplateEbsBlockDeviceRequest {
   ///@{
   /**
    * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>,
-   * <code>io1</code>, and <code>io2</code> volumes, this represents the number of
-   * IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this
-   * represents the baseline performance of the volume and the rate at which the
-   * volume accumulates I/O credits for bursting.</p> <p>The following are the
-   * supported values for each volume type:</p> <ul> <li> <p> <code>gp3</code>: 3,000
-   * - 80,000 IOPS</p> </li> <li> <p> <code>io1</code>: 100 - 64,000 IOPS</p> </li>
-   * <li> <p> <code>io2</code>: 100 - 256,000 IOPS</p> </li> </ul> <p>For
-   * <code>io2</code> volumes, you can achieve up to 256,000 IOPS on <a
+   * <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   * volumes, this represents the number of IOPS that are provisioned for the volume.
+   * For <code>gp2</code> volumes, this represents the baseline performance of the
+   * volume and the rate at which the volume accumulates I/O credits for
+   * bursting.</p> <p>The following are the supported values for each volume
+   * type:</p> <ul> <li> <p> <code>gp3</code>: 3,000 - 80,000 IOPS</p> </li> <li> <p>
+   * <code>gp3a</code>: 1,000 - 80,000 IOPS</p> </li> <li> <p> <code>io1</code>: 100
+   * - 64,000 IOPS</p> </li> <li> <p> <code>io2</code>: 100 - 256,000 IOPS</p> </li>
+   * <li> <p> <code>io2a</code>: 100 - 256,000 IOPS</p> </li> </ul> <p>For
+   * <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000
+   * IOPS on <a
    * href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">instances
    * built on the Nitro System</a>. On other instances, you can achieve performance
    * up to 32,000 IOPS.</p> <p>This parameter is supported for <code>io1</code>,
-   * <code>io2</code>, and <code>gp3</code> volumes only.</p>
+   * <code>io2</code>, <code>io2a</code>, <code>gp3</code>, and <code>gp3a</code>
+   * volumes only.</p>
    */
   inline int GetIops() const { return m_iops; }
   inline bool IopsHasBeenSet() const { return m_iopsHasBeenSet; }
@@ -139,10 +144,12 @@ class LaunchTemplateEbsBlockDeviceRequest {
    * <p>The size of the volume, in GiBs. You must specify either a snapshot ID or a
    * volume size. The following are the supported volumes sizes for each volume
    * type:</p> <ul> <li> <p> <code>gp2</code>: 1 - 16,384 GiB</p> </li> <li> <p>
-   * <code>gp3</code>: 1 - 65,536 GiB</p> </li> <li> <p> <code>io1</code>: 4 - 16,384
-   * GiB</p> </li> <li> <p> <code>io2</code>: 4 - 65,536 GiB</p> </li> <li> <p>
-   * <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p> </li> <li> <p>
-   * <code>standard</code>: 1 - 1024 GiB</p> </li> </ul>
+   * <code>gp3</code>: 1 - 65,536 GiB</p> </li> <li> <p> <code>gp3a</code>: 1 -
+   * 65,536 GiB</p> </li> <li> <p> <code>io1</code>: 4 - 16,384 GiB</p> </li> <li>
+   * <p> <code>io2</code>: 4 - 65,536 GiB</p> </li> <li> <p> <code>io2a</code>: 4 -
+   * 65,536 GiB</p> </li> <li> <p> <code>st1</code> and <code>sc1</code>: 125 -
+   * 16,384 GiB</p> </li> <li> <p> <code>standard</code>: 1 - 1024 GiB</p> </li>
+   * </ul>
    */
   inline int GetVolumeSize() const { return m_volumeSize; }
   inline bool VolumeSizeHasBeenSet() const { return m_volumeSizeHasBeenSet; }
@@ -176,9 +183,9 @@ class LaunchTemplateEbsBlockDeviceRequest {
 
   ///@{
   /**
-   * <p>The throughput to provision for a <code>gp3</code> volume, with a maximum of
-   * 2,000 MiB/s.</p> <p>Valid Range: Minimum value of 125. Maximum value of
-   * 2,000.</p>
+   * <p>The throughput to provision for a <code>gp3</code> or <code>gp3a</code>
+   * volume, with a maximum of 2,000 MiB/s.</p> <p>Valid Range: Minimum value of 125.
+   * Maximum value of 2,000.</p>
    */
   inline int GetThroughput() const { return m_throughput; }
   inline bool ThroughputHasBeenSet() const { return m_throughputHasBeenSet; }
@@ -239,6 +246,28 @@ class LaunchTemplateEbsBlockDeviceRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration for the volume. To create a
+   * Multi-Availability Zone volume, specify the configuration type and the standby
+   * Availability Zone.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfigurationRequest& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfigurationRequest>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfigurationRequest>
+  LaunchTemplateEbsBlockDeviceRequest& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   bool m_encrypted{false};
 
@@ -259,6 +288,8 @@ class LaunchTemplateEbsBlockDeviceRequest {
   int m_volumeInitializationRate{0};
 
   int m_ebsCardIndex{0};
+
+  MultiAvailabilityZoneVolumeConfigurationRequest m_multiAvailabilityZoneConfiguration;
   bool m_encryptedHasBeenSet = false;
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_iopsHasBeenSet = false;
@@ -269,6 +300,7 @@ class LaunchTemplateEbsBlockDeviceRequest {
   bool m_throughputHasBeenSet = false;
   bool m_volumeInitializationRateHasBeenSet = false;
   bool m_ebsCardIndexHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

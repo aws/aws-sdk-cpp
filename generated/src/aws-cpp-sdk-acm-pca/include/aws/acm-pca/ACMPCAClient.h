@@ -11,7 +11,7 @@
 #include <aws/core/client/AWSClient.h>
 #include <aws/core/client/AWSClientAsyncCRTP.h>
 #include <aws/core/client/ClientConfiguration.h>
-#include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/crt/cbor/Cbor.h>
 
 namespace Aws {
 namespace ACMPCA {
@@ -39,12 +39,12 @@ namespace ACMPCA {
  * href="https://console.aws.amazon.com/servicequotas/">Service Quotas</a>
  * console.</p>
  */
-class AWS_ACMPCA_API ACMPCAClient : public Aws::Client::AWSJsonClient,
+class AWS_ACMPCA_API ACMPCAClient : public Aws::Client::AWSRpcV2CborClient,
                                     public Aws::Client::ClientWithAsyncTemplateMethods<ACMPCAClient>,
                                     public ACMPCAPaginationBase<ACMPCAClient>,
                                     public ACMPCAWaiter<ACMPCAClient> {
  public:
-  typedef Aws::Client::AWSJsonClient BASECLASS;
+  typedef Aws::Client::AWSRpcV2CborClient BASECLASS;
   static const char* GetServiceName();
   static const char* GetAllocationTag();
 
@@ -74,6 +74,55 @@ class AWS_ACMPCA_API ACMPCAClient : public Aws::Client::AWSJsonClient,
                const Aws::ACMPCA::ACMPCAClientConfiguration& clientConfiguration = Aws::ACMPCA::ACMPCAClientConfiguration());
 
   virtual ~ACMPCAClient();
+
+  /**
+   * <p>Creates replicas of an <code>ACTIVE</code> multi-Region private certificate
+   * authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in
+   * the Region of the primary CA. Each replica has the same Amazon Resource Name
+   * (ARN) as the primary CA, except for the Region, and counts against the CA quota
+   * of its Region.</p> <p>If the request is not valid, for example because the
+   * primary CA is not <code>ACTIVE</code>, the operation returns an error and
+   * creates no replicas.</p> <p>Amazon Web Services Private CA processes each Region
+   * independently and lists the results under <code>Successful</code> or
+   * <code>Failed</code>. For more information about failure reasons, see
+   * <code>FailedReplica</code>.</p> <p>To use this operation, you must have the
+   * <code>acm-pca:CreateCertificateAuthorityReplica</code> permission on the primary
+   * CA, and the <code>acm-pca:CreateCertificateAuthority</code> permission in each
+   * replica Region. If you tag the replicas, you must also have the
+   * <code>acm-pca:TagCertificateAuthority</code> permission in each replica Region.
+   * Amazon Web Services Private CA checks
+   * <code>acm-pca:CreateCertificateAuthorityReplica</code> once for each replica. If
+   * any replica is denied, the whole request is denied and Amazon Web Services
+   * Private CA creates no replicas.</p> <p>Amazon Web Services Private CA creates
+   * replicas asynchronously. To check the status of each replica, use the
+   * <code>ListCertificateAuthorityReplicas</code> operation.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/BatchCreateCertificateAuthorityReplica">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchCreateCertificateAuthorityReplicaOutcome BatchCreateCertificateAuthorityReplica(
+      const Model::BatchCreateCertificateAuthorityReplicaRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchCreateCertificateAuthorityReplica that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename BatchCreateCertificateAuthorityReplicaRequestT = Model::BatchCreateCertificateAuthorityReplicaRequest>
+  Model::BatchCreateCertificateAuthorityReplicaOutcomeCallable BatchCreateCertificateAuthorityReplicaCallable(
+      const BatchCreateCertificateAuthorityReplicaRequestT& request) const {
+    return SubmitCallable(&ACMPCAClient::BatchCreateCertificateAuthorityReplica, request);
+  }
+
+  /**
+   * An Async wrapper for BatchCreateCertificateAuthorityReplica that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename BatchCreateCertificateAuthorityReplicaRequestT = Model::BatchCreateCertificateAuthorityReplicaRequest>
+  void BatchCreateCertificateAuthorityReplicaAsync(const BatchCreateCertificateAuthorityReplicaRequestT& request,
+                                                   const BatchCreateCertificateAuthorityReplicaResponseReceivedHandler& handler,
+                                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMPCAClient::BatchCreateCertificateAuthorityReplica, request, handler, context);
+  }
 
   /**
    * <p>Creates a root or subordinate private certificate authority (CA). You must
@@ -125,6 +174,41 @@ class AWS_ACMPCA_API ACMPCAClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Associates an Amazon Web Services resource with a service-affiliated private
+   * certificate authority (CA), authorizing the affiliated Amazon Web Services
+   * service to use the CA to issue certificates for that resource. The association
+   * is identified by the private CA and the Amazon Resource Name (ARN) of the
+   * associated resource. This operation is idempotent; associating a resource that
+   * is already associated with the private CA succeeds.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateCertificateAuthorityAssociationOutcome CreateCertificateAuthorityAssociation(
+      const Model::CreateCertificateAuthorityAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateCertificateAuthorityAssociation that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename CreateCertificateAuthorityAssociationRequestT = Model::CreateCertificateAuthorityAssociationRequest>
+  Model::CreateCertificateAuthorityAssociationOutcomeCallable CreateCertificateAuthorityAssociationCallable(
+      const CreateCertificateAuthorityAssociationRequestT& request) const {
+    return SubmitCallable(&ACMPCAClient::CreateCertificateAuthorityAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for CreateCertificateAuthorityAssociation that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename CreateCertificateAuthorityAssociationRequestT = Model::CreateCertificateAuthorityAssociationRequest>
+  void CreateCertificateAuthorityAssociationAsync(const CreateCertificateAuthorityAssociationRequestT& request,
+                                                  const CreateCertificateAuthorityAssociationResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMPCAClient::CreateCertificateAuthorityAssociation, request, handler, context);
+  }
+
+  /**
    * <p>Creates an audit report that lists every time that your CA private key is
    * used to issue a certificate. The <a
    * href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html">IssueCertificate</a>
@@ -166,6 +250,48 @@ class AWS_ACMPCA_API ACMPCAClient : public Aws::Client::AWSJsonClient,
                                                   const CreateCertificateAuthorityAuditReportResponseReceivedHandler& handler,
                                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ACMPCAClient::CreateCertificateAuthorityAuditReport, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a replica of an <code>ACTIVE</code> multi-Region private certificate
+   * authority (CA) in the Amazon Web Services Region that you specify. Call this
+   * operation in the Region of the primary CA. The replica has the same Amazon
+   * Resource Name (ARN) as the primary CA, except for the Region, and counts against
+   * the CA quota of its Region. If the Region already has a replica, the operation
+   * returns a <code>ConflictException</code>.</p> <p>Amazon Web Services Private CA
+   * creates the replica in its Region with your credentials. To use this operation,
+   * you must also have the <code>acm-pca:CreateCertificateAuthority</code>
+   * permission in the replica Region, and the
+   * <code>acm-pca:TagCertificateAuthority</code> permission there if you tag the
+   * replica.</p> <p>Amazon Web Services Private CA creates replicas asynchronously.
+   * To check the status of the replica, use the
+   * <code>ListCertificateAuthorityReplicas</code> operation.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityReplica">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateCertificateAuthorityReplicaOutcome CreateCertificateAuthorityReplica(
+      const Model::CreateCertificateAuthorityReplicaRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateCertificateAuthorityReplica that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename CreateCertificateAuthorityReplicaRequestT = Model::CreateCertificateAuthorityReplicaRequest>
+  Model::CreateCertificateAuthorityReplicaOutcomeCallable CreateCertificateAuthorityReplicaCallable(
+      const CreateCertificateAuthorityReplicaRequestT& request) const {
+    return SubmitCallable(&ACMPCAClient::CreateCertificateAuthorityReplica, request);
+  }
+
+  /**
+   * An Async wrapper for CreateCertificateAuthorityReplica that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CreateCertificateAuthorityReplicaRequestT = Model::CreateCertificateAuthorityReplicaRequest>
+  void CreateCertificateAuthorityReplicaAsync(const CreateCertificateAuthorityReplicaRequestT& request,
+                                              const CreateCertificateAuthorityReplicaResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMPCAClient::CreateCertificateAuthorityReplica, request, handler, context);
   }
 
   /**
@@ -275,6 +401,39 @@ class AWS_ACMPCA_API ACMPCAClient : public Aws::Client::AWSJsonClient,
                                        const DeleteCertificateAuthorityResponseReceivedHandler& handler,
                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ACMPCAClient::DeleteCertificateAuthority, request, handler, context);
+  }
+
+  /**
+   * <p>Removes the association between an Amazon Web Services resource and a
+   * service-affiliated private certificate authority (CA). After the association is
+   * removed, the affiliated Amazon Web Services service can no longer use the CA to
+   * issue certificates for that resource. This operation is idempotent; removing an
+   * association that does not exist succeeds.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/DeleteCertificateAuthorityAssociation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteCertificateAuthorityAssociationOutcome DeleteCertificateAuthorityAssociation(
+      const Model::DeleteCertificateAuthorityAssociationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteCertificateAuthorityAssociation that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename DeleteCertificateAuthorityAssociationRequestT = Model::DeleteCertificateAuthorityAssociationRequest>
+  Model::DeleteCertificateAuthorityAssociationOutcomeCallable DeleteCertificateAuthorityAssociationCallable(
+      const DeleteCertificateAuthorityAssociationRequestT& request) const {
+    return SubmitCallable(&ACMPCAClient::DeleteCertificateAuthorityAssociation, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteCertificateAuthorityAssociation that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename DeleteCertificateAuthorityAssociationRequestT = Model::DeleteCertificateAuthorityAssociationRequest>
+  void DeleteCertificateAuthorityAssociationAsync(const DeleteCertificateAuthorityAssociationRequestT& request,
+                                                  const DeleteCertificateAuthorityAssociationResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMPCAClient::DeleteCertificateAuthorityAssociation, request, handler, context);
   }
 
   /**
@@ -752,6 +911,71 @@ class AWS_ACMPCA_API ACMPCAClient : public Aws::Client::AWSJsonClient,
                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                        const ListCertificateAuthoritiesRequestT& request = {}) const {
     return SubmitAsync(&ACMPCAClient::ListCertificateAuthorities, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the resource associations for a service-affiliated private certificate
+   * authority (CA). Each entry pairs the private CA with an associated Amazon Web
+   * Services resource. The results can be paginated.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListCertificateAuthorityAssociationsOutcome ListCertificateAuthorityAssociations(
+      const Model::ListCertificateAuthorityAssociationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListCertificateAuthorityAssociations that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename ListCertificateAuthorityAssociationsRequestT = Model::ListCertificateAuthorityAssociationsRequest>
+  Model::ListCertificateAuthorityAssociationsOutcomeCallable ListCertificateAuthorityAssociationsCallable(
+      const ListCertificateAuthorityAssociationsRequestT& request) const {
+    return SubmitCallable(&ACMPCAClient::ListCertificateAuthorityAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for ListCertificateAuthorityAssociations that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename ListCertificateAuthorityAssociationsRequestT = Model::ListCertificateAuthorityAssociationsRequest>
+  void ListCertificateAuthorityAssociationsAsync(const ListCertificateAuthorityAssociationsRequestT& request,
+                                                 const ListCertificateAuthorityAssociationsResponseReceivedHandler& handler,
+                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMPCAClient::ListCertificateAuthorityAssociations, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the replicas of a multi-Region private certificate authority (CA). Call
+   * this operation in the Region of the primary CA, and specify the ARN of the
+   * primary CA. The response does not include deleted replicas. We recommend using
+   * pagination to ensure that the operation returns quickly and successfully. To
+   * retrieve additional replicas, use the <code>NextToken</code> value from the
+   * response in a subsequent request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityReplicas">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListCertificateAuthorityReplicasOutcome ListCertificateAuthorityReplicas(
+      const Model::ListCertificateAuthorityReplicasRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListCertificateAuthorityReplicas that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename ListCertificateAuthorityReplicasRequestT = Model::ListCertificateAuthorityReplicasRequest>
+  Model::ListCertificateAuthorityReplicasOutcomeCallable ListCertificateAuthorityReplicasCallable(
+      const ListCertificateAuthorityReplicasRequestT& request) const {
+    return SubmitCallable(&ACMPCAClient::ListCertificateAuthorityReplicas, request);
+  }
+
+  /**
+   * An Async wrapper for ListCertificateAuthorityReplicas that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListCertificateAuthorityReplicasRequestT = Model::ListCertificateAuthorityReplicasRequest>
+  void ListCertificateAuthorityReplicasAsync(const ListCertificateAuthorityReplicasRequestT& request,
+                                             const ListCertificateAuthorityReplicasResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ACMPCAClient::ListCertificateAuthorityReplicas, request, handler, context);
   }
 
   /**

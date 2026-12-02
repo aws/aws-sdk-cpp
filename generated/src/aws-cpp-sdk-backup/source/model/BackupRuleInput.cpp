@@ -82,6 +82,10 @@ BackupRuleInput& BackupRuleInput::operator=(JsonView jsonValue) {
     }
     m_scanActionsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("LocalBackupConfiguration")) {
+    m_localBackupConfiguration = jsonValue.GetObject("LocalBackupConfiguration");
+    m_localBackupConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -154,6 +158,10 @@ JsonValue BackupRuleInput::Jsonize() const {
       scanActionsJsonList[scanActionsIndex].AsObject(m_scanActions[scanActionsIndex].Jsonize());
     }
     payload.WithArray("ScanActions", std::move(scanActionsJsonList));
+  }
+
+  if (m_localBackupConfigurationHasBeenSet) {
+    payload.WithObject("LocalBackupConfiguration", m_localBackupConfiguration.Jsonize());
   }
 
   return payload;

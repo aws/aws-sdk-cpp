@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/dlm/DLMRequest.h>
 #include <aws/dlm/DLM_EXPORTS.h>
+#include <aws/dlm/model/CrossRegionCopyConfiguration.h>
 #include <aws/dlm/model/CrossRegionCopyTarget.h>
 #include <aws/dlm/model/Exclusions.h>
 #include <aws/dlm/model/PolicyDetails.h>
@@ -161,8 +162,8 @@ class UpdateLifecyclePolicyRequest : public DLMRequest {
 
   ///@{
   /**
-   * <p> <b>[Default policies only]</b> Indicates whether the policy should copy tags
-   * from the source resource to the snapshot or AMI.</p>
+   * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether
+   * the policy should copy tags from the source resource to the snapshot or AMI.</p>
    */
   inline bool GetCopyTags() const { return m_copyTags; }
   inline bool CopyTagsHasBeenSet() const { return m_copyTagsHasBeenSet; }
@@ -209,7 +210,9 @@ class UpdateLifecyclePolicyRequest : public DLMRequest {
   /**
    * <p> <b>[Default policies only]</b> Specifies destination Regions for snapshot or
    * AMI copies. You can specify up to 3 destination Regions. If you do not want to
-   * create cross-Region copies, omit this parameter.</p>
+   * create cross-Region copies, omit this parameter.</p> <p>
+   * <b>[MultiAvailabilityZone policies only]</b> Use
+   * <code>CrossRegionCopyConfiguration</code> instead.</p>
    */
   inline const Aws::Vector<CrossRegionCopyTarget>& GetCrossRegionCopyTargets() const { return m_crossRegionCopyTargets; }
   inline bool CrossRegionCopyTargetsHasBeenSet() const { return m_crossRegionCopyTargetsHasBeenSet; }
@@ -233,10 +236,33 @@ class UpdateLifecyclePolicyRequest : public DLMRequest {
 
   ///@{
   /**
-   * <p> <b>[Default policies only]</b> Specifies exclusion parameters for volumes or
-   * instances for which you do not want to create snapshots or AMIs. The policy will
-   * not create snapshots or AMIs for target resources that match any of the
-   * specified exclusion parameters.</p>
+   * <p> <b>[MultiAvailabilityZone policies only]</b> Specifies a new
+   * <code>CrossRegionCopyConfiguration</code> for the policy. The value you specify
+   * replaces the existing <code>CrossRegionCopyConfiguration</code> on the policy.
+   * To stop creating cross-Region copies, specify an empty configuration
+   * (<code>{}</code>). To leave the existing configuration unchanged, omit this
+   * parameter.</p>
+   */
+  inline const CrossRegionCopyConfiguration& GetCrossRegionCopyConfiguration() const { return m_crossRegionCopyConfiguration; }
+  inline bool CrossRegionCopyConfigurationHasBeenSet() const { return m_crossRegionCopyConfigurationHasBeenSet; }
+  template <typename CrossRegionCopyConfigurationT = CrossRegionCopyConfiguration>
+  void SetCrossRegionCopyConfiguration(CrossRegionCopyConfigurationT&& value) {
+    m_crossRegionCopyConfigurationHasBeenSet = true;
+    m_crossRegionCopyConfiguration = std::forward<CrossRegionCopyConfigurationT>(value);
+  }
+  template <typename CrossRegionCopyConfigurationT = CrossRegionCopyConfiguration>
+  UpdateLifecyclePolicyRequest& WithCrossRegionCopyConfiguration(CrossRegionCopyConfigurationT&& value) {
+    SetCrossRegionCopyConfiguration(std::forward<CrossRegionCopyConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion
+   * parameters for volumes or instances for which you do not want to create
+   * snapshots or AMIs. The policy will not create snapshots or AMIs for target
+   * resources that match any of the specified exclusion parameters.</p>
    */
   inline const Exclusions& GetExclusions() const { return m_exclusions; }
   inline bool ExclusionsHasBeenSet() const { return m_exclusionsHasBeenSet; }
@@ -272,6 +298,8 @@ class UpdateLifecyclePolicyRequest : public DLMRequest {
 
   Aws::Vector<CrossRegionCopyTarget> m_crossRegionCopyTargets;
 
+  CrossRegionCopyConfiguration m_crossRegionCopyConfiguration;
+
   Exclusions m_exclusions;
   bool m_policyIdHasBeenSet = false;
   bool m_executionRoleArnHasBeenSet = false;
@@ -283,6 +311,7 @@ class UpdateLifecyclePolicyRequest : public DLMRequest {
   bool m_copyTagsHasBeenSet = false;
   bool m_extendDeletionHasBeenSet = false;
   bool m_crossRegionCopyTargetsHasBeenSet = false;
+  bool m_crossRegionCopyConfigurationHasBeenSet = false;
   bool m_exclusionsHasBeenSet = false;
 };
 

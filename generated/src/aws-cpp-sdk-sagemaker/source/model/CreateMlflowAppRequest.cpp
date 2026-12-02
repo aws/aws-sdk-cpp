@@ -31,6 +31,10 @@ Aws::String CreateMlflowAppRequest::SerializePayload() const {
     payload.WithString("KmsKeyId", m_kmsKeyId);
   }
 
+  if (m_accessControlConfigurationHasBeenSet) {
+    payload.WithObject("AccessControlConfiguration", m_accessControlConfiguration.Jsonize());
+  }
+
   if (m_modelRegistrationModeHasBeenSet) {
     payload.WithString("ModelRegistrationMode", ModelRegistrationModeMapper::GetNameForModelRegistrationMode(m_modelRegistrationMode));
   }

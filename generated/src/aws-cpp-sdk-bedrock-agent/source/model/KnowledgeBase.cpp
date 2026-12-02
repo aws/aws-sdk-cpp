@@ -65,6 +65,27 @@ KnowledgeBase& KnowledgeBase::operator=(JsonView jsonValue) {
     }
     m_failureReasonsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("metadataConfigurations")) {
+    Aws::Utils::Array<JsonView> metadataConfigurationsJsonList = jsonValue.GetArray("metadataConfigurations");
+    for (unsigned metadataConfigurationsIndex = 0; metadataConfigurationsIndex < metadataConfigurationsJsonList.GetLength();
+         ++metadataConfigurationsIndex) {
+      m_metadataConfigurations.push_back(metadataConfigurationsJsonList[metadataConfigurationsIndex].AsObject());
+    }
+    m_metadataConfigurationsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("userContextModeForRetrieval")) {
+    m_userContextModeForRetrieval =
+        UserContextModeForRetrievalMapper::GetUserContextModeForRetrievalForName(jsonValue.GetString("userContextModeForRetrieval"));
+    m_userContextModeForRetrievalHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("trustedIdentitySources")) {
+    Aws::Utils::Array<JsonView> trustedIdentitySourcesJsonList = jsonValue.GetArray("trustedIdentitySources");
+    for (unsigned trustedIdentitySourcesIndex = 0; trustedIdentitySourcesIndex < trustedIdentitySourcesJsonList.GetLength();
+         ++trustedIdentitySourcesIndex) {
+      m_trustedIdentitySources.push_back(trustedIdentitySourcesJsonList[trustedIdentitySourcesIndex].AsObject());
+    }
+    m_trustedIdentitySourcesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -117,6 +138,29 @@ JsonValue KnowledgeBase::Jsonize() const {
       failureReasonsJsonList[failureReasonsIndex].AsString(m_failureReasons[failureReasonsIndex]);
     }
     payload.WithArray("failureReasons", std::move(failureReasonsJsonList));
+  }
+
+  if (m_metadataConfigurationsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> metadataConfigurationsJsonList(m_metadataConfigurations.size());
+    for (unsigned metadataConfigurationsIndex = 0; metadataConfigurationsIndex < metadataConfigurationsJsonList.GetLength();
+         ++metadataConfigurationsIndex) {
+      metadataConfigurationsJsonList[metadataConfigurationsIndex].AsObject(m_metadataConfigurations[metadataConfigurationsIndex].Jsonize());
+    }
+    payload.WithArray("metadataConfigurations", std::move(metadataConfigurationsJsonList));
+  }
+
+  if (m_userContextModeForRetrievalHasBeenSet) {
+    payload.WithString("userContextModeForRetrieval",
+                       UserContextModeForRetrievalMapper::GetNameForUserContextModeForRetrieval(m_userContextModeForRetrieval));
+  }
+
+  if (m_trustedIdentitySourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> trustedIdentitySourcesJsonList(m_trustedIdentitySources.size());
+    for (unsigned trustedIdentitySourcesIndex = 0; trustedIdentitySourcesIndex < trustedIdentitySourcesJsonList.GetLength();
+         ++trustedIdentitySourcesIndex) {
+      trustedIdentitySourcesJsonList[trustedIdentitySourcesIndex].AsObject(m_trustedIdentitySources[trustedIdentitySourcesIndex].Jsonize());
+    }
+    payload.WithArray("trustedIdentitySources", std::move(trustedIdentitySourcesJsonList));
   }
 
   return payload;

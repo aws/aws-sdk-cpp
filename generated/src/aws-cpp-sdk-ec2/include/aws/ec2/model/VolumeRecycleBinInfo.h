@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSStreamFwd.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
 #include <aws/ec2/model/OperatorResponse.h>
 #include <aws/ec2/model/VolumeState.h>
 #include <aws/ec2/model/VolumeType.h>
@@ -301,6 +302,27 @@ class VolumeRecycleBinInfo {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume when it was sent to
+   * the Recycle Bin. Returned only for Multi-Availability Zone volumes.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  VolumeRecycleBinInfo& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_volumeId;
 
@@ -331,6 +353,8 @@ class VolumeRecycleBinInfo {
   Aws::Utils::DateTime m_recycleBinEnterTime{};
 
   Aws::Utils::DateTime m_recycleBinExitTime{};
+
+  MultiAvailabilityZoneVolumeConfiguration m_multiAvailabilityZoneConfiguration;
   bool m_volumeIdHasBeenSet = false;
   bool m_volumeTypeHasBeenSet = false;
   bool m_stateHasBeenSet = false;
@@ -346,6 +370,7 @@ class VolumeRecycleBinInfo {
   bool m_createTimeHasBeenSet = false;
   bool m_recycleBinEnterTimeHasBeenSet = false;
   bool m_recycleBinExitTimeHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

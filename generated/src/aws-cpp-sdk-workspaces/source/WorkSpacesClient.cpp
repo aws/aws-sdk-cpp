@@ -21,12 +21,28 @@
 #include <aws/workspaces/WorkSpacesEndpointProvider.h>
 #include <aws/workspaces/WorkSpacesErrorMarshaller.h>
 #include <aws/workspaces/model/AcceptAccountLinkInvitationRequest.h>
+#include <aws/workspaces/model/AssociateAccountModelsRequest.h>
+#include <aws/workspaces/model/AssociateAgentEnforcedPolicyRequest.h>
 #include <aws/workspaces/model/AssociateConnectionAliasRequest.h>
 #include <aws/workspaces/model/AssociateIpGroupsRequest.h>
+#include <aws/workspaces/model/AssociateWorkspaceAgenticConnectorsRequest.h>
+#include <aws/workspaces/model/AssociateWorkspaceAgenticContextsRequest.h>
 #include <aws/workspaces/model/AssociateWorkspaceApplicationRequest.h>
+#include <aws/workspaces/model/AssociateWorkspaceEnforcedPolicyRequest.h>
+#include <aws/workspaces/model/AssociateWorkspaceModelsRequest.h>
 #include <aws/workspaces/model/AuthorizeIpRulesRequest.h>
+#include <aws/workspaces/model/BatchGetAgentEnforcedPolicyRequest.h>
+#include <aws/workspaces/model/BatchGetAgentRuntimeRequest.h>
+#include <aws/workspaces/model/BatchGetAgenticConnectorRequest.h>
+#include <aws/workspaces/model/BatchGetAgenticContextMetadataRequest.h>
+#include <aws/workspaces/model/BatchGetAgenticPersonaConfigurationRequest.h>
+#include <aws/workspaces/model/BatchGetModelRequest.h>
+#include <aws/workspaces/model/BatchGetWorkspaceEnforcedPolicyRequest.h>
 #include <aws/workspaces/model/CopyWorkspaceImageRequest.h>
 #include <aws/workspaces/model/CreateAccountLinkInvitationRequest.h>
+#include <aws/workspaces/model/CreateAgentEnforcedPolicyRequest.h>
+#include <aws/workspaces/model/CreateAgenticContextRequest.h>
+#include <aws/workspaces/model/CreateAgenticPersonaConfigurationRequest.h>
 #include <aws/workspaces/model/CreateConnectClientAddInRequest.h>
 #include <aws/workspaces/model/CreateConnectionAliasRequest.h>
 #include <aws/workspaces/model/CreateIpGroupRequest.h>
@@ -34,16 +50,21 @@
 #include <aws/workspaces/model/CreateTagsRequest.h>
 #include <aws/workspaces/model/CreateUpdatedWorkspaceImageRequest.h>
 #include <aws/workspaces/model/CreateWorkspaceBundleRequest.h>
+#include <aws/workspaces/model/CreateWorkspaceEnforcedPolicyRequest.h>
 #include <aws/workspaces/model/CreateWorkspaceImageRequest.h>
 #include <aws/workspaces/model/CreateWorkspacesPoolRequest.h>
 #include <aws/workspaces/model/CreateWorkspacesRequest.h>
 #include <aws/workspaces/model/DeleteAccountLinkInvitationRequest.h>
+#include <aws/workspaces/model/DeleteAgentEnforcedPolicyRequest.h>
+#include <aws/workspaces/model/DeleteAgenticContextRequest.h>
+#include <aws/workspaces/model/DeleteAgenticPersonaConfigurationRequest.h>
 #include <aws/workspaces/model/DeleteClientBrandingRequest.h>
 #include <aws/workspaces/model/DeleteConnectClientAddInRequest.h>
 #include <aws/workspaces/model/DeleteConnectionAliasRequest.h>
 #include <aws/workspaces/model/DeleteIpGroupRequest.h>
 #include <aws/workspaces/model/DeleteTagsRequest.h>
 #include <aws/workspaces/model/DeleteWorkspaceBundleRequest.h>
+#include <aws/workspaces/model/DeleteWorkspaceEnforcedPolicyRequest.h>
 #include <aws/workspaces/model/DeleteWorkspaceImageRequest.h>
 #include <aws/workspaces/model/DeployWorkspaceApplicationsRequest.h>
 #include <aws/workspaces/model/DeregisterWorkspaceDirectoryRequest.h>
@@ -71,15 +92,29 @@
 #include <aws/workspaces/model/DescribeWorkspacesPoolSessionsRequest.h>
 #include <aws/workspaces/model/DescribeWorkspacesPoolsRequest.h>
 #include <aws/workspaces/model/DescribeWorkspacesRequest.h>
+#include <aws/workspaces/model/DisassociateAccountModelsRequest.h>
 #include <aws/workspaces/model/DisassociateConnectionAliasRequest.h>
 #include <aws/workspaces/model/DisassociateIpGroupsRequest.h>
+#include <aws/workspaces/model/DisassociateWorkspaceAgenticConnectorsRequest.h>
+#include <aws/workspaces/model/DisassociateWorkspaceAgenticContextsRequest.h>
 #include <aws/workspaces/model/DisassociateWorkspaceApplicationRequest.h>
+#include <aws/workspaces/model/DisassociateWorkspaceModelsRequest.h>
 #include <aws/workspaces/model/GetAccountLinkRequest.h>
+#include <aws/workspaces/model/GetAgenticAccountSetupRequest.h>
+#include <aws/workspaces/model/GetAgenticContextRequest.h>
+#include <aws/workspaces/model/GetAgenticWorkspaceConfigurationRequest.h>
 #include <aws/workspaces/model/ImportClientBrandingRequest.h>
 #include <aws/workspaces/model/ImportCustomWorkspaceImageRequest.h>
 #include <aws/workspaces/model/ImportWorkspaceImageRequest.h>
 #include <aws/workspaces/model/ListAccountLinksRequest.h>
+#include <aws/workspaces/model/ListAccountModelsRequest.h>
+#include <aws/workspaces/model/ListAgentEnforcedPoliciesRequest.h>
+#include <aws/workspaces/model/ListAgenticConnectorsRequest.h>
+#include <aws/workspaces/model/ListAgenticContextsRequest.h>
+#include <aws/workspaces/model/ListAgenticPersonaConfigurationsRequest.h>
 #include <aws/workspaces/model/ListAvailableManagementCidrRangesRequest.h>
+#include <aws/workspaces/model/ListSupportedModelsRequest.h>
+#include <aws/workspaces/model/ListWorkspaceEnforcedPoliciesRequest.h>
 #include <aws/workspaces/model/MigrateWorkspaceRequest.h>
 #include <aws/workspaces/model/ModifyAccountRequest.h>
 #include <aws/workspaces/model/ModifyCertificateBasedAuthPropertiesRequest.h>
@@ -98,6 +133,7 @@
 #include <aws/workspaces/model/RejectAccountLinkInvitationRequest.h>
 #include <aws/workspaces/model/RestoreWorkspaceRequest.h>
 #include <aws/workspaces/model/RevokeIpRulesRequest.h>
+#include <aws/workspaces/model/StartAgenticAccountSetupRequest.h>
 #include <aws/workspaces/model/StartWorkspacesPoolRequest.h>
 #include <aws/workspaces/model/StartWorkspacesRequest.h>
 #include <aws/workspaces/model/StopWorkspacesPoolRequest.h>
@@ -105,6 +141,7 @@
 #include <aws/workspaces/model/TerminateWorkspacesPoolRequest.h>
 #include <aws/workspaces/model/TerminateWorkspacesPoolSessionRequest.h>
 #include <aws/workspaces/model/TerminateWorkspacesRequest.h>
+#include <aws/workspaces/model/UpdateAgenticConnectorActivationStatusRequest.h>
 #include <aws/workspaces/model/UpdateConnectClientAddInRequest.h>
 #include <aws/workspaces/model/UpdateConnectionAliasPermissionRequest.h>
 #include <aws/workspaces/model/UpdateRulesOfIpGroupRequest.h>
@@ -217,6 +254,9 @@ WorkSpacesClient::InvokeOperationOutcome WorkSpacesClient::InvokeServiceOperatio
         AWS_OPERATION_CHECK_SUCCESS_DYNAMIC(endpointResolutionOutcome, operationName, CoreErrors, CoreErrors::ENDPOINT_RESOLUTION_FAILURE,
                                             endpointResolutionOutcome.GetError().GetMessage());
 
+        endpointResolutionOutcome.GetResult().AddPathSegments("/service/WorkspacesService/operation/");
+        endpointResolutionOutcome.GetResult().AddPathSegment(operationName);
+
         return InvokeOperationOutcome{MakeRequest(request, endpointResolutionOutcome.GetResult(), httpMethod, Aws::Auth::SIGV4_SIGNER)};
       },
       TracingUtils::SMITHY_CLIENT_DURATION_METRIC, meter,
@@ -227,6 +267,19 @@ AcceptAccountLinkInvitationOutcome WorkSpacesClient::AcceptAccountLinkInvitation
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AcceptAccountLinkInvitationOutcome(result.GetResultWithOwnership())
                             : AcceptAccountLinkInvitationOutcome(std::move(result.GetError()));
+}
+
+AssociateAccountModelsOutcome WorkSpacesClient::AssociateAccountModels(const AssociateAccountModelsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateAccountModelsOutcome(result.GetResultWithOwnership())
+                            : AssociateAccountModelsOutcome(std::move(result.GetError()));
+}
+
+AssociateAgentEnforcedPolicyOutcome WorkSpacesClient::AssociateAgentEnforcedPolicy(
+    const AssociateAgentEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateAgentEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : AssociateAgentEnforcedPolicyOutcome(std::move(result.GetError()));
 }
 
 AssociateConnectionAliasOutcome WorkSpacesClient::AssociateConnectionAlias(const AssociateConnectionAliasRequest& request) const {
@@ -241,6 +294,20 @@ AssociateIpGroupsOutcome WorkSpacesClient::AssociateIpGroups(const AssociateIpGr
                             : AssociateIpGroupsOutcome(std::move(result.GetError()));
 }
 
+AssociateWorkspaceAgenticConnectorsOutcome WorkSpacesClient::AssociateWorkspaceAgenticConnectors(
+    const AssociateWorkspaceAgenticConnectorsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateWorkspaceAgenticConnectorsOutcome(result.GetResultWithOwnership())
+                            : AssociateWorkspaceAgenticConnectorsOutcome(std::move(result.GetError()));
+}
+
+AssociateWorkspaceAgenticContextsOutcome WorkSpacesClient::AssociateWorkspaceAgenticContexts(
+    const AssociateWorkspaceAgenticContextsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateWorkspaceAgenticContextsOutcome(result.GetResultWithOwnership())
+                            : AssociateWorkspaceAgenticContextsOutcome(std::move(result.GetError()));
+}
+
 AssociateWorkspaceApplicationOutcome WorkSpacesClient::AssociateWorkspaceApplication(
     const AssociateWorkspaceApplicationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -248,10 +315,67 @@ AssociateWorkspaceApplicationOutcome WorkSpacesClient::AssociateWorkspaceApplica
                             : AssociateWorkspaceApplicationOutcome(std::move(result.GetError()));
 }
 
+AssociateWorkspaceEnforcedPolicyOutcome WorkSpacesClient::AssociateWorkspaceEnforcedPolicy(
+    const AssociateWorkspaceEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateWorkspaceEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : AssociateWorkspaceEnforcedPolicyOutcome(std::move(result.GetError()));
+}
+
+AssociateWorkspaceModelsOutcome WorkSpacesClient::AssociateWorkspaceModels(const AssociateWorkspaceModelsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateWorkspaceModelsOutcome(result.GetResultWithOwnership())
+                            : AssociateWorkspaceModelsOutcome(std::move(result.GetError()));
+}
+
 AuthorizeIpRulesOutcome WorkSpacesClient::AuthorizeIpRules(const AuthorizeIpRulesRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AuthorizeIpRulesOutcome(result.GetResultWithOwnership())
                             : AuthorizeIpRulesOutcome(std::move(result.GetError()));
+}
+
+BatchGetAgentEnforcedPolicyOutcome WorkSpacesClient::BatchGetAgentEnforcedPolicy(const BatchGetAgentEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetAgentEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : BatchGetAgentEnforcedPolicyOutcome(std::move(result.GetError()));
+}
+
+BatchGetAgentRuntimeOutcome WorkSpacesClient::BatchGetAgentRuntime(const BatchGetAgentRuntimeRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetAgentRuntimeOutcome(result.GetResultWithOwnership())
+                            : BatchGetAgentRuntimeOutcome(std::move(result.GetError()));
+}
+
+BatchGetAgenticConnectorOutcome WorkSpacesClient::BatchGetAgenticConnector(const BatchGetAgenticConnectorRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetAgenticConnectorOutcome(result.GetResultWithOwnership())
+                            : BatchGetAgenticConnectorOutcome(std::move(result.GetError()));
+}
+
+BatchGetAgenticContextMetadataOutcome WorkSpacesClient::BatchGetAgenticContextMetadata(
+    const BatchGetAgenticContextMetadataRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetAgenticContextMetadataOutcome(result.GetResultWithOwnership())
+                            : BatchGetAgenticContextMetadataOutcome(std::move(result.GetError()));
+}
+
+BatchGetAgenticPersonaConfigurationOutcome WorkSpacesClient::BatchGetAgenticPersonaConfiguration(
+    const BatchGetAgenticPersonaConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetAgenticPersonaConfigurationOutcome(result.GetResultWithOwnership())
+                            : BatchGetAgenticPersonaConfigurationOutcome(std::move(result.GetError()));
+}
+
+BatchGetModelOutcome WorkSpacesClient::BatchGetModel(const BatchGetModelRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetModelOutcome(result.GetResultWithOwnership()) : BatchGetModelOutcome(std::move(result.GetError()));
+}
+
+BatchGetWorkspaceEnforcedPolicyOutcome WorkSpacesClient::BatchGetWorkspaceEnforcedPolicy(
+    const BatchGetWorkspaceEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetWorkspaceEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : BatchGetWorkspaceEnforcedPolicyOutcome(std::move(result.GetError()));
 }
 
 CopyWorkspaceImageOutcome WorkSpacesClient::CopyWorkspaceImage(const CopyWorkspaceImageRequest& request) const {
@@ -264,6 +388,25 @@ CreateAccountLinkInvitationOutcome WorkSpacesClient::CreateAccountLinkInvitation
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateAccountLinkInvitationOutcome(result.GetResultWithOwnership())
                             : CreateAccountLinkInvitationOutcome(std::move(result.GetError()));
+}
+
+CreateAgentEnforcedPolicyOutcome WorkSpacesClient::CreateAgentEnforcedPolicy(const CreateAgentEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateAgentEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : CreateAgentEnforcedPolicyOutcome(std::move(result.GetError()));
+}
+
+CreateAgenticContextOutcome WorkSpacesClient::CreateAgenticContext(const CreateAgenticContextRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateAgenticContextOutcome(result.GetResultWithOwnership())
+                            : CreateAgenticContextOutcome(std::move(result.GetError()));
+}
+
+CreateAgenticPersonaConfigurationOutcome WorkSpacesClient::CreateAgenticPersonaConfiguration(
+    const CreateAgenticPersonaConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateAgenticPersonaConfigurationOutcome(result.GetResultWithOwnership())
+                            : CreateAgenticPersonaConfigurationOutcome(std::move(result.GetError()));
 }
 
 CreateConnectClientAddInOutcome WorkSpacesClient::CreateConnectClientAddIn(const CreateConnectClientAddInRequest& request) const {
@@ -306,6 +449,13 @@ CreateWorkspaceBundleOutcome WorkSpacesClient::CreateWorkspaceBundle(const Creat
                             : CreateWorkspaceBundleOutcome(std::move(result.GetError()));
 }
 
+CreateWorkspaceEnforcedPolicyOutcome WorkSpacesClient::CreateWorkspaceEnforcedPolicy(
+    const CreateWorkspaceEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateWorkspaceEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : CreateWorkspaceEnforcedPolicyOutcome(std::move(result.GetError()));
+}
+
 CreateWorkspaceImageOutcome WorkSpacesClient::CreateWorkspaceImage(const CreateWorkspaceImageRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateWorkspaceImageOutcome(result.GetResultWithOwnership())
@@ -328,6 +478,25 @@ DeleteAccountLinkInvitationOutcome WorkSpacesClient::DeleteAccountLinkInvitation
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteAccountLinkInvitationOutcome(result.GetResultWithOwnership())
                             : DeleteAccountLinkInvitationOutcome(std::move(result.GetError()));
+}
+
+DeleteAgentEnforcedPolicyOutcome WorkSpacesClient::DeleteAgentEnforcedPolicy(const DeleteAgentEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteAgentEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteAgentEnforcedPolicyOutcome(std::move(result.GetError()));
+}
+
+DeleteAgenticContextOutcome WorkSpacesClient::DeleteAgenticContext(const DeleteAgenticContextRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteAgenticContextOutcome(result.GetResultWithOwnership())
+                            : DeleteAgenticContextOutcome(std::move(result.GetError()));
+}
+
+DeleteAgenticPersonaConfigurationOutcome WorkSpacesClient::DeleteAgenticPersonaConfiguration(
+    const DeleteAgenticPersonaConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteAgenticPersonaConfigurationOutcome(result.GetResultWithOwnership())
+                            : DeleteAgenticPersonaConfigurationOutcome(std::move(result.GetError()));
 }
 
 DeleteClientBrandingOutcome WorkSpacesClient::DeleteClientBranding(const DeleteClientBrandingRequest& request) const {
@@ -362,6 +531,13 @@ DeleteWorkspaceBundleOutcome WorkSpacesClient::DeleteWorkspaceBundle(const Delet
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteWorkspaceBundleOutcome(result.GetResultWithOwnership())
                             : DeleteWorkspaceBundleOutcome(std::move(result.GetError()));
+}
+
+DeleteWorkspaceEnforcedPolicyOutcome WorkSpacesClient::DeleteWorkspaceEnforcedPolicy(
+    const DeleteWorkspaceEnforcedPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteWorkspaceEnforcedPolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteWorkspaceEnforcedPolicyOutcome(std::move(result.GetError()));
 }
 
 DeleteWorkspaceImageOutcome WorkSpacesClient::DeleteWorkspaceImage(const DeleteWorkspaceImageRequest& request) const {
@@ -535,6 +711,12 @@ DescribeWorkspacesPoolsOutcome WorkSpacesClient::DescribeWorkspacesPools(const D
                             : DescribeWorkspacesPoolsOutcome(std::move(result.GetError()));
 }
 
+DisassociateAccountModelsOutcome WorkSpacesClient::DisassociateAccountModels(const DisassociateAccountModelsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisassociateAccountModelsOutcome(result.GetResultWithOwnership())
+                            : DisassociateAccountModelsOutcome(std::move(result.GetError()));
+}
+
 DisassociateConnectionAliasOutcome WorkSpacesClient::DisassociateConnectionAlias(const DisassociateConnectionAliasRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DisassociateConnectionAliasOutcome(result.GetResultWithOwnership())
@@ -547,6 +729,20 @@ DisassociateIpGroupsOutcome WorkSpacesClient::DisassociateIpGroups(const Disasso
                             : DisassociateIpGroupsOutcome(std::move(result.GetError()));
 }
 
+DisassociateWorkspaceAgenticConnectorsOutcome WorkSpacesClient::DisassociateWorkspaceAgenticConnectors(
+    const DisassociateWorkspaceAgenticConnectorsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisassociateWorkspaceAgenticConnectorsOutcome(result.GetResultWithOwnership())
+                            : DisassociateWorkspaceAgenticConnectorsOutcome(std::move(result.GetError()));
+}
+
+DisassociateWorkspaceAgenticContextsOutcome WorkSpacesClient::DisassociateWorkspaceAgenticContexts(
+    const DisassociateWorkspaceAgenticContextsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisassociateWorkspaceAgenticContextsOutcome(result.GetResultWithOwnership())
+                            : DisassociateWorkspaceAgenticContextsOutcome(std::move(result.GetError()));
+}
+
 DisassociateWorkspaceApplicationOutcome WorkSpacesClient::DisassociateWorkspaceApplication(
     const DisassociateWorkspaceApplicationRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -554,9 +750,34 @@ DisassociateWorkspaceApplicationOutcome WorkSpacesClient::DisassociateWorkspaceA
                             : DisassociateWorkspaceApplicationOutcome(std::move(result.GetError()));
 }
 
+DisassociateWorkspaceModelsOutcome WorkSpacesClient::DisassociateWorkspaceModels(const DisassociateWorkspaceModelsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisassociateWorkspaceModelsOutcome(result.GetResultWithOwnership())
+                            : DisassociateWorkspaceModelsOutcome(std::move(result.GetError()));
+}
+
 GetAccountLinkOutcome WorkSpacesClient::GetAccountLink(const GetAccountLinkRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetAccountLinkOutcome(result.GetResultWithOwnership()) : GetAccountLinkOutcome(std::move(result.GetError()));
+}
+
+GetAgenticAccountSetupOutcome WorkSpacesClient::GetAgenticAccountSetup(const GetAgenticAccountSetupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetAgenticAccountSetupOutcome(result.GetResultWithOwnership())
+                            : GetAgenticAccountSetupOutcome(std::move(result.GetError()));
+}
+
+GetAgenticContextOutcome WorkSpacesClient::GetAgenticContext(const GetAgenticContextRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetAgenticContextOutcome(result.GetResultWithOwnership())
+                            : GetAgenticContextOutcome(std::move(result.GetError()));
+}
+
+GetAgenticWorkspaceConfigurationOutcome WorkSpacesClient::GetAgenticWorkspaceConfiguration(
+    const GetAgenticWorkspaceConfigurationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetAgenticWorkspaceConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetAgenticWorkspaceConfigurationOutcome(std::move(result.GetError()));
 }
 
 ImportClientBrandingOutcome WorkSpacesClient::ImportClientBranding(const ImportClientBrandingRequest& request) const {
@@ -583,11 +804,55 @@ ListAccountLinksOutcome WorkSpacesClient::ListAccountLinks(const ListAccountLink
                             : ListAccountLinksOutcome(std::move(result.GetError()));
 }
 
+ListAccountModelsOutcome WorkSpacesClient::ListAccountModels(const ListAccountModelsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAccountModelsOutcome(result.GetResultWithOwnership())
+                            : ListAccountModelsOutcome(std::move(result.GetError()));
+}
+
+ListAgentEnforcedPoliciesOutcome WorkSpacesClient::ListAgentEnforcedPolicies(const ListAgentEnforcedPoliciesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAgentEnforcedPoliciesOutcome(result.GetResultWithOwnership())
+                            : ListAgentEnforcedPoliciesOutcome(std::move(result.GetError()));
+}
+
+ListAgenticConnectorsOutcome WorkSpacesClient::ListAgenticConnectors(const ListAgenticConnectorsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAgenticConnectorsOutcome(result.GetResultWithOwnership())
+                            : ListAgenticConnectorsOutcome(std::move(result.GetError()));
+}
+
+ListAgenticContextsOutcome WorkSpacesClient::ListAgenticContexts(const ListAgenticContextsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAgenticContextsOutcome(result.GetResultWithOwnership())
+                            : ListAgenticContextsOutcome(std::move(result.GetError()));
+}
+
+ListAgenticPersonaConfigurationsOutcome WorkSpacesClient::ListAgenticPersonaConfigurations(
+    const ListAgenticPersonaConfigurationsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAgenticPersonaConfigurationsOutcome(result.GetResultWithOwnership())
+                            : ListAgenticPersonaConfigurationsOutcome(std::move(result.GetError()));
+}
+
 ListAvailableManagementCidrRangesOutcome WorkSpacesClient::ListAvailableManagementCidrRanges(
     const ListAvailableManagementCidrRangesRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListAvailableManagementCidrRangesOutcome(result.GetResultWithOwnership())
                             : ListAvailableManagementCidrRangesOutcome(std::move(result.GetError()));
+}
+
+ListSupportedModelsOutcome WorkSpacesClient::ListSupportedModels(const ListSupportedModelsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListSupportedModelsOutcome(result.GetResultWithOwnership())
+                            : ListSupportedModelsOutcome(std::move(result.GetError()));
+}
+
+ListWorkspaceEnforcedPoliciesOutcome WorkSpacesClient::ListWorkspaceEnforcedPolicies(
+    const ListWorkspaceEnforcedPoliciesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListWorkspaceEnforcedPoliciesOutcome(result.GetResultWithOwnership())
+                            : ListWorkspaceEnforcedPoliciesOutcome(std::move(result.GetError()));
 }
 
 MigrateWorkspaceOutcome WorkSpacesClient::MigrateWorkspace(const MigrateWorkspaceRequest& request) const {
@@ -701,6 +966,12 @@ RevokeIpRulesOutcome WorkSpacesClient::RevokeIpRules(const RevokeIpRulesRequest&
   return result.IsSuccess() ? RevokeIpRulesOutcome(result.GetResultWithOwnership()) : RevokeIpRulesOutcome(std::move(result.GetError()));
 }
 
+StartAgenticAccountSetupOutcome WorkSpacesClient::StartAgenticAccountSetup(const StartAgenticAccountSetupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartAgenticAccountSetupOutcome(result.GetResultWithOwnership())
+                            : StartAgenticAccountSetupOutcome(std::move(result.GetError()));
+}
+
 StartWorkspacesOutcome WorkSpacesClient::StartWorkspaces(const StartWorkspacesRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StartWorkspacesOutcome(result.GetResultWithOwnership())
@@ -741,6 +1012,13 @@ TerminateWorkspacesPoolSessionOutcome WorkSpacesClient::TerminateWorkspacesPoolS
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? TerminateWorkspacesPoolSessionOutcome(result.GetResultWithOwnership())
                             : TerminateWorkspacesPoolSessionOutcome(std::move(result.GetError()));
+}
+
+UpdateAgenticConnectorActivationStatusOutcome WorkSpacesClient::UpdateAgenticConnectorActivationStatus(
+    const UpdateAgenticConnectorActivationStatusRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateAgenticConnectorActivationStatusOutcome(result.GetResultWithOwnership())
+                            : UpdateAgenticConnectorActivationStatusOutcome(std::move(result.GetError()));
 }
 
 UpdateConnectClientAddInOutcome WorkSpacesClient::UpdateConnectClientAddIn(const UpdateConnectClientAddInRequest& request) const {

@@ -7,6 +7,9 @@
 #include <aws/agent-registry-control/AgentRegistryControl_EXPORTS.h>
 #include <aws/agent-registry-control/model/AgentCoreGatewaySourceDetails.h>
 #include <aws/agent-registry-control/model/AgentCoreRuntimeSourceDetails.h>
+#include <aws/agent-registry-control/model/DevOpsAgentAgentSpaceSourceDetails.h>
+#include <aws/agent-registry-control/model/EksDeploymentSourceDetails.h>
+#include <aws/agent-registry-control/model/QuickAgentSourceDetails.h>
 
 #include <utility>
 
@@ -73,12 +76,81 @@ class SourceDetails {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The source details for a registry record that was auto-detected from an
+   * Amazon Quick agent. Populated when the source type is
+   * <code>AWS::QuickSight::Agent</code>.</p>
+   */
+  inline const QuickAgentSourceDetails& GetQuickAgent() const { return m_quickAgent; }
+  inline bool QuickAgentHasBeenSet() const { return m_quickAgentHasBeenSet; }
+  template <typename QuickAgentT = QuickAgentSourceDetails>
+  void SetQuickAgent(QuickAgentT&& value) {
+    m_quickAgentHasBeenSet = true;
+    m_quickAgent = std::forward<QuickAgentT>(value);
+  }
+  template <typename QuickAgentT = QuickAgentSourceDetails>
+  SourceDetails& WithQuickAgent(QuickAgentT&& value) {
+    SetQuickAgent(std::forward<QuickAgentT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The source details for a registry record that was auto-detected from an
+   * Amazon Web Services DevOps Agent agent space. Populated when the source type is
+   * <code>AWS::DevOpsAgent::AgentSpace</code>.</p>
+   */
+  inline const DevOpsAgentAgentSpaceSourceDetails& GetDevopsAgentAgentSpace() const { return m_devopsAgentAgentSpace; }
+  inline bool DevopsAgentAgentSpaceHasBeenSet() const { return m_devopsAgentAgentSpaceHasBeenSet; }
+  template <typename DevopsAgentAgentSpaceT = DevOpsAgentAgentSpaceSourceDetails>
+  void SetDevopsAgentAgentSpace(DevopsAgentAgentSpaceT&& value) {
+    m_devopsAgentAgentSpaceHasBeenSet = true;
+    m_devopsAgentAgentSpace = std::forward<DevopsAgentAgentSpaceT>(value);
+  }
+  template <typename DevopsAgentAgentSpaceT = DevOpsAgentAgentSpaceSourceDetails>
+  SourceDetails& WithDevopsAgentAgentSpace(DevopsAgentAgentSpaceT&& value) {
+    SetDevopsAgentAgentSpace(std::forward<DevopsAgentAgentSpaceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The source details for a registry record that was auto-detected from an
+   * Amazon Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the
+   * source type is <code>AWS::EKS::Deployment</code>.</p>
+   */
+  inline const EksDeploymentSourceDetails& GetEksDeployment() const { return m_eksDeployment; }
+  inline bool EksDeploymentHasBeenSet() const { return m_eksDeploymentHasBeenSet; }
+  template <typename EksDeploymentT = EksDeploymentSourceDetails>
+  void SetEksDeployment(EksDeploymentT&& value) {
+    m_eksDeploymentHasBeenSet = true;
+    m_eksDeployment = std::forward<EksDeploymentT>(value);
+  }
+  template <typename EksDeploymentT = EksDeploymentSourceDetails>
+  SourceDetails& WithEksDeployment(EksDeploymentT&& value) {
+    SetEksDeployment(std::forward<EksDeploymentT>(value));
+    return *this;
+  }
+  ///@}
  private:
   AgentCoreRuntimeSourceDetails m_agentcoreRuntime;
 
   AgentCoreGatewaySourceDetails m_agentcoreGateway;
+
+  QuickAgentSourceDetails m_quickAgent;
+
+  DevOpsAgentAgentSpaceSourceDetails m_devopsAgentAgentSpace;
+
+  EksDeploymentSourceDetails m_eksDeployment;
   bool m_agentcoreRuntimeHasBeenSet = false;
   bool m_agentcoreGatewayHasBeenSet = false;
+  bool m_quickAgentHasBeenSet = false;
+  bool m_devopsAgentAgentSpaceHasBeenSet = false;
+  bool m_eksDeploymentHasBeenSet = false;
 };
 
 }  // namespace Model

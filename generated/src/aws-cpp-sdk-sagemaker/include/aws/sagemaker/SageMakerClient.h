@@ -90,6 +90,79 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Adds a candidate and its evaluation metrics to a leaderboard, or adds
+   * evaluation metrics to an existing candidate.</p> <p>The candidate configuration
+   * (<code>CandidateConfig</code>) identifies the candidate. SageMaker derives the
+   * <code>CandidateId</code> from the configuration, so the same configuration
+   * always produces the same <code>CandidateId</code> on a leaderboard. The display
+   * name and labels aren't part of the identity.</p> <p>If a candidate with the same
+   * configuration already exists on the leaderboard, <code>AddCandidate</code>
+   * updates it as follows:</p> <ul> <li> <p>Adds the evaluation metrics in the
+   * request to the candidate's existing metrics.</p> </li> <li> <p>Replaces the
+   * candidate's labels if you specify <code>Labels</code>. If you don't specify
+   * <code>Labels</code>, the existing labels are kept.</p> </li> <li> <p>Keeps the
+   * existing display name. <code>DisplayName</code> takes effect only when the
+   * candidate is created.</p> </li> </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AddCandidateOutcome AddCandidate(const Model::AddCandidateRequest& request) const;
+
+  /**
+   * A Callable wrapper for AddCandidate that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename AddCandidateRequestT = Model::AddCandidateRequest>
+  Model::AddCandidateOutcomeCallable AddCandidateCallable(const AddCandidateRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::AddCandidate, request);
+  }
+
+  /**
+   * An Async wrapper for AddCandidate that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename AddCandidateRequestT = Model::AddCandidateRequest>
+  void AddCandidateAsync(const AddCandidateRequestT& request, const AddCandidateResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::AddCandidate, request, handler, context);
+  }
+
+  /**
+   * <p>Adds an in-cluster inference gateway to a global inference gateway. This
+   * operation is asynchronous: the in-cluster inference gateway starts in the
+   * <code>ADDING</code> status. To check its status, call
+   * <code>ListInferenceGateways</code>. If the in-cluster inference gateway is
+   * already in the global inference gateway, the operation succeeds and returns its
+   * current status.</p> <p>An in-cluster inference gateway can belong to only one
+   * global inference gateway. If it already belongs to another global inference
+   * gateway, the operation fails with <code>ResourceInUse</code>. The operation
+   * fails with <code>ConflictException</code> while another operation is in progress
+   * on the global inference gateway, or if the global inference gateway failed to
+   * create.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddInferenceGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AddInferenceGatewayOutcome AddInferenceGateway(const Model::AddInferenceGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for AddInferenceGateway that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AddInferenceGatewayRequestT = Model::AddInferenceGatewayRequest>
+  Model::AddInferenceGatewayOutcomeCallable AddInferenceGatewayCallable(const AddInferenceGatewayRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::AddInferenceGateway, request);
+  }
+
+  /**
+   * An Async wrapper for AddInferenceGateway that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename AddInferenceGatewayRequestT = Model::AddInferenceGatewayRequest>
+  void AddInferenceGatewayAsync(const AddInferenceGatewayRequestT& request, const AddInferenceGatewayResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::AddInferenceGateway, request, handler, context);
+  }
+
+  /**
    * <p>Adds or overwrites one or more tags for the specified SageMaker resource. You
    * can add tags to notebook instances, training jobs, hyperparameter tuning jobs,
    * batch transform jobs, models, labeling jobs, work teams, endpoint
@@ -813,6 +886,37 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Installs an extension, such as <code>sagemaker-observability</code>, on a
+   * SageMaker HyperPod cluster orchestrated by Slurm. The cluster must have
+   * <code>NodeProvisioningMode</code> set to <code>Continuous</code> and can have
+   * only one extension with a given name. To track the installation, call
+   * <code>DescribeClusterExtension</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateClusterExtension">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateClusterExtensionOutcome CreateClusterExtension(const Model::CreateClusterExtensionRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateClusterExtension that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateClusterExtensionRequestT = Model::CreateClusterExtensionRequest>
+  Model::CreateClusterExtensionOutcomeCallable CreateClusterExtensionCallable(const CreateClusterExtensionRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::CreateClusterExtension, request);
+  }
+
+  /**
+   * An Async wrapper for CreateClusterExtension that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateClusterExtensionRequestT = Model::CreateClusterExtensionRequest>
+  void CreateClusterExtensionAsync(const CreateClusterExtensionRequestT& request,
+                                   const CreateClusterExtensionResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::CreateClusterExtension, request, handler, context);
+  }
+
+  /**
    * <p>Create cluster policy configuration. This policy is used for task
    * prioritization and fair-share allocation of idle compute. This helps prioritize
    * critical workloads and distributes idle compute across entities.</p><p><h3>See
@@ -1449,6 +1553,41 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates a global inference gateway. This operation is asynchronous: the
+   * global inference gateway starts in the <code>CREATING</code> status. To check
+   * its status, call <code>DescribeGlobalInferenceGateway</code> until the status is
+   * <code>ACTIVE</code> or <code>FAILED</code>. The operation fails with
+   * <code>ResourceInUse</code> if the name is already in use, or if one of the
+   * in-cluster inference gateways in <code>Gateways</code> already belongs to
+   * another global inference gateway.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateGlobalInferenceGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateGlobalInferenceGatewayOutcome CreateGlobalInferenceGateway(
+      const Model::CreateGlobalInferenceGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateGlobalInferenceGateway that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateGlobalInferenceGatewayRequestT = Model::CreateGlobalInferenceGatewayRequest>
+  Model::CreateGlobalInferenceGatewayOutcomeCallable CreateGlobalInferenceGatewayCallable(
+      const CreateGlobalInferenceGatewayRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::CreateGlobalInferenceGateway, request);
+  }
+
+  /**
+   * An Async wrapper for CreateGlobalInferenceGateway that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateGlobalInferenceGatewayRequestT = Model::CreateGlobalInferenceGatewayRequest>
+  void CreateGlobalInferenceGatewayAsync(const CreateGlobalInferenceGatewayRequestT& request,
+                                         const CreateGlobalInferenceGatewayResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::CreateGlobalInferenceGateway, request, handler, context);
+  }
+
+  /**
    * <p>Create a hub.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateHub">AWS
    * API Reference</a></p>
@@ -1770,23 +1909,81 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates an inference router. An inference router is a Regional SageMaker AI
+   * resource that sends each inference request to one of the endpoints or inference
+   * components that you list for a routing target. These destinations can be in any
+   * Amazon Web Services account, and in any Amazon Web Services Region in the same
+   * partition as the router.</p> <p>The router's status is <code>Creating</code>
+   * until it's ready to use. SageMaker AI checks that each endpoint is a real-time
+   * or asynchronous endpoint, as the routing target requires, and rejects one of the
+   * wrong type. It checks endpoints in other accounts with your credentials, so the
+   * endpoint policy must allow <code>sagemaker:DescribeEndpoint</code>. SageMaker AI
+   * accepts an endpoint that it can't check, for example one that doesn't exist.
+   * Requests to it fail if it's the wrong type or doesn't exist. To see the status
+   * of each destination, call <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeInferenceRouter.html">DescribeInferenceRouter</a>
+   * and see the <code>RoutingStatus</code> of each destination.</p> <p>To invoke the
+   * router, use <code>InvokeInferenceRouter</code> or
+   * <code>InvokeInferenceRouterAsync</code>. For information about inference
+   * routers, see <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html">Route
+   * requests across Regions with inference routers</a>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateInferenceRouter">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateInferenceRouterOutcome CreateInferenceRouter(const Model::CreateInferenceRouterRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateInferenceRouter that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateInferenceRouterRequestT = Model::CreateInferenceRouterRequest>
+  Model::CreateInferenceRouterOutcomeCallable CreateInferenceRouterCallable(const CreateInferenceRouterRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::CreateInferenceRouter, request);
+  }
+
+  /**
+   * An Async wrapper for CreateInferenceRouter that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateInferenceRouterRequestT = Model::CreateInferenceRouterRequest>
+  void CreateInferenceRouterAsync(const CreateInferenceRouterRequestT& request, const CreateInferenceRouterResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::CreateInferenceRouter, request, handler, context);
+  }
+
+  /**
    * <p>Creates a model customization job in Amazon SageMaker. A job runs a workload
    * based on the job category and configuration you provide. You specify the job
    * category, a schema-versioned configuration document, and an IAM role that grants
-   * Amazon SageMaker permission to access resources on your behalf.</p> <p>Use the
-   * <code>AgentRFT</code> category to fine-tune a model using multi-turn
-   * reinforcement learning with reward signals. Use the
-   * <code>AgentRFTEvaluation</code> category to evaluate a fine-tuned or base model
-   * by running multi-turn rollouts against a held-out prompt dataset and computing
-   * metrics such as pass@k and mean reward.</p> <p>Before creating a job, call
-   * <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to
-   * retrieve the configuration schema for your job category. The
-   * <code>JobConfigDocument</code> must conform to the schema specified by
-   * <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related
-   * to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li>
-   * <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p>
-   * </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p>
-   * <code>ListJobSchemaVersions</code> </p> </li> <li> <p>
+   * Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify
+   * one of the following job categories, which determines the type of workload that
+   * the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using
+   * multi-turn reinforcement learning with reward signals.</p> </dd>
+   * <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by
+   * running multi-turn rollouts against a held-out prompt dataset. This category
+   * computes metrics such as pass@k and mean reward.</p> </dd>
+   * <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or
+   * bring-your-own dataset using quality metrics or your own specification.</p>
+   * </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you
+   * need, for example for model customization.</p> </dd> <dt>GapAnalysis</dt> <dd>
+   * <p>Run a gap analysis job. Analyze completed model evaluation results against
+   * your evaluation criteria to find the records that fail and categorize the
+   * failures behind model underperformance in your domain.</p> </dd>
+   * <dt>GenAIEvaluation</dt> <dd> <p>Evaluate models against evaluation criteria,
+   * such as large language model (LLM)-as-a-judge evaluators, or score your own
+   * pre-generated responses. Use this category to check response quality before you
+   * deploy.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic
+   * training and testing datasets from your context data and specifications.</p>
+   * </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code>
+   * and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema
+   * for your job category. The <code>JobConfigDocument</code> must conform to the
+   * schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following
+   * operations are related to <code>CreateJob</code>:</p> <ul> <li> <p>
+   * <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li>
+   * <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p>
+   * </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p>
    * <code>DescribeJobSchemaVersion</code> </p> </li> </ul><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateJob">AWS
    * API Reference</a></p>
@@ -1868,6 +2065,37 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void CreateLabelingJobAsync(const CreateLabelingJobRequestT& request, const CreateLabelingJobResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::CreateLabelingJob, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a leaderboard. A leaderboard ranks candidates, such as your models,
+   * by the evaluation metrics that you add to it with <code>AddCandidate</code>.</p>
+   * <p>The leaderboard name must be unique in your account in the current Region. If
+   * a leaderboard with the same name already exists, <code>CreateLeaderboard</code>
+   * returns a <code>ResourceAlreadyExists</code> error.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboard">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateLeaderboardOutcome CreateLeaderboard(const Model::CreateLeaderboardRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateLeaderboard that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateLeaderboardRequestT = Model::CreateLeaderboardRequest>
+  Model::CreateLeaderboardOutcomeCallable CreateLeaderboardCallable(const CreateLeaderboardRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::CreateLeaderboard, request);
+  }
+
+  /**
+   * An Async wrapper for CreateLeaderboard that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateLeaderboardRequestT = Model::CreateLeaderboardRequest>
+  void CreateLeaderboardAsync(const CreateLeaderboardRequestT& request, const CreateLeaderboardResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::CreateLeaderboard, request, handler, context);
   }
 
   /**
@@ -2083,6 +2311,38 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
                                                    const CreateModelExplainabilityJobDefinitionResponseReceivedHandler& handler,
                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::CreateModelExplainabilityJobDefinition, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a model monitor configuration.</p> <p>The operation runs
+   * synchronously and is idempotent. If you retry the request with the same
+   * <code>ClientToken</code>, you get the result of the original request.</p>
+   * <p>This operation is in public preview release for Amazon SageMaker AI and is
+   * subject to change. This feature is not recommended for production
+   * environments.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateModelMonitorConfigOutcome CreateModelMonitorConfig(const Model::CreateModelMonitorConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateModelMonitorConfig that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateModelMonitorConfigRequestT = Model::CreateModelMonitorConfigRequest>
+  Model::CreateModelMonitorConfigOutcomeCallable CreateModelMonitorConfigCallable(const CreateModelMonitorConfigRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::CreateModelMonitorConfig, request);
+  }
+
+  /**
+   * An Async wrapper for CreateModelMonitorConfig that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateModelMonitorConfigRequestT = Model::CreateModelMonitorConfigRequest>
+  void CreateModelMonitorConfigAsync(const CreateModelMonitorConfigRequestT& request,
+                                     const CreateModelMonitorConfigResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::CreateModelMonitorConfig, request, handler, context);
   }
 
   /**
@@ -2618,9 +2878,17 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates a machine learning (ML) project that can contain one or more
-   * templates that set up an ML pipeline from training to deploying an approved
-   * model.</p><p><h3>See Also:</h3>   <a
+   * <p>Creates a machine learning (ML) project. You can create the following types
+   * of projects:</p> <ul> <li> <p> <code>CLASSIC</code> - A project that contains
+   * one or more templates that set up an ML pipeline from training to deploying an
+   * approved model. To create a <code>CLASSIC</code> project, specify
+   * <code>ServiceCatalogProvisioningDetails</code> or
+   * <code>TemplateProviders</code>.</p> </li> <li> <p> <code>STANDARD</code> - A
+   * project that SageMaker sets up with an Amazon Web Services CodeCommit repository
+   * and a leaderboard. To create a <code>STANDARD</code> project, specify
+   * <code>ProjectConfig</code>.</p> </li> </ul> <p> <code>STANDARD</code> projects
+   * are available only in the US East (N. Virginia) and US West (Oregon)
+   * Regions.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateProject">AWS
    * API Reference</a></p>
    */
@@ -3327,6 +3595,32 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Deletes a candidate and all of its evaluation metrics from a
+   * leaderboard.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteCandidateOutcome DeleteCandidate(const Model::DeleteCandidateRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteCandidate that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename DeleteCandidateRequestT = Model::DeleteCandidateRequest>
+  Model::DeleteCandidateOutcomeCallable DeleteCandidateCallable(const DeleteCandidateRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DeleteCandidate, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteCandidate that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename DeleteCandidateRequestT = Model::DeleteCandidateRequest>
+  void DeleteCandidateAsync(const DeleteCandidateRequestT& request, const DeleteCandidateResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DeleteCandidate, request, handler, context);
+  }
+
+  /**
    * <p>Delete a SageMaker HyperPod cluster.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCluster">AWS
    * API Reference</a></p>
@@ -3349,6 +3643,41 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void DeleteClusterAsync(const DeleteClusterRequestT& request, const DeleteClusterResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::DeleteCluster, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an extension from a SageMaker HyperPod cluster. SageMaker HyperPod
+   * removes the extension's software from every node in the cluster. While SageMaker
+   * HyperPod removes the extension, its status is <code>Deleting</code>. After
+   * SageMaker HyperPod removes the extension from all nodes, it no longer appears in
+   * <code>ListClusterExtensions</code>, and <code>DescribeClusterExtension</code>
+   * returns a <code>ResourceNotFound</code> error.</p> <p>Deleting an extension
+   * doesn't delete data that the extension sent to other Amazon Web Services
+   * services, such as metrics in Amazon CloudWatch or Amazon Managed Service for
+   * Prometheus.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteClusterExtension">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteClusterExtensionOutcome DeleteClusterExtension(const Model::DeleteClusterExtensionRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteClusterExtension that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteClusterExtensionRequestT = Model::DeleteClusterExtensionRequest>
+  Model::DeleteClusterExtensionOutcomeCallable DeleteClusterExtensionCallable(const DeleteClusterExtensionRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DeleteClusterExtension, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteClusterExtension that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteClusterExtensionRequestT = Model::DeleteClusterExtensionRequest>
+  void DeleteClusterExtensionAsync(const DeleteClusterExtensionRequestT& request,
+                                   const DeleteClusterExtensionResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DeleteClusterExtension, request, handler, context);
   }
 
   /**
@@ -3704,6 +4033,40 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Deletes the resource-based policy that is attached to an endpoint. After you
+   * delete the policy, other accounts can no longer send requests to the endpoint
+   * through an inference router. The endpoint continues to serve requests from your
+   * account. If the endpoint doesn't have a policy, the operation succeeds.</p>
+   * <p>The change typically takes effect within 30 seconds, and can take up to 5
+   * minutes. To revoke access for one account only, use <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_PutEndpointPolicy.html">PutEndpointPolicy</a>
+   * to replace the policy with one that doesn't include that account.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteEndpointPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteEndpointPolicyOutcome DeleteEndpointPolicy(const Model::DeleteEndpointPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteEndpointPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteEndpointPolicyRequestT = Model::DeleteEndpointPolicyRequest>
+  Model::DeleteEndpointPolicyOutcomeCallable DeleteEndpointPolicyCallable(const DeleteEndpointPolicyRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DeleteEndpointPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteEndpointPolicy that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteEndpointPolicyRequestT = Model::DeleteEndpointPolicyRequest>
+  void DeleteEndpointPolicyAsync(const DeleteEndpointPolicyRequestT& request, const DeleteEndpointPolicyResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DeleteEndpointPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Deletes an SageMaker experiment. All trials associated with the experiment
    * must be deleted first. Use the <a
    * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListTrials.html">ListTrials</a>
@@ -3792,6 +4155,41 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void DeleteFlowDefinitionAsync(const DeleteFlowDefinitionRequestT& request, const DeleteFlowDefinitionResponseReceivedHandler& handler,
                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::DeleteFlowDefinition, request, handler, context);
+  }
+
+  /**
+   * <p>Delete a global inference gateway and its member inference gateways, which
+   * are then free to join another global inference gateway. Asynchronous: the global
+   * inference gateway is DELETING while its managed endpoint resources are torn
+   * down; poll DescribeGlobalInferenceGateway until it returns ResourceNotFound.
+   * Does not touch the customer's clusters. Idempotent: a Delete whose Identifier
+   * matches no global inference gateway succeeds and echoes what the Identifier says
+   * (Arn and Id for an ARN or Id, Name for a name).</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteGlobalInferenceGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteGlobalInferenceGatewayOutcome DeleteGlobalInferenceGateway(
+      const Model::DeleteGlobalInferenceGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteGlobalInferenceGateway that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteGlobalInferenceGatewayRequestT = Model::DeleteGlobalInferenceGatewayRequest>
+  Model::DeleteGlobalInferenceGatewayOutcomeCallable DeleteGlobalInferenceGatewayCallable(
+      const DeleteGlobalInferenceGatewayRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DeleteGlobalInferenceGateway, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteGlobalInferenceGateway that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteGlobalInferenceGatewayRequestT = Model::DeleteGlobalInferenceGatewayRequest>
+  void DeleteGlobalInferenceGatewayAsync(const DeleteGlobalInferenceGatewayRequestT& request,
+                                         const DeleteGlobalInferenceGatewayResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DeleteGlobalInferenceGateway, request, handler, context);
   }
 
   /**
@@ -4050,6 +4448,35 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Deletes an inference router. The endpoints and inference components that the
+   * router sends requests to aren't deleted.</p> <p>If the router is being created,
+   * updated, or deleted, you get a <code>ConflictException</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteInferenceRouter">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteInferenceRouterOutcome DeleteInferenceRouter(const Model::DeleteInferenceRouterRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteInferenceRouter that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteInferenceRouterRequestT = Model::DeleteInferenceRouterRequest>
+  Model::DeleteInferenceRouterOutcomeCallable DeleteInferenceRouterCallable(const DeleteInferenceRouterRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DeleteInferenceRouter, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteInferenceRouter that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteInferenceRouterRequestT = Model::DeleteInferenceRouterRequest>
+  void DeleteInferenceRouterAsync(const DeleteInferenceRouterRequestT& request, const DeleteInferenceRouterResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DeleteInferenceRouter, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a job. This operation is idempotent. If the job is currently running,
    * you must stop it before deleting it by calling <code>StopJob</code>.</p> <p>The
    * following operations are related to <code>DeleteJob</code>:</p> <ul> <li> <p>
@@ -4076,6 +4503,36 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void DeleteJobAsync(const DeleteJobRequestT& request, const DeleteJobResponseReceivedHandler& handler,
                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::DeleteJob, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a leaderboard and its tags.</p> <p>You can't delete a leaderboard
+   * that has candidates. Delete its candidates first with
+   * <code>DeleteCandidate</code>. If the leaderboard still has candidates,
+   * <code>DeleteLeaderboard</code> returns a <code>ConflictException</code>
+   * error.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboard">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteLeaderboardOutcome DeleteLeaderboard(const Model::DeleteLeaderboardRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteLeaderboard that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteLeaderboardRequestT = Model::DeleteLeaderboardRequest>
+  Model::DeleteLeaderboardOutcomeCallable DeleteLeaderboardCallable(const DeleteLeaderboardRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DeleteLeaderboard, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteLeaderboard that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteLeaderboardRequestT = Model::DeleteLeaderboardRequest>
+  void DeleteLeaderboardAsync(const DeleteLeaderboardRequestT& request, const DeleteLeaderboardResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DeleteLeaderboard, request, handler, context);
   }
 
   /**
@@ -4245,6 +4702,39 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
                                                    const DeleteModelExplainabilityJobDefinitionResponseReceivedHandler& handler,
                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::DeleteModelExplainabilityJobDefinition, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a model monitor configuration. You identify the configuration by its
+   * name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the
+   * configuration changes to <code>Deleting</code>, and SageMaker AI removes the
+   * configuration when deletion completes. The response is empty.</p>  <p>This
+   * operation is in public preview release for Amazon SageMaker AI and is subject to
+   * change. This feature is not recommended for production environments.</p>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteModelMonitorConfigOutcome DeleteModelMonitorConfig(const Model::DeleteModelMonitorConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteModelMonitorConfig that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteModelMonitorConfigRequestT = Model::DeleteModelMonitorConfigRequest>
+  Model::DeleteModelMonitorConfigOutcomeCallable DeleteModelMonitorConfigCallable(const DeleteModelMonitorConfigRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DeleteModelMonitorConfig, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteModelMonitorConfig that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteModelMonitorConfigRequestT = Model::DeleteModelMonitorConfigRequest>
+  void DeleteModelMonitorConfigAsync(const DeleteModelMonitorConfigRequestT& request,
+                                     const DeleteModelMonitorConfigResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DeleteModelMonitorConfig, request, handler, context);
   }
 
   /**
@@ -5197,6 +5687,37 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns details about a SageMaker Capacity Reservation, such as its instance
+   * type, instance count, Availability Zone, and start and end times.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeCapacityReservation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeCapacityReservationOutcome DescribeCapacityReservation(
+      const Model::DescribeCapacityReservationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeCapacityReservation that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeCapacityReservationRequestT = Model::DescribeCapacityReservationRequest>
+  Model::DescribeCapacityReservationOutcomeCallable DescribeCapacityReservationCallable(
+      const DescribeCapacityReservationRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DescribeCapacityReservation, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeCapacityReservation that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeCapacityReservationRequestT = Model::DescribeCapacityReservationRequest>
+  void DescribeCapacityReservationAsync(const DescribeCapacityReservationRequestT& request,
+                                        const DescribeCapacityReservationResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DescribeCapacityReservation, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves information of a SageMaker HyperPod cluster.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeCluster">AWS
@@ -5252,6 +5773,38 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Retrieves information about an extension installed on a SageMaker HyperPod
+   * cluster. The information includes the extension's version, configuration, and
+   * status, and a summary of how many cluster nodes are running the current version
+   * and configuration of the extension. If the extension has problems on some nodes,
+   * the response also lists the problems and how many nodes each one
+   * affects.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeClusterExtension">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeClusterExtensionOutcome DescribeClusterExtension(const Model::DescribeClusterExtensionRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeClusterExtension that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeClusterExtensionRequestT = Model::DescribeClusterExtensionRequest>
+  Model::DescribeClusterExtensionOutcomeCallable DescribeClusterExtensionCallable(const DescribeClusterExtensionRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DescribeClusterExtension, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeClusterExtension that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeClusterExtensionRequestT = Model::DescribeClusterExtensionRequest>
+  void DescribeClusterExtensionAsync(const DescribeClusterExtensionRequestT& request,
+                                     const DescribeClusterExtensionResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DescribeClusterExtension, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves information of a node (also called a <i>instance</i>
    * interchangeably) of a SageMaker HyperPod cluster.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeClusterNode">AWS
@@ -5276,6 +5829,36 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void DescribeClusterNodeAsync(const DescribeClusterNodeRequestT& request, const DescribeClusterNodeResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::DescribeClusterNode, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves detailed information about a specific operation for a given
+   * HyperPod cluster, such as a scaling operation or a deep health check. Use the
+   * <code>OperationId</code> returned by the <code>ListClusterOperations</code>
+   * operation to identify the operation to describe.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeClusterOperation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeClusterOperationOutcome DescribeClusterOperation(const Model::DescribeClusterOperationRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeClusterOperation that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeClusterOperationRequestT = Model::DescribeClusterOperationRequest>
+  Model::DescribeClusterOperationOutcomeCallable DescribeClusterOperationCallable(const DescribeClusterOperationRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DescribeClusterOperation, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeClusterOperation that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeClusterOperationRequestT = Model::DescribeClusterOperationRequest>
+  void DescribeClusterOperationAsync(const DescribeClusterOperationRequestT& request,
+                                     const DescribeClusterOperationResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DescribeClusterOperation, request, handler, context);
   }
 
   /**
@@ -5752,6 +6335,39 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Retrieves information about a global inference gateway, including its status,
+   * endpoints, and routing configuration. To list the in-cluster inference gateways
+   * of the global inference gateway, use <code>ListInferenceGateways</code>. To read
+   * the tags of the global inference gateway, use
+   * <code>ListTags</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeGlobalInferenceGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeGlobalInferenceGatewayOutcome DescribeGlobalInferenceGateway(
+      const Model::DescribeGlobalInferenceGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeGlobalInferenceGateway that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeGlobalInferenceGatewayRequestT = Model::DescribeGlobalInferenceGatewayRequest>
+  Model::DescribeGlobalInferenceGatewayOutcomeCallable DescribeGlobalInferenceGatewayCallable(
+      const DescribeGlobalInferenceGatewayRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DescribeGlobalInferenceGateway, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeGlobalInferenceGateway that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DescribeGlobalInferenceGatewayRequestT = Model::DescribeGlobalInferenceGatewayRequest>
+  void DescribeGlobalInferenceGatewayAsync(const DescribeGlobalInferenceGatewayRequestT& request,
+                                           const DescribeGlobalInferenceGatewayResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DescribeGlobalInferenceGateway, request, handler, context);
+  }
+
+  /**
    * <p>Describes a hub.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeHub">AWS
    * API Reference</a></p>
@@ -5998,6 +6614,38 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
                                                 const DescribeInferenceRecommendationsJobResponseReceivedHandler& handler,
                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::DescribeInferenceRecommendationsJob, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about an inference router, including the routing status
+   * of each destination.</p> <p>SageMaker AI checks each destination with your
+   * permissions when you call this operation, so callers with different permissions
+   * can see a different <code>RoutingStatus</code>. To get the router's tags, use <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListTags.html">ListTags</a>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeInferenceRouter">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeInferenceRouterOutcome DescribeInferenceRouter(const Model::DescribeInferenceRouterRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeInferenceRouter that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeInferenceRouterRequestT = Model::DescribeInferenceRouterRequest>
+  Model::DescribeInferenceRouterOutcomeCallable DescribeInferenceRouterCallable(const DescribeInferenceRouterRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DescribeInferenceRouter, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeInferenceRouter that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeInferenceRouterRequestT = Model::DescribeInferenceRouterRequest>
+  void DescribeInferenceRouterAsync(const DescribeInferenceRouterRequestT& request,
+                                    const DescribeInferenceRouterResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DescribeInferenceRouter, request, handler, context);
   }
 
   /**
@@ -6730,6 +7378,38 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns the resources in your account that are associated with a SageMaker
+   * Capacity Reservation and the status of each association. Resources include
+   * SageMaker AI HyperPod clusters and SageMaker AI endpoints.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeResourceAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeResourceAssociationsOutcome DescribeResourceAssociations(
+      const Model::DescribeResourceAssociationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeResourceAssociations that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeResourceAssociationsRequestT = Model::DescribeResourceAssociationsRequest>
+  Model::DescribeResourceAssociationsOutcomeCallable DescribeResourceAssociationsCallable(
+      const DescribeResourceAssociationsRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::DescribeResourceAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeResourceAssociations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeResourceAssociationsRequestT = Model::DescribeResourceAssociationsRequest>
+  void DescribeResourceAssociationsAsync(const DescribeResourceAssociationsRequestT& request,
+                                         const DescribeResourceAssociationsResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::DescribeResourceAssociations, request, handler, context);
+  }
+
+  /**
    * <p>Describes the space.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeSpace">AWS
    * API Reference</a></p>
@@ -7270,6 +7950,64 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns information about a candidate on a leaderboard, including all of its
+   * evaluation metrics.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetCandidateOutcome GetCandidate(const Model::GetCandidateRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetCandidate that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetCandidateRequestT = Model::GetCandidateRequest>
+  Model::GetCandidateOutcomeCallable GetCandidateCallable(const GetCandidateRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::GetCandidate, request);
+  }
+
+  /**
+   * An Async wrapper for GetCandidate that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetCandidateRequestT = Model::GetCandidateRequest>
+  void GetCandidateAsync(const GetCandidateRequestT& request, const GetCandidateResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::GetCandidate, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the number of instances in use from a SageMaker Capacity Reservation,
+   * for each account that uses them.</p> <p>SageMaker AI refreshes the usage counts
+   * periodically. The <code>LastRefreshTime</code> value shows when the counts were
+   * last refreshed.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCapacityReservationUsage">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetCapacityReservationUsageOutcome GetCapacityReservationUsage(
+      const Model::GetCapacityReservationUsageRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetCapacityReservationUsage that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetCapacityReservationUsageRequestT = Model::GetCapacityReservationUsageRequest>
+  Model::GetCapacityReservationUsageOutcomeCallable GetCapacityReservationUsageCallable(
+      const GetCapacityReservationUsageRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::GetCapacityReservationUsage, request);
+  }
+
+  /**
+   * An Async wrapper for GetCapacityReservationUsage that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetCapacityReservationUsageRequestT = Model::GetCapacityReservationUsageRequest>
+  void GetCapacityReservationUsageAsync(const GetCapacityReservationUsageRequestT& request,
+                                        const GetCapacityReservationUsageResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::GetCapacityReservationUsage, request, handler, context);
+  }
+
+  /**
    * <p>Describes a fleet.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetDeviceFleetReport">AWS
    * API Reference</a></p>
@@ -7296,6 +8034,59 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns the resource-based policy that is attached to an endpoint. If the
+   * endpoint doesn't have a policy, you get a
+   * <code>ValidationException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetEndpointPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetEndpointPolicyOutcome GetEndpointPolicy(const Model::GetEndpointPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetEndpointPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetEndpointPolicyRequestT = Model::GetEndpointPolicyRequest>
+  Model::GetEndpointPolicyOutcomeCallable GetEndpointPolicyCallable(const GetEndpointPolicyRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::GetEndpointPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for GetEndpointPolicy that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetEndpointPolicyRequestT = Model::GetEndpointPolicyRequest>
+  void GetEndpointPolicyAsync(const GetEndpointPolicyRequestT& request, const GetEndpointPolicyResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::GetEndpointPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about a leaderboard.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboard">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetLeaderboardOutcome GetLeaderboard(const Model::GetLeaderboardRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetLeaderboard that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetLeaderboardRequestT = Model::GetLeaderboardRequest>
+  Model::GetLeaderboardOutcomeCallable GetLeaderboardCallable(const GetLeaderboardRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::GetLeaderboard, request);
+  }
+
+  /**
+   * An Async wrapper for GetLeaderboard that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetLeaderboardRequestT = Model::GetLeaderboardRequest>
+  void GetLeaderboardAsync(const GetLeaderboardRequestT& request, const GetLeaderboardResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::GetLeaderboard, request, handler, context);
+  }
+
+  /**
    * <p>The resource policy for the lineage group.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLineageGroupPolicy">AWS
    * API Reference</a></p>
@@ -7319,6 +8110,68 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void GetLineageGroupPolicyAsync(const GetLineageGroupPolicyRequestT& request, const GetLineageGroupPolicyResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::GetLineageGroupPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about a model monitor configuration. You identify the
+   * configuration by its name or Amazon Resource Name (ARN).</p>  <p>This
+   * operation is in public preview release for Amazon SageMaker AI and is subject to
+   * change. This feature is not recommended for production environments.</p>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetModelMonitorConfigOutcome GetModelMonitorConfig(const Model::GetModelMonitorConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetModelMonitorConfig that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetModelMonitorConfigRequestT = Model::GetModelMonitorConfigRequest>
+  Model::GetModelMonitorConfigOutcomeCallable GetModelMonitorConfigCallable(const GetModelMonitorConfigRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::GetModelMonitorConfig, request);
+  }
+
+  /**
+   * An Async wrapper for GetModelMonitorConfig that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetModelMonitorConfigRequestT = Model::GetModelMonitorConfigRequest>
+  void GetModelMonitorConfigAsync(const GetModelMonitorConfigRequestT& request, const GetModelMonitorConfigResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::GetModelMonitorConfig, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about one execution of a model monitor configuration. You
+   * identify the execution by the name or Amazon Resource Name (ARN) of the
+   * configuration and the time that the execution was scheduled to run.</p>
+   * <p>This operation is in public preview release for Amazon SageMaker AI and is
+   * subject to change. This feature is not recommended for production
+   * environments.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecution">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetModelMonitorExecutionOutcome GetModelMonitorExecution(const Model::GetModelMonitorExecutionRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetModelMonitorExecution that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetModelMonitorExecutionRequestT = Model::GetModelMonitorExecutionRequest>
+  Model::GetModelMonitorExecutionOutcomeCallable GetModelMonitorExecutionCallable(const GetModelMonitorExecutionRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::GetModelMonitorExecution, request);
+  }
+
+  /**
+   * An Async wrapper for GetModelMonitorExecution that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetModelMonitorExecutionRequestT = Model::GetModelMonitorExecutionRequest>
+  void GetModelMonitorExecutionAsync(const GetModelMonitorExecutionRequestT& request,
+                                     const GetModelMonitorExecutionResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::GetModelMonitorExecution, request, handler, context);
   }
 
   /**
@@ -7776,6 +8629,38 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists the candidates on a leaderboard. You can filter the candidates by
+   * dataset or by evaluation criteria, and sort them by creation time or by a
+   * metric.</p> <p>For each evaluation criterion, <code>ListCandidates</code>
+   * returns the metrics from the candidate's most recent evaluation run. To get all
+   * of a candidate's evaluation metrics, use <code>GetCandidate</code>.</p>
+   * <p>Changes that you make with <code>AddCandidate</code> or
+   * <code>DeleteCandidate</code> can take a short time to appear in
+   * <code>ListCandidates</code> results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidates">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListCandidatesOutcome ListCandidates(const Model::ListCandidatesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListCandidates that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListCandidatesRequestT = Model::ListCandidatesRequest>
+  Model::ListCandidatesOutcomeCallable ListCandidatesCallable(const ListCandidatesRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::ListCandidates, request);
+  }
+
+  /**
+   * An Async wrapper for ListCandidates that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListCandidatesRequestT = Model::ListCandidatesRequest>
+  void ListCandidatesAsync(const ListCandidatesRequestT& request, const ListCandidatesResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::ListCandidates, request, handler, context);
+  }
+
+  /**
    * <p>List the candidates created for the job.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidatesForAutoMLJob">AWS
    * API Reference</a></p>
@@ -7802,6 +8687,35 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
                                        const ListCandidatesForAutoMLJobResponseReceivedHandler& handler,
                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::ListCandidatesForAutoMLJob, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the SageMaker Capacity Reservations in your account.</p> <p>An empty
+   * list is a valid response.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCapacityReservations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListCapacityReservationsOutcome ListCapacityReservations(const Model::ListCapacityReservationsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListCapacityReservations that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListCapacityReservationsRequestT = Model::ListCapacityReservationsRequest>
+  Model::ListCapacityReservationsOutcomeCallable ListCapacityReservationsCallable(
+      const ListCapacityReservationsRequestT& request = {}) const {
+    return SubmitCallable(&SageMakerClient::ListCapacityReservations, request);
+  }
+
+  /**
+   * An Async wrapper for ListCapacityReservations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListCapacityReservationsRequestT = Model::ListCapacityReservationsRequest>
+  void ListCapacityReservationsAsync(const ListCapacityReservationsResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                     const ListCapacityReservationsRequestT& request = {}) const {
+    return SubmitAsync(&SageMakerClient::ListCapacityReservations, request, handler, context);
   }
 
   /**
@@ -7834,6 +8748,69 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists the versions of an extension that you can install on a SageMaker
+   * HyperPod cluster, from the highest version to the lowest. Use a version from
+   * this list as the <code>ExtensionVersion</code> in
+   * <code>CreateClusterExtension</code> or <code>UpdateClusterExtension</code>.</p>
+   * <p>The list contains only versions that you can install. Versions that SageMaker
+   * HyperPod no longer offers for new installations don't appear. If SageMaker
+   * HyperPod doesn't offer an extension with the name that you specify, the response
+   * contains an empty list.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListClusterExtensionVersions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListClusterExtensionVersionsOutcome ListClusterExtensionVersions(
+      const Model::ListClusterExtensionVersionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListClusterExtensionVersions that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListClusterExtensionVersionsRequestT = Model::ListClusterExtensionVersionsRequest>
+  Model::ListClusterExtensionVersionsOutcomeCallable ListClusterExtensionVersionsCallable(
+      const ListClusterExtensionVersionsRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::ListClusterExtensionVersions, request);
+  }
+
+  /**
+   * An Async wrapper for ListClusterExtensionVersions that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListClusterExtensionVersionsRequestT = Model::ListClusterExtensionVersionsRequest>
+  void ListClusterExtensionVersionsAsync(const ListClusterExtensionVersionsRequestT& request,
+                                         const ListClusterExtensionVersionsResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::ListClusterExtensionVersions, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the extensions installed on a SageMaker HyperPod cluster.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListClusterExtensions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListClusterExtensionsOutcome ListClusterExtensions(const Model::ListClusterExtensionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListClusterExtensions that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListClusterExtensionsRequestT = Model::ListClusterExtensionsRequest>
+  Model::ListClusterExtensionsOutcomeCallable ListClusterExtensionsCallable(const ListClusterExtensionsRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::ListClusterExtensions, request);
+  }
+
+  /**
+   * An Async wrapper for ListClusterExtensions that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListClusterExtensionsRequestT = Model::ListClusterExtensionsRequest>
+  void ListClusterExtensionsAsync(const ListClusterExtensionsRequestT& request, const ListClusterExtensionsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::ListClusterExtensions, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves the list of instances (also called <i>nodes</i> interchangeably) in
    * a SageMaker HyperPod cluster.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListClusterNodes">AWS
@@ -7858,6 +8835,34 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void ListClusterNodesAsync(const ListClusterNodesRequestT& request, const ListClusterNodesResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::ListClusterNodes, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a list of operation summaries for a specified HyperPod cluster,
+   * such as scaling operations and deep health checks. The operation supports
+   * filtering, sorting, and pagination of results.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListClusterOperations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListClusterOperationsOutcome ListClusterOperations(const Model::ListClusterOperationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListClusterOperations that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListClusterOperationsRequestT = Model::ListClusterOperationsRequest>
+  Model::ListClusterOperationsOutcomeCallable ListClusterOperationsCallable(const ListClusterOperationsRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::ListClusterOperations, request);
+  }
+
+  /**
+   * An Async wrapper for ListClusterOperations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListClusterOperationsRequestT = Model::ListClusterOperationsRequest>
+  void ListClusterOperationsAsync(const ListClusterOperationsRequestT& request, const ListClusterOperationsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::ListClusterOperations, request, handler, context);
   }
 
   /**
@@ -8332,6 +9337,36 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists summaries of the global inference gateways in your account. You can
+   * filter the results by status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListGlobalInferenceGateways">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListGlobalInferenceGatewaysOutcome ListGlobalInferenceGateways(
+      const Model::ListGlobalInferenceGatewaysRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListGlobalInferenceGateways that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListGlobalInferenceGatewaysRequestT = Model::ListGlobalInferenceGatewaysRequest>
+  Model::ListGlobalInferenceGatewaysOutcomeCallable ListGlobalInferenceGatewaysCallable(
+      const ListGlobalInferenceGatewaysRequestT& request = {}) const {
+    return SubmitCallable(&SageMakerClient::ListGlobalInferenceGateways, request);
+  }
+
+  /**
+   * An Async wrapper for ListGlobalInferenceGateways that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListGlobalInferenceGatewaysRequestT = Model::ListGlobalInferenceGatewaysRequest>
+  void ListGlobalInferenceGatewaysAsync(const ListGlobalInferenceGatewaysResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                        const ListGlobalInferenceGatewaysRequestT& request = {}) const {
+    return SubmitAsync(&SageMakerClient::ListGlobalInferenceGateways, request, handler, context);
+  }
+
+  /**
    * <p>List hub content versions.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListHubContentVersions">AWS
    * API Reference</a></p>
@@ -8581,6 +9616,37 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists the in-cluster inference gateways in a global inference gateway, in the
+   * order that they were added. Each summary includes the status of the in-cluster
+   * inference gateway and, if the status is <code>FAILED</code>, the reason for the
+   * failure. <code>DescribeGlobalInferenceGateway</code> doesn't return the
+   * in-cluster inference gateways; use this operation to list them.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceGateways">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListInferenceGatewaysOutcome ListInferenceGateways(const Model::ListInferenceGatewaysRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListInferenceGateways that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListInferenceGatewaysRequestT = Model::ListInferenceGatewaysRequest>
+  Model::ListInferenceGatewaysOutcomeCallable ListInferenceGatewaysCallable(const ListInferenceGatewaysRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::ListInferenceGateways, request);
+  }
+
+  /**
+   * An Async wrapper for ListInferenceGateways that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListInferenceGatewaysRequestT = Model::ListInferenceGatewaysRequest>
+  void ListInferenceGatewaysAsync(const ListInferenceGatewaysRequestT& request, const ListInferenceGatewaysResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::ListInferenceGateways, request, handler, context);
+  }
+
+  /**
    * <p>Returns a list of the subtasks for an Inference Recommender job.</p> <p>The
    * supported subtasks are benchmarks, which evaluate the performance of your model
    * on different instance types.</p><p><h3>See Also:</h3>   <a
@@ -8639,6 +9705,35 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                              const ListInferenceRecommendationsJobsRequestT& request = {}) const {
     return SubmitAsync(&SageMakerClient::ListInferenceRecommendationsJobs, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the inference routers in your account in the current Amazon Web
+   * Services Region. A router that you just created might not appear in the list
+   * right away.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceRouters">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListInferenceRoutersOutcome ListInferenceRouters(const Model::ListInferenceRoutersRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListInferenceRouters that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListInferenceRoutersRequestT = Model::ListInferenceRoutersRequest>
+  Model::ListInferenceRoutersOutcomeCallable ListInferenceRoutersCallable(const ListInferenceRoutersRequestT& request = {}) const {
+    return SubmitCallable(&SageMakerClient::ListInferenceRouters, request);
+  }
+
+  /**
+   * An Async wrapper for ListInferenceRouters that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListInferenceRoutersRequestT = Model::ListInferenceRoutersRequest>
+  void ListInferenceRoutersAsync(const ListInferenceRoutersResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                 const ListInferenceRoutersRequestT& request = {}) const {
+    return SubmitAsync(&SageMakerClient::ListInferenceRouters, request, handler, context);
   }
 
   /**
@@ -8757,6 +9852,34 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
                                         const ListLabelingJobsForWorkteamResponseReceivedHandler& handler,
                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::ListLabelingJobsForWorkteam, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the leaderboards in the caller's account and Region.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboards">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListLeaderboardsOutcome ListLeaderboards(const Model::ListLeaderboardsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListLeaderboards that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListLeaderboardsRequestT = Model::ListLeaderboardsRequest>
+  Model::ListLeaderboardsOutcomeCallable ListLeaderboardsCallable(const ListLeaderboardsRequestT& request = {}) const {
+    return SubmitCallable(&SageMakerClient::ListLeaderboards, request);
+  }
+
+  /**
+   * An Async wrapper for ListLeaderboards that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListLeaderboardsRequestT = Model::ListLeaderboardsRequest>
+  void ListLeaderboardsAsync(const ListLeaderboardsResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                             const ListLeaderboardsRequestT& request = {}) const {
+    return SubmitAsync(&SageMakerClient::ListLeaderboards, request, handler, context);
   }
 
   /**
@@ -9012,6 +10135,73 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                               const ListModelMetadataRequestT& request = {}) const {
     return SubmitAsync(&SageMakerClient::ListModelMetadata, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the model monitor configurations that are attached to a single target,
+   * a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker
+   * AI lists the configurations newest first. Results are paginated. To get the next
+   * page, use <code>NextToken</code>. A target can have more than one configuration,
+   * so the response includes every configuration that is attached to the target that
+   * you specify.</p>  <p>This operation is in public preview release for
+   * Amazon SageMaker AI and is subject to change. This feature is not recommended
+   * for production environments.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigs">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListModelMonitorConfigsOutcome ListModelMonitorConfigs(const Model::ListModelMonitorConfigsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListModelMonitorConfigs that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListModelMonitorConfigsRequestT = Model::ListModelMonitorConfigsRequest>
+  Model::ListModelMonitorConfigsOutcomeCallable ListModelMonitorConfigsCallable(const ListModelMonitorConfigsRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::ListModelMonitorConfigs, request);
+  }
+
+  /**
+   * An Async wrapper for ListModelMonitorConfigs that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListModelMonitorConfigsRequestT = Model::ListModelMonitorConfigsRequest>
+  void ListModelMonitorConfigsAsync(const ListModelMonitorConfigsRequestT& request,
+                                    const ListModelMonitorConfigsResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::ListModelMonitorConfigs, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the executions of a model monitor configuration, newest first. Results
+   * are paginated. To get the next page, use <code>NextToken</code>.</p>
+   * <p>This operation is in public preview release for Amazon SageMaker AI and is
+   * subject to change. This feature is not recommended for production
+   * environments.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListModelMonitorExecutionsOutcome ListModelMonitorExecutions(
+      const Model::ListModelMonitorExecutionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListModelMonitorExecutions that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListModelMonitorExecutionsRequestT = Model::ListModelMonitorExecutionsRequest>
+  Model::ListModelMonitorExecutionsOutcomeCallable ListModelMonitorExecutionsCallable(
+      const ListModelMonitorExecutionsRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::ListModelMonitorExecutions, request);
+  }
+
+  /**
+   * An Async wrapper for ListModelMonitorExecutions that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListModelMonitorExecutionsRequestT = Model::ListModelMonitorExecutionsRequest>
+  void ListModelMonitorExecutionsAsync(const ListModelMonitorExecutionsRequestT& request,
+                                       const ListModelMonitorExecutionsResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::ListModelMonitorExecutions, request, handler, context);
   }
 
   /**
@@ -10052,6 +11242,90 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Moves running nodes from one instance group to another instance group. The
+   * target instance group can be in the same HyperPod cluster or in a different
+   * HyperPod cluster in the same account and Region. The underlying instances aren't
+   * terminated.</p> <p>Each node keeps its instance ID, its
+   * <code>NodeLogicalId</code>, its network interfaces and IP addresses, and its
+   * capacity. The node then joins the target instance group with the target's
+   * configuration and lifecycle scripts.</p>  <p>The move replaces the
+   * node's root Amazon Elastic Block Store (Amazon EBS) volume and secondary EBS
+   * volume, which deletes any data stored on them. Back up any data that you need
+   * before you move the node.</p>  <p>Specify the nodes to move with
+   * exactly one of <code>NodeIds</code>, <code>NodeLogicalIds</code>, or
+   * <code>InstanceCount</code>. The operation is asynchronous and returns after it
+   * accepts the nodes for the move. While a node moves, its status is
+   * <code>DetachInProgress</code> and then <code>AttachInProgress</code>. The node
+   * appears in the source cluster while it detaches. After HyperPod hands the node
+   * off to the target instance group, the node appears in the target cluster. To
+   * track the node, call <code>DescribeClusterNode</code> or
+   * <code>ListClusterNodes</code> on the source or target cluster.</p>
+   * <p>Both clusters must be <code>InService</code>, use Amazon EKS orchestration,
+   * and use <code>Continuous</code> as the <code>NodeProvisioningMode</code>.</p>
+   * <p>The source and target instance groups must also use compatible
+   * configurations.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MoveClusterNodes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::MoveClusterNodesOutcome MoveClusterNodes(const Model::MoveClusterNodesRequest& request) const;
+
+  /**
+   * A Callable wrapper for MoveClusterNodes that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename MoveClusterNodesRequestT = Model::MoveClusterNodesRequest>
+  Model::MoveClusterNodesOutcomeCallable MoveClusterNodesCallable(const MoveClusterNodesRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::MoveClusterNodes, request);
+  }
+
+  /**
+   * An Async wrapper for MoveClusterNodes that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename MoveClusterNodesRequestT = Model::MoveClusterNodesRequest>
+  void MoveClusterNodesAsync(const MoveClusterNodesRequestT& request, const MoveClusterNodesResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::MoveClusterNodes, request, handler, context);
+  }
+
+  /**
+   * <p>Attaches a resource-based policy to an endpoint. With an endpoint policy, you
+   * can allow other Amazon Web Services accounts to send requests to your endpoint,
+   * or to inference components on it, through an inference router. The policy that
+   * you specify replaces the endpoint's existing policy, if it has one.</p> <p>You
+   * can't attach a policy to an endpoint whose status is <code>Deleting</code> or
+   * <code>Failed</code>. SageMaker AI rejects a policy that doesn't follow the
+   * endpoint policy rules. For information about the policy rules, see <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html">Use
+   * destinations in other accounts</a>.</p> <p>Policy changes typically take effect
+   * within 30 seconds, and can take up to 5 minutes. If you delete the endpoint, its
+   * policy is also deleted, and a new endpoint with the same name has no
+   * policy.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/PutEndpointPolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutEndpointPolicyOutcome PutEndpointPolicy(const Model::PutEndpointPolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutEndpointPolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutEndpointPolicyRequestT = Model::PutEndpointPolicyRequest>
+  Model::PutEndpointPolicyOutcomeCallable PutEndpointPolicyCallable(const PutEndpointPolicyRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::PutEndpointPolicy, request);
+  }
+
+  /**
+   * An Async wrapper for PutEndpointPolicy that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename PutEndpointPolicyRequestT = Model::PutEndpointPolicyRequest>
+  void PutEndpointPolicyAsync(const PutEndpointPolicyRequestT& request, const PutEndpointPolicyResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::PutEndpointPolicy, request, handler, context);
+  }
+
+  /**
    * <p>Adds a resouce policy to control access to a model group. For information
    * about resoure policies, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html">Identity-based
@@ -10137,6 +11411,43 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void RegisterDevicesAsync(const RegisterDevicesRequestT& request, const RegisterDevicesResponseReceivedHandler& handler,
                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::RegisterDevices, request, handler, context);
+  }
+
+  /**
+   * <p>Removes an in-cluster inference gateway from a global inference gateway. This
+   * operation is asynchronous: the in-cluster inference gateway moves to the
+   * <code>REMOVING</code> status, and then no longer appears in
+   * <code>ListInferenceGateways</code>. If the in-cluster inference gateway isn't in
+   * the global inference gateway, the operation succeeds and returns no status. The
+   * operation returns <code>ResourceNotFound</code> only if the global inference
+   * gateway doesn't exist.</p> <p>The operation fails with
+   * <code>ConflictException</code> while another operation is in progress on the
+   * global inference gateway. It fails with <code>ValidationException</code> if the
+   * in-cluster inference gateway is the last one, because a global inference gateway
+   * must have at least one.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RemoveInferenceGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RemoveInferenceGatewayOutcome RemoveInferenceGateway(const Model::RemoveInferenceGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for RemoveInferenceGateway that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename RemoveInferenceGatewayRequestT = Model::RemoveInferenceGatewayRequest>
+  Model::RemoveInferenceGatewayOutcomeCallable RemoveInferenceGatewayCallable(const RemoveInferenceGatewayRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::RemoveInferenceGateway, request);
+  }
+
+  /**
+   * An Async wrapper for RemoveInferenceGateway that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename RemoveInferenceGatewayRequestT = Model::RemoveInferenceGatewayRequest>
+  void RemoveInferenceGatewayAsync(const RemoveInferenceGatewayRequestT& request,
+                                   const RemoveInferenceGatewayResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::RemoveInferenceGateway, request, handler, context);
   }
 
   /**
@@ -11249,6 +12560,47 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Updates the configuration or the version of an extension installed on a
+   * SageMaker HyperPod cluster. SageMaker HyperPod applies the change to every node
+   * in the cluster. You can change the configuration, the version, or both in one
+   * request.</p> <ul> <li> <p> <b>Configuration:</b> You can change settings by
+   * sending <code>ConfigurationValues</code>. Settings that you include are changed.
+   * Settings that you omit keep their current values. A setting with the value
+   * <code>null</code> is removed and returns to its default value.</p> </li> <li>
+   * <p> <b>Version:</b> You can update to a later version. You can't update to an
+   * earlier version. To use an earlier version, delete the extension and create it
+   * again with that version.</p> </li> </ul> <p>To retry the operation on nodes
+   * where it failed, fix the cause that <code>DescribeClusterExtension</code>
+   * reports in <code>Health</code>, and then send an
+   * <code>UpdateClusterExtension</code> request that doesn't change the version or
+   * the configuration.</p> <p>You can't update an extension while it is being
+   * deleted.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateClusterExtension">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateClusterExtensionOutcome UpdateClusterExtension(const Model::UpdateClusterExtensionRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateClusterExtension that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateClusterExtensionRequestT = Model::UpdateClusterExtensionRequest>
+  Model::UpdateClusterExtensionOutcomeCallable UpdateClusterExtensionCallable(const UpdateClusterExtensionRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::UpdateClusterExtension, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateClusterExtension that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateClusterExtensionRequestT = Model::UpdateClusterExtensionRequest>
+  void UpdateClusterExtensionAsync(const UpdateClusterExtensionRequestT& request,
+                                   const UpdateClusterExtensionResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::UpdateClusterExtension, request, handler, context);
+  }
+
+  /**
    * <p>Update the cluster policy configuration.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateClusterSchedulerConfig">AWS
    * API Reference</a></p>
@@ -11637,6 +12989,40 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Updates the routing configuration of a global inference gateway. To add or
+   * remove in-cluster inference gateways, use <code>AddInferenceGateway</code> and
+   * <code>RemoveInferenceGateway</code>. This operation is asynchronous: the global
+   * inference gateway moves to the <code>UPDATING</code> status. The operation fails
+   * with <code>ConflictException</code> while another operation is in progress on
+   * the global inference gateway.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateGlobalInferenceGateway">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateGlobalInferenceGatewayOutcome UpdateGlobalInferenceGateway(
+      const Model::UpdateGlobalInferenceGatewayRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateGlobalInferenceGateway that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateGlobalInferenceGatewayRequestT = Model::UpdateGlobalInferenceGatewayRequest>
+  Model::UpdateGlobalInferenceGatewayOutcomeCallable UpdateGlobalInferenceGatewayCallable(
+      const UpdateGlobalInferenceGatewayRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::UpdateGlobalInferenceGateway, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateGlobalInferenceGateway that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateGlobalInferenceGatewayRequestT = Model::UpdateGlobalInferenceGatewayRequest>
+  void UpdateGlobalInferenceGatewayAsync(const UpdateGlobalInferenceGatewayRequestT& request,
+                                         const UpdateGlobalInferenceGatewayResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::UpdateGlobalInferenceGateway, request, handler, context);
+  }
+
+  /**
    * <p>Update a hub.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateHub">AWS
    * API Reference</a></p>
@@ -11888,6 +13274,41 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Updates the routing targets of an inference router. The routing targets that
+   * you specify replace all of the router's existing routing targets. To change one
+   * routing target, call <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeInferenceRouter.html">DescribeInferenceRouter</a>,
+   * edit the routing targets, and send all of them.</p> <p>The update is applied in
+   * full or not at all, and each request uses either the previous configuration or
+   * the new one. Updates typically take effect within about 2 minutes.</p> <p>If the
+   * router is being created, updated, or deleted, or another request changes it at
+   * the same time, you get a <code>ConflictException</code>. Describe the router,
+   * and then send your update again.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateInferenceRouter">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateInferenceRouterOutcome UpdateInferenceRouter(const Model::UpdateInferenceRouterRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateInferenceRouter that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateInferenceRouterRequestT = Model::UpdateInferenceRouterRequest>
+  Model::UpdateInferenceRouterOutcomeCallable UpdateInferenceRouterCallable(const UpdateInferenceRouterRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::UpdateInferenceRouter, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateInferenceRouter that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateInferenceRouterRequestT = Model::UpdateInferenceRouterRequest>
+  void UpdateInferenceRouterAsync(const UpdateInferenceRouterRequestT& request, const UpdateInferenceRouterResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::UpdateInferenceRouter, request, handler, context);
+  }
+
+  /**
    * <p>Updates an MLflow App.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateMlflowApp">AWS
    * API Reference</a></p>
@@ -11967,6 +13388,40 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void UpdateModelCardAsync(const UpdateModelCardRequestT& request, const UpdateModelCardResponseReceivedHandler& handler,
                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::UpdateModelCard, request, handler, context);
+  }
+
+  /**
+   * <p>Updates a model monitor configuration. Parameters that you don't specify keep
+   * their current values. If another request modifies the configuration at the same
+   * time, you get a <code>ConflictException</code>.</p> <p>The operation runs
+   * synchronously and is idempotent. If you retry the request with the same
+   * <code>ClientToken</code>, you get the result of the original request.</p>
+   * <p>This operation is in public preview release for Amazon SageMaker AI and is
+   * subject to change. This feature is not recommended for production
+   * environments.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfig">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateModelMonitorConfigOutcome UpdateModelMonitorConfig(const Model::UpdateModelMonitorConfigRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateModelMonitorConfig that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateModelMonitorConfigRequestT = Model::UpdateModelMonitorConfigRequest>
+  Model::UpdateModelMonitorConfigOutcomeCallable UpdateModelMonitorConfigCallable(const UpdateModelMonitorConfigRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::UpdateModelMonitorConfig, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateModelMonitorConfig that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateModelMonitorConfigRequestT = Model::UpdateModelMonitorConfigRequest>
+  void UpdateModelMonitorConfigAsync(const UpdateModelMonitorConfigRequestT& request,
+                                     const UpdateModelMonitorConfigResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::UpdateModelMonitorConfig, request, handler, context);
   }
 
   /**

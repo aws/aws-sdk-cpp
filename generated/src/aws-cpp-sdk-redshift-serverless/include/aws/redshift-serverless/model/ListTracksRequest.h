@@ -32,25 +32,6 @@ class ListTracksRequest : public RedshiftServerlessRequest {
 
   ///@{
   /**
-   * <p>The maximum number of response records to return in each call. If the number
-   * of remaining response records exceeds the specified MaxRecords value, a value is
-   * returned in a marker field of the response. You can retrieve the next set of
-   * records by retrying the command with the returned marker value.</p>
-   */
-  inline int GetMaxResults() const { return m_maxResults; }
-  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
-  inline void SetMaxResults(int value) {
-    m_maxResultsHasBeenSet = true;
-    m_maxResults = value;
-  }
-  inline ListTracksRequest& WithMaxResults(int value) {
-    SetMaxResults(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>If your initial <code>ListTracksRequest</code> operation returns a
    * <code>nextToken</code>, you can include the returned <code>nextToken</code> in
    * following <code>ListTracksRequest</code> operations, which returns results in
@@ -69,12 +50,31 @@ class ListTracksRequest : public RedshiftServerlessRequest {
     return *this;
   }
   ///@}
- private:
-  int m_maxResults{0};
 
+  ///@{
+  /**
+   * <p>The maximum number of response records to return in each call. If the number
+   * of remaining response records exceeds the specified MaxRecords value, a value is
+   * returned in a marker field of the response. You can retrieve the next set of
+   * records by retrying the command with the returned marker value.</p>
+   */
+  inline int GetMaxResults() const { return m_maxResults; }
+  inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
+  inline void SetMaxResults(int value) {
+    m_maxResultsHasBeenSet = true;
+    m_maxResults = value;
+  }
+  inline ListTracksRequest& WithMaxResults(int value) {
+    SetMaxResults(value);
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_nextToken;
-  bool m_maxResultsHasBeenSet = false;
+
+  int m_maxResults{0};
   bool m_nextTokenHasBeenSet = false;
+  bool m_maxResultsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -10,7 +10,7 @@
 namespace Aws {
 namespace ACMPCA {
 namespace Model {
-enum class CertificateAuthorityUsageMode { NOT_SET, GENERAL_PURPOSE, SHORT_LIVED_CERTIFICATE };
+enum class CertificateAuthorityUsageMode { NOT_SET, GENERAL_PURPOSE, SHORT_LIVED_CERTIFICATE, SERVICE_AFFILIATED };
 
 namespace CertificateAuthorityUsageModeMapper {
 AWS_ACMPCA_API CertificateAuthorityUsageMode GetCertificateAuthorityUsageModeForName(const Aws::String& name);

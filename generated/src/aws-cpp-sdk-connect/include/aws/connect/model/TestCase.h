@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
+#include <aws/connect/model/SyntheticCustomerConfiguration.h>
 #include <aws/connect/model/TestCaseEntryPoint.h>
 #include <aws/connect/model/TestCaseStatus.h>
 #include <aws/core/utils/DateTime.h>
@@ -147,6 +148,25 @@ class TestCase {
 
   ///@{
   /**
+   * <p>The configuration of the AI-driven synthetic customer that you use to
+   * simulate the customer side of the test.</p>
+   */
+  inline const SyntheticCustomerConfiguration& GetSyntheticCustomerConfiguration() const { return m_syntheticCustomerConfiguration; }
+  inline bool SyntheticCustomerConfigurationHasBeenSet() const { return m_syntheticCustomerConfigurationHasBeenSet; }
+  template <typename SyntheticCustomerConfigurationT = SyntheticCustomerConfiguration>
+  void SetSyntheticCustomerConfiguration(SyntheticCustomerConfigurationT&& value) {
+    m_syntheticCustomerConfigurationHasBeenSet = true;
+    m_syntheticCustomerConfiguration = std::forward<SyntheticCustomerConfigurationT>(value);
+  }
+  template <typename SyntheticCustomerConfigurationT = SyntheticCustomerConfiguration>
+  TestCase& WithSyntheticCustomerConfiguration(SyntheticCustomerConfigurationT&& value) {
+    SetSyntheticCustomerConfiguration(std::forward<SyntheticCustomerConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The description of the test case.</p>
    */
   inline const Aws::String& GetDescription() const { return m_description; }
@@ -269,6 +289,8 @@ class TestCase {
 
   Aws::String m_initializationData;
 
+  SyntheticCustomerConfiguration m_syntheticCustomerConfiguration;
+
   Aws::String m_description;
 
   TestCaseStatus m_status{TestCaseStatus::NOT_SET};
@@ -286,6 +308,7 @@ class TestCase {
   bool m_contentHasBeenSet = false;
   bool m_entryPointHasBeenSet = false;
   bool m_initializationDataHasBeenSet = false;
+  bool m_syntheticCustomerConfigurationHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_lastModifiedTimeHasBeenSet = false;

@@ -56,6 +56,7 @@
 #include <aws/s3/model/GetBucketAclRequest.h>
 #include <aws/s3/model/GetBucketAnalyticsConfigurationRequest.h>
 #include <aws/s3/model/GetBucketCorsRequest.h>
+#include <aws/s3/model/GetBucketDefaultStorageClassRequest.h>
 #include <aws/s3/model/GetBucketEncryptionRequest.h>
 #include <aws/s3/model/GetBucketIntelligentTieringConfigurationRequest.h>
 #include <aws/s3/model/GetBucketInventoryConfigurationRequest.h>
@@ -83,6 +84,7 @@
 #include <aws/s3/model/GetObjectRetentionRequest.h>
 #include <aws/s3/model/GetObjectTaggingRequest.h>
 #include <aws/s3/model/GetObjectTorrentRequest.h>
+#include <aws/s3/model/GetPartRequest.h>
 #include <aws/s3/model/GetPublicAccessBlockRequest.h>
 #include <aws/s3/model/HeadBucketRequest.h>
 #include <aws/s3/model/HeadObjectRequest.h>
@@ -103,6 +105,7 @@
 #include <aws/s3/model/PutBucketAclRequest.h>
 #include <aws/s3/model/PutBucketAnalyticsConfigurationRequest.h>
 #include <aws/s3/model/PutBucketCorsRequest.h>
+#include <aws/s3/model/PutBucketDefaultStorageClassRequest.h>
 #include <aws/s3/model/PutBucketEncryptionRequest.h>
 #include <aws/s3/model/PutBucketIntelligentTieringConfigurationRequest.h>
 #include <aws/s3/model/PutBucketInventoryConfigurationRequest.h>
@@ -1020,6 +1023,25 @@ GetBucketCorsOutcome S3Client::GetBucketCors(const GetBucketCorsRequest& request
   return result.IsSuccess() ? GetBucketCorsOutcome(result.GetResultWithOwnership()) : GetBucketCorsOutcome(std::move(result.GetError()));
 }
 
+GetBucketDefaultStorageClassOutcome S3Client::GetBucketDefaultStorageClass(const GetBucketDefaultStorageClassRequest& request) const {
+  if (!request.BucketHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetBucketDefaultStorageClass", "Required field: Bucket, is not set");
+    return GetBucketDefaultStorageClassOutcome(
+        Aws::Client::AWSError<S3Errors>(S3Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    Aws::StringStream ss;
+    ss.str("?default-storage-class");
+    endpointResolutionOutcome.GetResult().SetQueryString(ss.str());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, request.GetBucket(), Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetBucketDefaultStorageClassOutcome(result.GetResultWithOwnership())
+                            : GetBucketDefaultStorageClassOutcome(std::move(result.GetError()));
+}
+
 GetBucketEncryptionOutcome S3Client::GetBucketEncryption(const GetBucketEncryptionRequest& request) const {
   if (!request.BucketHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBucketEncryption", "Required field: Bucket, is not set");
@@ -1719,6 +1741,66 @@ GetObjectTorrentOutcome S3Client::GetObjectTorrent(const GetObjectTorrentRequest
        {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()}});
 }
 
+GetPartOutcome S3Client::GetPart(const GetPartRequest& request) const {
+  AWS_OPERATION_GUARD(GetPart);
+  AWS_OPERATION_CHECK_PTR(m_endpointProvider, GetPart, CoreErrors, CoreErrors::ENDPOINT_RESOLUTION_FAILURE);
+  if (!request.BucketHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetPart", "Required field: Bucket, is not set");
+    return GetPartOutcome(
+        Aws::Client::AWSError<S3Errors>(S3Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (!request.KeyHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetPart", "Required field: Key, is not set");
+    return GetPartOutcome(
+        Aws::Client::AWSError<S3Errors>(S3Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (!request.UploadIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetPart", "Required field: UploadId, is not set");
+    return GetPartOutcome(
+        Aws::Client::AWSError<S3Errors>(S3Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UploadId]", false));
+  }
+  if (!request.PartNumberHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetPart", "Required field: PartNumber, is not set");
+    return GetPartOutcome(
+        Aws::Client::AWSError<S3Errors>(S3Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PartNumber]", false));
+  }
+  AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetPart, CoreErrors, CoreErrors::NOT_INITIALIZED);
+  auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
+  auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
+  AWS_OPERATION_CHECK_PTR(meter, GetPart, CoreErrors, CoreErrors::NOT_INITIALIZED);
+  auto span = tracer->CreateSpan(Aws::String(this->GetServiceClientName()) + "." + request.GetServiceRequestName(),
+                                 {{TracingUtils::SMITHY_METHOD_DIMENSION, request.GetServiceRequestName()},
+                                  {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()},
+                                  {TracingUtils::SMITHY_SYSTEM_DIMENSION, TracingUtils::SMITHY_METHOD_AWS_VALUE}},
+                                 smithy::components::tracing::SpanKind::CLIENT);
+  return Aws::Client::AsyncOperationState::MakeCallWithTiming<GetPartOutcome>(
+      request, std::move(span),
+      [&]() -> GetPartOutcome {
+        auto endpointResolutionOutcome = TracingUtils::MakeCallWithTiming<ResolveEndpointOutcome>(
+            [&]() -> ResolveEndpointOutcome { return m_endpointProvider->ResolveEndpoint(request.GetEndpointContextParams()); },
+            TracingUtils::SMITHY_CLIENT_ENDPOINT_RESOLUTION_METRIC, *meter,
+            {{TracingUtils::SMITHY_METHOD_DIMENSION, request.GetServiceRequestName()},
+             {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()}});
+        AWS_OPERATION_CHECK_SUCCESS(endpointResolutionOutcome, GetPart, CoreErrors, CoreErrors::ENDPOINT_RESOLUTION_FAILURE,
+                                    endpointResolutionOutcome.GetError().GetMessage());
+        Aws::StringStream ss;
+        endpointResolutionOutcome.GetResult().AddPathSegments(request.GetKey());
+        ss.str("?part");
+        endpointResolutionOutcome.GetResult().SetQueryString(ss.str());
+        request.SetServiceSpecificParameters([&]() -> std::shared_ptr<Http::ServiceSpecificParameters> {
+          Aws::Map<Aws::String, Aws::String> params;
+          params.emplace("bucketName", request.GetBucket());
+          ServiceSpecificParameters serviceSpecificParameters{params};
+          return Aws::MakeShared<ServiceSpecificParameters>(ALLOCATION_TAG, serviceSpecificParameters);
+        }());
+        auto result = MakeRequestWithUnparsedResponse(request, endpointResolutionOutcome.GetResult(), Aws::Http::HttpMethod::HTTP_GET);
+        return result.IsSuccess() ? GetPartOutcome(result.GetResultWithOwnership()) : GetPartOutcome(std::move(result.GetError()));
+      },
+      TracingUtils::SMITHY_CLIENT_DURATION_METRIC, meter,
+      {{TracingUtils::SMITHY_METHOD_DIMENSION, request.GetServiceRequestName()},
+       {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()}});
+}
+
 GetPublicAccessBlockOutcome S3Client::GetPublicAccessBlock(const GetPublicAccessBlockRequest& request) const {
   if (!request.BucketHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPublicAccessBlock", "Required field: Bucket, is not set");
@@ -2084,6 +2166,25 @@ PutBucketCorsOutcome S3Client::PutBucketCors(const PutBucketCorsRequest& request
 
   auto result = InvokeServiceOperation(request, uriResolver, request.GetBucket(), Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? PutBucketCorsOutcome(result.GetResultWithOwnership()) : PutBucketCorsOutcome(std::move(result.GetError()));
+}
+
+PutBucketDefaultStorageClassOutcome S3Client::PutBucketDefaultStorageClass(const PutBucketDefaultStorageClassRequest& request) const {
+  if (!request.BucketHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutBucketDefaultStorageClass", "Required field: Bucket, is not set");
+    return PutBucketDefaultStorageClassOutcome(
+        Aws::Client::AWSError<S3Errors>(S3Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    Aws::StringStream ss;
+    ss.str("?default-storage-class");
+    endpointResolutionOutcome.GetResult().SetQueryString(ss.str());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, request.GetBucket(), Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? PutBucketDefaultStorageClassOutcome(result.GetResultWithOwnership())
+                            : PutBucketDefaultStorageClassOutcome(std::move(result.GetError()));
 }
 
 PutBucketEncryptionOutcome S3Client::PutBucketEncryption(const PutBucketEncryptionRequest& request) const {
@@ -2851,6 +2952,7 @@ WriteGetObjectResponseOutcome S3Client::WriteGetObjectResponse(const WriteGetObj
 }
 
 #include <aws/core/utils/HashingUtils.h>
+#include <aws/core/utils/StringUtils.h>
 Aws::String S3Client::GeneratePresignedUrl(const Aws::String& bucket, const Aws::String& key, Aws::Http::HttpMethod method,
                                            uint64_t expirationInSeconds) {
   return GeneratePresignedUrl(bucket, key, method, {}, expirationInSeconds);
@@ -2938,6 +3040,40 @@ Aws::String S3Client::GeneratePresignedUrlWithSSEC(const Aws::String& bucket, co
   customizedHeaders.emplace(Aws::S3::SSEHeaders::SERVER_SIDE_ENCRYPTION_CUSTOMER_KEY_MD5,
                             Aws::Utils::HashingUtils::Base64Encode(Aws::Utils::HashingUtils::CalculateMD5(strBuffer)));
   return GeneratePresignedUrl(bucket, key, method, customizedHeaders, expirationInSeconds);
+}
+
+Aws::Utils::Outcome<Aws::String, S3Error> S3Client::GeneratePresignedUrlForGetPart(const Aws::String& bucket, const Aws::String& key,
+                                                                                   const Aws::String& uploadId, int partNumber,
+                                                                                   const Http::HeaderValueCollection& customizedHeaders,
+                                                                                   uint64_t expirationInSeconds) {
+  if (bucket.empty() || key.empty() || uploadId.empty()) {
+    return AWSError<CoreErrors>{CoreErrors::INVALID_PARAMETER_VALUE, "InvalidParameterValue", "string arguments must be non-empty", false};
+  }
+  if (!m_endpointProvider) {
+    return AWSError<CoreErrors>{CoreErrors::ENDPOINT_RESOLUTION_FAILURE, "EndpointResolutionFailure",
+                                "Endpoint provider is not initialized", false};
+  }
+  ResolveEndpointOutcome computeEndpointOutcome = m_endpointProvider->ResolveEndpoint({{Aws::String("Bucket"), bucket}});
+  if (!computeEndpointOutcome.IsSuccess()) {
+    return AWSError<CoreErrors>{CoreErrors::ENDPOINT_RESOLUTION_FAILURE, "EndpointResolutionFailure",
+                                computeEndpointOutcome.GetError().GetMessage(), false};
+  }
+  Aws::Endpoint::AWSEndpoint& endpoint = computeEndpointOutcome.GetResult();
+  endpoint.AddPathSegments(key);
+  Aws::Http::URI uri = endpoint.GetURI();
+  uri.SetQueryString("?part");
+  uri.AddQueryStringParameter("uploadId", uploadId);
+  uri.AddQueryStringParameter("partNumber", Aws::Utils::StringUtils::to_string(partNumber));
+  endpoint.SetURI(uri);
+  Aws::Map<Aws::String, Aws::String> params;
+  params.emplace("bucketName", bucket);
+  auto serviceParams = Aws::MakeShared<ServiceSpecificParameters>(ALLOCATION_TAG, ServiceSpecificParameters{params});
+  auto url = AWSClient::GeneratePresignedUrl(endpoint, Aws::Http::HttpMethod::HTTP_GET, customizedHeaders, expirationInSeconds,
+                                             Aws::Auth::SIGV4_SIGNER, nullptr, nullptr, serviceParams);
+  if (url.empty()) {
+    return AWSError<CoreErrors>{CoreErrors::CLIENT_SIGNING_FAILURE, "ClientSigningFailure", "failed to generate presigned url", false};
+  }
+  return url;
 }
 
 bool S3Client::MultipartUploadSupported() const { return true; }

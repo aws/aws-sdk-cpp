@@ -105,6 +105,26 @@ class AgentCoreGatewaySourceDetails {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template
+   * associated with the AgentCore Gateway resource. Present when the gateway has a
+   * workload identity template configured. Otherwise, this field is absent.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  inline bool WorkloadIdentityTemplateArnHasBeenSet() const { return m_workloadIdentityTemplateArnHasBeenSet; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  AgentCoreGatewaySourceDetails& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   AgentCoreGatewayProtocolType m_protocolType{AgentCoreGatewayProtocolType::NOT_SET};
 
@@ -113,10 +133,13 @@ class AgentCoreGatewaySourceDetails {
   AuthorizerConfiguration m_authorizerConfiguration;
 
   WorkloadIdentityDetails m_workloadIdentityDetails;
+
+  Aws::String m_workloadIdentityTemplateArn;
   bool m_protocolTypeHasBeenSet = false;
   bool m_authorizerTypeHasBeenSet = false;
   bool m_authorizerConfigurationHasBeenSet = false;
   bool m_workloadIdentityDetailsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
 };
 
 }  // namespace Model

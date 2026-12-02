@@ -34,7 +34,7 @@ class GitHubAuthorizationConfiguration {
 
   ///@{
   /**
-   * <p>The OAuth authorization code returned by GitHub after the user authorizes the
+   * <p>OAuth authorization code returned by GitHub after the user authorizes the
    * application.</p>
    */
   inline const Aws::String& GetAuthorizationCode() const { return m_authorizationCode; }
@@ -53,13 +53,10 @@ class GitHubAuthorizationConfiguration {
 
   ///@{
   /**
-   * <p>The <code>state</code> returned by GitHub in the OAuth callback. It must be
-   * the state that StartIntegrationAuthorization returned to the same AWS account,
-   * and the authorization request must have sent that call's codeChallenge. The
-   * state can be redeemed once. A stage that enforces authorization sessions rejects
-   * a missing, expired, already used, or other-account state with
-   * ValidationException; restart the authorization with
-   * StartIntegrationAuthorization.</p>
+   * <p>Opaque <code>state</code> echoed back by GitHub in its OAuth callback. Must
+   * match the state that StartIntegrationAuthorization returned to the same AWS
+   * account; the authorization request must have sent that call's codeChallenge. The
+   * state can be redeemed once.</p>
    */
   inline const Aws::String& GetState() const { return m_state; }
   inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
@@ -77,9 +74,9 @@ class GitHubAuthorizationConfiguration {
 
   ///@{
   /**
-   * <p>The redirect URL used to obtain the authorization code. Must match one of the
-   * redirect URLs registered on the GitHub App. If omitted, the App's default
-   * redirect URL is used. Not stored or returned after creation.</p>
+   * <p>Optional redirect URL used to obtain the authorization code. Must match one
+   * of the redirect URLs registered on the GitHub App. If omitted, the App's default
+   * redirect URL is used. Not stored or returned.</p>
    */
   inline const Aws::String& GetRedirectUrl() const { return m_redirectUrl; }
   inline bool RedirectUrlHasBeenSet() const { return m_redirectUrlHasBeenSet; }

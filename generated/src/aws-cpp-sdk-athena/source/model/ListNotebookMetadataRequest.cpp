@@ -27,15 +27,5 @@ Aws::String ListNotebookMetadataRequest::SerializePayload() const {
     payload.WithInteger("MaxResults", m_maxResults);
   }
 
-  if (m_workGroupHasBeenSet) {
-    payload.WithString("WorkGroup", m_workGroup);
-  }
-
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection ListNotebookMetadataRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.ListNotebookMetadata"));
-  return headers;
 }

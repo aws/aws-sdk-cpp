@@ -31,6 +31,14 @@ Aws::String DescribeBudgetsRequest::SerializePayload() const {
     payload.WithBool("ShowFilterExpression", m_showFilterExpression);
   }
 
+  if (m_metricsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> metricsJsonList(m_metrics.size());
+    for (unsigned metricsIndex = 0; metricsIndex < metricsJsonList.GetLength(); ++metricsIndex) {
+      metricsJsonList[metricsIndex].AsString(MetricMapper::GetNameForMetric(m_metrics[metricsIndex]));
+    }
+    payload.WithArray("Metrics", std::move(metricsJsonList));
+  }
+
   return payload.View().WriteReadable();
 }
 

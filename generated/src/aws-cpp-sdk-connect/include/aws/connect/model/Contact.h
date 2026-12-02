@@ -9,11 +9,13 @@
 #include <aws/connect/model/AgentInfo.h>
 #include <aws/connect/model/AnsweringMachineDetectionStatus.h>
 #include <aws/connect/model/Campaign.h>
+#include <aws/connect/model/CaseEntry.h>
 #include <aws/connect/model/Channel.h>
 #include <aws/connect/model/ChatMetrics.h>
 #include <aws/connect/model/ContactDetails.h>
 #include <aws/connect/model/ContactEvaluation.h>
 #include <aws/connect/model/ContactInitiationMethod.h>
+#include <aws/connect/model/ContactLens.h>
 #include <aws/connect/model/Customer.h>
 #include <aws/connect/model/CustomerVoiceActivity.h>
 #include <aws/connect/model/DisconnectDetails.h>
@@ -27,6 +29,7 @@
 #include <aws/connect/model/RoutingCriteria.h>
 #include <aws/connect/model/SegmentAttributeValue.h>
 #include <aws/connect/model/TaskTemplateInfoV2.h>
+#include <aws/connect/model/VoicemailInfo.h>
 #include <aws/connect/model/WisdomInfo.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
@@ -885,6 +888,31 @@ class Contact {
 
   ///@{
   /**
+   * <p>A list of cases associated with the contact. This field is populated when one
+   * or more cases have been linked to the contact.</p>
+   */
+  inline const Aws::Vector<CaseEntry>& GetCases() const { return m_cases; }
+  inline bool CasesHasBeenSet() const { return m_casesHasBeenSet; }
+  template <typename CasesT = Aws::Vector<CaseEntry>>
+  void SetCases(CasesT&& value) {
+    m_casesHasBeenSet = true;
+    m_cases = std::forward<CasesT>(value);
+  }
+  template <typename CasesT = Aws::Vector<CaseEntry>>
+  Contact& WithCases(CasesT&& value) {
+    SetCases(std::forward<CasesT>(value));
+    return *this;
+  }
+  template <typename CasesT = CaseEntry>
+  Contact& AddCases(CasesT&& value) {
+    m_casesHasBeenSet = true;
+    m_cases.emplace_back(std::forward<CasesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A map of string key/value pairs that contain user-defined attributes which
    * are lightly typed within the contact. This object is used only for task
    * contacts.</p>
@@ -987,6 +1015,45 @@ class Contact {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Information about the conversational analytics configuration applied to the
+   * contact. This field is present only for contacts where conversational analytics
+   * is enabled in the contact flow.</p>
+   */
+  inline const ContactLens& GetContactLens() const { return m_contactLens; }
+  inline bool ContactLensHasBeenSet() const { return m_contactLensHasBeenSet; }
+  template <typename ContactLensT = ContactLens>
+  void SetContactLens(ContactLensT&& value) {
+    m_contactLensHasBeenSet = true;
+    m_contactLens = std::forward<ContactLensT>(value);
+  }
+  template <typename ContactLensT = ContactLens>
+  Contact& WithContactLens(ContactLensT&& value) {
+    SetContactLens(std::forward<ContactLensT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>If one or more voicemails were recorded for the contact, this contains
+   * information about the voicemails.</p>
+   */
+  inline const VoicemailInfo& GetVoicemailInfo() const { return m_voicemailInfo; }
+  inline bool VoicemailInfoHasBeenSet() const { return m_voicemailInfoHasBeenSet; }
+  template <typename VoicemailInfoT = VoicemailInfo>
+  void SetVoicemailInfo(VoicemailInfoT&& value) {
+    m_voicemailInfoHasBeenSet = true;
+    m_voicemailInfo = std::forward<VoicemailInfoT>(value);
+  }
+  template <typename VoicemailInfoT = VoicemailInfo>
+  Contact& WithVoicemailInfo(VoicemailInfoT&& value) {
+    SetVoicemailInfo(std::forward<VoicemailInfoT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_arn;
 
@@ -1074,6 +1141,8 @@ class Contact {
 
   TaskTemplateInfoV2 m_taskTemplateInfo;
 
+  Aws::Vector<CaseEntry> m_cases;
+
   ContactDetails m_contactDetails;
 
   OutboundStrategy m_outboundStrategy;
@@ -1083,6 +1152,10 @@ class Contact {
   Aws::Vector<NextContactEntry> m_nextContacts;
 
   GlobalResiliencyMetadata m_globalResiliencyMetadata;
+
+  ContactLens m_contactLens;
+
+  VoicemailInfo m_voicemailInfo;
   bool m_arnHasBeenSet = false;
   bool m_idHasBeenSet = false;
   bool m_initialContactIdHasBeenSet = false;
@@ -1126,11 +1199,14 @@ class Contact {
   bool m_disconnectReasonHasBeenSet = false;
   bool m_contactEvaluationsHasBeenSet = false;
   bool m_taskTemplateInfoHasBeenSet = false;
+  bool m_casesHasBeenSet = false;
   bool m_contactDetailsHasBeenSet = false;
   bool m_outboundStrategyHasBeenSet = false;
   bool m_attributesHasBeenSet = false;
   bool m_nextContactsHasBeenSet = false;
   bool m_globalResiliencyMetadataHasBeenSet = false;
+  bool m_contactLensHasBeenSet = false;
+  bool m_voicemailInfoHasBeenSet = false;
 };
 
 }  // namespace Model

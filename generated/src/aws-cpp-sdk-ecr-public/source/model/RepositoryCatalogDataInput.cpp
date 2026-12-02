@@ -49,6 +49,13 @@ RepositoryCatalogDataInput& RepositoryCatalogDataInput::operator=(JsonView jsonV
     m_usageText = jsonValue.GetString("usageText");
     m_usageTextHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("categories")) {
+    Aws::Utils::Array<JsonView> categoriesJsonList = jsonValue.GetArray("categories");
+    for (unsigned categoriesIndex = 0; categoriesIndex < categoriesJsonList.GetLength(); ++categoriesIndex) {
+      m_categories.push_back(RepositoryCategoryMapper::GetRepositoryCategoryForName(categoriesJsonList[categoriesIndex].AsString()));
+    }
+    m_categoriesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -85,6 +92,14 @@ JsonValue RepositoryCatalogDataInput::Jsonize() const {
 
   if (m_usageTextHasBeenSet) {
     payload.WithString("usageText", m_usageText);
+  }
+
+  if (m_categoriesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> categoriesJsonList(m_categories.size());
+    for (unsigned categoriesIndex = 0; categoriesIndex < categoriesJsonList.GetLength(); ++categoriesIndex) {
+      categoriesJsonList[categoriesIndex].AsString(RepositoryCategoryMapper::GetNameForRepositoryCategory(m_categories[categoriesIndex]));
+    }
+    payload.WithArray("categories", std::move(categoriesJsonList));
   }
 
   return payload;

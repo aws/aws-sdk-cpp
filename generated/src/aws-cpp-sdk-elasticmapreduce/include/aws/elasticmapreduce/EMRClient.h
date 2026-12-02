@@ -877,6 +877,38 @@ class AWS_EMR_API EMRClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns the system tables configuration of your account in the current
+   * Region. For each Amazon EMR platform, the response shows which system tables are
+   * enabled, how they are encrypted, and the status of each table. You can request a
+   * single platform.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/GetSystemTablesConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetSystemTablesConfigurationOutcome GetSystemTablesConfiguration(
+      const Model::GetSystemTablesConfigurationRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetSystemTablesConfiguration that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetSystemTablesConfigurationRequestT = Model::GetSystemTablesConfigurationRequest>
+  Model::GetSystemTablesConfigurationOutcomeCallable GetSystemTablesConfigurationCallable(
+      const GetSystemTablesConfigurationRequestT& request = {}) const {
+    return SubmitCallable(&EMRClient::GetSystemTablesConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for GetSystemTablesConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetSystemTablesConfigurationRequestT = Model::GetSystemTablesConfigurationRequest>
+  void GetSystemTablesConfigurationAsync(const GetSystemTablesConfigurationResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                         const GetSystemTablesConfigurationRequestT& request = {}) const {
+    return SubmitAsync(&EMRClient::GetSystemTablesConfiguration, request, handler, context);
+  }
+
+  /**
    * <p>Provides information about the bootstrap actions associated with a
    * cluster.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/ListBootstrapActions">AWS
@@ -1469,6 +1501,48 @@ class AWS_EMR_API EMRClient : public Aws::Client::AWSJsonClient,
                                     const PutManagedScalingPolicyResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EMRClient::PutManagedScalingPolicy, request, handler, context);
+  }
+
+  /**
+   * <p>Enables or disables system tables for one or more Amazon EMR platforms in
+   * your account in the current Region. System tables store Amazon EMR operational
+   * data as Apache Iceberg tables in Amazon S3 Tables in your account. For each
+   * platform in the request, the operation replaces that platform's system tables
+   * configuration; platforms that you don't specify are unchanged. The operation
+   * isn't atomic across platforms: if it returns an error, some of the platforms in
+   * the request might already be updated. Call
+   * <code>GetSystemTablesConfiguration</code> to see the current configuration of
+   * each platform before you retry. Tables are set up asynchronously: a table that
+   * you enable reports <code>PROVISIONING</code> until it is ready. Use
+   * <code>GetSystemTablesConfiguration</code> to check its status. If the storage
+   * for your system tables is still transitioning after a recent deletion, the
+   * operation returns a <code>ConflictException</code>. Wait a few minutes and
+   * retry.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/PutSystemTablesConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutSystemTablesConfigurationOutcome PutSystemTablesConfiguration(
+      const Model::PutSystemTablesConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutSystemTablesConfiguration that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename PutSystemTablesConfigurationRequestT = Model::PutSystemTablesConfigurationRequest>
+  Model::PutSystemTablesConfigurationOutcomeCallable PutSystemTablesConfigurationCallable(
+      const PutSystemTablesConfigurationRequestT& request) const {
+    return SubmitCallable(&EMRClient::PutSystemTablesConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for PutSystemTablesConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutSystemTablesConfigurationRequestT = Model::PutSystemTablesConfigurationRequest>
+  void PutSystemTablesConfigurationAsync(const PutSystemTablesConfigurationRequestT& request,
+                                         const PutSystemTablesConfigurationResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EMRClient::PutSystemTablesConfiguration, request, handler, context);
   }
 
   /**

@@ -47,6 +47,8 @@
 #include <aws/elasticmapreduce/model/GetSessionEndpointResult.h>
 #include <aws/elasticmapreduce/model/GetSessionResult.h>
 #include <aws/elasticmapreduce/model/GetStudioSessionMappingResult.h>
+#include <aws/elasticmapreduce/model/GetSystemTablesConfigurationRequest.h>
+#include <aws/elasticmapreduce/model/GetSystemTablesConfigurationResult.h>
 #include <aws/elasticmapreduce/model/ListBootstrapActionsResult.h>
 #include <aws/elasticmapreduce/model/ListClustersRequest.h>
 #include <aws/elasticmapreduce/model/ListClustersResult.h>
@@ -72,6 +74,7 @@
 #include <aws/elasticmapreduce/model/PutAutoTerminationPolicyResult.h>
 #include <aws/elasticmapreduce/model/PutBlockPublicAccessConfigurationResult.h>
 #include <aws/elasticmapreduce/model/PutManagedScalingPolicyResult.h>
+#include <aws/elasticmapreduce/model/PutSystemTablesConfigurationResult.h>
 #include <aws/elasticmapreduce/model/RemoveAutoScalingPolicyResult.h>
 #include <aws/elasticmapreduce/model/RemoveAutoTerminationPolicyResult.h>
 #include <aws/elasticmapreduce/model/RemoveManagedScalingPolicyResult.h>
@@ -140,6 +143,7 @@ class GetPersistentAppUIPresignedURLRequest;
 class GetSessionRequest;
 class GetSessionEndpointRequest;
 class GetStudioSessionMappingRequest;
+class GetSystemTablesConfigurationRequest;
 class ListBootstrapActionsRequest;
 class ListClustersRequest;
 class ListInstanceFleetsRequest;
@@ -160,6 +164,7 @@ class PutAutoScalingPolicyRequest;
 class PutAutoTerminationPolicyRequest;
 class PutBlockPublicAccessConfigurationRequest;
 class PutManagedScalingPolicyRequest;
+class PutSystemTablesConfigurationRequest;
 class RemoveAutoScalingPolicyRequest;
 class RemoveAutoTerminationPolicyRequest;
 class RemoveManagedScalingPolicyRequest;
@@ -207,6 +212,7 @@ typedef Aws::Utils::Outcome<GetPersistentAppUIPresignedURLResult, EMRError> GetP
 typedef Aws::Utils::Outcome<GetSessionResult, EMRError> GetSessionOutcome;
 typedef Aws::Utils::Outcome<GetSessionEndpointResult, EMRError> GetSessionEndpointOutcome;
 typedef Aws::Utils::Outcome<GetStudioSessionMappingResult, EMRError> GetStudioSessionMappingOutcome;
+typedef Aws::Utils::Outcome<GetSystemTablesConfigurationResult, EMRError> GetSystemTablesConfigurationOutcome;
 typedef Aws::Utils::Outcome<ListBootstrapActionsResult, EMRError> ListBootstrapActionsOutcome;
 typedef Aws::Utils::Outcome<ListClustersResult, EMRError> ListClustersOutcome;
 typedef Aws::Utils::Outcome<ListInstanceFleetsResult, EMRError> ListInstanceFleetsOutcome;
@@ -227,6 +233,7 @@ typedef Aws::Utils::Outcome<PutAutoScalingPolicyResult, EMRError> PutAutoScaling
 typedef Aws::Utils::Outcome<PutAutoTerminationPolicyResult, EMRError> PutAutoTerminationPolicyOutcome;
 typedef Aws::Utils::Outcome<PutBlockPublicAccessConfigurationResult, EMRError> PutBlockPublicAccessConfigurationOutcome;
 typedef Aws::Utils::Outcome<PutManagedScalingPolicyResult, EMRError> PutManagedScalingPolicyOutcome;
+typedef Aws::Utils::Outcome<PutSystemTablesConfigurationResult, EMRError> PutSystemTablesConfigurationOutcome;
 typedef Aws::Utils::Outcome<RemoveAutoScalingPolicyResult, EMRError> RemoveAutoScalingPolicyOutcome;
 typedef Aws::Utils::Outcome<RemoveAutoTerminationPolicyResult, EMRError> RemoveAutoTerminationPolicyOutcome;
 typedef Aws::Utils::Outcome<RemoveManagedScalingPolicyResult, EMRError> RemoveManagedScalingPolicyOutcome;
@@ -274,6 +281,7 @@ typedef std::future<GetPersistentAppUIPresignedURLOutcome> GetPersistentAppUIPre
 typedef std::future<GetSessionOutcome> GetSessionOutcomeCallable;
 typedef std::future<GetSessionEndpointOutcome> GetSessionEndpointOutcomeCallable;
 typedef std::future<GetStudioSessionMappingOutcome> GetStudioSessionMappingOutcomeCallable;
+typedef std::future<GetSystemTablesConfigurationOutcome> GetSystemTablesConfigurationOutcomeCallable;
 typedef std::future<ListBootstrapActionsOutcome> ListBootstrapActionsOutcomeCallable;
 typedef std::future<ListClustersOutcome> ListClustersOutcomeCallable;
 typedef std::future<ListInstanceFleetsOutcome> ListInstanceFleetsOutcomeCallable;
@@ -294,6 +302,7 @@ typedef std::future<PutAutoScalingPolicyOutcome> PutAutoScalingPolicyOutcomeCall
 typedef std::future<PutAutoTerminationPolicyOutcome> PutAutoTerminationPolicyOutcomeCallable;
 typedef std::future<PutBlockPublicAccessConfigurationOutcome> PutBlockPublicAccessConfigurationOutcomeCallable;
 typedef std::future<PutManagedScalingPolicyOutcome> PutManagedScalingPolicyOutcomeCallable;
+typedef std::future<PutSystemTablesConfigurationOutcome> PutSystemTablesConfigurationOutcomeCallable;
 typedef std::future<RemoveAutoScalingPolicyOutcome> RemoveAutoScalingPolicyOutcomeCallable;
 typedef std::future<RemoveAutoTerminationPolicyOutcome> RemoveAutoTerminationPolicyOutcomeCallable;
 typedef std::future<RemoveManagedScalingPolicyOutcome> RemoveManagedScalingPolicyOutcomeCallable;
@@ -405,6 +414,10 @@ typedef std::function<void(const EMRClient*, const Model::GetSessionEndpointRequ
 typedef std::function<void(const EMRClient*, const Model::GetStudioSessionMappingRequest&, const Model::GetStudioSessionMappingOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetStudioSessionMappingResponseReceivedHandler;
+typedef std::function<void(const EMRClient*, const Model::GetSystemTablesConfigurationRequest&,
+                           const Model::GetSystemTablesConfigurationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetSystemTablesConfigurationResponseReceivedHandler;
 typedef std::function<void(const EMRClient*, const Model::ListBootstrapActionsRequest&, const Model::ListBootstrapActionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListBootstrapActionsResponseReceivedHandler;
@@ -466,6 +479,10 @@ typedef std::function<void(const EMRClient*, const Model::PutBlockPublicAccessCo
 typedef std::function<void(const EMRClient*, const Model::PutManagedScalingPolicyRequest&, const Model::PutManagedScalingPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutManagedScalingPolicyResponseReceivedHandler;
+typedef std::function<void(const EMRClient*, const Model::PutSystemTablesConfigurationRequest&,
+                           const Model::PutSystemTablesConfigurationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutSystemTablesConfigurationResponseReceivedHandler;
 typedef std::function<void(const EMRClient*, const Model::RemoveAutoScalingPolicyRequest&, const Model::RemoveAutoScalingPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RemoveAutoScalingPolicyResponseReceivedHandler;

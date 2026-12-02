@@ -34,6 +34,8 @@
 #include <aws/budgets/model/DescribeBudgetNotificationsForAccountResult.h>
 #include <aws/budgets/model/DescribeBudgetPerformanceHistoryResult.h>
 #include <aws/budgets/model/DescribeBudgetResult.h>
+#include <aws/budgets/model/DescribeBudgetSpendForPrincipalResult.h>
+#include <aws/budgets/model/DescribeBudgetSpendResult.h>
 #include <aws/budgets/model/DescribeBudgetsResult.h>
 #include <aws/budgets/model/DescribeNotificationsForBudgetResult.h>
 #include <aws/budgets/model/DescribeSubscribersForNotificationResult.h>
@@ -92,6 +94,8 @@ class DescribeBudgetActionsForAccountRequest;
 class DescribeBudgetActionsForBudgetRequest;
 class DescribeBudgetNotificationsForAccountRequest;
 class DescribeBudgetPerformanceHistoryRequest;
+class DescribeBudgetSpendRequest;
+class DescribeBudgetSpendForPrincipalRequest;
 class DescribeBudgetsRequest;
 class DescribeNotificationsForBudgetRequest;
 class DescribeSubscribersForNotificationRequest;
@@ -121,6 +125,8 @@ typedef Aws::Utils::Outcome<DescribeBudgetActionsForAccountResult, BudgetsError>
 typedef Aws::Utils::Outcome<DescribeBudgetActionsForBudgetResult, BudgetsError> DescribeBudgetActionsForBudgetOutcome;
 typedef Aws::Utils::Outcome<DescribeBudgetNotificationsForAccountResult, BudgetsError> DescribeBudgetNotificationsForAccountOutcome;
 typedef Aws::Utils::Outcome<DescribeBudgetPerformanceHistoryResult, BudgetsError> DescribeBudgetPerformanceHistoryOutcome;
+typedef Aws::Utils::Outcome<DescribeBudgetSpendResult, BudgetsError> DescribeBudgetSpendOutcome;
+typedef Aws::Utils::Outcome<DescribeBudgetSpendForPrincipalResult, BudgetsError> DescribeBudgetSpendForPrincipalOutcome;
 typedef Aws::Utils::Outcome<DescribeBudgetsResult, BudgetsError> DescribeBudgetsOutcome;
 typedef Aws::Utils::Outcome<DescribeNotificationsForBudgetResult, BudgetsError> DescribeNotificationsForBudgetOutcome;
 typedef Aws::Utils::Outcome<DescribeSubscribersForNotificationResult, BudgetsError> DescribeSubscribersForNotificationOutcome;
@@ -150,6 +156,8 @@ typedef std::future<DescribeBudgetActionsForAccountOutcome> DescribeBudgetAction
 typedef std::future<DescribeBudgetActionsForBudgetOutcome> DescribeBudgetActionsForBudgetOutcomeCallable;
 typedef std::future<DescribeBudgetNotificationsForAccountOutcome> DescribeBudgetNotificationsForAccountOutcomeCallable;
 typedef std::future<DescribeBudgetPerformanceHistoryOutcome> DescribeBudgetPerformanceHistoryOutcomeCallable;
+typedef std::future<DescribeBudgetSpendOutcome> DescribeBudgetSpendOutcomeCallable;
+typedef std::future<DescribeBudgetSpendForPrincipalOutcome> DescribeBudgetSpendForPrincipalOutcomeCallable;
 typedef std::future<DescribeBudgetsOutcome> DescribeBudgetsOutcomeCallable;
 typedef std::future<DescribeNotificationsForBudgetOutcome> DescribeNotificationsForBudgetOutcomeCallable;
 typedef std::future<DescribeSubscribersForNotificationOutcome> DescribeSubscribersForNotificationOutcomeCallable;
@@ -217,6 +225,13 @@ typedef std::function<void(const BudgetsClient*, const Model::DescribeBudgetPerf
                            const Model::DescribeBudgetPerformanceHistoryOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeBudgetPerformanceHistoryResponseReceivedHandler;
+typedef std::function<void(const BudgetsClient*, const Model::DescribeBudgetSpendRequest&, const Model::DescribeBudgetSpendOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeBudgetSpendResponseReceivedHandler;
+typedef std::function<void(const BudgetsClient*, const Model::DescribeBudgetSpendForPrincipalRequest&,
+                           const Model::DescribeBudgetSpendForPrincipalOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeBudgetSpendForPrincipalResponseReceivedHandler;
 typedef std::function<void(const BudgetsClient*, const Model::DescribeBudgetsRequest&, const Model::DescribeBudgetsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeBudgetsResponseReceivedHandler;

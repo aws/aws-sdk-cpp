@@ -31,15 +31,15 @@ class PutAttachmentResult {
   /**
    * <p>The unique identifier of the asset.</p>
    */
-  inline const Aws::String& GetAssetIdentifier() const { return m_assetIdentifier; }
-  template <typename AssetIdentifierT = Aws::String>
-  void SetAssetIdentifier(AssetIdentifierT&& value) {
-    m_assetIdentifierHasBeenSet = true;
-    m_assetIdentifier = std::forward<AssetIdentifierT>(value);
+  inline const Aws::String& GetAssetId() const { return m_assetId; }
+  template <typename AssetIdT = Aws::String>
+  void SetAssetId(AssetIdT&& value) {
+    m_assetIdHasBeenSet = true;
+    m_assetId = std::forward<AssetIdT>(value);
   }
-  template <typename AssetIdentifierT = Aws::String>
-  PutAttachmentResult& WithAssetIdentifier(AssetIdentifierT&& value) {
-    SetAssetIdentifier(std::forward<AssetIdentifierT>(value));
+  template <typename AssetIdT = Aws::String>
+  PutAttachmentResult& WithAssetId(AssetIdT&& value) {
+    SetAssetId(std::forward<AssetIdT>(value));
     return *this;
   }
   ///@}
@@ -65,15 +65,15 @@ class PutAttachmentResult {
   /**
    * <p>The identifier of the item within the iterable form, if applicable.</p>
    */
-  inline const Aws::String& GetItemIdentifier() const { return m_itemIdentifier; }
-  template <typename ItemIdentifierT = Aws::String>
-  void SetItemIdentifier(ItemIdentifierT&& value) {
-    m_itemIdentifierHasBeenSet = true;
-    m_itemIdentifier = std::forward<ItemIdentifierT>(value);
+  inline const Aws::String& GetItemId() const { return m_itemId; }
+  template <typename ItemIdT = Aws::String>
+  void SetItemId(ItemIdT&& value) {
+    m_itemIdHasBeenSet = true;
+    m_itemId = std::forward<ItemIdT>(value);
   }
-  template <typename ItemIdentifierT = Aws::String>
-  PutAttachmentResult& WithItemIdentifier(ItemIdentifierT&& value) {
-    SetItemIdentifier(std::forward<ItemIdentifierT>(value));
+  template <typename ItemIdT = Aws::String>
+  PutAttachmentResult& WithItemId(ItemIdT&& value) {
+    SetItemId(std::forward<ItemIdT>(value));
     return *this;
   }
   ///@}
@@ -91,6 +91,23 @@ class PutAttachmentResult {
   template <typename AttachmentNameT = Aws::String>
   PutAttachmentResult& WithAttachmentName(AttachmentNameT&& value) {
     SetAttachmentName(std::forward<AttachmentNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The JSON content of the form that was attached.</p>
+   */
+  inline const Aws::String& GetContent() const { return m_content; }
+  template <typename ContentT = Aws::String>
+  void SetContent(ContentT&& value) {
+    m_contentHasBeenSet = true;
+    m_content = std::forward<ContentT>(value);
+  }
+  template <typename ContentT = Aws::String>
+  PutAttachmentResult& WithContent(ContentT&& value) {
+    SetContent(std::forward<ContentT>(value));
     return *this;
   }
   ///@}
@@ -129,22 +146,25 @@ class PutAttachmentResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::String m_assetIdentifier;
+  Aws::String m_assetId;
 
   Aws::String m_iterableFormName;
 
-  Aws::String m_itemIdentifier;
+  Aws::String m_itemId;
 
   Aws::String m_attachmentName;
+
+  Aws::String m_content;
 
   Aws::String m_formTypeId;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_assetIdentifierHasBeenSet = false;
+  bool m_assetIdHasBeenSet = false;
   bool m_iterableFormNameHasBeenSet = false;
-  bool m_itemIdentifierHasBeenSet = false;
+  bool m_itemIdHasBeenSet = false;
   bool m_attachmentNameHasBeenSet = false;
+  bool m_contentHasBeenSet = false;
   bool m_formTypeIdHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

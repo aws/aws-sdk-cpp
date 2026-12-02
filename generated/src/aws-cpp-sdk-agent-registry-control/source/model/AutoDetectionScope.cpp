@@ -16,11 +16,14 @@ namespace Model {
 namespace AutoDetectionScopeMapper {
 
 static const int ORGANIZATION_HASH = HashingUtils::HashString("ORGANIZATION");
+static const int ACCOUNT_HASH = HashingUtils::HashString("ACCOUNT");
 
 AutoDetectionScope GetAutoDetectionScopeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == ORGANIZATION_HASH) {
     return AutoDetectionScope::ORGANIZATION;
+  } else if (hashCode == ACCOUNT_HASH) {
+    return AutoDetectionScope::ACCOUNT;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForAutoDetectionScope(AutoDetectionScope enumValue) {
       return {};
     case AutoDetectionScope::ORGANIZATION:
       return "ORGANIZATION";
+    case AutoDetectionScope::ACCOUNT:
+      return "ACCOUNT";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

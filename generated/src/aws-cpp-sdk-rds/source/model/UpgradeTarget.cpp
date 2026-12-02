@@ -97,6 +97,12 @@ UpgradeTarget& UpgradeTarget::operator=(const XmlNode& xmlNode) {
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsIntegrationsNode.GetText()).c_str()).c_str());
       m_supportsIntegrationsHasBeenSet = true;
     }
+    XmlNode supportsDataGroupsNode = resultNode.FirstChild("SupportsDataGroups");
+    if (!supportsDataGroupsNode.IsNull()) {
+      m_supportsDataGroups = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsDataGroupsNode.GetText()).c_str()).c_str());
+      m_supportsDataGroupsHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -155,6 +161,10 @@ void UpgradeTarget::OutputToStream(Aws::OStream& oStream, const char* location, 
   if (m_supportsIntegrationsHasBeenSet) {
     oStream << location << index << locationValue << ".SupportsIntegrations=" << std::boolalpha << m_supportsIntegrations << "&";
   }
+
+  if (m_supportsDataGroupsHasBeenSet) {
+    oStream << location << index << locationValue << ".SupportsDataGroups=" << std::boolalpha << m_supportsDataGroups << "&";
+  }
 }
 
 void UpgradeTarget::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -197,6 +207,9 @@ void UpgradeTarget::OutputToStream(Aws::OStream& oStream, const char* location) 
   }
   if (m_supportsIntegrationsHasBeenSet) {
     oStream << location << ".SupportsIntegrations=" << std::boolalpha << m_supportsIntegrations << "&";
+  }
+  if (m_supportsDataGroupsHasBeenSet) {
+    oStream << location << ".SupportsDataGroups=" << std::boolalpha << m_supportsDataGroups << "&";
   }
 }
 

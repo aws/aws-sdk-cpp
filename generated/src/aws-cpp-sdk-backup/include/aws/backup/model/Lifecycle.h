@@ -99,7 +99,9 @@ class Lifecycle {
   /**
    * <p>The event after which a recovery point is deleted. A recovery point with both
    * <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after
-   * whichever condition is satisfied first. Not valid as an input.</p>
+   * whichever condition is satisfied first. Not valid as an input.</p> <p>Valid
+   * values: <code>DELETE_AFTER_COPY</code> |
+   * <code>DELETE_AFTER_NEXT_BACKUP</code>.</p>
    */
   inline LifecycleDeleteAfterEvent GetDeleteAfterEvent() const { return m_deleteAfterEvent; }
   inline bool DeleteAfterEventHasBeenSet() const { return m_deleteAfterEventHasBeenSet; }
