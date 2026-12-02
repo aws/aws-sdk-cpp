@@ -90,6 +90,10 @@ ${className}& ${className}::operator=(${className} &&rhs) noexcept {
 
 
 /*=== Constructors ===*/
+${className}::${className}(const ${clientConfigurationNamespace}::ClientConfiguration& clientConfiguration${signPayloads}${virtualAddressing}${USEast1RegionalEndpointArgString}) :
+    ${className}(clientConfiguration, signPayloads, useVirtualAddressing, USEast1RegionalEndPointOption,
+        Aws::Auth::DefaultAWSCredentialsProviderChain(clientConfiguration.ResolveCredentialProviderConfig())) {}
+
 ${className}::${className}(const ${clientConfigurationNamespace}::ClientConfiguration& clientConfiguration${signPayloads}${virtualAddressing}${USEast1RegionalEndpointArgString}${credentialProviderArg}) :
      AwsSmithyClientT(
       ${clientConfiguration}{clientConfiguration${signPayloadsParam}${virtualAddressingInit}${USEast1RegionalEndpointInitString}},

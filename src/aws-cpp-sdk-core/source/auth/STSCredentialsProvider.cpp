@@ -6,6 +6,7 @@
 #include <aws/core/auth/STSCredentialsProvider.h>
 #include <aws/core/client/ClientConfiguration.h>
 #include <aws/core/client/UserAgent.h>
+#include <aws/core/internal/CrtRetryStrategy.h>
 #include <aws/core/platform/Environment.h>
 #include <aws/crt/auth/Credentials.h>
 
@@ -42,6 +43,8 @@ std::shared_ptr<Aws::Crt::Auth::ICredentialsProvider> GetSTSCrtProvider(
     }
     stsConfig.ProxyEnvVarOptions = options;
   }
+
+  stsConfig.RetryStrategy = Aws::Internal::CreateCrtRetryStrategy(credentialsConfig.stsCredentialsProviderConfig.retryStrategy);
 
   return Aws::Crt::Auth::CredentialsProvider::CreateCredentialsProviderSTSWebIdentity(stsConfig);
 }

@@ -119,8 +119,14 @@ class AWS_S3CRT_API S3CrtClient : public Aws::Client::AWSXMLClient,
               Aws::Client::AWSAuthV4Signer::PayloadSigningPolicy signPayloads = Aws::Client::AWSAuthV4Signer::PayloadSigningPolicy::Never,
               bool useVirtualAddressing = true,
               Aws::S3Crt::US_EAST_1_REGIONAL_ENDPOINT_OPTION USEast1RegionalEndPointOption =
-                  Aws::S3Crt::US_EAST_1_REGIONAL_ENDPOINT_OPTION::NOT_SET,
-              const Aws::Auth::DefaultAWSCredentialsProviderChain& credentialsProvider = Aws::Auth::DefaultAWSCredentialsProviderChain());
+                  Aws::S3Crt::US_EAST_1_REGIONAL_ENDPOINT_OPTION::NOT_SET);
+
+  /**
+   * Initializes client to use the given DefaultCredentialProviderChain, with default http client factory, and client config.
+   */
+  S3CrtClient(const Aws::S3Crt::ClientConfiguration& clientConfiguration, Aws::Client::AWSAuthV4Signer::PayloadSigningPolicy signPayloads,
+              bool useVirtualAddressing, Aws::S3Crt::US_EAST_1_REGIONAL_ENDPOINT_OPTION USEast1RegionalEndPointOption,
+              const Aws::Auth::DefaultAWSCredentialsProviderChain& credentialsProvider);
 
   /**
    * Initializes client to use SimpleAWSCredentialsProvider, with default http client factory, and optional client config. If client config

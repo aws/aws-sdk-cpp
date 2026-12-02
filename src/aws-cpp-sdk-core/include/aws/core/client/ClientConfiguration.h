@@ -598,7 +598,30 @@ namespace Aws
                * How long a cached credential set will be used for
                */
               std::chrono::milliseconds credentialCacheCacheTTL = std::chrono::minutes(50);
+
+              /**
+               * Retry strategy for the AssumeRoleWithWebIdentity calls made by the STS web identity credentials
+               * provider. If null, a client gives the provider the client configuration's retryStrategy, or its own
+               * strategy from configFactories.retryStrategyCreateFn if that is null too; a provider built outside a
+               * client uses the CRT's default retry strategy. A strategy that retries for longer than
+               * retrieveCredentialsFutureTimeout needs that timeout raised as well, otherwise the wait for
+               * credentials gives up while retries are still running.
+               */
+              std::shared_ptr<RetryStrategy> retryStrategy;
             } stsCredentialsProviderConfig;
+
+            /**
+             * Configuration for the profile credentials provider
+             */
+            struct ProfileCredentialsProviderConfig {
+              /**
+               * Retry strategy for the STS calls made by the profile credentials provider, for profiles that assume a
+               * role or use a web identity token. If null, a client gives the provider the client configuration's
+               * retryStrategy, or its own strategy from configFactories.retryStrategyCreateFn if that is null too; a
+               * provider built outside a client uses the CRT's default retry strategy.
+               */
+              std::shared_ptr<RetryStrategy> retryStrategy;
+            } profileCredentialsProviderConfig;
             struct LoginProviderConfig {
               /**
                * ARN for AWS login session.

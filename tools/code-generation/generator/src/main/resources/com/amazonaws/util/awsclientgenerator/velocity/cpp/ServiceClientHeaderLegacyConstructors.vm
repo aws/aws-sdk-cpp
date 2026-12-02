@@ -23,7 +23,6 @@
 #set($clientConfigurationNamespace = $serviceNamespace)
 #set($clientConfigurationDefaultInit = " = Aws::S3Crt::ClientConfiguration()")
 #set($credentialProviderArg = ", const Aws::Auth::DefaultAWSCredentialsProviderChain& credentialsProvider = Aws::Auth::DefaultAWSCredentialsProviderChain()")
-#set($addArgDummy = $additionalCtorArgs.put("additionalCredentialProvider", "const Aws::Auth::DefaultAWSCredentialsProviderChain& credentialsProvider = Aws::Auth::DefaultAWSCredentialsProviderChain()"))
 #else
 #set($clientConfigurationNamespace = "Client")
 #end
@@ -47,7 +46,7 @@
 #end##if(($serviceModel.hasBearerAuth() && $serviceModel.useSmithyClient) || $serviceModel.hasOnlyBearerAuth())
 #if(!$serviceModel.hasOnlyBearerAuth())
 #set($defCredsChainCtor = {})
-#foreach ($ctorKey in ["signPayloads", "useVirtualAddressing", "USEast1RegionalEndpoint", "additionalCredentialProvider"])
+#foreach ($ctorKey in ["signPayloads", "useVirtualAddressing", "USEast1RegionalEndpoint"])
 #if($additionalCtorArgs.containsKey($ctorKey))#set($addArgDummy = $defCredsChainCtor.put($ctorKey, $additionalCtorArgs.get($ctorKey)))#end
 #end
        /**
@@ -58,6 +57,18 @@
 
 #foreach($ctorArgument in $defCredsChainCtor)
         ${clsWSpace} ${ctorArgument}#if( $foreach.hasNext ),#else);#end
+
+#end
+#if($serviceNamespace == "S3Crt")
+
+       /**
+        * Initializes client to use the given DefaultCredentialProviderChain, with default http client factory, and client config.
+        */
+        ${className}(const Aws::${clientConfigurationNamespace}::ClientConfiguration& clientConfiguration,
+        ${clsWSpace} Aws::Client::AWSAuthV4Signer::PayloadSigningPolicy signPayloads,
+        ${clsWSpace} bool useVirtualAddressing,
+        ${clsWSpace} Aws::S3Crt::US_EAST_1_REGIONAL_ENDPOINT_OPTION USEast1RegionalEndPointOption,
+        ${clsWSpace} const Aws::Auth::DefaultAWSCredentialsProviderChain& credentialsProvider);
 
 #end
 

@@ -749,6 +749,12 @@ ClientConfiguration::CredentialProviderConfiguration ClientConfiguration::Resolv
     resolved.profile = profileName;
     resolved.imdsConfig.disableImds = disableIMDS;
     resolved.allowSystemProxy = allowSystemProxy;
+    if (!resolved.stsCredentialsProviderConfig.retryStrategy) {
+      resolved.stsCredentialsProviderConfig.retryStrategy = retryStrategy ? retryStrategy : configFactories.retryStrategyCreateFn();
+    }
+    if (!resolved.profileCredentialsProviderConfig.retryStrategy) {
+      resolved.profileCredentialsProviderConfig.retryStrategy = retryStrategy ? retryStrategy : configFactories.retryStrategyCreateFn();
+    }
     return resolved;
 }
 
