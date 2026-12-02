@@ -122,6 +122,10 @@ ${className}& ${className}::operator=(${className} &&rhs) noexcept {
 }
 
 #if($hasEventStreamInputOperation || $multiRegionAccessPointSupported)
+${className}::${className}(const ${clientConfigurationNamespace}::ClientConfiguration& clientConfiguration${signPayloads}${virtualAddressing}${USEast1RegionalEndpointArgString}) :
+    ${className}(clientConfiguration, signPayloads, useVirtualAddressing, USEast1RegionalEndPointOption,
+        Aws::Auth::DefaultAWSCredentialsProviderChain(clientConfiguration.ResolveCredentialProviderConfig())) {}
+
 ${className}::${className}(const ${clientConfigurationNamespace}::ClientConfiguration& clientConfiguration${signPayloads}${virtualAddressing}${USEast1RegionalEndpointArgString}${credentialProviderArg}) :
     BASECLASS(clientConfiguration,
         Aws::MakeShared<Aws::Auth::S3ExpressSignerProvider>(ALLOCATION_TAG,
