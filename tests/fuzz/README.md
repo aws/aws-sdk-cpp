@@ -161,7 +161,7 @@ What a reference cannot judge is skipped, each for a stated reason in `Reference
 
 - input containing NUL or only whitespace: both references read a NUL-terminated copy, and reject blank input that the
   codecs read as an empty struct; a string with an escaped NUL (`\u0000`), which cJSON truncates;
-- XML nested deeper than 500 elements: tinyxml2's own limit, below `MAX_NESTING_DEPTH`;
+- XML nested about 500 elements deep: tinyxml2's own limit falls just short of `MAX_NESTING_DEPTH`;
 - the exact value of a JSON integer beyond 2^53, since cJSON reads numbers as doubles: it is compared after rounding
   (`CodecTolerance::ReadByCrtJson`), and whether a long cJSON reads as ±2^63 fits is not judged;
 - XML text holding a reference tinyxml2 mangles (an unrecognised entity, or one decoding to U+0000), and text beside an

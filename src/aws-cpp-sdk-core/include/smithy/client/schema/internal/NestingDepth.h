@@ -10,7 +10,7 @@ namespace smithy {
 namespace schema {
 
 // Container nesting limit, root included, shared by every serializer and deserializer.
-constexpr int MAX_NESTING_DEPTH = 1000;
+constexpr int MAX_NESTING_DEPTH = 500;
 
 class NestingDepth final {
  public:

@@ -727,7 +727,7 @@ class XmlReferenceDocuments final {
     m_strayClosingTag = m_parsed && ClosingMarks(copy.c_str()) > ClosingMarksInTree(m_raw);
   }
 
-  // tinyxml2 stops at 500 nested elements, below MAX_NESTING_DEPTH.
+  // tinyxml2 stops just short of 500 nested elements, so it rejects some depths the codecs accept.
   bool TooDeep() const { return m_status == tinyxml2::XML_ELEMENT_DEPTH_EXCEEDED; }
   bool Parsed() const { return m_parsed; }
   const char* Error() const { return m_decoded.ErrorStr(); }
