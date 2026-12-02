@@ -106,7 +106,8 @@ class GetNetworkRoutesResult {
 
   ///@{
   /**
-   * <p>The route table creation time.</p>
+   * <p>The time when Network Manager last collected the routes in the route
+   * table.</p>
    */
   inline const Aws::Utils::DateTime& GetRouteTableTimestamp() const { return m_routeTableTimestamp; }
   template <typename RouteTableTimestampT = Aws::Utils::DateTime>

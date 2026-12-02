@@ -791,6 +791,22 @@ class DBEngineVersion {
 
   ///@{
   /**
+   * <p>Specifies whether the DB engine version supports data groups.</p>
+   */
+  inline bool GetSupportsDataGroups() const { return m_supportsDataGroups; }
+  inline bool SupportsDataGroupsHasBeenSet() const { return m_supportsDataGroupsHasBeenSet; }
+  inline void SetSupportsDataGroups(bool value) {
+    m_supportsDataGroupsHasBeenSet = true;
+    m_supportsDataGroups = value;
+  }
+  inline DBEngineVersion& WithSupportsDataGroups(bool value) {
+    SetSupportsDataGroups(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Specifies any Aurora Serverless v2 properties or limits that differ between
    * Aurora engine versions. You can test the values of this attribute when deciding
    * which Aurora version to use in a new or upgraded DB cluster. You can also
@@ -808,6 +824,23 @@ class DBEngineVersion {
   template <typename ServerlessV2FeaturesSupportT = ServerlessV2FeaturesSupport>
   DBEngineVersion& WithServerlessV2FeaturesSupport(ServerlessV2FeaturesSupportT&& value) {
     SetServerlessV2FeaturesSupport(std::forward<ServerlessV2FeaturesSupportT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether you can add DB clusters that run this DB engine version to
+   * a DB cluster group.</p>
+   */
+  inline bool GetSupportsDBClusterGroup() const { return m_supportsDBClusterGroup; }
+  inline bool SupportsDBClusterGroupHasBeenSet() const { return m_supportsDBClusterGroupHasBeenSet; }
+  inline void SetSupportsDBClusterGroup(bool value) {
+    m_supportsDBClusterGroupHasBeenSet = true;
+    m_supportsDBClusterGroup = value;
+  }
+  inline DBEngineVersion& WithSupportsDBClusterGroup(bool value) {
+    SetSupportsDBClusterGroup(value);
     return *this;
   }
   ///@}
@@ -899,7 +932,11 @@ class DBEngineVersion {
 
   bool m_supportsIntegrations{false};
 
+  bool m_supportsDataGroups{false};
+
   ServerlessV2FeaturesSupport m_serverlessV2FeaturesSupport;
+
+  bool m_supportsDBClusterGroup{false};
 
   ResponseMetadata m_responseMetadata;
   bool m_engineHasBeenSet = false;
@@ -938,7 +975,9 @@ class DBEngineVersion {
   bool m_supportedCACertificateIdentifiersHasBeenSet = false;
   bool m_supportsLocalWriteForwardingHasBeenSet = false;
   bool m_supportsIntegrationsHasBeenSet = false;
+  bool m_supportsDataGroupsHasBeenSet = false;
   bool m_serverlessV2FeaturesSupportHasBeenSet = false;
+  bool m_supportsDBClusterGroupHasBeenSet = false;
   bool m_responseMetadataHasBeenSet = true;
 };
 

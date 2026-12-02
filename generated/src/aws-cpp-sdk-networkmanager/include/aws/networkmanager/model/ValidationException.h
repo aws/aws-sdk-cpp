@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/networkmanager/NetworkManager_EXPORTS.h>
+#include <aws/networkmanager/model/ErrorReasonCode.h>
 #include <aws/networkmanager/model/ValidationExceptionField.h>
 #include <aws/networkmanager/model/ValidationExceptionReason.h>
 
@@ -89,15 +90,39 @@ class ValidationException {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>A prerequisite that you must complete before you retry the request. Only the
+   * network scope operations return this value. Branch on this value rather than on
+   * <code>Message</code>. These are the same codes that a network scope and a
+   * network scope principal carry in <code>StateReason</code>, so a prerequisite
+   * that is missing when you make the request and one that is found to be missing
+   * later are reported the same way.</p>
+   */
+  inline ErrorReasonCode GetReasonCode() const { return m_reasonCode; }
+  inline bool ReasonCodeHasBeenSet() const { return m_reasonCodeHasBeenSet; }
+  inline void SetReasonCode(ErrorReasonCode value) {
+    m_reasonCodeHasBeenSet = true;
+    m_reasonCode = value;
+  }
+  inline ValidationException& WithReasonCode(ErrorReasonCode value) {
+    SetReasonCode(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_message;
 
   ValidationExceptionReason m_reason{ValidationExceptionReason::NOT_SET};
 
   Aws::Vector<ValidationExceptionField> m_fields;
+
+  ErrorReasonCode m_reasonCode{ErrorReasonCode::NOT_SET};
   bool m_messageHasBeenSet = false;
   bool m_reasonHasBeenSet = false;
   bool m_fieldsHasBeenSet = false;
+  bool m_reasonCodeHasBeenSet = false;
 };
 
 }  // namespace Model

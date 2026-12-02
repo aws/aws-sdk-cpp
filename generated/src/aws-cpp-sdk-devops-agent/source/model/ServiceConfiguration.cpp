@@ -102,6 +102,10 @@ ServiceConfiguration& ServiceConfiguration::operator=(JsonView jsonValue) {
     m_msteams = jsonValue.GetObject("msteams");
     m_msteamsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("agentspace")) {
+    m_agentspace = jsonValue.GetObject("agentspace");
+    m_agentspaceHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("releaseManagement")) {
     m_releaseManagement = jsonValue.GetObject("releaseManagement");
     m_releaseManagementHasBeenSet = true;
@@ -194,6 +198,10 @@ JsonValue ServiceConfiguration::Jsonize() const {
 
   if (m_msteamsHasBeenSet) {
     payload.WithObject("msteams", m_msteams.Jsonize());
+  }
+
+  if (m_agentspaceHasBeenSet) {
+    payload.WithObject("agentspace", m_agentspace.Jsonize());
   }
 
   if (m_releaseManagementHasBeenSet) {

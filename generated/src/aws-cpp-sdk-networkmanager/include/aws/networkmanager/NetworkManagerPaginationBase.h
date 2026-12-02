@@ -33,10 +33,13 @@
 #include <aws/networkmanager/model/ListContextStoreAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/ListContextStoresPaginationTraits.h>
 #include <aws/networkmanager/model/ListContextsPaginationTraits.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkPolicyVersionsPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkPrefixListAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkRoutingInformationPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworksPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopesPaginationTraits.h>
 #include <aws/networkmanager/model/ListPeeringsPaginationTraits.h>
 #include <aws/networkmanager/model/ListSSERegionsPaginationTraits.h>
 #include <aws/networkmanager/model/ListSseConnectTransitGatewayAttachmentsPaginationTraits.h>
@@ -356,6 +359,18 @@ class NetworkManagerPaginationBase {
   }
 
   /**
+   * Create a paginator for ListCoreNetworkDryRunRoutes operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCoreNetworkDryRunRoutesRequest,
+                                    Pagination::ListCoreNetworkDryRunRoutesPaginationTraits<DerivedClient>>
+  ListCoreNetworkDryRunRoutesPaginator(const Model::ListCoreNetworkDryRunRoutesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCoreNetworkDryRunRoutesRequest,
+                                             Pagination::ListCoreNetworkDryRunRoutesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
    * Create a paginator for ListCoreNetworkPolicyVersions operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCoreNetworkPolicyVersionsRequest,
@@ -401,6 +416,30 @@ class NetworkManagerPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCoreNetworksRequest,
                                              Pagination::ListCoreNetworksPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                           request};
+  }
+
+  /**
+   * Create a paginator for ListNetworkScopePrincipals operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListNetworkScopePrincipalsRequest,
+                                    Pagination::ListNetworkScopePrincipalsPaginationTraits<DerivedClient>>
+  ListNetworkScopePrincipalsPaginator(const Model::ListNetworkScopePrincipalsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListNetworkScopePrincipalsRequest,
+                                             Pagination::ListNetworkScopePrincipalsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListNetworkScopes operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListNetworkScopesRequest,
+                                    Pagination::ListNetworkScopesPaginationTraits<DerivedClient>>
+  ListNetworkScopesPaginator(const Model::ListNetworkScopesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListNetworkScopesRequest,
+                                             Pagination::ListNetworkScopesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 
   /**

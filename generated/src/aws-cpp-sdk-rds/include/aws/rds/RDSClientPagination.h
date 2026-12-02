@@ -7,13 +7,19 @@
 #include <aws/core/utils/pagination/Paginator.h>
 #include <aws/rds/RDSClient.h>
 #include <aws/rds/model/DescribeBlueGreenDeploymentsPaginationTraits.h>
+#include <aws/rds/model/DescribeBranchesPaginationTraits.h>
 #include <aws/rds/model/DescribeCertificatesPaginationTraits.h>
 #include <aws/rds/model/DescribeDBCapacityReservationsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterAutomatedBackupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterBacktracksPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterEndpointsPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupMembersPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupsPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupSnapshotsPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterParameterGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterParametersPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterSnapshotDataGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClustersPaginationTraits.h>
 #include <aws/rds/model/DescribeDBEngineVersionsPaginationTraits.h>
@@ -32,6 +38,8 @@
 #include <aws/rds/model/DescribeDBSnapshotTenantDatabasesPaginationTraits.h>
 #include <aws/rds/model/DescribeDBSnapshotsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBSubnetGroupsPaginationTraits.h>
+#include <aws/rds/model/DescribeDataGroupRestoreWindowsPaginationTraits.h>
+#include <aws/rds/model/DescribeDataGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeEngineDefaultClusterParametersPaginationTraits.h>
 #include <aws/rds/model/DescribeEngineDefaultParametersPaginationTraits.h>
 #include <aws/rds/model/DescribeEventSubscriptionsPaginationTraits.h>
@@ -56,8 +64,15 @@ namespace RDS {
 using DescribeBlueGreenDeploymentsPaginator =
     Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeBlueGreenDeploymentsRequest,
                                       Pagination::DescribeBlueGreenDeploymentsPaginationTraits<RDSClient>>;
+using DescribeBranchesPaginator =
+    Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeBranchesRequest, Pagination::DescribeBranchesPaginationTraits<RDSClient>>;
 using DescribeCertificatesPaginator = Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeCertificatesRequest,
                                                                         Pagination::DescribeCertificatesPaginationTraits<RDSClient>>;
+using DescribeDataGroupRestoreWindowsPaginator =
+    Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDataGroupRestoreWindowsRequest,
+                                      Pagination::DescribeDataGroupRestoreWindowsPaginationTraits<RDSClient>>;
+using DescribeDataGroupsPaginator = Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDataGroupsRequest,
+                                                                      Pagination::DescribeDataGroupsPaginationTraits<RDSClient>>;
 using DescribeDBCapacityReservationsPaginator =
     Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBCapacityReservationsRequest,
                                       Pagination::DescribeDBCapacityReservationsPaginationTraits<RDSClient>>;
@@ -70,6 +85,17 @@ using DescribeDBClusterBacktracksPaginator =
 using DescribeDBClusterEndpointsPaginator =
     Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterEndpointsRequest,
                                       Pagination::DescribeDBClusterEndpointsPaginationTraits<RDSClient>>;
+using DescribeDBClusterGroupAutomatedBackupMembersPaginator =
+    Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterGroupAutomatedBackupMembersRequest,
+                                      Pagination::DescribeDBClusterGroupAutomatedBackupMembersPaginationTraits<RDSClient>>;
+using DescribeDBClusterGroupAutomatedBackupsPaginator =
+    Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterGroupAutomatedBackupsRequest,
+                                      Pagination::DescribeDBClusterGroupAutomatedBackupsPaginationTraits<RDSClient>>;
+using DescribeDBClusterGroupsPaginator = Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterGroupsRequest,
+                                                                           Pagination::DescribeDBClusterGroupsPaginationTraits<RDSClient>>;
+using DescribeDBClusterGroupSnapshotsPaginator =
+    Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterGroupSnapshotsRequest,
+                                      Pagination::DescribeDBClusterGroupSnapshotsPaginationTraits<RDSClient>>;
 using DescribeDBClusterParameterGroupsPaginator =
     Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterParameterGroupsRequest,
                                       Pagination::DescribeDBClusterParameterGroupsPaginationTraits<RDSClient>>;
@@ -78,6 +104,9 @@ using DescribeDBClusterParametersPaginator =
                                       Pagination::DescribeDBClusterParametersPaginationTraits<RDSClient>>;
 using DescribeDBClustersPaginator = Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClustersRequest,
                                                                       Pagination::DescribeDBClustersPaginationTraits<RDSClient>>;
+using DescribeDBClusterSnapshotDataGroupsPaginator =
+    Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterSnapshotDataGroupsRequest,
+                                      Pagination::DescribeDBClusterSnapshotDataGroupsPaginationTraits<RDSClient>>;
 using DescribeDBClusterSnapshotsPaginator =
     Aws::Utils::Pagination::Paginator<RDSClient, Model::DescribeDBClusterSnapshotsRequest,
                                       Pagination::DescribeDBClusterSnapshotsPaginationTraits<RDSClient>>;

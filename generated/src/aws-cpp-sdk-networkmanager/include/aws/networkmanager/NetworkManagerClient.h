@@ -235,6 +235,42 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Associates an AWS account with a network scope as a principal. The network
+   * scope must be in the <code>AVAILABLE</code> state, and the account can't already
+   * be a principal of the network scope in any state. To associate a principal
+   * again, disassociate it and wait until <code>ListNetworkScopePrincipals</code> no
+   * longer returns it. The principal is returned in a transitional state. To track
+   * it, call <code>ListNetworkScopePrincipals</code>. An association becomes
+   * <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is
+   * removed and is no longer returned.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateNetworkScopePrincipalOutcome AssociateNetworkScopePrincipal(
+      const Model::AssociateNetworkScopePrincipalRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateNetworkScopePrincipal that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename AssociateNetworkScopePrincipalRequestT = Model::AssociateNetworkScopePrincipalRequest>
+  Model::AssociateNetworkScopePrincipalOutcomeCallable AssociateNetworkScopePrincipalCallable(
+      const AssociateNetworkScopePrincipalRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::AssociateNetworkScopePrincipal, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateNetworkScopePrincipal that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename AssociateNetworkScopePrincipalRequestT = Model::AssociateNetworkScopePrincipalRequest>
+  void AssociateNetworkScopePrincipalAsync(const AssociateNetworkScopePrincipalRequestT& request,
+                                           const AssociateNetworkScopePrincipalResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::AssociateNetworkScopePrincipal, request, handler, context);
+  }
+
+  /**
    * <p>Associates a transit gateway Connect peer with a device, and optionally, with
    * a link. If you specify a link, it must be associated with the specified device.
    * </p> <p>You can only associate transit gateway Connect peers that have been
@@ -552,6 +588,37 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void CreateLinkAsync(const CreateLinkRequestT& request, const CreateLinkResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::CreateLink, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a network scope for AWS Ops Agent for networking. A network scope
+   * defines the AWS accounts and Regions that AWS Ops Agent for networking
+   * analyzes.</p> <p>The network scope starts in the <code>PENDING</code> state and
+   * moves to <code>AVAILABLE</code> when it's ready, or to <code>FAILED</code> if a
+   * prerequisite is missing. To associate accounts with it, call
+   * <code>AssociateNetworkScopePrincipal</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateNetworkScopeOutcome CreateNetworkScope(const Model::CreateNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateNetworkScope that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateNetworkScopeRequestT = Model::CreateNetworkScopeRequest>
+  Model::CreateNetworkScopeOutcomeCallable CreateNetworkScopeCallable(const CreateNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::CreateNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for CreateNetworkScope that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateNetworkScopeRequestT = Model::CreateNetworkScopeRequest>
+  void CreateNetworkScopeAsync(const CreateNetworkScopeRequestT& request, const CreateNetworkScopeResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::CreateNetworkScope, request, handler, context);
   }
 
   /**
@@ -1077,6 +1144,40 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Deletes a network scope. You can delete a network scope that is in the
+   * <code>AVAILABLE</code>, <code>UPDATING</code>, or <code>FAILED</code> state. The
+   * response returns the network scope in the <code>DELETING</code> state.
+   * <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return the
+   * network scope while it's being deleted and for 2 hours after it's deleted. This
+   * operation is idempotent: if the network scope is already <code>DELETING</code>,
+   * or it became <code>DELETED</code> less than 2 hours ago, the operation returns
+   * it unchanged. After that, the operation returns
+   * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteNetworkScopeOutcome DeleteNetworkScope(const Model::DeleteNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteNetworkScope that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteNetworkScopeRequestT = Model::DeleteNetworkScopeRequest>
+  Model::DeleteNetworkScopeOutcomeCallable DeleteNetworkScopeCallable(const DeleteNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DeleteNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteNetworkScope that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteNetworkScopeRequestT = Model::DeleteNetworkScopeRequest>
+  void DeleteNetworkScopeAsync(const DeleteNetworkScopeRequestT& request, const DeleteNetworkScopeResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DeleteNetworkScope, request, handler, context);
+  }
+
+  /**
    * <p>Deletes an existing peering connection.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeletePeering">AWS
    * API Reference</a></p>
@@ -1389,6 +1490,43 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void DisassociateLinkAsync(const DisassociateLinkRequestT& request, const DisassociateLinkResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::DisassociateLink, request, handler, context);
+  }
+
+  /**
+   * <p>Disassociates a principal from a network scope. The network scope must be in
+   * the <code>AVAILABLE</code> state. This operation is idempotent: if the principal
+   * is already <code>DISASSOCIATING</code>, the operation returns it unchanged. When
+   * the removal is complete, the principal is deleted, and later requests return
+   * <code>ResourceNotFoundException</code>. The principal is returned in a
+   * transitional state. To track it, call <code>ListNetworkScopePrincipals</code>.
+   * An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A
+   * disassociated principal is removed and is no longer returned.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateNetworkScopePrincipalOutcome DisassociateNetworkScopePrincipal(
+      const Model::DisassociateNetworkScopePrincipalRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateNetworkScopePrincipal that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DisassociateNetworkScopePrincipalRequestT = Model::DisassociateNetworkScopePrincipalRequest>
+  Model::DisassociateNetworkScopePrincipalOutcomeCallable DisassociateNetworkScopePrincipalCallable(
+      const DisassociateNetworkScopePrincipalRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::DisassociateNetworkScopePrincipal, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateNetworkScopePrincipal that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DisassociateNetworkScopePrincipalRequestT = Model::DisassociateNetworkScopePrincipalRequest>
+  void DisassociateNetworkScopePrincipalAsync(const DisassociateNetworkScopePrincipalRequestT& request,
+                                              const DisassociateNetworkScopePrincipalResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::DisassociateNetworkScopePrincipal, request, handler, context);
   }
 
   /**
@@ -2008,6 +2146,31 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   void GetNetworkRoutesAsync(const GetNetworkRoutesRequestT& request, const GetNetworkRoutesResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::GetNetworkRoutes, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about a network scope.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetNetworkScopeOutcome GetNetworkScope(const Model::GetNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetNetworkScope that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetNetworkScopeRequestT = Model::GetNetworkScopeRequest>
+  Model::GetNetworkScopeOutcomeCallable GetNetworkScopeCallable(const GetNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::GetNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for GetNetworkScope that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetNetworkScopeRequestT = Model::GetNetworkScopeRequest>
+  void GetNetworkScopeAsync(const GetNetworkScopeRequestT& request, const GetNetworkScopeResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::GetNetworkScope, request, handler, context);
   }
 
   /**
@@ -2635,6 +2798,40 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Returns the routes that a core network policy version produces in a segment
+   * or network function group at an edge location. Each route shows how it changes
+   * compared to the current routes of the core network.</p> <p>Before you call this
+   * operation, use <code>StartCoreNetworkPolicyDryRun</code> to start a dry run of
+   * the policy version, and wait for the dry run to reach the <code>AVAILABLE</code>
+   * state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListCoreNetworkDryRunRoutesOutcome ListCoreNetworkDryRunRoutes(
+      const Model::ListCoreNetworkDryRunRoutesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListCoreNetworkDryRunRoutes that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListCoreNetworkDryRunRoutesRequestT = Model::ListCoreNetworkDryRunRoutesRequest>
+  Model::ListCoreNetworkDryRunRoutesOutcomeCallable ListCoreNetworkDryRunRoutesCallable(
+      const ListCoreNetworkDryRunRoutesRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListCoreNetworkDryRunRoutes, request);
+  }
+
+  /**
+   * An Async wrapper for ListCoreNetworkDryRunRoutes that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListCoreNetworkDryRunRoutesRequestT = Model::ListCoreNetworkDryRunRoutesRequest>
+  void ListCoreNetworkDryRunRoutesAsync(const ListCoreNetworkDryRunRoutesRequestT& request,
+                                        const ListCoreNetworkDryRunRoutesResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListCoreNetworkDryRunRoutes, request, handler, context);
+  }
+
+  /**
    * <p>Returns a list of core network policy versions.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkPolicyVersions">AWS
    * API Reference</a></p>
@@ -2749,6 +2946,66 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                              const ListCoreNetworksRequestT& request = {}) const {
     return SubmitAsync(&NetworkManagerClient::ListCoreNetworks, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the principals associated with a network scope. Results are paginated.
+   * To get the next page of results, use <code>NextToken</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListNetworkScopePrincipalsOutcome ListNetworkScopePrincipals(
+      const Model::ListNetworkScopePrincipalsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListNetworkScopePrincipals that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListNetworkScopePrincipalsRequestT = Model::ListNetworkScopePrincipalsRequest>
+  Model::ListNetworkScopePrincipalsOutcomeCallable ListNetworkScopePrincipalsCallable(
+      const ListNetworkScopePrincipalsRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::ListNetworkScopePrincipals, request);
+  }
+
+  /**
+   * An Async wrapper for ListNetworkScopePrincipals that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListNetworkScopePrincipalsRequestT = Model::ListNetworkScopePrincipalsRequest>
+  void ListNetworkScopePrincipalsAsync(const ListNetworkScopePrincipalsRequestT& request,
+                                       const ListNetworkScopePrincipalsResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::ListNetworkScopePrincipals, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the network scopes owned by your AWS account in the current Region.
+   * Results are paginated. To get the next page of results, use
+   * <code>NextToken</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListNetworkScopesOutcome ListNetworkScopes(const Model::ListNetworkScopesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListNetworkScopes that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListNetworkScopesRequestT = Model::ListNetworkScopesRequest>
+  Model::ListNetworkScopesOutcomeCallable ListNetworkScopesCallable(const ListNetworkScopesRequestT& request = {}) const {
+    return SubmitCallable(&NetworkManagerClient::ListNetworkScopes, request);
+  }
+
+  /**
+   * An Async wrapper for ListNetworkScopes that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListNetworkScopesRequestT = Model::ListNetworkScopesRequest>
+  void ListNetworkScopesAsync(const ListNetworkScopesResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                              const ListNetworkScopesRequestT& request = {}) const {
+    return SubmitAsync(&NetworkManagerClient::ListNetworkScopes, request, handler, context);
   }
 
   /**
@@ -3128,6 +3385,42 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
   }
 
   /**
+   * <p>Starts a dry run of a core network policy version. A dry run calculates the
+   * routes that the policy version produces, without applying the policy version to
+   * your core network. Use <code>ListCoreNetworkDryRunRoutes</code> to compare these
+   * routes to the current routes of your core network.</p> <p>The dry run is in the
+   * <code>PENDING</code> state when it starts, and changes to <code>AVAILABLE</code>
+   * when its results are ready. To check the state of a dry run, call
+   * <code>GetCoreNetworkPolicy</code> and check the <code>DryRunState</code> of the
+   * policy version.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartCoreNetworkPolicyDryRunOutcome StartCoreNetworkPolicyDryRun(
+      const Model::StartCoreNetworkPolicyDryRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartCoreNetworkPolicyDryRun that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StartCoreNetworkPolicyDryRunRequestT = Model::StartCoreNetworkPolicyDryRunRequest>
+  Model::StartCoreNetworkPolicyDryRunOutcomeCallable StartCoreNetworkPolicyDryRunCallable(
+      const StartCoreNetworkPolicyDryRunRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::StartCoreNetworkPolicyDryRun, request);
+  }
+
+  /**
+   * An Async wrapper for StartCoreNetworkPolicyDryRun that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartCoreNetworkPolicyDryRunRequestT = Model::StartCoreNetworkPolicyDryRunRequest>
+  void StartCoreNetworkPolicyDryRunAsync(const StartCoreNetworkPolicyDryRunRequestT& request,
+                                         const StartCoreNetworkPolicyDryRunResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::StartCoreNetworkPolicyDryRun, request, handler, context);
+  }
+
+  /**
    * <p>Enables the Network Manager service for an Amazon Web Services Organization.
    * This can only be called by a management account within the organization.
    * </p><p><h3>See Also:</h3>   <a
@@ -3494,6 +3787,38 @@ class AWS_NETWORKMANAGER_API NetworkManagerClient : public Aws::Client::AWSJsonC
                                           const UpdateNetworkResourceMetadataResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&NetworkManagerClient::UpdateNetworkResourceMetadata, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the name or the Regions of a network scope. You must specify at least
+   * one of <code>Name</code> or <code>NetworkScopeRegions</code>. The network scope
+   * must be in the <code>AVAILABLE</code> state. You can't change the access mode of
+   * a network scope.</p> <p>A change to the Regions takes effect asynchronously, and
+   * the network scope is in the <code>UPDATING</code> state until the change is
+   * complete. A change to the name only takes effect immediately.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateNetworkScopeOutcome UpdateNetworkScope(const Model::UpdateNetworkScopeRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateNetworkScope that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateNetworkScopeRequestT = Model::UpdateNetworkScopeRequest>
+  Model::UpdateNetworkScopeOutcomeCallable UpdateNetworkScopeCallable(const UpdateNetworkScopeRequestT& request) const {
+    return SubmitCallable(&NetworkManagerClient::UpdateNetworkScope, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateNetworkScope that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateNetworkScopeRequestT = Model::UpdateNetworkScopeRequest>
+  void UpdateNetworkScopeAsync(const UpdateNetworkScopeRequestT& request, const UpdateNetworkScopeResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&NetworkManagerClient::UpdateNetworkScope, request, handler, context);
   }
 
   /**

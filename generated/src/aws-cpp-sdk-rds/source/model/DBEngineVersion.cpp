@@ -274,10 +274,22 @@ DBEngineVersion& DBEngineVersion::operator=(const XmlNode& xmlNode) {
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsIntegrationsNode.GetText()).c_str()).c_str());
       m_supportsIntegrationsHasBeenSet = true;
     }
+    XmlNode supportsDataGroupsNode = resultNode.FirstChild("SupportsDataGroups");
+    if (!supportsDataGroupsNode.IsNull()) {
+      m_supportsDataGroups = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsDataGroupsNode.GetText()).c_str()).c_str());
+      m_supportsDataGroupsHasBeenSet = true;
+    }
     XmlNode serverlessV2FeaturesSupportNode = resultNode.FirstChild("ServerlessV2FeaturesSupport");
     if (!serverlessV2FeaturesSupportNode.IsNull()) {
       m_serverlessV2FeaturesSupport = serverlessV2FeaturesSupportNode;
       m_serverlessV2FeaturesSupportHasBeenSet = true;
+    }
+    XmlNode supportsDBClusterGroupNode = resultNode.FirstChild("SupportsDBClusterGroup");
+    if (!supportsDBClusterGroupNode.IsNull()) {
+      m_supportsDBClusterGroup = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsDBClusterGroupNode.GetText()).c_str()).c_str());
+      m_supportsDBClusterGroupHasBeenSet = true;
     }
   }
 
@@ -490,10 +502,18 @@ void DBEngineVersion::OutputToStream(Aws::OStream& oStream, const char* location
     oStream << location << index << locationValue << ".SupportsIntegrations=" << std::boolalpha << m_supportsIntegrations << "&";
   }
 
+  if (m_supportsDataGroupsHasBeenSet) {
+    oStream << location << index << locationValue << ".SupportsDataGroups=" << std::boolalpha << m_supportsDataGroups << "&";
+  }
+
   if (m_serverlessV2FeaturesSupportHasBeenSet) {
     Aws::StringStream serverlessV2FeaturesSupportLocationAndMemberSs;
     serverlessV2FeaturesSupportLocationAndMemberSs << location << index << locationValue << ".ServerlessV2FeaturesSupport";
     m_serverlessV2FeaturesSupport.OutputToStream(oStream, serverlessV2FeaturesSupportLocationAndMemberSs.str().c_str());
+  }
+
+  if (m_supportsDBClusterGroupHasBeenSet) {
+    oStream << location << index << locationValue << ".SupportsDBClusterGroup=" << std::boolalpha << m_supportsDBClusterGroup << "&";
   }
 
   Aws::StringStream responseMetadataLocationAndMemberSs;
@@ -662,10 +682,16 @@ void DBEngineVersion::OutputToStream(Aws::OStream& oStream, const char* location
   if (m_supportsIntegrationsHasBeenSet) {
     oStream << location << ".SupportsIntegrations=" << std::boolalpha << m_supportsIntegrations << "&";
   }
+  if (m_supportsDataGroupsHasBeenSet) {
+    oStream << location << ".SupportsDataGroups=" << std::boolalpha << m_supportsDataGroups << "&";
+  }
   if (m_serverlessV2FeaturesSupportHasBeenSet) {
     Aws::String serverlessV2FeaturesSupportLocationAndMember(location);
     serverlessV2FeaturesSupportLocationAndMember += ".ServerlessV2FeaturesSupport";
     m_serverlessV2FeaturesSupport.OutputToStream(oStream, serverlessV2FeaturesSupportLocationAndMember.c_str());
+  }
+  if (m_supportsDBClusterGroupHasBeenSet) {
+    oStream << location << ".SupportsDBClusterGroup=" << std::boolalpha << m_supportsDBClusterGroup << "&";
   }
   Aws::String responseMetadataLocationAndMember(location);
   responseMetadataLocationAndMember += ".ResponseMetadata";

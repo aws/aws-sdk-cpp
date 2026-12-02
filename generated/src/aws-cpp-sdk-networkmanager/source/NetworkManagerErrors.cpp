@@ -6,6 +6,7 @@
 #include <aws/core/client/AWSError.h>
 #include <aws/core/utils/HashingUtils.h>
 #include <aws/networkmanager/NetworkManagerErrors.h>
+#include <aws/networkmanager/model/AccessDeniedException.h>
 #include <aws/networkmanager/model/ConflictException.h>
 #include <aws/networkmanager/model/CoreNetworkPolicyException.h>
 #include <aws/networkmanager/model/InternalServerException.h>
@@ -61,6 +62,12 @@ template <>
 AWS_NETWORKMANAGER_API ValidationException NetworkManagerError::GetModeledError() {
   assert(this->GetErrorType() == NetworkManagerErrors::VALIDATION);
   return ValidationException(this->GetJsonPayload().View());
+}
+
+template <>
+AWS_NETWORKMANAGER_API AccessDeniedException NetworkManagerError::GetModeledError() {
+  assert(this->GetErrorType() == NetworkManagerErrors::ACCESS_DENIED);
+  return AccessDeniedException(this->GetJsonPayload().View());
 }
 
 namespace NetworkManagerErrorMapper {

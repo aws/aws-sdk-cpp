@@ -20,6 +20,7 @@
 #include <aws/networkmanager/model/AWSLocation.h>
 #include <aws/networkmanager/model/AcceptAttachmentRequest.h>
 #include <aws/networkmanager/model/AcceptAttachmentResult.h>
+#include <aws/networkmanager/model/AccessDeniedException.h>
 #include <aws/networkmanager/model/AccountStatus.h>
 #include <aws/networkmanager/model/AssociateConnectPeerRequest.h>
 #include <aws/networkmanager/model/AssociateConnectPeerResult.h>
@@ -29,6 +30,8 @@
 #include <aws/networkmanager/model/AssociateCustomerGatewayResult.h>
 #include <aws/networkmanager/model/AssociateLinkRequest.h>
 #include <aws/networkmanager/model/AssociateLinkResult.h>
+#include <aws/networkmanager/model/AssociateNetworkScopePrincipalRequest.h>
+#include <aws/networkmanager/model/AssociateNetworkScopePrincipalResult.h>
 #include <aws/networkmanager/model/AssociateTransitGatewayConnectPeerRequest.h>
 #include <aws/networkmanager/model/AssociateTransitGatewayConnectPeerResult.h>
 #include <aws/networkmanager/model/Attachment.h>
@@ -106,6 +109,8 @@
 #include <aws/networkmanager/model/CreateGlobalNetworkResult.h>
 #include <aws/networkmanager/model/CreateLinkRequest.h>
 #include <aws/networkmanager/model/CreateLinkResult.h>
+#include <aws/networkmanager/model/CreateNetworkScopeRequest.h>
+#include <aws/networkmanager/model/CreateNetworkScopeResult.h>
 #include <aws/networkmanager/model/CreateSiteRequest.h>
 #include <aws/networkmanager/model/CreateSiteResult.h>
 #include <aws/networkmanager/model/CreateSiteToSiteVpnAttachmentRequest.h>
@@ -144,6 +149,8 @@
 #include <aws/networkmanager/model/DeleteGlobalNetworkResult.h>
 #include <aws/networkmanager/model/DeleteLinkRequest.h>
 #include <aws/networkmanager/model/DeleteLinkResult.h>
+#include <aws/networkmanager/model/DeleteNetworkScopeRequest.h>
+#include <aws/networkmanager/model/DeleteNetworkScopeResult.h>
 #include <aws/networkmanager/model/DeletePeeringRequest.h>
 #include <aws/networkmanager/model/DeletePeeringResult.h>
 #include <aws/networkmanager/model/DeleteResourcePolicyRequest.h>
@@ -170,9 +177,14 @@
 #include <aws/networkmanager/model/DisassociateCustomerGatewayResult.h>
 #include <aws/networkmanager/model/DisassociateLinkRequest.h>
 #include <aws/networkmanager/model/DisassociateLinkResult.h>
+#include <aws/networkmanager/model/DisassociateNetworkScopePrincipalRequest.h>
+#include <aws/networkmanager/model/DisassociateNetworkScopePrincipalResult.h>
 #include <aws/networkmanager/model/DisassociateTransitGatewayConnectPeerRequest.h>
 #include <aws/networkmanager/model/DisassociateTransitGatewayConnectPeerResult.h>
+#include <aws/networkmanager/model/DryRunChangeState.h>
+#include <aws/networkmanager/model/DryRunState.h>
 #include <aws/networkmanager/model/EdgeOverride.h>
+#include <aws/networkmanager/model/ErrorReasonCode.h>
 #include <aws/networkmanager/model/ExecuteCoreNetworkChangeSetRequest.h>
 #include <aws/networkmanager/model/ExecuteCoreNetworkChangeSetResult.h>
 #include <aws/networkmanager/model/GetConnectAttachmentRequest.h>
@@ -227,6 +239,8 @@
 #include <aws/networkmanager/model/GetNetworkRoutesPaginationTraits.h>
 #include <aws/networkmanager/model/GetNetworkRoutesRequest.h>
 #include <aws/networkmanager/model/GetNetworkRoutesResult.h>
+#include <aws/networkmanager/model/GetNetworkScopeRequest.h>
+#include <aws/networkmanager/model/GetNetworkScopeResult.h>
 #include <aws/networkmanager/model/GetNetworkTelemetryPaginationTraits.h>
 #include <aws/networkmanager/model/GetNetworkTelemetryRequest.h>
 #include <aws/networkmanager/model/GetNetworkTelemetryResult.h>
@@ -291,6 +305,9 @@
 #include <aws/networkmanager/model/ListContextsPaginationTraits.h>
 #include <aws/networkmanager/model/ListContextsRequest.h>
 #include <aws/networkmanager/model/ListContextsResult.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesPaginationTraits.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesRequest.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesResult.h>
 #include <aws/networkmanager/model/ListCoreNetworkPolicyVersionsPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkPolicyVersionsRequest.h>
 #include <aws/networkmanager/model/ListCoreNetworkPolicyVersionsResult.h>
@@ -303,6 +320,12 @@
 #include <aws/networkmanager/model/ListCoreNetworksPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworksRequest.h>
 #include <aws/networkmanager/model/ListCoreNetworksResult.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsRequest.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsResult.h>
+#include <aws/networkmanager/model/ListNetworkScopesPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopesRequest.h>
+#include <aws/networkmanager/model/ListNetworkScopesResult.h>
 #include <aws/networkmanager/model/ListOrganizationServiceAccessStatusRequest.h>
 #include <aws/networkmanager/model/ListOrganizationServiceAccessStatusResult.h>
 #include <aws/networkmanager/model/ListPeeringsPaginationTraits.h>
@@ -333,6 +356,16 @@
 #include <aws/networkmanager/model/NetworkResourceSummary.h>
 #include <aws/networkmanager/model/NetworkRoute.h>
 #include <aws/networkmanager/model/NetworkRouteDestination.h>
+#include <aws/networkmanager/model/NetworkScope.h>
+#include <aws/networkmanager/model/NetworkScopeAccessMode.h>
+#include <aws/networkmanager/model/NetworkScopePrincipal.h>
+#include <aws/networkmanager/model/NetworkScopePrincipalState.h>
+#include <aws/networkmanager/model/NetworkScopePrincipalStateReason.h>
+#include <aws/networkmanager/model/NetworkScopePrincipalStateReasonCode.h>
+#include <aws/networkmanager/model/NetworkScopeState.h>
+#include <aws/networkmanager/model/NetworkScopeStateReason.h>
+#include <aws/networkmanager/model/NetworkScopeStateReasonCode.h>
+#include <aws/networkmanager/model/NetworkScopeSummary.h>
 #include <aws/networkmanager/model/NetworkTelemetry.h>
 #include <aws/networkmanager/model/OrganizationStatus.h>
 #include <aws/networkmanager/model/PathComponent.h>
@@ -403,6 +436,8 @@
 #include <aws/networkmanager/model/SseRouteSseDestination.h>
 #include <aws/networkmanager/model/SseRouteTransitGatewayDestination.h>
 #include <aws/networkmanager/model/SseRouteType.h>
+#include <aws/networkmanager/model/StartCoreNetworkPolicyDryRunRequest.h>
+#include <aws/networkmanager/model/StartCoreNetworkPolicyDryRunResult.h>
 #include <aws/networkmanager/model/StartOrganizationServiceAccessUpdateRequest.h>
 #include <aws/networkmanager/model/StartOrganizationServiceAccessUpdateResult.h>
 #include <aws/networkmanager/model/StartRouteAnalysisRequest.h>
@@ -439,6 +474,8 @@
 #include <aws/networkmanager/model/UpdateLinkResult.h>
 #include <aws/networkmanager/model/UpdateNetworkResourceMetadataRequest.h>
 #include <aws/networkmanager/model/UpdateNetworkResourceMetadataResult.h>
+#include <aws/networkmanager/model/UpdateNetworkScopeRequest.h>
+#include <aws/networkmanager/model/UpdateNetworkScopeResult.h>
 #include <aws/networkmanager/model/UpdateSiteRequest.h>
 #include <aws/networkmanager/model/UpdateSiteResult.h>
 #include <aws/networkmanager/model/UpdateSseConnectRequest.h>

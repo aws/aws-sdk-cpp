@@ -10,7 +10,7 @@
 namespace Aws {
 namespace NetworkManager {
 namespace Model {
-enum class RouteState { NOT_SET, ACTIVE, BLACKHOLE };
+enum class RouteState { NOT_SET, ACTIVE, BLACKHOLE, PENDING_DEPLOYMENT };
 
 namespace RouteStateMapper {
 AWS_NETWORKMANAGER_API RouteState GetRouteStateForName(const Aws::String& name);

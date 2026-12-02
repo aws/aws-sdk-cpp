@@ -53,6 +53,18 @@ CoreNetworkPolicy& CoreNetworkPolicy::operator=(JsonView jsonValue) {
     m_policyDocument = jsonValue.GetString("PolicyDocument");
     m_policyDocumentHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("DryRunState")) {
+    m_dryRunState = DryRunStateMapper::GetDryRunStateForName(jsonValue.GetString("DryRunState"));
+    m_dryRunStateHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("DryRunUpdatedAt")) {
+    m_dryRunUpdatedAt = jsonValue.GetDouble("DryRunUpdatedAt");
+    m_dryRunUpdatedAtHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("DryRunFailureReason")) {
+    m_dryRunFailureReason = jsonValue.GetString("DryRunFailureReason");
+    m_dryRunFailureReasonHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -93,6 +105,18 @@ JsonValue CoreNetworkPolicy::Jsonize() const {
 
   if (m_policyDocumentHasBeenSet) {
     payload.WithString("PolicyDocument", m_policyDocument);
+  }
+
+  if (m_dryRunStateHasBeenSet) {
+    payload.WithString("DryRunState", DryRunStateMapper::GetNameForDryRunState(m_dryRunState));
+  }
+
+  if (m_dryRunUpdatedAtHasBeenSet) {
+    payload.WithDouble("DryRunUpdatedAt", m_dryRunUpdatedAt.SecondsWithMSPrecision());
+  }
+
+  if (m_dryRunFailureReasonHasBeenSet) {
+    payload.WithString("DryRunFailureReason", m_dryRunFailureReason);
   }
 
   return payload;

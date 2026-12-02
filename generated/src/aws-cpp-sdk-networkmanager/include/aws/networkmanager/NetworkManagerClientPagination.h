@@ -32,10 +32,13 @@
 #include <aws/networkmanager/model/ListContextStoreAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/ListContextStoresPaginationTraits.h>
 #include <aws/networkmanager/model/ListContextsPaginationTraits.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkPolicyVersionsPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkPrefixListAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkRoutingInformationPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworksPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopesPaginationTraits.h>
 #include <aws/networkmanager/model/ListPeeringsPaginationTraits.h>
 #include <aws/networkmanager/model/ListSSERegionsPaginationTraits.h>
 #include <aws/networkmanager/model/ListSseConnectTransitGatewayAttachmentsPaginationTraits.h>
@@ -112,6 +115,9 @@ using ListContextStoreAssociationsPaginator =
                                       Pagination::ListContextStoreAssociationsPaginationTraits<NetworkManagerClient>>;
 using ListContextStoresPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListContextStoresRequest,
                                                                      Pagination::ListContextStoresPaginationTraits<NetworkManagerClient>>;
+using ListCoreNetworkDryRunRoutesPaginator =
+    Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListCoreNetworkDryRunRoutesRequest,
+                                      Pagination::ListCoreNetworkDryRunRoutesPaginationTraits<NetworkManagerClient>>;
 using ListCoreNetworkPolicyVersionsPaginator =
     Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListCoreNetworkPolicyVersionsRequest,
                                       Pagination::ListCoreNetworkPolicyVersionsPaginationTraits<NetworkManagerClient>>;
@@ -123,6 +129,11 @@ using ListCoreNetworkRoutingInformationPaginator =
                                       Pagination::ListCoreNetworkRoutingInformationPaginationTraits<NetworkManagerClient>>;
 using ListCoreNetworksPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListCoreNetworksRequest,
                                                                     Pagination::ListCoreNetworksPaginationTraits<NetworkManagerClient>>;
+using ListNetworkScopePrincipalsPaginator =
+    Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListNetworkScopePrincipalsRequest,
+                                      Pagination::ListNetworkScopePrincipalsPaginationTraits<NetworkManagerClient>>;
+using ListNetworkScopesPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListNetworkScopesRequest,
+                                                                     Pagination::ListNetworkScopesPaginationTraits<NetworkManagerClient>>;
 using ListPeeringsPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListPeeringsRequest,
                                                                 Pagination::ListPeeringsPaginationTraits<NetworkManagerClient>>;
 using ListSseConnectsPaginator = Aws::Utils::Pagination::Paginator<NetworkManagerClient, Model::ListSseConnectsRequest,

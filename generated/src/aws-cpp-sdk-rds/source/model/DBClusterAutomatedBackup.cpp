@@ -183,6 +183,12 @@ DBClusterAutomatedBackup& DBClusterAutomatedBackup::operator=(const XmlNode& xml
 
       m_tagListHasBeenSet = true;
     }
+    XmlNode customDataGroupPresentNode = resultNode.FirstChild("CustomDataGroupPresent");
+    if (!customDataGroupPresentNode.IsNull()) {
+      m_customDataGroupPresent = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(customDataGroupPresentNode.GetText()).c_str()).c_str());
+      m_customDataGroupPresentHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -321,6 +327,10 @@ void DBClusterAutomatedBackup::OutputToStream(Aws::OStream& oStream, const char*
       item.OutputToStream(oStream, tagListSs.str().c_str());
     }
   }
+
+  if (m_customDataGroupPresentHasBeenSet) {
+    oStream << location << index << locationValue << ".CustomDataGroupPresent=" << std::boolalpha << m_customDataGroupPresent << "&";
+  }
 }
 
 void DBClusterAutomatedBackup::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -421,6 +431,9 @@ void DBClusterAutomatedBackup::OutputToStream(Aws::OStream& oStream, const char*
       tagListSs << location << ".TagList.Tag." << tagListIdx++;
       item.OutputToStream(oStream, tagListSs.str().c_str());
     }
+  }
+  if (m_customDataGroupPresentHasBeenSet) {
+    oStream << location << ".CustomDataGroupPresent=" << std::boolalpha << m_customDataGroupPresent << "&";
   }
 }
 

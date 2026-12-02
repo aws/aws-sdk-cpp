@@ -749,6 +749,23 @@ class OrderableDBInstanceOption {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether you can use this DB instance class with this DB engine
+   * version in a DB cluster that belongs to a DB cluster group.</p>
+   */
+  inline bool GetSupportsDBClusterGroup() const { return m_supportsDBClusterGroup; }
+  inline bool SupportsDBClusterGroupHasBeenSet() const { return m_supportsDBClusterGroupHasBeenSet; }
+  inline void SetSupportsDBClusterGroup(bool value) {
+    m_supportsDBClusterGroupHasBeenSet = true;
+    m_supportsDBClusterGroup = value;
+  }
+  inline OrderableDBInstanceOption& WithSupportsDBClusterGroup(bool value) {
+    SetSupportsDBClusterGroup(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_engine;
 
@@ -827,6 +844,8 @@ class OrderableDBInstanceOption {
   bool m_supportsHttpEndpoint{false};
 
   Aws::Vector<AvailableAdditionalStorageVolumesOption> m_availableAdditionalStorageVolumesOptions;
+
+  bool m_supportsDBClusterGroup{false};
   bool m_engineHasBeenSet = false;
   bool m_engineVersionHasBeenSet = false;
   bool m_dBInstanceClassHasBeenSet = false;
@@ -866,6 +885,7 @@ class OrderableDBInstanceOption {
   bool m_supportsAdditionalStorageVolumesHasBeenSet = false;
   bool m_supportsHttpEndpointHasBeenSet = false;
   bool m_availableAdditionalStorageVolumesOptionsHasBeenSet = false;
+  bool m_supportsDBClusterGroupHasBeenSet = false;
 };
 
 }  // namespace Model

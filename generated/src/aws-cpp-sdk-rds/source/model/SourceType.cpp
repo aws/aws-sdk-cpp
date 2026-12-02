@@ -26,6 +26,10 @@ static const int db_proxy_HASH = HashingUtils::HashString("db-proxy");
 static const int blue_green_deployment_HASH = HashingUtils::HashString("blue-green-deployment");
 static const int db_shard_group_HASH = HashingUtils::HashString("db-shard-group");
 static const int zero_etl_HASH = HashingUtils::HashString("zero-etl");
+static const int db_cluster_group_HASH = HashingUtils::HashString("db-cluster-group");
+static const int integration_s3tables_HASH = HashingUtils::HashString("integration-s3tables");
+static const int db_cluster_group_snapshot_HASH = HashingUtils::HashString("db-cluster-group-snapshot");
+static const int data_group_HASH = HashingUtils::HashString("data-group");
 
 SourceType GetSourceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -51,6 +55,14 @@ SourceType GetSourceTypeForName(const Aws::String& name) {
     return SourceType::db_shard_group;
   } else if (hashCode == zero_etl_HASH) {
     return SourceType::zero_etl;
+  } else if (hashCode == db_cluster_group_HASH) {
+    return SourceType::db_cluster_group;
+  } else if (hashCode == integration_s3tables_HASH) {
+    return SourceType::integration_s3tables;
+  } else if (hashCode == db_cluster_group_snapshot_HASH) {
+    return SourceType::db_cluster_group_snapshot;
+  } else if (hashCode == data_group_HASH) {
+    return SourceType::data_group;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -87,6 +99,14 @@ Aws::String GetNameForSourceType(SourceType enumValue) {
       return "db-shard-group";
     case SourceType::zero_etl:
       return "zero-etl";
+    case SourceType::db_cluster_group:
+      return "db-cluster-group";
+    case SourceType::integration_s3tables:
+      return "integration-s3tables";
+    case SourceType::db_cluster_group_snapshot:
+      return "db-cluster-group-snapshot";
+    case SourceType::data_group:
+      return "data-group";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

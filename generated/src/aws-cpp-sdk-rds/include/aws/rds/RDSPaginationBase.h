@@ -8,13 +8,19 @@
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/utils/pagination/Paginator.h>
 #include <aws/rds/model/DescribeBlueGreenDeploymentsPaginationTraits.h>
+#include <aws/rds/model/DescribeBranchesPaginationTraits.h>
 #include <aws/rds/model/DescribeCertificatesPaginationTraits.h>
 #include <aws/rds/model/DescribeDBCapacityReservationsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterAutomatedBackupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterBacktracksPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterEndpointsPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupMembersPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupsPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupSnapshotsPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterParameterGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterParametersPaginationTraits.h>
+#include <aws/rds/model/DescribeDBClusterSnapshotDataGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBClustersPaginationTraits.h>
 #include <aws/rds/model/DescribeDBEngineVersionsPaginationTraits.h>
@@ -33,6 +39,8 @@
 #include <aws/rds/model/DescribeDBSnapshotTenantDatabasesPaginationTraits.h>
 #include <aws/rds/model/DescribeDBSnapshotsPaginationTraits.h>
 #include <aws/rds/model/DescribeDBSubnetGroupsPaginationTraits.h>
+#include <aws/rds/model/DescribeDataGroupRestoreWindowsPaginationTraits.h>
+#include <aws/rds/model/DescribeDataGroupsPaginationTraits.h>
 #include <aws/rds/model/DescribeEngineDefaultClusterParametersPaginationTraits.h>
 #include <aws/rds/model/DescribeEngineDefaultParametersPaginationTraits.h>
 #include <aws/rds/model/DescribeEventSubscriptionsPaginationTraits.h>
@@ -72,6 +80,18 @@ class RDSPaginationBase {
   }
 
   /**
+   * Create a paginator for DescribeBranches operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeBranchesRequest,
+                                    Pagination::DescribeBranchesPaginationTraits<DerivedClient>>
+  DescribeBranchesPaginator(const Model::DescribeBranchesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeBranchesRequest,
+                                             Pagination::DescribeBranchesPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                          request};
+  }
+
+  /**
    * Create a paginator for DescribeCertificates operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeCertificatesRequest,
@@ -80,6 +100,30 @@ class RDSPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeCertificatesRequest,
                                              Pagination::DescribeCertificatesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeDataGroupRestoreWindows operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDataGroupRestoreWindowsRequest,
+                                    Pagination::DescribeDataGroupRestoreWindowsPaginationTraits<DerivedClient>>
+  DescribeDataGroupRestoreWindowsPaginator(const Model::DescribeDataGroupRestoreWindowsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDataGroupRestoreWindowsRequest,
+                                             Pagination::DescribeDataGroupRestoreWindowsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeDataGroups operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDataGroupsRequest,
+                                    Pagination::DescribeDataGroupsPaginationTraits<DerivedClient>>
+  DescribeDataGroupsPaginator(const Model::DescribeDataGroupsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDataGroupsRequest,
+                                             Pagination::DescribeDataGroupsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 
@@ -132,6 +176,54 @@ class RDSPaginationBase {
   }
 
   /**
+   * Create a paginator for DescribeDBClusterGroupAutomatedBackupMembers operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupAutomatedBackupMembersRequest,
+                                    Pagination::DescribeDBClusterGroupAutomatedBackupMembersPaginationTraits<DerivedClient>>
+  DescribeDBClusterGroupAutomatedBackupMembersPaginator(const Model::DescribeDBClusterGroupAutomatedBackupMembersRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupAutomatedBackupMembersRequest,
+                                             Pagination::DescribeDBClusterGroupAutomatedBackupMembersPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeDBClusterGroupAutomatedBackups operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupAutomatedBackupsRequest,
+                                    Pagination::DescribeDBClusterGroupAutomatedBackupsPaginationTraits<DerivedClient>>
+  DescribeDBClusterGroupAutomatedBackupsPaginator(const Model::DescribeDBClusterGroupAutomatedBackupsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupAutomatedBackupsRequest,
+                                             Pagination::DescribeDBClusterGroupAutomatedBackupsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeDBClusterGroups operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupsRequest,
+                                    Pagination::DescribeDBClusterGroupsPaginationTraits<DerivedClient>>
+  DescribeDBClusterGroupsPaginator(const Model::DescribeDBClusterGroupsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupsRequest,
+                                             Pagination::DescribeDBClusterGroupsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeDBClusterGroupSnapshots operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupSnapshotsRequest,
+                                    Pagination::DescribeDBClusterGroupSnapshotsPaginationTraits<DerivedClient>>
+  DescribeDBClusterGroupSnapshotsPaginator(const Model::DescribeDBClusterGroupSnapshotsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterGroupSnapshotsRequest,
+                                             Pagination::DescribeDBClusterGroupSnapshotsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
    * Create a paginator for DescribeDBClusterParameterGroups operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterParameterGroupsRequest,
@@ -164,6 +256,18 @@ class RDSPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClustersRequest,
                                              Pagination::DescribeDBClustersPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for DescribeDBClusterSnapshotDataGroups operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterSnapshotDataGroupsRequest,
+                                    Pagination::DescribeDBClusterSnapshotDataGroupsPaginationTraits<DerivedClient>>
+  DescribeDBClusterSnapshotDataGroupsPaginator(const Model::DescribeDBClusterSnapshotDataGroupsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::DescribeDBClusterSnapshotDataGroupsRequest,
+                                             Pagination::DescribeDBClusterSnapshotDataGroupsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

@@ -32,9 +32,12 @@
 #include <aws/rds/model/CopyDBSnapshotResult.h>
 #include <aws/rds/model/CopyOptionGroupResult.h>
 #include <aws/rds/model/CreateBlueGreenDeploymentResult.h>
+#include <aws/rds/model/CreateBranchResult.h>
 #include <aws/rds/model/CreateCustomDBEngineVersionResult.h>
 #include <aws/rds/model/CreateDBCapacityReservationResult.h>
 #include <aws/rds/model/CreateDBClusterEndpointResult.h>
+#include <aws/rds/model/CreateDBClusterGroupResult.h>
+#include <aws/rds/model/CreateDBClusterGroupSnapshotResult.h>
 #include <aws/rds/model/CreateDBClusterParameterGroupResult.h>
 #include <aws/rds/model/CreateDBClusterResult.h>
 #include <aws/rds/model/CreateDBClusterSnapshotResult.h>
@@ -47,15 +50,20 @@
 #include <aws/rds/model/CreateDBShardGroupResult.h>
 #include <aws/rds/model/CreateDBSnapshotResult.h>
 #include <aws/rds/model/CreateDBSubnetGroupResult.h>
+#include <aws/rds/model/CreateDataGroupResult.h>
 #include <aws/rds/model/CreateEventSubscriptionResult.h>
 #include <aws/rds/model/CreateGlobalClusterResult.h>
 #include <aws/rds/model/CreateIntegrationResult.h>
 #include <aws/rds/model/CreateOptionGroupResult.h>
 #include <aws/rds/model/CreateTenantDatabaseResult.h>
 #include <aws/rds/model/DeleteBlueGreenDeploymentResult.h>
+#include <aws/rds/model/DeleteBranchResult.h>
 #include <aws/rds/model/DeleteCustomDBEngineVersionResult.h>
 #include <aws/rds/model/DeleteDBClusterAutomatedBackupResult.h>
 #include <aws/rds/model/DeleteDBClusterEndpointResult.h>
+#include <aws/rds/model/DeleteDBClusterGroupAutomatedBackupResult.h>
+#include <aws/rds/model/DeleteDBClusterGroupResult.h>
+#include <aws/rds/model/DeleteDBClusterGroupSnapshotResult.h>
 #include <aws/rds/model/DeleteDBClusterResult.h>
 #include <aws/rds/model/DeleteDBClusterSnapshotResult.h>
 #include <aws/rds/model/DeleteDBInstanceAutomatedBackupRequest.h>
@@ -65,6 +73,7 @@
 #include <aws/rds/model/DeleteDBProxyResult.h>
 #include <aws/rds/model/DeleteDBShardGroupResult.h>
 #include <aws/rds/model/DeleteDBSnapshotResult.h>
+#include <aws/rds/model/DeleteDataGroupResult.h>
 #include <aws/rds/model/DeleteEventSubscriptionResult.h>
 #include <aws/rds/model/DeleteGlobalClusterResult.h>
 #include <aws/rds/model/DeleteIntegrationResult.h>
@@ -74,6 +83,8 @@
 #include <aws/rds/model/DescribeAccountAttributesResult.h>
 #include <aws/rds/model/DescribeBlueGreenDeploymentsRequest.h>
 #include <aws/rds/model/DescribeBlueGreenDeploymentsResult.h>
+#include <aws/rds/model/DescribeBranchesRequest.h>
+#include <aws/rds/model/DescribeBranchesResult.h>
 #include <aws/rds/model/DescribeCertificatesRequest.h>
 #include <aws/rds/model/DescribeCertificatesResult.h>
 #include <aws/rds/model/DescribeDBCapacityReservationsRequest.h>
@@ -83,10 +94,20 @@
 #include <aws/rds/model/DescribeDBClusterBacktracksResult.h>
 #include <aws/rds/model/DescribeDBClusterEndpointsRequest.h>
 #include <aws/rds/model/DescribeDBClusterEndpointsResult.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupMembersRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupMembersResult.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupsRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupsResult.h>
+#include <aws/rds/model/DescribeDBClusterGroupSnapshotsRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupSnapshotsResult.h>
+#include <aws/rds/model/DescribeDBClusterGroupsRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupsResult.h>
 #include <aws/rds/model/DescribeDBClusterParameterGroupsRequest.h>
 #include <aws/rds/model/DescribeDBClusterParameterGroupsResult.h>
 #include <aws/rds/model/DescribeDBClusterParametersResult.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotAttributesResult.h>
+#include <aws/rds/model/DescribeDBClusterSnapshotDataGroupsRequest.h>
+#include <aws/rds/model/DescribeDBClusterSnapshotDataGroupsResult.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotsRequest.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotsResult.h>
 #include <aws/rds/model/DescribeDBClustersRequest.h>
@@ -122,6 +143,10 @@
 #include <aws/rds/model/DescribeDBSnapshotsResult.h>
 #include <aws/rds/model/DescribeDBSubnetGroupsRequest.h>
 #include <aws/rds/model/DescribeDBSubnetGroupsResult.h>
+#include <aws/rds/model/DescribeDataGroupRestoreWindowsRequest.h>
+#include <aws/rds/model/DescribeDataGroupRestoreWindowsResult.h>
+#include <aws/rds/model/DescribeDataGroupsRequest.h>
+#include <aws/rds/model/DescribeDataGroupsResult.h>
 #include <aws/rds/model/DescribeEngineDefaultClusterParametersResult.h>
 #include <aws/rds/model/DescribeEngineDefaultParametersResult.h>
 #include <aws/rds/model/DescribeEventCategoriesRequest.h>
@@ -167,6 +192,7 @@
 #include <aws/rds/model/ModifyCustomDBEngineVersionResult.h>
 #include <aws/rds/model/ModifyDBCapacityReservationResult.h>
 #include <aws/rds/model/ModifyDBClusterEndpointResult.h>
+#include <aws/rds/model/ModifyDBClusterGroupResult.h>
 #include <aws/rds/model/ModifyDBClusterParameterGroupResult.h>
 #include <aws/rds/model/ModifyDBClusterResult.h>
 #include <aws/rds/model/ModifyDBClusterSnapshotAttributeResult.h>
@@ -180,11 +206,13 @@
 #include <aws/rds/model/ModifyDBSnapshotAttributeResult.h>
 #include <aws/rds/model/ModifyDBSnapshotResult.h>
 #include <aws/rds/model/ModifyDBSubnetGroupResult.h>
+#include <aws/rds/model/ModifyDataGroupResult.h>
 #include <aws/rds/model/ModifyEventSubscriptionResult.h>
 #include <aws/rds/model/ModifyGlobalClusterResult.h>
 #include <aws/rds/model/ModifyIntegrationResult.h>
 #include <aws/rds/model/ModifyOptionGroupResult.h>
 #include <aws/rds/model/ModifyTenantDatabaseResult.h>
+#include <aws/rds/model/MoveDataGroupResult.h>
 #include <aws/rds/model/PromoteReadReplicaDBClusterResult.h>
 #include <aws/rds/model/PromoteReadReplicaResult.h>
 #include <aws/rds/model/PurchaseReservedDBInstancesOfferingResult.h>
@@ -198,10 +226,13 @@
 #include <aws/rds/model/ResetDBParameterGroupResult.h>
 #include <aws/rds/model/RestoreDBClusterFromS3Result.h>
 #include <aws/rds/model/RestoreDBClusterFromSnapshotResult.h>
+#include <aws/rds/model/RestoreDBClusterGroupFromSnapshotResult.h>
+#include <aws/rds/model/RestoreDBClusterGroupToPointInTimeResult.h>
 #include <aws/rds/model/RestoreDBClusterToPointInTimeResult.h>
 #include <aws/rds/model/RestoreDBInstanceFromDBSnapshotResult.h>
 #include <aws/rds/model/RestoreDBInstanceFromS3Result.h>
 #include <aws/rds/model/RestoreDBInstanceToPointInTimeResult.h>
+#include <aws/rds/model/ResyncIntegrationResult.h>
 #include <aws/rds/model/RevokeDBSecurityGroupIngressResult.h>
 #include <aws/rds/model/StartActivityStreamResult.h>
 #include <aws/rds/model/StartDBClusterResult.h>
@@ -248,6 +279,7 @@ using RDSEndpointProvider = Aws::RDS::Endpoint::RDSEndpointProvider;
 
 namespace Model {
 /* Service model forward declarations required in RDSClient header */
+class AddDBClusterToDBClusterGroupRequest;
 class AddRoleToDBClusterRequest;
 class AddRoleToDBInstanceRequest;
 class AddSourceIdentifierToSubscriptionRequest;
@@ -263,10 +295,13 @@ class CopyDBParameterGroupRequest;
 class CopyDBSnapshotRequest;
 class CopyOptionGroupRequest;
 class CreateBlueGreenDeploymentRequest;
+class CreateBranchRequest;
 class CreateCustomDBEngineVersionRequest;
 class CreateDBCapacityReservationRequest;
 class CreateDBClusterRequest;
 class CreateDBClusterEndpointRequest;
+class CreateDBClusterGroupRequest;
+class CreateDBClusterGroupSnapshotRequest;
 class CreateDBClusterParameterGroupRequest;
 class CreateDBClusterSnapshotRequest;
 class CreateDBInstanceRequest;
@@ -278,16 +313,21 @@ class CreateDBSecurityGroupRequest;
 class CreateDBShardGroupRequest;
 class CreateDBSnapshotRequest;
 class CreateDBSubnetGroupRequest;
+class CreateDataGroupRequest;
 class CreateEventSubscriptionRequest;
 class CreateGlobalClusterRequest;
 class CreateIntegrationRequest;
 class CreateOptionGroupRequest;
 class CreateTenantDatabaseRequest;
 class DeleteBlueGreenDeploymentRequest;
+class DeleteBranchRequest;
 class DeleteCustomDBEngineVersionRequest;
 class DeleteDBClusterRequest;
 class DeleteDBClusterAutomatedBackupRequest;
 class DeleteDBClusterEndpointRequest;
+class DeleteDBClusterGroupRequest;
+class DeleteDBClusterGroupAutomatedBackupRequest;
+class DeleteDBClusterGroupSnapshotRequest;
 class DeleteDBClusterParameterGroupRequest;
 class DeleteDBClusterSnapshotRequest;
 class DeleteDBInstanceRequest;
@@ -299,6 +339,7 @@ class DeleteDBSecurityGroupRequest;
 class DeleteDBShardGroupRequest;
 class DeleteDBSnapshotRequest;
 class DeleteDBSubnetGroupRequest;
+class DeleteDataGroupRequest;
 class DeleteEventSubscriptionRequest;
 class DeleteGlobalClusterRequest;
 class DeleteIntegrationRequest;
@@ -307,14 +348,20 @@ class DeleteTenantDatabaseRequest;
 class DeregisterDBProxyTargetsRequest;
 class DescribeAccountAttributesRequest;
 class DescribeBlueGreenDeploymentsRequest;
+class DescribeBranchesRequest;
 class DescribeCertificatesRequest;
 class DescribeDBCapacityReservationsRequest;
 class DescribeDBClusterAutomatedBackupsRequest;
 class DescribeDBClusterBacktracksRequest;
 class DescribeDBClusterEndpointsRequest;
+class DescribeDBClusterGroupAutomatedBackupMembersRequest;
+class DescribeDBClusterGroupAutomatedBackupsRequest;
+class DescribeDBClusterGroupSnapshotsRequest;
+class DescribeDBClusterGroupsRequest;
 class DescribeDBClusterParameterGroupsRequest;
 class DescribeDBClusterParametersRequest;
 class DescribeDBClusterSnapshotAttributesRequest;
+class DescribeDBClusterSnapshotDataGroupsRequest;
 class DescribeDBClusterSnapshotsRequest;
 class DescribeDBClustersRequest;
 class DescribeDBEngineVersionsRequest;
@@ -335,6 +382,8 @@ class DescribeDBSnapshotAttributesRequest;
 class DescribeDBSnapshotTenantDatabasesRequest;
 class DescribeDBSnapshotsRequest;
 class DescribeDBSubnetGroupsRequest;
+class DescribeDataGroupRestoreWindowsRequest;
+class DescribeDataGroupsRequest;
 class DescribeEngineDefaultClusterParametersRequest;
 class DescribeEngineDefaultParametersRequest;
 class DescribeEventCategoriesRequest;
@@ -366,6 +415,7 @@ class ModifyCustomDBEngineVersionRequest;
 class ModifyDBCapacityReservationRequest;
 class ModifyDBClusterRequest;
 class ModifyDBClusterEndpointRequest;
+class ModifyDBClusterGroupRequest;
 class ModifyDBClusterParameterGroupRequest;
 class ModifyDBClusterSnapshotAttributeRequest;
 class ModifyDBInstanceRequest;
@@ -378,11 +428,13 @@ class ModifyDBShardGroupRequest;
 class ModifyDBSnapshotRequest;
 class ModifyDBSnapshotAttributeRequest;
 class ModifyDBSubnetGroupRequest;
+class ModifyDataGroupRequest;
 class ModifyEventSubscriptionRequest;
 class ModifyGlobalClusterRequest;
 class ModifyIntegrationRequest;
 class ModifyOptionGroupRequest;
 class ModifyTenantDatabaseRequest;
+class MoveDataGroupRequest;
 class PromoteReadReplicaRequest;
 class PromoteReadReplicaDBClusterRequest;
 class PurchaseReservedDBInstancesOfferingRequest;
@@ -390,6 +442,7 @@ class RebootDBClusterRequest;
 class RebootDBInstanceRequest;
 class RebootDBShardGroupRequest;
 class RegisterDBProxyTargetsRequest;
+class RemoveDBClusterFromDBClusterGroupRequest;
 class RemoveFromGlobalClusterRequest;
 class RemoveRoleFromDBClusterRequest;
 class RemoveRoleFromDBInstanceRequest;
@@ -399,10 +452,13 @@ class ResetDBClusterParameterGroupRequest;
 class ResetDBParameterGroupRequest;
 class RestoreDBClusterFromS3Request;
 class RestoreDBClusterFromSnapshotRequest;
+class RestoreDBClusterGroupFromSnapshotRequest;
+class RestoreDBClusterGroupToPointInTimeRequest;
 class RestoreDBClusterToPointInTimeRequest;
 class RestoreDBInstanceFromDBSnapshotRequest;
 class RestoreDBInstanceFromS3Request;
 class RestoreDBInstanceToPointInTimeRequest;
+class ResyncIntegrationRequest;
 class RevokeDBSecurityGroupIngressRequest;
 class StartActivityStreamRequest;
 class StartDBClusterRequest;
@@ -419,6 +475,7 @@ class SwitchoverReadReplicaRequest;
 /* End of service model forward declarations required in RDSClient header */
 
 /* Service model Outcome class definitions */
+typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> AddDBClusterToDBClusterGroupOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> AddRoleToDBClusterOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> AddRoleToDBInstanceOutcome;
 typedef Aws::Utils::Outcome<AddSourceIdentifierToSubscriptionResult, RDSError> AddSourceIdentifierToSubscriptionOutcome;
@@ -434,10 +491,13 @@ typedef Aws::Utils::Outcome<CopyDBParameterGroupResult, RDSError> CopyDBParamete
 typedef Aws::Utils::Outcome<CopyDBSnapshotResult, RDSError> CopyDBSnapshotOutcome;
 typedef Aws::Utils::Outcome<CopyOptionGroupResult, RDSError> CopyOptionGroupOutcome;
 typedef Aws::Utils::Outcome<CreateBlueGreenDeploymentResult, RDSError> CreateBlueGreenDeploymentOutcome;
+typedef Aws::Utils::Outcome<CreateBranchResult, RDSError> CreateBranchOutcome;
 typedef Aws::Utils::Outcome<CreateCustomDBEngineVersionResult, RDSError> CreateCustomDBEngineVersionOutcome;
 typedef Aws::Utils::Outcome<CreateDBCapacityReservationResult, RDSError> CreateDBCapacityReservationOutcome;
 typedef Aws::Utils::Outcome<CreateDBClusterResult, RDSError> CreateDBClusterOutcome;
 typedef Aws::Utils::Outcome<CreateDBClusterEndpointResult, RDSError> CreateDBClusterEndpointOutcome;
+typedef Aws::Utils::Outcome<CreateDBClusterGroupResult, RDSError> CreateDBClusterGroupOutcome;
+typedef Aws::Utils::Outcome<CreateDBClusterGroupSnapshotResult, RDSError> CreateDBClusterGroupSnapshotOutcome;
 typedef Aws::Utils::Outcome<CreateDBClusterParameterGroupResult, RDSError> CreateDBClusterParameterGroupOutcome;
 typedef Aws::Utils::Outcome<CreateDBClusterSnapshotResult, RDSError> CreateDBClusterSnapshotOutcome;
 typedef Aws::Utils::Outcome<CreateDBInstanceResult, RDSError> CreateDBInstanceOutcome;
@@ -449,16 +509,21 @@ typedef Aws::Utils::Outcome<CreateDBSecurityGroupResult, RDSError> CreateDBSecur
 typedef Aws::Utils::Outcome<CreateDBShardGroupResult, RDSError> CreateDBShardGroupOutcome;
 typedef Aws::Utils::Outcome<CreateDBSnapshotResult, RDSError> CreateDBSnapshotOutcome;
 typedef Aws::Utils::Outcome<CreateDBSubnetGroupResult, RDSError> CreateDBSubnetGroupOutcome;
+typedef Aws::Utils::Outcome<CreateDataGroupResult, RDSError> CreateDataGroupOutcome;
 typedef Aws::Utils::Outcome<CreateEventSubscriptionResult, RDSError> CreateEventSubscriptionOutcome;
 typedef Aws::Utils::Outcome<CreateGlobalClusterResult, RDSError> CreateGlobalClusterOutcome;
 typedef Aws::Utils::Outcome<CreateIntegrationResult, RDSError> CreateIntegrationOutcome;
 typedef Aws::Utils::Outcome<CreateOptionGroupResult, RDSError> CreateOptionGroupOutcome;
 typedef Aws::Utils::Outcome<CreateTenantDatabaseResult, RDSError> CreateTenantDatabaseOutcome;
 typedef Aws::Utils::Outcome<DeleteBlueGreenDeploymentResult, RDSError> DeleteBlueGreenDeploymentOutcome;
+typedef Aws::Utils::Outcome<DeleteBranchResult, RDSError> DeleteBranchOutcome;
 typedef Aws::Utils::Outcome<DeleteCustomDBEngineVersionResult, RDSError> DeleteCustomDBEngineVersionOutcome;
 typedef Aws::Utils::Outcome<DeleteDBClusterResult, RDSError> DeleteDBClusterOutcome;
 typedef Aws::Utils::Outcome<DeleteDBClusterAutomatedBackupResult, RDSError> DeleteDBClusterAutomatedBackupOutcome;
 typedef Aws::Utils::Outcome<DeleteDBClusterEndpointResult, RDSError> DeleteDBClusterEndpointOutcome;
+typedef Aws::Utils::Outcome<DeleteDBClusterGroupResult, RDSError> DeleteDBClusterGroupOutcome;
+typedef Aws::Utils::Outcome<DeleteDBClusterGroupAutomatedBackupResult, RDSError> DeleteDBClusterGroupAutomatedBackupOutcome;
+typedef Aws::Utils::Outcome<DeleteDBClusterGroupSnapshotResult, RDSError> DeleteDBClusterGroupSnapshotOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> DeleteDBClusterParameterGroupOutcome;
 typedef Aws::Utils::Outcome<DeleteDBClusterSnapshotResult, RDSError> DeleteDBClusterSnapshotOutcome;
 typedef Aws::Utils::Outcome<DeleteDBInstanceResult, RDSError> DeleteDBInstanceOutcome;
@@ -470,6 +535,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> DeleteDBSecurityGroupOutcom
 typedef Aws::Utils::Outcome<DeleteDBShardGroupResult, RDSError> DeleteDBShardGroupOutcome;
 typedef Aws::Utils::Outcome<DeleteDBSnapshotResult, RDSError> DeleteDBSnapshotOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> DeleteDBSubnetGroupOutcome;
+typedef Aws::Utils::Outcome<DeleteDataGroupResult, RDSError> DeleteDataGroupOutcome;
 typedef Aws::Utils::Outcome<DeleteEventSubscriptionResult, RDSError> DeleteEventSubscriptionOutcome;
 typedef Aws::Utils::Outcome<DeleteGlobalClusterResult, RDSError> DeleteGlobalClusterOutcome;
 typedef Aws::Utils::Outcome<DeleteIntegrationResult, RDSError> DeleteIntegrationOutcome;
@@ -478,14 +544,21 @@ typedef Aws::Utils::Outcome<DeleteTenantDatabaseResult, RDSError> DeleteTenantDa
 typedef Aws::Utils::Outcome<DeregisterDBProxyTargetsResult, RDSError> DeregisterDBProxyTargetsOutcome;
 typedef Aws::Utils::Outcome<DescribeAccountAttributesResult, RDSError> DescribeAccountAttributesOutcome;
 typedef Aws::Utils::Outcome<DescribeBlueGreenDeploymentsResult, RDSError> DescribeBlueGreenDeploymentsOutcome;
+typedef Aws::Utils::Outcome<DescribeBranchesResult, RDSError> DescribeBranchesOutcome;
 typedef Aws::Utils::Outcome<DescribeCertificatesResult, RDSError> DescribeCertificatesOutcome;
 typedef Aws::Utils::Outcome<DescribeDBCapacityReservationsResult, RDSError> DescribeDBCapacityReservationsOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClusterAutomatedBackupsResult, RDSError> DescribeDBClusterAutomatedBackupsOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClusterBacktracksResult, RDSError> DescribeDBClusterBacktracksOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClusterEndpointsResult, RDSError> DescribeDBClusterEndpointsOutcome;
+typedef Aws::Utils::Outcome<DescribeDBClusterGroupAutomatedBackupMembersResult, RDSError>
+    DescribeDBClusterGroupAutomatedBackupMembersOutcome;
+typedef Aws::Utils::Outcome<DescribeDBClusterGroupAutomatedBackupsResult, RDSError> DescribeDBClusterGroupAutomatedBackupsOutcome;
+typedef Aws::Utils::Outcome<DescribeDBClusterGroupSnapshotsResult, RDSError> DescribeDBClusterGroupSnapshotsOutcome;
+typedef Aws::Utils::Outcome<DescribeDBClusterGroupsResult, RDSError> DescribeDBClusterGroupsOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClusterParameterGroupsResult, RDSError> DescribeDBClusterParameterGroupsOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClusterParametersResult, RDSError> DescribeDBClusterParametersOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClusterSnapshotAttributesResult, RDSError> DescribeDBClusterSnapshotAttributesOutcome;
+typedef Aws::Utils::Outcome<DescribeDBClusterSnapshotDataGroupsResult, RDSError> DescribeDBClusterSnapshotDataGroupsOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClusterSnapshotsResult, RDSError> DescribeDBClusterSnapshotsOutcome;
 typedef Aws::Utils::Outcome<DescribeDBClustersResult, RDSError> DescribeDBClustersOutcome;
 typedef Aws::Utils::Outcome<DescribeDBEngineVersionsResult, RDSError> DescribeDBEngineVersionsOutcome;
@@ -506,6 +579,8 @@ typedef Aws::Utils::Outcome<DescribeDBSnapshotAttributesResult, RDSError> Descri
 typedef Aws::Utils::Outcome<DescribeDBSnapshotTenantDatabasesResult, RDSError> DescribeDBSnapshotTenantDatabasesOutcome;
 typedef Aws::Utils::Outcome<DescribeDBSnapshotsResult, RDSError> DescribeDBSnapshotsOutcome;
 typedef Aws::Utils::Outcome<DescribeDBSubnetGroupsResult, RDSError> DescribeDBSubnetGroupsOutcome;
+typedef Aws::Utils::Outcome<DescribeDataGroupRestoreWindowsResult, RDSError> DescribeDataGroupRestoreWindowsOutcome;
+typedef Aws::Utils::Outcome<DescribeDataGroupsResult, RDSError> DescribeDataGroupsOutcome;
 typedef Aws::Utils::Outcome<DescribeEngineDefaultClusterParametersResult, RDSError> DescribeEngineDefaultClusterParametersOutcome;
 typedef Aws::Utils::Outcome<DescribeEngineDefaultParametersResult, RDSError> DescribeEngineDefaultParametersOutcome;
 typedef Aws::Utils::Outcome<DescribeEventCategoriesResult, RDSError> DescribeEventCategoriesOutcome;
@@ -537,6 +612,7 @@ typedef Aws::Utils::Outcome<ModifyCustomDBEngineVersionResult, RDSError> ModifyC
 typedef Aws::Utils::Outcome<ModifyDBCapacityReservationResult, RDSError> ModifyDBCapacityReservationOutcome;
 typedef Aws::Utils::Outcome<ModifyDBClusterResult, RDSError> ModifyDBClusterOutcome;
 typedef Aws::Utils::Outcome<ModifyDBClusterEndpointResult, RDSError> ModifyDBClusterEndpointOutcome;
+typedef Aws::Utils::Outcome<ModifyDBClusterGroupResult, RDSError> ModifyDBClusterGroupOutcome;
 typedef Aws::Utils::Outcome<ModifyDBClusterParameterGroupResult, RDSError> ModifyDBClusterParameterGroupOutcome;
 typedef Aws::Utils::Outcome<ModifyDBClusterSnapshotAttributeResult, RDSError> ModifyDBClusterSnapshotAttributeOutcome;
 typedef Aws::Utils::Outcome<ModifyDBInstanceResult, RDSError> ModifyDBInstanceOutcome;
@@ -549,11 +625,13 @@ typedef Aws::Utils::Outcome<ModifyDBShardGroupResult, RDSError> ModifyDBShardGro
 typedef Aws::Utils::Outcome<ModifyDBSnapshotResult, RDSError> ModifyDBSnapshotOutcome;
 typedef Aws::Utils::Outcome<ModifyDBSnapshotAttributeResult, RDSError> ModifyDBSnapshotAttributeOutcome;
 typedef Aws::Utils::Outcome<ModifyDBSubnetGroupResult, RDSError> ModifyDBSubnetGroupOutcome;
+typedef Aws::Utils::Outcome<ModifyDataGroupResult, RDSError> ModifyDataGroupOutcome;
 typedef Aws::Utils::Outcome<ModifyEventSubscriptionResult, RDSError> ModifyEventSubscriptionOutcome;
 typedef Aws::Utils::Outcome<ModifyGlobalClusterResult, RDSError> ModifyGlobalClusterOutcome;
 typedef Aws::Utils::Outcome<ModifyIntegrationResult, RDSError> ModifyIntegrationOutcome;
 typedef Aws::Utils::Outcome<ModifyOptionGroupResult, RDSError> ModifyOptionGroupOutcome;
 typedef Aws::Utils::Outcome<ModifyTenantDatabaseResult, RDSError> ModifyTenantDatabaseOutcome;
+typedef Aws::Utils::Outcome<MoveDataGroupResult, RDSError> MoveDataGroupOutcome;
 typedef Aws::Utils::Outcome<PromoteReadReplicaResult, RDSError> PromoteReadReplicaOutcome;
 typedef Aws::Utils::Outcome<PromoteReadReplicaDBClusterResult, RDSError> PromoteReadReplicaDBClusterOutcome;
 typedef Aws::Utils::Outcome<PurchaseReservedDBInstancesOfferingResult, RDSError> PurchaseReservedDBInstancesOfferingOutcome;
@@ -561,6 +639,7 @@ typedef Aws::Utils::Outcome<RebootDBClusterResult, RDSError> RebootDBClusterOutc
 typedef Aws::Utils::Outcome<RebootDBInstanceResult, RDSError> RebootDBInstanceOutcome;
 typedef Aws::Utils::Outcome<RebootDBShardGroupResult, RDSError> RebootDBShardGroupOutcome;
 typedef Aws::Utils::Outcome<RegisterDBProxyTargetsResult, RDSError> RegisterDBProxyTargetsOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> RemoveDBClusterFromDBClusterGroupOutcome;
 typedef Aws::Utils::Outcome<RemoveFromGlobalClusterResult, RDSError> RemoveFromGlobalClusterOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> RemoveRoleFromDBClusterOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, RDSError> RemoveRoleFromDBInstanceOutcome;
@@ -570,10 +649,13 @@ typedef Aws::Utils::Outcome<ResetDBClusterParameterGroupResult, RDSError> ResetD
 typedef Aws::Utils::Outcome<ResetDBParameterGroupResult, RDSError> ResetDBParameterGroupOutcome;
 typedef Aws::Utils::Outcome<RestoreDBClusterFromS3Result, RDSError> RestoreDBClusterFromS3Outcome;
 typedef Aws::Utils::Outcome<RestoreDBClusterFromSnapshotResult, RDSError> RestoreDBClusterFromSnapshotOutcome;
+typedef Aws::Utils::Outcome<RestoreDBClusterGroupFromSnapshotResult, RDSError> RestoreDBClusterGroupFromSnapshotOutcome;
+typedef Aws::Utils::Outcome<RestoreDBClusterGroupToPointInTimeResult, RDSError> RestoreDBClusterGroupToPointInTimeOutcome;
 typedef Aws::Utils::Outcome<RestoreDBClusterToPointInTimeResult, RDSError> RestoreDBClusterToPointInTimeOutcome;
 typedef Aws::Utils::Outcome<RestoreDBInstanceFromDBSnapshotResult, RDSError> RestoreDBInstanceFromDBSnapshotOutcome;
 typedef Aws::Utils::Outcome<RestoreDBInstanceFromS3Result, RDSError> RestoreDBInstanceFromS3Outcome;
 typedef Aws::Utils::Outcome<RestoreDBInstanceToPointInTimeResult, RDSError> RestoreDBInstanceToPointInTimeOutcome;
+typedef Aws::Utils::Outcome<ResyncIntegrationResult, RDSError> ResyncIntegrationOutcome;
 typedef Aws::Utils::Outcome<RevokeDBSecurityGroupIngressResult, RDSError> RevokeDBSecurityGroupIngressOutcome;
 typedef Aws::Utils::Outcome<StartActivityStreamResult, RDSError> StartActivityStreamOutcome;
 typedef Aws::Utils::Outcome<StartDBClusterResult, RDSError> StartDBClusterOutcome;
@@ -590,6 +672,7 @@ typedef Aws::Utils::Outcome<SwitchoverReadReplicaResult, RDSError> SwitchoverRea
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
+typedef std::future<AddDBClusterToDBClusterGroupOutcome> AddDBClusterToDBClusterGroupOutcomeCallable;
 typedef std::future<AddRoleToDBClusterOutcome> AddRoleToDBClusterOutcomeCallable;
 typedef std::future<AddRoleToDBInstanceOutcome> AddRoleToDBInstanceOutcomeCallable;
 typedef std::future<AddSourceIdentifierToSubscriptionOutcome> AddSourceIdentifierToSubscriptionOutcomeCallable;
@@ -605,10 +688,13 @@ typedef std::future<CopyDBParameterGroupOutcome> CopyDBParameterGroupOutcomeCall
 typedef std::future<CopyDBSnapshotOutcome> CopyDBSnapshotOutcomeCallable;
 typedef std::future<CopyOptionGroupOutcome> CopyOptionGroupOutcomeCallable;
 typedef std::future<CreateBlueGreenDeploymentOutcome> CreateBlueGreenDeploymentOutcomeCallable;
+typedef std::future<CreateBranchOutcome> CreateBranchOutcomeCallable;
 typedef std::future<CreateCustomDBEngineVersionOutcome> CreateCustomDBEngineVersionOutcomeCallable;
 typedef std::future<CreateDBCapacityReservationOutcome> CreateDBCapacityReservationOutcomeCallable;
 typedef std::future<CreateDBClusterOutcome> CreateDBClusterOutcomeCallable;
 typedef std::future<CreateDBClusterEndpointOutcome> CreateDBClusterEndpointOutcomeCallable;
+typedef std::future<CreateDBClusterGroupOutcome> CreateDBClusterGroupOutcomeCallable;
+typedef std::future<CreateDBClusterGroupSnapshotOutcome> CreateDBClusterGroupSnapshotOutcomeCallable;
 typedef std::future<CreateDBClusterParameterGroupOutcome> CreateDBClusterParameterGroupOutcomeCallable;
 typedef std::future<CreateDBClusterSnapshotOutcome> CreateDBClusterSnapshotOutcomeCallable;
 typedef std::future<CreateDBInstanceOutcome> CreateDBInstanceOutcomeCallable;
@@ -620,16 +706,21 @@ typedef std::future<CreateDBSecurityGroupOutcome> CreateDBSecurityGroupOutcomeCa
 typedef std::future<CreateDBShardGroupOutcome> CreateDBShardGroupOutcomeCallable;
 typedef std::future<CreateDBSnapshotOutcome> CreateDBSnapshotOutcomeCallable;
 typedef std::future<CreateDBSubnetGroupOutcome> CreateDBSubnetGroupOutcomeCallable;
+typedef std::future<CreateDataGroupOutcome> CreateDataGroupOutcomeCallable;
 typedef std::future<CreateEventSubscriptionOutcome> CreateEventSubscriptionOutcomeCallable;
 typedef std::future<CreateGlobalClusterOutcome> CreateGlobalClusterOutcomeCallable;
 typedef std::future<CreateIntegrationOutcome> CreateIntegrationOutcomeCallable;
 typedef std::future<CreateOptionGroupOutcome> CreateOptionGroupOutcomeCallable;
 typedef std::future<CreateTenantDatabaseOutcome> CreateTenantDatabaseOutcomeCallable;
 typedef std::future<DeleteBlueGreenDeploymentOutcome> DeleteBlueGreenDeploymentOutcomeCallable;
+typedef std::future<DeleteBranchOutcome> DeleteBranchOutcomeCallable;
 typedef std::future<DeleteCustomDBEngineVersionOutcome> DeleteCustomDBEngineVersionOutcomeCallable;
 typedef std::future<DeleteDBClusterOutcome> DeleteDBClusterOutcomeCallable;
 typedef std::future<DeleteDBClusterAutomatedBackupOutcome> DeleteDBClusterAutomatedBackupOutcomeCallable;
 typedef std::future<DeleteDBClusterEndpointOutcome> DeleteDBClusterEndpointOutcomeCallable;
+typedef std::future<DeleteDBClusterGroupOutcome> DeleteDBClusterGroupOutcomeCallable;
+typedef std::future<DeleteDBClusterGroupAutomatedBackupOutcome> DeleteDBClusterGroupAutomatedBackupOutcomeCallable;
+typedef std::future<DeleteDBClusterGroupSnapshotOutcome> DeleteDBClusterGroupSnapshotOutcomeCallable;
 typedef std::future<DeleteDBClusterParameterGroupOutcome> DeleteDBClusterParameterGroupOutcomeCallable;
 typedef std::future<DeleteDBClusterSnapshotOutcome> DeleteDBClusterSnapshotOutcomeCallable;
 typedef std::future<DeleteDBInstanceOutcome> DeleteDBInstanceOutcomeCallable;
@@ -641,6 +732,7 @@ typedef std::future<DeleteDBSecurityGroupOutcome> DeleteDBSecurityGroupOutcomeCa
 typedef std::future<DeleteDBShardGroupOutcome> DeleteDBShardGroupOutcomeCallable;
 typedef std::future<DeleteDBSnapshotOutcome> DeleteDBSnapshotOutcomeCallable;
 typedef std::future<DeleteDBSubnetGroupOutcome> DeleteDBSubnetGroupOutcomeCallable;
+typedef std::future<DeleteDataGroupOutcome> DeleteDataGroupOutcomeCallable;
 typedef std::future<DeleteEventSubscriptionOutcome> DeleteEventSubscriptionOutcomeCallable;
 typedef std::future<DeleteGlobalClusterOutcome> DeleteGlobalClusterOutcomeCallable;
 typedef std::future<DeleteIntegrationOutcome> DeleteIntegrationOutcomeCallable;
@@ -649,14 +741,20 @@ typedef std::future<DeleteTenantDatabaseOutcome> DeleteTenantDatabaseOutcomeCall
 typedef std::future<DeregisterDBProxyTargetsOutcome> DeregisterDBProxyTargetsOutcomeCallable;
 typedef std::future<DescribeAccountAttributesOutcome> DescribeAccountAttributesOutcomeCallable;
 typedef std::future<DescribeBlueGreenDeploymentsOutcome> DescribeBlueGreenDeploymentsOutcomeCallable;
+typedef std::future<DescribeBranchesOutcome> DescribeBranchesOutcomeCallable;
 typedef std::future<DescribeCertificatesOutcome> DescribeCertificatesOutcomeCallable;
 typedef std::future<DescribeDBCapacityReservationsOutcome> DescribeDBCapacityReservationsOutcomeCallable;
 typedef std::future<DescribeDBClusterAutomatedBackupsOutcome> DescribeDBClusterAutomatedBackupsOutcomeCallable;
 typedef std::future<DescribeDBClusterBacktracksOutcome> DescribeDBClusterBacktracksOutcomeCallable;
 typedef std::future<DescribeDBClusterEndpointsOutcome> DescribeDBClusterEndpointsOutcomeCallable;
+typedef std::future<DescribeDBClusterGroupAutomatedBackupMembersOutcome> DescribeDBClusterGroupAutomatedBackupMembersOutcomeCallable;
+typedef std::future<DescribeDBClusterGroupAutomatedBackupsOutcome> DescribeDBClusterGroupAutomatedBackupsOutcomeCallable;
+typedef std::future<DescribeDBClusterGroupSnapshotsOutcome> DescribeDBClusterGroupSnapshotsOutcomeCallable;
+typedef std::future<DescribeDBClusterGroupsOutcome> DescribeDBClusterGroupsOutcomeCallable;
 typedef std::future<DescribeDBClusterParameterGroupsOutcome> DescribeDBClusterParameterGroupsOutcomeCallable;
 typedef std::future<DescribeDBClusterParametersOutcome> DescribeDBClusterParametersOutcomeCallable;
 typedef std::future<DescribeDBClusterSnapshotAttributesOutcome> DescribeDBClusterSnapshotAttributesOutcomeCallable;
+typedef std::future<DescribeDBClusterSnapshotDataGroupsOutcome> DescribeDBClusterSnapshotDataGroupsOutcomeCallable;
 typedef std::future<DescribeDBClusterSnapshotsOutcome> DescribeDBClusterSnapshotsOutcomeCallable;
 typedef std::future<DescribeDBClustersOutcome> DescribeDBClustersOutcomeCallable;
 typedef std::future<DescribeDBEngineVersionsOutcome> DescribeDBEngineVersionsOutcomeCallable;
@@ -677,6 +775,8 @@ typedef std::future<DescribeDBSnapshotAttributesOutcome> DescribeDBSnapshotAttri
 typedef std::future<DescribeDBSnapshotTenantDatabasesOutcome> DescribeDBSnapshotTenantDatabasesOutcomeCallable;
 typedef std::future<DescribeDBSnapshotsOutcome> DescribeDBSnapshotsOutcomeCallable;
 typedef std::future<DescribeDBSubnetGroupsOutcome> DescribeDBSubnetGroupsOutcomeCallable;
+typedef std::future<DescribeDataGroupRestoreWindowsOutcome> DescribeDataGroupRestoreWindowsOutcomeCallable;
+typedef std::future<DescribeDataGroupsOutcome> DescribeDataGroupsOutcomeCallable;
 typedef std::future<DescribeEngineDefaultClusterParametersOutcome> DescribeEngineDefaultClusterParametersOutcomeCallable;
 typedef std::future<DescribeEngineDefaultParametersOutcome> DescribeEngineDefaultParametersOutcomeCallable;
 typedef std::future<DescribeEventCategoriesOutcome> DescribeEventCategoriesOutcomeCallable;
@@ -708,6 +808,7 @@ typedef std::future<ModifyCustomDBEngineVersionOutcome> ModifyCustomDBEngineVers
 typedef std::future<ModifyDBCapacityReservationOutcome> ModifyDBCapacityReservationOutcomeCallable;
 typedef std::future<ModifyDBClusterOutcome> ModifyDBClusterOutcomeCallable;
 typedef std::future<ModifyDBClusterEndpointOutcome> ModifyDBClusterEndpointOutcomeCallable;
+typedef std::future<ModifyDBClusterGroupOutcome> ModifyDBClusterGroupOutcomeCallable;
 typedef std::future<ModifyDBClusterParameterGroupOutcome> ModifyDBClusterParameterGroupOutcomeCallable;
 typedef std::future<ModifyDBClusterSnapshotAttributeOutcome> ModifyDBClusterSnapshotAttributeOutcomeCallable;
 typedef std::future<ModifyDBInstanceOutcome> ModifyDBInstanceOutcomeCallable;
@@ -720,11 +821,13 @@ typedef std::future<ModifyDBShardGroupOutcome> ModifyDBShardGroupOutcomeCallable
 typedef std::future<ModifyDBSnapshotOutcome> ModifyDBSnapshotOutcomeCallable;
 typedef std::future<ModifyDBSnapshotAttributeOutcome> ModifyDBSnapshotAttributeOutcomeCallable;
 typedef std::future<ModifyDBSubnetGroupOutcome> ModifyDBSubnetGroupOutcomeCallable;
+typedef std::future<ModifyDataGroupOutcome> ModifyDataGroupOutcomeCallable;
 typedef std::future<ModifyEventSubscriptionOutcome> ModifyEventSubscriptionOutcomeCallable;
 typedef std::future<ModifyGlobalClusterOutcome> ModifyGlobalClusterOutcomeCallable;
 typedef std::future<ModifyIntegrationOutcome> ModifyIntegrationOutcomeCallable;
 typedef std::future<ModifyOptionGroupOutcome> ModifyOptionGroupOutcomeCallable;
 typedef std::future<ModifyTenantDatabaseOutcome> ModifyTenantDatabaseOutcomeCallable;
+typedef std::future<MoveDataGroupOutcome> MoveDataGroupOutcomeCallable;
 typedef std::future<PromoteReadReplicaOutcome> PromoteReadReplicaOutcomeCallable;
 typedef std::future<PromoteReadReplicaDBClusterOutcome> PromoteReadReplicaDBClusterOutcomeCallable;
 typedef std::future<PurchaseReservedDBInstancesOfferingOutcome> PurchaseReservedDBInstancesOfferingOutcomeCallable;
@@ -732,6 +835,7 @@ typedef std::future<RebootDBClusterOutcome> RebootDBClusterOutcomeCallable;
 typedef std::future<RebootDBInstanceOutcome> RebootDBInstanceOutcomeCallable;
 typedef std::future<RebootDBShardGroupOutcome> RebootDBShardGroupOutcomeCallable;
 typedef std::future<RegisterDBProxyTargetsOutcome> RegisterDBProxyTargetsOutcomeCallable;
+typedef std::future<RemoveDBClusterFromDBClusterGroupOutcome> RemoveDBClusterFromDBClusterGroupOutcomeCallable;
 typedef std::future<RemoveFromGlobalClusterOutcome> RemoveFromGlobalClusterOutcomeCallable;
 typedef std::future<RemoveRoleFromDBClusterOutcome> RemoveRoleFromDBClusterOutcomeCallable;
 typedef std::future<RemoveRoleFromDBInstanceOutcome> RemoveRoleFromDBInstanceOutcomeCallable;
@@ -741,10 +845,13 @@ typedef std::future<ResetDBClusterParameterGroupOutcome> ResetDBClusterParameter
 typedef std::future<ResetDBParameterGroupOutcome> ResetDBParameterGroupOutcomeCallable;
 typedef std::future<RestoreDBClusterFromS3Outcome> RestoreDBClusterFromS3OutcomeCallable;
 typedef std::future<RestoreDBClusterFromSnapshotOutcome> RestoreDBClusterFromSnapshotOutcomeCallable;
+typedef std::future<RestoreDBClusterGroupFromSnapshotOutcome> RestoreDBClusterGroupFromSnapshotOutcomeCallable;
+typedef std::future<RestoreDBClusterGroupToPointInTimeOutcome> RestoreDBClusterGroupToPointInTimeOutcomeCallable;
 typedef std::future<RestoreDBClusterToPointInTimeOutcome> RestoreDBClusterToPointInTimeOutcomeCallable;
 typedef std::future<RestoreDBInstanceFromDBSnapshotOutcome> RestoreDBInstanceFromDBSnapshotOutcomeCallable;
 typedef std::future<RestoreDBInstanceFromS3Outcome> RestoreDBInstanceFromS3OutcomeCallable;
 typedef std::future<RestoreDBInstanceToPointInTimeOutcome> RestoreDBInstanceToPointInTimeOutcomeCallable;
+typedef std::future<ResyncIntegrationOutcome> ResyncIntegrationOutcomeCallable;
 typedef std::future<RevokeDBSecurityGroupIngressOutcome> RevokeDBSecurityGroupIngressOutcomeCallable;
 typedef std::future<StartActivityStreamOutcome> StartActivityStreamOutcomeCallable;
 typedef std::future<StartDBClusterOutcome> StartDBClusterOutcomeCallable;
@@ -764,6 +871,10 @@ typedef std::future<SwitchoverReadReplicaOutcome> SwitchoverReadReplicaOutcomeCa
 class RDSClient;
 
 /* Service model async handlers definitions */
+typedef std::function<void(const RDSClient*, const Model::AddDBClusterToDBClusterGroupRequest&,
+                           const Model::AddDBClusterToDBClusterGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AddDBClusterToDBClusterGroupResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::AddRoleToDBClusterRequest&, const Model::AddRoleToDBClusterOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AddRoleToDBClusterResponseReceivedHandler;
@@ -812,6 +923,9 @@ typedef std::function<void(const RDSClient*, const Model::CopyOptionGroupRequest
 typedef std::function<void(const RDSClient*, const Model::CreateBlueGreenDeploymentRequest&, const Model::CreateBlueGreenDeploymentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateBlueGreenDeploymentResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::CreateBranchRequest&, const Model::CreateBranchOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateBranchResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::CreateCustomDBEngineVersionRequest&,
                            const Model::CreateCustomDBEngineVersionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateCustomDBEngineVersionResponseReceivedHandler;
@@ -824,6 +938,13 @@ typedef std::function<void(const RDSClient*, const Model::CreateDBClusterRequest
 typedef std::function<void(const RDSClient*, const Model::CreateDBClusterEndpointRequest&, const Model::CreateDBClusterEndpointOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateDBClusterEndpointResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::CreateDBClusterGroupRequest&, const Model::CreateDBClusterGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateDBClusterGroupResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::CreateDBClusterGroupSnapshotRequest&,
+                           const Model::CreateDBClusterGroupSnapshotOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateDBClusterGroupSnapshotResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::CreateDBClusterParameterGroupRequest&,
                            const Model::CreateDBClusterParameterGroupOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -858,6 +979,9 @@ typedef std::function<void(const RDSClient*, const Model::CreateDBSnapshotReques
 typedef std::function<void(const RDSClient*, const Model::CreateDBSubnetGroupRequest&, const Model::CreateDBSubnetGroupOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateDBSubnetGroupResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::CreateDataGroupRequest&, const Model::CreateDataGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateDataGroupResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::CreateEventSubscriptionRequest&, const Model::CreateEventSubscriptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateEventSubscriptionResponseReceivedHandler;
@@ -876,6 +1000,9 @@ typedef std::function<void(const RDSClient*, const Model::CreateTenantDatabaseRe
 typedef std::function<void(const RDSClient*, const Model::DeleteBlueGreenDeploymentRequest&, const Model::DeleteBlueGreenDeploymentOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteBlueGreenDeploymentResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DeleteBranchRequest&, const Model::DeleteBranchOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteBranchResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::DeleteCustomDBEngineVersionRequest&,
                            const Model::DeleteCustomDBEngineVersionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteCustomDBEngineVersionResponseReceivedHandler;
@@ -889,6 +1016,17 @@ typedef std::function<void(const RDSClient*, const Model::DeleteDBClusterAutomat
 typedef std::function<void(const RDSClient*, const Model::DeleteDBClusterEndpointRequest&, const Model::DeleteDBClusterEndpointOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteDBClusterEndpointResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DeleteDBClusterGroupRequest&, const Model::DeleteDBClusterGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteDBClusterGroupResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DeleteDBClusterGroupAutomatedBackupRequest&,
+                           const Model::DeleteDBClusterGroupAutomatedBackupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteDBClusterGroupAutomatedBackupResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DeleteDBClusterGroupSnapshotRequest&,
+                           const Model::DeleteDBClusterGroupSnapshotOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteDBClusterGroupSnapshotResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::DeleteDBClusterParameterGroupRequest&,
                            const Model::DeleteDBClusterParameterGroupOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -924,6 +1062,9 @@ typedef std::function<void(const RDSClient*, const Model::DeleteDBSnapshotReques
 typedef std::function<void(const RDSClient*, const Model::DeleteDBSubnetGroupRequest&, const Model::DeleteDBSubnetGroupOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteDBSubnetGroupResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DeleteDataGroupRequest&, const Model::DeleteDataGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteDataGroupResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::DeleteEventSubscriptionRequest&, const Model::DeleteEventSubscriptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteEventSubscriptionResponseReceivedHandler;
@@ -949,6 +1090,9 @@ typedef std::function<void(const RDSClient*, const Model::DescribeBlueGreenDeplo
                            const Model::DescribeBlueGreenDeploymentsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeBlueGreenDeploymentsResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeBranchesRequest&, const Model::DescribeBranchesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeBranchesResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::DescribeCertificatesRequest&, const Model::DescribeCertificatesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeCertificatesResponseReceivedHandler;
@@ -966,6 +1110,21 @@ typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterBackt
 typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterEndpointsRequest&,
                            const Model::DescribeDBClusterEndpointsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeDBClusterEndpointsResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterGroupAutomatedBackupMembersRequest&,
+                           const Model::DescribeDBClusterGroupAutomatedBackupMembersOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeDBClusterGroupAutomatedBackupMembersResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterGroupAutomatedBackupsRequest&,
+                           const Model::DescribeDBClusterGroupAutomatedBackupsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeDBClusterGroupAutomatedBackupsResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterGroupSnapshotsRequest&,
+                           const Model::DescribeDBClusterGroupSnapshotsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeDBClusterGroupSnapshotsResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterGroupsRequest&, const Model::DescribeDBClusterGroupsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeDBClusterGroupsResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterParameterGroupsRequest&,
                            const Model::DescribeDBClusterParameterGroupsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -977,6 +1136,10 @@ typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterSnaps
                            const Model::DescribeDBClusterSnapshotAttributesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeDBClusterSnapshotAttributesResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterSnapshotDataGroupsRequest&,
+                           const Model::DescribeDBClusterSnapshotDataGroupsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeDBClusterSnapshotDataGroupsResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::DescribeDBClusterSnapshotsRequest&,
                            const Model::DescribeDBClusterSnapshotsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeDBClusterSnapshotsResponseReceivedHandler;
@@ -1041,6 +1204,13 @@ typedef std::function<void(const RDSClient*, const Model::DescribeDBSnapshotsReq
 typedef std::function<void(const RDSClient*, const Model::DescribeDBSubnetGroupsRequest&, const Model::DescribeDBSubnetGroupsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeDBSubnetGroupsResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeDataGroupRestoreWindowsRequest&,
+                           const Model::DescribeDataGroupRestoreWindowsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeDataGroupRestoreWindowsResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::DescribeDataGroupsRequest&, const Model::DescribeDataGroupsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeDataGroupsResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::DescribeEngineDefaultClusterParametersRequest&,
                            const Model::DescribeEngineDefaultClusterParametersOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -1142,6 +1312,9 @@ typedef std::function<void(const RDSClient*, const Model::ModifyDBClusterRequest
 typedef std::function<void(const RDSClient*, const Model::ModifyDBClusterEndpointRequest&, const Model::ModifyDBClusterEndpointOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyDBClusterEndpointResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::ModifyDBClusterGroupRequest&, const Model::ModifyDBClusterGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ModifyDBClusterGroupResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::ModifyDBClusterParameterGroupRequest&,
                            const Model::ModifyDBClusterParameterGroupOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -1180,6 +1353,9 @@ typedef std::function<void(const RDSClient*, const Model::ModifyDBSnapshotAttrib
 typedef std::function<void(const RDSClient*, const Model::ModifyDBSubnetGroupRequest&, const Model::ModifyDBSubnetGroupOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyDBSubnetGroupResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::ModifyDataGroupRequest&, const Model::ModifyDataGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ModifyDataGroupResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::ModifyEventSubscriptionRequest&, const Model::ModifyEventSubscriptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyEventSubscriptionResponseReceivedHandler;
@@ -1195,6 +1371,9 @@ typedef std::function<void(const RDSClient*, const Model::ModifyOptionGroupReque
 typedef std::function<void(const RDSClient*, const Model::ModifyTenantDatabaseRequest&, const Model::ModifyTenantDatabaseOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyTenantDatabaseResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::MoveDataGroupRequest&, const Model::MoveDataGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    MoveDataGroupResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::PromoteReadReplicaRequest&, const Model::PromoteReadReplicaOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PromoteReadReplicaResponseReceivedHandler;
@@ -1217,6 +1396,10 @@ typedef std::function<void(const RDSClient*, const Model::RebootDBShardGroupRequ
 typedef std::function<void(const RDSClient*, const Model::RegisterDBProxyTargetsRequest&, const Model::RegisterDBProxyTargetsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RegisterDBProxyTargetsResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::RemoveDBClusterFromDBClusterGroupRequest&,
+                           const Model::RemoveDBClusterFromDBClusterGroupOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    RemoveDBClusterFromDBClusterGroupResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::RemoveFromGlobalClusterRequest&, const Model::RemoveFromGlobalClusterOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RemoveFromGlobalClusterResponseReceivedHandler;
@@ -1247,6 +1430,14 @@ typedef std::function<void(const RDSClient*, const Model::RestoreDBClusterFromSn
                            const Model::RestoreDBClusterFromSnapshotOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RestoreDBClusterFromSnapshotResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::RestoreDBClusterGroupFromSnapshotRequest&,
+                           const Model::RestoreDBClusterGroupFromSnapshotOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    RestoreDBClusterGroupFromSnapshotResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::RestoreDBClusterGroupToPointInTimeRequest&,
+                           const Model::RestoreDBClusterGroupToPointInTimeOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    RestoreDBClusterGroupToPointInTimeResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::RestoreDBClusterToPointInTimeRequest&,
                            const Model::RestoreDBClusterToPointInTimeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -1262,6 +1453,9 @@ typedef std::function<void(const RDSClient*, const Model::RestoreDBInstanceToPoi
                            const Model::RestoreDBInstanceToPointInTimeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RestoreDBInstanceToPointInTimeResponseReceivedHandler;
+typedef std::function<void(const RDSClient*, const Model::ResyncIntegrationRequest&, const Model::ResyncIntegrationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ResyncIntegrationResponseReceivedHandler;
 typedef std::function<void(const RDSClient*, const Model::RevokeDBSecurityGroupIngressRequest&,
                            const Model::RevokeDBSecurityGroupIngressOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

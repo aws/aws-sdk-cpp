@@ -33,6 +33,10 @@ ValidationException& ValidationException::operator=(JsonView jsonValue) {
     }
     m_fieldsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ReasonCode")) {
+    m_reasonCode = ErrorReasonCodeMapper::GetErrorReasonCodeForName(jsonValue.GetString("ReasonCode"));
+    m_reasonCodeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -53,6 +57,10 @@ JsonValue ValidationException::Jsonize() const {
       fieldsJsonList[fieldsIndex].AsObject(m_fields[fieldsIndex].Jsonize());
     }
     payload.WithArray("Fields", std::move(fieldsJsonList));
+  }
+
+  if (m_reasonCodeHasBeenSet) {
+    payload.WithString("ReasonCode", ErrorReasonCodeMapper::GetNameForErrorReasonCode(m_reasonCode));
   }
 
   return payload;

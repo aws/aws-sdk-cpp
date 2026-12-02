@@ -85,6 +85,18 @@ CreateIntegrationResult& CreateIntegrationResult::operator=(const Aws::AmazonWeb
 
       m_tagsHasBeenSet = true;
     }
+    XmlNode errorMessageNode = resultNode.FirstChild("ErrorMessage");
+    if (!errorMessageNode.IsNull()) {
+      m_errorMessage = Aws::Utils::Xml::DecodeEscapedXmlText(errorMessageNode.GetText());
+      m_errorMessageHasBeenSet = true;
+    }
+    XmlNode integrationCreateTimeNode = resultNode.FirstChild("IntegrationCreateTime");
+    if (!integrationCreateTimeNode.IsNull()) {
+      m_integrationCreateTime =
+          DateTime(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(integrationCreateTimeNode.GetText()).c_str()).c_str(),
+                   Aws::Utils::DateFormat::ISO_8601);
+      m_integrationCreateTimeHasBeenSet = true;
+    }
     XmlNode dataFilterNode = resultNode.FirstChild("DataFilter");
     if (!dataFilterNode.IsNull()) {
       m_dataFilter = Aws::Utils::Xml::DecodeEscapedXmlText(dataFilterNode.GetText());
@@ -94,6 +106,11 @@ CreateIntegrationResult& CreateIntegrationResult::operator=(const Aws::AmazonWeb
     if (!descriptionNode.IsNull()) {
       m_description = Aws::Utils::Xml::DecodeEscapedXmlText(descriptionNode.GetText());
       m_descriptionHasBeenSet = true;
+    }
+    XmlNode dataRulesNode = resultNode.FirstChild("DataRules");
+    if (!dataRulesNode.IsNull()) {
+      m_dataRules = Aws::Utils::Xml::DecodeEscapedXmlText(dataRulesNode.GetText());
+      m_dataRulesHasBeenSet = true;
     }
     XmlNode createTimeNode = resultNode.FirstChild("CreateTime");
     if (!createTimeNode.IsNull()) {
@@ -111,6 +128,11 @@ CreateIntegrationResult& CreateIntegrationResult::operator=(const Aws::AmazonWeb
       }
 
       m_errorsHasBeenSet = true;
+    }
+    XmlNode statisticsNode = resultNode.FirstChild("Statistics");
+    if (!statisticsNode.IsNull()) {
+      m_statistics = statisticsNode;
+      m_statisticsHasBeenSet = true;
     }
   }
 

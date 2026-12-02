@@ -11,6 +11,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/rds/RDS_EXPORTS.h>
 #include <aws/rds/model/IntegrationError.h>
+#include <aws/rds/model/IntegrationStatistics.h>
 #include <aws/rds/model/IntegrationStatus.h>
 #include <aws/rds/model/ResponseMetadata.h>
 #include <aws/rds/model/Tag.h>
@@ -201,6 +202,43 @@ class Integration {
 
   ///@{
   /**
+   * <p>A message describing any error that occurred for the integration.</p>
+   */
+  inline const Aws::String& GetErrorMessage() const { return m_errorMessage; }
+  inline bool ErrorMessageHasBeenSet() const { return m_errorMessageHasBeenSet; }
+  template <typename ErrorMessageT = Aws::String>
+  void SetErrorMessage(ErrorMessageT&& value) {
+    m_errorMessageHasBeenSet = true;
+    m_errorMessage = std::forward<ErrorMessageT>(value);
+  }
+  template <typename ErrorMessageT = Aws::String>
+  Integration& WithErrorMessage(ErrorMessageT&& value) {
+    SetErrorMessage(std::forward<ErrorMessageT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The time when the integration was created, in Universal Coordinated Time
+   * (UTC).</p>
+   */
+  inline const Aws::Utils::DateTime& GetIntegrationCreateTime() const { return m_integrationCreateTime; }
+  inline bool IntegrationCreateTimeHasBeenSet() const { return m_integrationCreateTimeHasBeenSet; }
+  template <typename IntegrationCreateTimeT = Aws::Utils::DateTime>
+  void SetIntegrationCreateTime(IntegrationCreateTimeT&& value) {
+    m_integrationCreateTimeHasBeenSet = true;
+    m_integrationCreateTime = std::forward<IntegrationCreateTimeT>(value);
+  }
+  template <typename IntegrationCreateTimeT = Aws::Utils::DateTime>
+  Integration& WithIntegrationCreateTime(IntegrationCreateTimeT&& value) {
+    SetIntegrationCreateTime(std::forward<IntegrationCreateTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Data filters for the integration. These filters determine which tables from
    * the source database are sent to the target Amazon Redshift data warehouse. </p>
    */
@@ -232,6 +270,24 @@ class Integration {
   template <typename DescriptionT = Aws::String>
   Integration& WithDescription(DescriptionT&& value) {
     SetDescription(std::forward<DescriptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Data rules for the integration, provided as a JSON string.</p>
+   */
+  inline const Aws::String& GetDataRules() const { return m_dataRules; }
+  inline bool DataRulesHasBeenSet() const { return m_dataRulesHasBeenSet; }
+  template <typename DataRulesT = Aws::String>
+  void SetDataRules(DataRulesT&& value) {
+    m_dataRulesHasBeenSet = true;
+    m_dataRules = std::forward<DataRulesT>(value);
+  }
+  template <typename DataRulesT = Aws::String>
+  Integration& WithDataRules(DataRulesT&& value) {
+    SetDataRules(std::forward<DataRulesT>(value));
     return *this;
   }
   ///@}
@@ -280,6 +336,26 @@ class Integration {
   ///@}
 
   ///@{
+  /**
+   * <p>Replication statistics for the integration. The service returns this field
+   * only for integrations with an Amazon S3 Tables target, and only when you
+   * describe a single integration.</p>
+   */
+  inline const IntegrationStatistics& GetStatistics() const { return m_statistics; }
+  inline bool StatisticsHasBeenSet() const { return m_statisticsHasBeenSet; }
+  template <typename StatisticsT = IntegrationStatistics>
+  void SetStatistics(StatisticsT&& value) {
+    m_statisticsHasBeenSet = true;
+    m_statistics = std::forward<StatisticsT>(value);
+  }
+  template <typename StatisticsT = IntegrationStatistics>
+  Integration& WithStatistics(StatisticsT&& value) {
+    SetStatistics(std::forward<StatisticsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const ResponseMetadata& GetResponseMetadata() const { return m_responseMetadata; }
   template <typename ResponseMetadataT = ResponseMetadata>
@@ -310,13 +386,21 @@ class Integration {
 
   Aws::Vector<Tag> m_tags;
 
+  Aws::String m_errorMessage;
+
+  Aws::Utils::DateTime m_integrationCreateTime{};
+
   Aws::String m_dataFilter;
 
   Aws::String m_description;
 
+  Aws::String m_dataRules;
+
   Aws::Utils::DateTime m_createTime{};
 
   Aws::Vector<IntegrationError> m_errors;
+
+  IntegrationStatistics m_statistics;
 
   ResponseMetadata m_responseMetadata;
   bool m_sourceArnHasBeenSet = false;
@@ -327,10 +411,14 @@ class Integration {
   bool m_additionalEncryptionContextHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_errorMessageHasBeenSet = false;
+  bool m_integrationCreateTimeHasBeenSet = false;
   bool m_dataFilterHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_dataRulesHasBeenSet = false;
   bool m_createTimeHasBeenSet = false;
   bool m_errorsHasBeenSet = false;
+  bool m_statisticsHasBeenSet = false;
   bool m_responseMetadataHasBeenSet = true;
 };
 

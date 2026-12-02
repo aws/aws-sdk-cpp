@@ -29,6 +29,7 @@ static const int azureidentity_HASH = HashingUtils::HashString("azureidentity");
 static const int mcpserversigv4_HASH = HashingUtils::HashString("mcpserversigv4");
 static const int remoteagent_HASH = HashingUtils::HashString("remoteagent");
 static const int remoteagentsigv4_HASH = HashingUtils::HashString("remoteagentsigv4");
+static const int agentspace_HASH = HashingUtils::HashString("agentspace");
 
 PostRegisterServiceSupportedService GetPostRegisterServiceSupportedServiceForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -60,6 +61,8 @@ PostRegisterServiceSupportedService GetPostRegisterServiceSupportedServiceForNam
     return PostRegisterServiceSupportedService::remoteagent;
   } else if (hashCode == remoteagentsigv4_HASH) {
     return PostRegisterServiceSupportedService::remoteagentsigv4;
+  } else if (hashCode == agentspace_HASH) {
+    return PostRegisterServiceSupportedService::agentspace;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -102,6 +105,8 @@ Aws::String GetNameForPostRegisterServiceSupportedService(PostRegisterServiceSup
       return "remoteagent";
     case PostRegisterServiceSupportedService::remoteagentsigv4:
       return "remoteagentsigv4";
+    case PostRegisterServiceSupportedService::agentspace:
+      return "agentspace";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {
