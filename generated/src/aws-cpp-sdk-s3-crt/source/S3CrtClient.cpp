@@ -229,6 +229,12 @@ S3CrtClient& S3CrtClient::operator=(S3CrtClient&& rhs) noexcept {
 
 S3CrtClient::S3CrtClient(const S3Crt::ClientConfiguration& clientConfiguration,
                          Aws::Client::AWSAuthV4Signer::PayloadSigningPolicy signPayloads, bool useVirtualAddressing,
+                         Aws::S3Crt::US_EAST_1_REGIONAL_ENDPOINT_OPTION USEast1RegionalEndPointOption)
+    : S3CrtClient(clientConfiguration, signPayloads, useVirtualAddressing, USEast1RegionalEndPointOption,
+                  Aws::Auth::DefaultAWSCredentialsProviderChain(clientConfiguration.ResolveCredentialProviderConfig())) {}
+
+S3CrtClient::S3CrtClient(const S3Crt::ClientConfiguration& clientConfiguration,
+                         Aws::Client::AWSAuthV4Signer::PayloadSigningPolicy signPayloads, bool useVirtualAddressing,
                          Aws::S3Crt::US_EAST_1_REGIONAL_ENDPOINT_OPTION USEast1RegionalEndPointOption,
                          const Aws::Auth::DefaultAWSCredentialsProviderChain& credentialsProvider)
     : BASECLASS(clientConfiguration,
