@@ -436,7 +436,6 @@ TEST_F(DynamoDBUnitTest, ShouldUseStandardEndpointIfAccountIdMissingFromCredenti
   configFile << "aws_secret_access_key = of-fallen" << std::endl;
   configFile << "aws_session_token = angels" << std::endl;
   configFile.close();
-  // ProfileCredentialsProvider also reads the config file; point it at a missing file so the host's config can't interfere.
   const Aws::String missingConfigFile = configFile.GetFileName() + "_no_config";
   Environment::EnvironmentRAII envVars{{{CREDS_FILE_ENV_VAR, configFile.GetFileName().c_str()},
                                         {CONFIGURATION_FILE_ENV_VAR, missingConfigFile.c_str()}}};
@@ -480,7 +479,6 @@ TEST_F(DynamoDBUnitTest, ShouldUseAccountIDEndpointFromCredentialsFile)
   configFile << "aws_session_token = angels" << std::endl;
   configFile << "aws_account_id = spike-spiegel" << std::endl;;
   configFile.close();
-  // ProfileCredentialsProvider also reads the config file; point it at a missing file so the host's config can't interfere.
   const Aws::String missingConfigFile = configFile.GetFileName() + "_no_config";
   Environment::EnvironmentRAII envVars{{{CREDS_FILE_ENV_VAR, configFile.GetFileName().c_str()},
                                         {CONFIGURATION_FILE_ENV_VAR, missingConfigFile.c_str()}}};
@@ -563,7 +561,6 @@ TEST_F(DynamoDBUnitTest, ShouldUseAccountIDEndpointFromCredentialProcess)
   configFile << "[default]" << std::endl;
   configFile << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell("{\"Version\": 1, \"AccessKeyId\": \"honky\", \"SecretAccessKey\": \"tonk\", \"SecretAccessKey\": \"woman\", \"AccountId\": \"faye\"}") << std::endl;
   configFile.close();
-  // ProfileCredentialsProvider also reads the credentials file, so point it at an empty one to keep a local [default] from taking over.
   Utils::TempFile credsFile(std::ios_base::out | std::ios_base::trunc);
   ASSERT_TRUE(credsFile.good());
   credsFile.close();

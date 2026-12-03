@@ -116,8 +116,6 @@ std::string LiveClientTest::TimeStamp;
 std::string LiveClientTest::BucketName;
 std::shared_ptr<S3Client> LiveClientTest::StandardClient(nullptr);
 
-// The V1 and V2 clients are gone, but objects they wrote are still in S3. This writes the same
-// format through the base client so the tests can check that V3 still reads them.
 class LegacyEncryptionClient : public S3EncryptionClientBase
 {
 public:

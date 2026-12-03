@@ -22,18 +22,17 @@ class AWS_CORE_API ProfileCredentialsProvider : public AWSCredentialsProvider {
   /**
    * Initializes with the profile from AWS_PROFILE, then "default". AWS_DEFAULT_PROFILE is not read.
    */
-  ProfileCredentialsProvider(long refreshRateMs = REFRESH_THRESHOLD);
+  ProfileCredentialsProvider();
 
   /**
-   * Initializes with a profile override.
+   * Initializes with a profile override. A null profile behaves like the default constructor.
    */
-  ProfileCredentialsProvider(const char* profile, long refreshRateMs = REFRESH_THRESHOLD);
+  ProfileCredentialsProvider(const char* profile);
 
   /**
    * Initializes from a CredentialProviderConfiguration so settings such as allowSystemProxy can flow through.
    */
-  ProfileCredentialsProvider(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& config,
-                             long refreshRateMs = REFRESH_THRESHOLD);
+  ProfileCredentialsProvider(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& config);
 
   /**
    * Retrieves the credentials if found, otherwise returns empty credential set.

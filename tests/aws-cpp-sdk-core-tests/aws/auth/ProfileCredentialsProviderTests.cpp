@@ -74,6 +74,20 @@ TEST_F(ProfileCredentialsProviderTests, LoadStaticCredentials) {
   EXPECT_STREQ("SecretKey456", credentials.GetAWSSecretKey().c_str());
 }
 
+TEST_F(ProfileCredentialsProviderTests, NullProfileUsesDefaultProfile) {
+  std::ofstream creds(m_credsFile.c_str());
+  creds << "[default]\n";
+  creds << "aws_access_key_id = AKIATEST123\n";
+  creds << "aws_secret_access_key = SecretKey456\n";
+  creds.close();
+
+  ProfileCredentialsProvider provider(nullptr);
+  auto credentials = provider.GetAWSCredentials();
+
+  EXPECT_STREQ("AKIATEST123", credentials.GetAWSAccessKeyId().c_str());
+  EXPECT_STREQ("SecretKey456", credentials.GetAWSSecretKey().c_str());
+}
+
 TEST_F(ProfileCredentialsProviderTests, LoadAccountIdFromCredentialsFile) {
   std::ofstream creds(m_credsFile.c_str());
   creds << "[default]\n";

@@ -50,7 +50,6 @@ public:
         m_credsFileName = ss.str();
 
         Aws::Environment::SetEnv("AWS_SHARED_CREDENTIALS_FILE", m_credsFileName.c_str(), 1);
-        // ProfileCredentialsProvider also reads the config file; point it at a missing file so the host's config can't interfere.
         Aws::Environment::SetEnv("AWS_CONFIG_FILE", (m_credsFileName + "_no_config").c_str(), 1);
         Aws::Environment::UnSetEnv("AWS_DEFAULT_PROFILE");
         Aws::Environment::UnSetEnv("AWS_PROFILE");
@@ -113,7 +112,6 @@ TEST_F(ProfileCredentialsProviderFileTest, TestDefaultConfig)
     EXPECT_STREQ("DefaultSecretKey", provider.GetAWSCredentials().GetAWSSecretKey().c_str());
     EXPECT_STREQ("111111111111", provider.GetAWSCredentials().GetAccountId().c_str());
 
-    // ProfileCredentialsProvider reads the files once, when it is created, so removing the file doesn't clear its credentials.
     Aws::FileSystem::RemoveFileIfExists(m_credsFileName.c_str());
 }
 
@@ -128,7 +126,6 @@ public:
         ss << ProfileCredentialsProvider::GetCredentialsProfileFilename() << "_blah" << std::this_thread::get_id();
         m_credsFileName = ss.str();
         Aws::Environment::SetEnv("AWS_SHARED_CREDENTIALS_FILE", m_credsFileName.c_str(), 1);
-        // ProfileCredentialsProvider also reads the config file; point it at a missing file so the host's config can't interfere.
         Aws::Environment::SetEnv("AWS_CONFIG_FILE", (m_credsFileName + "_no_config").c_str(), 1);
     }
 
@@ -175,26 +172,25 @@ TEST_F(EnvironmentModifyingTest, TestAwsProfileIsUsedAndAwsDefaultProfileIsIgnor
     Aws::Environment::SetEnv("AWS_DEFAULT_PROFILE", "default_profile", 1/*override*/);
     Aws::Environment::SetEnv("AWS_PROFILE", "profile", 1/*override*/);
 
-    // ProfileCredentialsProvider picks the profile from AWS_PROFILE only.
-    ProfileCredentialsProvider providerBothSet(10);
+    ProfileCredentialsProvider providerBothSet;
     EXPECT_STREQ("ProfileAccessKey", providerBothSet.GetAWSCredentials().GetAWSAccessKeyId().c_str());
     EXPECT_STREQ("ProfileSecretKey", providerBothSet.GetAWSCredentials().GetAWSSecretKey().c_str());
 
     Aws::Environment::SetEnv("AWS_DEFAULT_PROFILE", "default_profile", 1/*override*/);
     Aws::Environment::UnSetEnv("AWS_PROFILE");
-    ProfileCredentialsProvider providerDefaultProfileOnly(10);
+    ProfileCredentialsProvider providerDefaultProfileOnly;
     EXPECT_STREQ("DefaultAccessKey", providerDefaultProfileOnly.GetAWSCredentials().GetAWSAccessKeyId().c_str());
     EXPECT_STREQ("DefaultSecretKey", providerDefaultProfileOnly.GetAWSCredentials().GetAWSSecretKey().c_str());
 
     Aws::Environment::UnSetEnv("AWS_DEFAULT_PROFILE");
     Aws::Environment::SetEnv("AWS_PROFILE", "profile", 1/*override*/);
-    ProfileCredentialsProvider providerProfile(10);
+    ProfileCredentialsProvider providerProfile;
     EXPECT_STREQ("ProfileAccessKey", providerProfile.GetAWSCredentials().GetAWSAccessKeyId().c_str());
     EXPECT_STREQ("ProfileSecretKey", providerProfile.GetAWSCredentials().GetAWSSecretKey().c_str());
 
     Aws::Environment::UnSetEnv("AWS_DEFAULT_PROFILE");
     Aws::Environment::UnSetEnv("AWS_PROFILE");
-    ProfileCredentialsProvider providerDefault(10);
+    ProfileCredentialsProvider providerDefault;
     EXPECT_STREQ("DefaultAccessKey", providerDefault.GetAWSCredentials().GetAWSAccessKeyId().c_str());
     EXPECT_STREQ("DefaultSecretKey", providerDefault.GetAWSCredentials().GetAWSSecretKey().c_str());
 
@@ -216,7 +212,7 @@ TEST_F(EnvironmentModifyingTest, ProfileConfigTestWithEnvVars)
     credsFile << std::endl;
     credsFile.close();
 
-    ProfileCredentialsProvider provider(10);
+    ProfileCredentialsProvider provider;
     EXPECT_STREQ("SomeProfileAccessKey", provider.GetAWSCredentials().GetAWSAccessKeyId().c_str());
     EXPECT_STREQ("SomeProfileSecretKey", provider.GetAWSCredentials().GetAWSSecretKey().c_str());
 
@@ -243,7 +239,7 @@ TEST_F(EnvironmentModifyingTest, ProfileConfigTestWithEnvVarsButSpecifiedProfile
     credsFile << std::endl;
     credsFile.close();
 
-    ProfileCredentialsProvider provider("customProfile", 10);
+    ProfileCredentialsProvider provider("customProfile");
     EXPECT_STREQ("customProfileAccessKey", provider.GetAWSCredentials().GetAWSAccessKeyId().c_str());
     EXPECT_STREQ("customProfileSecretKey", provider.GetAWSCredentials().GetAWSSecretKey().c_str());
 
@@ -450,12 +446,13 @@ static Aws::String WrapEchoStringWithSingleQuoteForUnixShell(Aws::String str)
     return str;
 }
 
-class ConfigFileTest : public Aws::Testing::AwsCppSdkGTestSuite
+class ProcessCredentialsProviderTest : public Aws::Testing::AwsCppSdkGTestSuite
 {
 public:
     void SetUp()
     {
         SaveEnvironmentVariable("AWS_CONFIG_FILE");
+        SaveEnvironmentVariable("AWS_SHARED_CREDENTIALS_FILE");
         SaveEnvironmentVariable("AWS_DEFAULT_PROFILE");
         SaveEnvironmentVariable("AWS_PROFILE");
 
@@ -463,6 +460,7 @@ public:
         ss << Aws::Auth::GetConfigProfileFilename() + "_blah" << std::this_thread::get_id();
         m_configFileName = ss.str();
         Aws::Environment::SetEnv("AWS_CONFIG_FILE", m_configFileName.c_str(), 1);
+        Aws::Environment::SetEnv("AWS_SHARED_CREDENTIALS_FILE", (m_configFileName + "_no_credentials").c_str(), 1);
         Aws::Environment::UnSetEnv("AWS_DEFAULT_PROFILE");
         Aws::Environment::UnSetEnv("AWS_PROFILE");
 
@@ -499,7 +497,107 @@ public:
     Aws::String m_configFileName;
 };
 
-class SSOCredentialsProviderTest :public ConfigFileTest
+static Aws::String PrintFileCommand(const Aws::String& path)
+{
+#ifdef _WIN32
+    return "type \"" + path + "\"";
+#else
+    return "cat '" + path + "'";
+#endif
+}
+
+TEST_F(ProcessCredentialsProviderTest, TestProcessCredentialsProviderExpiredThenRefreshed)
+{
+    const Aws::String outputFileName = m_configFileName + "_process_output";
+    Aws::OFStream outputFile(outputFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+    outputFile << R"({"Version": 1, "AccessKeyId": "AccessKey123", "SecretAccessKey": "SecretKey321", "Expiration": "1970-01-01T00:00:01Z"})" << std::endl;
+    outputFile.close();
+
+    Aws::OFStream configFile(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+    configFile << "[default]" << std::endl;
+    configFile << "credential_process = " << PrintFileCommand(outputFileName) << std::endl;
+    configFile.close();
+
+    ProfileCredentialsProvider provider;
+    Aws::Auth::AWSCredentials credsOne = provider.GetAWSCredentials();
+    EXPECT_TRUE(credsOne.IsExpired());
+
+    Aws::OFStream outputFileNew(outputFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+    outputFileNew << R"({"Version": 1, "AccessKeyId": "AccessKey321", "SecretAccessKey": "SecretKey123"})" << std::endl;
+    outputFileNew.close();
+
+    Aws::Auth::AWSCredentials credsTwo = provider.GetAWSCredentials();
+    EXPECT_NE(credsOne, credsTwo);
+    EXPECT_FALSE(credsTwo.IsEmpty());
+    EXPECT_STREQ("AccessKey321", credsTwo.GetAWSAccessKeyId().c_str());
+    EXPECT_STREQ("SecretKey123", credsTwo.GetAWSSecretKey().c_str());
+
+    Aws::FileSystem::RemoveFileIfExists(outputFileName.c_str());
+    Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+TEST_F(ProcessCredentialsProviderTest, TestProcessCredentialsProviderAcceptsOtherVersions)
+{
+    Aws::OFStream configFileNew(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+    configFileNew << "[default]" << std::endl;
+    configFileNew << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell("{\"Version\": 2, \"AccessKeyId\": \"AccessKey321\", \"SecretAccessKey\": \"SecretKey123\"}") << std::endl;
+    configFileNew.close();
+
+    ProfileCredentialsProvider provider;
+    const auto credentials = provider.GetAWSCredentials();
+    EXPECT_STREQ("AccessKey321", credentials.GetAWSAccessKeyId().c_str());
+    EXPECT_STREQ("SecretKey123", credentials.GetAWSSecretKey().c_str());
+
+    Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+TEST_F(ProcessCredentialsProviderTest, TestProcessCredentialsProviderDoNotRefresh)
+{
+    const Aws::String outputFileName = m_configFileName + "_process_output";
+    Aws::OFStream outputFile(outputFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+    outputFile << R"({"Version": 1, "AccessKeyId": "AccessKey456", "SecretAccessKey": "SecretKey654"})" << std::endl;
+    outputFile.close();
+
+    Aws::OFStream configFile(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+    configFile << "[default]" << std::endl;
+    configFile << "credential_process = " << PrintFileCommand(outputFileName) << std::endl;
+    configFile.close();
+
+    ProfileCredentialsProvider provider;
+    Aws::Auth::AWSCredentials credsOne = provider.GetAWSCredentials();
+    EXPECT_STREQ("AccessKey456", credsOne.GetAWSAccessKeyId().c_str());
+    EXPECT_STREQ("SecretKey654", credsOne.GetAWSSecretKey().c_str());
+
+    Aws::OFStream outputFileNew(outputFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+    outputFileNew << R"({"Version": 1, "AccessKeyId": "AccessKey789", "SecretAccessKey": "SecretKey987"})" << std::endl;
+    outputFileNew.close();
+
+    Aws::Auth::AWSCredentials credsTwo = provider.GetAWSCredentials();
+    EXPECT_EQ(credsOne, credsTwo);
+    EXPECT_FALSE(credsTwo.IsEmpty());
+    EXPECT_STREQ("AccessKey456", credsTwo.GetAWSAccessKeyId().c_str());
+    EXPECT_STREQ("SecretKey654", credsTwo.GetAWSSecretKey().c_str());
+
+    Aws::FileSystem::RemoveFileIfExists(outputFileName.c_str());
+    Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+TEST_F(ProcessCredentialsProviderTest, TestProcessCredentialsProviderCaptureInvalidOutput)
+{
+    Aws::OFStream configFile(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+
+    configFile << "[default]" << std::endl;
+    configFile << "credential_process = echo 'Error: Failed to retrieve credentials'" << std::endl;
+    configFile << std::endl;
+    configFile.close();
+
+    ProfileCredentialsProvider provider;
+    EXPECT_TRUE(provider.GetAWSCredentials().IsEmpty());
+
+    Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+class SSOCredentialsProviderTest :public ProcessCredentialsProviderTest
 {
 public:
     void SetUp()
@@ -1236,7 +1334,6 @@ TEST_F(EnvironmentModifyingTest, TestChainWithProcessCredentials)
     DefaultAWSCredentialsProviderChain chain;
     auto creds = chain.GetAWSCredentials();
 
-    // Should get credentials from ProfileCredentialsProvider in the chain
     EXPECT_STREQ("ProcessAccessKey", creds.GetAWSAccessKeyId().c_str());
     EXPECT_STREQ("ProcessSecretKey", creds.GetAWSSecretKey().c_str());
 
@@ -1395,7 +1492,6 @@ TEST_F(EnvironmentModifyingTest, TestChainOrderWithMultipleValidProviders)
     credsFile << "aws_secret_access_key = ProfileSecretKey" << std::endl;
     credsFile.close();
 
-    // Create config with credential_process (via ProfileCredentialsProvider in the chain)
     Aws::StringStream ss;
     ss << Aws::Auth::GetConfigProfileFilename() + "_blah" << std::this_thread::get_id();
     auto configFileName = ss.str();

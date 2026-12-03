@@ -44,7 +44,6 @@ namespace Aws
 
         class AWS_S3ENCRYPTION_API S3EncryptionClientBase
         {
-        // Only subclasses construct the base; the constructors accept legacy CryptoConfiguration settings.
         protected:
             /*
             * Initialize the S3EncryptionClientBase with encryption materials, crypto configuration, and a client configuration. If no client configuration is supplied,

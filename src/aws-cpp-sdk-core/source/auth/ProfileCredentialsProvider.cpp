@@ -129,22 +129,21 @@ class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCred
   }
 };
 
-ProfileCredentialsProvider::ProfileCredentialsProvider(long refreshRateMs) : m_impl(std::make_shared<ProfileCredentialsProviderImp>()) {
-  AWS_UNREFERENCED_PARAM(refreshRateMs);
-}
+ProfileCredentialsProvider::ProfileCredentialsProvider() : m_impl(std::make_shared<ProfileCredentialsProviderImp>()) {}
 
-ProfileCredentialsProvider::ProfileCredentialsProvider(const char* profile, long refreshRateMs) {
+ProfileCredentialsProvider::ProfileCredentialsProvider(const char* profile) {
+  if (profile == nullptr) {
+    m_impl = std::make_shared<ProfileCredentialsProviderImp>();
+    return;
+  }
   Aws::Client::ClientConfiguration::CredentialProviderConfiguration credentialsConfig{};
   credentialsConfig.profile = profile;
   m_impl = std::make_shared<ProfileCredentialsProviderImp>(credentialsConfig);
-  AWS_UNREFERENCED_PARAM(refreshRateMs);
 }
 
 ProfileCredentialsProvider::ProfileCredentialsProvider(
-    const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialsConfig, long refreshRateMs)
-    : m_impl(std::make_shared<ProfileCredentialsProviderImp>(credentialsConfig)) {
-  AWS_UNREFERENCED_PARAM(refreshRateMs);
-}
+    const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialsConfig)
+    : m_impl(std::make_shared<ProfileCredentialsProviderImp>(credentialsConfig)) {}
 
 void ProfileCredentialsProvider::Reload() {}
 

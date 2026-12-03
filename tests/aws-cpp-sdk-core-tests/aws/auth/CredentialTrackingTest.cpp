@@ -173,8 +173,6 @@ TEST_F(CredentialTrackingTest, TestProfileCredentialsTracking)
     credentialsFile << "aws_secret_access_key = test-profile-secret-key" << std::endl;
     credentialsFile.close();
 
-    // ProfileCredentialsProvider also reads the config file and AWS_PROFILE, so pin both: a config left by another
-    // test (for example with role_arn or SSO settings in [default]) would otherwise take over.
     Aws::Utils::TempFile configFile(std::ios_base::out | std::ios_base::trunc);
     ASSERT_TRUE(configFile.good());
     configFile.close();
@@ -199,7 +197,6 @@ TEST_F(CredentialTrackingTest, TestProfileProcessCredentialsTracking)
     configFile << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell("{\"Version\": 1, \"AccessKeyId\": \"test-process-key\", \"SecretAccessKey\": \"test-process-secret\"}") << std::endl;
     configFile.close();
 
-    // ProfileCredentialsProvider also reads the credentials file, so point it at an empty one to keep a local [default] from taking over.
     Aws::Utils::TempFile credentialsFile(std::ios_base::out | std::ios_base::trunc);
     ASSERT_TRUE(credentialsFile.good());
     credentialsFile.close();
