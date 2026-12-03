@@ -136,13 +136,6 @@ UserAgent::UserAgent(const ClientConfiguration& clientConfiguration,
       m_execEnv{FilterUserAgentToken(Aws::Environment::GetEnv(EXEC_ENV_VAR).c_str())},
       m_appId{FilterUserAgentToken(clientConfiguration.appId.c_str())},
       m_overrideUserAgent{clientConfiguration.userAgent}
-#if defined(AWS_USER_AGENT_CUSTOMIZATION)
-#define XSTR(V) STR(V)
-#define STR(V) #V
-      , m_customizations{FilterUserAgentToken(XSTR(AWS_USER_AGENT_CUSTOMIZATION))}
-#undef STR
-#undef XSTR
-#endif
 {
   if (clientConfiguration.executor) {
     SetExecutor(*clientConfiguration.executor);

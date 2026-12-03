@@ -211,14 +211,6 @@ Aws::String ComputeUserAgentString(ClientConfiguration const * const pConfig)
     ss << " cfg/retry-mode#" << FilterUserAgentToken(pConfig->retryStrategy->GetStrategyName());
   }
 
-#if defined(AWS_USER_AGENT_CUSTOMIZATION)
-#define XSTR(V) STR(V)
-#define STR(V) #V
-  ss << " " << FilterUserAgentToken(XSTR(AWS_USER_AGENT_CUSTOMIZATION));
-#undef STR
-#undef XSTR
-#endif
-
   Aws::String awsExecEnv = Aws::Environment::GetEnv(AWS_EXECUTION_ENV);
   if(!awsExecEnv.empty())
   {

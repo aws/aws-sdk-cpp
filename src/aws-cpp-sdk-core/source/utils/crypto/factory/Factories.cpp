@@ -8,19 +8,10 @@
 #include <aws/core/utils/crypto/Factories.h>
 #include <aws/core/utils/crypto/HMAC.h>
 #include <aws/core/utils/crypto/Hash.h>
-#ifndef NO_ENCRYPTION
 #include <aws/core/utils/crypto/crt/CRTSymmetricCipher.h>
 #include <aws/core/utils/crypto/crt/CRTHash.h>
 #include <aws/core/utils/crypto/crt/CRTHMAC.h>
 #include <aws/core/utils/crypto/crt/CRTSecureRandom.h>
-#else
-// if you don't have any encryption you still need to pull in the interface definitions
-#include <aws/core/utils/crypto/Hash.h>
-#include <aws/core/utils/crypto/HMAC.h>
-#include <aws/core/utils/crypto/Cipher.h>
-#include <aws/core/utils/crypto/SecureRandom.h>
-#define NO_ENCRYPTION
-#endif
 
 using namespace Aws::Utils;
 using namespace Aws::Utils::Crypto;
@@ -116,11 +107,7 @@ class DefaultMD5Factory : public HashFactory
 public:
     std::shared_ptr<Hash> CreateImplementation() const override
     {
-#ifndef NO_ENCRYPTION
         return Aws::MakeShared<CRTHash>(s_allocationTag, Aws::Crt::Crypto::Hash::CreateMD5());
-#else
-        return nullptr;
-#endif /* NO_ENCRYPTION */
     }
 
     /**
@@ -170,11 +157,7 @@ public:
 class DefaultSHA1Factory : public HashFactory {
 public:
   std::shared_ptr<Hash> CreateImplementation() const override {
-#ifndef NO_ENCRYPTION
         return Aws::MakeShared<CRTHash>(s_allocationTag, Aws::Crt::Crypto::Hash::CreateSHA1());
-#else
-        return nullptr;
-#endif
   }
 
     /**
@@ -201,11 +184,7 @@ class DefaultSHA256Factory : public HashFactory
 public:
     std::shared_ptr<Hash> CreateImplementation() const override
     {
-#ifndef NO_ENCRYPTION
         return Aws::MakeShared<CRTHash>(s_allocationTag, Aws::Crt::Crypto::Hash::CreateSHA256());
-#else
-        return nullptr;
-#endif
     }
 
     /**
@@ -232,11 +211,7 @@ class DefaultSHA256HmacFactory : public HMACFactory
 public:
     std::shared_ptr<Aws::Utils::Crypto::HMAC> CreateImplementation() const override
     {
-#ifndef NO_ENCRYPTION
         return Aws::MakeShared<CRTSha256Hmac>(s_allocationTag);
-#else
-        return nullptr;
-#endif
     }
 
     /**
@@ -261,11 +236,7 @@ public:
 class DefaultSHA512Factory : public HashFactory {
  public:
   std::shared_ptr<Hash> CreateImplementation() const override {
-#ifndef NO_ENCRYPTION
     return Aws::MakeShared<CRTHash>(s_allocationTag, Aws::Crt::Crypto::Hash::CreateSHA512());
-#else
-    return nullptr;
-#endif
   }
 
   /**
@@ -291,28 +262,17 @@ class DefaultAES_CBCFactory : public SymmetricCipherFactory
 public:
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key) const override
     {
-#ifndef NO_ENCRYPTION
         const auto keyCur = Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength());
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, Aws::Crt::Crypto::SymmetricCipher::CreateAES_256_CBC_Cipher(keyCur));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        return nullptr;
-#endif
     }
     /**
      * Factory method. Returns cipher implementation. See the SymmetricCipher class for more details.
      */
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key, const CryptoBuffer& iv, const CryptoBuffer&, const CryptoBuffer&) const override
     {
-#ifndef NO_ENCRYPTION
         const auto keyCur = Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength());
         const auto ivCur = Aws::Crt::ByteCursorFromArray(iv.GetUnderlyingData(), iv.GetLength());
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, Aws::Crt::Crypto::SymmetricCipher::CreateAES_256_CBC_Cipher(keyCur, ivCur));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        AWS_UNREFERENCED_PARAM(iv);
-        return nullptr;
-#endif
     }
     /**
      * Factory method. Returns cipher implementation. See the SymmetricCipher class for more details.
@@ -346,28 +306,17 @@ class DefaultAES_CTRFactory : public SymmetricCipherFactory
 public:
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key) const override
     {
-#ifndef NO_ENCRYPTION
         const auto keyCur = Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength());
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, Aws::Crt::Crypto::SymmetricCipher::CreateAES_256_CTR_Cipher(keyCur));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        return nullptr;
-#endif
     }
     /**
      * Factory method. Returns cipher implementation. See the SymmetricCipher class for more details.
      */
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key, const CryptoBuffer& iv, const CryptoBuffer&, const CryptoBuffer&) const override
     {
-#ifndef NO_ENCRYPTION
         const auto keyCur = Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength());
         const auto ivCur = Aws::Crt::ByteCursorFromArray(iv.GetUnderlyingData(), iv.GetLength());
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, Aws::Crt::Crypto::SymmetricCipher::CreateAES_256_CTR_Cipher(keyCur, ivCur));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        AWS_UNREFERENCED_PARAM(iv);
-        return nullptr;
-#endif
     }
     /**
      * Factory method. Returns cipher implementation. See the SymmetricCipher class for more details.
@@ -401,18 +350,12 @@ class DefaultAES_GCMFactory : public SymmetricCipherFactory
 public:
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key) const override
     {
-#ifndef NO_ENCRYPTION
         const auto keyCur = Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength());
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, Aws::Crt::Crypto::SymmetricCipher::CreateAES_256_GCM_Cipher(keyCur));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        return nullptr;
-#endif
     }
 
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key, const CryptoBuffer* aad) const override
     {
-#ifndef NO_ENCRYPTION
         auto keyCur = Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength());
 
         if (aad)
@@ -426,11 +369,6 @@ public:
         }
 
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, Aws::Crt::Crypto::SymmetricCipher::CreateAES_256_GCM_Cipher(keyCur));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        AWS_UNREFERENCED_PARAM(aad);
-        return nullptr;
-#endif
     }
 
     /**
@@ -438,7 +376,6 @@ public:
      */
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key, const CryptoBuffer& iv, const CryptoBuffer& tag, const CryptoBuffer& aad) const override
     {
-#ifndef NO_ENCRYPTION
         Aws::Crt::Optional<Aws::Crt::ByteCursor> keyCur = key.GetLength() > 0 ? Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength()) : Aws::Crt::Optional<Aws::Crt::ByteCursor>();
         Aws::Crt::Optional<Aws::Crt::ByteCursor> ivCur = iv.GetLength() > 0 ? Aws::Crt::ByteCursorFromArray(iv.GetUnderlyingData(), iv.GetLength()) : Aws::Crt::Optional<Aws::Crt::ByteCursor>();
         Aws::Crt::Optional<Aws::Crt::ByteCursor> tagCur = tag.GetLength() > 0 ? Aws::Crt::ByteCursorFromArray(tag.GetUnderlyingData(), tag.GetLength()) : Aws::Crt::Optional<Aws::Crt::ByteCursor>();
@@ -450,13 +387,6 @@ public:
             cipher.SetTag(tagCur.value());
         }
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, std::move(cipher));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        AWS_UNREFERENCED_PARAM(iv);
-        AWS_UNREFERENCED_PARAM(tag);
-        AWS_UNREFERENCED_PARAM(aad);
-        return nullptr;
-#endif
     }
     /**
      * Factory method. Returns cipher implementation. See the SymmetricCipher class for more details.
@@ -490,13 +420,8 @@ class DefaultAES_KeyWrapFactory : public SymmetricCipherFactory
 public:
     std::shared_ptr<SymmetricCipher> CreateImplementation(const CryptoBuffer& key) const override
     {
-#ifndef NO_ENCRYPTION
         const auto keyCur = Aws::Crt::ByteCursorFromArray(key.GetUnderlyingData(), key.GetLength());
         return Aws::MakeShared<CRTSymmetricCipher>(s_allocationTag, Aws::Crt::Crypto::SymmetricCipher::CreateAES_256_KeyWrap_Cipher(keyCur));
-#else
-        AWS_UNREFERENCED_PARAM(key);
-        return nullptr;
-#endif
     }
     /**
     * Factory method. Returns cipher implementation. See the SymmetricCipher class for more details.
@@ -545,11 +470,7 @@ class DefaultSecureRandFactory : public SecureRandomFactory
      */
     std::shared_ptr<SecureRandomBytes> CreateImplementation() const override
     {
-#ifndef NO_ENCRYPTION
         return Aws::MakeShared<CRTSecureRandomBytes>(s_allocationTag);
-#else
-        return nullptr;
-#endif
     }
 
     /**

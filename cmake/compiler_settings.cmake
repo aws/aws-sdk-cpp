@@ -1,181 +1,52 @@
-# Compiler recognition
-set(COMPILER_MSVC 0)
-set(COMPILER_GCC 0)
-set(COMPILER_CLANG 0)
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0.
+#
 
-# ToDo: extend as necessary and remove common assumptions
-if(MSVC)
-    set(COMPILER_MSVC 1)
-else()
-    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-        set(COMPILER_CLANG 1)
-    else()
-        set(COMPILER_GCC 1)
-        if(MINGW)
-            set(COMPILER_MINGW 1)
-        endif()
-    endif()
-    set(USE_GCC_FLAGS 1)
-endif()
+if (WIN32)
+    set(PLATFORM_WINDOWS ON)
+    set(USE_WINDOWS_DLL_SEMANTICS ON)
+elseif (ANDROID)
+    set(PLATFORM_ANDROID ON)
+elseif (APPLE)
+    set(PLATFORM_APPLE ON)
+elseif (UNIX)
+    set(PLATFORM_LINUX ON)
+else ()
+    message(FATAL_ERROR "The AWS SDK for C++ doesn't support ${CMAKE_SYSTEM_NAME}.")
+endif ()
 
-function(set_compiler_flags target)
-    if(NOT MSVC)
-        set_gcc_flags()
-        target_compile_options(${target} PRIVATE "${AWS_COMPILER_FLAGS}")
-        string(REPLACE ";" " " _TMP "${AWS_COMPILER_FLAGS}")
-        set(PKG_CONFIG_CFLAGS "${_TMP}" CACHE INTERNAL "C++ compiler flags which affect the ABI")
-    endif()
-endfunction()
+#[[
+Applies the compile settings that every SDK library, test and tool shares: warnings, no exceptions and the platform
+definition. It turns unity builds off, since only SDK component libraries build that way.
+]]
+function(aws_sdk_set_target_defaults target)
+    set_target_properties(${target} PROPERTIES UNITY_BUILD OFF)
 
-function(set_compiler_warnings target)
-    if(NOT MSVC)
-        set_gcc_warnings()
-        target_compile_options(${target} PRIVATE "${AWS_COMPILER_WARNINGS}")
-    endif()
-endfunction()
-
-
-macro(set_gcc_flags)
-    list(APPEND AWS_COMPILER_FLAGS "-fno-exceptions")
-
-    if(NOT NO_CPPSTD_IN_PKG_CONFIG)
-        list(APPEND AWS_COMPILER_FLAGS "-std=c++${CMAKE_CXX_STANDARD}")
-    endif()
-
-    if(COMPILER_IS_MINGW)
-        list(APPEND AWS_COMPILER_FLAGS -D__USE_MINGW_ANSI_STDIO=1)
-    endif()
-
-    if(NOT BUILD_SHARED_LIBS)
-        list(APPEND AWS_COMPILER_FLAGS "-fPIC")
-    endif()
-
-    if(NOT ENABLE_RTTI)
-        list(APPEND AWS_COMPILER_FLAGS "-fno-rtti")
-    endif()
-
-    if(MINIMIZE_SIZE AND COMPILER_GCC)
-        list(APPEND AWS_COMPILER_FLAGS "-s")
-    endif()
-
-    if(NOT BUILD_SHARED_LIBS AND NOT ENABLE_VIRTUAL_OPERATIONS)
-        list(APPEND AWS_COMPILER_FLAGS "-ffunction-sections;-fdata-sections")
-    endif()
-endmacro()
-
-macro(set_gcc_warnings)
-    list(APPEND AWS_COMPILER_WARNINGS "-Wall" "-pedantic" "-Wextra")
-    if(AWS_SDK_WARNINGS_ARE_ERRORS)
-        list(APPEND AWS_COMPILER_WARNINGS "-Werror")
+    if (MSVC)
+        target_compile_options(${target} PRIVATE /MP /bigobj /utf-8 /W4)
+    else ()
+        target_compile_options(${target} PRIVATE -fno-exceptions -Wall -Wextra -pedantic)
+        if (MINGW)
+            target_compile_definitions(${target} PRIVATE __USE_MINGW_ANSI_STDIO=1)
+        endif ()
     endif ()
-    if(COMPILER_CLANG)
-        if(PLATFORM_ANDROID)
-            # when using clang with libc and API lower than 21 we need to include Android support headers and ignore the gnu-include-next warning.
-            if(ANDROID_STL MATCHES "libc" AND ANDROID_NATIVE_API_LEVEL_NUM LESS "21")
-                # NDK lower than 12 doesn't support ignoring the gnu-include-next warning so we need to disable pedantic mode.
-                if(NDK_RELEASE_NUMBER LESS "12000")
-                    string(REGEX REPLACE "-pedantic" "" AWS_COMPILER_WARNINGS "${AWS_COMPILER_WARNINGS}")
-                else()
-                    list(APPEND AWS_COMPILER_WARNINGS "-Wno-gnu-include-next")
-                endif()
-            endif()
-        endif()
-    endif()
-    # when using gcc we need to ignore warnings for missing initalizers as it was identified as a bug in gcc
-    if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 5.0)
-        list(APPEND AWS_COMPILER_WARNINGS "-Wno-missing-field-initializers")
-    endif()
-endmacro()
 
-macro(set_msvc_flags)
-    if(MSVC)
-        # Based on the FORCE_SHARED_CRT and BUILD_SHARED_LIBS options, make sure our compile/link flags bring in the right CRT library
-        # modified from gtest's version; while only the else clause is actually necessary, do both for completeness/future-proofing
-        foreach (var
-                CMAKE_CXX_FLAGS CMAKE_CXX_FLAGS_DEBUG CMAKE_CXX_FLAGS_RELEASE
-                CMAKE_CXX_FLAGS_MINSIZEREL CMAKE_CXX_FLAGS_RELWITHDEBINFO)
-            if(BUILD_SHARED_LIBS OR FORCE_SHARED_CRT)
-                string(REPLACE "/MT" "/MD" ${var} "${${var}}")
-            else()
-                string(REPLACE "/MD" "/MT" ${var} "${${var}}")
-            endif()
-        endforeach()
+    if (PLATFORM_WINDOWS)
+        target_compile_definitions(${target} PRIVATE PLATFORM_WINDOWS)
+    elseif (PLATFORM_ANDROID)
+        target_compile_definitions(${target} PRIVATE PLATFORM_ANDROID DISABLE_HOME_DIR_REDIRECT)
+    elseif (PLATFORM_APPLE)
+        target_compile_definitions(${target} PRIVATE PLATFORM_APPLE)
+    else ()
+        target_compile_definitions(${target} PRIVATE PLATFORM_LINUX)
+    endif ()
+endfunction()
 
-        # enable parallel builds
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /MP")
-        # some of the clients are exceeding the 16-bit code section limit when building x64 debug, so use /bigobj when we build
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /bigobj")
-        # do not assume charset
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /utf-8")
-
-        if(NOT ENABLE_RTTI)
-            string(REGEX REPLACE "/GR " " " CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
-            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /GR-")
-        endif()
-
-        # special windows build options:
-        #   debug info: pdbs with dlls, embedded in static libs
-        #   release optimizations to purely focus on size, override debug info settings as necessary
-        if(BUILD_SHARED_LIBS)
-            set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /Zi")
-            set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
-        else()
-            if(CMAKE_CXX_FLAGS MATCHES "/Zi")
-                string(REGEX REPLACE "/Zi" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
-            endif()
-            if(CMAKE_CXX_FLAGS_DEBUG MATCHES "/Zi")
-                message(STATUS "Clearing pdb setting")
-                string(REGEX REPLACE "/Zi" "" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")
-            endif()
-
-            # put Z7 in config-specific flags so we can strip from release if we're concerned about size
-            set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /Z7")
-            set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /Z7")
-        endif()
-
-        if(MINIMIZE_SIZE)
-            # strip debug info from release
-            string(REGEX REPLACE "/Z[a-zA-Z0-9]" "" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
-            string(REGEX REPLACE "/DEBUG" "" CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE}")
-
-            # strip optimization settings and replace with
-            string(REGEX REPLACE "/O[a-zA-Z0-9]*" "" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
-
-            # pure size flags
-            set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /O1 /Ob0 /Os")
-        endif()
-    endif()
-endmacro()
-
-macro(set_msvc_warnings)
-    if(MSVC)
-        #remove bogus errors at generation time if these variables haven't been manually set
-        if(NOT CMAKE_CONFIGURATION_TYPES)
-            set(CMAKE_CONFIGURATION_TYPES "Debug;Release;MinSizeRel;RelWithDebInfo")
-        endif()
-
-        if(NOT CMAKE_CXX_FLAGS_DEBUGOPT)
-            set(CMAKE_CXX_FLAGS_DEBUGOPT "")
-        endif()
-
-        if(NOT CMAKE_EXE_LINKER_FLAGS_DEBUGOPT)
-            set(CMAKE_EXE_LINKER_FLAGS_DEBUGOPT "")
-        endif()
-
-        if(NOT CMAKE_SHARED_LINKER_FLAGS_DEBUGOPT)
-            set(CMAKE_SHARED_LINKER_FLAGS_DEBUGOPT "")
-        endif()
-
-        # warnings as errors, max warning level (4)
-        if(NOT CMAKE_CXX_FLAGS MATCHES "/WX" AND AWS_SDK_WARNINGS_ARE_ERRORS)
-            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /WX")
-        endif()
-
-        # taken from http://stackoverflow.com/questions/2368811/how-to-set-warning-level-in-cmake
-        if(CMAKE_CXX_FLAGS MATCHES "/W[0-4]")
-            string(REGEX REPLACE "/W[0-4]" "/W4" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
-        else()
-            set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /W4")
-        endif()
-    endif(MSVC)
-endmacro()
+#[[
+Builds an SDK component library as a unity build, unless CMAKE_UNITY_BUILD is OFF.
+]]
+function(aws_sdk_set_unity_build target)
+    set_target_properties(${target} PROPERTIES
+            UNITY_BUILD ${AWSSDK_UNITY_BUILD}
+            UNITY_BUILD_BATCH_SIZE ${AWSSDK_UNITY_BUILD_BATCH_SIZE})
+endfunction()

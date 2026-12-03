@@ -206,11 +206,6 @@ namespace Aws
             m_tokenRequired(true),
             m_disableIMDSV1(clientConfiguration.disableImdsV1)
         {
-#if defined(DISABLE_IMDSV1)
-            AWS_UNREFERENCED_PARAM(m_disableIMDSV1);
-            m_disableIMDSV1 = true;
-            AWS_LOGSTREAM_TRACE(m_logtag.c_str(), "IMDSv1 had been disabled at the SDK build time");
-#endif
         }
 
         EC2MetadataClient::EC2MetadataClient(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig,
@@ -229,10 +224,6 @@ namespace Aws
               m_disableIMDS(credentialConfig.imdsConfig.disableImds),
               m_tokenRequired(true),
               m_disableIMDSV1(credentialConfig.imdsConfig.disableImdsV1) {
-#if defined(DISABLE_IMDSV1)
-          m_disableIMDSV1 = true;
-          AWS_LOGSTREAM_TRACE(m_logtag.c_str(), "IMDSv1 had been disabled at the SDK build time");
-#endif
         }
 
         EC2MetadataClient::~EC2MetadataClient()
@@ -245,7 +236,6 @@ namespace Aws
             return GetResource(m_endpoint.c_str(), resourcePath, nullptr/*authToken*/);
         }
 
-#if !defined(DISABLE_IMDSV1)
         Aws::String EC2MetadataClient::GetDefaultCredentials() const
         {
             if (m_disableIMDS) {
@@ -296,7 +286,6 @@ namespace Aws
             AWS_LOGSTREAM_DEBUG(m_logtag.c_str(), "Calling EC2MetadataService resource " << ss.str());
             return GetResource(ss.str().c_str());
         }
-#endif
 
         Aws::String EC2MetadataClient::GetDefaultCredentialsSecurely() const
         {
@@ -305,11 +294,9 @@ namespace Aws
                 return {};
             }
             std::unique_lock<std::recursive_mutex> locker(m_tokenMutex);
-#if !defined(DISABLE_IMDSV1)
             if (!m_disableIMDSV1 && !m_tokenRequired) {
                 return GetDefaultCredentials();
             }
-#endif
 
             Aws::StringStream ss;
             ss << m_endpoint << EC2_IMDS_TOKEN_RESOURCE;
@@ -326,14 +313,12 @@ namespace Aws
             {
                 return {};
             }
-#if !defined(DISABLE_IMDSV1)
             if (!m_disableIMDSV1 && (result.GetResponseCode() != HttpResponseCode::OK || trimmedTokenString.empty()))
             {
                 m_tokenRequired = false;
                 AWS_LOGSTREAM_TRACE(m_logtag.c_str(), "Calling EC2MetadataService to get token failed, falling back to less secure way.");
                 return GetDefaultCredentials();
             }
-#endif
             m_token = trimmedTokenString;
             locker.unlock();
             ss.str("");

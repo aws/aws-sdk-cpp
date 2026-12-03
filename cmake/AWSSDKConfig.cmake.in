@@ -1,0 +1,33 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0.
+#
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+set(_AWSSDK_CONFIG_DIR "${CMAKE_CURRENT_LIST_DIR}")
+set(_AWSSDK_PREFIX_PATH "${CMAKE_PREFIX_PATH}")
+list(APPEND CMAKE_PREFIX_PATH "${PACKAGE_PREFIX_DIR}")
+
+macro(_awssdk_load_component _awssdk_component)
+    if (NOT TARGET AWS::${_awssdk_component}
+            AND EXISTS "${_AWSSDK_CONFIG_DIR}/${_awssdk_component}/${_awssdk_component}-component.cmake")
+        include("${_AWSSDK_CONFIG_DIR}/${_awssdk_component}/${_awssdk_component}-component.cmake")
+    endif ()
+    if (TARGET AWS::${_awssdk_component})
+        set(AWSSDK_${_awssdk_component}_FOUND TRUE)
+    else ()
+        set(AWSSDK_${_awssdk_component}_FOUND FALSE)
+    endif ()
+endmacro()
+
+_awssdk_load_component(core)
+foreach (_awssdk_requested IN LISTS AWSSDK_FIND_COMPONENTS)
+    _awssdk_load_component(${_awssdk_requested})
+endforeach ()
+
+set(CMAKE_PREFIX_PATH "${_AWSSDK_PREFIX_PATH}")
+unset(_AWSSDK_PREFIX_PATH)
+
+check_required_components(AWSSDK)
