@@ -1,126 +1,58 @@
-add_project(aws-cpp-sdk-text-to-speech
-    "High-level C++ SDK for Polly"
-    aws-cpp-sdk-polly
-    aws-cpp-sdk-core)
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0.
+#
 
 include(CheckIncludeFiles)
 
-file( GLOB TEXT_TO_SPEECH_HEADERS "include/aws/text-to-speech/*.h" )
+file(GLOB text_to_speech_sources "${CMAKE_CURRENT_SOURCE_DIR}/source/text-to-speech/*.cpp")
+set(text_to_speech_driver "")
+set(text_to_speech_definitions "")
+set(text_to_speech_options "")
+set(text_to_speech_include_dirs "")
+set(text_to_speech_libs "")
 
-set(PLATFORM_LIBS "")
+if (PLATFORM_APPLE)
+    find_library(COREAUDIO_LIBRARY CoreAudio)
+endif ()
 
-check_include_files("pulse/simple.h" HAVE_PULSE)
+if (PLATFORM_WINDOWS)
+    set(text_to_speech_driver windows)
+    set(text_to_speech_definitions WAVE_OUT)
+    set(text_to_speech_libs Winmm)
+elseif (PLATFORM_APPLE AND COREAUDIO_LIBRARY)
+    find_path(COREAUDIO_INCLUDE_DIR CoreAudioTypes.h)
+    find_library(AUDIOTOOLBOX_LIBRARY AudioToolbox)
+    find_path(AUDIOTOOLBOX_INCLUDE_DIR AudioQueue.h)
+    find_library(FOUNDATION_LIBRARY CoreFoundation)
+    set(text_to_speech_driver apple)
+    set(text_to_speech_definitions CORE_AUDIO)
+    set(text_to_speech_options -Wno-gnu-zero-variadic-macro-arguments -Wno-four-char-constants -Wno-nullability-extension)
+    set(text_to_speech_include_dirs ${COREAUDIO_INCLUDE_DIR} ${AUDIOTOOLBOX_INCLUDE_DIR})
+    set(text_to_speech_libs ${COREAUDIO_LIBRARY} ${AUDIOTOOLBOX_LIBRARY} ${FOUNDATION_LIBRARY})
+elseif (PLATFORM_LINUX OR PLATFORM_APPLE)
+    check_include_files("pulse/simple.h" HAVE_PULSE)
+    if (HAVE_PULSE)
+        set(text_to_speech_driver linux)
+        set(text_to_speech_definitions PULSE)
+        set(text_to_speech_libs pulse pulse-simple)
+    else ()
+        message(WARNING "The PulseAudio headers weren't found, so text-to-speech builds without an audio driver. "
+                "Install libpulse-dev or pulseaudio-libs-devel, or pass TextToSpeechManager your own PCMOutputDriverFactory.")
+    endif ()
+endif ()
 
-if(PLATFORM_WINDOWS)
-    file( GLOB TEXT_TO_SPEECH_PLATFORM_HEADERS "include/aws/text-to-speech/windows/*.h" )
-	file( GLOB TEXT_TO_SPEECH_PLATFORM_SOURCE "source/text-to-speech/windows/*.cpp" )
+if (text_to_speech_driver)
+    file(GLOB text_to_speech_driver_sources "${CMAKE_CURRENT_SOURCE_DIR}/source/text-to-speech/${text_to_speech_driver}/*.cpp")
+    list(APPEND text_to_speech_sources ${text_to_speech_driver_sources})
+endif ()
 
-	add_definitions("-DWAVE_OUT")
-    set(PLATFORM_LIBS ${PLATFORM_LIBS} Winmm)
-endif()
-
-if (PLATFORM_LINUX)
-    if(HAVE_PULSE)
-        file( GLOB TEXT_TO_SPEECH_PLATFORM_HEADERS "include/aws/text-to-speech/linux/*.h" )
-        file( GLOB TEXT_TO_SPEECH_PLATFORM_SOURCE "source/text-to-speech/linux/*.cpp" )
-
-        message(STATUS "Pulse audio header files have been detected, included pulse audio as a possible sound driver implementation.")
-        add_definitions("-DPULSE")
-        set(PLATFORM_LIBS ${PLATFORM_LIBS} pulse pulse-simple)
-    else()
-        message(WARNING "We've detected that you are building on linux, but the header files for pulseaudio are not available.\
-                If you are providing your own audio implementation or you will not be using the text-to-speech library, this is fine.\
-                However, if you are not providing your own implementation and you want to use text-to-speech, you need to install the dev files for pulseAudio.\
-                e.g. apt-get install libpulse-dev or yum install pulseaudio-libs-devel. Currently, no audio implementation will be built into this library.")
-    endif()
-endif()
-
-if(PLATFORM_APPLE)
-	find_library(COREAUDIO_LIBRARY CoreAudio)
-    if (${COREAUDIO_LIBRARY} STREQUAL "${COREAUDIO_LIBRARY}-NOTFOUND")
-        if (HAVE_PULSE)
-            file( GLOB TEXT_TO_SPEECH_PLATFORM_HEADERS "include/aws/text-to-speech/linux/*.h" )
-            file( GLOB TEXT_TO_SPEECH_PLATFORM_SOURCE "source/text-to-speech/linux/*.cpp" )
-            message(STATUS "Pulse audio header files have been detected, included pulse audio as a possible sound driver implementation.")
-            add_definitions("-DPULSE")
-            set(PLATFORM_LIBS ${PLATFORM_LIBS} pulse pulse-simple)
-        else()
-            message(FATAL "We've detected that you are building on macos, but there is no coreAudio library and pulseAudio library available.\
-                    If you are providing your own audio implementation or you will not be using the text-to-speech library, this is fine.\
-                    However, if you are not providing your own implementation and you want to use text-to-speech, you need to install the dev files for coreAudio or pulseAudio.\
-                    e.g. apt-get install libpulse-dev or yum install pulseaudio-libs-devel. Currently, no audio implementation will be built into this library.")
-        endif()
-    else()
-        file( GLOB TEXT_TO_SPEECH_PLATFORM_HEADERS "include/aws/text-to-speech/apple/*.h" )
-        file( GLOB TEXT_TO_SPEECH_PLATFORM_SOURCE "source/text-to-speech/apple/*.cpp" )
-        find_path(COREAUDIO_INCLUDE_DIR CoreAudioTypes.h)
-
-        include_directories(${COREAUDIO_INCLUDE_DIR})
-        set(PLATFORM_LIBS ${PLATFORM_LIBS} ${COREAUDIO_LIBRARY})
-
-        find_library(AUDIOTOOLBOX_LIBRARY AudioToolbox)
-        find_path(AUDIOTOOLBOX_INCLUDE_DIR AudioQueue.h)
-
-        include_directories(${AUDIOTOOLBOX_INCLUDE_DIR})
-        set(PLATFORM_LIBS ${PLATFORM_LIBS} ${AUDIOTOOLBOX_LIBRARY})
-
-        find_library(FOUNDATION_LIBRARY CoreFoundation)
-
-        set(PLATFORM_LIBS ${PLATFORM_LIBS} ${FOUNDATION_LIBRARY})
-
-        add_definitions("-DCORE_AUDIO")
-        add_definitions("-Wno-gnu-zero-variadic-macro-arguments -Wno-four-char-constants -Wno-nullability-extension")
-    endif()
-endif()
-
-file( GLOB TEXT_TO_SPEECH_SOURCE "source/text-to-speech/*.cpp" )
-
-if(MSVC)
-    source_group("Header Files\\aws\\text-to-speech" FILES ${TEXT_TO_SPEECH_HEADERS})
-    source_group("Header Files\\aws\\text-to-speech\\windows" FILES ${TEXT_TO_SPEECH_PLATFORM_HEADERS})
-    source_group("Source Files\\text-to-speech" FILES ${TEXT_TO_SPEECH_SOURCE})
-    source_group("Source Files\\text-to-speech\\windows" FILES ${TEXT_TO_SPEECH_PLATFORM_SOURCE})
-endif()
-
-file(GLOB ALL_TEXT_TO_SPEECH_HEADERS
-    ${TEXT_TO_SPEECH_HEADERS}
-    ${TEXT_TO_SPEECH_PLATFORM_HEADERS}
-)
-
-file(GLOB ALL_TEXT_TO_SPEECH_SOURCE
-    ${TEXT_TO_SPEECH_SOURCE}
-    ${TEXT_TO_SPEECH_PLATFORM_SOURCE}
-)
-
-file(GLOB ALL_TEXT_TO_SPEECH
-    ${ALL_TEXT_TO_SPEECH_HEADERS}
-    ${ALL_TEXT_TO_SPEECH_SOURCE}
-)
-
-set(TEXT_TO_SPEECH_INCLUDES
-    "${CMAKE_CURRENT_SOURCE_DIR}/include/"
-  )
-
-include_directories(${TEXT_TO_SPEECH_INCLUDES})
-
-if(USE_WINDOWS_DLL_SEMANTICS AND BUILD_SHARED_LIBS)
-    add_definitions("-DAWS_TEXT_TO_SPEECH_EXPORTS")
-endif()
-
-add_library(${PROJECT_NAME} ${ALL_TEXT_TO_SPEECH})
-add_library(AWS::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
-
-set_compiler_flags(${PROJECT_NAME})
-set_compiler_warnings(${PROJECT_NAME})
-
-target_include_directories(${PROJECT_NAME} PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:include>)
-target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_LIBS} ${PLATFORM_DEP_LIBS} ${PLATFORM_LIBS})
-
-setup_install()
-
-install (FILES ${ALL_TEXT_TO_SPEECH_HEADERS} DESTINATION ${INCLUDE_DIRECTORY}/aws/text-to-speech)
-
-do_packaging()
-
+aws_sdk_library(text-to-speech
+        DESCRIPTION "High-level C++ SDK for Polly"
+        EXPORT_DEFINE AWS_TEXT_TO_SPEECH_EXPORTS
+        DEPENDS polly
+        SOURCES ${text_to_speech_sources})
+set_target_properties(aws-cpp-sdk-text-to-speech PROPERTIES UNITY_BUILD OFF)
+target_compile_definitions(aws-cpp-sdk-text-to-speech PRIVATE ${text_to_speech_definitions})
+target_compile_options(aws-cpp-sdk-text-to-speech PRIVATE ${text_to_speech_options})
+target_include_directories(aws-cpp-sdk-text-to-speech PRIVATE ${text_to_speech_include_dirs})
+target_link_libraries(aws-cpp-sdk-text-to-speech PRIVATE ${text_to_speech_libs})
