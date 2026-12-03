@@ -147,11 +147,18 @@ class GetReservationCoverageRequest : public CostExplorerRequest {
    * you specify two <code>SERVICE</code> values, use only dimensions that both
    * services support.</p> <p> <code>GetReservationCoverage</code> uses the same <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   * object as the other operations, but only <code>AND</code> is supported among
-   * each dimension. You can nest only one level deep. If there are multiple values
-   * for a dimension, they are OR'd together.</p> <p>If you don't provide a
-   * <code>SERVICE</code> filter, Cost Explorer defaults to EC2.</p> <p>Cost category
-   * is also supported.</p>
+   * object as the other operations, with the following limits. <code>Filter</code>
+   * accepts one <code>Dimensions</code>, <code>Tags</code>, or
+   * <code>CostCategories</code> expression, a <code>Not</code> of one of these
+   * expressions, or one <code>And</code> of two or more of these. The operation
+   * doesn't support <code>Or</code>, an <code>And</code> inside an <code>And</code>,
+   * or a <code>Not</code> around any other expression.</p> <p>Each dimension can
+   * appear only once in a filter, including inside a <code>Not</code>.
+   * <code>Tags</code> is the only exception: you can filter on more than one tag
+   * key. You can use only one <code>CostCategories</code> expression. To filter on
+   * several values of a dimension, put them in one expression. The operation ORs
+   * multiple values for a dimension together.</p> <p>If you don't provide a
+   * <code>SERVICE</code> filter, Cost Explorer defaults to EC2.</p>
    */
   inline const Expression& GetFilter() const { return m_filter; }
   inline bool FilterHasBeenSet() const { return m_filterHasBeenSet; }
@@ -229,8 +236,10 @@ class GetReservationCoverageRequest : public CostExplorerRequest {
    * <code>OnDemandNormalizedUnits</code> </p> </li> <li> <p>
    * <code>ReservedNormalizedUnits</code> </p> </li> <li> <p>
    * <code>TotalRunningNormalizedUnits</code> </p> </li> <li> <p> <code>Time</code>
-   * </p> </li> </ul> <p>Supported values for <code>SortOrder</code> are
-   * <code>ASCENDING</code> or <code>DESCENDING</code>.</p>
+   * </p> </li> </ul> <p>If you specify <code>SortBy</code>, you must also specify
+   * <code>SortOrder</code>. There is no default. Supported values for
+   * <code>SortOrder</code> are <code>ASCENDING</code> or
+   * <code>DESCENDING</code>.</p>
    */
   inline const SortDefinition& GetSortBy() const { return m_sortBy; }
   inline bool SortByHasBeenSet() const { return m_sortByHasBeenSet; }

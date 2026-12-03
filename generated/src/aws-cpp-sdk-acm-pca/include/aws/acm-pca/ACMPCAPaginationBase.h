@@ -6,6 +6,8 @@
 #pragma once
 
 #include <aws/acm-pca/model/ListCertificateAuthoritiesPaginationTraits.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityAssociationsPaginationTraits.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityReplicasPaginationTraits.h>
 #include <aws/acm-pca/model/ListPermissionsPaginationTraits.h>
 #include <aws/acm-pca/model/ListTagsPaginationTraits.h>
 #include <aws/core/client/UserAgent.h>
@@ -28,6 +30,30 @@ class ACMPCAPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCertificateAuthoritiesRequest,
                                              Pagination::ListCertificateAuthoritiesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListCertificateAuthorityAssociations operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCertificateAuthorityAssociationsRequest,
+                                    Pagination::ListCertificateAuthorityAssociationsPaginationTraits<DerivedClient>>
+  ListCertificateAuthorityAssociationsPaginator(const Model::ListCertificateAuthorityAssociationsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCertificateAuthorityAssociationsRequest,
+                                             Pagination::ListCertificateAuthorityAssociationsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListCertificateAuthorityReplicas operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCertificateAuthorityReplicasRequest,
+                                    Pagination::ListCertificateAuthorityReplicasPaginationTraits<DerivedClient>>
+  ListCertificateAuthorityReplicasPaginator(const Model::ListCertificateAuthorityReplicasRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCertificateAuthorityReplicasRequest,
+                                             Pagination::ListCertificateAuthorityReplicasPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

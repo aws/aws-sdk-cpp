@@ -19,10 +19,6 @@ Aws::String StartSessionRequest::SerializePayload() const {
     payload.WithString("Description", m_description);
   }
 
-  if (m_workGroupHasBeenSet) {
-    payload.WithString("WorkGroup", m_workGroup);
-  }
-
   if (m_engineConfigurationHasBeenSet) {
     payload.WithObject("EngineConfiguration", m_engineConfiguration.Jsonize());
   }
@@ -60,10 +56,4 @@ Aws::String StartSessionRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection StartSessionRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.StartSession"));
-  return headers;
 }

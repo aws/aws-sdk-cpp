@@ -103,9 +103,12 @@ class UpdateLoginProfileRequest : public IAMRequest {
   ///@{
   /**
    * <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session
-   * for the specified IAM user. This setting can have a value from 1 hour (3600
-   * seconds) to 90 days (7776000 seconds), inclusive, and replaces any value
-   * currently configured for the user.</p> <p>If you omit both this parameter and
+   * that uses the specified IAM user's login profile (user name and password). This
+   * setting can have a value from 1 hour (3600 seconds) to 90 days (7776000
+   * seconds), inclusive.</p> <p>This setting applies only to sessions created
+   * through OAuth-based flows (<code>signin:CreateOAuth2Token</code>). It does not
+   * affect Amazon Web Services Management Console browser sessions or traditional
+   * STS sessions.</p> <p>If you omit both this parameter and
    * <code>ResetMaxSigninSessionDuration</code>, the current setting is unchanged.
    * You cannot specify this parameter and set
    * <code>ResetMaxSigninSessionDuration</code> to <code>true</code> in the same
@@ -129,11 +132,10 @@ class UpdateLoginProfileRequest : public IAMRequest {
 
   ///@{
   /**
-   * <p>Specifies whether to clear the maximum sign-in session duration for the
-   * specified IAM user. Set this value to <code>true</code> to return the setting to
-   * its unset state, so that the existing sign-in session behavior applies. When the
-   * setting is unset, the user's <code>MaxSigninSessionDuration</code> is omitted
-   * from responses.</p> <p>If you set this value to <code>false</code> or omit it,
+   * <p>Specifies whether to clear the maximum sign-in session duration on the
+   * specified IAM user's login profile. Set this value to <code>true</code> to
+   * return the setting to its unset state, so that the existing sign-in session
+   * behavior applies.</p> <p>If you set this value to <code>false</code> or omit it,
    * the current setting is not cleared. You cannot set this value to
    * <code>true</code> and specify <code>MaxSigninSessionDuration</code> in the same
    * request. Clearing a setting that is already unset has no effect.</p>

@@ -17,10 +17,14 @@
 #include <aws/lakeformation/LakeFormationWaiter.h>
 #include <aws/lakeformation/LakeFormation_EXPORTS.h>
 #include <aws/lakeformation/internal/LakeFormationEndpointRules.h>
+#include <aws/lakeformation/model/AccessContribution.h>
+#include <aws/lakeformation/model/AccessDecision.h>
 #include <aws/lakeformation/model/AddLFTagsToResourceRequest.h>
 #include <aws/lakeformation/model/AddLFTagsToResourceResult.h>
 #include <aws/lakeformation/model/AddObjectInput.h>
 #include <aws/lakeformation/model/AllRowsWildcard.h>
+#include <aws/lakeformation/model/AnalyzeAccessRequest.h>
+#include <aws/lakeformation/model/AnalyzeAccessResult.h>
 #include <aws/lakeformation/model/AnyResource.h>
 #include <aws/lakeformation/model/AnyResourceSupportedTypes.h>
 #include <aws/lakeformation/model/ApplicationStatus.h>
@@ -38,6 +42,7 @@
 #include <aws/lakeformation/model/CancelTransactionRequest.h>
 #include <aws/lakeformation/model/CancelTransactionResult.h>
 #include <aws/lakeformation/model/CatalogResource.h>
+#include <aws/lakeformation/model/CellFilter.h>
 #include <aws/lakeformation/model/Column.h>
 #include <aws/lakeformation/model/ColumnLFTag.h>
 #include <aws/lakeformation/model/ColumnWildcard.h>
@@ -45,6 +50,8 @@
 #include <aws/lakeformation/model/CommitTransactionResult.h>
 #include <aws/lakeformation/model/ComparisonOperator.h>
 #include <aws/lakeformation/model/Condition.h>
+#include <aws/lakeformation/model/ContextAttribute.h>
+#include <aws/lakeformation/model/ContextAttributeProviderType.h>
 #include <aws/lakeformation/model/CreateDataCellsFilterRequest.h>
 #include <aws/lakeformation/model/CreateDataCellsFilterResult.h>
 #include <aws/lakeformation/model/CreateLFTagExpressionRequest.h>
@@ -97,6 +104,8 @@
 #include <aws/lakeformation/model/ExtendTransactionRequest.h>
 #include <aws/lakeformation/model/ExtendTransactionResult.h>
 #include <aws/lakeformation/model/ExternalFilteringConfiguration.h>
+#include <aws/lakeformation/model/FederationSourceErrorCode.h>
+#include <aws/lakeformation/model/FederationSourceException.h>
 #include <aws/lakeformation/model/FieldNameString.h>
 #include <aws/lakeformation/model/FilterCondition.h>
 #include <aws/lakeformation/model/GetDataCellsFilterRequest.h>
@@ -140,6 +149,7 @@
 #include <aws/lakeformation/model/GetWorkUnitsResult.h>
 #include <aws/lakeformation/model/GrantPermissionsRequest.h>
 #include <aws/lakeformation/model/GrantPermissionsResult.h>
+#include <aws/lakeformation/model/IdpSettings.h>
 #include <aws/lakeformation/model/LFTag.h>
 #include <aws/lakeformation/model/LFTagError.h>
 #include <aws/lakeformation/model/LFTagExpression.h>
@@ -191,6 +201,7 @@
 #include <aws/lakeformation/model/QueryPlanningContext.h>
 #include <aws/lakeformation/model/QuerySessionContext.h>
 #include <aws/lakeformation/model/QueryStateString.h>
+#include <aws/lakeformation/model/RLSContribution.h>
 #include <aws/lakeformation/model/RLSPolicy.h>
 #include <aws/lakeformation/model/RLSPolicyAttachment.h>
 #include <aws/lakeformation/model/RLSPolicyResource.h>
@@ -215,6 +226,7 @@
 #include <aws/lakeformation/model/SearchTablesByLFTagsPaginationTraits.h>
 #include <aws/lakeformation/model/SearchTablesByLFTagsRequest.h>
 #include <aws/lakeformation/model/SearchTablesByLFTagsResult.h>
+#include <aws/lakeformation/model/SelectActionDetails.h>
 #include <aws/lakeformation/model/ServiceAuthorization.h>
 #include <aws/lakeformation/model/ServiceIntegrationUnion.h>
 #include <aws/lakeformation/model/StartQueryPlanningRequest.h>

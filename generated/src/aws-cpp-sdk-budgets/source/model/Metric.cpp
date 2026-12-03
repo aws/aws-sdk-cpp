@@ -23,6 +23,8 @@ static const int NetAmortizedCost_HASH = HashingUtils::HashString("NetAmortizedC
 static const int UsageQuantity_HASH = HashingUtils::HashString("UsageQuantity");
 static const int NormalizedUsageAmount_HASH = HashingUtils::HashString("NormalizedUsageAmount");
 static const int Hours_HASH = HashingUtils::HashString("Hours");
+static const int PublicOnDemandCost_HASH = HashingUtils::HashString("PublicOnDemandCost");
+static const int EstimatedContractedCost_HASH = HashingUtils::HashString("EstimatedContractedCost");
 
 Metric GetMetricForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -42,6 +44,10 @@ Metric GetMetricForName(const Aws::String& name) {
     return Metric::NormalizedUsageAmount;
   } else if (hashCode == Hours_HASH) {
     return Metric::Hours;
+  } else if (hashCode == PublicOnDemandCost_HASH) {
+    return Metric::PublicOnDemandCost;
+  } else if (hashCode == EstimatedContractedCost_HASH) {
+    return Metric::EstimatedContractedCost;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -72,6 +78,10 @@ Aws::String GetNameForMetric(Metric enumValue) {
       return "NormalizedUsageAmount";
     case Metric::Hours:
       return "Hours";
+    case Metric::PublicOnDemandCost:
+      return "PublicOnDemandCost";
+    case Metric::EstimatedContractedCost:
+      return "EstimatedContractedCost";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

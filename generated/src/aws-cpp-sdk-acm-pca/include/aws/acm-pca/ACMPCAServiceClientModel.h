@@ -19,7 +19,9 @@
 /* End of generic header includes */
 
 /* Service model headers required in ACMPCAClient header */
+#include <aws/acm-pca/model/BatchCreateCertificateAuthorityReplicaResult.h>
 #include <aws/acm-pca/model/CreateCertificateAuthorityAuditReportResult.h>
+#include <aws/acm-pca/model/CreateCertificateAuthorityReplicaResult.h>
 #include <aws/acm-pca/model/CreateCertificateAuthorityResult.h>
 #include <aws/acm-pca/model/DescribeCertificateAuthorityAuditReportResult.h>
 #include <aws/acm-pca/model/DescribeCertificateAuthorityResult.h>
@@ -30,6 +32,8 @@
 #include <aws/acm-pca/model/IssueCertificateResult.h>
 #include <aws/acm-pca/model/ListCertificateAuthoritiesRequest.h>
 #include <aws/acm-pca/model/ListCertificateAuthoritiesResult.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityAssociationsResult.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityReplicasResult.h>
 #include <aws/acm-pca/model/ListPermissionsResult.h>
 #include <aws/acm-pca/model/ListTagsResult.h>
 #include <aws/core/NoResult.h>
@@ -66,10 +70,14 @@ using ACMPCAEndpointProvider = Aws::ACMPCA::Endpoint::ACMPCAEndpointProvider;
 
 namespace Model {
 /* Service model forward declarations required in ACMPCAClient header */
+class BatchCreateCertificateAuthorityReplicaRequest;
 class CreateCertificateAuthorityRequest;
+class CreateCertificateAuthorityAssociationRequest;
 class CreateCertificateAuthorityAuditReportRequest;
+class CreateCertificateAuthorityReplicaRequest;
 class CreatePermissionRequest;
 class DeleteCertificateAuthorityRequest;
+class DeleteCertificateAuthorityAssociationRequest;
 class DeletePermissionRequest;
 class DeletePolicyRequest;
 class DescribeCertificateAuthorityRequest;
@@ -81,6 +89,8 @@ class GetPolicyRequest;
 class ImportCertificateAuthorityCertificateRequest;
 class IssueCertificateRequest;
 class ListCertificateAuthoritiesRequest;
+class ListCertificateAuthorityAssociationsRequest;
+class ListCertificateAuthorityReplicasRequest;
 class ListPermissionsRequest;
 class ListTagsRequest;
 class PutPolicyRequest;
@@ -92,10 +102,14 @@ class UpdateCertificateAuthorityRequest;
 /* End of service model forward declarations required in ACMPCAClient header */
 
 /* Service model Outcome class definitions */
+typedef Aws::Utils::Outcome<BatchCreateCertificateAuthorityReplicaResult, ACMPCAError> BatchCreateCertificateAuthorityReplicaOutcome;
 typedef Aws::Utils::Outcome<CreateCertificateAuthorityResult, ACMPCAError> CreateCertificateAuthorityOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> CreateCertificateAuthorityAssociationOutcome;
 typedef Aws::Utils::Outcome<CreateCertificateAuthorityAuditReportResult, ACMPCAError> CreateCertificateAuthorityAuditReportOutcome;
+typedef Aws::Utils::Outcome<CreateCertificateAuthorityReplicaResult, ACMPCAError> CreateCertificateAuthorityReplicaOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> CreatePermissionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> DeleteCertificateAuthorityOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> DeleteCertificateAuthorityAssociationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> DeletePermissionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> DeletePolicyOutcome;
 typedef Aws::Utils::Outcome<DescribeCertificateAuthorityResult, ACMPCAError> DescribeCertificateAuthorityOutcome;
@@ -107,6 +121,8 @@ typedef Aws::Utils::Outcome<GetPolicyResult, ACMPCAError> GetPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> ImportCertificateAuthorityCertificateOutcome;
 typedef Aws::Utils::Outcome<IssueCertificateResult, ACMPCAError> IssueCertificateOutcome;
 typedef Aws::Utils::Outcome<ListCertificateAuthoritiesResult, ACMPCAError> ListCertificateAuthoritiesOutcome;
+typedef Aws::Utils::Outcome<ListCertificateAuthorityAssociationsResult, ACMPCAError> ListCertificateAuthorityAssociationsOutcome;
+typedef Aws::Utils::Outcome<ListCertificateAuthorityReplicasResult, ACMPCAError> ListCertificateAuthorityReplicasOutcome;
 typedef Aws::Utils::Outcome<ListPermissionsResult, ACMPCAError> ListPermissionsOutcome;
 typedef Aws::Utils::Outcome<ListTagsResult, ACMPCAError> ListTagsOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> PutPolicyOutcome;
@@ -118,10 +134,14 @@ typedef Aws::Utils::Outcome<Aws::NoResult, ACMPCAError> UpdateCertificateAuthori
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
+typedef std::future<BatchCreateCertificateAuthorityReplicaOutcome> BatchCreateCertificateAuthorityReplicaOutcomeCallable;
 typedef std::future<CreateCertificateAuthorityOutcome> CreateCertificateAuthorityOutcomeCallable;
+typedef std::future<CreateCertificateAuthorityAssociationOutcome> CreateCertificateAuthorityAssociationOutcomeCallable;
 typedef std::future<CreateCertificateAuthorityAuditReportOutcome> CreateCertificateAuthorityAuditReportOutcomeCallable;
+typedef std::future<CreateCertificateAuthorityReplicaOutcome> CreateCertificateAuthorityReplicaOutcomeCallable;
 typedef std::future<CreatePermissionOutcome> CreatePermissionOutcomeCallable;
 typedef std::future<DeleteCertificateAuthorityOutcome> DeleteCertificateAuthorityOutcomeCallable;
+typedef std::future<DeleteCertificateAuthorityAssociationOutcome> DeleteCertificateAuthorityAssociationOutcomeCallable;
 typedef std::future<DeletePermissionOutcome> DeletePermissionOutcomeCallable;
 typedef std::future<DeletePolicyOutcome> DeletePolicyOutcomeCallable;
 typedef std::future<DescribeCertificateAuthorityOutcome> DescribeCertificateAuthorityOutcomeCallable;
@@ -133,6 +153,8 @@ typedef std::future<GetPolicyOutcome> GetPolicyOutcomeCallable;
 typedef std::future<ImportCertificateAuthorityCertificateOutcome> ImportCertificateAuthorityCertificateOutcomeCallable;
 typedef std::future<IssueCertificateOutcome> IssueCertificateOutcomeCallable;
 typedef std::future<ListCertificateAuthoritiesOutcome> ListCertificateAuthoritiesOutcomeCallable;
+typedef std::future<ListCertificateAuthorityAssociationsOutcome> ListCertificateAuthorityAssociationsOutcomeCallable;
+typedef std::future<ListCertificateAuthorityReplicasOutcome> ListCertificateAuthorityReplicasOutcomeCallable;
 typedef std::future<ListPermissionsOutcome> ListPermissionsOutcomeCallable;
 typedef std::future<ListTagsOutcome> ListTagsOutcomeCallable;
 typedef std::future<PutPolicyOutcome> PutPolicyOutcomeCallable;
@@ -147,19 +169,35 @@ typedef std::future<UpdateCertificateAuthorityOutcome> UpdateCertificateAuthorit
 class ACMPCAClient;
 
 /* Service model async handlers definitions */
+typedef std::function<void(const ACMPCAClient*, const Model::BatchCreateCertificateAuthorityReplicaRequest&,
+                           const Model::BatchCreateCertificateAuthorityReplicaOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchCreateCertificateAuthorityReplicaResponseReceivedHandler;
 typedef std::function<void(const ACMPCAClient*, const Model::CreateCertificateAuthorityRequest&,
                            const Model::CreateCertificateAuthorityOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateCertificateAuthorityResponseReceivedHandler;
+typedef std::function<void(const ACMPCAClient*, const Model::CreateCertificateAuthorityAssociationRequest&,
+                           const Model::CreateCertificateAuthorityAssociationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateCertificateAuthorityAssociationResponseReceivedHandler;
 typedef std::function<void(const ACMPCAClient*, const Model::CreateCertificateAuthorityAuditReportRequest&,
                            const Model::CreateCertificateAuthorityAuditReportOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateCertificateAuthorityAuditReportResponseReceivedHandler;
+typedef std::function<void(const ACMPCAClient*, const Model::CreateCertificateAuthorityReplicaRequest&,
+                           const Model::CreateCertificateAuthorityReplicaOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateCertificateAuthorityReplicaResponseReceivedHandler;
 typedef std::function<void(const ACMPCAClient*, const Model::CreatePermissionRequest&, const Model::CreatePermissionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreatePermissionResponseReceivedHandler;
 typedef std::function<void(const ACMPCAClient*, const Model::DeleteCertificateAuthorityRequest&,
                            const Model::DeleteCertificateAuthorityOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteCertificateAuthorityResponseReceivedHandler;
+typedef std::function<void(const ACMPCAClient*, const Model::DeleteCertificateAuthorityAssociationRequest&,
+                           const Model::DeleteCertificateAuthorityAssociationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteCertificateAuthorityAssociationResponseReceivedHandler;
 typedef std::function<void(const ACMPCAClient*, const Model::DeletePermissionRequest&, const Model::DeletePermissionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeletePermissionResponseReceivedHandler;
@@ -197,6 +235,14 @@ typedef std::function<void(const ACMPCAClient*, const Model::IssueCertificateReq
 typedef std::function<void(const ACMPCAClient*, const Model::ListCertificateAuthoritiesRequest&,
                            const Model::ListCertificateAuthoritiesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListCertificateAuthoritiesResponseReceivedHandler;
+typedef std::function<void(const ACMPCAClient*, const Model::ListCertificateAuthorityAssociationsRequest&,
+                           const Model::ListCertificateAuthorityAssociationsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListCertificateAuthorityAssociationsResponseReceivedHandler;
+typedef std::function<void(const ACMPCAClient*, const Model::ListCertificateAuthorityReplicasRequest&,
+                           const Model::ListCertificateAuthorityReplicasOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListCertificateAuthorityReplicasResponseReceivedHandler;
 typedef std::function<void(const ACMPCAClient*, const Model::ListPermissionsRequest&, const Model::ListPermissionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListPermissionsResponseReceivedHandler;

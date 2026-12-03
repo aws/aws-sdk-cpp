@@ -37,11 +37,14 @@
 #include <aws/networkmanager/model/ListSSERegionsPaginationTraits.h>
 #include <aws/networkmanager/model/ListContextsPaginationTraits.h>
 #include <aws/networkmanager/model/GetNetworkResourceRelationshipsPaginationTraits.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsPaginationTraits.h>
 #include <aws/networkmanager/model/GetConnectPeerAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/GetLinkAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworksPaginationTraits.h>
 #include <aws/networkmanager/model/ListCoreNetworkPrefixListAssociationsPaginationTraits.h>
 #include <aws/networkmanager/model/GetNetworkRoutesPaginationTraits.h>
+#include <aws/networkmanager/model/ListNetworkScopesPaginationTraits.h>
 
 #include <aws/testing/AwsCppSdkGTestSuite.h>
 

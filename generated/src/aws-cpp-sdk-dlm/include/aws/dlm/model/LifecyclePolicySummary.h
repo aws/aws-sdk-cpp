@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/dlm/DLM_EXPORTS.h>
 #include <aws/dlm/model/GettablePolicyStateValues.h>
+#include <aws/dlm/model/PolicyClassValues.h>
 #include <aws/dlm/model/PolicyTypeValues.h>
 
 #include <utility>
@@ -149,6 +150,24 @@ class LifecyclePolicySummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The class of the lifecycle policy. Returned only for policies that have a
+   * class. Currently, the only value returned is
+   * <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+   */
+  inline PolicyClassValues GetPolicyClass() const { return m_policyClass; }
+  inline bool PolicyClassHasBeenSet() const { return m_policyClassHasBeenSet; }
+  inline void SetPolicyClass(PolicyClassValues value) {
+    m_policyClassHasBeenSet = true;
+    m_policyClass = value;
+  }
+  inline LifecyclePolicySummary& WithPolicyClass(PolicyClassValues value) {
+    SetPolicyClass(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_policyId;
 
@@ -161,12 +180,15 @@ class LifecyclePolicySummary {
   PolicyTypeValues m_policyType{PolicyTypeValues::NOT_SET};
 
   bool m_defaultPolicy{false};
+
+  PolicyClassValues m_policyClass{PolicyClassValues::NOT_SET};
   bool m_policyIdHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_stateHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_policyTypeHasBeenSet = false;
   bool m_defaultPolicyHasBeenSet = false;
+  bool m_policyClassHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -118,5 +118,9 @@ Aws::String CreateAgentRuntimeRequest::SerializePayload() const {
     payload.WithArray("resourceConfigurations", std::move(resourceConfigurationsJsonList));
   }
 
+  if (m_workloadIdentityTemplateArnHasBeenSet) {
+    payload.WithString("workloadIdentityTemplateArn", m_workloadIdentityTemplateArn);
+  }
+
   return payload.View().WriteReadable();
 }

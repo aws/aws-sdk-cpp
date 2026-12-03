@@ -23,7 +23,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>A summary of an integration returned in list responses.</p><p><h3>See
+ * <p>Summary of a Continuum integration returned in list responses.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IntegrationSummary">AWS
  * API Reference</a></p>
@@ -158,6 +158,25 @@ class IntegrationSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>ARN of the customer managed KMS key, if the integration was created with
+   * one.</p>
+   */
+  inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
+  inline bool KmsKeyIdHasBeenSet() const { return m_kmsKeyIdHasBeenSet; }
+  template <typename KmsKeyIdT = Aws::String>
+  void SetKmsKeyId(KmsKeyIdT&& value) {
+    m_kmsKeyIdHasBeenSet = true;
+    m_kmsKeyId = std::forward<KmsKeyIdT>(value);
+  }
+  template <typename KmsKeyIdT = Aws::String>
+  IntegrationSummary& WithKmsKeyId(KmsKeyIdT&& value) {
+    SetKmsKeyId(std::forward<KmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_integrationId;
 
@@ -172,6 +191,8 @@ class IntegrationSummary {
   Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
+
+  Aws::String m_kmsKeyId;
   bool m_integrationIdHasBeenSet = false;
   bool m_integrationArnHasBeenSet = false;
   bool m_nameHasBeenSet = false;
@@ -179,6 +200,7 @@ class IntegrationSummary {
   bool m_providerDetailsHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
+  bool m_kmsKeyIdHasBeenSet = false;
 };
 
 }  // namespace Model

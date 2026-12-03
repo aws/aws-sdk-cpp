@@ -52,7 +52,8 @@ class EnvironmentRepositorySource {
 
   ///@{
   /**
-   * <p>Repository selected from that integration in owner/repository form.</p>
+   * <p>Repository selected from that integration: owner/repository for GitHub, or
+   * the project's full (possibly nested) path for GitLab.</p>
    */
   inline const Aws::String& GetRepository() const { return m_repository; }
   inline bool RepositoryHasBeenSet() const { return m_repositoryHasBeenSet; }

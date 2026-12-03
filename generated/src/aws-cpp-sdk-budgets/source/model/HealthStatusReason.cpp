@@ -19,6 +19,7 @@ static const int BILLING_VIEW_NO_ACCESS_HASH = HashingUtils::HashString("BILLING
 static const int BILLING_VIEW_UNHEALTHY_HASH = HashingUtils::HashString("BILLING_VIEW_UNHEALTHY");
 static const int FILTER_INVALID_HASH = HashingUtils::HashString("FILTER_INVALID");
 static const int MULTI_YEAR_HISTORICAL_DATA_DISABLED_HASH = HashingUtils::HashString("MULTI_YEAR_HISTORICAL_DATA_DISABLED");
+static const int IDENTITY_CENTER_PREFERENCE_CHANGED_HASH = HashingUtils::HashString("IDENTITY_CENTER_PREFERENCE_CHANGED");
 
 HealthStatusReason GetHealthStatusReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ HealthStatusReason GetHealthStatusReasonForName(const Aws::String& name) {
     return HealthStatusReason::FILTER_INVALID;
   } else if (hashCode == MULTI_YEAR_HISTORICAL_DATA_DISABLED_HASH) {
     return HealthStatusReason::MULTI_YEAR_HISTORICAL_DATA_DISABLED;
+  } else if (hashCode == IDENTITY_CENTER_PREFERENCE_CHANGED_HASH) {
+    return HealthStatusReason::IDENTITY_CENTER_PREFERENCE_CHANGED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForHealthStatusReason(HealthStatusReason enumValue) {
       return "FILTER_INVALID";
     case HealthStatusReason::MULTI_YEAR_HISTORICAL_DATA_DISABLED:
       return "MULTI_YEAR_HISTORICAL_DATA_DISABLED";
+    case HealthStatusReason::IDENTITY_CENTER_PREFERENCE_CHANGED:
+      return "IDENTITY_CENTER_PREFERENCE_CHANGED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

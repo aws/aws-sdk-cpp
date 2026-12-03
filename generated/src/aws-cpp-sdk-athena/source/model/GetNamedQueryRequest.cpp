@@ -12,18 +12,4 @@ using namespace Aws::Athena::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
 
-Aws::String GetNamedQueryRequest::SerializePayload() const {
-  JsonValue payload;
-
-  if (m_namedQueryIdHasBeenSet) {
-    payload.WithString("NamedQueryId", m_namedQueryId);
-  }
-
-  return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection GetNamedQueryRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.GetNamedQuery"));
-  return headers;
-}
+Aws::String GetNamedQueryRequest::SerializePayload() const { return {}; }

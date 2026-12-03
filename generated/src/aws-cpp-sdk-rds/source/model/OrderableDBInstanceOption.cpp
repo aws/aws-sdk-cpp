@@ -282,6 +282,12 @@ OrderableDBInstanceOption& OrderableDBInstanceOption::operator=(const XmlNode& x
 
       m_availableAdditionalStorageVolumesOptionsHasBeenSet = true;
     }
+    XmlNode supportsDBClusterGroupNode = resultNode.FirstChild("SupportsDBClusterGroup");
+    if (!supportsDBClusterGroupNode.IsNull()) {
+      m_supportsDBClusterGroup = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsDBClusterGroupNode.GetText()).c_str()).c_str());
+      m_supportsDBClusterGroupHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -484,6 +490,10 @@ void OrderableDBInstanceOption::OutputToStream(Aws::OStream& oStream, const char
       item.OutputToStream(oStream, availableAdditionalStorageVolumesOptionsSs.str().c_str());
     }
   }
+
+  if (m_supportsDBClusterGroupHasBeenSet) {
+    oStream << location << index << locationValue << ".SupportsDBClusterGroup=" << std::boolalpha << m_supportsDBClusterGroup << "&";
+  }
 }
 
 void OrderableDBInstanceOption::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -633,6 +643,9 @@ void OrderableDBInstanceOption::OutputToStream(Aws::OStream& oStream, const char
                                                  << availableAdditionalStorageVolumesOptionsIdx++;
       item.OutputToStream(oStream, availableAdditionalStorageVolumesOptionsSs.str().c_str());
     }
+  }
+  if (m_supportsDBClusterGroupHasBeenSet) {
+    oStream << location << ".SupportsDBClusterGroup=" << std::boolalpha << m_supportsDBClusterGroup << "&";
   }
 }
 

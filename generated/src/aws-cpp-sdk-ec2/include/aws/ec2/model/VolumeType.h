@@ -10,7 +10,7 @@
 namespace Aws {
 namespace EC2 {
 namespace Model {
-enum class VolumeType { NOT_SET, standard, io1, io2, gp2, sc1, st1, gp3 };
+enum class VolumeType { NOT_SET, standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a };
 
 namespace VolumeTypeMapper {
 AWS_EC2_API VolumeType GetVolumeTypeForName(const Aws::String& name);

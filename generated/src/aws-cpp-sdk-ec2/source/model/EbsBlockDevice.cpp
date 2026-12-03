@@ -72,6 +72,11 @@ EbsBlockDevice& EbsBlockDevice::operator=(const XmlNode& xmlNode) {
       m_availabilityZone = Aws::Utils::Xml::DecodeEscapedXmlText(availabilityZoneNode.GetText());
       m_availabilityZoneHasBeenSet = true;
     }
+    XmlNode multiAvailabilityZoneConfigurationNode = resultNode.FirstChild("multiAvailabilityZoneConfiguration");
+    if (!multiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_multiAvailabilityZoneConfiguration = multiAvailabilityZoneConfigurationNode;
+      m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
     XmlNode encryptedNode = resultNode.FirstChild("encrypted");
     if (!encryptedNode.IsNull()) {
       m_encrypted =
@@ -138,6 +143,12 @@ void EbsBlockDevice::OutputToStream(Aws::OStream& oStream, const char* location,
     oStream << location << index << locationValue << ".AvailabilityZone=" << StringUtils::URLEncode(m_availabilityZone.c_str()) << "&";
   }
 
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::StringStream multiAvailabilityZoneConfigurationLocationAndMemberSs;
+    multiAvailabilityZoneConfigurationLocationAndMemberSs << location << index << locationValue << ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMemberSs.str().c_str());
+  }
+
   if (m_encryptedHasBeenSet) {
     oStream << location << index << locationValue << ".Encrypted=" << std::boolalpha << m_encrypted << "&";
   }
@@ -182,6 +193,11 @@ void EbsBlockDevice::OutputToStream(Aws::OStream& oStream, const char* location)
   }
   if (m_availabilityZoneHasBeenSet) {
     oStream << location << ".AvailabilityZone=" << StringUtils::URLEncode(m_availabilityZone.c_str()) << "&";
+  }
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::String multiAvailabilityZoneConfigurationLocationAndMember(location);
+    multiAvailabilityZoneConfigurationLocationAndMember += ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMember.c_str());
   }
   if (m_encryptedHasBeenSet) {
     oStream << location << ".Encrypted=" << std::boolalpha << m_encrypted << "&";

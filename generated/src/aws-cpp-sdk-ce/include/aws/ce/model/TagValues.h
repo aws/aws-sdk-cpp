@@ -22,14 +22,22 @@ namespace CostExplorer {
 namespace Model {
 
 /**
- * <p>The values that are available for a tag.</p> <p>If <code>Values</code> and
- * <code>Key</code> aren't specified, the <code>ABSENT</code>
- * <code>MatchOption</code> is applied to all tags. That is, it's filtered on
- * resources with no tags.</p> <p>If <code>Key</code> is provided and
- * <code>Values</code> isn't specified, the <code>ABSENT</code>
- * <code>MatchOption</code> is applied to the tag <code>Key</code> only. That is,
- * it's filtered on resources without the given tag key.</p><p><h3>See Also:</h3>
- * <a href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/TagValues">AWS API
+ * <p>The values that are available for a tag.</p> <p>In operations that support
+ * <code>ABSENT</code>, such as <code>GetCostAndUsage</code>, you can filter on
+ * resources with no tags. Set <code>MatchOptions</code> to <code>ABSENT</code> and
+ * omit <code>Key</code> and <code>Values</code>. Not all operations support
+ * <code>ABSENT</code>. For example, <code>GetReservationCoverage</code> and
+ * <code>GetSavingsPlansCoverage</code> don't.</p> <p>To filter on resources
+ * without a given tag key, set <code>MatchOptions</code> to <code>ABSENT</code>,
+ * specify the <code>Key</code>, and omit <code>Values</code>.</p> <p>A
+ * <code>Key</code> without <code>Values</code> doesn't apply <code>ABSENT</code>.
+ * In Cost Explorer operations such as <code>GetCostAndUsage</code>, unless
+ * <code>MatchOptions</code> includes <code>ABSENT</code>, you must specify both
+ * <code>Key</code> and <code>Values</code>, or the request fails with a
+ * <code>ValidationException</code>.</p> <p>If <code>MatchOptions</code> includes
+ * <code>ABSENT</code> and you also specify <code>Values</code>, the request fails
+ * with a <code>ValidationException</code>.</p><p><h3>See Also:</h3>   <a
+ * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/TagValues">AWS API
  * Reference</a></p>
  */
 class TagValues {
@@ -41,7 +49,10 @@ class TagValues {
 
   ///@{
   /**
-   * <p>The key for the tag.</p>
+   * <p>The key for the tag.</p> <p>Specify user-defined tag keys without the
+   * <code>user:</code> prefix. For example, use <code>team</code>, not
+   * <code>user:team</code>. Tag keys that Amazon Web Services generates keep their
+   * <code>aws:</code> prefix.</p>
    */
   inline const Aws::String& GetKey() const { return m_key; }
   inline bool KeyHasBeenSet() const { return m_keyHasBeenSet; }
@@ -83,10 +94,15 @@ class TagValues {
 
   ///@{
   /**
-   * <p>The match options that you can use to filter your results.
-   * <code>MatchOptions</code> is only applicable for actions related to cost
-   * category. The default values for <code>MatchOptions</code> are
-   * <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>
+   * <p>The match options that you can use to filter your results. The supported
+   * values depend on the operation. Refer to the documentation for each specific API
+   * to see what is supported. For example, <code>GetCostAndUsage</code> supports the
+   * following values:</p> <ul> <li> <p> <code>EQUALS</code> - Matches values
+   * exactly.</p> </li> <li> <p> <code>ABSENT</code> - Matches costs that don't have
+   * a value for the key.</p> </li> <li> <p> <code>CASE_SENSITIVE</code> - Matches
+   * values with case sensitivity.</p> </li> </ul> <p>The default values for
+   * <code>MatchOptions</code> are <code>EQUALS</code> and
+   * <code>CASE_SENSITIVE</code>.</p>
    */
   inline const Aws::Vector<MatchOption>& GetMatchOptions() const { return m_matchOptions; }
   inline bool MatchOptionsHasBeenSet() const { return m_matchOptionsHasBeenSet; }

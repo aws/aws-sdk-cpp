@@ -15,10 +15,6 @@ using namespace Aws::Utils;
 Aws::String UpdateNotebookRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_notebookIdHasBeenSet) {
-    payload.WithString("NotebookId", m_notebookId);
-  }
-
   if (m_payloadHasBeenSet) {
     payload.WithString("Payload", m_payload);
   }
@@ -36,10 +32,4 @@ Aws::String UpdateNotebookRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection UpdateNotebookRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.UpdateNotebook"));
-  return headers;
 }

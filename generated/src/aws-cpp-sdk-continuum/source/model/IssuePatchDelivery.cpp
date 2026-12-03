@@ -41,6 +41,13 @@ IssuePatchDelivery& IssuePatchDelivery::operator=(JsonView jsonValue) {
     }
     m_failureReasonsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("skippedReasons")) {
+    Aws::Utils::Array<JsonView> skippedReasonsJsonList = jsonValue.GetArray("skippedReasons");
+    for (unsigned skippedReasonsIndex = 0; skippedReasonsIndex < skippedReasonsJsonList.GetLength(); ++skippedReasonsIndex) {
+      m_skippedReasons.push_back(DeliveryReasonMapper::GetDeliveryReasonForName(skippedReasonsJsonList[skippedReasonsIndex].AsString()));
+    }
+    m_skippedReasonsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -70,6 +77,15 @@ JsonValue IssuePatchDelivery::Jsonize() const {
           DeliveryReasonMapper::GetNameForDeliveryReason(m_failureReasons[failureReasonsIndex]));
     }
     payload.WithArray("failureReasons", std::move(failureReasonsJsonList));
+  }
+
+  if (m_skippedReasonsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> skippedReasonsJsonList(m_skippedReasons.size());
+    for (unsigned skippedReasonsIndex = 0; skippedReasonsIndex < skippedReasonsJsonList.GetLength(); ++skippedReasonsIndex) {
+      skippedReasonsJsonList[skippedReasonsIndex].AsString(
+          DeliveryReasonMapper::GetNameForDeliveryReason(m_skippedReasons[skippedReasonsIndex]));
+    }
+    payload.WithArray("skippedReasons", std::move(skippedReasonsJsonList));
   }
 
   return payload;

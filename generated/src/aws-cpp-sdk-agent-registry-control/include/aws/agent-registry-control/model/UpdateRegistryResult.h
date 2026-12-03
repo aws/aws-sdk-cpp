@@ -10,6 +10,7 @@
 #include <aws/agent-registry-control/model/CustomMetadataSchemaConfiguration.h>
 #include <aws/agent-registry-control/model/DiscoveryConfiguration.h>
 #include <aws/agent-registry-control/model/EncryptionConfiguration.h>
+#include <aws/agent-registry-control/model/RecordVisibilityConfigurationState.h>
 #include <aws/agent-registry-control/model/RegistryStatus.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
@@ -233,6 +234,27 @@ class UpdateRegistryResult {
 
   ///@{
   /**
+   * <p>The registry's record visibility configuration and any pending change, as
+   * this update leaves them. Absent when the registry has no configuration and no
+   * pending change.</p>
+   */
+  inline const RecordVisibilityConfigurationState& GetRecordVisibilityConfigurationState() const {
+    return m_recordVisibilityConfigurationState;
+  }
+  template <typename RecordVisibilityConfigurationStateT = RecordVisibilityConfigurationState>
+  void SetRecordVisibilityConfigurationState(RecordVisibilityConfigurationStateT&& value) {
+    m_recordVisibilityConfigurationStateHasBeenSet = true;
+    m_recordVisibilityConfigurationState = std::forward<RecordVisibilityConfigurationStateT>(value);
+  }
+  template <typename RecordVisibilityConfigurationStateT = RecordVisibilityConfigurationState>
+  UpdateRegistryResult& WithRecordVisibilityConfigurationState(RecordVisibilityConfigurationStateT&& value) {
+    SetRecordVisibilityConfigurationState(std::forward<RecordVisibilityConfigurationStateT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The timestamp when the registry was created</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
@@ -304,6 +326,8 @@ class UpdateRegistryResult {
 
   AutoDetection m_autoDetection;
 
+  RecordVisibilityConfigurationState m_recordVisibilityConfigurationState;
+
   Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
@@ -321,6 +345,7 @@ class UpdateRegistryResult {
   bool m_statusHasBeenSet = false;
   bool m_statusReasonHasBeenSet = false;
   bool m_autoDetectionHasBeenSet = false;
+  bool m_recordVisibilityConfigurationStateHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;

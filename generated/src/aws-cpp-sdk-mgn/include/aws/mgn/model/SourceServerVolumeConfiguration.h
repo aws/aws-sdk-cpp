@@ -53,7 +53,7 @@ class SourceServerVolumeConfiguration {
 
   ///@{
   /**
-   * <p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>
+   * <p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>
    */
   inline long long GetIops() const { return m_iops; }
   inline bool IopsHasBeenSet() const { return m_iopsHasBeenSet; }
@@ -69,7 +69,7 @@ class SourceServerVolumeConfiguration {
 
   ///@{
   /**
-   * <p>Throughput in MiB/s, for gp3 volumes only.</p>
+   * <p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>
    */
   inline long long GetThroughput() const { return m_throughput; }
   inline bool ThroughputHasBeenSet() const { return m_throughputHasBeenSet; }

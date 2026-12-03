@@ -20,8 +20,8 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>The request would exceed a service quota. Review your quota and request an
- * increase if needed.</p><p><h3>See Also:</h3>   <a
+ * <p>The request would exceed a service quota. Request a quota increase or reduce
+ * your usage, then try again.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ServiceQuotaExceededException">AWS
  * API Reference</a></p>
  */
@@ -34,7 +34,7 @@ class ServiceQuotaExceededException {
 
   ///@{
   /**
-   * <p>Description of the quota that was exceeded.</p>
+   * <p>Error description.</p>
    */
   inline const Aws::String& GetMessage() const { return m_message; }
   inline bool MessageHasBeenSet() const { return m_messageHasBeenSet; }
@@ -52,7 +52,7 @@ class ServiceQuotaExceededException {
 
   ///@{
   /**
-   * <p>The quota code for the exceeded limit.</p>
+   * <p>Code identifying the quota that would be exceeded.</p>
    */
   inline const Aws::String& GetQuotaCode() const { return m_quotaCode; }
   inline bool QuotaCodeHasBeenSet() const { return m_quotaCodeHasBeenSet; }
@@ -70,7 +70,7 @@ class ServiceQuotaExceededException {
 
   ///@{
   /**
-   * <p>The service code for the exceeded limit.</p>
+   * <p>Code identifying the service that owns the quota.</p>
    */
   inline const Aws::String& GetServiceCode() const { return m_serviceCode; }
   inline bool ServiceCodeHasBeenSet() const { return m_serviceCodeHasBeenSet; }

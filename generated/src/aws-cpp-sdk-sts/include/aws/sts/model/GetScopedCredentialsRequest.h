@@ -44,12 +44,13 @@ class GetScopedCredentialsRequest : public STSRequest {
    * scope down policy cannot exceed 2,048 characters. The JSON policy characters can
    * be any ASCII character from the space character to the end of the valid
    * character list (\u0020 through \u00FF). It can also include the tab (\u0009),
-   * linefeed (\u000A), and carriage return (\u000D) characters.</p>  <p>An
-   * internal conversion compresses the inline scope down policy into a packed binary
-   * format that has a separate limit. If the packed policy exceeds this limit, the
-   * request fails with <code>PackedPolicyTooLarge</code>.</p> <p>If the document is
-   * not valid IAM policy JSON, the request fails with
-   * <code>MalformedPolicyDocument</code>.</p>
+   * linefeed (\u000A), and carriage return (\u000D) characters.</p>  <p>If the
+   * session token exceeds the maximum allowed size,
+   * <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code>
+   * error. Reduce the size of the scope down policy and try again.</p> <p>If the
+   * document is not valid IAM policy JSON, <code>GetScopedCredentials</code> returns
+   * a <code>MalformedPolicyDocument</code> error. Correct the policy document and
+   * try again.</p>
    */
   inline const Aws::String& GetPolicy() const { return m_policy; }
   inline bool PolicyHasBeenSet() const { return m_policyHasBeenSet; }

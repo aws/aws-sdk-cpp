@@ -218,6 +218,27 @@ class CreateRegistryRequest : public AgentRegistryControlRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The registry's record visibility configuration, as a stringified JSON object.
+   * It controls which records each caller can discover. To use this field, you must
+   * also have the <code>agent-registry:PutRecordVisibilityConfiguration</code>
+   * permission on <code>registry/ *</code>.</p>
+   */
+  inline const Aws::String& GetRecordVisibilityConfiguration() const { return m_recordVisibilityConfiguration; }
+  inline bool RecordVisibilityConfigurationHasBeenSet() const { return m_recordVisibilityConfigurationHasBeenSet; }
+  template <typename RecordVisibilityConfigurationT = Aws::String>
+  void SetRecordVisibilityConfiguration(RecordVisibilityConfigurationT&& value) {
+    m_recordVisibilityConfigurationHasBeenSet = true;
+    m_recordVisibilityConfiguration = std::forward<RecordVisibilityConfigurationT>(value);
+  }
+  template <typename RecordVisibilityConfigurationT = Aws::String>
+  CreateRegistryRequest& WithRecordVisibilityConfiguration(RecordVisibilityConfigurationT&& value) {
+    SetRecordVisibilityConfiguration(std::forward<RecordVisibilityConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -236,6 +257,8 @@ class CreateRegistryRequest : public AgentRegistryControlRequest {
   CustomMetadataSchemaConfiguration m_customMetadataSchemaConfiguration;
 
   AutoDetectionConfiguration m_autoDetectionConfiguration;
+
+  Aws::String m_recordVisibilityConfiguration;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_encryptionConfigurationHasBeenSet = false;
@@ -245,6 +268,7 @@ class CreateRegistryRequest : public AgentRegistryControlRequest {
   bool m_approvalConfigurationHasBeenSet = false;
   bool m_customMetadataSchemaConfigurationHasBeenSet = false;
   bool m_autoDetectionConfigurationHasBeenSet = false;
+  bool m_recordVisibilityConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

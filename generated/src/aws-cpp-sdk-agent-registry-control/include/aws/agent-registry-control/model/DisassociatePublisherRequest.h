@@ -29,7 +29,10 @@ class DisassociatePublisherRequest : public AgentRegistryControlRequest {
   AWS_AGENTREGISTRYCONTROL_API Aws::String SerializePayload() const override;
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the registry record to disassociate from
+   * its publisher.</p>
+   */
   inline const Aws::String& GetRecordArn() const { return m_recordArn; }
   inline bool RecordArnHasBeenSet() const { return m_recordArnHasBeenSet; }
   template <typename RecordArnT = Aws::String>

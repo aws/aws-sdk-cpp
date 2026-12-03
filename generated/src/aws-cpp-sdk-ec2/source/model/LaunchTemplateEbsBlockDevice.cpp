@@ -80,6 +80,11 @@ LaunchTemplateEbsBlockDevice& LaunchTemplateEbsBlockDevice::operator=(const XmlN
           StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(ebsCardIndexNode.GetText()).c_str()).c_str());
       m_ebsCardIndexHasBeenSet = true;
     }
+    XmlNode multiAvailabilityZoneConfigurationNode = resultNode.FirstChild("multiAvailabilityZoneConfiguration");
+    if (!multiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_multiAvailabilityZoneConfiguration = multiAvailabilityZoneConfigurationNode;
+      m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -127,6 +132,12 @@ void LaunchTemplateEbsBlockDevice::OutputToStream(Aws::OStream& oStream, const c
   if (m_ebsCardIndexHasBeenSet) {
     oStream << location << index << locationValue << ".EbsCardIndex=" << m_ebsCardIndex << "&";
   }
+
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::StringStream multiAvailabilityZoneConfigurationLocationAndMemberSs;
+    multiAvailabilityZoneConfigurationLocationAndMemberSs << location << index << locationValue << ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMemberSs.str().c_str());
+  }
 }
 
 void LaunchTemplateEbsBlockDevice::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -159,6 +170,11 @@ void LaunchTemplateEbsBlockDevice::OutputToStream(Aws::OStream& oStream, const c
   }
   if (m_ebsCardIndexHasBeenSet) {
     oStream << location << ".EbsCardIndex=" << m_ebsCardIndex << "&";
+  }
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::String multiAvailabilityZoneConfigurationLocationAndMember(location);
+    multiAvailabilityZoneConfigurationLocationAndMember += ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMember.c_str());
   }
 }
 

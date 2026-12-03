@@ -37,20 +37,35 @@
 #include <aws/iam/model/CreateServiceSpecificCredentialResult.h>
 #include <aws/iam/model/CreateUserResult.h>
 #include <aws/iam/model/CreateVirtualMFADeviceResult.h>
+#include <aws/iam/model/CreateWorkloadIdentityProviderOutboundSignerResult.h>
+#include <aws/iam/model/CreateWorkloadIdentityProviderResult.h>
+#include <aws/iam/model/CreateWorkloadIdentityTemplateRequest.h>
+#include <aws/iam/model/CreateWorkloadIdentityTemplateResult.h>
 #include <aws/iam/model/DeleteAccountPasswordPolicyRequest.h>
 #include <aws/iam/model/DeleteLoginProfileRequest.h>
 #include <aws/iam/model/DeleteServiceLinkedRoleResult.h>
+#include <aws/iam/model/DeleteWorkloadIdentityProviderOutboundSignerResult.h>
+#include <aws/iam/model/DeleteWorkloadIdentityProviderResourcePolicyResult.h>
+#include <aws/iam/model/DeleteWorkloadIdentityProviderResult.h>
+#include <aws/iam/model/DeleteWorkloadIdentityTemplateAttestationPolicyResult.h>
+#include <aws/iam/model/DeleteWorkloadIdentityTemplateResult.h>
+#include <aws/iam/model/DisableOrganizationLevelResourcesRequest.h>
+#include <aws/iam/model/DisableOrganizationLevelResourcesResult.h>
 #include <aws/iam/model/DisableOrganizationsRootCredentialsManagementRequest.h>
 #include <aws/iam/model/DisableOrganizationsRootCredentialsManagementResult.h>
 #include <aws/iam/model/DisableOrganizationsRootSessionsRequest.h>
 #include <aws/iam/model/DisableOrganizationsRootSessionsResult.h>
 #include <aws/iam/model/DisableOutboundWebIdentityFederationRequest.h>
+#include <aws/iam/model/DisableWorkloadIdentityProviderOutboundSignerResult.h>
+#include <aws/iam/model/EnableOrganizationLevelResourcesRequest.h>
+#include <aws/iam/model/EnableOrganizationLevelResourcesResult.h>
 #include <aws/iam/model/EnableOrganizationsRootCredentialsManagementRequest.h>
 #include <aws/iam/model/EnableOrganizationsRootCredentialsManagementResult.h>
 #include <aws/iam/model/EnableOrganizationsRootSessionsRequest.h>
 #include <aws/iam/model/EnableOrganizationsRootSessionsResult.h>
 #include <aws/iam/model/EnableOutboundWebIdentityFederationRequest.h>
 #include <aws/iam/model/EnableOutboundWebIdentityFederationResult.h>
+#include <aws/iam/model/EnableWorkloadIdentityProviderOutboundSignerResult.h>
 #include <aws/iam/model/GenerateCredentialReportRequest.h>
 #include <aws/iam/model/GenerateCredentialReportResult.h>
 #include <aws/iam/model/GenerateOrganizationsAccessReportResult.h>
@@ -94,6 +109,11 @@
 #include <aws/iam/model/GetUserPolicyResult.h>
 #include <aws/iam/model/GetUserRequest.h>
 #include <aws/iam/model/GetUserResult.h>
+#include <aws/iam/model/GetWorkloadIdentityProviderDeletionStatusResult.h>
+#include <aws/iam/model/GetWorkloadIdentityProviderResourcePolicyResult.h>
+#include <aws/iam/model/GetWorkloadIdentityProviderResult.h>
+#include <aws/iam/model/GetWorkloadIdentityTemplateAttestationPolicyResult.h>
+#include <aws/iam/model/GetWorkloadIdentityTemplateResult.h>
 #include <aws/iam/model/ListAccessKeysRequest.h>
 #include <aws/iam/model/ListAccessKeysResult.h>
 #include <aws/iam/model/ListAccountAliasesRequest.h>
@@ -147,7 +167,15 @@
 #include <aws/iam/model/ListUsersResult.h>
 #include <aws/iam/model/ListVirtualMFADevicesRequest.h>
 #include <aws/iam/model/ListVirtualMFADevicesResult.h>
+#include <aws/iam/model/ListWorkloadIdentityProviderOutboundSignersResult.h>
+#include <aws/iam/model/ListWorkloadIdentityProviderTagsResult.h>
+#include <aws/iam/model/ListWorkloadIdentityProvidersRequest.h>
+#include <aws/iam/model/ListWorkloadIdentityProvidersResult.h>
+#include <aws/iam/model/ListWorkloadIdentityTemplateTagsResult.h>
+#include <aws/iam/model/ListWorkloadIdentityTemplatesResult.h>
 #include <aws/iam/model/PutAccountPropertiesResult.h>
+#include <aws/iam/model/PutWorkloadIdentityProviderResourcePolicyResult.h>
+#include <aws/iam/model/PutWorkloadIdentityTemplateAttestationPolicyResult.h>
 #include <aws/iam/model/ResetServiceSpecificCredentialResult.h>
 #include <aws/iam/model/SimulateCustomPolicyResult.h>
 #include <aws/iam/model/SimulatePrincipalPolicyResult.h>
@@ -155,6 +183,7 @@
 #include <aws/iam/model/UpdateRoleDescriptionResult.h>
 #include <aws/iam/model/UpdateRoleResult.h>
 #include <aws/iam/model/UpdateSAMLProviderResult.h>
+#include <aws/iam/model/UpdateWorkloadIdentityProviderOutboundSignerResult.h>
 #include <aws/iam/model/UploadSSHPublicKeyResult.h>
 #include <aws/iam/model/UploadServerCertificateResult.h>
 #include <aws/iam/model/UploadSigningCertificateResult.h>
@@ -216,6 +245,9 @@ class CreateServiceLinkedRoleRequest;
 class CreateServiceSpecificCredentialRequest;
 class CreateUserRequest;
 class CreateVirtualMFADeviceRequest;
+class CreateWorkloadIdentityProviderRequest;
+class CreateWorkloadIdentityProviderOutboundSignerRequest;
+class CreateWorkloadIdentityTemplateRequest;
 class DeactivateMFADeviceRequest;
 class DeleteAccessKeyRequest;
 class DeleteAccountAliasRequest;
@@ -240,16 +272,25 @@ class DeleteUserRequest;
 class DeleteUserPermissionsBoundaryRequest;
 class DeleteUserPolicyRequest;
 class DeleteVirtualMFADeviceRequest;
+class DeleteWorkloadIdentityProviderRequest;
+class DeleteWorkloadIdentityProviderOutboundSignerRequest;
+class DeleteWorkloadIdentityProviderResourcePolicyRequest;
+class DeleteWorkloadIdentityTemplateRequest;
+class DeleteWorkloadIdentityTemplateAttestationPolicyRequest;
 class DetachGroupPolicyRequest;
 class DetachRolePolicyRequest;
 class DetachUserPolicyRequest;
+class DisableOrganizationLevelResourcesRequest;
 class DisableOrganizationsRootCredentialsManagementRequest;
 class DisableOrganizationsRootSessionsRequest;
 class DisableOutboundWebIdentityFederationRequest;
+class DisableWorkloadIdentityProviderOutboundSignerRequest;
 class EnableMFADeviceRequest;
+class EnableOrganizationLevelResourcesRequest;
 class EnableOrganizationsRootCredentialsManagementRequest;
 class EnableOrganizationsRootSessionsRequest;
 class EnableOutboundWebIdentityFederationRequest;
+class EnableWorkloadIdentityProviderOutboundSignerRequest;
 class GenerateCredentialReportRequest;
 class GenerateOrganizationsAccessReportRequest;
 class GenerateServiceLastAccessedDetailsRequest;
@@ -284,6 +325,11 @@ class GetServiceLastAccessedDetailsWithEntitiesRequest;
 class GetServiceLinkedRoleDeletionStatusRequest;
 class GetUserRequest;
 class GetUserPolicyRequest;
+class GetWorkloadIdentityProviderRequest;
+class GetWorkloadIdentityProviderDeletionStatusRequest;
+class GetWorkloadIdentityProviderResourcePolicyRequest;
+class GetWorkloadIdentityTemplateRequest;
+class GetWorkloadIdentityTemplateAttestationPolicyRequest;
 class ListAccessKeysRequest;
 class ListAccountAliasesRequest;
 class ListAttachedGroupPoliciesRequest;
@@ -320,12 +366,19 @@ class ListUserPoliciesRequest;
 class ListUserTagsRequest;
 class ListUsersRequest;
 class ListVirtualMFADevicesRequest;
+class ListWorkloadIdentityProviderOutboundSignersRequest;
+class ListWorkloadIdentityProviderTagsRequest;
+class ListWorkloadIdentityProvidersRequest;
+class ListWorkloadIdentityTemplateTagsRequest;
+class ListWorkloadIdentityTemplatesRequest;
 class PutAccountPropertiesRequest;
 class PutGroupPolicyRequest;
 class PutRolePermissionsBoundaryRequest;
 class PutRolePolicyRequest;
 class PutUserPermissionsBoundaryRequest;
 class PutUserPolicyRequest;
+class PutWorkloadIdentityProviderResourcePolicyRequest;
+class PutWorkloadIdentityTemplateAttestationPolicyRequest;
 class RejectDelegationRequestRequest;
 class RemoveClientIDFromOpenIDConnectProviderRequest;
 class RemoveRoleFromInstanceProfileRequest;
@@ -345,6 +398,8 @@ class TagRoleRequest;
 class TagSAMLProviderRequest;
 class TagServerCertificateRequest;
 class TagUserRequest;
+class TagWorkloadIdentityProviderRequest;
+class TagWorkloadIdentityTemplateRequest;
 class UntagInstanceProfileRequest;
 class UntagMFADeviceRequest;
 class UntagOpenIDConnectProviderRequest;
@@ -353,6 +408,8 @@ class UntagRoleRequest;
 class UntagSAMLProviderRequest;
 class UntagServerCertificateRequest;
 class UntagUserRequest;
+class UntagWorkloadIdentityProviderRequest;
+class UntagWorkloadIdentityTemplateRequest;
 class UpdateAccessKeyRequest;
 class UpdateAccountPasswordPolicyRequest;
 class UpdateAssumeRolePolicyRequest;
@@ -369,6 +426,7 @@ class UpdateServerCertificateRequest;
 class UpdateServiceSpecificCredentialRequest;
 class UpdateSigningCertificateRequest;
 class UpdateUserRequest;
+class UpdateWorkloadIdentityProviderOutboundSignerRequest;
 class UploadSSHPublicKeyRequest;
 class UploadServerCertificateRequest;
 class UploadSigningCertificateRequest;
@@ -400,6 +458,10 @@ typedef Aws::Utils::Outcome<CreateServiceLinkedRoleResult, IAMError> CreateServi
 typedef Aws::Utils::Outcome<CreateServiceSpecificCredentialResult, IAMError> CreateServiceSpecificCredentialOutcome;
 typedef Aws::Utils::Outcome<CreateUserResult, IAMError> CreateUserOutcome;
 typedef Aws::Utils::Outcome<CreateVirtualMFADeviceResult, IAMError> CreateVirtualMFADeviceOutcome;
+typedef Aws::Utils::Outcome<CreateWorkloadIdentityProviderResult, IAMError> CreateWorkloadIdentityProviderOutcome;
+typedef Aws::Utils::Outcome<CreateWorkloadIdentityProviderOutboundSignerResult, IAMError>
+    CreateWorkloadIdentityProviderOutboundSignerOutcome;
+typedef Aws::Utils::Outcome<CreateWorkloadIdentityTemplateResult, IAMError> CreateWorkloadIdentityTemplateOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DeactivateMFADeviceOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DeleteAccessKeyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DeleteAccountAliasOutcome;
@@ -424,18 +486,32 @@ typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DeleteUserOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DeleteUserPermissionsBoundaryOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DeleteUserPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DeleteVirtualMFADeviceOutcome;
+typedef Aws::Utils::Outcome<DeleteWorkloadIdentityProviderResult, IAMError> DeleteWorkloadIdentityProviderOutcome;
+typedef Aws::Utils::Outcome<DeleteWorkloadIdentityProviderOutboundSignerResult, IAMError>
+    DeleteWorkloadIdentityProviderOutboundSignerOutcome;
+typedef Aws::Utils::Outcome<DeleteWorkloadIdentityProviderResourcePolicyResult, IAMError>
+    DeleteWorkloadIdentityProviderResourcePolicyOutcome;
+typedef Aws::Utils::Outcome<DeleteWorkloadIdentityTemplateResult, IAMError> DeleteWorkloadIdentityTemplateOutcome;
+typedef Aws::Utils::Outcome<DeleteWorkloadIdentityTemplateAttestationPolicyResult, IAMError>
+    DeleteWorkloadIdentityTemplateAttestationPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DetachGroupPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DetachRolePolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DetachUserPolicyOutcome;
+typedef Aws::Utils::Outcome<DisableOrganizationLevelResourcesResult, IAMError> DisableOrganizationLevelResourcesOutcome;
 typedef Aws::Utils::Outcome<DisableOrganizationsRootCredentialsManagementResult, IAMError>
     DisableOrganizationsRootCredentialsManagementOutcome;
 typedef Aws::Utils::Outcome<DisableOrganizationsRootSessionsResult, IAMError> DisableOrganizationsRootSessionsOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> DisableOutboundWebIdentityFederationOutcome;
+typedef Aws::Utils::Outcome<DisableWorkloadIdentityProviderOutboundSignerResult, IAMError>
+    DisableWorkloadIdentityProviderOutboundSignerOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> EnableMFADeviceOutcome;
+typedef Aws::Utils::Outcome<EnableOrganizationLevelResourcesResult, IAMError> EnableOrganizationLevelResourcesOutcome;
 typedef Aws::Utils::Outcome<EnableOrganizationsRootCredentialsManagementResult, IAMError>
     EnableOrganizationsRootCredentialsManagementOutcome;
 typedef Aws::Utils::Outcome<EnableOrganizationsRootSessionsResult, IAMError> EnableOrganizationsRootSessionsOutcome;
 typedef Aws::Utils::Outcome<EnableOutboundWebIdentityFederationResult, IAMError> EnableOutboundWebIdentityFederationOutcome;
+typedef Aws::Utils::Outcome<EnableWorkloadIdentityProviderOutboundSignerResult, IAMError>
+    EnableWorkloadIdentityProviderOutboundSignerOutcome;
 typedef Aws::Utils::Outcome<GenerateCredentialReportResult, IAMError> GenerateCredentialReportOutcome;
 typedef Aws::Utils::Outcome<GenerateOrganizationsAccessReportResult, IAMError> GenerateOrganizationsAccessReportOutcome;
 typedef Aws::Utils::Outcome<GenerateServiceLastAccessedDetailsResult, IAMError> GenerateServiceLastAccessedDetailsOutcome;
@@ -470,6 +546,12 @@ typedef Aws::Utils::Outcome<GetServiceLastAccessedDetailsWithEntitiesResult, IAM
 typedef Aws::Utils::Outcome<GetServiceLinkedRoleDeletionStatusResult, IAMError> GetServiceLinkedRoleDeletionStatusOutcome;
 typedef Aws::Utils::Outcome<GetUserResult, IAMError> GetUserOutcome;
 typedef Aws::Utils::Outcome<GetUserPolicyResult, IAMError> GetUserPolicyOutcome;
+typedef Aws::Utils::Outcome<GetWorkloadIdentityProviderResult, IAMError> GetWorkloadIdentityProviderOutcome;
+typedef Aws::Utils::Outcome<GetWorkloadIdentityProviderDeletionStatusResult, IAMError> GetWorkloadIdentityProviderDeletionStatusOutcome;
+typedef Aws::Utils::Outcome<GetWorkloadIdentityProviderResourcePolicyResult, IAMError> GetWorkloadIdentityProviderResourcePolicyOutcome;
+typedef Aws::Utils::Outcome<GetWorkloadIdentityTemplateResult, IAMError> GetWorkloadIdentityTemplateOutcome;
+typedef Aws::Utils::Outcome<GetWorkloadIdentityTemplateAttestationPolicyResult, IAMError>
+    GetWorkloadIdentityTemplateAttestationPolicyOutcome;
 typedef Aws::Utils::Outcome<ListAccessKeysResult, IAMError> ListAccessKeysOutcome;
 typedef Aws::Utils::Outcome<ListAccountAliasesResult, IAMError> ListAccountAliasesOutcome;
 typedef Aws::Utils::Outcome<ListAttachedGroupPoliciesResult, IAMError> ListAttachedGroupPoliciesOutcome;
@@ -506,12 +588,20 @@ typedef Aws::Utils::Outcome<ListUserPoliciesResult, IAMError> ListUserPoliciesOu
 typedef Aws::Utils::Outcome<ListUserTagsResult, IAMError> ListUserTagsOutcome;
 typedef Aws::Utils::Outcome<ListUsersResult, IAMError> ListUsersOutcome;
 typedef Aws::Utils::Outcome<ListVirtualMFADevicesResult, IAMError> ListVirtualMFADevicesOutcome;
+typedef Aws::Utils::Outcome<ListWorkloadIdentityProviderOutboundSignersResult, IAMError> ListWorkloadIdentityProviderOutboundSignersOutcome;
+typedef Aws::Utils::Outcome<ListWorkloadIdentityProviderTagsResult, IAMError> ListWorkloadIdentityProviderTagsOutcome;
+typedef Aws::Utils::Outcome<ListWorkloadIdentityProvidersResult, IAMError> ListWorkloadIdentityProvidersOutcome;
+typedef Aws::Utils::Outcome<ListWorkloadIdentityTemplateTagsResult, IAMError> ListWorkloadIdentityTemplateTagsOutcome;
+typedef Aws::Utils::Outcome<ListWorkloadIdentityTemplatesResult, IAMError> ListWorkloadIdentityTemplatesOutcome;
 typedef Aws::Utils::Outcome<PutAccountPropertiesResult, IAMError> PutAccountPropertiesOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> PutGroupPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> PutRolePermissionsBoundaryOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> PutRolePolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> PutUserPermissionsBoundaryOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> PutUserPolicyOutcome;
+typedef Aws::Utils::Outcome<PutWorkloadIdentityProviderResourcePolicyResult, IAMError> PutWorkloadIdentityProviderResourcePolicyOutcome;
+typedef Aws::Utils::Outcome<PutWorkloadIdentityTemplateAttestationPolicyResult, IAMError>
+    PutWorkloadIdentityTemplateAttestationPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> RejectDelegationRequestOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> RemoveClientIDFromOpenIDConnectProviderOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> RemoveRoleFromInstanceProfileOutcome;
@@ -531,6 +621,8 @@ typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> TagRoleOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> TagSAMLProviderOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> TagServerCertificateOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> TagUserOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> TagWorkloadIdentityProviderOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> TagWorkloadIdentityTemplateOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagInstanceProfileOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagMFADeviceOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagOpenIDConnectProviderOutcome;
@@ -539,6 +631,8 @@ typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagRoleOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagSAMLProviderOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagServerCertificateOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagUserOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagWorkloadIdentityProviderOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UntagWorkloadIdentityTemplateOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UpdateAccessKeyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UpdateAccountPasswordPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UpdateAssumeRolePolicyOutcome;
@@ -555,6 +649,8 @@ typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UpdateServerCertificateOutc
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UpdateServiceSpecificCredentialOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UpdateSigningCertificateOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IAMError> UpdateUserOutcome;
+typedef Aws::Utils::Outcome<UpdateWorkloadIdentityProviderOutboundSignerResult, IAMError>
+    UpdateWorkloadIdentityProviderOutboundSignerOutcome;
 typedef Aws::Utils::Outcome<UploadSSHPublicKeyResult, IAMError> UploadSSHPublicKeyOutcome;
 typedef Aws::Utils::Outcome<UploadServerCertificateResult, IAMError> UploadServerCertificateOutcome;
 typedef Aws::Utils::Outcome<UploadSigningCertificateResult, IAMError> UploadSigningCertificateOutcome;
@@ -586,6 +682,9 @@ typedef std::future<CreateServiceLinkedRoleOutcome> CreateServiceLinkedRoleOutco
 typedef std::future<CreateServiceSpecificCredentialOutcome> CreateServiceSpecificCredentialOutcomeCallable;
 typedef std::future<CreateUserOutcome> CreateUserOutcomeCallable;
 typedef std::future<CreateVirtualMFADeviceOutcome> CreateVirtualMFADeviceOutcomeCallable;
+typedef std::future<CreateWorkloadIdentityProviderOutcome> CreateWorkloadIdentityProviderOutcomeCallable;
+typedef std::future<CreateWorkloadIdentityProviderOutboundSignerOutcome> CreateWorkloadIdentityProviderOutboundSignerOutcomeCallable;
+typedef std::future<CreateWorkloadIdentityTemplateOutcome> CreateWorkloadIdentityTemplateOutcomeCallable;
 typedef std::future<DeactivateMFADeviceOutcome> DeactivateMFADeviceOutcomeCallable;
 typedef std::future<DeleteAccessKeyOutcome> DeleteAccessKeyOutcomeCallable;
 typedef std::future<DeleteAccountAliasOutcome> DeleteAccountAliasOutcomeCallable;
@@ -610,16 +709,25 @@ typedef std::future<DeleteUserOutcome> DeleteUserOutcomeCallable;
 typedef std::future<DeleteUserPermissionsBoundaryOutcome> DeleteUserPermissionsBoundaryOutcomeCallable;
 typedef std::future<DeleteUserPolicyOutcome> DeleteUserPolicyOutcomeCallable;
 typedef std::future<DeleteVirtualMFADeviceOutcome> DeleteVirtualMFADeviceOutcomeCallable;
+typedef std::future<DeleteWorkloadIdentityProviderOutcome> DeleteWorkloadIdentityProviderOutcomeCallable;
+typedef std::future<DeleteWorkloadIdentityProviderOutboundSignerOutcome> DeleteWorkloadIdentityProviderOutboundSignerOutcomeCallable;
+typedef std::future<DeleteWorkloadIdentityProviderResourcePolicyOutcome> DeleteWorkloadIdentityProviderResourcePolicyOutcomeCallable;
+typedef std::future<DeleteWorkloadIdentityTemplateOutcome> DeleteWorkloadIdentityTemplateOutcomeCallable;
+typedef std::future<DeleteWorkloadIdentityTemplateAttestationPolicyOutcome> DeleteWorkloadIdentityTemplateAttestationPolicyOutcomeCallable;
 typedef std::future<DetachGroupPolicyOutcome> DetachGroupPolicyOutcomeCallable;
 typedef std::future<DetachRolePolicyOutcome> DetachRolePolicyOutcomeCallable;
 typedef std::future<DetachUserPolicyOutcome> DetachUserPolicyOutcomeCallable;
+typedef std::future<DisableOrganizationLevelResourcesOutcome> DisableOrganizationLevelResourcesOutcomeCallable;
 typedef std::future<DisableOrganizationsRootCredentialsManagementOutcome> DisableOrganizationsRootCredentialsManagementOutcomeCallable;
 typedef std::future<DisableOrganizationsRootSessionsOutcome> DisableOrganizationsRootSessionsOutcomeCallable;
 typedef std::future<DisableOutboundWebIdentityFederationOutcome> DisableOutboundWebIdentityFederationOutcomeCallable;
+typedef std::future<DisableWorkloadIdentityProviderOutboundSignerOutcome> DisableWorkloadIdentityProviderOutboundSignerOutcomeCallable;
 typedef std::future<EnableMFADeviceOutcome> EnableMFADeviceOutcomeCallable;
+typedef std::future<EnableOrganizationLevelResourcesOutcome> EnableOrganizationLevelResourcesOutcomeCallable;
 typedef std::future<EnableOrganizationsRootCredentialsManagementOutcome> EnableOrganizationsRootCredentialsManagementOutcomeCallable;
 typedef std::future<EnableOrganizationsRootSessionsOutcome> EnableOrganizationsRootSessionsOutcomeCallable;
 typedef std::future<EnableOutboundWebIdentityFederationOutcome> EnableOutboundWebIdentityFederationOutcomeCallable;
+typedef std::future<EnableWorkloadIdentityProviderOutboundSignerOutcome> EnableWorkloadIdentityProviderOutboundSignerOutcomeCallable;
 typedef std::future<GenerateCredentialReportOutcome> GenerateCredentialReportOutcomeCallable;
 typedef std::future<GenerateOrganizationsAccessReportOutcome> GenerateOrganizationsAccessReportOutcomeCallable;
 typedef std::future<GenerateServiceLastAccessedDetailsOutcome> GenerateServiceLastAccessedDetailsOutcomeCallable;
@@ -654,6 +762,11 @@ typedef std::future<GetServiceLastAccessedDetailsWithEntitiesOutcome> GetService
 typedef std::future<GetServiceLinkedRoleDeletionStatusOutcome> GetServiceLinkedRoleDeletionStatusOutcomeCallable;
 typedef std::future<GetUserOutcome> GetUserOutcomeCallable;
 typedef std::future<GetUserPolicyOutcome> GetUserPolicyOutcomeCallable;
+typedef std::future<GetWorkloadIdentityProviderOutcome> GetWorkloadIdentityProviderOutcomeCallable;
+typedef std::future<GetWorkloadIdentityProviderDeletionStatusOutcome> GetWorkloadIdentityProviderDeletionStatusOutcomeCallable;
+typedef std::future<GetWorkloadIdentityProviderResourcePolicyOutcome> GetWorkloadIdentityProviderResourcePolicyOutcomeCallable;
+typedef std::future<GetWorkloadIdentityTemplateOutcome> GetWorkloadIdentityTemplateOutcomeCallable;
+typedef std::future<GetWorkloadIdentityTemplateAttestationPolicyOutcome> GetWorkloadIdentityTemplateAttestationPolicyOutcomeCallable;
 typedef std::future<ListAccessKeysOutcome> ListAccessKeysOutcomeCallable;
 typedef std::future<ListAccountAliasesOutcome> ListAccountAliasesOutcomeCallable;
 typedef std::future<ListAttachedGroupPoliciesOutcome> ListAttachedGroupPoliciesOutcomeCallable;
@@ -690,12 +803,19 @@ typedef std::future<ListUserPoliciesOutcome> ListUserPoliciesOutcomeCallable;
 typedef std::future<ListUserTagsOutcome> ListUserTagsOutcomeCallable;
 typedef std::future<ListUsersOutcome> ListUsersOutcomeCallable;
 typedef std::future<ListVirtualMFADevicesOutcome> ListVirtualMFADevicesOutcomeCallable;
+typedef std::future<ListWorkloadIdentityProviderOutboundSignersOutcome> ListWorkloadIdentityProviderOutboundSignersOutcomeCallable;
+typedef std::future<ListWorkloadIdentityProviderTagsOutcome> ListWorkloadIdentityProviderTagsOutcomeCallable;
+typedef std::future<ListWorkloadIdentityProvidersOutcome> ListWorkloadIdentityProvidersOutcomeCallable;
+typedef std::future<ListWorkloadIdentityTemplateTagsOutcome> ListWorkloadIdentityTemplateTagsOutcomeCallable;
+typedef std::future<ListWorkloadIdentityTemplatesOutcome> ListWorkloadIdentityTemplatesOutcomeCallable;
 typedef std::future<PutAccountPropertiesOutcome> PutAccountPropertiesOutcomeCallable;
 typedef std::future<PutGroupPolicyOutcome> PutGroupPolicyOutcomeCallable;
 typedef std::future<PutRolePermissionsBoundaryOutcome> PutRolePermissionsBoundaryOutcomeCallable;
 typedef std::future<PutRolePolicyOutcome> PutRolePolicyOutcomeCallable;
 typedef std::future<PutUserPermissionsBoundaryOutcome> PutUserPermissionsBoundaryOutcomeCallable;
 typedef std::future<PutUserPolicyOutcome> PutUserPolicyOutcomeCallable;
+typedef std::future<PutWorkloadIdentityProviderResourcePolicyOutcome> PutWorkloadIdentityProviderResourcePolicyOutcomeCallable;
+typedef std::future<PutWorkloadIdentityTemplateAttestationPolicyOutcome> PutWorkloadIdentityTemplateAttestationPolicyOutcomeCallable;
 typedef std::future<RejectDelegationRequestOutcome> RejectDelegationRequestOutcomeCallable;
 typedef std::future<RemoveClientIDFromOpenIDConnectProviderOutcome> RemoveClientIDFromOpenIDConnectProviderOutcomeCallable;
 typedef std::future<RemoveRoleFromInstanceProfileOutcome> RemoveRoleFromInstanceProfileOutcomeCallable;
@@ -715,6 +835,8 @@ typedef std::future<TagRoleOutcome> TagRoleOutcomeCallable;
 typedef std::future<TagSAMLProviderOutcome> TagSAMLProviderOutcomeCallable;
 typedef std::future<TagServerCertificateOutcome> TagServerCertificateOutcomeCallable;
 typedef std::future<TagUserOutcome> TagUserOutcomeCallable;
+typedef std::future<TagWorkloadIdentityProviderOutcome> TagWorkloadIdentityProviderOutcomeCallable;
+typedef std::future<TagWorkloadIdentityTemplateOutcome> TagWorkloadIdentityTemplateOutcomeCallable;
 typedef std::future<UntagInstanceProfileOutcome> UntagInstanceProfileOutcomeCallable;
 typedef std::future<UntagMFADeviceOutcome> UntagMFADeviceOutcomeCallable;
 typedef std::future<UntagOpenIDConnectProviderOutcome> UntagOpenIDConnectProviderOutcomeCallable;
@@ -723,6 +845,8 @@ typedef std::future<UntagRoleOutcome> UntagRoleOutcomeCallable;
 typedef std::future<UntagSAMLProviderOutcome> UntagSAMLProviderOutcomeCallable;
 typedef std::future<UntagServerCertificateOutcome> UntagServerCertificateOutcomeCallable;
 typedef std::future<UntagUserOutcome> UntagUserOutcomeCallable;
+typedef std::future<UntagWorkloadIdentityProviderOutcome> UntagWorkloadIdentityProviderOutcomeCallable;
+typedef std::future<UntagWorkloadIdentityTemplateOutcome> UntagWorkloadIdentityTemplateOutcomeCallable;
 typedef std::future<UpdateAccessKeyOutcome> UpdateAccessKeyOutcomeCallable;
 typedef std::future<UpdateAccountPasswordPolicyOutcome> UpdateAccountPasswordPolicyOutcomeCallable;
 typedef std::future<UpdateAssumeRolePolicyOutcome> UpdateAssumeRolePolicyOutcomeCallable;
@@ -739,6 +863,7 @@ typedef std::future<UpdateServerCertificateOutcome> UpdateServerCertificateOutco
 typedef std::future<UpdateServiceSpecificCredentialOutcome> UpdateServiceSpecificCredentialOutcomeCallable;
 typedef std::future<UpdateSigningCertificateOutcome> UpdateSigningCertificateOutcomeCallable;
 typedef std::future<UpdateUserOutcome> UpdateUserOutcomeCallable;
+typedef std::future<UpdateWorkloadIdentityProviderOutboundSignerOutcome> UpdateWorkloadIdentityProviderOutboundSignerOutcomeCallable;
 typedef std::future<UploadSSHPublicKeyOutcome> UploadSSHPublicKeyOutcomeCallable;
 typedef std::future<UploadServerCertificateOutcome> UploadServerCertificateOutcomeCallable;
 typedef std::future<UploadSigningCertificateOutcome> UploadSigningCertificateOutcomeCallable;
@@ -825,6 +950,18 @@ typedef std::function<void(const IAMClient*, const Model::CreateUserRequest&, co
 typedef std::function<void(const IAMClient*, const Model::CreateVirtualMFADeviceRequest&, const Model::CreateVirtualMFADeviceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateVirtualMFADeviceResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::CreateWorkloadIdentityProviderRequest&,
+                           const Model::CreateWorkloadIdentityProviderOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateWorkloadIdentityProviderResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::CreateWorkloadIdentityProviderOutboundSignerRequest&,
+                           const Model::CreateWorkloadIdentityProviderOutboundSignerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateWorkloadIdentityProviderOutboundSignerResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::CreateWorkloadIdentityTemplateRequest&,
+                           const Model::CreateWorkloadIdentityTemplateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateWorkloadIdentityTemplateResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::DeactivateMFADeviceRequest&, const Model::DeactivateMFADeviceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeactivateMFADeviceResponseReceivedHandler;
@@ -900,6 +1037,26 @@ typedef std::function<void(const IAMClient*, const Model::DeleteUserPolicyReques
 typedef std::function<void(const IAMClient*, const Model::DeleteVirtualMFADeviceRequest&, const Model::DeleteVirtualMFADeviceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteVirtualMFADeviceResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::DeleteWorkloadIdentityProviderRequest&,
+                           const Model::DeleteWorkloadIdentityProviderOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteWorkloadIdentityProviderResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::DeleteWorkloadIdentityProviderOutboundSignerRequest&,
+                           const Model::DeleteWorkloadIdentityProviderOutboundSignerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteWorkloadIdentityProviderOutboundSignerResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::DeleteWorkloadIdentityProviderResourcePolicyRequest&,
+                           const Model::DeleteWorkloadIdentityProviderResourcePolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteWorkloadIdentityProviderResourcePolicyResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::DeleteWorkloadIdentityTemplateRequest&,
+                           const Model::DeleteWorkloadIdentityTemplateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteWorkloadIdentityTemplateResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::DeleteWorkloadIdentityTemplateAttestationPolicyRequest&,
+                           const Model::DeleteWorkloadIdentityTemplateAttestationPolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteWorkloadIdentityTemplateAttestationPolicyResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::DetachGroupPolicyRequest&, const Model::DetachGroupPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DetachGroupPolicyResponseReceivedHandler;
@@ -909,6 +1066,10 @@ typedef std::function<void(const IAMClient*, const Model::DetachRolePolicyReques
 typedef std::function<void(const IAMClient*, const Model::DetachUserPolicyRequest&, const Model::DetachUserPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DetachUserPolicyResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::DisableOrganizationLevelResourcesRequest&,
+                           const Model::DisableOrganizationLevelResourcesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisableOrganizationLevelResourcesResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::DisableOrganizationsRootCredentialsManagementRequest&,
                            const Model::DisableOrganizationsRootCredentialsManagementOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -921,9 +1082,17 @@ typedef std::function<void(const IAMClient*, const Model::DisableOutboundWebIden
                            const Model::DisableOutboundWebIdentityFederationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DisableOutboundWebIdentityFederationResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::DisableWorkloadIdentityProviderOutboundSignerRequest&,
+                           const Model::DisableWorkloadIdentityProviderOutboundSignerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisableWorkloadIdentityProviderOutboundSignerResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::EnableMFADeviceRequest&, const Model::EnableMFADeviceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     EnableMFADeviceResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::EnableOrganizationLevelResourcesRequest&,
+                           const Model::EnableOrganizationLevelResourcesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    EnableOrganizationLevelResourcesResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::EnableOrganizationsRootCredentialsManagementRequest&,
                            const Model::EnableOrganizationsRootCredentialsManagementOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -936,6 +1105,10 @@ typedef std::function<void(const IAMClient*, const Model::EnableOutboundWebIdent
                            const Model::EnableOutboundWebIdentityFederationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     EnableOutboundWebIdentityFederationResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::EnableWorkloadIdentityProviderOutboundSignerRequest&,
+                           const Model::EnableWorkloadIdentityProviderOutboundSignerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    EnableWorkloadIdentityProviderOutboundSignerResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::GenerateCredentialReportRequest&, const Model::GenerateCredentialReportOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GenerateCredentialReportResponseReceivedHandler;
@@ -1048,6 +1221,24 @@ typedef std::function<void(const IAMClient*, const Model::GetUserRequest&, const
 typedef std::function<void(const IAMClient*, const Model::GetUserPolicyRequest&, const Model::GetUserPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetUserPolicyResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::GetWorkloadIdentityProviderRequest&,
+                           const Model::GetWorkloadIdentityProviderOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetWorkloadIdentityProviderResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::GetWorkloadIdentityProviderDeletionStatusRequest&,
+                           const Model::GetWorkloadIdentityProviderDeletionStatusOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetWorkloadIdentityProviderDeletionStatusResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::GetWorkloadIdentityProviderResourcePolicyRequest&,
+                           const Model::GetWorkloadIdentityProviderResourcePolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetWorkloadIdentityProviderResourcePolicyResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::GetWorkloadIdentityTemplateRequest&,
+                           const Model::GetWorkloadIdentityTemplateOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetWorkloadIdentityTemplateResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::GetWorkloadIdentityTemplateAttestationPolicyRequest&,
+                           const Model::GetWorkloadIdentityTemplateAttestationPolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetWorkloadIdentityTemplateAttestationPolicyResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::ListAccessKeysRequest&, const Model::ListAccessKeysOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListAccessKeysResponseReceivedHandler;
@@ -1159,6 +1350,26 @@ typedef std::function<void(const IAMClient*, const Model::ListUsersRequest&, con
 typedef std::function<void(const IAMClient*, const Model::ListVirtualMFADevicesRequest&, const Model::ListVirtualMFADevicesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListVirtualMFADevicesResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::ListWorkloadIdentityProviderOutboundSignersRequest&,
+                           const Model::ListWorkloadIdentityProviderOutboundSignersOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListWorkloadIdentityProviderOutboundSignersResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::ListWorkloadIdentityProviderTagsRequest&,
+                           const Model::ListWorkloadIdentityProviderTagsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListWorkloadIdentityProviderTagsResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::ListWorkloadIdentityProvidersRequest&,
+                           const Model::ListWorkloadIdentityProvidersOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListWorkloadIdentityProvidersResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::ListWorkloadIdentityTemplateTagsRequest&,
+                           const Model::ListWorkloadIdentityTemplateTagsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListWorkloadIdentityTemplateTagsResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::ListWorkloadIdentityTemplatesRequest&,
+                           const Model::ListWorkloadIdentityTemplatesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListWorkloadIdentityTemplatesResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::PutAccountPropertiesRequest&, const Model::PutAccountPropertiesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutAccountPropertiesResponseReceivedHandler;
@@ -1177,6 +1388,14 @@ typedef std::function<void(const IAMClient*, const Model::PutUserPermissionsBoun
 typedef std::function<void(const IAMClient*, const Model::PutUserPolicyRequest&, const Model::PutUserPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutUserPolicyResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::PutWorkloadIdentityProviderResourcePolicyRequest&,
+                           const Model::PutWorkloadIdentityProviderResourcePolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutWorkloadIdentityProviderResourcePolicyResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::PutWorkloadIdentityTemplateAttestationPolicyRequest&,
+                           const Model::PutWorkloadIdentityTemplateAttestationPolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutWorkloadIdentityTemplateAttestationPolicyResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::RejectDelegationRequestRequest&, const Model::RejectDelegationRequestOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RejectDelegationRequestResponseReceivedHandler;
@@ -1238,6 +1457,12 @@ typedef std::function<void(const IAMClient*, const Model::TagServerCertificateRe
 typedef std::function<void(const IAMClient*, const Model::TagUserRequest&, const Model::TagUserOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     TagUserResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::TagWorkloadIdentityProviderRequest&,
+                           const Model::TagWorkloadIdentityProviderOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    TagWorkloadIdentityProviderResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::TagWorkloadIdentityTemplateRequest&,
+                           const Model::TagWorkloadIdentityTemplateOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    TagWorkloadIdentityTemplateResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::UntagInstanceProfileRequest&, const Model::UntagInstanceProfileOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UntagInstanceProfileResponseReceivedHandler;
@@ -1262,6 +1487,14 @@ typedef std::function<void(const IAMClient*, const Model::UntagServerCertificate
 typedef std::function<void(const IAMClient*, const Model::UntagUserRequest&, const Model::UntagUserOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UntagUserResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::UntagWorkloadIdentityProviderRequest&,
+                           const Model::UntagWorkloadIdentityProviderOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UntagWorkloadIdentityProviderResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::UntagWorkloadIdentityTemplateRequest&,
+                           const Model::UntagWorkloadIdentityTemplateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UntagWorkloadIdentityTemplateResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::UpdateAccessKeyRequest&, const Model::UpdateAccessKeyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateAccessKeyResponseReceivedHandler;
@@ -1312,6 +1545,10 @@ typedef std::function<void(const IAMClient*, const Model::UpdateSigningCertifica
 typedef std::function<void(const IAMClient*, const Model::UpdateUserRequest&, const Model::UpdateUserOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateUserResponseReceivedHandler;
+typedef std::function<void(const IAMClient*, const Model::UpdateWorkloadIdentityProviderOutboundSignerRequest&,
+                           const Model::UpdateWorkloadIdentityProviderOutboundSignerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateWorkloadIdentityProviderOutboundSignerResponseReceivedHandler;
 typedef std::function<void(const IAMClient*, const Model::UploadSSHPublicKeyRequest&, const Model::UploadSSHPublicKeyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UploadSSHPublicKeyResponseReceivedHandler;

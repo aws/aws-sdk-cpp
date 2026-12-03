@@ -27,5 +27,17 @@ Aws::String CreateIntegrationRequest::SerializePayload() const {
     payload.WithObject("providerConfiguration", m_providerConfiguration.Jsonize());
   }
 
+  if (m_kmsKeyIdHasBeenSet) {
+    payload.WithString("kmsKeyId", m_kmsKeyId);
+  }
+
+  if (m_tagsHasBeenSet) {
+    JsonValue tagsJsonMap;
+    for (auto& tagsItem : m_tags) {
+      tagsJsonMap.WithString(tagsItem.first, tagsItem.second);
+    }
+    payload.WithObject("tags", std::move(tagsJsonMap));
+  }
+
   return payload.View().WriteReadable();
 }

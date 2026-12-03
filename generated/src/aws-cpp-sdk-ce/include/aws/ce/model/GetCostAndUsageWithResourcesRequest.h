@@ -87,10 +87,9 @@ class GetCostAndUsageWithResourcesRequest : public CostExplorerRequest {
    * filters. For more information, see <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>.
    * </p> <p>The <code>GetCostAndUsageWithResources</code> operation requires that
-   * you either group by or filter by a <code>ResourceId</code>. It requires the <a
-   * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   * <code>"SERVICE = Amazon Elastic Compute Cloud - Compute"</code> in the
-   * filter.</p> <p>Valid values for <code>MatchOptions</code> for
+   * you either group by or filter by a <code>ResourceId</code>. Resource-level data
+   * is available for the services that you opt in to in Cost Management Console
+   * preferences.</p> <p>Valid values for <code>MatchOptions</code> for
    * <code>Dimensions</code> are <code>EQUALS</code> and
    * <code>CASE_SENSITIVE</code>.</p> <p>Valid values for <code>MatchOptions</code>
    * for <code>CostCategories</code>, <code>Tags</code>, and

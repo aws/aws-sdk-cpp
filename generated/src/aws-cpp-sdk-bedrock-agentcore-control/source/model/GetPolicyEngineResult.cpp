@@ -61,6 +61,15 @@ GetPolicyEngineResult& GetPolicyEngineResult::operator=(const Aws::AmazonWebServ
     }
     m_statusReasonsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("policyInformationProviderConfiguration")) {
+    Aws::Map<Aws::String, JsonView> policyInformationProviderConfigurationJsonMap =
+        jsonValue.GetObject("policyInformationProviderConfiguration").GetAllObjects();
+    for (auto& policyInformationProviderConfigurationItem : policyInformationProviderConfigurationJsonMap) {
+      m_policyInformationProviderConfiguration[policyInformationProviderConfigurationItem.first] =
+          policyInformationProviderConfigurationItem.second.AsObject();
+    }
+    m_policyInformationProviderConfigurationHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

@@ -34,6 +34,11 @@ class UntagResourceRequest : public NetworkManagerRequest {
 
   AWS_NETWORKMANAGER_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
+  /**
+   * Helper function to collect parameters (configurable and static hardcoded) required for endpoint computation.
+   */
+  AWS_NETWORKMANAGER_API EndpointParameters GetEndpointContextParams() const override;
+
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of the resource.</p>

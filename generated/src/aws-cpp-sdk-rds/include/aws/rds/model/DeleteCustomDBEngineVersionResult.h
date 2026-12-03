@@ -754,6 +754,21 @@ class DeleteCustomDBEngineVersionResult {
 
   ///@{
   /**
+   * <p>Specifies whether the DB engine version supports data groups.</p>
+   */
+  inline bool GetSupportsDataGroups() const { return m_supportsDataGroups; }
+  inline void SetSupportsDataGroups(bool value) {
+    m_supportsDataGroupsHasBeenSet = true;
+    m_supportsDataGroups = value;
+  }
+  inline DeleteCustomDBEngineVersionResult& WithSupportsDataGroups(bool value) {
+    SetSupportsDataGroups(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Specifies any Aurora Serverless v2 properties or limits that differ between
    * Aurora engine versions. You can test the values of this attribute when deciding
    * which Aurora version to use in a new or upgraded DB cluster. You can also
@@ -770,6 +785,22 @@ class DeleteCustomDBEngineVersionResult {
   template <typename ServerlessV2FeaturesSupportT = ServerlessV2FeaturesSupport>
   DeleteCustomDBEngineVersionResult& WithServerlessV2FeaturesSupport(ServerlessV2FeaturesSupportT&& value) {
     SetServerlessV2FeaturesSupport(std::forward<ServerlessV2FeaturesSupportT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether you can add DB clusters that run this DB engine version to
+   * a DB cluster group.</p>
+   */
+  inline bool GetSupportsDBClusterGroup() const { return m_supportsDBClusterGroup; }
+  inline void SetSupportsDBClusterGroup(bool value) {
+    m_supportsDBClusterGroupHasBeenSet = true;
+    m_supportsDBClusterGroup = value;
+  }
+  inline DeleteCustomDBEngineVersionResult& WithSupportsDBClusterGroup(bool value) {
+    SetSupportsDBClusterGroup(value);
     return *this;
   }
   ///@}
@@ -863,7 +894,11 @@ class DeleteCustomDBEngineVersionResult {
 
   bool m_supportsIntegrations{false};
 
+  bool m_supportsDataGroups{false};
+
   ServerlessV2FeaturesSupport m_serverlessV2FeaturesSupport;
+
+  bool m_supportsDBClusterGroup{false};
 
   ResponseMetadata m_responseMetadata;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
@@ -903,7 +938,9 @@ class DeleteCustomDBEngineVersionResult {
   bool m_supportedCACertificateIdentifiersHasBeenSet = false;
   bool m_supportsLocalWriteForwardingHasBeenSet = false;
   bool m_supportsIntegrationsHasBeenSet = false;
+  bool m_supportsDataGroupsHasBeenSet = false;
   bool m_serverlessV2FeaturesSupportHasBeenSet = false;
+  bool m_supportsDBClusterGroupHasBeenSet = false;
   bool m_responseMetadataHasBeenSet = false;
 };
 

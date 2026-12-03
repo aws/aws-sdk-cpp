@@ -62,4 +62,10 @@ void GetLifecyclePoliciesRequest::AddQueryStringParameters(URI& uri) const {
     uri.AddQueryStringParameter("defaultPolicyType", ss.str());
     ss.str("");
   }
+
+  if (m_policyClassHasBeenSet) {
+    ss << PolicyClassValuesMapper::GetNameForPolicyClassValues(m_policyClass);
+    uri.AddQueryStringParameter("policyClass", ss.str());
+    ss.str("");
+  }
 }

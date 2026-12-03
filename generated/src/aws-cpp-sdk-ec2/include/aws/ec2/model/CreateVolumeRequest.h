@@ -9,8 +9,10 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ec2/EC2Request.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfigurationRequest.h>
 #include <aws/ec2/model/OperatorRequest.h>
 #include <aws/ec2/model/TagSpecification.h>
+#include <aws/ec2/model/TrimOnAttach.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -39,7 +41,7 @@ class CreateVolumeRequest : public EC2Request {
  public:
   ///@{
   /**
-   * <p>The ID of the Availability Zone in which to create the volume. For example,
+   * <p>The name of the Availability Zone in which to create the volume. For example,
    * <code>us-east-1a</code>.</p> <p>Either <code>AvailabilityZone</code> or
    * <code>AvailabilityZoneId</code> must be specified, but not both.</p>
    */
@@ -105,11 +107,14 @@ class CreateVolumeRequest : public EC2Request {
   ///@{
   /**
    * <p>The number of I/O operations per second (IOPS) to provision for the volume.
-   * Required for <code>io1</code> and <code>io2</code> volumes. Optional for
-   * <code>gp3</code> volumes. Omit for all other volume types. </p> <p>Valid
-   * ranges:</p> <ul> <li> <p>gp3: <code>3,000 </code>(<i>default</i>)<code> -
-   * 80,000</code> IOPS</p> </li> <li> <p>io1: <code>100 - 64,000</code> IOPS</p>
-   * </li> <li> <p>io2: <code>100 - 256,000</code> IOPS</p> </li> </ul>  <p> <a
+   * Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.
+   * Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other
+   * volume types. </p> <p>Valid ranges:</p> <ul> <li> <p>gp3: <code>3,000
+   * </code>(<i>default</i>)<code> - 80,000</code> IOPS</p> </li> <li> <p>gp3a:
+   * <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code> </p> </li> <li>
+   * <p>io1: <code>100 - 64,000</code> IOPS</p> </li> <li> <p>io2: <code>100 -
+   * 256,000</code> IOPS</p> </li> <li> <p>io2a: <code>100 - 256,000</code> IOPS</p>
+   * </li> </ul>  <p> <a
    * href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
    * Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other
    * instances can support up to 32,000 IOPS.</p>
@@ -184,10 +189,11 @@ class CreateVolumeRequest : public EC2Request {
    * volume size. If you specify a snapshot, the default is the snapshot size, and
    * you can specify a volume size that is equal to or larger than the snapshot
    * size.</p> <p>Valid sizes:</p> <ul> <li> <p>gp2: <code>1 - 16,384</code> GiB</p>
-   * </li> <li> <p>gp3: <code>1 - 65,536</code> GiB</p> </li> <li> <p>io1: <code>4 -
-   * 16,384</code> GiB</p> </li> <li> <p>io2: <code>4 - 65,536</code> GiB</p> </li>
-   * <li> <p>st1 and sc1: <code>125 - 16,384</code> GiB</p> </li> <li> <p>standard:
-   * <code>1 - 1024</code> GiB</p> </li> </ul>
+   * </li> <li> <p>gp3: <code>1 - 65,536</code> GiB</p> </li> <li> <p>gp3a: <code>1 -
+   * 65,536</code> GiB</p> </li> <li> <p>io1: <code>4 - 16,384</code> GiB</p> </li>
+   * <li> <p>io2: <code>4 - 65,536</code> GiB</p> </li> <li> <p>io2a: <code>4 -
+   * 65,536</code> GiB</p> </li> <li> <p>st1 and sc1: <code>125 - 16,384</code>
+   * GiB</p> </li> <li> <p>standard: <code>1 - 1024</code> GiB</p> </li> </ul>
    */
   inline int GetSize() const { return m_size; }
   inline bool SizeHasBeenSet() const { return m_sizeHasBeenSet; }
@@ -224,7 +230,9 @@ class CreateVolumeRequest : public EC2Request {
   /**
    * <p>The volume type. This parameter can be one of the following values:</p> <ul>
    * <li> <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code> </p> </li> <li>
+   * <p>General Purpose Adaptive SSD: <code>gp3a</code> </p> </li> <li>
    * <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code> </p> </li> <li>
+   * <p>Provisioned IOPS Adaptive SSD: <code>io2a</code> </p> </li> <li>
    * <p>Throughput Optimized HDD: <code>st1</code> </p> </li> <li> <p>Cold HDD:
    * <code>sc1</code> </p> </li> <li> <p>Magnetic: <code>standard</code> </p> </li>
    * </ul>  <p>Throughput Optimized HDD (<code>st1</code>) and Cold HDD
@@ -276,8 +284,8 @@ class CreateVolumeRequest : public EC2Request {
    * Multi-Attach, you can attach the volume to up to 16 <a
    * href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances
    * built on the Nitro System</a> in the same Availability Zone. This parameter is
-   * supported with <code>io1</code> and <code>io2</code> volumes only. For more
-   * information, see <a
+   * supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes
+   * only. For more information, see <a
    * href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
    * Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
    */
@@ -296,8 +304,8 @@ class CreateVolumeRequest : public EC2Request {
   ///@{
   /**
    * <p>The throughput to provision for the volume, in MiB/s. Supported for
-   * <code>gp3</code> volumes only. Omit for all other volume types.</p> <p>Valid
-   * Range: <code>125 - 2000</code> MiB/s</p>
+   * <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume
+   * types.</p> <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
    */
   inline int GetThroughput() const { return m_throughput; }
   inline bool ThroughputHasBeenSet() const { return m_throughputHasBeenSet; }
@@ -383,6 +391,59 @@ class CreateVolumeRequest : public EC2Request {
 
   ///@{
   /**
+   * <p>The Multi-Availability Zone configuration for the volume. To create a
+   * Multi-Availability Zone volume, specify the configuration type and the standby
+   * Availability Zone.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfigurationRequest& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfigurationRequest>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfigurationRequest>
+  CreateVolumeRequest& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the volume reports TRIM support to the operating system
+   * when the volume is attached to an EC2 instance. Amazon EBS applies this intent
+   * only when the volume attaches to an EC2 instance, and TRIM support on the volume
+   * stays the same for the life of the attachment. To check whether an attached
+   * volume is reporting TRIM support, use <code>TrimState</code> in the attachments
+   * of the volume using <code>DescribeVolumes</code>. Volumes created from a
+   * snapshot don't inherit the source volume's setting. For more information, see <a
+   * href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS
+   * TRIM</a> in the <i>Amazon EBS User Guide</i>.</p> <p>If you omit this parameter,
+   * the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code>
+   * volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>,
+   * <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code>
+   * volumes.</p> <p>Valid values:</p> <ul> <li> <p> <code>enabled</code>: The volume
+   * reports TRIM support to the operating system.</p> </li> <li> <p>
+   * <code>disabled</code>: The volume does not report TRIM support to the operating
+   * system.</p> </li> </ul>
+   */
+  inline TrimOnAttach GetTrimOnAttach() const { return m_trimOnAttach; }
+  inline bool TrimOnAttachHasBeenSet() const { return m_trimOnAttachHasBeenSet; }
+  inline void SetTrimOnAttach(TrimOnAttach value) {
+    m_trimOnAttachHasBeenSet = true;
+    m_trimOnAttach = value;
+  }
+  inline CreateVolumeRequest& WithTrimOnAttach(TrimOnAttach value) {
+    SetTrimOnAttach(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Checks whether you have the required permissions for the action, without
    * actually making the request, and provides an error response. If you have the
    * required permissions, the error response is <code>DryRunOperation</code>.
@@ -430,6 +491,10 @@ class CreateVolumeRequest : public EC2Request {
 
   OperatorRequest m_operator;
 
+  MultiAvailabilityZoneVolumeConfigurationRequest m_multiAvailabilityZoneConfiguration;
+
+  TrimOnAttach m_trimOnAttach{TrimOnAttach::NOT_SET};
+
   bool m_dryRun{false};
   bool m_availabilityZoneHasBeenSet = false;
   bool m_availabilityZoneIdHasBeenSet = false;
@@ -446,6 +511,8 @@ class CreateVolumeRequest : public EC2Request {
   bool m_clientTokenHasBeenSet = true;
   bool m_volumeInitializationRateHasBeenSet = false;
   bool m_operatorHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
+  bool m_trimOnAttachHasBeenSet = false;
   bool m_dryRunHasBeenSet = false;
 };
 

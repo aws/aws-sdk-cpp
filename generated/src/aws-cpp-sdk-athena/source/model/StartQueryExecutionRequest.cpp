@@ -52,11 +52,9 @@ Aws::String StartQueryExecutionRequest::SerializePayload() const {
     payload.WithObject("EngineConfiguration", m_engineConfiguration.Jsonize());
   }
 
-  return payload.View().WriteReadable();
-}
+  if (m_engineVersionHasBeenSet) {
+    payload.WithString("EngineVersion", m_engineVersion);
+  }
 
-Aws::Http::HeaderValueCollection StartQueryExecutionRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.StartQueryExecution"));
-  return headers;
+  return payload.View().WriteReadable();
 }

@@ -250,6 +250,10 @@ GetCodeFindingResult& GetCodeFindingResult::operator=(const Aws::AmazonWebServic
     m_completedAt = jsonValue.GetString("completedAt");
     m_completedAtHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("notPursuedReason")) {
+    m_notPursuedReason = NotPursuedReasonMapper::GetNotPursuedReasonForName(jsonValue.GetString("notPursuedReason"));
+    m_notPursuedReasonHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

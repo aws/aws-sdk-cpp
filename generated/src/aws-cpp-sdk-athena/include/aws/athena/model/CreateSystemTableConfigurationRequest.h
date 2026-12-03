@@ -32,8 +32,6 @@ class CreateSystemTableConfigurationRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
   ///@{
   /**
    * <p>A unique case-sensitive string used to ensure the request to create the
@@ -76,8 +74,8 @@ class CreateSystemTableConfigurationRequest : public AthenaRequest {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS)
-   * key to use for encrypting the system table data.</p>
+   * <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use
+   * for encrypting the system table data.</p>
    */
   inline const Aws::String& GetKmsKeyArn() const { return m_kmsKeyArn; }
   inline bool KmsKeyArnHasBeenSet() const { return m_kmsKeyArnHasBeenSet; }

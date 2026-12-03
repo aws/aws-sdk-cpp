@@ -110,5 +110,9 @@ Aws::String UpdateAgentRuntimeRequest::SerializePayload() const {
     payload.WithArray("cpuConfigurations", std::move(cpuConfigurationsJsonList));
   }
 
+  if (m_workloadIdentityTemplateArnHasBeenSet) {
+    payload.WithString("workloadIdentityTemplateArn", m_workloadIdentityTemplateArn);
+  }
+
   return payload.View().WriteReadable();
 }

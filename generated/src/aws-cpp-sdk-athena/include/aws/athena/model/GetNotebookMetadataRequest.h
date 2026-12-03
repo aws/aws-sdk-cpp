@@ -28,8 +28,6 @@ class GetNotebookMetadataRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
   ///@{
   /**
    * <p>The ID of the notebook whose metadata is to be retrieved.</p>

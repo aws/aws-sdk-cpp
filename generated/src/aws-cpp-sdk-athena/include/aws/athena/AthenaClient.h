@@ -991,6 +991,36 @@ class AWS_ATHENA_API AthenaClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns query results as a raw binary stream for a single query execution
+   * specified by <code>QueryExecutionId</code>. Streams the raw result data in
+   * Apache Arrow Inter-Process Communication (IPC) Stream format without
+   * transformation. Use <a>StartQueryExecution</a> to run a query.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetQueryResultStream">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetQueryResultStreamOutcome GetQueryResultStream(const Model::GetQueryResultStreamRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetQueryResultStream that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetQueryResultStreamRequestT = Model::GetQueryResultStreamRequest>
+  Model::GetQueryResultStreamOutcomeCallable GetQueryResultStreamCallable(const GetQueryResultStreamRequestT& request) const {
+    return SubmitCallable(&AthenaClient::GetQueryResultStream, request);
+  }
+
+  /**
+   * An Async wrapper for GetQueryResultStream that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetQueryResultStreamRequestT = Model::GetQueryResultStreamRequest>
+  void GetQueryResultStreamAsync(const GetQueryResultStreamRequestT& request, const GetQueryResultStreamResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AthenaClient::GetQueryResultStream, request, handler, context);
+  }
+
+  /**
    * <p>Streams the results of a single query execution specified by
    * <code>QueryExecutionId</code> from the Athena query results location in Amazon
    * S3. For more information, see <a
@@ -2276,7 +2306,9 @@ class AWS_ATHENA_API AthenaClient : public Aws::Client::AWSJsonClient,
 
   typedef Aws::Utils::Outcome<Aws::AmazonWebServiceResult<RESPONSE>, AthenaError> InvokeOperationOutcome;
 
-  InvokeOperationOutcome InvokeServiceOperation(const AmazonWebServiceRequest& request, Aws::Http::HttpMethod httpMethod) const;
+  InvokeOperationOutcome InvokeServiceOperation(const AmazonWebServiceRequest& request,
+                                                const std::function<void(Aws::Endpoint::ResolveEndpointOutcome&)>& resolveUri,
+                                                Aws::Http::HttpMethod httpMethod) const;
 
   AthenaClientConfiguration m_clientConfiguration;
   std::shared_ptr<AthenaEndpointProviderBase> m_endpointProvider;

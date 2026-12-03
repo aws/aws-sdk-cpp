@@ -33,9 +33,3 @@ Aws::String CreateCapacityReservationRequest::SerializePayload() const {
 
   return payload.View().WriteReadable();
 }
-
-Aws::Http::HeaderValueCollection CreateCapacityReservationRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.CreateCapacityReservation"));
-  return headers;
-}

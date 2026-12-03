@@ -56,9 +56,16 @@ class GetSavingsPlansUtilizationRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>The granularity of the Amazon Web Services utillization data for your Savings
+   * <p>The granularity of the Amazon Web Services utilization data for your Savings
    * Plans.</p> <p>The <code>GetSavingsPlansUtilization</code> operation supports
-   * only <code>DAILY</code> and <code>MONTHLY</code> granularities.</p>
+   * only <code>DAILY</code> and <code>MONTHLY</code> granularities.</p> <p>With
+   * <code>MONTHLY</code>, each result's <code>TimePeriod</code> shows a full
+   * calendar month, but its amounts include only the days inside the requested
+   * <code>TimePeriod</code>. If <code>TimePeriod</code> doesn't start on the first
+   * day of a month, the first result covers only part of that month. The same
+   * applies to the last result if <code>TimePeriod</code> doesn't end on the first
+   * day of a month. For the current month, the result's <code>End</code> is the
+   * first day without complete data.</p>
    */
   inline Granularity GetGranularity() const { return m_granularity; }
   inline bool GranularityHasBeenSet() const { return m_granularityHasBeenSet; }
@@ -82,8 +89,18 @@ class GetSavingsPlansUtilizationRequest : public CostExplorerRequest {
    * <li> <p> <code>INSTANCE_TYPE_FAMILY</code> </p> </li> </ul> <p>
    * <code>GetSavingsPlansUtilization</code> uses the same <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   * object as the other operations, but only <code>AND</code> is supported among
-   * each dimension.</p>
+   * object as the other operations. The filter must have one of the following
+   * shapes:</p> <ul> <li> <p>A <code>Dimensions</code> expression.</p> </li> <li>
+   * <p>A <code>Not</code> expression that contains one <code>Dimensions</code>
+   * expression.</p> </li> <li> <p>An <code>And</code> expression with two or more
+   * operands, where each operand has one of the two shapes above.</p> </li> </ul>
+   * <p> <code>Or</code>, <code>Tags</code>, and <code>CostCategories</code>
+   * expressions aren't supported. An <code>And</code> expression can't contain
+   * another <code>And</code>, and a <code>Not</code> expression can't contain an
+   * <code>And</code> or another <code>Not</code>.</p> <p>Each dimension can appear
+   * only once in the filter, including inside <code>Not</code>. To filter on several
+   * values of a dimension, put all of the values in one expression. Cost Explorer
+   * combines the values in one expression with OR.</p>
    */
   inline const Expression& GetFilter() const { return m_filter; }
   inline bool FilterHasBeenSet() const { return m_filterHasBeenSet; }

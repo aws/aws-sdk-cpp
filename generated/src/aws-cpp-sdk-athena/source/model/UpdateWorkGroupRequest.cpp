@@ -15,10 +15,6 @@ using namespace Aws::Utils;
 Aws::String UpdateWorkGroupRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_workGroupHasBeenSet) {
-    payload.WithString("WorkGroup", m_workGroup);
-  }
-
   if (m_descriptionHasBeenSet) {
     payload.WithString("Description", m_description);
   }
@@ -32,10 +28,4 @@ Aws::String UpdateWorkGroupRequest::SerializePayload() const {
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection UpdateWorkGroupRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.UpdateWorkGroup"));
-  return headers;
 }

@@ -12,18 +12,4 @@ using namespace Aws::Athena::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
 
-Aws::String GetSessionEndpointRequest::SerializePayload() const {
-  JsonValue payload;
-
-  if (m_sessionIdHasBeenSet) {
-    payload.WithString("SessionId", m_sessionId);
-  }
-
-  return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection GetSessionEndpointRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.GetSessionEndpoint"));
-  return headers;
-}
+Aws::String GetSessionEndpointRequest::SerializePayload() const { return {}; }

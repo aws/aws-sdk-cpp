@@ -32,7 +32,8 @@ class AssociatePublisherRequest : public AgentRegistryControlRequest {
 
   ///@{
   /**
-   * <p>The Record being associated.</p>
+   * <p>The Amazon Resource Name (ARN) of the registry record to associate with the
+   * publisher. The registry record must be <code>APPROVED</code>.</p>
    */
   inline const Aws::String& GetRecordArn() const { return m_recordArn; }
   inline bool RecordArnHasBeenSet() const { return m_recordArnHasBeenSet; }
@@ -50,7 +51,8 @@ class AssociatePublisherRequest : public AgentRegistryControlRequest {
 
   ///@{
   /**
-   * <p>The Publisher to associate the Record with.</p>
+   * <p>The Amazon Resource Name (ARN) of the publisher to associate the registry
+   * record with. The publisher must be <code>ACTIVE</code>.</p>
    */
   inline const Aws::String& GetPublisherArn() const { return m_publisherArn; }
   inline bool PublisherArnHasBeenSet() const { return m_publisherArnHasBeenSet; }
@@ -68,9 +70,12 @@ class AssociatePublisherRequest : public AgentRegistryControlRequest {
 
   ///@{
   /**
-   * <p>Optional single DNS label placed in front of the publisher domain (e.g.
-   * &quot;agents&quot; -&gt; agents.acme.com). Absent means the Record sits directly
-   * on the publisher domain.</p>
+   * <p>An optional Domain Name System (DNS) label to place in front of the
+   * publisher's domain in the public identifier. For example, <code>agents</code>
+   * with the domain <code>example.com</code> produces the authority
+   * <code>agents.example.com</code>. If you omit it, the public identifier uses the
+   * publisher's domain. The label can contain letters, digits, and hyphens, can't
+   * start or end with a hyphen, and can be up to 63 characters long.</p>
    */
   inline const Aws::String& GetSubdomain() const { return m_subdomain; }
   inline bool SubdomainHasBeenSet() const { return m_subdomainHasBeenSet; }
@@ -88,7 +93,10 @@ class AssociatePublisherRequest : public AgentRegistryControlRequest {
 
   ///@{
   /**
-   * <p>Optional categorization/hierarchy applied to the public identifier.</p>
+   * <p>An optional ordered list of categories to include in the public identifier,
+   * after the domain. You can specify up to 8 categories. Each category can be up to
+   * 64 characters long and can contain lowercase letters, digits, periods (.),
+   * underscores (_), and hyphens (-).</p>
    */
   inline const Aws::Vector<Aws::String>& GetCategories() const { return m_categories; }
   inline bool CategoriesHasBeenSet() const { return m_categoriesHasBeenSet; }
@@ -112,8 +120,10 @@ class AssociatePublisherRequest : public AgentRegistryControlRequest {
 
   ///@{
   /**
-   * <p>Optional client-provided idempotency token. Retries carrying the same token
-   * return the originally-created association instead of creating a duplicate.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the
+   * operation completes no more than one time. If you retry a request with the same
+   * client token, the service returns the original association instead of creating a
+   * new one.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

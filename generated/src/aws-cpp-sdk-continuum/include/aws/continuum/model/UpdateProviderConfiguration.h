@@ -20,8 +20,8 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Provider-specific changes for updating an integration. Only S3 integrations
- * can be updated, so S3 is the only member.</p><p><h3>See Also:</h3>   <a
+ * <p>Provider-specific changes for updating a Continuum integration. Only S3 is
+ * supported.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateProviderConfiguration">AWS
  * API Reference</a></p>
  */

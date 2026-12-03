@@ -30,6 +30,10 @@ Definition& Definition::operator=(JsonView jsonValue) {
     m_ssmActionDefinition = jsonValue.GetObject("SsmActionDefinition");
     m_ssmActionDefinitionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("BlockServiceActionDefinition")) {
+    m_blockServiceActionDefinition = jsonValue.GetObject("BlockServiceActionDefinition");
+    m_blockServiceActionDefinitionHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue Definition::Jsonize() const {
 
   if (m_ssmActionDefinitionHasBeenSet) {
     payload.WithObject("SsmActionDefinition", m_ssmActionDefinition.Jsonize());
+  }
+
+  if (m_blockServiceActionDefinitionHasBeenSet) {
+    payload.WithObject("BlockServiceActionDefinition", m_blockServiceActionDefinition.Jsonize());
   }
 
   return payload;

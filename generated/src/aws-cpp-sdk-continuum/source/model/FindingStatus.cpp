@@ -19,6 +19,7 @@ static const int SUBMITTED_HASH = HashingUtils::HashString("SUBMITTED");
 static const int VALIDATING_HASH = HashingUtils::HashString("VALIDATING");
 static const int CONFIRMED_HASH = HashingUtils::HashString("CONFIRMED");
 static const int DISCARDED_HASH = HashingUtils::HashString("DISCARDED");
+static const int NOT_PURSUED_HASH = HashingUtils::HashString("NOT_PURSUED");
 
 FindingStatus GetFindingStatusForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ FindingStatus GetFindingStatusForName(const Aws::String& name) {
     return FindingStatus::CONFIRMED;
   } else if (hashCode == DISCARDED_HASH) {
     return FindingStatus::DISCARDED;
+  } else if (hashCode == NOT_PURSUED_HASH) {
+    return FindingStatus::NOT_PURSUED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForFindingStatus(FindingStatus enumValue) {
       return "CONFIRMED";
     case FindingStatus::DISCARDED:
       return "DISCARDED";
+    case FindingStatus::NOT_PURSUED:
+      return "NOT_PURSUED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

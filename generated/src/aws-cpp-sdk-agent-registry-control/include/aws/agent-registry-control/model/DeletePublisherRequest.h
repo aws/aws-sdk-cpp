@@ -29,7 +29,9 @@ class DeletePublisherRequest : public AgentRegistryControlRequest {
   AWS_AGENTREGISTRYCONTROL_API Aws::String SerializePayload() const override;
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
+   */
   inline const Aws::String& GetPublisherArn() const { return m_publisherArn; }
   inline bool PublisherArnHasBeenSet() const { return m_publisherArnHasBeenSet; }
   template <typename PublisherArnT = Aws::String>

@@ -54,6 +54,10 @@ Aws::String GetWebIdentityTokenRequest::SerializePayload() const {
     }
   }
 
+  if (m_tokenTypeHasBeenSet) {
+    ss << "TokenType=" << StringUtils::URLEncode(WebIdentityTokenTypeTypeMapper::GetNameForWebIdentityTokenTypeType(m_tokenType)) << "&";
+  }
+
   ss << "Version=2011-06-15";
   return ss.str();
 }

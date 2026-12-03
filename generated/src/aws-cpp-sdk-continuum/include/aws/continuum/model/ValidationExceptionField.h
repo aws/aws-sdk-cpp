@@ -19,6 +19,11 @@ class JsonView;
 namespace Continuum {
 namespace Model {
 
+/**
+ * <p>A field that failed validation.</p><p><h3>See Also:</h3>   <a
+ * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationExceptionField">AWS
+ * API Reference</a></p>
+ */
 class ValidationExceptionField {
  public:
   AWS_CONTINUUM_API ValidationExceptionField() = default;
@@ -27,7 +32,9 @@ class ValidationExceptionField {
   AWS_CONTINUUM_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The path to the field that failed validation.</p>
+   */
   inline const Aws::String& GetPath() const { return m_path; }
   inline bool PathHasBeenSet() const { return m_pathHasBeenSet; }
   template <typename PathT = Aws::String>
@@ -43,7 +50,9 @@ class ValidationExceptionField {
   ///@}
 
   ///@{
-
+  /**
+   * <p>Why the field failed validation.</p>
+   */
   inline const Aws::String& GetMessage() const { return m_message; }
   inline bool MessageHasBeenSet() const { return m_messageHasBeenSet; }
   template <typename MessageT = Aws::String>

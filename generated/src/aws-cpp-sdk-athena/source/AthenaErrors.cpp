@@ -41,6 +41,7 @@ static const int INTERNAL_SERVER_HASH = HashingUtils::HashString("InternalServer
 static const int METADATA_HASH = HashingUtils::HashString("MetadataException");
 static const int TOO_MANY_REQUESTS_HASH = HashingUtils::HashString("TooManyRequestsException");
 static const int SESSION_ALREADY_EXISTS_HASH = HashingUtils::HashString("SessionAlreadyExistsException");
+static const int RANGE_NOT_SATISFIABLE_HASH = HashingUtils::HashString("RangeNotSatisfiableException");
 static const int INVALID_REQUEST_HASH = HashingUtils::HashString("InvalidRequestException");
 
 AWSError<CoreErrors> GetErrorForName(const char* errorName) {
@@ -54,6 +55,8 @@ AWSError<CoreErrors> GetErrorForName(const char* errorName) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(AthenaErrors::TOO_MANY_REQUESTS), RetryableType::RETRYABLE_THROTTLING);
   } else if (hashCode == SESSION_ALREADY_EXISTS_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(AthenaErrors::SESSION_ALREADY_EXISTS), RetryableType::NOT_RETRYABLE);
+  } else if (hashCode == RANGE_NOT_SATISFIABLE_HASH) {
+    return AWSError<CoreErrors>(static_cast<CoreErrors>(AthenaErrors::RANGE_NOT_SATISFIABLE), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == INVALID_REQUEST_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(AthenaErrors::INVALID_REQUEST), RetryableType::NOT_RETRYABLE);
   }

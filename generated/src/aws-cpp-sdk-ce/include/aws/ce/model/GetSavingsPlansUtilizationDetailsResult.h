@@ -60,7 +60,11 @@ class GetSavingsPlansUtilizationDetailsResult {
 
   ///@{
   /**
-   * <p>The total Savings Plans utilization, regardless of time period.</p>
+   * <p>The total Savings Plans utilization for the Savings Plans in this page of
+   * results. <code>Total</code> covers only the current page, not the whole query.
+   * If the response includes a <code>NextToken</code>, add
+   * <code>TotalCommitment</code> and <code>UsedCommitment</code> across all pages,
+   * and then compute the utilization percentage from those sums.</p>
    */
   inline const SavingsPlansUtilizationAggregates& GetTotal() const { return m_total; }
   template <typename TotalT = SavingsPlansUtilizationAggregates>
@@ -76,7 +80,11 @@ class GetSavingsPlansUtilizationDetailsResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The time period that the response covers. <code>End</code> can be earlier
+   * than the <code>End</code> date in the request if utilization data isn't complete
+   * for the whole period.</p>
+   */
   inline const DateInterval& GetTimePeriod() const { return m_timePeriod; }
   template <typename TimePeriodT = DateInterval>
   void SetTimePeriod(TimePeriodT&& value) {

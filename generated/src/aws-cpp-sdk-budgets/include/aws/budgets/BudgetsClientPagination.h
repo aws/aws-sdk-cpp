@@ -10,6 +10,8 @@
 #include <aws/budgets/model/DescribeBudgetActionsForBudgetPaginationTraits.h>
 #include <aws/budgets/model/DescribeBudgetNotificationsForAccountPaginationTraits.h>
 #include <aws/budgets/model/DescribeBudgetPerformanceHistoryPaginationTraits.h>
+#include <aws/budgets/model/DescribeBudgetSpendForPrincipalPaginationTraits.h>
+#include <aws/budgets/model/DescribeBudgetSpendPaginationTraits.h>
 #include <aws/budgets/model/DescribeBudgetsPaginationTraits.h>
 #include <aws/budgets/model/DescribeNotificationsForBudgetPaginationTraits.h>
 #include <aws/budgets/model/DescribeSubscribersForNotificationPaginationTraits.h>
@@ -35,6 +37,11 @@ using DescribeBudgetPerformanceHistoryPaginator =
                                       Pagination::DescribeBudgetPerformanceHistoryPaginationTraits<BudgetsClient>>;
 using DescribeBudgetsPaginator = Aws::Utils::Pagination::Paginator<BudgetsClient, Model::DescribeBudgetsRequest,
                                                                    Pagination::DescribeBudgetsPaginationTraits<BudgetsClient>>;
+using DescribeBudgetSpendPaginator = Aws::Utils::Pagination::Paginator<BudgetsClient, Model::DescribeBudgetSpendRequest,
+                                                                       Pagination::DescribeBudgetSpendPaginationTraits<BudgetsClient>>;
+using DescribeBudgetSpendForPrincipalPaginator =
+    Aws::Utils::Pagination::Paginator<BudgetsClient, Model::DescribeBudgetSpendForPrincipalRequest,
+                                      Pagination::DescribeBudgetSpendForPrincipalPaginationTraits<BudgetsClient>>;
 using DescribeNotificationsForBudgetPaginator =
     Aws::Utils::Pagination::Paginator<BudgetsClient, Model::DescribeNotificationsForBudgetRequest,
                                       Pagination::DescribeNotificationsForBudgetPaginationTraits<BudgetsClient>>;

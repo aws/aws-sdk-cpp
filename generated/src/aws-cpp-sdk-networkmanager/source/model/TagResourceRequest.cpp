@@ -25,3 +25,15 @@ Aws::String TagResourceRequest::SerializePayload() const {
 
   return payload.View().WriteReadable();
 }
+
+TagResourceRequest::EndpointParameters TagResourceRequest::GetEndpointContextParams() const {
+  EndpointParameters parameters;
+  // Static context parameters
+  parameters.emplace_back(Aws::String("OperationType"), "TAGGING", Aws::Endpoint::EndpointParameter::ParameterOrigin::STATIC_CONTEXT);
+  // Operation context parameters
+  if (ResourceArnHasBeenSet()) {
+    parameters.emplace_back(Aws::String("ResourceARN"), this->GetResourceArn(),
+                            Aws::Endpoint::EndpointParameter::ParameterOrigin::OPERATION_CONTEXT);
+  }
+  return parameters;
+}

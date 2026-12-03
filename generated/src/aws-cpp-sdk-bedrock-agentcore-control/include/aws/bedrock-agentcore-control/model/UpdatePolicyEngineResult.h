@@ -6,8 +6,10 @@
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
 #include <aws/bedrock-agentcore-control/model/PolicyEngineStatus.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderConfiguration.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 
@@ -190,6 +192,36 @@ class UpdatePolicyEngineResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The guardrail providers registered on the policy engine after the update,
+   * keyed by provider ID, including the built-in <code>BedrockGuardrails</code>
+   * provider.</p>
+   */
+  inline const Aws::Map<Aws::String, PolicyInformationProviderConfiguration>& GetPolicyInformationProviderConfiguration() const {
+    return m_policyInformationProviderConfiguration;
+  }
+  template <typename PolicyInformationProviderConfigurationT = Aws::Map<Aws::String, PolicyInformationProviderConfiguration>>
+  void SetPolicyInformationProviderConfiguration(PolicyInformationProviderConfigurationT&& value) {
+    m_policyInformationProviderConfigurationHasBeenSet = true;
+    m_policyInformationProviderConfiguration = std::forward<PolicyInformationProviderConfigurationT>(value);
+  }
+  template <typename PolicyInformationProviderConfigurationT = Aws::Map<Aws::String, PolicyInformationProviderConfiguration>>
+  UpdatePolicyEngineResult& WithPolicyInformationProviderConfiguration(PolicyInformationProviderConfigurationT&& value) {
+    SetPolicyInformationProviderConfiguration(std::forward<PolicyInformationProviderConfigurationT>(value));
+    return *this;
+  }
+  template <typename PolicyInformationProviderConfigurationKeyT = Aws::String,
+            typename PolicyInformationProviderConfigurationValueT = PolicyInformationProviderConfiguration>
+  UpdatePolicyEngineResult& AddPolicyInformationProviderConfiguration(PolicyInformationProviderConfigurationKeyT&& key,
+                                                                      PolicyInformationProviderConfigurationValueT&& value) {
+    m_policyInformationProviderConfigurationHasBeenSet = true;
+    m_policyInformationProviderConfiguration.emplace(std::forward<PolicyInformationProviderConfigurationKeyT>(key),
+                                                     std::forward<PolicyInformationProviderConfigurationValueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -224,6 +256,8 @@ class UpdatePolicyEngineResult {
 
   Aws::Vector<Aws::String> m_statusReasons;
 
+  Aws::Map<Aws::String, PolicyInformationProviderConfiguration> m_policyInformationProviderConfiguration;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_policyEngineIdHasBeenSet = false;
@@ -235,6 +269,7 @@ class UpdatePolicyEngineResult {
   bool m_encryptionKeyArnHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_statusReasonsHasBeenSet = false;
+  bool m_policyInformationProviderConfigurationHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -22,6 +22,8 @@ static const int gp2_HASH = HashingUtils::HashString("gp2");
 static const int sc1_HASH = HashingUtils::HashString("sc1");
 static const int st1_HASH = HashingUtils::HashString("st1");
 static const int gp3_HASH = HashingUtils::HashString("gp3");
+static const int gp3a_HASH = HashingUtils::HashString("gp3a");
+static const int io2a_HASH = HashingUtils::HashString("io2a");
 
 VolumeType GetVolumeTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -39,6 +41,10 @@ VolumeType GetVolumeTypeForName(const Aws::String& name) {
     return VolumeType::st1;
   } else if (hashCode == gp3_HASH) {
     return VolumeType::gp3;
+  } else if (hashCode == gp3a_HASH) {
+    return VolumeType::gp3a;
+  } else if (hashCode == io2a_HASH) {
+    return VolumeType::io2a;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -67,6 +73,10 @@ Aws::String GetNameForVolumeType(VolumeType enumValue) {
       return "st1";
     case VolumeType::gp3:
       return "gp3";
+    case VolumeType::gp3a:
+      return "gp3a";
+    case VolumeType::io2a:
+      return "io2a";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

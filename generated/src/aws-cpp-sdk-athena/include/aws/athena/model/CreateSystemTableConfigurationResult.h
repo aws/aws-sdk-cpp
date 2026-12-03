@@ -46,8 +46,8 @@ class CreateSystemTableConfigurationResult {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS)
-   * key used for encrypting the system table data.</p>
+   * <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used
+   * for encrypting the system table data.</p>
    */
   inline const Aws::String& GetKmsKeyArn() const { return m_kmsKeyArn; }
   template <typename KmsKeyArnT = Aws::String>

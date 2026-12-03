@@ -24,6 +24,7 @@
 #include <aws/networkmanager/model/AssociateContextStoreResult.h>
 #include <aws/networkmanager/model/AssociateCustomerGatewayResult.h>
 #include <aws/networkmanager/model/AssociateLinkResult.h>
+#include <aws/networkmanager/model/AssociateNetworkScopePrincipalResult.h>
 #include <aws/networkmanager/model/AssociateTransitGatewayConnectPeerResult.h>
 #include <aws/networkmanager/model/CreateConnectAttachmentResult.h>
 #include <aws/networkmanager/model/CreateConnectPeerResult.h>
@@ -36,6 +37,7 @@
 #include <aws/networkmanager/model/CreateGlobalNetworkRequest.h>
 #include <aws/networkmanager/model/CreateGlobalNetworkResult.h>
 #include <aws/networkmanager/model/CreateLinkResult.h>
+#include <aws/networkmanager/model/CreateNetworkScopeResult.h>
 #include <aws/networkmanager/model/CreateSiteResult.h>
 #include <aws/networkmanager/model/CreateSiteToSiteVpnAttachmentResult.h>
 #include <aws/networkmanager/model/CreateSseConnectAttachmentResult.h>
@@ -54,6 +56,7 @@
 #include <aws/networkmanager/model/DeleteDeviceResult.h>
 #include <aws/networkmanager/model/DeleteGlobalNetworkResult.h>
 #include <aws/networkmanager/model/DeleteLinkResult.h>
+#include <aws/networkmanager/model/DeleteNetworkScopeResult.h>
 #include <aws/networkmanager/model/DeletePeeringResult.h>
 #include <aws/networkmanager/model/DeleteResourcePolicyResult.h>
 #include <aws/networkmanager/model/DeleteSiteResult.h>
@@ -66,6 +69,7 @@
 #include <aws/networkmanager/model/DisassociateContextStoreResult.h>
 #include <aws/networkmanager/model/DisassociateCustomerGatewayResult.h>
 #include <aws/networkmanager/model/DisassociateLinkResult.h>
+#include <aws/networkmanager/model/DisassociateNetworkScopePrincipalResult.h>
 #include <aws/networkmanager/model/DisassociateTransitGatewayConnectPeerResult.h>
 #include <aws/networkmanager/model/ExecuteCoreNetworkChangeSetResult.h>
 #include <aws/networkmanager/model/GetConnectAttachmentResult.h>
@@ -88,6 +92,7 @@
 #include <aws/networkmanager/model/GetNetworkResourceRelationshipsResult.h>
 #include <aws/networkmanager/model/GetNetworkResourcesResult.h>
 #include <aws/networkmanager/model/GetNetworkRoutesResult.h>
+#include <aws/networkmanager/model/GetNetworkScopeResult.h>
 #include <aws/networkmanager/model/GetNetworkTelemetryResult.h>
 #include <aws/networkmanager/model/GetResourcePolicyResult.h>
 #include <aws/networkmanager/model/GetRouteAnalysisResult.h>
@@ -114,11 +119,15 @@
 #include <aws/networkmanager/model/ListContextStoresRequest.h>
 #include <aws/networkmanager/model/ListContextStoresResult.h>
 #include <aws/networkmanager/model/ListContextsResult.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesResult.h>
 #include <aws/networkmanager/model/ListCoreNetworkPolicyVersionsResult.h>
 #include <aws/networkmanager/model/ListCoreNetworkPrefixListAssociationsResult.h>
 #include <aws/networkmanager/model/ListCoreNetworkRoutingInformationResult.h>
 #include <aws/networkmanager/model/ListCoreNetworksRequest.h>
 #include <aws/networkmanager/model/ListCoreNetworksResult.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsResult.h>
+#include <aws/networkmanager/model/ListNetworkScopesRequest.h>
+#include <aws/networkmanager/model/ListNetworkScopesResult.h>
 #include <aws/networkmanager/model/ListOrganizationServiceAccessStatusRequest.h>
 #include <aws/networkmanager/model/ListOrganizationServiceAccessStatusResult.h>
 #include <aws/networkmanager/model/ListPeeringsRequest.h>
@@ -136,6 +145,7 @@
 #include <aws/networkmanager/model/RejectAttachmentResult.h>
 #include <aws/networkmanager/model/RemoveAttachmentRoutingPolicyLabelResult.h>
 #include <aws/networkmanager/model/RestoreCoreNetworkPolicyVersionResult.h>
+#include <aws/networkmanager/model/StartCoreNetworkPolicyDryRunResult.h>
 #include <aws/networkmanager/model/StartOrganizationServiceAccessUpdateResult.h>
 #include <aws/networkmanager/model/StartRouteAnalysisResult.h>
 #include <aws/networkmanager/model/TagResourceResult.h>
@@ -149,6 +159,7 @@
 #include <aws/networkmanager/model/UpdateGlobalNetworkResult.h>
 #include <aws/networkmanager/model/UpdateLinkResult.h>
 #include <aws/networkmanager/model/UpdateNetworkResourceMetadataResult.h>
+#include <aws/networkmanager/model/UpdateNetworkScopeResult.h>
 #include <aws/networkmanager/model/UpdateSiteResult.h>
 #include <aws/networkmanager/model/UpdateSseConnectResult.h>
 #include <aws/networkmanager/model/UpdateVpcAttachmentResult.h>
@@ -190,6 +201,7 @@ class AssociateConnectPeerRequest;
 class AssociateContextStoreRequest;
 class AssociateCustomerGatewayRequest;
 class AssociateLinkRequest;
+class AssociateNetworkScopePrincipalRequest;
 class AssociateTransitGatewayConnectPeerRequest;
 class CreateConnectAttachmentRequest;
 class CreateConnectPeerRequest;
@@ -201,6 +213,7 @@ class CreateDeviceRequest;
 class CreateDirectConnectGatewayAttachmentRequest;
 class CreateGlobalNetworkRequest;
 class CreateLinkRequest;
+class CreateNetworkScopeRequest;
 class CreateSiteRequest;
 class CreateSiteToSiteVpnAttachmentRequest;
 class CreateSseConnectRequest;
@@ -219,6 +232,7 @@ class DeleteCoreNetworkPrefixListAssociationRequest;
 class DeleteDeviceRequest;
 class DeleteGlobalNetworkRequest;
 class DeleteLinkRequest;
+class DeleteNetworkScopeRequest;
 class DeletePeeringRequest;
 class DeleteResourcePolicyRequest;
 class DeleteSiteRequest;
@@ -230,6 +244,7 @@ class DisassociateConnectPeerRequest;
 class DisassociateContextStoreRequest;
 class DisassociateCustomerGatewayRequest;
 class DisassociateLinkRequest;
+class DisassociateNetworkScopePrincipalRequest;
 class DisassociateTransitGatewayConnectPeerRequest;
 class ExecuteCoreNetworkChangeSetRequest;
 class GetConnectAttachmentRequest;
@@ -252,6 +267,7 @@ class GetNetworkResourceCountsRequest;
 class GetNetworkResourceRelationshipsRequest;
 class GetNetworkResourcesRequest;
 class GetNetworkRoutesRequest;
+class GetNetworkScopeRequest;
 class GetNetworkTelemetryRequest;
 class GetResourcePolicyRequest;
 class GetRouteAnalysisRequest;
@@ -274,10 +290,13 @@ class ListContextChangesRequest;
 class ListContextStoreAssociationsRequest;
 class ListContextStoresRequest;
 class ListContextsRequest;
+class ListCoreNetworkDryRunRoutesRequest;
 class ListCoreNetworkPolicyVersionsRequest;
 class ListCoreNetworkPrefixListAssociationsRequest;
 class ListCoreNetworkRoutingInformationRequest;
 class ListCoreNetworksRequest;
+class ListNetworkScopePrincipalsRequest;
+class ListNetworkScopesRequest;
 class ListOrganizationServiceAccessStatusRequest;
 class ListPeeringsRequest;
 class ListSSERegionsRequest;
@@ -291,6 +310,7 @@ class RegisterTransitGatewayRequest;
 class RejectAttachmentRequest;
 class RemoveAttachmentRoutingPolicyLabelRequest;
 class RestoreCoreNetworkPolicyVersionRequest;
+class StartCoreNetworkPolicyDryRunRequest;
 class StartOrganizationServiceAccessUpdateRequest;
 class StartRouteAnalysisRequest;
 class TagResourceRequest;
@@ -304,6 +324,7 @@ class UpdateDirectConnectGatewayAttachmentRequest;
 class UpdateGlobalNetworkRequest;
 class UpdateLinkRequest;
 class UpdateNetworkResourceMetadataRequest;
+class UpdateNetworkScopeRequest;
 class UpdateSiteRequest;
 class UpdateSseConnectRequest;
 class UpdateVpcAttachmentRequest;
@@ -315,6 +336,7 @@ typedef Aws::Utils::Outcome<AssociateConnectPeerResult, NetworkManagerError> Ass
 typedef Aws::Utils::Outcome<AssociateContextStoreResult, NetworkManagerError> AssociateContextStoreOutcome;
 typedef Aws::Utils::Outcome<AssociateCustomerGatewayResult, NetworkManagerError> AssociateCustomerGatewayOutcome;
 typedef Aws::Utils::Outcome<AssociateLinkResult, NetworkManagerError> AssociateLinkOutcome;
+typedef Aws::Utils::Outcome<AssociateNetworkScopePrincipalResult, NetworkManagerError> AssociateNetworkScopePrincipalOutcome;
 typedef Aws::Utils::Outcome<AssociateTransitGatewayConnectPeerResult, NetworkManagerError> AssociateTransitGatewayConnectPeerOutcome;
 typedef Aws::Utils::Outcome<CreateConnectAttachmentResult, NetworkManagerError> CreateConnectAttachmentOutcome;
 typedef Aws::Utils::Outcome<CreateConnectPeerResult, NetworkManagerError> CreateConnectPeerOutcome;
@@ -327,6 +349,7 @@ typedef Aws::Utils::Outcome<CreateDeviceResult, NetworkManagerError> CreateDevic
 typedef Aws::Utils::Outcome<CreateDirectConnectGatewayAttachmentResult, NetworkManagerError> CreateDirectConnectGatewayAttachmentOutcome;
 typedef Aws::Utils::Outcome<CreateGlobalNetworkResult, NetworkManagerError> CreateGlobalNetworkOutcome;
 typedef Aws::Utils::Outcome<CreateLinkResult, NetworkManagerError> CreateLinkOutcome;
+typedef Aws::Utils::Outcome<CreateNetworkScopeResult, NetworkManagerError> CreateNetworkScopeOutcome;
 typedef Aws::Utils::Outcome<CreateSiteResult, NetworkManagerError> CreateSiteOutcome;
 typedef Aws::Utils::Outcome<CreateSiteToSiteVpnAttachmentResult, NetworkManagerError> CreateSiteToSiteVpnAttachmentOutcome;
 typedef Aws::Utils::Outcome<CreateSseConnectResult, NetworkManagerError> CreateSseConnectOutcome;
@@ -348,6 +371,7 @@ typedef Aws::Utils::Outcome<DeleteCoreNetworkPrefixListAssociationResult, Networ
 typedef Aws::Utils::Outcome<DeleteDeviceResult, NetworkManagerError> DeleteDeviceOutcome;
 typedef Aws::Utils::Outcome<DeleteGlobalNetworkResult, NetworkManagerError> DeleteGlobalNetworkOutcome;
 typedef Aws::Utils::Outcome<DeleteLinkResult, NetworkManagerError> DeleteLinkOutcome;
+typedef Aws::Utils::Outcome<DeleteNetworkScopeResult, NetworkManagerError> DeleteNetworkScopeOutcome;
 typedef Aws::Utils::Outcome<DeletePeeringResult, NetworkManagerError> DeletePeeringOutcome;
 typedef Aws::Utils::Outcome<DeleteResourcePolicyResult, NetworkManagerError> DeleteResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<DeleteSiteResult, NetworkManagerError> DeleteSiteOutcome;
@@ -360,6 +384,7 @@ typedef Aws::Utils::Outcome<DisassociateConnectPeerResult, NetworkManagerError> 
 typedef Aws::Utils::Outcome<DisassociateContextStoreResult, NetworkManagerError> DisassociateContextStoreOutcome;
 typedef Aws::Utils::Outcome<DisassociateCustomerGatewayResult, NetworkManagerError> DisassociateCustomerGatewayOutcome;
 typedef Aws::Utils::Outcome<DisassociateLinkResult, NetworkManagerError> DisassociateLinkOutcome;
+typedef Aws::Utils::Outcome<DisassociateNetworkScopePrincipalResult, NetworkManagerError> DisassociateNetworkScopePrincipalOutcome;
 typedef Aws::Utils::Outcome<DisassociateTransitGatewayConnectPeerResult, NetworkManagerError> DisassociateTransitGatewayConnectPeerOutcome;
 typedef Aws::Utils::Outcome<ExecuteCoreNetworkChangeSetResult, NetworkManagerError> ExecuteCoreNetworkChangeSetOutcome;
 typedef Aws::Utils::Outcome<GetConnectAttachmentResult, NetworkManagerError> GetConnectAttachmentOutcome;
@@ -382,6 +407,7 @@ typedef Aws::Utils::Outcome<GetNetworkResourceCountsResult, NetworkManagerError>
 typedef Aws::Utils::Outcome<GetNetworkResourceRelationshipsResult, NetworkManagerError> GetNetworkResourceRelationshipsOutcome;
 typedef Aws::Utils::Outcome<GetNetworkResourcesResult, NetworkManagerError> GetNetworkResourcesOutcome;
 typedef Aws::Utils::Outcome<GetNetworkRoutesResult, NetworkManagerError> GetNetworkRoutesOutcome;
+typedef Aws::Utils::Outcome<GetNetworkScopeResult, NetworkManagerError> GetNetworkScopeOutcome;
 typedef Aws::Utils::Outcome<GetNetworkTelemetryResult, NetworkManagerError> GetNetworkTelemetryOutcome;
 typedef Aws::Utils::Outcome<GetResourcePolicyResult, NetworkManagerError> GetResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<GetRouteAnalysisResult, NetworkManagerError> GetRouteAnalysisOutcome;
@@ -406,10 +432,13 @@ typedef Aws::Utils::Outcome<ListContextChangesResult, NetworkManagerError> ListC
 typedef Aws::Utils::Outcome<ListContextStoreAssociationsResult, NetworkManagerError> ListContextStoreAssociationsOutcome;
 typedef Aws::Utils::Outcome<ListContextStoresResult, NetworkManagerError> ListContextStoresOutcome;
 typedef Aws::Utils::Outcome<ListContextsResult, NetworkManagerError> ListContextsOutcome;
+typedef Aws::Utils::Outcome<ListCoreNetworkDryRunRoutesResult, NetworkManagerError> ListCoreNetworkDryRunRoutesOutcome;
 typedef Aws::Utils::Outcome<ListCoreNetworkPolicyVersionsResult, NetworkManagerError> ListCoreNetworkPolicyVersionsOutcome;
 typedef Aws::Utils::Outcome<ListCoreNetworkPrefixListAssociationsResult, NetworkManagerError> ListCoreNetworkPrefixListAssociationsOutcome;
 typedef Aws::Utils::Outcome<ListCoreNetworkRoutingInformationResult, NetworkManagerError> ListCoreNetworkRoutingInformationOutcome;
 typedef Aws::Utils::Outcome<ListCoreNetworksResult, NetworkManagerError> ListCoreNetworksOutcome;
+typedef Aws::Utils::Outcome<ListNetworkScopePrincipalsResult, NetworkManagerError> ListNetworkScopePrincipalsOutcome;
+typedef Aws::Utils::Outcome<ListNetworkScopesResult, NetworkManagerError> ListNetworkScopesOutcome;
 typedef Aws::Utils::Outcome<ListOrganizationServiceAccessStatusResult, NetworkManagerError> ListOrganizationServiceAccessStatusOutcome;
 typedef Aws::Utils::Outcome<ListPeeringsResult, NetworkManagerError> ListPeeringsOutcome;
 typedef Aws::Utils::Outcome<ListSSERegionsResult, NetworkManagerError> ListSSERegionsOutcome;
@@ -424,6 +453,7 @@ typedef Aws::Utils::Outcome<RegisterTransitGatewayResult, NetworkManagerError> R
 typedef Aws::Utils::Outcome<RejectAttachmentResult, NetworkManagerError> RejectAttachmentOutcome;
 typedef Aws::Utils::Outcome<RemoveAttachmentRoutingPolicyLabelResult, NetworkManagerError> RemoveAttachmentRoutingPolicyLabelOutcome;
 typedef Aws::Utils::Outcome<RestoreCoreNetworkPolicyVersionResult, NetworkManagerError> RestoreCoreNetworkPolicyVersionOutcome;
+typedef Aws::Utils::Outcome<StartCoreNetworkPolicyDryRunResult, NetworkManagerError> StartCoreNetworkPolicyDryRunOutcome;
 typedef Aws::Utils::Outcome<StartOrganizationServiceAccessUpdateResult, NetworkManagerError> StartOrganizationServiceAccessUpdateOutcome;
 typedef Aws::Utils::Outcome<StartRouteAnalysisResult, NetworkManagerError> StartRouteAnalysisOutcome;
 typedef Aws::Utils::Outcome<TagResourceResult, NetworkManagerError> TagResourceOutcome;
@@ -437,6 +467,7 @@ typedef Aws::Utils::Outcome<UpdateDirectConnectGatewayAttachmentResult, NetworkM
 typedef Aws::Utils::Outcome<UpdateGlobalNetworkResult, NetworkManagerError> UpdateGlobalNetworkOutcome;
 typedef Aws::Utils::Outcome<UpdateLinkResult, NetworkManagerError> UpdateLinkOutcome;
 typedef Aws::Utils::Outcome<UpdateNetworkResourceMetadataResult, NetworkManagerError> UpdateNetworkResourceMetadataOutcome;
+typedef Aws::Utils::Outcome<UpdateNetworkScopeResult, NetworkManagerError> UpdateNetworkScopeOutcome;
 typedef Aws::Utils::Outcome<UpdateSiteResult, NetworkManagerError> UpdateSiteOutcome;
 typedef Aws::Utils::Outcome<UpdateSseConnectResult, NetworkManagerError> UpdateSseConnectOutcome;
 typedef Aws::Utils::Outcome<UpdateVpcAttachmentResult, NetworkManagerError> UpdateVpcAttachmentOutcome;
@@ -448,6 +479,7 @@ typedef std::future<AssociateConnectPeerOutcome> AssociateConnectPeerOutcomeCall
 typedef std::future<AssociateContextStoreOutcome> AssociateContextStoreOutcomeCallable;
 typedef std::future<AssociateCustomerGatewayOutcome> AssociateCustomerGatewayOutcomeCallable;
 typedef std::future<AssociateLinkOutcome> AssociateLinkOutcomeCallable;
+typedef std::future<AssociateNetworkScopePrincipalOutcome> AssociateNetworkScopePrincipalOutcomeCallable;
 typedef std::future<AssociateTransitGatewayConnectPeerOutcome> AssociateTransitGatewayConnectPeerOutcomeCallable;
 typedef std::future<CreateConnectAttachmentOutcome> CreateConnectAttachmentOutcomeCallable;
 typedef std::future<CreateConnectPeerOutcome> CreateConnectPeerOutcomeCallable;
@@ -459,6 +491,7 @@ typedef std::future<CreateDeviceOutcome> CreateDeviceOutcomeCallable;
 typedef std::future<CreateDirectConnectGatewayAttachmentOutcome> CreateDirectConnectGatewayAttachmentOutcomeCallable;
 typedef std::future<CreateGlobalNetworkOutcome> CreateGlobalNetworkOutcomeCallable;
 typedef std::future<CreateLinkOutcome> CreateLinkOutcomeCallable;
+typedef std::future<CreateNetworkScopeOutcome> CreateNetworkScopeOutcomeCallable;
 typedef std::future<CreateSiteOutcome> CreateSiteOutcomeCallable;
 typedef std::future<CreateSiteToSiteVpnAttachmentOutcome> CreateSiteToSiteVpnAttachmentOutcomeCallable;
 typedef std::future<CreateSseConnectOutcome> CreateSseConnectOutcomeCallable;
@@ -477,6 +510,7 @@ typedef std::future<DeleteCoreNetworkPrefixListAssociationOutcome> DeleteCoreNet
 typedef std::future<DeleteDeviceOutcome> DeleteDeviceOutcomeCallable;
 typedef std::future<DeleteGlobalNetworkOutcome> DeleteGlobalNetworkOutcomeCallable;
 typedef std::future<DeleteLinkOutcome> DeleteLinkOutcomeCallable;
+typedef std::future<DeleteNetworkScopeOutcome> DeleteNetworkScopeOutcomeCallable;
 typedef std::future<DeletePeeringOutcome> DeletePeeringOutcomeCallable;
 typedef std::future<DeleteResourcePolicyOutcome> DeleteResourcePolicyOutcomeCallable;
 typedef std::future<DeleteSiteOutcome> DeleteSiteOutcomeCallable;
@@ -488,6 +522,7 @@ typedef std::future<DisassociateConnectPeerOutcome> DisassociateConnectPeerOutco
 typedef std::future<DisassociateContextStoreOutcome> DisassociateContextStoreOutcomeCallable;
 typedef std::future<DisassociateCustomerGatewayOutcome> DisassociateCustomerGatewayOutcomeCallable;
 typedef std::future<DisassociateLinkOutcome> DisassociateLinkOutcomeCallable;
+typedef std::future<DisassociateNetworkScopePrincipalOutcome> DisassociateNetworkScopePrincipalOutcomeCallable;
 typedef std::future<DisassociateTransitGatewayConnectPeerOutcome> DisassociateTransitGatewayConnectPeerOutcomeCallable;
 typedef std::future<ExecuteCoreNetworkChangeSetOutcome> ExecuteCoreNetworkChangeSetOutcomeCallable;
 typedef std::future<GetConnectAttachmentOutcome> GetConnectAttachmentOutcomeCallable;
@@ -510,6 +545,7 @@ typedef std::future<GetNetworkResourceCountsOutcome> GetNetworkResourceCountsOut
 typedef std::future<GetNetworkResourceRelationshipsOutcome> GetNetworkResourceRelationshipsOutcomeCallable;
 typedef std::future<GetNetworkResourcesOutcome> GetNetworkResourcesOutcomeCallable;
 typedef std::future<GetNetworkRoutesOutcome> GetNetworkRoutesOutcomeCallable;
+typedef std::future<GetNetworkScopeOutcome> GetNetworkScopeOutcomeCallable;
 typedef std::future<GetNetworkTelemetryOutcome> GetNetworkTelemetryOutcomeCallable;
 typedef std::future<GetResourcePolicyOutcome> GetResourcePolicyOutcomeCallable;
 typedef std::future<GetRouteAnalysisOutcome> GetRouteAnalysisOutcomeCallable;
@@ -532,10 +568,13 @@ typedef std::future<ListContextChangesOutcome> ListContextChangesOutcomeCallable
 typedef std::future<ListContextStoreAssociationsOutcome> ListContextStoreAssociationsOutcomeCallable;
 typedef std::future<ListContextStoresOutcome> ListContextStoresOutcomeCallable;
 typedef std::future<ListContextsOutcome> ListContextsOutcomeCallable;
+typedef std::future<ListCoreNetworkDryRunRoutesOutcome> ListCoreNetworkDryRunRoutesOutcomeCallable;
 typedef std::future<ListCoreNetworkPolicyVersionsOutcome> ListCoreNetworkPolicyVersionsOutcomeCallable;
 typedef std::future<ListCoreNetworkPrefixListAssociationsOutcome> ListCoreNetworkPrefixListAssociationsOutcomeCallable;
 typedef std::future<ListCoreNetworkRoutingInformationOutcome> ListCoreNetworkRoutingInformationOutcomeCallable;
 typedef std::future<ListCoreNetworksOutcome> ListCoreNetworksOutcomeCallable;
+typedef std::future<ListNetworkScopePrincipalsOutcome> ListNetworkScopePrincipalsOutcomeCallable;
+typedef std::future<ListNetworkScopesOutcome> ListNetworkScopesOutcomeCallable;
 typedef std::future<ListOrganizationServiceAccessStatusOutcome> ListOrganizationServiceAccessStatusOutcomeCallable;
 typedef std::future<ListPeeringsOutcome> ListPeeringsOutcomeCallable;
 typedef std::future<ListSSERegionsOutcome> ListSSERegionsOutcomeCallable;
@@ -549,6 +588,7 @@ typedef std::future<RegisterTransitGatewayOutcome> RegisterTransitGatewayOutcome
 typedef std::future<RejectAttachmentOutcome> RejectAttachmentOutcomeCallable;
 typedef std::future<RemoveAttachmentRoutingPolicyLabelOutcome> RemoveAttachmentRoutingPolicyLabelOutcomeCallable;
 typedef std::future<RestoreCoreNetworkPolicyVersionOutcome> RestoreCoreNetworkPolicyVersionOutcomeCallable;
+typedef std::future<StartCoreNetworkPolicyDryRunOutcome> StartCoreNetworkPolicyDryRunOutcomeCallable;
 typedef std::future<StartOrganizationServiceAccessUpdateOutcome> StartOrganizationServiceAccessUpdateOutcomeCallable;
 typedef std::future<StartRouteAnalysisOutcome> StartRouteAnalysisOutcomeCallable;
 typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
@@ -562,6 +602,7 @@ typedef std::future<UpdateDirectConnectGatewayAttachmentOutcome> UpdateDirectCon
 typedef std::future<UpdateGlobalNetworkOutcome> UpdateGlobalNetworkOutcomeCallable;
 typedef std::future<UpdateLinkOutcome> UpdateLinkOutcomeCallable;
 typedef std::future<UpdateNetworkResourceMetadataOutcome> UpdateNetworkResourceMetadataOutcomeCallable;
+typedef std::future<UpdateNetworkScopeOutcome> UpdateNetworkScopeOutcomeCallable;
 typedef std::future<UpdateSiteOutcome> UpdateSiteOutcomeCallable;
 typedef std::future<UpdateSseConnectOutcome> UpdateSseConnectOutcomeCallable;
 typedef std::future<UpdateVpcAttachmentOutcome> UpdateVpcAttachmentOutcomeCallable;
@@ -586,6 +627,10 @@ typedef std::function<void(const NetworkManagerClient*, const Model::AssociateCu
 typedef std::function<void(const NetworkManagerClient*, const Model::AssociateLinkRequest&, const Model::AssociateLinkOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AssociateLinkResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::AssociateNetworkScopePrincipalRequest&,
+                           const Model::AssociateNetworkScopePrincipalOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AssociateNetworkScopePrincipalResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::AssociateTransitGatewayConnectPeerRequest&,
                            const Model::AssociateTransitGatewayConnectPeerOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -622,6 +667,9 @@ typedef std::function<void(const NetworkManagerClient*, const Model::CreateGloba
 typedef std::function<void(const NetworkManagerClient*, const Model::CreateLinkRequest&, const Model::CreateLinkOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateLinkResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::CreateNetworkScopeRequest&, const Model::CreateNetworkScopeOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateNetworkScopeResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::CreateSiteRequest&, const Model::CreateSiteOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateSiteResponseReceivedHandler;
@@ -681,6 +729,9 @@ typedef std::function<void(const NetworkManagerClient*, const Model::DeleteGloba
 typedef std::function<void(const NetworkManagerClient*, const Model::DeleteLinkRequest&, const Model::DeleteLinkOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteLinkResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::DeleteNetworkScopeRequest&, const Model::DeleteNetworkScopeOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteNetworkScopeResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::DeletePeeringRequest&, const Model::DeletePeeringOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeletePeeringResponseReceivedHandler;
@@ -715,6 +766,10 @@ typedef std::function<void(const NetworkManagerClient*, const Model::Disassociat
 typedef std::function<void(const NetworkManagerClient*, const Model::DisassociateLinkRequest&, const Model::DisassociateLinkOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DisassociateLinkResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::DisassociateNetworkScopePrincipalRequest&,
+                           const Model::DisassociateNetworkScopePrincipalOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisassociateNetworkScopePrincipalResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::DisassociateTransitGatewayConnectPeerRequest&,
                            const Model::DisassociateTransitGatewayConnectPeerOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -785,6 +840,9 @@ typedef std::function<void(const NetworkManagerClient*, const Model::GetNetworkR
 typedef std::function<void(const NetworkManagerClient*, const Model::GetNetworkRoutesRequest&, const Model::GetNetworkRoutesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetNetworkRoutesResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::GetNetworkScopeRequest&, const Model::GetNetworkScopeOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetNetworkScopeResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::GetNetworkTelemetryRequest&, const Model::GetNetworkTelemetryOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetNetworkTelemetryResponseReceivedHandler;
@@ -858,6 +916,9 @@ typedef std::function<void(const NetworkManagerClient*, const Model::ListContext
 typedef std::function<void(const NetworkManagerClient*, const Model::ListContextsRequest&, const Model::ListContextsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListContextsResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::ListCoreNetworkDryRunRoutesRequest&,
+                           const Model::ListCoreNetworkDryRunRoutesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListCoreNetworkDryRunRoutesResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::ListCoreNetworkPolicyVersionsRequest&,
                            const Model::ListCoreNetworkPolicyVersionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -873,6 +934,12 @@ typedef std::function<void(const NetworkManagerClient*, const Model::ListCoreNet
 typedef std::function<void(const NetworkManagerClient*, const Model::ListCoreNetworksRequest&, const Model::ListCoreNetworksOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListCoreNetworksResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::ListNetworkScopePrincipalsRequest&,
+                           const Model::ListNetworkScopePrincipalsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListNetworkScopePrincipalsResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::ListNetworkScopesRequest&, const Model::ListNetworkScopesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListNetworkScopesResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::ListOrganizationServiceAccessStatusRequest&,
                            const Model::ListOrganizationServiceAccessStatusOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -917,6 +984,10 @@ typedef std::function<void(const NetworkManagerClient*, const Model::RestoreCore
                            const Model::RestoreCoreNetworkPolicyVersionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RestoreCoreNetworkPolicyVersionResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::StartCoreNetworkPolicyDryRunRequest&,
+                           const Model::StartCoreNetworkPolicyDryRunOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StartCoreNetworkPolicyDryRunResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::StartOrganizationServiceAccessUpdateRequest&,
                            const Model::StartOrganizationServiceAccessUpdateOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -960,6 +1031,9 @@ typedef std::function<void(const NetworkManagerClient*, const Model::UpdateNetwo
                            const Model::UpdateNetworkResourceMetadataOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateNetworkResourceMetadataResponseReceivedHandler;
+typedef std::function<void(const NetworkManagerClient*, const Model::UpdateNetworkScopeRequest&, const Model::UpdateNetworkScopeOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateNetworkScopeResponseReceivedHandler;
 typedef std::function<void(const NetworkManagerClient*, const Model::UpdateSiteRequest&, const Model::UpdateSiteOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSiteResponseReceivedHandler;

@@ -25,6 +25,7 @@
 #include <aws/networkmanager/model/AssociateContextStoreRequest.h>
 #include <aws/networkmanager/model/AssociateCustomerGatewayRequest.h>
 #include <aws/networkmanager/model/AssociateLinkRequest.h>
+#include <aws/networkmanager/model/AssociateNetworkScopePrincipalRequest.h>
 #include <aws/networkmanager/model/AssociateTransitGatewayConnectPeerRequest.h>
 #include <aws/networkmanager/model/CreateConnectAttachmentRequest.h>
 #include <aws/networkmanager/model/CreateConnectPeerRequest.h>
@@ -36,6 +37,7 @@
 #include <aws/networkmanager/model/CreateDirectConnectGatewayAttachmentRequest.h>
 #include <aws/networkmanager/model/CreateGlobalNetworkRequest.h>
 #include <aws/networkmanager/model/CreateLinkRequest.h>
+#include <aws/networkmanager/model/CreateNetworkScopeRequest.h>
 #include <aws/networkmanager/model/CreateSiteRequest.h>
 #include <aws/networkmanager/model/CreateSiteToSiteVpnAttachmentRequest.h>
 #include <aws/networkmanager/model/CreateSseConnectAttachmentRequest.h>
@@ -54,6 +56,7 @@
 #include <aws/networkmanager/model/DeleteDeviceRequest.h>
 #include <aws/networkmanager/model/DeleteGlobalNetworkRequest.h>
 #include <aws/networkmanager/model/DeleteLinkRequest.h>
+#include <aws/networkmanager/model/DeleteNetworkScopeRequest.h>
 #include <aws/networkmanager/model/DeletePeeringRequest.h>
 #include <aws/networkmanager/model/DeleteResourcePolicyRequest.h>
 #include <aws/networkmanager/model/DeleteSiteRequest.h>
@@ -65,6 +68,7 @@
 #include <aws/networkmanager/model/DisassociateContextStoreRequest.h>
 #include <aws/networkmanager/model/DisassociateCustomerGatewayRequest.h>
 #include <aws/networkmanager/model/DisassociateLinkRequest.h>
+#include <aws/networkmanager/model/DisassociateNetworkScopePrincipalRequest.h>
 #include <aws/networkmanager/model/DisassociateTransitGatewayConnectPeerRequest.h>
 #include <aws/networkmanager/model/ExecuteCoreNetworkChangeSetRequest.h>
 #include <aws/networkmanager/model/GetConnectAttachmentRequest.h>
@@ -87,6 +91,7 @@
 #include <aws/networkmanager/model/GetNetworkResourceRelationshipsRequest.h>
 #include <aws/networkmanager/model/GetNetworkResourcesRequest.h>
 #include <aws/networkmanager/model/GetNetworkRoutesRequest.h>
+#include <aws/networkmanager/model/GetNetworkScopeRequest.h>
 #include <aws/networkmanager/model/GetNetworkTelemetryRequest.h>
 #include <aws/networkmanager/model/GetResourcePolicyRequest.h>
 #include <aws/networkmanager/model/GetRouteAnalysisRequest.h>
@@ -109,10 +114,13 @@
 #include <aws/networkmanager/model/ListContextStoreAssociationsRequest.h>
 #include <aws/networkmanager/model/ListContextStoresRequest.h>
 #include <aws/networkmanager/model/ListContextsRequest.h>
+#include <aws/networkmanager/model/ListCoreNetworkDryRunRoutesRequest.h>
 #include <aws/networkmanager/model/ListCoreNetworkPolicyVersionsRequest.h>
 #include <aws/networkmanager/model/ListCoreNetworkPrefixListAssociationsRequest.h>
 #include <aws/networkmanager/model/ListCoreNetworkRoutingInformationRequest.h>
 #include <aws/networkmanager/model/ListCoreNetworksRequest.h>
+#include <aws/networkmanager/model/ListNetworkScopePrincipalsRequest.h>
+#include <aws/networkmanager/model/ListNetworkScopesRequest.h>
 #include <aws/networkmanager/model/ListOrganizationServiceAccessStatusRequest.h>
 #include <aws/networkmanager/model/ListPeeringsRequest.h>
 #include <aws/networkmanager/model/ListSSERegionsRequest.h>
@@ -126,6 +134,7 @@
 #include <aws/networkmanager/model/RejectAttachmentRequest.h>
 #include <aws/networkmanager/model/RemoveAttachmentRoutingPolicyLabelRequest.h>
 #include <aws/networkmanager/model/RestoreCoreNetworkPolicyVersionRequest.h>
+#include <aws/networkmanager/model/StartCoreNetworkPolicyDryRunRequest.h>
 #include <aws/networkmanager/model/StartOrganizationServiceAccessUpdateRequest.h>
 #include <aws/networkmanager/model/StartRouteAnalysisRequest.h>
 #include <aws/networkmanager/model/TagResourceRequest.h>
@@ -139,6 +148,7 @@
 #include <aws/networkmanager/model/UpdateGlobalNetworkRequest.h>
 #include <aws/networkmanager/model/UpdateLinkRequest.h>
 #include <aws/networkmanager/model/UpdateNetworkResourceMetadataRequest.h>
+#include <aws/networkmanager/model/UpdateNetworkScopeRequest.h>
 #include <aws/networkmanager/model/UpdateSiteRequest.h>
 #include <aws/networkmanager/model/UpdateSseConnectRequest.h>
 #include <aws/networkmanager/model/UpdateVpcAttachmentRequest.h>
@@ -392,6 +402,26 @@ AssociateLinkOutcome NetworkManagerClient::AssociateLink(const AssociateLinkRequ
   return result.IsSuccess() ? AssociateLinkOutcome(result.GetResultWithOwnership()) : AssociateLinkOutcome(std::move(result.GetError()));
 }
 
+AssociateNetworkScopePrincipalOutcome NetworkManagerClient::AssociateNetworkScopePrincipal(
+    const AssociateNetworkScopePrincipalRequest& request) const {
+  if (!request.NetworkScopeIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("AssociateNetworkScopePrincipal", "Required field: NetworkScopeId, is not set");
+    return AssociateNetworkScopePrincipalOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkScopeId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/principals");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AssociateNetworkScopePrincipalOutcome(result.GetResultWithOwnership())
+                            : AssociateNetworkScopePrincipalOutcome(std::move(result.GetError()));
+}
+
 AssociateTransitGatewayConnectPeerOutcome NetworkManagerClient::AssociateTransitGatewayConnectPeer(
     const AssociateTransitGatewayConnectPeerRequest& request) const {
   if (!request.GlobalNetworkIdHasBeenSet()) {
@@ -552,6 +582,17 @@ CreateLinkOutcome NetworkManagerClient::CreateLink(const CreateLinkRequest& requ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateLinkOutcome(result.GetResultWithOwnership()) : CreateLinkOutcome(std::move(result.GetError()));
+}
+
+CreateNetworkScopeOutcome NetworkManagerClient::CreateNetworkScope(const CreateNetworkScopeRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateNetworkScopeOutcome(result.GetResultWithOwnership())
+                            : CreateNetworkScopeOutcome(std::move(result.GetError()));
 }
 
 CreateSiteOutcome NetworkManagerClient::CreateSite(const CreateSiteRequest& request) const {
@@ -868,6 +909,24 @@ DeleteLinkOutcome NetworkManagerClient::DeleteLink(const DeleteLinkRequest& requ
   return result.IsSuccess() ? DeleteLinkOutcome(result.GetResultWithOwnership()) : DeleteLinkOutcome(std::move(result.GetError()));
 }
 
+DeleteNetworkScopeOutcome NetworkManagerClient::DeleteNetworkScope(const DeleteNetworkScopeRequest& request) const {
+  if (!request.NetworkScopeIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteNetworkScope", "Required field: NetworkScopeId, is not set");
+    return DeleteNetworkScopeOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkScopeId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteNetworkScopeOutcome(result.GetResultWithOwnership())
+                            : DeleteNetworkScopeOutcome(std::move(result.GetError()));
+}
+
 DeletePeeringOutcome NetworkManagerClient::DeletePeering(const DeletePeeringRequest& request) const {
   if (!request.PeeringIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePeering", "Required field: PeeringId, is not set");
@@ -1104,6 +1163,32 @@ DisassociateLinkOutcome NetworkManagerClient::DisassociateLink(const Disassociat
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DisassociateLinkOutcome(result.GetResultWithOwnership())
                             : DisassociateLinkOutcome(std::move(result.GetError()));
+}
+
+DisassociateNetworkScopePrincipalOutcome NetworkManagerClient::DisassociateNetworkScopePrincipal(
+    const DisassociateNetworkScopePrincipalRequest& request) const {
+  if (!request.NetworkScopeIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DisassociateNetworkScopePrincipal", "Required field: NetworkScopeId, is not set");
+    return DisassociateNetworkScopePrincipalOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
+  }
+  if (!request.PrincipalHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DisassociateNetworkScopePrincipal", "Required field: Principal, is not set");
+    return DisassociateNetworkScopePrincipalOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Principal]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkScopeId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/principals/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetPrincipal());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DisassociateNetworkScopePrincipalOutcome(result.GetResultWithOwnership())
+                            : DisassociateNetworkScopePrincipalOutcome(std::move(result.GetError()));
 }
 
 DisassociateTransitGatewayConnectPeerOutcome NetworkManagerClient::DisassociateTransitGatewayConnectPeer(
@@ -1550,6 +1635,24 @@ GetNetworkRoutesOutcome NetworkManagerClient::GetNetworkRoutes(const GetNetworkR
                             : GetNetworkRoutesOutcome(std::move(result.GetError()));
 }
 
+GetNetworkScopeOutcome NetworkManagerClient::GetNetworkScope(const GetNetworkScopeRequest& request) const {
+  if (!request.NetworkScopeIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkScope", "Required field: NetworkScopeId, is not set");
+    return GetNetworkScopeOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [NetworkScopeId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkScopeId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetNetworkScopeOutcome(result.GetResultWithOwnership())
+                            : GetNetworkScopeOutcome(std::move(result.GetError()));
+}
+
 GetNetworkTelemetryOutcome NetworkManagerClient::GetNetworkTelemetry(const GetNetworkTelemetryRequest& request) const {
   if (!request.GlobalNetworkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNetworkTelemetry", "Required field: GlobalNetworkId, is not set");
@@ -1943,6 +2046,26 @@ ListContextsOutcome NetworkManagerClient::ListContexts(const ListContextsRequest
   return result.IsSuccess() ? ListContextsOutcome(result.GetResultWithOwnership()) : ListContextsOutcome(std::move(result.GetError()));
 }
 
+ListCoreNetworkDryRunRoutesOutcome NetworkManagerClient::ListCoreNetworkDryRunRoutes(
+    const ListCoreNetworkDryRunRoutesRequest& request) const {
+  if (!request.CoreNetworkIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListCoreNetworkDryRunRoutes", "Required field: CoreNetworkId, is not set");
+    return ListCoreNetworkDryRunRoutesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/core-networks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCoreNetworkId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/core-network-dry-run-routes");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListCoreNetworkDryRunRoutesOutcome(result.GetResultWithOwnership())
+                            : ListCoreNetworkDryRunRoutesOutcome(std::move(result.GetError()));
+}
+
 ListCoreNetworkPolicyVersionsOutcome NetworkManagerClient::ListCoreNetworkPolicyVersions(
     const ListCoreNetworkPolicyVersionsRequest& request) const {
   if (!request.CoreNetworkIdHasBeenSet()) {
@@ -2011,6 +2134,36 @@ ListCoreNetworksOutcome NetworkManagerClient::ListCoreNetworks(const ListCoreNet
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListCoreNetworksOutcome(result.GetResultWithOwnership())
                             : ListCoreNetworksOutcome(std::move(result.GetError()));
+}
+
+ListNetworkScopePrincipalsOutcome NetworkManagerClient::ListNetworkScopePrincipals(const ListNetworkScopePrincipalsRequest& request) const {
+  if (!request.NetworkScopeIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListNetworkScopePrincipals", "Required field: NetworkScopeId, is not set");
+    return ListNetworkScopePrincipalsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkScopeId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/principals");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListNetworkScopePrincipalsOutcome(result.GetResultWithOwnership())
+                            : ListNetworkScopePrincipalsOutcome(std::move(result.GetError()));
+}
+
+ListNetworkScopesOutcome NetworkManagerClient::ListNetworkScopes(const ListNetworkScopesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListNetworkScopesOutcome(result.GetResultWithOwnership())
+                            : ListNetworkScopesOutcome(std::move(result.GetError()));
 }
 
 ListOrganizationServiceAccessStatusOutcome NetworkManagerClient::ListOrganizationServiceAccessStatus(
@@ -2230,6 +2383,33 @@ RestoreCoreNetworkPolicyVersionOutcome NetworkManagerClient::RestoreCoreNetworkP
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RestoreCoreNetworkPolicyVersionOutcome(result.GetResultWithOwnership())
                             : RestoreCoreNetworkPolicyVersionOutcome(std::move(result.GetError()));
+}
+
+StartCoreNetworkPolicyDryRunOutcome NetworkManagerClient::StartCoreNetworkPolicyDryRun(
+    const StartCoreNetworkPolicyDryRunRequest& request) const {
+  if (!request.CoreNetworkIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StartCoreNetworkPolicyDryRun", "Required field: CoreNetworkId, is not set");
+    return StartCoreNetworkPolicyDryRunOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (!request.PolicyVersionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StartCoreNetworkPolicyDryRun", "Required field: PolicyVersionId, is not set");
+    return StartCoreNetworkPolicyDryRunOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyVersionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/core-networks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCoreNetworkId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/core-network-policy-versions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetPolicyVersionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/dry-run");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartCoreNetworkPolicyDryRunOutcome(result.GetResultWithOwnership())
+                            : StartCoreNetworkPolicyDryRunOutcome(std::move(result.GetError()));
 }
 
 StartOrganizationServiceAccessUpdateOutcome NetworkManagerClient::StartOrganizationServiceAccessUpdate(
@@ -2493,6 +2673,24 @@ UpdateNetworkResourceMetadataOutcome NetworkManagerClient::UpdateNetworkResource
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateNetworkResourceMetadataOutcome(result.GetResultWithOwnership())
                             : UpdateNetworkResourceMetadataOutcome(std::move(result.GetError()));
+}
+
+UpdateNetworkScopeOutcome NetworkManagerClient::UpdateNetworkScope(const UpdateNetworkScopeRequest& request) const {
+  if (!request.NetworkScopeIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetworkScope", "Required field: NetworkScopeId, is not set");
+    return UpdateNetworkScopeOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/network-scopes/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkScopeId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
+  return result.IsSuccess() ? UpdateNetworkScopeOutcome(result.GetResultWithOwnership())
+                            : UpdateNetworkScopeOutcome(std::move(result.GetError()));
 }
 
 UpdateSiteOutcome NetworkManagerClient::UpdateSite(const UpdateSiteRequest& request) const {

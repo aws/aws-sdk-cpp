@@ -37,6 +37,7 @@
 #include <aws/athena/model/GetNotebookMetadataRequest.h>
 #include <aws/athena/model/GetPreparedStatementRequest.h>
 #include <aws/athena/model/GetQueryExecutionRequest.h>
+#include <aws/athena/model/GetQueryResultStreamRequest.h>
 #include <aws/athena/model/GetQueryResultsRequest.h>
 #include <aws/athena/model/GetQueryRuntimeStatisticsRequest.h>
 #include <aws/athena/model/GetResourceDashboardRequest.h>
@@ -210,8 +211,9 @@ void AthenaClient::OverrideEndpoint(const Aws::String& endpoint) {
   m_clientConfiguration.endpointOverride = endpoint;
   m_endpointProvider->OverrideEndpoint(endpoint);
 }
-AthenaClient::InvokeOperationOutcome AthenaClient::InvokeServiceOperation(const AmazonWebServiceRequest& request,
-                                                                          Aws::Http::HttpMethod httpMethod) const {
+AthenaClient::InvokeOperationOutcome AthenaClient::InvokeServiceOperation(
+    const AmazonWebServiceRequest& request, const std::function<void(Aws::Endpoint::ResolveEndpointOutcome&)>& resolveUri,
+    Aws::Http::HttpMethod httpMethod) const {
   auto operationName = request.GetServiceRequestName();
   auto serviceName = GetServiceClientName();
 
@@ -241,6 +243,8 @@ AthenaClient::InvokeOperationOutcome AthenaClient::InvokeServiceOperation(const 
         AWS_OPERATION_CHECK_SUCCESS_DYNAMIC(endpointResolutionOutcome, operationName, CoreErrors, CoreErrors::ENDPOINT_RESOLUTION_FAILURE,
                                             endpointResolutionOutcome.GetError().GetMessage());
 
+        resolveUri(endpointResolutionOutcome);
+
         return InvokeOperationOutcome{MakeRequest(request, endpointResolutionOutcome.GetResult(), httpMethod, Aws::Auth::SIGV4_SIGNER)};
       },
       TracingUtils::SMITHY_CLIENT_DURATION_METRIC, meter,
@@ -248,440 +252,1351 @@ AthenaClient::InvokeOperationOutcome AthenaClient::InvokeServiceOperation(const 
 }
 
 BatchGetNamedQueryOutcome AthenaClient::BatchGetNamedQuery(const BatchGetNamedQueryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/batch-get-named-queries");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? BatchGetNamedQueryOutcome(result.GetResultWithOwnership())
                             : BatchGetNamedQueryOutcome(std::move(result.GetError()));
 }
 
 BatchGetPreparedStatementOutcome AthenaClient::BatchGetPreparedStatement(const BatchGetPreparedStatementRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("BatchGetPreparedStatement", "Required field: WorkGroup, is not set");
+    return BatchGetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/batch-get-prepared-statements");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? BatchGetPreparedStatementOutcome(result.GetResultWithOwnership())
                             : BatchGetPreparedStatementOutcome(std::move(result.GetError()));
 }
 
 BatchGetQueryExecutionOutcome AthenaClient::BatchGetQueryExecution(const BatchGetQueryExecutionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/batch-get-query-executions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? BatchGetQueryExecutionOutcome(result.GetResultWithOwnership())
                             : BatchGetQueryExecutionOutcome(std::move(result.GetError()));
 }
 
 CancelCapacityReservationOutcome AthenaClient::CancelCapacityReservation(const CancelCapacityReservationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CancelCapacityReservation", "Required field: Name, is not set");
+    return CancelCapacityReservationOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/cancel");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CancelCapacityReservationOutcome(result.GetResultWithOwnership())
                             : CancelCapacityReservationOutcome(std::move(result.GetError()));
 }
 
 CreateCapacityReservationOutcome AthenaClient::CreateCapacityReservation(const CreateCapacityReservationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateCapacityReservationOutcome(result.GetResultWithOwnership())
                             : CreateCapacityReservationOutcome(std::move(result.GetError()));
 }
 
 CreateDataCatalogOutcome AthenaClient::CreateDataCatalog(const CreateDataCatalogRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateDataCatalogOutcome(result.GetResultWithOwnership())
                             : CreateDataCatalogOutcome(std::move(result.GetError()));
 }
 
 CreateNamedQueryOutcome AthenaClient::CreateNamedQuery(const CreateNamedQueryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/named-queries");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateNamedQueryOutcome(result.GetResultWithOwnership())
                             : CreateNamedQueryOutcome(std::move(result.GetError()));
 }
 
 CreateNotebookOutcome AthenaClient::CreateNotebook(const CreateNotebookRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateNotebook", "Required field: WorkGroup, is not set");
+    return CreateNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                     "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateNotebookOutcome(result.GetResultWithOwnership()) : CreateNotebookOutcome(std::move(result.GetError()));
 }
 
 CreatePreparedStatementOutcome AthenaClient::CreatePreparedStatement(const CreatePreparedStatementRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreatePreparedStatement", "Required field: WorkGroup, is not set");
+    return CreatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/prepared-statements");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreatePreparedStatementOutcome(result.GetResultWithOwnership())
                             : CreatePreparedStatementOutcome(std::move(result.GetError()));
 }
 
 CreatePresignedNotebookUrlOutcome AthenaClient::CreatePresignedNotebookUrl(const CreatePresignedNotebookUrlRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreatePresignedNotebookUrl", "Required field: SessionId, is not set");
+    return CreatePresignedNotebookUrlOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                 "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/presigned-notebook-url");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreatePresignedNotebookUrlOutcome(result.GetResultWithOwnership())
                             : CreatePresignedNotebookUrlOutcome(std::move(result.GetError()));
 }
 
 CreateSystemTableConfigurationOutcome AthenaClient::CreateSystemTableConfiguration(
     const CreateSystemTableConfigurationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/system-tables/configurations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateSystemTableConfigurationOutcome(result.GetResultWithOwnership())
                             : CreateSystemTableConfigurationOutcome(std::move(result.GetError()));
 }
 
 CreateWorkGroupOutcome AthenaClient::CreateWorkGroup(const CreateWorkGroupRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateWorkGroupOutcome(result.GetResultWithOwnership())
                             : CreateWorkGroupOutcome(std::move(result.GetError()));
 }
 
 DeleteCapacityReservationOutcome AthenaClient::DeleteCapacityReservation(const DeleteCapacityReservationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteCapacityReservation", "Required field: Name, is not set");
+    return DeleteCapacityReservationOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteCapacityReservationOutcome(result.GetResultWithOwnership())
                             : DeleteCapacityReservationOutcome(std::move(result.GetError()));
 }
 
 DeleteDataCatalogOutcome AthenaClient::DeleteDataCatalog(const DeleteDataCatalogRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataCatalog", "Required field: Name, is not set");
+    return DeleteDataCatalogOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteDataCatalogOutcome(result.GetResultWithOwnership())
                             : DeleteDataCatalogOutcome(std::move(result.GetError()));
 }
 
 DeleteNamedQueryOutcome AthenaClient::DeleteNamedQuery(const DeleteNamedQueryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NamedQueryIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteNamedQuery", "Required field: NamedQueryId, is not set");
+    return DeleteNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [NamedQueryId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/named-queries/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNamedQueryId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteNamedQueryOutcome(result.GetResultWithOwnership())
                             : DeleteNamedQueryOutcome(std::move(result.GetError()));
 }
 
 DeleteNotebookOutcome AthenaClient::DeleteNotebook(const DeleteNotebookRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NotebookIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotebook", "Required field: NotebookId, is not set");
+    return DeleteNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                     "Missing required field [NotebookId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNotebookId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteNotebookOutcome(result.GetResultWithOwnership()) : DeleteNotebookOutcome(std::move(result.GetError()));
 }
 
 DeletePreparedStatementOutcome AthenaClient::DeletePreparedStatement(const DeletePreparedStatementRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.StatementNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeletePreparedStatement", "Required field: StatementName, is not set");
+    return DeletePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [StatementName]", false));
+  }
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeletePreparedStatement", "Required field: WorkGroup, is not set");
+    return DeletePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/prepared-statements/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStatementName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeletePreparedStatementOutcome(result.GetResultWithOwnership())
                             : DeletePreparedStatementOutcome(std::move(result.GetError()));
 }
 
 DeleteSystemTableConfigurationOutcome AthenaClient::DeleteSystemTableConfiguration(
     const DeleteSystemTableConfigurationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.TableNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteSystemTableConfiguration", "Required field: TableName, is not set");
+    return DeleteSystemTableConfigurationOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [TableName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/system-tables/configurations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(SystemTableNameMapper::GetNameForSystemTableName(request.GetTableName()));
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteSystemTableConfigurationOutcome(result.GetResultWithOwnership())
                             : DeleteSystemTableConfigurationOutcome(std::move(result.GetError()));
 }
 
 DeleteWorkGroupOutcome AthenaClient::DeleteWorkGroup(const DeleteWorkGroupRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkGroup", "Required field: WorkGroup, is not set");
+    return DeleteWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                      "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteWorkGroupOutcome(result.GetResultWithOwnership())
                             : DeleteWorkGroupOutcome(std::move(result.GetError()));
 }
 
 ExportNotebookOutcome AthenaClient::ExportNotebook(const ExportNotebookRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NotebookIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ExportNotebook", "Required field: NotebookId, is not set");
+    return ExportNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                     "Missing required field [NotebookId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNotebookId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/export");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ExportNotebookOutcome(result.GetResultWithOwnership()) : ExportNotebookOutcome(std::move(result.GetError()));
 }
 
 GetCalculationExecutionOutcome AthenaClient::GetCalculationExecution(const GetCalculationExecutionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CalculationExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetCalculationExecution", "Required field: CalculationExecutionId, is not set");
+    return GetCalculationExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [CalculationExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/calculations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCalculationExecutionId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetCalculationExecutionOutcome(result.GetResultWithOwnership())
                             : GetCalculationExecutionOutcome(std::move(result.GetError()));
 }
 
 GetCalculationExecutionCodeOutcome AthenaClient::GetCalculationExecutionCode(const GetCalculationExecutionCodeRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CalculationExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetCalculationExecutionCode", "Required field: CalculationExecutionId, is not set");
+    return GetCalculationExecutionCodeOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculationExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/calculations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCalculationExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/code");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetCalculationExecutionCodeOutcome(result.GetResultWithOwnership())
                             : GetCalculationExecutionCodeOutcome(std::move(result.GetError()));
 }
 
 GetCalculationExecutionStatusOutcome AthenaClient::GetCalculationExecutionStatus(
     const GetCalculationExecutionStatusRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CalculationExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetCalculationExecutionStatus", "Required field: CalculationExecutionId, is not set");
+    return GetCalculationExecutionStatusOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculationExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/calculations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCalculationExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/status");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetCalculationExecutionStatusOutcome(result.GetResultWithOwnership())
                             : GetCalculationExecutionStatusOutcome(std::move(result.GetError()));
 }
 
 GetCapacityAssignmentConfigurationOutcome AthenaClient::GetCapacityAssignmentConfiguration(
     const GetCapacityAssignmentConfigurationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CapacityReservationNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetCapacityAssignmentConfiguration", "Required field: CapacityReservationName, is not set");
+    return GetCapacityAssignmentConfigurationOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapacityReservationName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCapacityReservationName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/assignment-configuration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetCapacityAssignmentConfigurationOutcome(result.GetResultWithOwnership())
                             : GetCapacityAssignmentConfigurationOutcome(std::move(result.GetError()));
 }
 
 GetCapacityReservationOutcome AthenaClient::GetCapacityReservation(const GetCapacityReservationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetCapacityReservation", "Required field: Name, is not set");
+    return GetCapacityReservationOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetCapacityReservationOutcome(result.GetResultWithOwnership())
                             : GetCapacityReservationOutcome(std::move(result.GetError()));
 }
 
 GetDataCatalogOutcome AthenaClient::GetDataCatalog(const GetDataCatalogRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDataCatalog", "Required field: Name, is not set");
+    return GetDataCatalogOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetDataCatalogOutcome(result.GetResultWithOwnership()) : GetDataCatalogOutcome(std::move(result.GetError()));
 }
 
 GetDatabaseOutcome AthenaClient::GetDatabase(const GetDatabaseRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CatalogNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDatabase", "Required field: CatalogName, is not set");
+    return GetDatabaseOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                  "Missing required field [CatalogName]", false));
+  }
+  if (!request.DatabaseNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDatabase", "Required field: DatabaseName, is not set");
+    return GetDatabaseOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                  "Missing required field [DatabaseName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCatalogName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/databases/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDatabaseName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetDatabaseOutcome(result.GetResultWithOwnership()) : GetDatabaseOutcome(std::move(result.GetError()));
 }
 
 GetNamedQueryOutcome AthenaClient::GetNamedQuery(const GetNamedQueryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NamedQueryIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetNamedQuery", "Required field: NamedQueryId, is not set");
+    return GetNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                    "Missing required field [NamedQueryId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/named-queries/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNamedQueryId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetNamedQueryOutcome(result.GetResultWithOwnership()) : GetNamedQueryOutcome(std::move(result.GetError()));
 }
 
 GetNotebookMetadataOutcome AthenaClient::GetNotebookMetadata(const GetNotebookMetadataRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NotebookIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetNotebookMetadata", "Required field: NotebookId, is not set");
+    return GetNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                          "Missing required field [NotebookId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNotebookId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/metadata");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetNotebookMetadataOutcome(result.GetResultWithOwnership())
                             : GetNotebookMetadataOutcome(std::move(result.GetError()));
 }
 
 GetPreparedStatementOutcome AthenaClient::GetPreparedStatement(const GetPreparedStatementRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.StatementNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetPreparedStatement", "Required field: StatementName, is not set");
+    return GetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                           "Missing required field [StatementName]", false));
+  }
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetPreparedStatement", "Required field: WorkGroup, is not set");
+    return GetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                           "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/prepared-statements/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStatementName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetPreparedStatementOutcome(result.GetResultWithOwnership())
                             : GetPreparedStatementOutcome(std::move(result.GetError()));
 }
 
 GetQueryExecutionOutcome AthenaClient::GetQueryExecution(const GetQueryExecutionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.QueryExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetQueryExecution", "Required field: QueryExecutionId, is not set");
+    return GetQueryExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                        "Missing required field [QueryExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/query-executions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetQueryExecutionId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetQueryExecutionOutcome(result.GetResultWithOwnership())
                             : GetQueryExecutionOutcome(std::move(result.GetError()));
 }
 
+GetQueryResultStreamOutcome AthenaClient::GetQueryResultStream(const GetQueryResultStreamRequest& request) const {
+  AWS_OPERATION_GUARD(GetQueryResultStream);
+  AWS_OPERATION_CHECK_PTR(m_endpointProvider, GetQueryResultStream, CoreErrors, CoreErrors::ENDPOINT_RESOLUTION_FAILURE);
+  if (!request.QueryExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultStream", "Required field: QueryExecutionId, is not set");
+    return GetQueryResultStreamOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                           "Missing required field [QueryExecutionId]", false));
+  }
+  AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetQueryResultStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
+  auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
+  auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
+  AWS_OPERATION_CHECK_PTR(meter, GetQueryResultStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
+  auto span = tracer->CreateSpan(Aws::String(this->GetServiceClientName()) + ".GetQueryResultStream",
+                                 {{TracingUtils::SMITHY_METHOD_DIMENSION, request.GetServiceRequestName()},
+                                  {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()},
+                                  {TracingUtils::SMITHY_SYSTEM_DIMENSION, TracingUtils::SMITHY_METHOD_AWS_VALUE}},
+                                 smithy::components::tracing::SpanKind::CLIENT);
+  return Aws::Client::AsyncOperationState::MakeCallWithTiming<GetQueryResultStreamOutcome>(
+      request, std::move(span),
+      [&]() -> GetQueryResultStreamOutcome {
+        auto endpointResolutionOutcome = TracingUtils::MakeCallWithTiming<ResolveEndpointOutcome>(
+            [&]() -> ResolveEndpointOutcome { return m_endpointProvider->ResolveEndpoint(request.GetEndpointContextParams()); },
+            TracingUtils::SMITHY_CLIENT_ENDPOINT_RESOLUTION_METRIC, *meter,
+            {{TracingUtils::SMITHY_METHOD_DIMENSION, request.GetServiceRequestName()},
+             {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()}});
+        AWS_OPERATION_CHECK_SUCCESS(endpointResolutionOutcome, GetQueryResultStream, CoreErrors, CoreErrors::ENDPOINT_RESOLUTION_FAILURE,
+                                    endpointResolutionOutcome.GetError().GetMessage());
+        endpointResolutionOutcome.GetResult().AddPathSegments("/query-executions/");
+        endpointResolutionOutcome.GetResult().AddPathSegment(request.GetQueryExecutionId());
+        endpointResolutionOutcome.GetResult().AddPathSegments("/result-stream");
+        auto result = MakeRequestWithUnparsedResponse(request, endpointResolutionOutcome.GetResult(), Aws::Http::HttpMethod::HTTP_GET);
+        return result.IsSuccess() ? GetQueryResultStreamOutcome(result.GetResultWithOwnership())
+                                  : GetQueryResultStreamOutcome(std::move(result.GetError()));
+      },
+      TracingUtils::SMITHY_CLIENT_DURATION_METRIC, meter,
+      {{TracingUtils::SMITHY_METHOD_DIMENSION, request.GetServiceRequestName()},
+       {TracingUtils::SMITHY_SERVICE_DIMENSION, this->GetServiceClientName()}});
+}
+
 GetQueryResultsOutcome AthenaClient::GetQueryResults(const GetQueryResultsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.QueryExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: QueryExecutionId, is not set");
+    return GetQueryResultsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                      "Missing required field [QueryExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/query-executions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetQueryExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/results");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetQueryResultsOutcome(result.GetResultWithOwnership())
                             : GetQueryResultsOutcome(std::move(result.GetError()));
 }
 
 GetQueryRuntimeStatisticsOutcome AthenaClient::GetQueryRuntimeStatistics(const GetQueryRuntimeStatisticsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.QueryExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetQueryRuntimeStatistics", "Required field: QueryExecutionId, is not set");
+    return GetQueryRuntimeStatisticsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [QueryExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/query-executions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetQueryExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/runtime-statistics");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetQueryRuntimeStatisticsOutcome(result.GetResultWithOwnership())
                             : GetQueryRuntimeStatisticsOutcome(std::move(result.GetError()));
 }
 
 GetResourceDashboardOutcome AthenaClient::GetResourceDashboard(const GetResourceDashboardRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.ResourceARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetResourceDashboard", "Required field: ResourceARN, is not set");
+    return GetResourceDashboardOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                           "Missing required field [ResourceARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/resource-dashboard/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetResourceARN());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetResourceDashboardOutcome(result.GetResultWithOwnership())
                             : GetResourceDashboardOutcome(std::move(result.GetError()));
 }
 
 GetSessionOutcome AthenaClient::GetSession(const GetSessionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, is not set");
+    return GetSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                 "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetSessionOutcome(result.GetResultWithOwnership()) : GetSessionOutcome(std::move(result.GetError()));
 }
 
 GetSessionEndpointOutcome AthenaClient::GetSessionEndpoint(const GetSessionEndpointRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSessionEndpoint", "Required field: SessionId, is not set");
+    return GetSessionEndpointOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                         "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/endpoint");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetSessionEndpointOutcome(result.GetResultWithOwnership())
                             : GetSessionEndpointOutcome(std::move(result.GetError()));
 }
 
 GetSessionStatusOutcome AthenaClient::GetSessionStatus(const GetSessionStatusRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSessionStatus", "Required field: SessionId, is not set");
+    return GetSessionStatusOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/status");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetSessionStatusOutcome(result.GetResultWithOwnership())
                             : GetSessionStatusOutcome(std::move(result.GetError()));
 }
 
 GetSystemTableConfigurationOutcome AthenaClient::GetSystemTableConfiguration(const GetSystemTableConfigurationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.TableNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetSystemTableConfiguration", "Required field: TableName, is not set");
+    return GetSystemTableConfigurationOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                  "Missing required field [TableName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/system-tables/configurations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(SystemTableNameMapper::GetNameForSystemTableName(request.GetTableName()));
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetSystemTableConfigurationOutcome(result.GetResultWithOwnership())
                             : GetSystemTableConfigurationOutcome(std::move(result.GetError()));
 }
 
 GetTableMetadataOutcome AthenaClient::GetTableMetadata(const GetTableMetadataRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CatalogNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: CatalogName, is not set");
+    return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [CatalogName]", false));
+  }
+  if (!request.DatabaseNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: DatabaseName, is not set");
+    return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [DatabaseName]", false));
+  }
+  if (!request.TableNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: TableName, is not set");
+    return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [TableName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCatalogName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/databases/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDatabaseName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tables/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTableName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetTableMetadataOutcome(result.GetResultWithOwnership())
                             : GetTableMetadataOutcome(std::move(result.GetError()));
 }
 
 GetWorkGroupOutcome AthenaClient::GetWorkGroup(const GetWorkGroupRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetWorkGroup", "Required field: WorkGroup, is not set");
+    return GetWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                   "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetWorkGroupOutcome(result.GetResultWithOwnership()) : GetWorkGroupOutcome(std::move(result.GetError()));
 }
 
 ImportNotebookOutcome AthenaClient::ImportNotebook(const ImportNotebookRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ImportNotebook", "Required field: WorkGroup, is not set");
+    return ImportNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                     "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/import");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ImportNotebookOutcome(result.GetResultWithOwnership()) : ImportNotebookOutcome(std::move(result.GetError()));
 }
 
 ListApplicationDPUSizesOutcome AthenaClient::ListApplicationDPUSizes(const ListApplicationDPUSizesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/application-dpu-sizes");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListApplicationDPUSizesOutcome(result.GetResultWithOwnership())
                             : ListApplicationDPUSizesOutcome(std::move(result.GetError()));
 }
 
 ListCalculationExecutionsOutcome AthenaClient::ListCalculationExecutions(const ListCalculationExecutionsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListCalculationExecutions", "Required field: SessionId, is not set");
+    return ListCalculationExecutionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/calculations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListCalculationExecutionsOutcome(result.GetResultWithOwnership())
                             : ListCalculationExecutionsOutcome(std::move(result.GetError()));
 }
 
 ListCapacityReservationsOutcome AthenaClient::ListCapacityReservations(const ListCapacityReservationsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListCapacityReservationsOutcome(result.GetResultWithOwnership())
                             : ListCapacityReservationsOutcome(std::move(result.GetError()));
 }
 
 ListDataCatalogsOutcome AthenaClient::ListDataCatalogs(const ListDataCatalogsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListDataCatalogsOutcome(result.GetResultWithOwnership())
                             : ListDataCatalogsOutcome(std::move(result.GetError()));
 }
 
 ListDatabasesOutcome AthenaClient::ListDatabases(const ListDatabasesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CatalogNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListDatabases", "Required field: CatalogName, is not set");
+    return ListDatabasesOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                    "Missing required field [CatalogName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCatalogName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/databases");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListDatabasesOutcome(result.GetResultWithOwnership()) : ListDatabasesOutcome(std::move(result.GetError()));
 }
 
 ListEngineVersionsOutcome AthenaClient::ListEngineVersions(const ListEngineVersionsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/engine-versions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListEngineVersionsOutcome(result.GetResultWithOwnership())
                             : ListEngineVersionsOutcome(std::move(result.GetError()));
 }
 
 ListExecutorsOutcome AthenaClient::ListExecutors(const ListExecutorsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListExecutors", "Required field: SessionId, is not set");
+    return ListExecutorsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                    "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/executors");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListExecutorsOutcome(result.GetResultWithOwnership()) : ListExecutorsOutcome(std::move(result.GetError()));
 }
 
 ListNamedQueriesOutcome AthenaClient::ListNamedQueries(const ListNamedQueriesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/named-queries");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListNamedQueriesOutcome(result.GetResultWithOwnership())
                             : ListNamedQueriesOutcome(std::move(result.GetError()));
 }
 
 ListNotebookMetadataOutcome AthenaClient::ListNotebookMetadata(const ListNotebookMetadataRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListNotebookMetadata", "Required field: WorkGroup, is not set");
+    return ListNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                           "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/list");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListNotebookMetadataOutcome(result.GetResultWithOwnership())
                             : ListNotebookMetadataOutcome(std::move(result.GetError()));
 }
 
 ListNotebookSessionsOutcome AthenaClient::ListNotebookSessions(const ListNotebookSessionsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NotebookIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListNotebookSessions", "Required field: NotebookId, is not set");
+    return ListNotebookSessionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                           "Missing required field [NotebookId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNotebookId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListNotebookSessionsOutcome(result.GetResultWithOwnership())
                             : ListNotebookSessionsOutcome(std::move(result.GetError()));
 }
 
 ListPreparedStatementsOutcome AthenaClient::ListPreparedStatements(const ListPreparedStatementsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListPreparedStatements", "Required field: WorkGroup, is not set");
+    return ListPreparedStatementsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/prepared-statements");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListPreparedStatementsOutcome(result.GetResultWithOwnership())
                             : ListPreparedStatementsOutcome(std::move(result.GetError()));
 }
 
 ListQueryExecutionsOutcome AthenaClient::ListQueryExecutions(const ListQueryExecutionsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/query-executions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListQueryExecutionsOutcome(result.GetResultWithOwnership())
                             : ListQueryExecutionsOutcome(std::move(result.GetError()));
 }
 
 ListSessionsOutcome AthenaClient::ListSessions(const ListSessionsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: WorkGroup, is not set");
+    return ListSessionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                   "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListSessionsOutcome(result.GetResultWithOwnership()) : ListSessionsOutcome(std::move(result.GetError()));
 }
 
 ListSystemTableStatusesOutcome AthenaClient::ListSystemTableStatuses(const ListSystemTableStatusesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/system-tables/statuses");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListSystemTableStatusesOutcome(result.GetResultWithOwnership())
                             : ListSystemTableStatusesOutcome(std::move(result.GetError()));
 }
 
 ListTableMetadataOutcome AthenaClient::ListTableMetadata(const ListTableMetadataRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CatalogNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListTableMetadata", "Required field: CatalogName, is not set");
+    return ListTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                        "Missing required field [CatalogName]", false));
+  }
+  if (!request.DatabaseNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListTableMetadata", "Required field: DatabaseName, is not set");
+    return ListTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                        "Missing required field [DatabaseName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCatalogName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/databases/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDatabaseName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tables");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListTableMetadataOutcome(result.GetResultWithOwnership())
                             : ListTableMetadataOutcome(std::move(result.GetError()));
 }
 
 ListTagsForResourceOutcome AthenaClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.ResourceARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceARN, is not set");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                          "Missing required field [ResourceARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetResourceARN());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
                             : ListTagsForResourceOutcome(std::move(result.GetError()));
 }
 
 ListWorkGroupsOutcome AthenaClient::ListWorkGroups(const ListWorkGroupsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListWorkGroupsOutcome(result.GetResultWithOwnership()) : ListWorkGroupsOutcome(std::move(result.GetError()));
 }
 
 PutCapacityAssignmentConfigurationOutcome AthenaClient::PutCapacityAssignmentConfiguration(
     const PutCapacityAssignmentConfigurationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CapacityReservationNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutCapacityAssignmentConfiguration", "Required field: CapacityReservationName, is not set");
+    return PutCapacityAssignmentConfigurationOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapacityReservationName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCapacityReservationName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/assignment-configuration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? PutCapacityAssignmentConfigurationOutcome(result.GetResultWithOwnership())
                             : PutCapacityAssignmentConfigurationOutcome(std::move(result.GetError()));
 }
 
 StartCalculationExecutionOutcome AthenaClient::StartCalculationExecution(const StartCalculationExecutionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StartCalculationExecution", "Required field: SessionId, is not set");
+    return StartCalculationExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/calculations");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StartCalculationExecutionOutcome(result.GetResultWithOwnership())
                             : StartCalculationExecutionOutcome(std::move(result.GetError()));
 }
 
 StartQueryExecutionOutcome AthenaClient::StartQueryExecution(const StartQueryExecutionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/query-executions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StartQueryExecutionOutcome(result.GetResultWithOwnership())
                             : StartQueryExecutionOutcome(std::move(result.GetError()));
 }
 
 StartSessionOutcome AthenaClient::StartSession(const StartSessionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StartSession", "Required field: WorkGroup, is not set");
+    return StartSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                   "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StartSessionOutcome(result.GetResultWithOwnership()) : StartSessionOutcome(std::move(result.GetError()));
 }
 
 StopCalculationExecutionOutcome AthenaClient::StopCalculationExecution(const StopCalculationExecutionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.CalculationExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StopCalculationExecution", "Required field: CalculationExecutionId, is not set");
+    return StopCalculationExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                               "Missing required field [CalculationExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/calculations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetCalculationExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/stop");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StopCalculationExecutionOutcome(result.GetResultWithOwnership())
                             : StopCalculationExecutionOutcome(std::move(result.GetError()));
 }
 
 StopQueryExecutionOutcome AthenaClient::StopQueryExecution(const StopQueryExecutionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.QueryExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StopQueryExecution", "Required field: QueryExecutionId, is not set");
+    return StopQueryExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                         "Missing required field [QueryExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/query-executions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetQueryExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/stop");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StopQueryExecutionOutcome(result.GetResultWithOwnership())
                             : StopQueryExecutionOutcome(std::move(result.GetError()));
 }
 
 TagResourceOutcome AthenaClient::TagResource(const TagResourceRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.ResourceARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceARN, is not set");
+    return TagResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                  "Missing required field [ResourceARN]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetResourceARN());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? TagResourceOutcome(result.GetResultWithOwnership()) : TagResourceOutcome(std::move(result.GetError()));
 }
 
 TerminateSessionOutcome AthenaClient::TerminateSession(const TerminateSessionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.SessionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("TerminateSession", "Required field: SessionId, is not set");
+    return TerminateSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [SessionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/sessions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetSessionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/terminate");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? TerminateSessionOutcome(result.GetResultWithOwnership())
                             : TerminateSessionOutcome(std::move(result.GetError()));
 }
 
 UntagResourceOutcome AthenaClient::UntagResource(const UntagResourceRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.ResourceARNHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceARN, is not set");
+    return UntagResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                    "Missing required field [ResourceARN]", false));
+  }
+  if (!request.TagKeysHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
+    return UntagResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                    "Missing required field [TagKeys]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetResourceARN());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? UntagResourceOutcome(result.GetResultWithOwnership()) : UntagResourceOutcome(std::move(result.GetError()));
 }
 
 UpdateCapacityReservationOutcome AthenaClient::UpdateCapacityReservation(const UpdateCapacityReservationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateCapacityReservation", "Required field: Name, is not set");
+    return UpdateCapacityReservationOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/capacity-reservations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateCapacityReservationOutcome(result.GetResultWithOwnership())
                             : UpdateCapacityReservationOutcome(std::move(result.GetError()));
 }
 
 UpdateDataCatalogOutcome AthenaClient::UpdateDataCatalog(const UpdateDataCatalogRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataCatalog", "Required field: Name, is not set");
+    return UpdateDataCatalogOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-catalogs/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateDataCatalogOutcome(result.GetResultWithOwnership())
                             : UpdateDataCatalogOutcome(std::move(result.GetError()));
 }
 
 UpdateNamedQueryOutcome AthenaClient::UpdateNamedQuery(const UpdateNamedQueryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NamedQueryIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateNamedQuery", "Required field: NamedQueryId, is not set");
+    return UpdateNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [NamedQueryId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/named-queries/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNamedQueryId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateNamedQueryOutcome(result.GetResultWithOwnership())
                             : UpdateNamedQueryOutcome(std::move(result.GetError()));
 }
 
 UpdateNotebookOutcome AthenaClient::UpdateNotebook(const UpdateNotebookRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NotebookIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotebook", "Required field: NotebookId, is not set");
+    return UpdateNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                     "Missing required field [NotebookId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNotebookId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateNotebookOutcome(result.GetResultWithOwnership()) : UpdateNotebookOutcome(std::move(result.GetError()));
 }
 
 UpdateNotebookMetadataOutcome AthenaClient::UpdateNotebookMetadata(const UpdateNotebookMetadataRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.NotebookIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotebookMetadata", "Required field: NotebookId, is not set");
+    return UpdateNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [NotebookId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/notebooks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNotebookId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/metadata");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateNotebookMetadataOutcome(result.GetResultWithOwnership())
                             : UpdateNotebookMetadataOutcome(std::move(result.GetError()));
 }
 
 UpdatePreparedStatementOutcome AthenaClient::UpdatePreparedStatement(const UpdatePreparedStatementRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.StatementNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdatePreparedStatement", "Required field: StatementName, is not set");
+    return UpdatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [StatementName]", false));
+  }
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdatePreparedStatement", "Required field: WorkGroup, is not set");
+    return UpdatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/prepared-statements/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetStatementName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdatePreparedStatementOutcome(result.GetResultWithOwnership())
                             : UpdatePreparedStatementOutcome(std::move(result.GetError()));
 }
 
 UpdateSystemTableConfigurationOutcome AthenaClient::UpdateSystemTableConfiguration(
     const UpdateSystemTableConfigurationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.TableNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateSystemTableConfiguration", "Required field: TableName, is not set");
+    return UpdateSystemTableConfigurationOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [TableName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/system-tables/configurations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(SystemTableNameMapper::GetNameForSystemTableName(request.GetTableName()));
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateSystemTableConfigurationOutcome(result.GetResultWithOwnership())
                             : UpdateSystemTableConfigurationOutcome(std::move(result.GetError()));
 }
 
 UpdateWorkGroupOutcome AthenaClient::UpdateWorkGroup(const UpdateWorkGroupRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  if (!request.WorkGroupHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkGroup", "Required field: WorkGroup, is not set");
+    return UpdateWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                      "Missing required field [WorkGroup]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workgroups/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkGroup());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateWorkGroupOutcome(result.GetResultWithOwnership())
                             : UpdateWorkGroupOutcome(std::move(result.GetError()));
 }

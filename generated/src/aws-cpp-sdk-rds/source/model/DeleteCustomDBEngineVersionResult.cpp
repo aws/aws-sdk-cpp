@@ -282,10 +282,22 @@ DeleteCustomDBEngineVersionResult& DeleteCustomDBEngineVersionResult::operator=(
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsIntegrationsNode.GetText()).c_str()).c_str());
       m_supportsIntegrationsHasBeenSet = true;
     }
+    XmlNode supportsDataGroupsNode = resultNode.FirstChild("SupportsDataGroups");
+    if (!supportsDataGroupsNode.IsNull()) {
+      m_supportsDataGroups = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsDataGroupsNode.GetText()).c_str()).c_str());
+      m_supportsDataGroupsHasBeenSet = true;
+    }
     XmlNode serverlessV2FeaturesSupportNode = resultNode.FirstChild("ServerlessV2FeaturesSupport");
     if (!serverlessV2FeaturesSupportNode.IsNull()) {
       m_serverlessV2FeaturesSupport = serverlessV2FeaturesSupportNode;
       m_serverlessV2FeaturesSupportHasBeenSet = true;
+    }
+    XmlNode supportsDBClusterGroupNode = resultNode.FirstChild("SupportsDBClusterGroup");
+    if (!supportsDBClusterGroupNode.IsNull()) {
+      m_supportsDBClusterGroup = StringUtils::ConvertToBool(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(supportsDBClusterGroupNode.GetText()).c_str()).c_str());
+      m_supportsDBClusterGroupHasBeenSet = true;
     }
   }
 

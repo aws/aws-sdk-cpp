@@ -8,8 +8,10 @@
 
 #include <aws/acm-pca/ACMPCAClientPagination.h>
 #include <aws/acm-pca/ACMPCAPaginationBase.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityAssociationsPaginationTraits.h>
 #include <aws/acm-pca/model/ListCertificateAuthoritiesPaginationTraits.h>
 #include <aws/acm-pca/model/ListTagsPaginationTraits.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityReplicasPaginationTraits.h>
 #include <aws/acm-pca/model/ListPermissionsPaginationTraits.h>
 
 #include <aws/testing/AwsCppSdkGTestSuite.h>

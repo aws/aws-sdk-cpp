@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/eks/EKSRequest.h>
 #include <aws/eks/EKS_EXPORTS.h>
+#include <aws/eks/model/WorkloadIdentityConfigRequest.h>
 
 #include <utility>
 
@@ -255,6 +256,38 @@ class CreatePodIdentityAssociationRequest : public EKSRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The workload identity configuration for the association. Workload identity
+   * gives each workload a SPIFFE ID in addition to the permissions that the IAM role
+   * grants. By default, the SPIFFE ID is carried in the workload's Amazon Web
+   * Services credentials, with no additional configuration. It can also be delivered
+   * as an X.509 certificate or a JWT. Workload identity applies only to Pods that
+   * are created after it's enabled.</p> <p>To enable workload identity, set
+   * <code>enabled</code> to <code>true</code> and provide <code>templateArn</code>
+   * and <code>providerArn</code>. You can't enable workload identity on an
+   * association that also sets <code>targetRoleArn</code>.</p> <p>You create the
+   * workload identity template, its policy, and the IAM Workload Identity Provider
+   * before you create the association. EKS Pod Identity doesn't create them for you.
+   * The trust policy of the IAM role in <code>roleArn</code> must also allow the
+   * <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>.
+   * EKS Pod Identity can't add this permission. If it's missing, credential requests
+   * from workloads that use this association fail.</p>
+   */
+  inline const WorkloadIdentityConfigRequest& GetWorkloadIdentityConfig() const { return m_workloadIdentityConfig; }
+  inline bool WorkloadIdentityConfigHasBeenSet() const { return m_workloadIdentityConfigHasBeenSet; }
+  template <typename WorkloadIdentityConfigT = WorkloadIdentityConfigRequest>
+  void SetWorkloadIdentityConfig(WorkloadIdentityConfigT&& value) {
+    m_workloadIdentityConfigHasBeenSet = true;
+    m_workloadIdentityConfig = std::forward<WorkloadIdentityConfigT>(value);
+  }
+  template <typename WorkloadIdentityConfigT = WorkloadIdentityConfigRequest>
+  CreatePodIdentityAssociationRequest& WithWorkloadIdentityConfig(WorkloadIdentityConfigT&& value) {
+    SetWorkloadIdentityConfig(std::forward<WorkloadIdentityConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clusterName;
 
@@ -273,6 +306,8 @@ class CreatePodIdentityAssociationRequest : public EKSRequest {
   Aws::String m_targetRoleArn;
 
   Aws::String m_policy;
+
+  WorkloadIdentityConfigRequest m_workloadIdentityConfig;
   bool m_clusterNameHasBeenSet = false;
   bool m_namespaceHasBeenSet = false;
   bool m_serviceAccountHasBeenSet = false;
@@ -282,6 +317,7 @@ class CreatePodIdentityAssociationRequest : public EKSRequest {
   bool m_disableSessionTagsHasBeenSet = false;
   bool m_targetRoleArnHasBeenSet = false;
   bool m_policyHasBeenSet = false;
+  bool m_workloadIdentityConfigHasBeenSet = false;
 };
 
 }  // namespace Model

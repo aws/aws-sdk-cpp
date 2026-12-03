@@ -20,9 +20,8 @@ namespace AgentRegistryControl {
 namespace Model {
 
 /**
- * <p>The identifier value. Discriminated union — exactly one member is set. GA
- * supports <code>domain</code> only; other identifier types are added as new
- * members (backward-compatible) in a later task.</p><p><h3>See Also:</h3>   <a
+ * <p>Identifies a publisher by one of the supported identifier types. A domain
+ * name is the only supported type.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/Identifier">AWS
  * API Reference</a></p>
  */
@@ -34,7 +33,11 @@ class Identifier {
   AWS_AGENTREGISTRYCONTROL_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The fully qualified domain name of the publisher, such as
+   * <code>example.com</code>. The name must have at least two labels and can be up
+   * to 253 characters long. Domain names aren't case sensitive.</p>
+   */
   inline const Aws::String& GetDomain() const { return m_domain; }
   inline bool DomainHasBeenSet() const { return m_domainHasBeenSet; }
   template <typename DomainT = Aws::String>

@@ -9,10 +9,12 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
 #include <aws/ec2/model/OperatorResponse.h>
 #include <aws/ec2/model/ResponseMetadata.h>
 #include <aws/ec2/model/SSEType.h>
 #include <aws/ec2/model/Tag.h>
+#include <aws/ec2/model/TrimOnAttach.h>
 #include <aws/ec2/model/VolumeAttachment.h>
 #include <aws/ec2/model/VolumeState.h>
 #include <aws/ec2/model/VolumeType.h>
@@ -100,10 +102,11 @@ class Volume {
   ///@{
   /**
    * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>,
-   * <code>io1</code>, and <code>io2</code> volumes, this represents the number of
-   * IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this
-   * represents the baseline performance of the volume and the rate at which the
-   * volume accumulates I/O credits for bursting.</p>
+   * <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   * volumes, this represents the number of IOPS that are provisioned for the volume.
+   * For <code>gp2</code> volumes, this represents the baseline performance of the
+   * volume and the rate at which the volume accumulates I/O credits for
+   * bursting.</p>
    */
   inline int GetIops() const { return m_iops; }
   inline bool IopsHasBeenSet() const { return m_iopsHasBeenSet; }
@@ -291,6 +294,54 @@ class Volume {
   template <typename OwnerIdT = Aws::String>
   Volume& WithOwnerId(OwnerIdT&& value) {
     SetOwnerId(std::forward<OwnerIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for
+   * Multi-Availability Zone volumes.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  Volume& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the volume reports TRIM support to the operating system
+   * when the volume is attached to an EC2 instance. Amazon EBS applies this intent
+   * only when the volume attaches to an EC2 instance, and TRIM support on the volume
+   * stays the same for the life of the attachment. To check whether an attached
+   * volume is reporting TRIM support, use <code>TrimState</code> in the attachments
+   * of the volume. Volumes created from a snapshot don't inherit the source volume's
+   * setting. For more information, see <a
+   * href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS
+   * TRIM</a> in the <i>Amazon EBS User Guide</i>.</p> <p>Valid values:</p> <ul> <li>
+   * <p> <code>enabled</code>: The volume reports TRIM support to the operating
+   * system.</p> </li> <li> <p> <code>disabled</code>: The volume does not report
+   * TRIM support to the operating system.</p> </li> </ul>
+   */
+  inline TrimOnAttach GetTrimOnAttach() const { return m_trimOnAttach; }
+  inline bool TrimOnAttachHasBeenSet() const { return m_trimOnAttachHasBeenSet; }
+  inline void SetTrimOnAttach(TrimOnAttach value) {
+    m_trimOnAttachHasBeenSet = true;
+    m_trimOnAttach = value;
+  }
+  inline Volume& WithTrimOnAttach(TrimOnAttach value) {
+    SetTrimOnAttach(value);
     return *this;
   }
   ///@}
@@ -502,6 +553,10 @@ class Volume {
 
   Aws::String m_ownerId;
 
+  MultiAvailabilityZoneVolumeConfiguration m_multiAvailabilityZoneConfiguration;
+
+  TrimOnAttach m_trimOnAttach{TrimOnAttach::NOT_SET};
+
   Aws::String m_volumeId;
 
   int m_size{0};
@@ -535,6 +590,8 @@ class Volume {
   bool m_volumeInitializationRateHasBeenSet = false;
   bool m_volumeArnHasBeenSet = false;
   bool m_ownerIdHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
+  bool m_trimOnAttachHasBeenSet = false;
   bool m_volumeIdHasBeenSet = false;
   bool m_sizeHasBeenSet = false;
   bool m_snapshotIdHasBeenSet = false;

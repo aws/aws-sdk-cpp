@@ -6,9 +6,13 @@
 #include <aws/acm-pca/ACMPCAClient.h>
 #include <aws/acm-pca/ACMPCAEndpointProvider.h>
 #include <aws/acm-pca/ACMPCAErrorMarshaller.h>
+#include <aws/acm-pca/model/BatchCreateCertificateAuthorityReplicaRequest.h>
+#include <aws/acm-pca/model/CreateCertificateAuthorityAssociationRequest.h>
 #include <aws/acm-pca/model/CreateCertificateAuthorityAuditReportRequest.h>
+#include <aws/acm-pca/model/CreateCertificateAuthorityReplicaRequest.h>
 #include <aws/acm-pca/model/CreateCertificateAuthorityRequest.h>
 #include <aws/acm-pca/model/CreatePermissionRequest.h>
+#include <aws/acm-pca/model/DeleteCertificateAuthorityAssociationRequest.h>
 #include <aws/acm-pca/model/DeleteCertificateAuthorityRequest.h>
 #include <aws/acm-pca/model/DeletePermissionRequest.h>
 #include <aws/acm-pca/model/DeletePolicyRequest.h>
@@ -21,6 +25,8 @@
 #include <aws/acm-pca/model/ImportCertificateAuthorityCertificateRequest.h>
 #include <aws/acm-pca/model/IssueCertificateRequest.h>
 #include <aws/acm-pca/model/ListCertificateAuthoritiesRequest.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityAssociationsRequest.h>
+#include <aws/acm-pca/model/ListCertificateAuthorityReplicasRequest.h>
 #include <aws/acm-pca/model/ListPermissionsRequest.h>
 #include <aws/acm-pca/model/ListTagsRequest.h>
 #include <aws/acm-pca/model/PutPolicyRequest.h>
@@ -198,10 +204,24 @@ ACMPCAClient::InvokeOperationOutcome ACMPCAClient::InvokeServiceOperation(const 
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+BatchCreateCertificateAuthorityReplicaOutcome ACMPCAClient::BatchCreateCertificateAuthorityReplica(
+    const BatchCreateCertificateAuthorityReplicaRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchCreateCertificateAuthorityReplicaOutcome(result.GetResultWithOwnership())
+                            : BatchCreateCertificateAuthorityReplicaOutcome(std::move(result.GetError()));
+}
+
 CreateCertificateAuthorityOutcome ACMPCAClient::CreateCertificateAuthority(const CreateCertificateAuthorityRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateCertificateAuthorityOutcome(result.GetResultWithOwnership())
                             : CreateCertificateAuthorityOutcome(std::move(result.GetError()));
+}
+
+CreateCertificateAuthorityAssociationOutcome ACMPCAClient::CreateCertificateAuthorityAssociation(
+    const CreateCertificateAuthorityAssociationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateCertificateAuthorityAssociationOutcome(result.GetResultWithOwnership())
+                            : CreateCertificateAuthorityAssociationOutcome(std::move(result.GetError()));
 }
 
 CreateCertificateAuthorityAuditReportOutcome ACMPCAClient::CreateCertificateAuthorityAuditReport(
@@ -209,6 +229,13 @@ CreateCertificateAuthorityAuditReportOutcome ACMPCAClient::CreateCertificateAuth
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateCertificateAuthorityAuditReportOutcome(result.GetResultWithOwnership())
                             : CreateCertificateAuthorityAuditReportOutcome(std::move(result.GetError()));
+}
+
+CreateCertificateAuthorityReplicaOutcome ACMPCAClient::CreateCertificateAuthorityReplica(
+    const CreateCertificateAuthorityReplicaRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateCertificateAuthorityReplicaOutcome(result.GetResultWithOwnership())
+                            : CreateCertificateAuthorityReplicaOutcome(std::move(result.GetError()));
 }
 
 CreatePermissionOutcome ACMPCAClient::CreatePermission(const CreatePermissionRequest& request) const {
@@ -221,6 +248,13 @@ DeleteCertificateAuthorityOutcome ACMPCAClient::DeleteCertificateAuthority(const
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteCertificateAuthorityOutcome(result.GetResultWithOwnership())
                             : DeleteCertificateAuthorityOutcome(std::move(result.GetError()));
+}
+
+DeleteCertificateAuthorityAssociationOutcome ACMPCAClient::DeleteCertificateAuthorityAssociation(
+    const DeleteCertificateAuthorityAssociationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteCertificateAuthorityAssociationOutcome(result.GetResultWithOwnership())
+                            : DeleteCertificateAuthorityAssociationOutcome(std::move(result.GetError()));
 }
 
 DeletePermissionOutcome ACMPCAClient::DeletePermission(const DeletePermissionRequest& request) const {
@@ -287,6 +321,20 @@ ListCertificateAuthoritiesOutcome ACMPCAClient::ListCertificateAuthorities(const
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListCertificateAuthoritiesOutcome(result.GetResultWithOwnership())
                             : ListCertificateAuthoritiesOutcome(std::move(result.GetError()));
+}
+
+ListCertificateAuthorityAssociationsOutcome ACMPCAClient::ListCertificateAuthorityAssociations(
+    const ListCertificateAuthorityAssociationsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListCertificateAuthorityAssociationsOutcome(result.GetResultWithOwnership())
+                            : ListCertificateAuthorityAssociationsOutcome(std::move(result.GetError()));
+}
+
+ListCertificateAuthorityReplicasOutcome ACMPCAClient::ListCertificateAuthorityReplicas(
+    const ListCertificateAuthorityReplicasRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListCertificateAuthorityReplicasOutcome(result.GetResultWithOwnership())
+                            : ListCertificateAuthorityReplicasOutcome(std::move(result.GetError()));
 }
 
 ListPermissionsOutcome ACMPCAClient::ListPermissions(const ListPermissionsRequest& request) const {

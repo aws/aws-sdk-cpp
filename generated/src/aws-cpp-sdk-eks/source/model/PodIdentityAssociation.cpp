@@ -77,6 +77,10 @@ PodIdentityAssociation& PodIdentityAssociation::operator=(JsonView jsonValue) {
     m_policy = jsonValue.GetString("policy");
     m_policyHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("workloadIdentityConfig")) {
+    m_workloadIdentityConfig = jsonValue.GetObject("workloadIdentityConfig");
+    m_workloadIdentityConfigHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -141,6 +145,10 @@ JsonValue PodIdentityAssociation::Jsonize() const {
 
   if (m_policyHasBeenSet) {
     payload.WithString("policy", m_policy);
+  }
+
+  if (m_workloadIdentityConfigHasBeenSet) {
+    payload.WithObject("workloadIdentityConfig", m_workloadIdentityConfig.Jsonize());
   }
 
   return payload;

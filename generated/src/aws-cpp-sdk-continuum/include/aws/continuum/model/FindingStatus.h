@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Continuum {
 namespace Model {
-enum class FindingStatus { NOT_SET, SUBMITTED, VALIDATING, CONFIRMED, DISCARDED };
+enum class FindingStatus { NOT_SET, SUBMITTED, VALIDATING, CONFIRMED, DISCARDED, NOT_PURSUED };
 
 namespace FindingStatusMapper {
 AWS_CONTINUUM_API FindingStatus GetFindingStatusForName(const Aws::String& name);

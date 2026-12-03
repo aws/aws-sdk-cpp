@@ -34,7 +34,10 @@ class ListPublisherAssociationsRequest : public AgentRegistryControlRequest {
   AWS_AGENTREGISTRYCONTROL_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the
+   * associations for this publisher are returned.</p>
+   */
   inline const Aws::String& GetPublisherArn() const { return m_publisherArn; }
   inline bool PublisherArnHasBeenSet() const { return m_publisherArnHasBeenSet; }
   template <typename PublisherArnT = Aws::String>
@@ -50,7 +53,9 @@ class ListPublisherAssociationsRequest : public AgentRegistryControlRequest {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The maximum number of results to return in a single call.</p>
+   */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
   inline void SetMaxResults(int value) {
@@ -64,7 +69,10 @@ class ListPublisherAssociationsRequest : public AgentRegistryControlRequest {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The token for the next page of results. Use the value returned in the
+   * previous response.</p>
+   */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
   template <typename NextTokenT = Aws::String>

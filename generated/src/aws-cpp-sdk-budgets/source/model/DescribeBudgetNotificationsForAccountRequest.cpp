@@ -27,6 +27,14 @@ Aws::String DescribeBudgetNotificationsForAccountRequest::SerializePayload() con
     payload.WithString("NextToken", m_nextToken);
   }
 
+  if (m_metricsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> metricsJsonList(m_metrics.size());
+    for (unsigned metricsIndex = 0; metricsIndex < metricsJsonList.GetLength(); ++metricsIndex) {
+      metricsJsonList[metricsIndex].AsString(MetricMapper::GetNameForMetric(m_metrics[metricsIndex]));
+    }
+    payload.WithArray("Metrics", std::move(metricsJsonList));
+  }
+
   return payload.View().WriteReadable();
 }
 

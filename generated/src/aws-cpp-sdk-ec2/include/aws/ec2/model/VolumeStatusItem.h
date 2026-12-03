@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/InitializationStatusDetails.h>
+#include <aws/ec2/model/MultiAvailabilityZoneStatusDetails.h>
 #include <aws/ec2/model/OperatorResponse.h>
 #include <aws/ec2/model/VolumeStatusAction.h>
 #include <aws/ec2/model/VolumeStatusAttachmentStatus.h>
@@ -242,6 +243,27 @@ class VolumeStatusItem {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The status information related to the Multi-Availability Zone volume.
+   * Returned only for Multi-Availability Zone volumes.</p>
+   */
+  inline const MultiAvailabilityZoneStatusDetails& GetMultiAvailabilityZoneStatusDetails() const {
+    return m_multiAvailabilityZoneStatusDetails;
+  }
+  inline bool MultiAvailabilityZoneStatusDetailsHasBeenSet() const { return m_multiAvailabilityZoneStatusDetailsHasBeenSet; }
+  template <typename MultiAvailabilityZoneStatusDetailsT = MultiAvailabilityZoneStatusDetails>
+  void SetMultiAvailabilityZoneStatusDetails(MultiAvailabilityZoneStatusDetailsT&& value) {
+    m_multiAvailabilityZoneStatusDetailsHasBeenSet = true;
+    m_multiAvailabilityZoneStatusDetails = std::forward<MultiAvailabilityZoneStatusDetailsT>(value);
+  }
+  template <typename MultiAvailabilityZoneStatusDetailsT = MultiAvailabilityZoneStatusDetails>
+  VolumeStatusItem& WithMultiAvailabilityZoneStatusDetails(MultiAvailabilityZoneStatusDetailsT&& value) {
+    SetMultiAvailabilityZoneStatusDetails(std::forward<MultiAvailabilityZoneStatusDetailsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<VolumeStatusAction> m_actions;
 
@@ -262,6 +284,8 @@ class VolumeStatusItem {
   Aws::String m_availabilityZoneId;
 
   OperatorResponse m_operator;
+
+  MultiAvailabilityZoneStatusDetails m_multiAvailabilityZoneStatusDetails;
   bool m_actionsHasBeenSet = false;
   bool m_availabilityZoneHasBeenSet = false;
   bool m_outpostArnHasBeenSet = false;
@@ -272,6 +296,7 @@ class VolumeStatusItem {
   bool m_initializationStatusDetailsHasBeenSet = false;
   bool m_availabilityZoneIdHasBeenSet = false;
   bool m_operatorHasBeenSet = false;
+  bool m_multiAvailabilityZoneStatusDetailsHasBeenSet = false;
 };
 
 }  // namespace Model

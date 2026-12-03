@@ -288,6 +288,16 @@ CertificateAuthority& CertificateAuthority::operator=(const std::shared_ptr<Aws:
                       Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
                 }
                 m_usageModeHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "ServiceAffiliation") {
+                m_serviceAffiliation = ServiceAffiliation(decoder);
+                m_serviceAffiliationHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "MultiRegionConfiguration") {
+                m_multiRegionConfiguration = MultiRegionConfiguration(decoder);
+                m_multiRegionConfigurationHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -573,6 +583,16 @@ CertificateAuthority& CertificateAuthority::operator=(const std::shared_ptr<Aws:
                     Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
               }
               m_usageModeHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "ServiceAffiliation") {
+              m_serviceAffiliation = ServiceAffiliation(decoder);
+              m_serviceAffiliationHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "MultiRegionConfiguration") {
+              m_multiRegionConfiguration = MultiRegionConfiguration(decoder);
+              m_multiRegionConfigurationHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -632,6 +652,12 @@ void CertificateAuthority::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) cons
     mapSize++;
   }
   if (m_usageModeHasBeenSet) {
+    mapSize++;
+  }
+  if (m_serviceAffiliationHasBeenSet) {
+    mapSize++;
+  }
+  if (m_multiRegionConfigurationHasBeenSet) {
     mapSize++;
   }
 
@@ -718,6 +744,16 @@ void CertificateAuthority::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) cons
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("UsageMode"));
     encoder.WriteText(
         Aws::Crt::ByteCursorFromCString(CertificateAuthorityUsageModeMapper::GetNameForCertificateAuthorityUsageMode(m_usageMode).c_str()));
+  }
+
+  if (m_serviceAffiliationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ServiceAffiliation"));
+    m_serviceAffiliation.CborEncode(encoder);
+  }
+
+  if (m_multiRegionConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("MultiRegionConfiguration"));
+    m_multiRegionConfiguration.CborEncode(encoder);
   }
 }
 

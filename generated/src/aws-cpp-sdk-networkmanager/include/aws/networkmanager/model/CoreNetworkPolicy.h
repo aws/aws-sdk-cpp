@@ -11,6 +11,7 @@
 #include <aws/networkmanager/model/ChangeSetState.h>
 #include <aws/networkmanager/model/CoreNetworkPolicyAlias.h>
 #include <aws/networkmanager/model/CoreNetworkPolicyError.h>
+#include <aws/networkmanager/model/DryRunState.h>
 
 #include <utility>
 
@@ -181,6 +182,66 @@ class CoreNetworkPolicy {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The state of the dry run for the policy version.</p> <p>Possible values:</p>
+   * <p> <code>PENDING</code> - The dry run is in progress.</p> <p>
+   * <code>AVAILABLE</code> - The dry run results are ready.</p> <p>
+   * <code>STALE</code> - The dry run no longer reflects the current state of the
+   * core network. To get current results, start a new dry run.</p> <p>
+   * <code>FAILED</code> - The dry run failed. For the reason, see
+   * <code>DryRunFailureReason</code>.</p>
+   */
+  inline DryRunState GetDryRunState() const { return m_dryRunState; }
+  inline bool DryRunStateHasBeenSet() const { return m_dryRunStateHasBeenSet; }
+  inline void SetDryRunState(DryRunState value) {
+    m_dryRunStateHasBeenSet = true;
+    m_dryRunState = value;
+  }
+  inline CoreNetworkPolicy& WithDryRunState(DryRunState value) {
+    SetDryRunState(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The timestamp when the dry run state of the policy version was last
+   * updated.</p>
+   */
+  inline const Aws::Utils::DateTime& GetDryRunUpdatedAt() const { return m_dryRunUpdatedAt; }
+  inline bool DryRunUpdatedAtHasBeenSet() const { return m_dryRunUpdatedAtHasBeenSet; }
+  template <typename DryRunUpdatedAtT = Aws::Utils::DateTime>
+  void SetDryRunUpdatedAt(DryRunUpdatedAtT&& value) {
+    m_dryRunUpdatedAtHasBeenSet = true;
+    m_dryRunUpdatedAt = std::forward<DryRunUpdatedAtT>(value);
+  }
+  template <typename DryRunUpdatedAtT = Aws::Utils::DateTime>
+  CoreNetworkPolicy& WithDryRunUpdatedAt(DryRunUpdatedAtT&& value) {
+    SetDryRunUpdatedAt(std::forward<DryRunUpdatedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The reason that the dry run failed. The service returns this value only when
+   * <code>DryRunState</code> is <code>FAILED</code>.</p>
+   */
+  inline const Aws::String& GetDryRunFailureReason() const { return m_dryRunFailureReason; }
+  inline bool DryRunFailureReasonHasBeenSet() const { return m_dryRunFailureReasonHasBeenSet; }
+  template <typename DryRunFailureReasonT = Aws::String>
+  void SetDryRunFailureReason(DryRunFailureReasonT&& value) {
+    m_dryRunFailureReasonHasBeenSet = true;
+    m_dryRunFailureReason = std::forward<DryRunFailureReasonT>(value);
+  }
+  template <typename DryRunFailureReasonT = Aws::String>
+  CoreNetworkPolicy& WithDryRunFailureReason(DryRunFailureReasonT&& value) {
+    SetDryRunFailureReason(std::forward<DryRunFailureReasonT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_coreNetworkId;
 
@@ -197,6 +258,12 @@ class CoreNetworkPolicy {
   Aws::Vector<CoreNetworkPolicyError> m_policyErrors;
 
   Aws::String m_policyDocument;
+
+  DryRunState m_dryRunState{DryRunState::NOT_SET};
+
+  Aws::Utils::DateTime m_dryRunUpdatedAt{};
+
+  Aws::String m_dryRunFailureReason;
   bool m_coreNetworkIdHasBeenSet = false;
   bool m_policyVersionIdHasBeenSet = false;
   bool m_aliasHasBeenSet = false;
@@ -205,6 +272,9 @@ class CoreNetworkPolicy {
   bool m_changeSetStateHasBeenSet = false;
   bool m_policyErrorsHasBeenSet = false;
   bool m_policyDocumentHasBeenSet = false;
+  bool m_dryRunStateHasBeenSet = false;
+  bool m_dryRunUpdatedAtHasBeenSet = false;
+  bool m_dryRunFailureReasonHasBeenSet = false;
 };
 
 }  // namespace Model

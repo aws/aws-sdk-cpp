@@ -21,7 +21,10 @@
 #include <aws/devops-agent/model/AdditionalServiceDetails.h>
 #include <aws/devops-agent/model/AdditionalServiceRegistrationStep.h>
 #include <aws/devops-agent/model/AgentSpace.h>
+#include <aws/devops-agent/model/AgentSpaceConfiguration.h>
 #include <aws/devops-agent/model/AgentSpacePreferenceKey.h>
+#include <aws/devops-agent/model/AgentSpaceRelationshipType.h>
+#include <aws/devops-agent/model/AgentSpaceServiceDetails.h>
 #include <aws/devops-agent/model/ApprovalAction.h>
 #include <aws/devops-agent/model/ApprovalActionType.h>
 #include <aws/devops-agent/model/ApprovalPattern.h>
@@ -246,6 +249,7 @@
 #include <aws/devops-agent/model/ReferenceOutput.h>
 #include <aws/devops-agent/model/RegisterServiceRequest.h>
 #include <aws/devops-agent/model/RegisterServiceResult.h>
+#include <aws/devops-agent/model/RegisteredAgentSpaceServiceDetails.h>
 #include <aws/devops-agent/model/RegisteredAzureDevOpsServiceDetails.h>
 #include <aws/devops-agent/model/RegisteredAzureIdentityDetails.h>
 #include <aws/devops-agent/model/RegisteredGitLabServiceDetails.h>

@@ -87,12 +87,15 @@ class AWS_DLM_API DLMClient : public Aws::Client::AWSJsonClient,
    * Lifecycle Manager supports the following policy types:</p> <ul> <li> <p>Custom
    * EBS snapshot policy</p> </li> <li> <p>Custom EBS-backed AMI policy</p> </li>
    * <li> <p>Cross-account copy event policy</p> </li> <li> <p>Default policy for EBS
-   * snapshots</p> </li> <li> <p>Default policy for EBS-backed AMIs</p> </li> </ul>
-   * <p>For more information, see <a
+   * snapshots</p> </li> <li> <p>Default policy for EBS-backed AMIs</p> </li> <li>
+   * <p>MultiAvailabilityZone policy for EBS snapshots</p> </li> </ul> <p>For more
+   * information, see <a
    * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html">
    * Default policies vs custom policies</a>.</p>  <p>If you create a
    * default policy, you can specify the request parameters either in the request
-   * body, or in the PolicyDetails request structure, but not both.</p>
+   * body, or in the PolicyDetails request structure, but not both.</p> <p>If you
+   * create a MultiAvailabilityZone policy, specify the request parameters in the
+   * request body. You can't use the PolicyDetails request structure.</p>
    * <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/CreateLifecyclePolicy">AWS
    * API Reference</a></p>

@@ -108,9 +108,13 @@ class CreateLoginProfileRequest : public IAMRequest {
   ///@{
   /**
    * <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session
-   * for this IAM user. This setting can have a value from 1 hour (3600 seconds) to
-   * 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting
-   * remains unset and the existing sign-in session behavior applies.</p>
+   * that uses this login profile, which is the IAM user's user name and password.
+   * This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000
+   * seconds), inclusive. If you do not specify a value, the setting remains unset
+   * and the existing sign-in session behavior applies.</p> <p>This setting applies
+   * only to sessions created through OAuth-based flows
+   * (<code>signin:CreateOAuth2Token</code>). It does not affect Amazon Web Services
+   * Management Console browser sessions or traditional STS sessions.</p>
    * <p>This setting is not supported for the root user.</p>
    */
   inline int GetMaxSigninSessionDuration() const { return m_maxSigninSessionDuration; }

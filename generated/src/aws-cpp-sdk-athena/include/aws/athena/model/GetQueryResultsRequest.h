@@ -12,6 +12,9 @@
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace Athena {
 namespace Model {
 
@@ -29,7 +32,7 @@ class GetQueryResultsRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
+  AWS_ATHENA_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**

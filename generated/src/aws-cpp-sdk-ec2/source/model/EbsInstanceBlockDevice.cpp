@@ -67,6 +67,17 @@ EbsInstanceBlockDevice& EbsInstanceBlockDevice::operator=(const XmlNode& xmlNode
           StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(ebsCardIndexNode.GetText()).c_str()).c_str());
       m_ebsCardIndexHasBeenSet = true;
     }
+    XmlNode multiAvailabilityZoneConfigurationNode = resultNode.FirstChild("multiAvailabilityZoneConfiguration");
+    if (!multiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_multiAvailabilityZoneConfiguration = multiAvailabilityZoneConfigurationNode;
+      m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
+    XmlNode trimStateNode = resultNode.FirstChild("trimState");
+    if (!trimStateNode.IsNull()) {
+      m_trimState =
+          TrimStateMapper::GetTrimStateForName(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(trimStateNode.GetText()).c_str()));
+      m_trimStateHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -108,6 +119,17 @@ void EbsInstanceBlockDevice::OutputToStream(Aws::OStream& oStream, const char* l
   if (m_ebsCardIndexHasBeenSet) {
     oStream << location << index << locationValue << ".EbsCardIndex=" << m_ebsCardIndex << "&";
   }
+
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::StringStream multiAvailabilityZoneConfigurationLocationAndMemberSs;
+    multiAvailabilityZoneConfigurationLocationAndMemberSs << location << index << locationValue << ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMemberSs.str().c_str());
+  }
+
+  if (m_trimStateHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".TrimState=" << StringUtils::URLEncode(TrimStateMapper::GetNameForTrimState(m_trimState)) << "&";
+  }
 }
 
 void EbsInstanceBlockDevice::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -137,6 +159,14 @@ void EbsInstanceBlockDevice::OutputToStream(Aws::OStream& oStream, const char* l
   }
   if (m_ebsCardIndexHasBeenSet) {
     oStream << location << ".EbsCardIndex=" << m_ebsCardIndex << "&";
+  }
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::String multiAvailabilityZoneConfigurationLocationAndMember(location);
+    multiAvailabilityZoneConfigurationLocationAndMember += ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMember.c_str());
+  }
+  if (m_trimStateHasBeenSet) {
+    oStream << location << ".TrimState=" << StringUtils::URLEncode(TrimStateMapper::GetNameForTrimState(m_trimState)) << "&";
   }
 }
 

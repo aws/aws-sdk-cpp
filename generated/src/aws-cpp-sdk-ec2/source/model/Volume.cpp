@@ -104,6 +104,17 @@ Volume& Volume::operator=(const XmlNode& xmlNode) {
       m_ownerId = Aws::Utils::Xml::DecodeEscapedXmlText(ownerIdNode.GetText());
       m_ownerIdHasBeenSet = true;
     }
+    XmlNode multiAvailabilityZoneConfigurationNode = resultNode.FirstChild("multiAvailabilityZoneConfiguration");
+    if (!multiAvailabilityZoneConfigurationNode.IsNull()) {
+      m_multiAvailabilityZoneConfiguration = multiAvailabilityZoneConfigurationNode;
+      m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    }
+    XmlNode trimOnAttachNode = resultNode.FirstChild("trimOnAttach");
+    if (!trimOnAttachNode.IsNull()) {
+      m_trimOnAttach = TrimOnAttachMapper::GetTrimOnAttachForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(trimOnAttachNode.GetText()).c_str()));
+      m_trimOnAttachHasBeenSet = true;
+    }
     XmlNode volumeIdNode = resultNode.FirstChild("volumeId");
     if (!volumeIdNode.IsNull()) {
       m_volumeId = Aws::Utils::Xml::DecodeEscapedXmlText(volumeIdNode.GetText());
@@ -229,6 +240,17 @@ void Volume::OutputToStream(Aws::OStream& oStream, const char* location, unsigne
     oStream << location << index << locationValue << ".OwnerId=" << StringUtils::URLEncode(m_ownerId.c_str()) << "&";
   }
 
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::StringStream multiAvailabilityZoneConfigurationLocationAndMemberSs;
+    multiAvailabilityZoneConfigurationLocationAndMemberSs << location << index << locationValue << ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMemberSs.str().c_str());
+  }
+
+  if (m_trimOnAttachHasBeenSet) {
+    oStream << location << index << locationValue
+            << ".TrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_trimOnAttach)) << "&";
+  }
+
   if (m_volumeIdHasBeenSet) {
     oStream << location << index << locationValue << ".VolumeId=" << StringUtils::URLEncode(m_volumeId.c_str()) << "&";
   }
@@ -326,6 +348,14 @@ void Volume::OutputToStream(Aws::OStream& oStream, const char* location) const {
   }
   if (m_ownerIdHasBeenSet) {
     oStream << location << ".OwnerId=" << StringUtils::URLEncode(m_ownerId.c_str()) << "&";
+  }
+  if (m_multiAvailabilityZoneConfigurationHasBeenSet) {
+    Aws::String multiAvailabilityZoneConfigurationLocationAndMember(location);
+    multiAvailabilityZoneConfigurationLocationAndMember += ".MultiAvailabilityZoneConfiguration";
+    m_multiAvailabilityZoneConfiguration.OutputToStream(oStream, multiAvailabilityZoneConfigurationLocationAndMember.c_str());
+  }
+  if (m_trimOnAttachHasBeenSet) {
+    oStream << location << ".TrimOnAttach=" << StringUtils::URLEncode(TrimOnAttachMapper::GetNameForTrimOnAttach(m_trimOnAttach)) << "&";
   }
   if (m_volumeIdHasBeenSet) {
     oStream << location << ".VolumeId=" << StringUtils::URLEncode(m_volumeId.c_str()) << "&";

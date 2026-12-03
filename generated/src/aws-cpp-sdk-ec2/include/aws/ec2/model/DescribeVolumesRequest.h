@@ -137,8 +137,9 @@ class DescribeVolumesRequest : public EC2Request {
    * specific key, regardless of the tag value.</p> </li> <li> <p>
    * <code>volume-id</code> - The volume ID.</p> </li> <li> <p>
    * <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> |
-   * <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> |
-   * <code>sc1</code>| <code>standard</code>)</p> </li> </ul>
+   * <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> |
+   * <code>io2a</code> | <code>st1</code> | <code>sc1</code>|
+   * <code>standard</code>)</p> </li> </ul>
    */
   inline const Aws::Vector<Filter>& GetFilters() const { return m_filters; }
   inline bool FiltersHasBeenSet() const { return m_filtersHasBeenSet; }

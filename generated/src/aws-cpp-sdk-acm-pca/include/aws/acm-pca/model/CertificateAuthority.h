@@ -11,7 +11,9 @@
 #include <aws/acm-pca/model/CertificateAuthorityUsageMode.h>
 #include <aws/acm-pca/model/FailureReason.h>
 #include <aws/acm-pca/model/KeyStorageSecurityStandard.h>
+#include <aws/acm-pca/model/MultiRegionConfiguration.h>
 #include <aws/acm-pca/model/RevocationConfiguration.h>
+#include <aws/acm-pca/model/ServiceAffiliation.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/cbor/Cbor.h>
@@ -315,9 +317,12 @@ class CertificateAuthority {
   ///@{
   /**
    * <p>Specifies whether the CA issues general-purpose certificates that typically
-   * require a revocation mechanism, or short-lived certificates that may optionally
-   * omit revocation because they expire quickly. Short-lived certificate validity is
-   * limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>
+   * require a revocation mechanism, short-lived certificates that might omit
+   * revocation because they expire quickly, or certificates that only an affiliated
+   * Amazon Web Services service can issue. Short-lived certificate validity is
+   * limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also
+   * specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode
+   * after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>
    */
   inline CertificateAuthorityUsageMode GetUsageMode() const { return m_usageMode; }
   inline bool UsageModeHasBeenSet() const { return m_usageModeHasBeenSet; }
@@ -327,6 +332,44 @@ class CertificateAuthority {
   }
   inline CertificateAuthority& WithUsageMode(CertificateAuthorityUsageMode value) {
     SetUsageMode(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Service-affiliation details for the CA. Present only when the CA is
+   * service-affiliated.</p>
+   */
+  inline const ServiceAffiliation& GetServiceAffiliation() const { return m_serviceAffiliation; }
+  inline bool ServiceAffiliationHasBeenSet() const { return m_serviceAffiliationHasBeenSet; }
+  template <typename ServiceAffiliationT = ServiceAffiliation>
+  void SetServiceAffiliation(ServiceAffiliationT&& value) {
+    m_serviceAffiliationHasBeenSet = true;
+    m_serviceAffiliation = std::forward<ServiceAffiliationT>(value);
+  }
+  template <typename ServiceAffiliationT = ServiceAffiliation>
+  CertificateAuthority& WithServiceAffiliation(ServiceAffiliationT&& value) {
+    SetServiceAffiliation(std::forward<ServiceAffiliationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The multi-Region configuration of the private CA. This field is present only
+   * when the private CA is the primary or a replica of a multi-Region CA.</p>
+   */
+  inline const MultiRegionConfiguration& GetMultiRegionConfiguration() const { return m_multiRegionConfiguration; }
+  inline bool MultiRegionConfigurationHasBeenSet() const { return m_multiRegionConfigurationHasBeenSet; }
+  template <typename MultiRegionConfigurationT = MultiRegionConfiguration>
+  void SetMultiRegionConfiguration(MultiRegionConfigurationT&& value) {
+    m_multiRegionConfigurationHasBeenSet = true;
+    m_multiRegionConfiguration = std::forward<MultiRegionConfigurationT>(value);
+  }
+  template <typename MultiRegionConfigurationT = MultiRegionConfiguration>
+  CertificateAuthority& WithMultiRegionConfiguration(MultiRegionConfigurationT&& value) {
+    SetMultiRegionConfiguration(std::forward<MultiRegionConfigurationT>(value));
     return *this;
   }
   ///@}
@@ -360,6 +403,10 @@ class CertificateAuthority {
   KeyStorageSecurityStandard m_keyStorageSecurityStandard{KeyStorageSecurityStandard::NOT_SET};
 
   CertificateAuthorityUsageMode m_usageMode{CertificateAuthorityUsageMode::NOT_SET};
+
+  ServiceAffiliation m_serviceAffiliation;
+
+  MultiRegionConfiguration m_multiRegionConfiguration;
   bool m_arnHasBeenSet = false;
   bool m_ownerAccountHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
@@ -375,6 +422,8 @@ class CertificateAuthority {
   bool m_restorableUntilHasBeenSet = false;
   bool m_keyStorageSecurityStandardHasBeenSet = false;
   bool m_usageModeHasBeenSet = false;
+  bool m_serviceAffiliationHasBeenSet = false;
+  bool m_multiRegionConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

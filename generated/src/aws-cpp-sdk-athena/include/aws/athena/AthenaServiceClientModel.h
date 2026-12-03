@@ -50,6 +50,7 @@
 #include <aws/athena/model/GetNotebookMetadataResult.h>
 #include <aws/athena/model/GetPreparedStatementResult.h>
 #include <aws/athena/model/GetQueryExecutionResult.h>
+#include <aws/athena/model/GetQueryResultStreamResult.h>
 #include <aws/athena/model/GetQueryResultsResult.h>
 #include <aws/athena/model/GetQueryRuntimeStatisticsResult.h>
 #include <aws/athena/model/GetResourceDashboardResult.h>
@@ -166,6 +167,7 @@ class GetNamedQueryRequest;
 class GetNotebookMetadataRequest;
 class GetPreparedStatementRequest;
 class GetQueryExecutionRequest;
+class GetQueryResultStreamRequest;
 class GetQueryResultsRequest;
 class GetQueryRuntimeStatisticsRequest;
 class GetResourceDashboardRequest;
@@ -244,6 +246,7 @@ typedef Aws::Utils::Outcome<GetNamedQueryResult, Aws::Athena::AthenaError> GetNa
 typedef Aws::Utils::Outcome<GetNotebookMetadataResult, Aws::Athena::AthenaError> GetNotebookMetadataOutcome;
 typedef Aws::Utils::Outcome<GetPreparedStatementResult, Aws::Athena::AthenaError> GetPreparedStatementOutcome;
 typedef Aws::Utils::Outcome<GetQueryExecutionResult, Aws::Athena::AthenaError> GetQueryExecutionOutcome;
+typedef Aws::Utils::Outcome<GetQueryResultStreamResult, Aws::Athena::AthenaError> GetQueryResultStreamOutcome;
 typedef Aws::Utils::Outcome<GetQueryResultsResult, Aws::Athena::AthenaError> GetQueryResultsOutcome;
 typedef Aws::Utils::Outcome<GetQueryRuntimeStatisticsResult, Aws::Athena::AthenaError> GetQueryRuntimeStatisticsOutcome;
 typedef Aws::Utils::Outcome<GetResourceDashboardResult, Aws::Athena::AthenaError> GetResourceDashboardOutcome;
@@ -322,6 +325,7 @@ typedef std::future<GetNamedQueryOutcome> GetNamedQueryOutcomeCallable;
 typedef std::future<GetNotebookMetadataOutcome> GetNotebookMetadataOutcomeCallable;
 typedef std::future<GetPreparedStatementOutcome> GetPreparedStatementOutcomeCallable;
 typedef std::future<GetQueryExecutionOutcome> GetQueryExecutionOutcomeCallable;
+typedef std::future<GetQueryResultStreamOutcome> GetQueryResultStreamOutcomeCallable;
 typedef std::future<GetQueryResultsOutcome> GetQueryResultsOutcomeCallable;
 typedef std::future<GetQueryRuntimeStatisticsOutcome> GetQueryRuntimeStatisticsOutcomeCallable;
 typedef std::future<GetResourceDashboardOutcome> GetResourceDashboardOutcomeCallable;
@@ -469,6 +473,9 @@ typedef std::function<void(const AthenaClient*, const Model::GetPreparedStatemen
 typedef std::function<void(const AthenaClient*, const Model::GetQueryExecutionRequest&, const Model::GetQueryExecutionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetQueryExecutionResponseReceivedHandler;
+typedef std::function<void(const AthenaClient*, const Model::GetQueryResultStreamRequest&, Model::GetQueryResultStreamOutcome,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetQueryResultStreamResponseReceivedHandler;
 typedef std::function<void(const AthenaClient*, const Model::GetQueryResultsRequest&, const Model::GetQueryResultsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetQueryResultsResponseReceivedHandler;

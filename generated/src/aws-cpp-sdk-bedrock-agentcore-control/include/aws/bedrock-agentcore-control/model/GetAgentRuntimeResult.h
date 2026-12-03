@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeArtifact.h>
+#include <aws/bedrock-agentcore-control/model/AgentRuntimeQuarantineStatus.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeStatus.h>
 #include <aws/bedrock-agentcore-control/model/AllowedPort.h>
 #include <aws/bedrock-agentcore-control/model/AuthorizerConfiguration.h>
@@ -283,6 +284,26 @@ class GetAgentRuntimeResult {
 
   ///@{
   /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that the
+   * AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an
+   * AgentCore Identity workload identity, so <code>workloadIdentityDetails</code>
+   * isn't returned for it.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  GetAgentRuntimeResult& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The artifact of the AgentCore Runtime.</p>
    */
   inline const AgentRuntimeArtifact& GetAgentRuntimeArtifact() const { return m_agentRuntimeArtifact; }
@@ -520,6 +541,23 @@ class GetAgentRuntimeResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The quarantine status of the AgentCore Runtime. This field is present only
+   * when the runtime is quarantined or its quarantine is being applied or lifted. A
+   * quarantined AgentCore Runtime can't be invoked.</p>
+   */
+  inline AgentRuntimeQuarantineStatus GetQuarantineStatus() const { return m_quarantineStatus; }
+  inline void SetQuarantineStatus(AgentRuntimeQuarantineStatus value) {
+    m_quarantineStatusHasBeenSet = true;
+    m_quarantineStatus = value;
+  }
+  inline GetAgentRuntimeResult& WithQuarantineStatus(AgentRuntimeQuarantineStatus value) {
+    SetQuarantineStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -564,6 +602,8 @@ class GetAgentRuntimeResult {
 
   WorkloadIdentityDetails m_workloadIdentityDetails;
 
+  Aws::String m_workloadIdentityTemplateArn;
+
   AgentRuntimeArtifact m_agentRuntimeArtifact;
 
   ProtocolConfiguration m_protocolConfiguration;
@@ -588,6 +628,8 @@ class GetAgentRuntimeResult {
 
   Aws::Vector<CpuConfiguration> m_cpuConfigurations;
 
+  AgentRuntimeQuarantineStatus m_quarantineStatus{AgentRuntimeQuarantineStatus::NOT_SET};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_agentRuntimeArnHasBeenSet = false;
@@ -604,6 +646,7 @@ class GetAgentRuntimeResult {
   bool m_failureReasonHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_workloadIdentityDetailsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
   bool m_agentRuntimeArtifactHasBeenSet = false;
   bool m_protocolConfigurationHasBeenSet = false;
   bool m_environmentVariablesHasBeenSet = false;
@@ -616,6 +659,7 @@ class GetAgentRuntimeResult {
   bool m_allowedPortsHasBeenSet = false;
   bool m_resourceConfigurationsHasBeenSet = false;
   bool m_cpuConfigurationsHasBeenSet = false;
+  bool m_quarantineStatusHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

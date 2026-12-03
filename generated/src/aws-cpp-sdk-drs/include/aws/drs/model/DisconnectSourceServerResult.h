@@ -11,6 +11,7 @@
 #include <aws/drs/model/DataReplicationInfo.h>
 #include <aws/drs/model/LastLaunchResult.h>
 #include <aws/drs/model/LifeCycle.h>
+#include <aws/drs/model/MultiAzEnabledType.h>
 #include <aws/drs/model/ReplicationDirection.h>
 #include <aws/drs/model/SourceCloudProperties.h>
 #include <aws/drs/model/SourceProperties.h>
@@ -279,6 +280,21 @@ class DisconnectSourceServerResult {
   ///@}
 
   ///@{
+  /**
+   * <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+   */
+  inline MultiAzEnabledType GetMultiAzEnabledType() const { return m_multiAzEnabledType; }
+  inline void SetMultiAzEnabledType(MultiAzEnabledType value) {
+    m_multiAzEnabledTypeHasBeenSet = true;
+    m_multiAzEnabledType = value;
+  }
+  inline DisconnectSourceServerResult& WithMultiAzEnabledType(MultiAzEnabledType value) {
+    SetMultiAzEnabledType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -323,6 +339,8 @@ class DisconnectSourceServerResult {
 
   Aws::String m_agentVersion;
 
+  MultiAzEnabledType m_multiAzEnabledType{MultiAzEnabledType::NOT_SET};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_sourceServerIDHasBeenSet = false;
@@ -339,6 +357,7 @@ class DisconnectSourceServerResult {
   bool m_reversedDirectionSourceServerArnHasBeenSet = false;
   bool m_sourceNetworkIDHasBeenSet = false;
   bool m_agentVersionHasBeenSet = false;
+  bool m_multiAzEnabledTypeHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

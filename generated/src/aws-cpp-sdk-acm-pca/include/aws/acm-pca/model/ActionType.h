@@ -10,7 +10,16 @@
 namespace Aws {
 namespace ACMPCA {
 namespace Model {
-enum class ActionType { NOT_SET, IssueCertificate, GetCertificate, ListPermissions };
+enum class ActionType {
+  NOT_SET,
+  IssueCertificate,
+  GetCertificate,
+  ListPermissions,
+  CreateCertificateAuthorityAssociation,
+  DescribeCertificateAuthority,
+  GetCertificateAuthorityCertificate,
+  DeleteCertificateAuthorityAssociation
+};
 
 namespace ActionTypeMapper {
 AWS_ACMPCA_API ActionType GetActionTypeForName(const Aws::String& name);

@@ -34,8 +34,6 @@ class StartQueryExecutionRequest : public AthenaRequest {
 
   AWS_ATHENA_API Aws::String SerializePayload() const override;
 
-  AWS_ATHENA_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
-
   ///@{
   /**
    * <p>The SQL query statements to be executed.</p>
@@ -215,6 +213,27 @@ class StartQueryExecutionRequest : public AthenaRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The engine version to run this query on, overriding the engine version of the
+   * workgroup for this query only. Possible values are determined by the output of
+   * <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not
+   * specified, the query runs on the engine version of the workgroup.</p>
+   */
+  inline const Aws::String& GetEngineVersion() const { return m_engineVersion; }
+  inline bool EngineVersionHasBeenSet() const { return m_engineVersionHasBeenSet; }
+  template <typename EngineVersionT = Aws::String>
+  void SetEngineVersion(EngineVersionT&& value) {
+    m_engineVersionHasBeenSet = true;
+    m_engineVersion = std::forward<EngineVersionT>(value);
+  }
+  template <typename EngineVersionT = Aws::String>
+  StartQueryExecutionRequest& WithEngineVersion(EngineVersionT&& value) {
+    SetEngineVersion(std::forward<EngineVersionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_queryString;
 
@@ -231,6 +250,8 @@ class StartQueryExecutionRequest : public AthenaRequest {
   ResultReuseConfiguration m_resultReuseConfiguration;
 
   EngineConfiguration m_engineConfiguration;
+
+  Aws::String m_engineVersion;
   bool m_queryStringHasBeenSet = false;
   bool m_clientRequestTokenHasBeenSet = true;
   bool m_queryExecutionContextHasBeenSet = false;
@@ -239,6 +260,7 @@ class StartQueryExecutionRequest : public AthenaRequest {
   bool m_executionParametersHasBeenSet = false;
   bool m_resultReuseConfigurationHasBeenSet = false;
   bool m_engineConfigurationHasBeenSet = false;
+  bool m_engineVersionHasBeenSet = false;
 };
 
 }  // namespace Model

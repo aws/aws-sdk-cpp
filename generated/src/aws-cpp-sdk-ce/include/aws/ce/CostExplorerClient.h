@@ -668,19 +668,24 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
    * <p>Retrieves the reservation coverage for your account, which you can use to see
    * how much of your Amazon Elastic Compute Cloud, Amazon Relational Database
    * Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon
-   * Elasticsearch Service, or Amazon OpenSearch Service usage is covered by a
-   * reservation. An organization's management account can see the coverage of the
-   * associated member accounts. This supports dimensions, cost categories, and
-   * nested expressions. For any time period, you can filter data about reservation
-   * usage by the following dimensions:</p> <ul> <li> <p>AZ</p> </li> <li>
-   * <p>CACHE_ENGINE</p> </li> <li> <p>DATABASE_ENGINE</p> </li> <li>
-   * <p>DEPLOYMENT_OPTION</p> </li> <li> <p>INSTANCE_TYPE</p> </li> <li>
-   * <p>INSTANCE_TYPE_FAMILY</p> </li> <li> <p>LINKED_ACCOUNT</p> </li> <li>
-   * <p>PLATFORM</p> </li> <li> <p>REGION</p> </li> <li> <p>SERVICE</p> </li> <li>
-   * <p>TAG</p> </li> <li> <p>TENANCY</p> </li> </ul> <p>The dimensions that you can
-   * use depend on the service in the <code>SERVICE</code> filter. For details, see
-   * <code>Filter</code>.</p> <p>To determine valid values for a dimension, use the
-   * <code>GetDimensionValues</code> operation. </p><p><h3>See Also:</h3>   <a
+   * Elasticsearch Service, or Amazon OpenSearch Service usage a reservation covers.
+   * An organization's management account can see the coverage of the associated
+   * member accounts. The filter supports dimensions, tags, and cost categories,
+   * combined with one level of <code>And</code> or <code>Not</code>. For any time
+   * period, you can filter data about reservation usage by the following
+   * dimensions:</p> <ul> <li> <p>AZ</p> </li> <li> <p>CACHE_ENGINE</p> </li> <li>
+   * <p>DATABASE_ENGINE</p> </li> <li> <p>DEPLOYMENT_OPTION</p> </li> <li>
+   * <p>INSTANCE_TYPE</p> </li> <li> <p>INSTANCE_TYPE_FAMILY</p> </li> <li>
+   * <p>LINKED_ACCOUNT</p> </li> <li> <p>PLATFORM</p> </li> <li> <p>REGION</p> </li>
+   * <li> <p>SERVICE</p> </li> <li> <p>TAG</p> </li> <li> <p>TENANCY</p> </li> </ul>
+   * <p>The dimensions that you can use depend on the service in the
+   * <code>SERVICE</code> filter. For details, see <code>Filter</code>.</p> <p>To
+   * determine valid values for a dimension, use the <code>GetDimensionValues</code>
+   * operation with <code>Context</code> set to <code>COST_AND_USAGE</code>. Coverage
+   * filters apply to cost and usage data, so <code>RESERVATIONS</code> values such
+   * as <code>Windows</code> or <code>Aurora</code> don't match any coverage data.
+   * Use the <code>COST_AND_USAGE</code> spelling, such as <code>Windows (Amazon
+   * VPC)</code> or <code>Aurora MySQL</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/GetReservationCoverage">AWS
    * API Reference</a></p>
    */
@@ -854,14 +859,15 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
   /**
    * <p>Retrieves the Savings Plans covered for your account. This enables you to see
    * how much of your cost is covered by a Savings Plan. An organization’s management
-   * account can see the coverage of the associated member accounts. This supports
-   * dimensions, cost categories, and nested expressions. For any time period, you
-   * can filter data for Savings Plans usage with the following dimensions:</p> <ul>
-   * <li> <p> <code>LINKED_ACCOUNT</code> </p> </li> <li> <p> <code>REGION</code>
-   * </p> </li> <li> <p> <code>SERVICE</code> </p> </li> <li> <p>
-   * <code>INSTANCE_FAMILY</code> </p> </li> </ul> <p>To determine valid values for a
-   * dimension, use the <code>GetDimensionValues</code> operation.</p><p><h3>See
-   * Also:</h3>   <a
+   * account can see the coverage of the associated member accounts. The filter
+   * supports dimensions and cost categories, combined with one level of
+   * <code>And</code> or <code>Not</code>. For details, see <code>Filter</code>. For
+   * any time period, you can filter data for Savings Plans usage with the following
+   * dimensions:</p> <ul> <li> <p> <code>LINKED_ACCOUNT</code> </p> </li> <li> <p>
+   * <code>REGION</code> </p> </li> <li> <p> <code>SERVICE</code> </p> </li> <li> <p>
+   * <code>INSTANCE_TYPE_FAMILY</code> </p> </li> </ul> <p>To determine valid values
+   * for a dimension, use the <code>GetDimensionValues</code>
+   * operation.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/GetSavingsPlansCoverage">AWS
    * API Reference</a></p>
    */
@@ -1174,9 +1180,17 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
   /**
    * <p>Returns resource associations of all cost categories defined in the account.
    * You have the option to use <code>CostCategoryArn</code> to get the association
-   * for a specific cost category. <code>ListCostCategoryResourceAssociations</code>
-   * supports pagination. The request can have a <code>MaxResults</code> range up to
-   * 100. </p><p><h3>See Also:</h3>   <a
+   * for a specific cost category. For benefit level sharing, the resource ARN is
+   * <code>arn:aws:billing::&lt;accountId&gt;:benefitlevelsharing/&lt;ri|sp&gt;/&lt;benefitId&gt;/&lt;prioritized|restricted&gt;</code>
+   * or
+   * <code>arn:aws:billing::&lt;payerAccountId&gt;:benefitlevelsharing/credit/&lt;creditId&gt;</code>.
+   * For a Reserved Instance, <code>&lt;accountId&gt;</code> is the management
+   * account. For a Savings Plan, it's the account that owns the Savings Plan. For
+   * benefit group sharing, the resource ARN is
+   * <code>arn:aws:billing::&lt;payerAccountId&gt;:benefitgroupsharing/&lt;risp|credit&gt;/&lt;payerAccountId&gt;</code>.
+   * <code>ListCostCategoryResourceAssociations</code> supports pagination. The
+   * request can have a <code>MaxResults</code> range up to 100. </p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/ListCostCategoryResourceAssociations">AWS
    * API Reference</a></p>
    */

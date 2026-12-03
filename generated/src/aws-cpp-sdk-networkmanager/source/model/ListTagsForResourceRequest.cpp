@@ -13,3 +13,15 @@ using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
 
 Aws::String ListTagsForResourceRequest::SerializePayload() const { return {}; }
+
+ListTagsForResourceRequest::EndpointParameters ListTagsForResourceRequest::GetEndpointContextParams() const {
+  EndpointParameters parameters;
+  // Static context parameters
+  parameters.emplace_back(Aws::String("OperationType"), "TAGGING", Aws::Endpoint::EndpointParameter::ParameterOrigin::STATIC_CONTEXT);
+  // Operation context parameters
+  if (ResourceArnHasBeenSet()) {
+    parameters.emplace_back(Aws::String("ResourceARN"), this->GetResourceArn(),
+                            Aws::Endpoint::EndpointParameter::ParameterOrigin::OPERATION_CONTEXT);
+  }
+  return parameters;
+}

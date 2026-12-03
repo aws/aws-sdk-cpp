@@ -59,10 +59,9 @@ class NetworkFirewallAssociation {
   /**
    * <p>The status of the firewall for the VPC. Possible values:</p> <ul> <li> <p>
    * <code>active</code>: The firewall inspects traffic for the VPC.</p> </li> <li>
-   * <p> <code>disabling</code>: Amazon Web Services is removing the firewall from
-   * the VPC.</p> </li> <li> <p> <code>pending</code>: Amazon Web Services is setting
-   * up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
-   * </li> </ul>
+   * <p> <code>disabling</code>: AWS is removing the firewall from the VPC.</p> </li>
+   * <li> <p> <code>pending</code>: AWS is setting up the firewall for the VPC. The
+   * firewall might not inspect traffic yet.</p> </li> </ul>
    */
   inline FirewallOnboardingStatus GetFirewallOnboardingStatus() const { return m_firewallOnboardingStatus; }
   inline bool FirewallOnboardingStatusHasBeenSet() const { return m_firewallOnboardingStatusHasBeenSet; }

@@ -15,19 +15,9 @@ using namespace Aws::Utils;
 Aws::String UpdateSystemTableConfigurationRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_tableNameHasBeenSet) {
-    payload.WithString("TableName", SystemTableNameMapper::GetNameForSystemTableName(m_tableName));
-  }
-
   if (m_kmsKeyArnHasBeenSet) {
     payload.WithString("KmsKeyArn", m_kmsKeyArn);
   }
 
   return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection UpdateSystemTableConfigurationRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.UpdateSystemTableConfiguration"));
-  return headers;
 }

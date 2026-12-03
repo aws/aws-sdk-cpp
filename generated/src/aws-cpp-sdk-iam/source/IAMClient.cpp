@@ -45,6 +45,9 @@
 #include <aws/iam/model/CreateServiceSpecificCredentialRequest.h>
 #include <aws/iam/model/CreateUserRequest.h>
 #include <aws/iam/model/CreateVirtualMFADeviceRequest.h>
+#include <aws/iam/model/CreateWorkloadIdentityProviderOutboundSignerRequest.h>
+#include <aws/iam/model/CreateWorkloadIdentityProviderRequest.h>
+#include <aws/iam/model/CreateWorkloadIdentityTemplateRequest.h>
 #include <aws/iam/model/DeactivateMFADeviceRequest.h>
 #include <aws/iam/model/DeleteAccessKeyRequest.h>
 #include <aws/iam/model/DeleteAccountAliasRequest.h>
@@ -69,16 +72,25 @@
 #include <aws/iam/model/DeleteUserPolicyRequest.h>
 #include <aws/iam/model/DeleteUserRequest.h>
 #include <aws/iam/model/DeleteVirtualMFADeviceRequest.h>
+#include <aws/iam/model/DeleteWorkloadIdentityProviderOutboundSignerRequest.h>
+#include <aws/iam/model/DeleteWorkloadIdentityProviderRequest.h>
+#include <aws/iam/model/DeleteWorkloadIdentityProviderResourcePolicyRequest.h>
+#include <aws/iam/model/DeleteWorkloadIdentityTemplateAttestationPolicyRequest.h>
+#include <aws/iam/model/DeleteWorkloadIdentityTemplateRequest.h>
 #include <aws/iam/model/DetachGroupPolicyRequest.h>
 #include <aws/iam/model/DetachRolePolicyRequest.h>
 #include <aws/iam/model/DetachUserPolicyRequest.h>
+#include <aws/iam/model/DisableOrganizationLevelResourcesRequest.h>
 #include <aws/iam/model/DisableOrganizationsRootCredentialsManagementRequest.h>
 #include <aws/iam/model/DisableOrganizationsRootSessionsRequest.h>
 #include <aws/iam/model/DisableOutboundWebIdentityFederationRequest.h>
+#include <aws/iam/model/DisableWorkloadIdentityProviderOutboundSignerRequest.h>
 #include <aws/iam/model/EnableMFADeviceRequest.h>
+#include <aws/iam/model/EnableOrganizationLevelResourcesRequest.h>
 #include <aws/iam/model/EnableOrganizationsRootCredentialsManagementRequest.h>
 #include <aws/iam/model/EnableOrganizationsRootSessionsRequest.h>
 #include <aws/iam/model/EnableOutboundWebIdentityFederationRequest.h>
+#include <aws/iam/model/EnableWorkloadIdentityProviderOutboundSignerRequest.h>
 #include <aws/iam/model/GenerateCredentialReportRequest.h>
 #include <aws/iam/model/GenerateOrganizationsAccessReportRequest.h>
 #include <aws/iam/model/GenerateServiceLastAccessedDetailsRequest.h>
@@ -108,99 +120,6 @@
 #include <aws/iam/model/GetSAMLProviderRequest.h>
 #include <aws/iam/model/GetSSHPublicKeyRequest.h>
 #include <aws/iam/model/GetServerCertificateRequest.h>
-#include <aws/iam/model/GetServiceLastAccessedDetailsRequest.h>
-#include <aws/iam/model/GetServiceLastAccessedDetailsWithEntitiesRequest.h>
-#include <aws/iam/model/GetServiceLinkedRoleDeletionStatusRequest.h>
-#include <aws/iam/model/GetUserPolicyRequest.h>
-#include <aws/iam/model/GetUserRequest.h>
-#include <aws/iam/model/ListAccessKeysRequest.h>
-#include <aws/iam/model/ListAccountAliasesRequest.h>
-#include <aws/iam/model/ListAttachedGroupPoliciesRequest.h>
-#include <aws/iam/model/ListAttachedRolePoliciesRequest.h>
-#include <aws/iam/model/ListAttachedUserPoliciesRequest.h>
-#include <aws/iam/model/ListDelegationRequestsRequest.h>
-#include <aws/iam/model/ListEntitiesForPolicyRequest.h>
-#include <aws/iam/model/ListGroupPoliciesRequest.h>
-#include <aws/iam/model/ListGroupsForUserRequest.h>
-#include <aws/iam/model/ListGroupsRequest.h>
-#include <aws/iam/model/ListInstanceProfileTagsRequest.h>
-#include <aws/iam/model/ListInstanceProfilesForRoleRequest.h>
-#include <aws/iam/model/ListInstanceProfilesRequest.h>
-#include <aws/iam/model/ListMFADeviceTagsRequest.h>
-#include <aws/iam/model/ListMFADevicesRequest.h>
-#include <aws/iam/model/ListOpenIDConnectProviderTagsRequest.h>
-#include <aws/iam/model/ListOpenIDConnectProvidersRequest.h>
-#include <aws/iam/model/ListOrganizationsFeaturesRequest.h>
-#include <aws/iam/model/ListPoliciesGrantingServiceAccessRequest.h>
-#include <aws/iam/model/ListPoliciesRequest.h>
-#include <aws/iam/model/ListPolicyTagsRequest.h>
-#include <aws/iam/model/ListPolicyVersionsRequest.h>
-#include <aws/iam/model/ListRolePoliciesRequest.h>
-#include <aws/iam/model/ListRoleTagsRequest.h>
-#include <aws/iam/model/ListRolesRequest.h>
-#include <aws/iam/model/ListSAMLProviderTagsRequest.h>
-#include <aws/iam/model/ListSAMLProvidersRequest.h>
-#include <aws/iam/model/ListSSHPublicKeysRequest.h>
-#include <aws/iam/model/ListServerCertificateTagsRequest.h>
-#include <aws/iam/model/ListServerCertificatesRequest.h>
-#include <aws/iam/model/ListServiceSpecificCredentialsRequest.h>
-#include <aws/iam/model/ListSigningCertificatesRequest.h>
-#include <aws/iam/model/ListUserPoliciesRequest.h>
-#include <aws/iam/model/ListUserTagsRequest.h>
-#include <aws/iam/model/ListUsersRequest.h>
-#include <aws/iam/model/ListVirtualMFADevicesRequest.h>
-#include <aws/iam/model/PutAccountPropertiesRequest.h>
-#include <aws/iam/model/PutGroupPolicyRequest.h>
-#include <aws/iam/model/PutRolePermissionsBoundaryRequest.h>
-#include <aws/iam/model/PutRolePolicyRequest.h>
-#include <aws/iam/model/PutUserPermissionsBoundaryRequest.h>
-#include <aws/iam/model/PutUserPolicyRequest.h>
-#include <aws/iam/model/RejectDelegationRequestRequest.h>
-#include <aws/iam/model/RemoveClientIDFromOpenIDConnectProviderRequest.h>
-#include <aws/iam/model/RemoveRoleFromInstanceProfileRequest.h>
-#include <aws/iam/model/RemoveUserFromGroupRequest.h>
-#include <aws/iam/model/ResetServiceSpecificCredentialRequest.h>
-#include <aws/iam/model/ResyncMFADeviceRequest.h>
-#include <aws/iam/model/SendDelegationTokenRequest.h>
-#include <aws/iam/model/SetDefaultPolicyVersionRequest.h>
-#include <aws/iam/model/SetSecurityTokenServicePreferencesRequest.h>
-#include <aws/iam/model/SimulateCustomPolicyRequest.h>
-#include <aws/iam/model/SimulatePrincipalPolicyRequest.h>
-#include <aws/iam/model/TagInstanceProfileRequest.h>
-#include <aws/iam/model/TagMFADeviceRequest.h>
-#include <aws/iam/model/TagOpenIDConnectProviderRequest.h>
-#include <aws/iam/model/TagPolicyRequest.h>
-#include <aws/iam/model/TagRoleRequest.h>
-#include <aws/iam/model/TagSAMLProviderRequest.h>
-#include <aws/iam/model/TagServerCertificateRequest.h>
-#include <aws/iam/model/TagUserRequest.h>
-#include <aws/iam/model/UntagInstanceProfileRequest.h>
-#include <aws/iam/model/UntagMFADeviceRequest.h>
-#include <aws/iam/model/UntagOpenIDConnectProviderRequest.h>
-#include <aws/iam/model/UntagPolicyRequest.h>
-#include <aws/iam/model/UntagRoleRequest.h>
-#include <aws/iam/model/UntagSAMLProviderRequest.h>
-#include <aws/iam/model/UntagServerCertificateRequest.h>
-#include <aws/iam/model/UntagUserRequest.h>
-#include <aws/iam/model/UpdateAccessKeyRequest.h>
-#include <aws/iam/model/UpdateAccountPasswordPolicyRequest.h>
-#include <aws/iam/model/UpdateAssumeRolePolicyRequest.h>
-#include <aws/iam/model/UpdateDelegationRequestRequest.h>
-#include <aws/iam/model/UpdateGroupRequest.h>
-#include <aws/iam/model/UpdateLoginProfileRequest.h>
-#include <aws/iam/model/UpdateOpenIDConnectProviderRequest.h>
-#include <aws/iam/model/UpdateOpenIDConnectProviderThumbprintRequest.h>
-#include <aws/iam/model/UpdateRoleDescriptionRequest.h>
-#include <aws/iam/model/UpdateRoleRequest.h>
-#include <aws/iam/model/UpdateSAMLProviderRequest.h>
-#include <aws/iam/model/UpdateSSHPublicKeyRequest.h>
-#include <aws/iam/model/UpdateServerCertificateRequest.h>
-#include <aws/iam/model/UpdateServiceSpecificCredentialRequest.h>
-#include <aws/iam/model/UpdateSigningCertificateRequest.h>
-#include <aws/iam/model/UpdateUserRequest.h>
-#include <aws/iam/model/UploadSSHPublicKeyRequest.h>
-#include <aws/iam/model/UploadServerCertificateRequest.h>
-#include <aws/iam/model/UploadSigningCertificateRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -515,6 +434,27 @@ CreateVirtualMFADeviceOutcome IAMClient::CreateVirtualMFADevice(const CreateVirt
                             : CreateVirtualMFADeviceOutcome(std::move(result.GetError()));
 }
 
+CreateWorkloadIdentityProviderOutcome IAMClient::CreateWorkloadIdentityProvider(
+    const CreateWorkloadIdentityProviderRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateWorkloadIdentityProviderOutcome(result.GetResultWithOwnership())
+                            : CreateWorkloadIdentityProviderOutcome(std::move(result.GetError()));
+}
+
+CreateWorkloadIdentityProviderOutboundSignerOutcome IAMClient::CreateWorkloadIdentityProviderOutboundSigner(
+    const CreateWorkloadIdentityProviderOutboundSignerRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateWorkloadIdentityProviderOutboundSignerOutcome(result.GetResultWithOwnership())
+                            : CreateWorkloadIdentityProviderOutboundSignerOutcome(std::move(result.GetError()));
+}
+
+CreateWorkloadIdentityTemplateOutcome IAMClient::CreateWorkloadIdentityTemplate(
+    const CreateWorkloadIdentityTemplateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateWorkloadIdentityTemplateOutcome(result.GetResultWithOwnership())
+                            : CreateWorkloadIdentityTemplateOutcome(std::move(result.GetError()));
+}
+
 DeactivateMFADeviceOutcome IAMClient::DeactivateMFADevice(const DeactivateMFADeviceRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeactivateMFADeviceOutcome(result.GetResultWithOwnership())
@@ -656,6 +596,41 @@ DeleteVirtualMFADeviceOutcome IAMClient::DeleteVirtualMFADevice(const DeleteVirt
                             : DeleteVirtualMFADeviceOutcome(std::move(result.GetError()));
 }
 
+DeleteWorkloadIdentityProviderOutcome IAMClient::DeleteWorkloadIdentityProvider(
+    const DeleteWorkloadIdentityProviderRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteWorkloadIdentityProviderOutcome(result.GetResultWithOwnership())
+                            : DeleteWorkloadIdentityProviderOutcome(std::move(result.GetError()));
+}
+
+DeleteWorkloadIdentityProviderOutboundSignerOutcome IAMClient::DeleteWorkloadIdentityProviderOutboundSigner(
+    const DeleteWorkloadIdentityProviderOutboundSignerRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteWorkloadIdentityProviderOutboundSignerOutcome(result.GetResultWithOwnership())
+                            : DeleteWorkloadIdentityProviderOutboundSignerOutcome(std::move(result.GetError()));
+}
+
+DeleteWorkloadIdentityProviderResourcePolicyOutcome IAMClient::DeleteWorkloadIdentityProviderResourcePolicy(
+    const DeleteWorkloadIdentityProviderResourcePolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteWorkloadIdentityProviderResourcePolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteWorkloadIdentityProviderResourcePolicyOutcome(std::move(result.GetError()));
+}
+
+DeleteWorkloadIdentityTemplateOutcome IAMClient::DeleteWorkloadIdentityTemplate(
+    const DeleteWorkloadIdentityTemplateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteWorkloadIdentityTemplateOutcome(result.GetResultWithOwnership())
+                            : DeleteWorkloadIdentityTemplateOutcome(std::move(result.GetError()));
+}
+
+DeleteWorkloadIdentityTemplateAttestationPolicyOutcome IAMClient::DeleteWorkloadIdentityTemplateAttestationPolicy(
+    const DeleteWorkloadIdentityTemplateAttestationPolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteWorkloadIdentityTemplateAttestationPolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteWorkloadIdentityTemplateAttestationPolicyOutcome(std::move(result.GetError()));
+}
+
 DetachGroupPolicyOutcome IAMClient::DetachGroupPolicy(const DetachGroupPolicyRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DetachGroupPolicyOutcome(result.GetResultWithOwnership())
@@ -672,6 +647,13 @@ DetachUserPolicyOutcome IAMClient::DetachUserPolicy(const DetachUserPolicyReques
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DetachUserPolicyOutcome(result.GetResultWithOwnership())
                             : DetachUserPolicyOutcome(std::move(result.GetError()));
+}
+
+DisableOrganizationLevelResourcesOutcome IAMClient::DisableOrganizationLevelResources(
+    const DisableOrganizationLevelResourcesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisableOrganizationLevelResourcesOutcome(result.GetResultWithOwnership())
+                            : DisableOrganizationLevelResourcesOutcome(std::move(result.GetError()));
 }
 
 DisableOrganizationsRootCredentialsManagementOutcome IAMClient::DisableOrganizationsRootCredentialsManagement(
@@ -695,10 +677,24 @@ DisableOutboundWebIdentityFederationOutcome IAMClient::DisableOutboundWebIdentit
                             : DisableOutboundWebIdentityFederationOutcome(std::move(result.GetError()));
 }
 
+DisableWorkloadIdentityProviderOutboundSignerOutcome IAMClient::DisableWorkloadIdentityProviderOutboundSigner(
+    const DisableWorkloadIdentityProviderOutboundSignerRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisableWorkloadIdentityProviderOutboundSignerOutcome(result.GetResultWithOwnership())
+                            : DisableWorkloadIdentityProviderOutboundSignerOutcome(std::move(result.GetError()));
+}
+
 EnableMFADeviceOutcome IAMClient::EnableMFADevice(const EnableMFADeviceRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? EnableMFADeviceOutcome(result.GetResultWithOwnership())
                             : EnableMFADeviceOutcome(std::move(result.GetError()));
+}
+
+EnableOrganizationLevelResourcesOutcome IAMClient::EnableOrganizationLevelResources(
+    const EnableOrganizationLevelResourcesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? EnableOrganizationLevelResourcesOutcome(result.GetResultWithOwnership())
+                            : EnableOrganizationLevelResourcesOutcome(std::move(result.GetError()));
 }
 
 EnableOrganizationsRootCredentialsManagementOutcome IAMClient::EnableOrganizationsRootCredentialsManagement(
@@ -720,6 +716,13 @@ EnableOutboundWebIdentityFederationOutcome IAMClient::EnableOutboundWebIdentityF
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? EnableOutboundWebIdentityFederationOutcome(result.GetResultWithOwnership())
                             : EnableOutboundWebIdentityFederationOutcome(std::move(result.GetError()));
+}
+
+EnableWorkloadIdentityProviderOutboundSignerOutcome IAMClient::EnableWorkloadIdentityProviderOutboundSigner(
+    const EnableWorkloadIdentityProviderOutboundSignerRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? EnableWorkloadIdentityProviderOutboundSignerOutcome(result.GetResultWithOwnership())
+                            : EnableWorkloadIdentityProviderOutboundSignerOutcome(std::move(result.GetError()));
 }
 
 GenerateCredentialReportOutcome IAMClient::GenerateCredentialReport(const GenerateCredentialReportRequest& request) const {
@@ -893,546 +896,4 @@ GetServerCertificateOutcome IAMClient::GetServerCertificate(const GetServerCerti
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetServerCertificateOutcome(result.GetResultWithOwnership())
                             : GetServerCertificateOutcome(std::move(result.GetError()));
-}
-
-GetServiceLastAccessedDetailsOutcome IAMClient::GetServiceLastAccessedDetails(const GetServiceLastAccessedDetailsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetServiceLastAccessedDetailsOutcome(result.GetResultWithOwnership())
-                            : GetServiceLastAccessedDetailsOutcome(std::move(result.GetError()));
-}
-
-GetServiceLastAccessedDetailsWithEntitiesOutcome IAMClient::GetServiceLastAccessedDetailsWithEntities(
-    const GetServiceLastAccessedDetailsWithEntitiesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetServiceLastAccessedDetailsWithEntitiesOutcome(result.GetResultWithOwnership())
-                            : GetServiceLastAccessedDetailsWithEntitiesOutcome(std::move(result.GetError()));
-}
-
-GetServiceLinkedRoleDeletionStatusOutcome IAMClient::GetServiceLinkedRoleDeletionStatus(
-    const GetServiceLinkedRoleDeletionStatusRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetServiceLinkedRoleDeletionStatusOutcome(result.GetResultWithOwnership())
-                            : GetServiceLinkedRoleDeletionStatusOutcome(std::move(result.GetError()));
-}
-
-GetUserOutcome IAMClient::GetUser(const GetUserRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetUserOutcome(result.GetResultWithOwnership()) : GetUserOutcome(std::move(result.GetError()));
-}
-
-GetUserPolicyOutcome IAMClient::GetUserPolicy(const GetUserPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetUserPolicyOutcome(result.GetResultWithOwnership()) : GetUserPolicyOutcome(std::move(result.GetError()));
-}
-
-ListAccessKeysOutcome IAMClient::ListAccessKeys(const ListAccessKeysRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListAccessKeysOutcome(result.GetResultWithOwnership()) : ListAccessKeysOutcome(std::move(result.GetError()));
-}
-
-ListAccountAliasesOutcome IAMClient::ListAccountAliases(const ListAccountAliasesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListAccountAliasesOutcome(result.GetResultWithOwnership())
-                            : ListAccountAliasesOutcome(std::move(result.GetError()));
-}
-
-ListAttachedGroupPoliciesOutcome IAMClient::ListAttachedGroupPolicies(const ListAttachedGroupPoliciesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListAttachedGroupPoliciesOutcome(result.GetResultWithOwnership())
-                            : ListAttachedGroupPoliciesOutcome(std::move(result.GetError()));
-}
-
-ListAttachedRolePoliciesOutcome IAMClient::ListAttachedRolePolicies(const ListAttachedRolePoliciesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListAttachedRolePoliciesOutcome(result.GetResultWithOwnership())
-                            : ListAttachedRolePoliciesOutcome(std::move(result.GetError()));
-}
-
-ListAttachedUserPoliciesOutcome IAMClient::ListAttachedUserPolicies(const ListAttachedUserPoliciesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListAttachedUserPoliciesOutcome(result.GetResultWithOwnership())
-                            : ListAttachedUserPoliciesOutcome(std::move(result.GetError()));
-}
-
-ListDelegationRequestsOutcome IAMClient::ListDelegationRequests(const ListDelegationRequestsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListDelegationRequestsOutcome(result.GetResultWithOwnership())
-                            : ListDelegationRequestsOutcome(std::move(result.GetError()));
-}
-
-ListEntitiesForPolicyOutcome IAMClient::ListEntitiesForPolicy(const ListEntitiesForPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListEntitiesForPolicyOutcome(result.GetResultWithOwnership())
-                            : ListEntitiesForPolicyOutcome(std::move(result.GetError()));
-}
-
-ListGroupPoliciesOutcome IAMClient::ListGroupPolicies(const ListGroupPoliciesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListGroupPoliciesOutcome(result.GetResultWithOwnership())
-                            : ListGroupPoliciesOutcome(std::move(result.GetError()));
-}
-
-ListGroupsOutcome IAMClient::ListGroups(const ListGroupsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListGroupsOutcome(result.GetResultWithOwnership()) : ListGroupsOutcome(std::move(result.GetError()));
-}
-
-ListGroupsForUserOutcome IAMClient::ListGroupsForUser(const ListGroupsForUserRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListGroupsForUserOutcome(result.GetResultWithOwnership())
-                            : ListGroupsForUserOutcome(std::move(result.GetError()));
-}
-
-ListInstanceProfileTagsOutcome IAMClient::ListInstanceProfileTags(const ListInstanceProfileTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListInstanceProfileTagsOutcome(result.GetResultWithOwnership())
-                            : ListInstanceProfileTagsOutcome(std::move(result.GetError()));
-}
-
-ListInstanceProfilesOutcome IAMClient::ListInstanceProfiles(const ListInstanceProfilesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListInstanceProfilesOutcome(result.GetResultWithOwnership())
-                            : ListInstanceProfilesOutcome(std::move(result.GetError()));
-}
-
-ListInstanceProfilesForRoleOutcome IAMClient::ListInstanceProfilesForRole(const ListInstanceProfilesForRoleRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListInstanceProfilesForRoleOutcome(result.GetResultWithOwnership())
-                            : ListInstanceProfilesForRoleOutcome(std::move(result.GetError()));
-}
-
-ListMFADeviceTagsOutcome IAMClient::ListMFADeviceTags(const ListMFADeviceTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListMFADeviceTagsOutcome(result.GetResultWithOwnership())
-                            : ListMFADeviceTagsOutcome(std::move(result.GetError()));
-}
-
-ListMFADevicesOutcome IAMClient::ListMFADevices(const ListMFADevicesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListMFADevicesOutcome(result.GetResultWithOwnership()) : ListMFADevicesOutcome(std::move(result.GetError()));
-}
-
-ListOpenIDConnectProviderTagsOutcome IAMClient::ListOpenIDConnectProviderTags(const ListOpenIDConnectProviderTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListOpenIDConnectProviderTagsOutcome(result.GetResultWithOwnership())
-                            : ListOpenIDConnectProviderTagsOutcome(std::move(result.GetError()));
-}
-
-ListOpenIDConnectProvidersOutcome IAMClient::ListOpenIDConnectProviders(const ListOpenIDConnectProvidersRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListOpenIDConnectProvidersOutcome(result.GetResultWithOwnership())
-                            : ListOpenIDConnectProvidersOutcome(std::move(result.GetError()));
-}
-
-ListOrganizationsFeaturesOutcome IAMClient::ListOrganizationsFeatures(const ListOrganizationsFeaturesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListOrganizationsFeaturesOutcome(result.GetResultWithOwnership())
-                            : ListOrganizationsFeaturesOutcome(std::move(result.GetError()));
-}
-
-ListPoliciesOutcome IAMClient::ListPolicies(const ListPoliciesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListPoliciesOutcome(result.GetResultWithOwnership()) : ListPoliciesOutcome(std::move(result.GetError()));
-}
-
-ListPoliciesGrantingServiceAccessOutcome IAMClient::ListPoliciesGrantingServiceAccess(
-    const ListPoliciesGrantingServiceAccessRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListPoliciesGrantingServiceAccessOutcome(result.GetResultWithOwnership())
-                            : ListPoliciesGrantingServiceAccessOutcome(std::move(result.GetError()));
-}
-
-ListPolicyTagsOutcome IAMClient::ListPolicyTags(const ListPolicyTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListPolicyTagsOutcome(result.GetResultWithOwnership()) : ListPolicyTagsOutcome(std::move(result.GetError()));
-}
-
-ListPolicyVersionsOutcome IAMClient::ListPolicyVersions(const ListPolicyVersionsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListPolicyVersionsOutcome(result.GetResultWithOwnership())
-                            : ListPolicyVersionsOutcome(std::move(result.GetError()));
-}
-
-ListRolePoliciesOutcome IAMClient::ListRolePolicies(const ListRolePoliciesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListRolePoliciesOutcome(result.GetResultWithOwnership())
-                            : ListRolePoliciesOutcome(std::move(result.GetError()));
-}
-
-ListRoleTagsOutcome IAMClient::ListRoleTags(const ListRoleTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListRoleTagsOutcome(result.GetResultWithOwnership()) : ListRoleTagsOutcome(std::move(result.GetError()));
-}
-
-ListRolesOutcome IAMClient::ListRoles(const ListRolesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListRolesOutcome(result.GetResultWithOwnership()) : ListRolesOutcome(std::move(result.GetError()));
-}
-
-ListSAMLProviderTagsOutcome IAMClient::ListSAMLProviderTags(const ListSAMLProviderTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListSAMLProviderTagsOutcome(result.GetResultWithOwnership())
-                            : ListSAMLProviderTagsOutcome(std::move(result.GetError()));
-}
-
-ListSAMLProvidersOutcome IAMClient::ListSAMLProviders(const ListSAMLProvidersRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListSAMLProvidersOutcome(result.GetResultWithOwnership())
-                            : ListSAMLProvidersOutcome(std::move(result.GetError()));
-}
-
-ListSSHPublicKeysOutcome IAMClient::ListSSHPublicKeys(const ListSSHPublicKeysRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListSSHPublicKeysOutcome(result.GetResultWithOwnership())
-                            : ListSSHPublicKeysOutcome(std::move(result.GetError()));
-}
-
-ListServerCertificateTagsOutcome IAMClient::ListServerCertificateTags(const ListServerCertificateTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListServerCertificateTagsOutcome(result.GetResultWithOwnership())
-                            : ListServerCertificateTagsOutcome(std::move(result.GetError()));
-}
-
-ListServerCertificatesOutcome IAMClient::ListServerCertificates(const ListServerCertificatesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListServerCertificatesOutcome(result.GetResultWithOwnership())
-                            : ListServerCertificatesOutcome(std::move(result.GetError()));
-}
-
-ListServiceSpecificCredentialsOutcome IAMClient::ListServiceSpecificCredentials(
-    const ListServiceSpecificCredentialsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListServiceSpecificCredentialsOutcome(result.GetResultWithOwnership())
-                            : ListServiceSpecificCredentialsOutcome(std::move(result.GetError()));
-}
-
-ListSigningCertificatesOutcome IAMClient::ListSigningCertificates(const ListSigningCertificatesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListSigningCertificatesOutcome(result.GetResultWithOwnership())
-                            : ListSigningCertificatesOutcome(std::move(result.GetError()));
-}
-
-ListUserPoliciesOutcome IAMClient::ListUserPolicies(const ListUserPoliciesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListUserPoliciesOutcome(result.GetResultWithOwnership())
-                            : ListUserPoliciesOutcome(std::move(result.GetError()));
-}
-
-ListUserTagsOutcome IAMClient::ListUserTags(const ListUserTagsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListUserTagsOutcome(result.GetResultWithOwnership()) : ListUserTagsOutcome(std::move(result.GetError()));
-}
-
-ListUsersOutcome IAMClient::ListUsers(const ListUsersRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListUsersOutcome(result.GetResultWithOwnership()) : ListUsersOutcome(std::move(result.GetError()));
-}
-
-ListVirtualMFADevicesOutcome IAMClient::ListVirtualMFADevices(const ListVirtualMFADevicesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ListVirtualMFADevicesOutcome(result.GetResultWithOwnership())
-                            : ListVirtualMFADevicesOutcome(std::move(result.GetError()));
-}
-
-PutAccountPropertiesOutcome IAMClient::PutAccountProperties(const PutAccountPropertiesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? PutAccountPropertiesOutcome(result.GetResultWithOwnership())
-                            : PutAccountPropertiesOutcome(std::move(result.GetError()));
-}
-
-PutGroupPolicyOutcome IAMClient::PutGroupPolicy(const PutGroupPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? PutGroupPolicyOutcome(result.GetResultWithOwnership()) : PutGroupPolicyOutcome(std::move(result.GetError()));
-}
-
-PutRolePermissionsBoundaryOutcome IAMClient::PutRolePermissionsBoundary(const PutRolePermissionsBoundaryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? PutRolePermissionsBoundaryOutcome(result.GetResultWithOwnership())
-                            : PutRolePermissionsBoundaryOutcome(std::move(result.GetError()));
-}
-
-PutRolePolicyOutcome IAMClient::PutRolePolicy(const PutRolePolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? PutRolePolicyOutcome(result.GetResultWithOwnership()) : PutRolePolicyOutcome(std::move(result.GetError()));
-}
-
-PutUserPermissionsBoundaryOutcome IAMClient::PutUserPermissionsBoundary(const PutUserPermissionsBoundaryRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? PutUserPermissionsBoundaryOutcome(result.GetResultWithOwnership())
-                            : PutUserPermissionsBoundaryOutcome(std::move(result.GetError()));
-}
-
-PutUserPolicyOutcome IAMClient::PutUserPolicy(const PutUserPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? PutUserPolicyOutcome(result.GetResultWithOwnership()) : PutUserPolicyOutcome(std::move(result.GetError()));
-}
-
-RejectDelegationRequestOutcome IAMClient::RejectDelegationRequest(const RejectDelegationRequestRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? RejectDelegationRequestOutcome(result.GetResultWithOwnership())
-                            : RejectDelegationRequestOutcome(std::move(result.GetError()));
-}
-
-RemoveClientIDFromOpenIDConnectProviderOutcome IAMClient::RemoveClientIDFromOpenIDConnectProvider(
-    const RemoveClientIDFromOpenIDConnectProviderRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? RemoveClientIDFromOpenIDConnectProviderOutcome(result.GetResultWithOwnership())
-                            : RemoveClientIDFromOpenIDConnectProviderOutcome(std::move(result.GetError()));
-}
-
-RemoveRoleFromInstanceProfileOutcome IAMClient::RemoveRoleFromInstanceProfile(const RemoveRoleFromInstanceProfileRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? RemoveRoleFromInstanceProfileOutcome(result.GetResultWithOwnership())
-                            : RemoveRoleFromInstanceProfileOutcome(std::move(result.GetError()));
-}
-
-RemoveUserFromGroupOutcome IAMClient::RemoveUserFromGroup(const RemoveUserFromGroupRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? RemoveUserFromGroupOutcome(result.GetResultWithOwnership())
-                            : RemoveUserFromGroupOutcome(std::move(result.GetError()));
-}
-
-ResetServiceSpecificCredentialOutcome IAMClient::ResetServiceSpecificCredential(
-    const ResetServiceSpecificCredentialRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ResetServiceSpecificCredentialOutcome(result.GetResultWithOwnership())
-                            : ResetServiceSpecificCredentialOutcome(std::move(result.GetError()));
-}
-
-ResyncMFADeviceOutcome IAMClient::ResyncMFADevice(const ResyncMFADeviceRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ResyncMFADeviceOutcome(result.GetResultWithOwnership())
-                            : ResyncMFADeviceOutcome(std::move(result.GetError()));
-}
-
-SendDelegationTokenOutcome IAMClient::SendDelegationToken(const SendDelegationTokenRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SendDelegationTokenOutcome(result.GetResultWithOwnership())
-                            : SendDelegationTokenOutcome(std::move(result.GetError()));
-}
-
-SetDefaultPolicyVersionOutcome IAMClient::SetDefaultPolicyVersion(const SetDefaultPolicyVersionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SetDefaultPolicyVersionOutcome(result.GetResultWithOwnership())
-                            : SetDefaultPolicyVersionOutcome(std::move(result.GetError()));
-}
-
-SetSecurityTokenServicePreferencesOutcome IAMClient::SetSecurityTokenServicePreferences(
-    const SetSecurityTokenServicePreferencesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SetSecurityTokenServicePreferencesOutcome(result.GetResultWithOwnership())
-                            : SetSecurityTokenServicePreferencesOutcome(std::move(result.GetError()));
-}
-
-SimulateCustomPolicyOutcome IAMClient::SimulateCustomPolicy(const SimulateCustomPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SimulateCustomPolicyOutcome(result.GetResultWithOwnership())
-                            : SimulateCustomPolicyOutcome(std::move(result.GetError()));
-}
-
-SimulatePrincipalPolicyOutcome IAMClient::SimulatePrincipalPolicy(const SimulatePrincipalPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SimulatePrincipalPolicyOutcome(result.GetResultWithOwnership())
-                            : SimulatePrincipalPolicyOutcome(std::move(result.GetError()));
-}
-
-TagInstanceProfileOutcome IAMClient::TagInstanceProfile(const TagInstanceProfileRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagInstanceProfileOutcome(result.GetResultWithOwnership())
-                            : TagInstanceProfileOutcome(std::move(result.GetError()));
-}
-
-TagMFADeviceOutcome IAMClient::TagMFADevice(const TagMFADeviceRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagMFADeviceOutcome(result.GetResultWithOwnership()) : TagMFADeviceOutcome(std::move(result.GetError()));
-}
-
-TagOpenIDConnectProviderOutcome IAMClient::TagOpenIDConnectProvider(const TagOpenIDConnectProviderRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagOpenIDConnectProviderOutcome(result.GetResultWithOwnership())
-                            : TagOpenIDConnectProviderOutcome(std::move(result.GetError()));
-}
-
-TagPolicyOutcome IAMClient::TagPolicy(const TagPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagPolicyOutcome(result.GetResultWithOwnership()) : TagPolicyOutcome(std::move(result.GetError()));
-}
-
-TagRoleOutcome IAMClient::TagRole(const TagRoleRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagRoleOutcome(result.GetResultWithOwnership()) : TagRoleOutcome(std::move(result.GetError()));
-}
-
-TagSAMLProviderOutcome IAMClient::TagSAMLProvider(const TagSAMLProviderRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagSAMLProviderOutcome(result.GetResultWithOwnership())
-                            : TagSAMLProviderOutcome(std::move(result.GetError()));
-}
-
-TagServerCertificateOutcome IAMClient::TagServerCertificate(const TagServerCertificateRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagServerCertificateOutcome(result.GetResultWithOwnership())
-                            : TagServerCertificateOutcome(std::move(result.GetError()));
-}
-
-TagUserOutcome IAMClient::TagUser(const TagUserRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? TagUserOutcome(result.GetResultWithOwnership()) : TagUserOutcome(std::move(result.GetError()));
-}
-
-UntagInstanceProfileOutcome IAMClient::UntagInstanceProfile(const UntagInstanceProfileRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagInstanceProfileOutcome(result.GetResultWithOwnership())
-                            : UntagInstanceProfileOutcome(std::move(result.GetError()));
-}
-
-UntagMFADeviceOutcome IAMClient::UntagMFADevice(const UntagMFADeviceRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagMFADeviceOutcome(result.GetResultWithOwnership()) : UntagMFADeviceOutcome(std::move(result.GetError()));
-}
-
-UntagOpenIDConnectProviderOutcome IAMClient::UntagOpenIDConnectProvider(const UntagOpenIDConnectProviderRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagOpenIDConnectProviderOutcome(result.GetResultWithOwnership())
-                            : UntagOpenIDConnectProviderOutcome(std::move(result.GetError()));
-}
-
-UntagPolicyOutcome IAMClient::UntagPolicy(const UntagPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagPolicyOutcome(result.GetResultWithOwnership()) : UntagPolicyOutcome(std::move(result.GetError()));
-}
-
-UntagRoleOutcome IAMClient::UntagRole(const UntagRoleRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagRoleOutcome(result.GetResultWithOwnership()) : UntagRoleOutcome(std::move(result.GetError()));
-}
-
-UntagSAMLProviderOutcome IAMClient::UntagSAMLProvider(const UntagSAMLProviderRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagSAMLProviderOutcome(result.GetResultWithOwnership())
-                            : UntagSAMLProviderOutcome(std::move(result.GetError()));
-}
-
-UntagServerCertificateOutcome IAMClient::UntagServerCertificate(const UntagServerCertificateRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagServerCertificateOutcome(result.GetResultWithOwnership())
-                            : UntagServerCertificateOutcome(std::move(result.GetError()));
-}
-
-UntagUserOutcome IAMClient::UntagUser(const UntagUserRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UntagUserOutcome(result.GetResultWithOwnership()) : UntagUserOutcome(std::move(result.GetError()));
-}
-
-UpdateAccessKeyOutcome IAMClient::UpdateAccessKey(const UpdateAccessKeyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateAccessKeyOutcome(result.GetResultWithOwnership())
-                            : UpdateAccessKeyOutcome(std::move(result.GetError()));
-}
-
-UpdateAccountPasswordPolicyOutcome IAMClient::UpdateAccountPasswordPolicy(const UpdateAccountPasswordPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateAccountPasswordPolicyOutcome(result.GetResultWithOwnership())
-                            : UpdateAccountPasswordPolicyOutcome(std::move(result.GetError()));
-}
-
-UpdateAssumeRolePolicyOutcome IAMClient::UpdateAssumeRolePolicy(const UpdateAssumeRolePolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateAssumeRolePolicyOutcome(result.GetResultWithOwnership())
-                            : UpdateAssumeRolePolicyOutcome(std::move(result.GetError()));
-}
-
-UpdateDelegationRequestOutcome IAMClient::UpdateDelegationRequest(const UpdateDelegationRequestRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateDelegationRequestOutcome(result.GetResultWithOwnership())
-                            : UpdateDelegationRequestOutcome(std::move(result.GetError()));
-}
-
-UpdateGroupOutcome IAMClient::UpdateGroup(const UpdateGroupRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateGroupOutcome(result.GetResultWithOwnership()) : UpdateGroupOutcome(std::move(result.GetError()));
-}
-
-UpdateLoginProfileOutcome IAMClient::UpdateLoginProfile(const UpdateLoginProfileRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateLoginProfileOutcome(result.GetResultWithOwnership())
-                            : UpdateLoginProfileOutcome(std::move(result.GetError()));
-}
-
-UpdateOpenIDConnectProviderOutcome IAMClient::UpdateOpenIDConnectProvider(const UpdateOpenIDConnectProviderRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateOpenIDConnectProviderOutcome(result.GetResultWithOwnership())
-                            : UpdateOpenIDConnectProviderOutcome(std::move(result.GetError()));
-}
-
-UpdateOpenIDConnectProviderThumbprintOutcome IAMClient::UpdateOpenIDConnectProviderThumbprint(
-    const UpdateOpenIDConnectProviderThumbprintRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateOpenIDConnectProviderThumbprintOutcome(result.GetResultWithOwnership())
-                            : UpdateOpenIDConnectProviderThumbprintOutcome(std::move(result.GetError()));
-}
-
-UpdateRoleOutcome IAMClient::UpdateRole(const UpdateRoleRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateRoleOutcome(result.GetResultWithOwnership()) : UpdateRoleOutcome(std::move(result.GetError()));
-}
-
-UpdateRoleDescriptionOutcome IAMClient::UpdateRoleDescription(const UpdateRoleDescriptionRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateRoleDescriptionOutcome(result.GetResultWithOwnership())
-                            : UpdateRoleDescriptionOutcome(std::move(result.GetError()));
-}
-
-UpdateSAMLProviderOutcome IAMClient::UpdateSAMLProvider(const UpdateSAMLProviderRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateSAMLProviderOutcome(result.GetResultWithOwnership())
-                            : UpdateSAMLProviderOutcome(std::move(result.GetError()));
-}
-
-UpdateSSHPublicKeyOutcome IAMClient::UpdateSSHPublicKey(const UpdateSSHPublicKeyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateSSHPublicKeyOutcome(result.GetResultWithOwnership())
-                            : UpdateSSHPublicKeyOutcome(std::move(result.GetError()));
-}
-
-UpdateServerCertificateOutcome IAMClient::UpdateServerCertificate(const UpdateServerCertificateRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateServerCertificateOutcome(result.GetResultWithOwnership())
-                            : UpdateServerCertificateOutcome(std::move(result.GetError()));
-}
-
-UpdateServiceSpecificCredentialOutcome IAMClient::UpdateServiceSpecificCredential(
-    const UpdateServiceSpecificCredentialRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateServiceSpecificCredentialOutcome(result.GetResultWithOwnership())
-                            : UpdateServiceSpecificCredentialOutcome(std::move(result.GetError()));
-}
-
-UpdateSigningCertificateOutcome IAMClient::UpdateSigningCertificate(const UpdateSigningCertificateRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateSigningCertificateOutcome(result.GetResultWithOwnership())
-                            : UpdateSigningCertificateOutcome(std::move(result.GetError()));
-}
-
-UpdateUserOutcome IAMClient::UpdateUser(const UpdateUserRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserOutcome(result.GetResultWithOwnership()) : UpdateUserOutcome(std::move(result.GetError()));
-}
-
-UploadSSHPublicKeyOutcome IAMClient::UploadSSHPublicKey(const UploadSSHPublicKeyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UploadSSHPublicKeyOutcome(result.GetResultWithOwnership())
-                            : UploadSSHPublicKeyOutcome(std::move(result.GetError()));
-}
-
-UploadServerCertificateOutcome IAMClient::UploadServerCertificate(const UploadServerCertificateRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UploadServerCertificateOutcome(result.GetResultWithOwnership())
-                            : UploadServerCertificateOutcome(std::move(result.GetError()));
-}
-
-UploadSigningCertificateOutcome IAMClient::UploadSigningCertificate(const UploadSigningCertificateRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UploadSigningCertificateOutcome(result.GetResultWithOwnership())
-                            : UploadSigningCertificateOutcome(std::move(result.GetError()));
 }

@@ -30,6 +30,10 @@ CreateAgentRuntimeResult& CreateAgentRuntimeResult::operator=(const Aws::AmazonW
     m_workloadIdentityDetails = jsonValue.GetObject("workloadIdentityDetails");
     m_workloadIdentityDetailsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("workloadIdentityTemplateArn")) {
+    m_workloadIdentityTemplateArn = jsonValue.GetString("workloadIdentityTemplateArn");
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("agentRuntimeId")) {
     m_agentRuntimeId = jsonValue.GetString("agentRuntimeId");
     m_agentRuntimeIdHasBeenSet = true;

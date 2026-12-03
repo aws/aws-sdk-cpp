@@ -8,6 +8,9 @@
 #include <aws/continuum/model/ExploitEffect.h>
 #include <aws/continuum/model/ValidationProofCode.h>
 #include <aws/continuum/model/ValidationProofOutput.h>
+#include <aws/continuum/model/ValidationProofResultMaterial.h>
+#include <aws/continuum/model/ValidationProofSetting.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
@@ -91,15 +94,65 @@ class ValidationExecutedProof {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Agent-declared real boundary, conditions and substitutions. Absent: not
+   * recorded.</p>
+   */
+  inline const ValidationProofSetting& GetSetting() const { return m_setting; }
+  inline bool SettingHasBeenSet() const { return m_settingHasBeenSet; }
+  template <typename SettingT = ValidationProofSetting>
+  void SetSetting(SettingT&& value) {
+    m_settingHasBeenSet = true;
+    m_setting = std::forward<SettingT>(value);
+  }
+  template <typename SettingT = ValidationProofSetting>
+  ValidationExecutedProof& WithSetting(SettingT&& value) {
+    SetSetting(std::forward<SettingT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Runtime before/after states of paths declared before the gate. Empty means
+   * none declared. Absent: result materials were not recorded.</p>
+   */
+  inline const Aws::Vector<ValidationProofResultMaterial>& GetResultMaterials() const { return m_resultMaterials; }
+  inline bool ResultMaterialsHasBeenSet() const { return m_resultMaterialsHasBeenSet; }
+  template <typename ResultMaterialsT = Aws::Vector<ValidationProofResultMaterial>>
+  void SetResultMaterials(ResultMaterialsT&& value) {
+    m_resultMaterialsHasBeenSet = true;
+    m_resultMaterials = std::forward<ResultMaterialsT>(value);
+  }
+  template <typename ResultMaterialsT = Aws::Vector<ValidationProofResultMaterial>>
+  ValidationExecutedProof& WithResultMaterials(ResultMaterialsT&& value) {
+    SetResultMaterials(std::forward<ResultMaterialsT>(value));
+    return *this;
+  }
+  template <typename ResultMaterialsT = ValidationProofResultMaterial>
+  ValidationExecutedProof& AddResultMaterials(ResultMaterialsT&& value) {
+    m_resultMaterialsHasBeenSet = true;
+    m_resultMaterials.emplace_back(std::forward<ResultMaterialsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   ValidationProofCode m_code;
 
   ValidationProofOutput m_output;
 
   ExploitEffect m_observedEffect{ExploitEffect::NOT_SET};
+
+  ValidationProofSetting m_setting;
+
+  Aws::Vector<ValidationProofResultMaterial> m_resultMaterials;
   bool m_codeHasBeenSet = false;
   bool m_outputHasBeenSet = false;
   bool m_observedEffectHasBeenSet = false;
+  bool m_settingHasBeenSet = false;
+  bool m_resultMaterialsHasBeenSet = false;
 };
 
 }  // namespace Model

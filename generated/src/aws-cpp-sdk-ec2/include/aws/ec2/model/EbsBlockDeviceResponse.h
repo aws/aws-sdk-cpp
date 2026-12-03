@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSStreamFwd.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -69,10 +70,11 @@ class EbsBlockDeviceResponse {
   ///@{
   /**
    * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>,
-   * <code>io1</code>, and <code>io2</code> volumes, this represents the number of
-   * IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this
-   * represents the baseline performance of the volume and the rate at which the
-   * volume accumulates I/O credits for bursting.</p>
+   * <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   * volumes, this represents the number of IOPS that are provisioned for the volume.
+   * For <code>gp2</code> volumes, this represents the baseline performance of the
+   * volume and the rate at which the volume accumulates I/O credits for
+   * bursting.</p>
    */
   inline int GetIops() const { return m_iops; }
   inline bool IopsHasBeenSet() const { return m_iopsHasBeenSet; }
@@ -172,6 +174,27 @@ class EbsBlockDeviceResponse {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for
+   * Multi-Availability Zone volumes.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  EbsBlockDeviceResponse& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   bool m_encrypted{false};
 
@@ -188,6 +211,8 @@ class EbsBlockDeviceResponse {
   int m_volumeSize{0};
 
   VolumeType m_volumeType{VolumeType::NOT_SET};
+
+  MultiAvailabilityZoneVolumeConfiguration m_multiAvailabilityZoneConfiguration;
   bool m_encryptedHasBeenSet = false;
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_iopsHasBeenSet = false;
@@ -196,6 +221,7 @@ class EbsBlockDeviceResponse {
   bool m_snapshotIdHasBeenSet = false;
   bool m_volumeSizeHasBeenSet = false;
   bool m_volumeTypeHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

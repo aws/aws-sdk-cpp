@@ -214,6 +214,23 @@ class QueryExecutionStatistics {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs
+   * multiplied by the time, in milliseconds, that they were used).</p>
+   */
+  inline long long GetDpuConsumedInMillis() const { return m_dpuConsumedInMillis; }
+  inline bool DpuConsumedInMillisHasBeenSet() const { return m_dpuConsumedInMillisHasBeenSet; }
+  inline void SetDpuConsumedInMillis(long long value) {
+    m_dpuConsumedInMillisHasBeenSet = true;
+    m_dpuConsumedInMillis = value;
+  }
+  inline QueryExecutionStatistics& WithDpuConsumedInMillis(long long value) {
+    SetDpuConsumedInMillis(value);
+    return *this;
+  }
+  ///@}
  private:
   long long m_engineExecutionTimeInMillis{0};
 
@@ -234,6 +251,8 @@ class QueryExecutionStatistics {
   ResultReuseInformation m_resultReuseInformation;
 
   double m_dpuCount{0.0};
+
+  long long m_dpuConsumedInMillis{0};
   bool m_engineExecutionTimeInMillisHasBeenSet = false;
   bool m_dataScannedInBytesHasBeenSet = false;
   bool m_dataManifestLocationHasBeenSet = false;
@@ -244,6 +263,7 @@ class QueryExecutionStatistics {
   bool m_serviceProcessingTimeInMillisHasBeenSet = false;
   bool m_resultReuseInformationHasBeenSet = false;
   bool m_dpuCountHasBeenSet = false;
+  bool m_dpuConsumedInMillisHasBeenSet = false;
 };
 
 }  // namespace Model

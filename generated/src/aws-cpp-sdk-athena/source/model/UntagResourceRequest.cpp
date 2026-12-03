@@ -4,34 +4,26 @@
  */
 
 #include <aws/athena/model/UntagResourceRequest.h>
+#include <aws/core/http/URI.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 
 #include <utility>
 
 using namespace Aws::Athena::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
+using namespace Aws::Http;
 
-Aws::String UntagResourceRequest::SerializePayload() const {
-  JsonValue payload;
+Aws::String UntagResourceRequest::SerializePayload() const { return {}; }
 
-  if (m_resourceARNHasBeenSet) {
-    payload.WithString("ResourceARN", m_resourceARN);
-  }
-
+void UntagResourceRequest::AddQueryStringParameters(URI& uri) const {
+  Aws::StringStream ss;
   if (m_tagKeysHasBeenSet) {
-    Aws::Utils::Array<JsonValue> tagKeysJsonList(m_tagKeys.size());
-    for (unsigned tagKeysIndex = 0; tagKeysIndex < tagKeysJsonList.GetLength(); ++tagKeysIndex) {
-      tagKeysJsonList[tagKeysIndex].AsString(m_tagKeys[tagKeysIndex]);
+    for (const auto& item : m_tagKeys) {
+      ss << item;
+      uri.AddQueryStringParameter("TagKeys", ss.str());
+      ss.str("");
     }
-    payload.WithArray("TagKeys", std::move(tagKeysJsonList));
   }
-
-  return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection UntagResourceRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.UntagResource"));
-  return headers;
 }

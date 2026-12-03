@@ -157,8 +157,9 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>Type-specific state, including Collector details and the latest scan. Read
-   * source and operating-policy settings through GetEnvironment.</p>
+   * <p>Type-specific state, including Collector details, the latest scan, and the
+   * pentest configuration. Read source and operating-policy settings through
+   * GetEnvironment.</p>
    */
   inline const EnvironmentConfigurationDetails& GetConfiguration() const { return m_configuration; }
   template <typename ConfigurationT = EnvironmentConfigurationDetails>

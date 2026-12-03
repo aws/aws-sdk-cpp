@@ -57,6 +57,15 @@ PolicyEngine& PolicyEngine::operator=(JsonView jsonValue) {
     }
     m_statusReasonsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("policyInformationProviderConfiguration")) {
+    Aws::Map<Aws::String, JsonView> policyInformationProviderConfigurationJsonMap =
+        jsonValue.GetObject("policyInformationProviderConfiguration").GetAllObjects();
+    for (auto& policyInformationProviderConfigurationItem : policyInformationProviderConfigurationJsonMap) {
+      m_policyInformationProviderConfiguration[policyInformationProviderConfigurationItem.first] =
+          policyInformationProviderConfigurationItem.second.AsObject();
+    }
+    m_policyInformationProviderConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -101,6 +110,15 @@ JsonValue PolicyEngine::Jsonize() const {
       statusReasonsJsonList[statusReasonsIndex].AsString(m_statusReasons[statusReasonsIndex]);
     }
     payload.WithArray("statusReasons", std::move(statusReasonsJsonList));
+  }
+
+  if (m_policyInformationProviderConfigurationHasBeenSet) {
+    JsonValue policyInformationProviderConfigurationJsonMap;
+    for (auto& policyInformationProviderConfigurationItem : m_policyInformationProviderConfiguration) {
+      policyInformationProviderConfigurationJsonMap.WithObject(policyInformationProviderConfigurationItem.first,
+                                                               policyInformationProviderConfigurationItem.second.Jsonize());
+    }
+    payload.WithObject("policyInformationProviderConfiguration", std::move(policyInformationProviderConfigurationJsonMap));
   }
 
   return payload;

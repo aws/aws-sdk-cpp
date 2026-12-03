@@ -78,6 +78,18 @@ QueryExecution& QueryExecution::operator=(JsonView jsonValue) {
     m_queryResultsS3AccessGrantsConfiguration = jsonValue.GetObject("QueryResultsS3AccessGrantsConfiguration");
     m_queryResultsS3AccessGrantsConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("EngineConfiguration")) {
+    m_engineConfiguration = jsonValue.GetObject("EngineConfiguration");
+    m_engineConfigurationHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CompatibilityResult")) {
+    m_compatibilityResult = jsonValue.GetObject("CompatibilityResult");
+    m_compatibilityResultHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CompatibilityContext")) {
+    m_compatibilityContext = jsonValue.GetObject("CompatibilityContext");
+    m_compatibilityContextHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -143,6 +155,18 @@ JsonValue QueryExecution::Jsonize() const {
 
   if (m_queryResultsS3AccessGrantsConfigurationHasBeenSet) {
     payload.WithObject("QueryResultsS3AccessGrantsConfiguration", m_queryResultsS3AccessGrantsConfiguration.Jsonize());
+  }
+
+  if (m_engineConfigurationHasBeenSet) {
+    payload.WithObject("EngineConfiguration", m_engineConfiguration.Jsonize());
+  }
+
+  if (m_compatibilityResultHasBeenSet) {
+    payload.WithObject("CompatibilityResult", m_compatibilityResult.Jsonize());
+  }
+
+  if (m_compatibilityContextHasBeenSet) {
+    payload.WithObject("CompatibilityContext", m_compatibilityContext.Jsonize());
   }
 
   return payload;

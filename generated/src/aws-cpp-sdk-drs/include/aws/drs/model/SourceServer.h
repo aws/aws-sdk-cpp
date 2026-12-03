@@ -10,6 +10,7 @@
 #include <aws/drs/model/DataReplicationInfo.h>
 #include <aws/drs/model/LastLaunchResult.h>
 #include <aws/drs/model/LifeCycle.h>
+#include <aws/drs/model/MultiAzEnabledType.h>
 #include <aws/drs/model/ReplicationDirection.h>
 #include <aws/drs/model/SourceCloudProperties.h>
 #include <aws/drs/model/SourceProperties.h>
@@ -292,6 +293,22 @@ class SourceServer {
   ///@}
 
   ///@{
+  /**
+   * <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+   */
+  inline MultiAzEnabledType GetMultiAzEnabledType() const { return m_multiAzEnabledType; }
+  inline bool MultiAzEnabledTypeHasBeenSet() const { return m_multiAzEnabledTypeHasBeenSet; }
+  inline void SetMultiAzEnabledType(MultiAzEnabledType value) {
+    m_multiAzEnabledTypeHasBeenSet = true;
+    m_multiAzEnabledType = value;
+  }
+  inline SourceServer& WithMultiAzEnabledType(MultiAzEnabledType value) {
+    SetMultiAzEnabledType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   inline bool RequestIdHasBeenSet() const { return m_requestIdHasBeenSet; }
@@ -335,6 +352,8 @@ class SourceServer {
 
   Aws::String m_agentVersion;
 
+  MultiAzEnabledType m_multiAzEnabledType{MultiAzEnabledType::NOT_SET};
+
   Aws::String m_requestId;
   bool m_sourceServerIDHasBeenSet = false;
   bool m_arnHasBeenSet = false;
@@ -350,6 +369,7 @@ class SourceServer {
   bool m_reversedDirectionSourceServerArnHasBeenSet = false;
   bool m_sourceNetworkIDHasBeenSet = false;
   bool m_agentVersionHasBeenSet = false;
+  bool m_multiAzEnabledTypeHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

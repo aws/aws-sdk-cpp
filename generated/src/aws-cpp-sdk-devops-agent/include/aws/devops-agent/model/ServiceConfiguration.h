@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/devops-agent/DevOpsAgent_EXPORTS.h>
 #include <aws/devops-agent/model/AWSConfiguration.h>
+#include <aws/devops-agent/model/AgentSpaceConfiguration.h>
 #include <aws/devops-agent/model/AzureConfiguration.h>
 #include <aws/devops-agent/model/AzureDevOpsConfiguration.h>
 #include <aws/devops-agent/model/DynatraceConfiguration.h>
@@ -436,6 +437,26 @@ class ServiceConfiguration {
 
   ///@{
   /**
+   * <p>The configuration for a service of type AgentSpace. Specify this
+   * configuration when associating or registering another AgentSpace as a
+   * service.</p>
+   */
+  inline const AgentSpaceConfiguration& GetAgentspace() const { return m_agentspace; }
+  inline bool AgentspaceHasBeenSet() const { return m_agentspaceHasBeenSet; }
+  template <typename AgentspaceT = AgentSpaceConfiguration>
+  void SetAgentspace(AgentspaceT&& value) {
+    m_agentspaceHasBeenSet = true;
+    m_agentspace = std::forward<AgentspaceT>(value);
+  }
+  template <typename AgentspaceT = AgentSpaceConfiguration>
+  ServiceConfiguration& WithAgentspace(AgentspaceT&& value) {
+    SetAgentspace(std::forward<AgentspaceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Release management network environment configuration</p>
    */
   inline const ReleaseManagementConfiguration& GetReleaseManagement() const { return m_releaseManagement; }
@@ -494,6 +515,8 @@ class ServiceConfiguration {
 
   MSTeamsConfiguration m_msteams;
 
+  AgentSpaceConfiguration m_agentspace;
+
   ReleaseManagementConfiguration m_releaseManagement;
   bool m_sourceAwsHasBeenSet = false;
   bool m_sourceAwsOrgHasBeenSet = false;
@@ -516,6 +539,7 @@ class ServiceConfiguration {
   bool m_remoteagentHasBeenSet = false;
   bool m_remoteagentsigv4HasBeenSet = false;
   bool m_msteamsHasBeenSet = false;
+  bool m_agentspaceHasBeenSet = false;
   bool m_releaseManagementHasBeenSet = false;
 };
 

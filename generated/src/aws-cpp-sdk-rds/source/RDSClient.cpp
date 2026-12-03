@@ -20,6 +20,7 @@
 #include <aws/rds/RDSClient.h>
 #include <aws/rds/RDSEndpointProvider.h>
 #include <aws/rds/RDSErrorMarshaller.h>
+#include <aws/rds/model/AddDBClusterToDBClusterGroupRequest.h>
 #include <aws/rds/model/AddRoleToDBClusterRequest.h>
 #include <aws/rds/model/AddRoleToDBInstanceRequest.h>
 #include <aws/rds/model/AddSourceIdentifierToSubscriptionRequest.h>
@@ -35,9 +36,12 @@
 #include <aws/rds/model/CopyDBSnapshotRequest.h>
 #include <aws/rds/model/CopyOptionGroupRequest.h>
 #include <aws/rds/model/CreateBlueGreenDeploymentRequest.h>
+#include <aws/rds/model/CreateBranchRequest.h>
 #include <aws/rds/model/CreateCustomDBEngineVersionRequest.h>
 #include <aws/rds/model/CreateDBCapacityReservationRequest.h>
 #include <aws/rds/model/CreateDBClusterEndpointRequest.h>
+#include <aws/rds/model/CreateDBClusterGroupRequest.h>
+#include <aws/rds/model/CreateDBClusterGroupSnapshotRequest.h>
 #include <aws/rds/model/CreateDBClusterParameterGroupRequest.h>
 #include <aws/rds/model/CreateDBClusterRequest.h>
 #include <aws/rds/model/CreateDBClusterSnapshotRequest.h>
@@ -50,15 +54,20 @@
 #include <aws/rds/model/CreateDBShardGroupRequest.h>
 #include <aws/rds/model/CreateDBSnapshotRequest.h>
 #include <aws/rds/model/CreateDBSubnetGroupRequest.h>
+#include <aws/rds/model/CreateDataGroupRequest.h>
 #include <aws/rds/model/CreateEventSubscriptionRequest.h>
 #include <aws/rds/model/CreateGlobalClusterRequest.h>
 #include <aws/rds/model/CreateIntegrationRequest.h>
 #include <aws/rds/model/CreateOptionGroupRequest.h>
 #include <aws/rds/model/CreateTenantDatabaseRequest.h>
 #include <aws/rds/model/DeleteBlueGreenDeploymentRequest.h>
+#include <aws/rds/model/DeleteBranchRequest.h>
 #include <aws/rds/model/DeleteCustomDBEngineVersionRequest.h>
 #include <aws/rds/model/DeleteDBClusterAutomatedBackupRequest.h>
 #include <aws/rds/model/DeleteDBClusterEndpointRequest.h>
+#include <aws/rds/model/DeleteDBClusterGroupAutomatedBackupRequest.h>
+#include <aws/rds/model/DeleteDBClusterGroupRequest.h>
+#include <aws/rds/model/DeleteDBClusterGroupSnapshotRequest.h>
 #include <aws/rds/model/DeleteDBClusterParameterGroupRequest.h>
 #include <aws/rds/model/DeleteDBClusterRequest.h>
 #include <aws/rds/model/DeleteDBClusterSnapshotRequest.h>
@@ -71,6 +80,7 @@
 #include <aws/rds/model/DeleteDBShardGroupRequest.h>
 #include <aws/rds/model/DeleteDBSnapshotRequest.h>
 #include <aws/rds/model/DeleteDBSubnetGroupRequest.h>
+#include <aws/rds/model/DeleteDataGroupRequest.h>
 #include <aws/rds/model/DeleteEventSubscriptionRequest.h>
 #include <aws/rds/model/DeleteGlobalClusterRequest.h>
 #include <aws/rds/model/DeleteIntegrationRequest.h>
@@ -79,14 +89,20 @@
 #include <aws/rds/model/DeregisterDBProxyTargetsRequest.h>
 #include <aws/rds/model/DescribeAccountAttributesRequest.h>
 #include <aws/rds/model/DescribeBlueGreenDeploymentsRequest.h>
+#include <aws/rds/model/DescribeBranchesRequest.h>
 #include <aws/rds/model/DescribeCertificatesRequest.h>
 #include <aws/rds/model/DescribeDBCapacityReservationsRequest.h>
 #include <aws/rds/model/DescribeDBClusterAutomatedBackupsRequest.h>
 #include <aws/rds/model/DescribeDBClusterBacktracksRequest.h>
 #include <aws/rds/model/DescribeDBClusterEndpointsRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupMembersRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupAutomatedBackupsRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupSnapshotsRequest.h>
+#include <aws/rds/model/DescribeDBClusterGroupsRequest.h>
 #include <aws/rds/model/DescribeDBClusterParameterGroupsRequest.h>
 #include <aws/rds/model/DescribeDBClusterParametersRequest.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotAttributesRequest.h>
+#include <aws/rds/model/DescribeDBClusterSnapshotDataGroupsRequest.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotsRequest.h>
 #include <aws/rds/model/DescribeDBClustersRequest.h>
 #include <aws/rds/model/DescribeDBEngineVersionsRequest.h>
@@ -107,6 +123,8 @@
 #include <aws/rds/model/DescribeDBSnapshotTenantDatabasesRequest.h>
 #include <aws/rds/model/DescribeDBSnapshotsRequest.h>
 #include <aws/rds/model/DescribeDBSubnetGroupsRequest.h>
+#include <aws/rds/model/DescribeDataGroupRestoreWindowsRequest.h>
+#include <aws/rds/model/DescribeDataGroupsRequest.h>
 #include <aws/rds/model/DescribeEngineDefaultClusterParametersRequest.h>
 #include <aws/rds/model/DescribeEngineDefaultParametersRequest.h>
 #include <aws/rds/model/DescribeEventCategoriesRequest.h>
@@ -137,6 +155,7 @@
 #include <aws/rds/model/ModifyCustomDBEngineVersionRequest.h>
 #include <aws/rds/model/ModifyDBCapacityReservationRequest.h>
 #include <aws/rds/model/ModifyDBClusterEndpointRequest.h>
+#include <aws/rds/model/ModifyDBClusterGroupRequest.h>
 #include <aws/rds/model/ModifyDBClusterParameterGroupRequest.h>
 #include <aws/rds/model/ModifyDBClusterRequest.h>
 #include <aws/rds/model/ModifyDBClusterSnapshotAttributeRequest.h>
@@ -150,11 +169,13 @@
 #include <aws/rds/model/ModifyDBSnapshotAttributeRequest.h>
 #include <aws/rds/model/ModifyDBSnapshotRequest.h>
 #include <aws/rds/model/ModifyDBSubnetGroupRequest.h>
+#include <aws/rds/model/ModifyDataGroupRequest.h>
 #include <aws/rds/model/ModifyEventSubscriptionRequest.h>
 #include <aws/rds/model/ModifyGlobalClusterRequest.h>
 #include <aws/rds/model/ModifyIntegrationRequest.h>
 #include <aws/rds/model/ModifyOptionGroupRequest.h>
 #include <aws/rds/model/ModifyTenantDatabaseRequest.h>
+#include <aws/rds/model/MoveDataGroupRequest.h>
 #include <aws/rds/model/PromoteReadReplicaDBClusterRequest.h>
 #include <aws/rds/model/PromoteReadReplicaRequest.h>
 #include <aws/rds/model/PurchaseReservedDBInstancesOfferingRequest.h>
@@ -162,6 +183,7 @@
 #include <aws/rds/model/RebootDBInstanceRequest.h>
 #include <aws/rds/model/RebootDBShardGroupRequest.h>
 #include <aws/rds/model/RegisterDBProxyTargetsRequest.h>
+#include <aws/rds/model/RemoveDBClusterFromDBClusterGroupRequest.h>
 #include <aws/rds/model/RemoveFromGlobalClusterRequest.h>
 #include <aws/rds/model/RemoveRoleFromDBClusterRequest.h>
 #include <aws/rds/model/RemoveRoleFromDBInstanceRequest.h>
@@ -171,10 +193,13 @@
 #include <aws/rds/model/ResetDBParameterGroupRequest.h>
 #include <aws/rds/model/RestoreDBClusterFromS3Request.h>
 #include <aws/rds/model/RestoreDBClusterFromSnapshotRequest.h>
+#include <aws/rds/model/RestoreDBClusterGroupFromSnapshotRequest.h>
+#include <aws/rds/model/RestoreDBClusterGroupToPointInTimeRequest.h>
 #include <aws/rds/model/RestoreDBClusterToPointInTimeRequest.h>
 #include <aws/rds/model/RestoreDBInstanceFromDBSnapshotRequest.h>
 #include <aws/rds/model/RestoreDBInstanceFromS3Request.h>
 #include <aws/rds/model/RestoreDBInstanceToPointInTimeRequest.h>
+#include <aws/rds/model/ResyncIntegrationRequest.h>
 #include <aws/rds/model/RevokeDBSecurityGroupIngressRequest.h>
 #include <aws/rds/model/StartActivityStreamRequest.h>
 #include <aws/rds/model/StartDBClusterRequest.h>
@@ -357,6 +382,12 @@ RDSClient::InvokeOperationOutcome RDSClient::InvokeServiceOperation(const Amazon
       TracingUtils::SMITHY_CLIENT_DURATION_METRIC, meter,
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
+AddDBClusterToDBClusterGroupOutcome RDSClient::AddDBClusterToDBClusterGroup(const AddDBClusterToDBClusterGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? AddDBClusterToDBClusterGroupOutcome(result.GetResultWithOwnership())
+                            : AddDBClusterToDBClusterGroupOutcome(std::move(result.GetError()));
+}
+
 AddRoleToDBClusterOutcome RDSClient::AddRoleToDBCluster(const AddRoleToDBClusterRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AddRoleToDBClusterOutcome(result.GetResultWithOwnership())
@@ -480,6 +511,11 @@ CreateBlueGreenDeploymentOutcome RDSClient::CreateBlueGreenDeployment(const Crea
                             : CreateBlueGreenDeploymentOutcome(std::move(result.GetError()));
 }
 
+CreateBranchOutcome RDSClient::CreateBranch(const CreateBranchRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateBranchOutcome(result.GetResultWithOwnership()) : CreateBranchOutcome(std::move(result.GetError()));
+}
+
 CreateCustomDBEngineVersionOutcome RDSClient::CreateCustomDBEngineVersion(const CreateCustomDBEngineVersionRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateCustomDBEngineVersionOutcome(result.GetResultWithOwnership())
@@ -518,6 +554,18 @@ CreateDBClusterEndpointOutcome RDSClient::CreateDBClusterEndpoint(const CreateDB
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateDBClusterEndpointOutcome(result.GetResultWithOwnership())
                             : CreateDBClusterEndpointOutcome(std::move(result.GetError()));
+}
+
+CreateDBClusterGroupOutcome RDSClient::CreateDBClusterGroup(const CreateDBClusterGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateDBClusterGroupOutcome(result.GetResultWithOwnership())
+                            : CreateDBClusterGroupOutcome(std::move(result.GetError()));
+}
+
+CreateDBClusterGroupSnapshotOutcome RDSClient::CreateDBClusterGroupSnapshot(const CreateDBClusterGroupSnapshotRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateDBClusterGroupSnapshotOutcome(result.GetResultWithOwnership())
+                            : CreateDBClusterGroupSnapshotOutcome(std::move(result.GetError()));
 }
 
 CreateDBClusterParameterGroupOutcome RDSClient::CreateDBClusterParameterGroup(const CreateDBClusterParameterGroupRequest& request) const {
@@ -601,6 +649,12 @@ CreateDBSubnetGroupOutcome RDSClient::CreateDBSubnetGroup(const CreateDBSubnetGr
                             : CreateDBSubnetGroupOutcome(std::move(result.GetError()));
 }
 
+CreateDataGroupOutcome RDSClient::CreateDataGroup(const CreateDataGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateDataGroupOutcome(result.GetResultWithOwnership())
+                            : CreateDataGroupOutcome(std::move(result.GetError()));
+}
+
 CreateEventSubscriptionOutcome RDSClient::CreateEventSubscription(const CreateEventSubscriptionRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateEventSubscriptionOutcome(result.GetResultWithOwnership())
@@ -637,6 +691,11 @@ DeleteBlueGreenDeploymentOutcome RDSClient::DeleteBlueGreenDeployment(const Dele
                             : DeleteBlueGreenDeploymentOutcome(std::move(result.GetError()));
 }
 
+DeleteBranchOutcome RDSClient::DeleteBranch(const DeleteBranchRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteBranchOutcome(result.GetResultWithOwnership()) : DeleteBranchOutcome(std::move(result.GetError()));
+}
+
 DeleteCustomDBEngineVersionOutcome RDSClient::DeleteCustomDBEngineVersion(const DeleteCustomDBEngineVersionRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteCustomDBEngineVersionOutcome(result.GetResultWithOwnership())
@@ -660,6 +719,25 @@ DeleteDBClusterEndpointOutcome RDSClient::DeleteDBClusterEndpoint(const DeleteDB
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteDBClusterEndpointOutcome(result.GetResultWithOwnership())
                             : DeleteDBClusterEndpointOutcome(std::move(result.GetError()));
+}
+
+DeleteDBClusterGroupOutcome RDSClient::DeleteDBClusterGroup(const DeleteDBClusterGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteDBClusterGroupOutcome(result.GetResultWithOwnership())
+                            : DeleteDBClusterGroupOutcome(std::move(result.GetError()));
+}
+
+DeleteDBClusterGroupAutomatedBackupOutcome RDSClient::DeleteDBClusterGroupAutomatedBackup(
+    const DeleteDBClusterGroupAutomatedBackupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteDBClusterGroupAutomatedBackupOutcome(result.GetResultWithOwnership())
+                            : DeleteDBClusterGroupAutomatedBackupOutcome(std::move(result.GetError()));
+}
+
+DeleteDBClusterGroupSnapshotOutcome RDSClient::DeleteDBClusterGroupSnapshot(const DeleteDBClusterGroupSnapshotRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteDBClusterGroupSnapshotOutcome(result.GetResultWithOwnership())
+                            : DeleteDBClusterGroupSnapshotOutcome(std::move(result.GetError()));
 }
 
 DeleteDBClusterParameterGroupOutcome RDSClient::DeleteDBClusterParameterGroup(const DeleteDBClusterParameterGroupRequest& request) const {
@@ -728,6 +806,12 @@ DeleteDBSubnetGroupOutcome RDSClient::DeleteDBSubnetGroup(const DeleteDBSubnetGr
                             : DeleteDBSubnetGroupOutcome(std::move(result.GetError()));
 }
 
+DeleteDataGroupOutcome RDSClient::DeleteDataGroup(const DeleteDataGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteDataGroupOutcome(result.GetResultWithOwnership())
+                            : DeleteDataGroupOutcome(std::move(result.GetError()));
+}
+
 DeleteEventSubscriptionOutcome RDSClient::DeleteEventSubscription(const DeleteEventSubscriptionRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteEventSubscriptionOutcome(result.GetResultWithOwnership())
@@ -776,6 +860,12 @@ DescribeBlueGreenDeploymentsOutcome RDSClient::DescribeBlueGreenDeployments(cons
                             : DescribeBlueGreenDeploymentsOutcome(std::move(result.GetError()));
 }
 
+DescribeBranchesOutcome RDSClient::DescribeBranches(const DescribeBranchesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeBranchesOutcome(result.GetResultWithOwnership())
+                            : DescribeBranchesOutcome(std::move(result.GetError()));
+}
+
 DescribeCertificatesOutcome RDSClient::DescribeCertificates(const DescribeCertificatesRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeCertificatesOutcome(result.GetResultWithOwnership())
@@ -808,6 +898,33 @@ DescribeDBClusterEndpointsOutcome RDSClient::DescribeDBClusterEndpoints(const De
                             : DescribeDBClusterEndpointsOutcome(std::move(result.GetError()));
 }
 
+DescribeDBClusterGroupAutomatedBackupMembersOutcome RDSClient::DescribeDBClusterGroupAutomatedBackupMembers(
+    const DescribeDBClusterGroupAutomatedBackupMembersRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeDBClusterGroupAutomatedBackupMembersOutcome(result.GetResultWithOwnership())
+                            : DescribeDBClusterGroupAutomatedBackupMembersOutcome(std::move(result.GetError()));
+}
+
+DescribeDBClusterGroupAutomatedBackupsOutcome RDSClient::DescribeDBClusterGroupAutomatedBackups(
+    const DescribeDBClusterGroupAutomatedBackupsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeDBClusterGroupAutomatedBackupsOutcome(result.GetResultWithOwnership())
+                            : DescribeDBClusterGroupAutomatedBackupsOutcome(std::move(result.GetError()));
+}
+
+DescribeDBClusterGroupSnapshotsOutcome RDSClient::DescribeDBClusterGroupSnapshots(
+    const DescribeDBClusterGroupSnapshotsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeDBClusterGroupSnapshotsOutcome(result.GetResultWithOwnership())
+                            : DescribeDBClusterGroupSnapshotsOutcome(std::move(result.GetError()));
+}
+
+DescribeDBClusterGroupsOutcome RDSClient::DescribeDBClusterGroups(const DescribeDBClusterGroupsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeDBClusterGroupsOutcome(result.GetResultWithOwnership())
+                            : DescribeDBClusterGroupsOutcome(std::move(result.GetError()));
+}
+
 DescribeDBClusterParameterGroupsOutcome RDSClient::DescribeDBClusterParameterGroups(
     const DescribeDBClusterParameterGroupsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
@@ -826,6 +943,13 @@ DescribeDBClusterSnapshotAttributesOutcome RDSClient::DescribeDBClusterSnapshotA
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeDBClusterSnapshotAttributesOutcome(result.GetResultWithOwnership())
                             : DescribeDBClusterSnapshotAttributesOutcome(std::move(result.GetError()));
+}
+
+DescribeDBClusterSnapshotDataGroupsOutcome RDSClient::DescribeDBClusterSnapshotDataGroups(
+    const DescribeDBClusterSnapshotDataGroupsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeDBClusterSnapshotDataGroupsOutcome(result.GetResultWithOwnership())
+                            : DescribeDBClusterSnapshotDataGroupsOutcome(std::move(result.GetError()));
 }
 
 DescribeDBClusterSnapshotsOutcome RDSClient::DescribeDBClusterSnapshots(const DescribeDBClusterSnapshotsRequest& request) const {
@@ -948,6 +1072,19 @@ DescribeDBSubnetGroupsOutcome RDSClient::DescribeDBSubnetGroups(const DescribeDB
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DescribeDBSubnetGroupsOutcome(result.GetResultWithOwnership())
                             : DescribeDBSubnetGroupsOutcome(std::move(result.GetError()));
+}
+
+DescribeDataGroupRestoreWindowsOutcome RDSClient::DescribeDataGroupRestoreWindows(
+    const DescribeDataGroupRestoreWindowsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeDataGroupRestoreWindowsOutcome(result.GetResultWithOwnership())
+                            : DescribeDataGroupRestoreWindowsOutcome(std::move(result.GetError()));
+}
+
+DescribeDataGroupsOutcome RDSClient::DescribeDataGroups(const DescribeDataGroupsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DescribeDataGroupsOutcome(result.GetResultWithOwnership())
+                            : DescribeDataGroupsOutcome(std::move(result.GetError()));
 }
 
 DescribeEngineDefaultClusterParametersOutcome RDSClient::DescribeEngineDefaultClusterParameters(
@@ -1143,6 +1280,12 @@ ModifyDBClusterEndpointOutcome RDSClient::ModifyDBClusterEndpoint(const ModifyDB
                             : ModifyDBClusterEndpointOutcome(std::move(result.GetError()));
 }
 
+ModifyDBClusterGroupOutcome RDSClient::ModifyDBClusterGroup(const ModifyDBClusterGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ModifyDBClusterGroupOutcome(result.GetResultWithOwnership())
+                            : ModifyDBClusterGroupOutcome(std::move(result.GetError()));
+}
+
 ModifyDBClusterParameterGroupOutcome RDSClient::ModifyDBClusterParameterGroup(const ModifyDBClusterParameterGroupRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ModifyDBClusterParameterGroupOutcome(result.GetResultWithOwnership())
@@ -1215,6 +1358,12 @@ ModifyDBSubnetGroupOutcome RDSClient::ModifyDBSubnetGroup(const ModifyDBSubnetGr
                             : ModifyDBSubnetGroupOutcome(std::move(result.GetError()));
 }
 
+ModifyDataGroupOutcome RDSClient::ModifyDataGroup(const ModifyDataGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ModifyDataGroupOutcome(result.GetResultWithOwnership())
+                            : ModifyDataGroupOutcome(std::move(result.GetError()));
+}
+
 ModifyEventSubscriptionOutcome RDSClient::ModifyEventSubscription(const ModifyEventSubscriptionRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ModifyEventSubscriptionOutcome(result.GetResultWithOwnership())
@@ -1243,6 +1392,11 @@ ModifyTenantDatabaseOutcome RDSClient::ModifyTenantDatabase(const ModifyTenantDa
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ModifyTenantDatabaseOutcome(result.GetResultWithOwnership())
                             : ModifyTenantDatabaseOutcome(std::move(result.GetError()));
+}
+
+MoveDataGroupOutcome RDSClient::MoveDataGroup(const MoveDataGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? MoveDataGroupOutcome(result.GetResultWithOwnership()) : MoveDataGroupOutcome(std::move(result.GetError()));
 }
 
 PromoteReadReplicaOutcome RDSClient::PromoteReadReplica(const PromoteReadReplicaRequest& request) const {
@@ -1286,6 +1440,13 @@ RegisterDBProxyTargetsOutcome RDSClient::RegisterDBProxyTargets(const RegisterDB
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RegisterDBProxyTargetsOutcome(result.GetResultWithOwnership())
                             : RegisterDBProxyTargetsOutcome(std::move(result.GetError()));
+}
+
+RemoveDBClusterFromDBClusterGroupOutcome RDSClient::RemoveDBClusterFromDBClusterGroup(
+    const RemoveDBClusterFromDBClusterGroupRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RemoveDBClusterFromDBClusterGroupOutcome(result.GetResultWithOwnership())
+                            : RemoveDBClusterFromDBClusterGroupOutcome(std::move(result.GetError()));
 }
 
 RemoveFromGlobalClusterOutcome RDSClient::RemoveFromGlobalCluster(const RemoveFromGlobalClusterRequest& request) const {
@@ -1343,6 +1504,20 @@ RestoreDBClusterFromSnapshotOutcome RDSClient::RestoreDBClusterFromSnapshot(cons
                             : RestoreDBClusterFromSnapshotOutcome(std::move(result.GetError()));
 }
 
+RestoreDBClusterGroupFromSnapshotOutcome RDSClient::RestoreDBClusterGroupFromSnapshot(
+    const RestoreDBClusterGroupFromSnapshotRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RestoreDBClusterGroupFromSnapshotOutcome(result.GetResultWithOwnership())
+                            : RestoreDBClusterGroupFromSnapshotOutcome(std::move(result.GetError()));
+}
+
+RestoreDBClusterGroupToPointInTimeOutcome RDSClient::RestoreDBClusterGroupToPointInTime(
+    const RestoreDBClusterGroupToPointInTimeRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RestoreDBClusterGroupToPointInTimeOutcome(result.GetResultWithOwnership())
+                            : RestoreDBClusterGroupToPointInTimeOutcome(std::move(result.GetError()));
+}
+
 RestoreDBClusterToPointInTimeOutcome RDSClient::RestoreDBClusterToPointInTime(const RestoreDBClusterToPointInTimeRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RestoreDBClusterToPointInTimeOutcome(result.GetResultWithOwnership())
@@ -1367,6 +1542,12 @@ RestoreDBInstanceToPointInTimeOutcome RDSClient::RestoreDBInstanceToPointInTime(
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RestoreDBInstanceToPointInTimeOutcome(result.GetResultWithOwnership())
                             : RestoreDBInstanceToPointInTimeOutcome(std::move(result.GetError()));
+}
+
+ResyncIntegrationOutcome RDSClient::ResyncIntegration(const ResyncIntegrationRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ResyncIntegrationOutcome(result.GetResultWithOwnership())
+                            : ResyncIntegrationOutcome(std::move(result.GetError()));
 }
 
 RevokeDBSecurityGroupIngressOutcome RDSClient::RevokeDBSecurityGroupIngress(const RevokeDBSecurityGroupIngressRequest& request) const {

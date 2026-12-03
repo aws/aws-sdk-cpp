@@ -563,6 +563,23 @@ class DBClusterAutomatedBackup {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the automated backup contains data groups that you
+   * created.</p>
+   */
+  inline bool GetCustomDataGroupPresent() const { return m_customDataGroupPresent; }
+  inline bool CustomDataGroupPresentHasBeenSet() const { return m_customDataGroupPresentHasBeenSet; }
+  inline void SetCustomDataGroupPresent(bool value) {
+    m_customDataGroupPresentHasBeenSet = true;
+    m_customDataGroupPresent = value;
+  }
+  inline DBClusterAutomatedBackup& WithCustomDataGroupPresent(bool value) {
+    SetCustomDataGroupPresent(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_engine;
 
@@ -619,6 +636,8 @@ class DBClusterAutomatedBackup {
   Aws::String m_awsBackupRecoveryPointArn;
 
   Aws::Vector<Tag> m_tagList;
+
+  bool m_customDataGroupPresent{false};
   bool m_engineHasBeenSet = false;
   bool m_vpcIdHasBeenSet = false;
   bool m_dBClusterAutomatedBackupsArnHasBeenSet = false;
@@ -647,6 +666,7 @@ class DBClusterAutomatedBackup {
   bool m_storageThroughputHasBeenSet = false;
   bool m_awsBackupRecoveryPointArnHasBeenSet = false;
   bool m_tagListHasBeenSet = false;
+  bool m_customDataGroupPresentHasBeenSet = false;
 };
 
 }  // namespace Model

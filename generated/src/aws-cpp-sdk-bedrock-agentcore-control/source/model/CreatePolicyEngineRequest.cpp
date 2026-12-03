@@ -39,5 +39,14 @@ Aws::String CreatePolicyEngineRequest::SerializePayload() const {
     payload.WithObject("tags", std::move(tagsJsonMap));
   }
 
+  if (m_policyInformationProviderConfigurationHasBeenSet) {
+    JsonValue policyInformationProviderConfigurationJsonMap;
+    for (auto& policyInformationProviderConfigurationItem : m_policyInformationProviderConfiguration) {
+      policyInformationProviderConfigurationJsonMap.WithObject(policyInformationProviderConfigurationItem.first,
+                                                               policyInformationProviderConfigurationItem.second.Jsonize());
+    }
+    payload.WithObject("policyInformationProviderConfiguration", std::move(policyInformationProviderConfigurationJsonMap));
+  }
+
   return payload.View().WriteReadable();
 }

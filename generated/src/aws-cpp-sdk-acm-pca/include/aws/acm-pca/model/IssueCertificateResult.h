@@ -48,6 +48,43 @@ class IssueCertificateResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The base64 PEM-encoded issued certificate. This field is present only when
+   * the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+   */
+  inline const Aws::String& GetCertificate() const { return m_certificate; }
+  template <typename CertificateT = Aws::String>
+  void SetCertificate(CertificateT&& value) {
+    m_certificateHasBeenSet = true;
+    m_certificate = std::forward<CertificateT>(value);
+  }
+  template <typename CertificateT = Aws::String>
+  IssueCertificateResult& WithCertificate(CertificateT&& value) {
+    SetCertificate(std::forward<CertificateT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The base64 PEM-encoded certificate chain that chains up to the root CA
+   * certificate. This field is present only when the <code>ReturnValues</code>
+   * parameter is <code>CERTIFICATE</code>.</p>
+   */
+  inline const Aws::String& GetCertificateChain() const { return m_certificateChain; }
+  template <typename CertificateChainT = Aws::String>
+  void SetCertificateChain(CertificateChainT&& value) {
+    m_certificateChainHasBeenSet = true;
+    m_certificateChain = std::forward<CertificateChainT>(value);
+  }
+  template <typename CertificateChainT = Aws::String>
+  IssueCertificateResult& WithCertificateChain(CertificateChainT&& value) {
+    SetCertificateChain(std::forward<CertificateChainT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -66,9 +103,15 @@ class IssueCertificateResult {
  private:
   Aws::String m_certificateArn;
 
+  Aws::String m_certificate;
+
+  Aws::String m_certificateChain;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_certificateArnHasBeenSet = false;
+  bool m_certificateHasBeenSet = false;
+  bool m_certificateChainHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

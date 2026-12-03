@@ -8,6 +8,7 @@
 #include <aws/continuum/Continuum_EXPORTS.h>
 #include <aws/continuum/model/ProviderConfiguration.h>
 #include <aws/core/utils/UUID.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
@@ -36,15 +37,9 @@ class CreateIntegrationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>An optional token identifying one create attempt within the caller's account,
-   * Region, and operation. SDKs generate a token when omitted. If a request reaches
-   * the service without a token, the service generates one for that request. Each
-   * request without a token starts a new attempt. To replay an attempt, supply the
-   * same token and identical input. Authorized users and roles in the same account
-   * can retry an attempt this way. Token records are retained for eight hours after
-   * success or terminal failure, including after deletion of a successfully created
-   * integration. Different input with the same token returns
-   * ValidationException.</p>
+   * <p>Optional idempotency token identifying one create attempt within the caller's
+   * account, Region, and operation. The service treats requests with the same token
+   * and identical input as replays of the first attempt.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
@@ -62,7 +57,7 @@ class CreateIntegrationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The name for the integration.</p>
+   * <p>Caller-provided name for the new integration. Unique per account.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
@@ -80,8 +75,7 @@ class CreateIntegrationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The provider-specific configuration required to create the integration. Only
-   * one member may be specified.</p>
+   * <p>Provider-specific configuration. Exactly one union member is set.</p>
    */
   inline const ProviderConfiguration& GetProviderConfiguration() const { return m_providerConfiguration; }
   inline bool ProviderConfigurationHasBeenSet() const { return m_providerConfigurationHasBeenSet; }
@@ -96,15 +90,64 @@ class CreateIntegrationRequest : public ContinuumRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Optional customer managed KMS key ID. If present, Continuum provisions a Miyu
+   * CMK domain on this key and binds the integration's secrets to it.</p>
+   */
+  inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
+  inline bool KmsKeyIdHasBeenSet() const { return m_kmsKeyIdHasBeenSet; }
+  template <typename KmsKeyIdT = Aws::String>
+  void SetKmsKeyId(KmsKeyIdT&& value) {
+    m_kmsKeyIdHasBeenSet = true;
+    m_kmsKeyId = std::forward<KmsKeyIdT>(value);
+  }
+  template <typename KmsKeyIdT = Aws::String>
+  CreateIntegrationRequest& WithKmsKeyId(KmsKeyIdT&& value) {
+    SetKmsKeyId(std::forward<KmsKeyIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Tags to add to the integration when it's created.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
+  inline bool TagsHasBeenSet() const { return m_tagsHasBeenSet; }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetTags(TagsT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags = std::forward<TagsT>(value);
+  }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  CreateIntegrationRequest& WithTags(TagsT&& value) {
+    SetTags(std::forward<TagsT>(value));
+    return *this;
+  }
+  template <typename TagsKeyT = Aws::String, typename TagsValueT = Aws::String>
+  CreateIntegrationRequest& AddTags(TagsKeyT&& key, TagsValueT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags.emplace(std::forward<TagsKeyT>(key), std::forward<TagsValueT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
   Aws::String m_name;
 
   ProviderConfiguration m_providerConfiguration;
+
+  Aws::String m_kmsKeyId;
+
+  Aws::Map<Aws::String, Aws::String> m_tags;
   bool m_clientTokenHasBeenSet = true;
   bool m_nameHasBeenSet = false;
   bool m_providerConfigurationHasBeenSet = false;
+  bool m_kmsKeyIdHasBeenSet = false;
+  bool m_tagsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -79,6 +79,18 @@ Integration& Integration::operator=(const XmlNode& xmlNode) {
 
       m_tagsHasBeenSet = true;
     }
+    XmlNode errorMessageNode = resultNode.FirstChild("ErrorMessage");
+    if (!errorMessageNode.IsNull()) {
+      m_errorMessage = Aws::Utils::Xml::DecodeEscapedXmlText(errorMessageNode.GetText());
+      m_errorMessageHasBeenSet = true;
+    }
+    XmlNode integrationCreateTimeNode = resultNode.FirstChild("IntegrationCreateTime");
+    if (!integrationCreateTimeNode.IsNull()) {
+      m_integrationCreateTime =
+          DateTime(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(integrationCreateTimeNode.GetText()).c_str()).c_str(),
+                   Aws::Utils::DateFormat::ISO_8601);
+      m_integrationCreateTimeHasBeenSet = true;
+    }
     XmlNode dataFilterNode = resultNode.FirstChild("DataFilter");
     if (!dataFilterNode.IsNull()) {
       m_dataFilter = Aws::Utils::Xml::DecodeEscapedXmlText(dataFilterNode.GetText());
@@ -88,6 +100,11 @@ Integration& Integration::operator=(const XmlNode& xmlNode) {
     if (!descriptionNode.IsNull()) {
       m_description = Aws::Utils::Xml::DecodeEscapedXmlText(descriptionNode.GetText());
       m_descriptionHasBeenSet = true;
+    }
+    XmlNode dataRulesNode = resultNode.FirstChild("DataRules");
+    if (!dataRulesNode.IsNull()) {
+      m_dataRules = Aws::Utils::Xml::DecodeEscapedXmlText(dataRulesNode.GetText());
+      m_dataRulesHasBeenSet = true;
     }
     XmlNode createTimeNode = resultNode.FirstChild("CreateTime");
     if (!createTimeNode.IsNull()) {
@@ -105,6 +122,11 @@ Integration& Integration::operator=(const XmlNode& xmlNode) {
       }
 
       m_errorsHasBeenSet = true;
+    }
+    XmlNode statisticsNode = resultNode.FirstChild("Statistics");
+    if (!statisticsNode.IsNull()) {
+      m_statistics = statisticsNode;
+      m_statisticsHasBeenSet = true;
     }
   }
 
@@ -157,12 +179,25 @@ void Integration::OutputToStream(Aws::OStream& oStream, const char* location, un
     }
   }
 
+  if (m_errorMessageHasBeenSet) {
+    oStream << location << index << locationValue << ".ErrorMessage=" << StringUtils::URLEncode(m_errorMessage.c_str()) << "&";
+  }
+
+  if (m_integrationCreateTimeHasBeenSet) {
+    oStream << location << index << locationValue << ".IntegrationCreateTime="
+            << StringUtils::URLEncode(m_integrationCreateTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601).c_str()) << "&";
+  }
+
   if (m_dataFilterHasBeenSet) {
     oStream << location << index << locationValue << ".DataFilter=" << StringUtils::URLEncode(m_dataFilter.c_str()) << "&";
   }
 
   if (m_descriptionHasBeenSet) {
     oStream << location << index << locationValue << ".Description=" << StringUtils::URLEncode(m_description.c_str()) << "&";
+  }
+
+  if (m_dataRulesHasBeenSet) {
+    oStream << location << index << locationValue << ".DataRules=" << StringUtils::URLEncode(m_dataRules.c_str()) << "&";
   }
 
   if (m_createTimeHasBeenSet) {
@@ -177,6 +212,12 @@ void Integration::OutputToStream(Aws::OStream& oStream, const char* location, un
       errorsSs << location << index << locationValue << ".Errors.IntegrationError." << errorsIdx++;
       item.OutputToStream(oStream, errorsSs.str().c_str());
     }
+  }
+
+  if (m_statisticsHasBeenSet) {
+    Aws::StringStream statisticsLocationAndMemberSs;
+    statisticsLocationAndMemberSs << location << index << locationValue << ".Statistics";
+    m_statistics.OutputToStream(oStream, statisticsLocationAndMemberSs.str().c_str());
   }
 
   Aws::StringStream responseMetadataLocationAndMemberSs;
@@ -221,11 +262,21 @@ void Integration::OutputToStream(Aws::OStream& oStream, const char* location) co
       item.OutputToStream(oStream, tagsSs.str().c_str());
     }
   }
+  if (m_errorMessageHasBeenSet) {
+    oStream << location << ".ErrorMessage=" << StringUtils::URLEncode(m_errorMessage.c_str()) << "&";
+  }
+  if (m_integrationCreateTimeHasBeenSet) {
+    oStream << location << ".IntegrationCreateTime="
+            << StringUtils::URLEncode(m_integrationCreateTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601).c_str()) << "&";
+  }
   if (m_dataFilterHasBeenSet) {
     oStream << location << ".DataFilter=" << StringUtils::URLEncode(m_dataFilter.c_str()) << "&";
   }
   if (m_descriptionHasBeenSet) {
     oStream << location << ".Description=" << StringUtils::URLEncode(m_description.c_str()) << "&";
+  }
+  if (m_dataRulesHasBeenSet) {
+    oStream << location << ".DataRules=" << StringUtils::URLEncode(m_dataRules.c_str()) << "&";
   }
   if (m_createTimeHasBeenSet) {
     oStream << location << ".CreateTime=" << StringUtils::URLEncode(m_createTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601).c_str())
@@ -238,6 +289,11 @@ void Integration::OutputToStream(Aws::OStream& oStream, const char* location) co
       errorsSs << location << ".Errors.IntegrationError." << errorsIdx++;
       item.OutputToStream(oStream, errorsSs.str().c_str());
     }
+  }
+  if (m_statisticsHasBeenSet) {
+    Aws::String statisticsLocationAndMember(location);
+    statisticsLocationAndMember += ".Statistics";
+    m_statistics.OutputToStream(oStream, statisticsLocationAndMember.c_str());
   }
   Aws::String responseMetadataLocationAndMember(location);
   responseMetadataLocationAndMember += ".ResponseMetadata";

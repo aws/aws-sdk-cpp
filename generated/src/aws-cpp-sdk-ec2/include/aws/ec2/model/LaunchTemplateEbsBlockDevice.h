@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSStreamFwd.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
+#include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -201,6 +202,27 @@ class LaunchTemplateEbsBlockDevice {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for
+   * Multi-Availability Zone volumes.</p>
+   */
+  inline const MultiAvailabilityZoneVolumeConfiguration& GetMultiAvailabilityZoneConfiguration() const {
+    return m_multiAvailabilityZoneConfiguration;
+  }
+  inline bool MultiAvailabilityZoneConfigurationHasBeenSet() const { return m_multiAvailabilityZoneConfigurationHasBeenSet; }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  void SetMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    m_multiAvailabilityZoneConfigurationHasBeenSet = true;
+    m_multiAvailabilityZoneConfiguration = std::forward<MultiAvailabilityZoneConfigurationT>(value);
+  }
+  template <typename MultiAvailabilityZoneConfigurationT = MultiAvailabilityZoneVolumeConfiguration>
+  LaunchTemplateEbsBlockDevice& WithMultiAvailabilityZoneConfiguration(MultiAvailabilityZoneConfigurationT&& value) {
+    SetMultiAvailabilityZoneConfiguration(std::forward<MultiAvailabilityZoneConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   bool m_encrypted{false};
 
@@ -221,6 +243,8 @@ class LaunchTemplateEbsBlockDevice {
   int m_volumeInitializationRate{0};
 
   int m_ebsCardIndex{0};
+
+  MultiAvailabilityZoneVolumeConfiguration m_multiAvailabilityZoneConfiguration;
   bool m_encryptedHasBeenSet = false;
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_iopsHasBeenSet = false;
@@ -231,6 +255,7 @@ class LaunchTemplateEbsBlockDevice {
   bool m_throughputHasBeenSet = false;
   bool m_volumeInitializationRateHasBeenSet = false;
   bool m_ebsCardIndexHasBeenSet = false;
+  bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

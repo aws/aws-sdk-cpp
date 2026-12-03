@@ -4,30 +4,24 @@
  */
 
 #include <aws/athena/model/DeleteDataCatalogRequest.h>
+#include <aws/core/http/URI.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 
 #include <utility>
 
 using namespace Aws::Athena::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
+using namespace Aws::Http;
 
-Aws::String DeleteDataCatalogRequest::SerializePayload() const {
-  JsonValue payload;
+Aws::String DeleteDataCatalogRequest::SerializePayload() const { return {}; }
 
-  if (m_nameHasBeenSet) {
-    payload.WithString("Name", m_name);
-  }
-
+void DeleteDataCatalogRequest::AddQueryStringParameters(URI& uri) const {
+  Aws::StringStream ss;
   if (m_deleteCatalogOnlyHasBeenSet) {
-    payload.WithBool("DeleteCatalogOnly", m_deleteCatalogOnly);
+    ss << m_deleteCatalogOnly;
+    uri.AddQueryStringParameter("DeleteCatalogOnly", ss.str());
+    ss.str("");
   }
-
-  return payload.View().WriteReadable();
-}
-
-Aws::Http::HeaderValueCollection DeleteDataCatalogRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.DeleteDataCatalog"));
-  return headers;
 }

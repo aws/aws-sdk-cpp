@@ -1313,6 +1313,26 @@ class ModifyDBClusterRequest : public RDSRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB
+   * cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves,
+   * in ascending order of wave number.</p> <p>You can set this only for a DB cluster
+   * that belongs to a DB cluster group.</p> <p>Constraints: Must be a value from 1
+   * to 10.</p>
+   */
+  inline int GetDBClusterGroupUpgradeWave() const { return m_dBClusterGroupUpgradeWave; }
+  inline bool DBClusterGroupUpgradeWaveHasBeenSet() const { return m_dBClusterGroupUpgradeWaveHasBeenSet; }
+  inline void SetDBClusterGroupUpgradeWave(int value) {
+    m_dBClusterGroupUpgradeWaveHasBeenSet = true;
+    m_dBClusterGroupUpgradeWave = value;
+  }
+  inline ModifyDBClusterRequest& WithDBClusterGroupUpgradeWave(int value) {
+    SetDBClusterGroupUpgradeWave(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_dBClusterIdentifier;
 
@@ -1415,6 +1435,8 @@ class ModifyDBClusterRequest : public RDSRequest {
   bool m_enableVPCNetworking{false};
 
   Aws::String m_dBSubnetGroupName;
+
+  int m_dBClusterGroupUpgradeWave{0};
   bool m_dBClusterIdentifierHasBeenSet = false;
   bool m_newDBClusterIdentifierHasBeenSet = false;
   bool m_applyImmediatelyHasBeenSet = false;
@@ -1466,6 +1488,7 @@ class ModifyDBClusterRequest : public RDSRequest {
   bool m_enableInternetAccessGatewayHasBeenSet = false;
   bool m_enableVPCNetworkingHasBeenSet = false;
   bool m_dBSubnetGroupNameHasBeenSet = false;
+  bool m_dBClusterGroupUpgradeWaveHasBeenSet = false;
 };
 
 }  // namespace Model

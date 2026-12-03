@@ -19,6 +19,7 @@ static const int AUTO_HASH = HashingUtils::HashString("AUTO");
 static const int GP2_HASH = HashingUtils::HashString("GP2");
 static const int GP3_HASH = HashingUtils::HashString("GP3");
 static const int IO1_HASH = HashingUtils::HashString("IO1");
+static const int IO2_HASH = HashingUtils::HashString("IO2");
 static const int SC1_HASH = HashingUtils::HashString("SC1");
 static const int ST1_HASH = HashingUtils::HashString("ST1");
 static const int STANDARD_HASH = HashingUtils::HashString("STANDARD");
@@ -34,6 +35,8 @@ ReplicationConfigurationReplicatedDiskStagingDiskType GetReplicationConfiguratio
     return ReplicationConfigurationReplicatedDiskStagingDiskType::GP3;
   } else if (hashCode == IO1_HASH) {
     return ReplicationConfigurationReplicatedDiskStagingDiskType::IO1;
+  } else if (hashCode == IO2_HASH) {
+    return ReplicationConfigurationReplicatedDiskStagingDiskType::IO2;
   } else if (hashCode == SC1_HASH) {
     return ReplicationConfigurationReplicatedDiskStagingDiskType::SC1;
   } else if (hashCode == ST1_HASH) {
@@ -63,6 +66,8 @@ Aws::String GetNameForReplicationConfigurationReplicatedDiskStagingDiskType(
       return "GP3";
     case ReplicationConfigurationReplicatedDiskStagingDiskType::IO1:
       return "IO1";
+    case ReplicationConfigurationReplicatedDiskStagingDiskType::IO2:
+      return "IO2";
     case ReplicationConfigurationReplicatedDiskStagingDiskType::SC1:
       return "SC1";
     case ReplicationConfigurationReplicatedDiskStagingDiskType::ST1:

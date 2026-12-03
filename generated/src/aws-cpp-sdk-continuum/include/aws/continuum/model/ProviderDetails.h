@@ -22,7 +22,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Provider-specific details for an integration. Only one member will be
+ * <p>Provider-specific details for an integration. Exactly one member is
  * present.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ProviderDetails">AWS
  * API Reference</a></p>

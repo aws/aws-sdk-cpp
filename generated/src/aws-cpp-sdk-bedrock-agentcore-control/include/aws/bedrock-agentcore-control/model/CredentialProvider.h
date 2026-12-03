@@ -8,6 +8,7 @@
 #include <aws/bedrock-agentcore-control/model/ApiKeyCredentialProvider.h>
 #include <aws/bedrock-agentcore-control/model/IamCredentialProvider.h>
 #include <aws/bedrock-agentcore-control/model/OAuthCredentialProvider.h>
+#include <aws/bedrock-agentcore-control/model/SvidCredentialProvider.h>
 
 #include <utility>
 
@@ -91,15 +92,37 @@ class CredentialProvider {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a
+   * JWT-SVID to authenticate with the target endpoint.</p>
+   */
+  inline const SvidCredentialProvider& GetSvidCredentialProvider() const { return m_svidCredentialProvider; }
+  inline bool SvidCredentialProviderHasBeenSet() const { return m_svidCredentialProviderHasBeenSet; }
+  template <typename SvidCredentialProviderT = SvidCredentialProvider>
+  void SetSvidCredentialProvider(SvidCredentialProviderT&& value) {
+    m_svidCredentialProviderHasBeenSet = true;
+    m_svidCredentialProvider = std::forward<SvidCredentialProviderT>(value);
+  }
+  template <typename SvidCredentialProviderT = SvidCredentialProvider>
+  CredentialProvider& WithSvidCredentialProvider(SvidCredentialProviderT&& value) {
+    SetSvidCredentialProvider(std::forward<SvidCredentialProviderT>(value));
+    return *this;
+  }
+  ///@}
  private:
   OAuthCredentialProvider m_oauthCredentialProvider;
 
   ApiKeyCredentialProvider m_apiKeyCredentialProvider;
 
   IamCredentialProvider m_iamCredentialProvider;
+
+  SvidCredentialProvider m_svidCredentialProvider;
   bool m_oauthCredentialProviderHasBeenSet = false;
   bool m_apiKeyCredentialProviderHasBeenSet = false;
   bool m_iamCredentialProviderHasBeenSet = false;
+  bool m_svidCredentialProviderHasBeenSet = false;
 };
 
 }  // namespace Model

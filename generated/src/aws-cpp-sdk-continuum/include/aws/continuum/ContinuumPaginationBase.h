@@ -11,8 +11,12 @@
 #include <aws/continuum/model/ListCodeIssueArtifactsPaginationTraits.h>
 #include <aws/continuum/model/ListCodeIssuesPaginationTraits.h>
 #include <aws/continuum/model/ListCodeScansPaginationTraits.h>
+#include <aws/continuum/model/ListDecisionEvidencePaginationTraits.h>
 #include <aws/continuum/model/ListEnvironmentsPaginationTraits.h>
 #include <aws/continuum/model/ListIntegrationsPaginationTraits.h>
+#include <aws/continuum/model/ListPackageDecisionsPaginationTraits.h>
+#include <aws/continuum/model/ListSupplyChainPoliciesPaginationTraits.h>
+#include <aws/continuum/model/ListSupplyChainPolicyExceptionsPaginationTraits.h>
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/utils/pagination/Paginator.h>
 
@@ -95,6 +99,18 @@ class ContinuumPaginationBase {
   }
 
   /**
+   * Create a paginator for ListDecisionEvidence operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDecisionEvidenceRequest,
+                                    Pagination::ListDecisionEvidencePaginationTraits<DerivedClient>>
+  ListDecisionEvidencePaginator(const Model::ListDecisionEvidenceRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDecisionEvidenceRequest,
+                                             Pagination::ListDecisionEvidencePaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
    * Create a paginator for ListEnvironments operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListEnvironmentsRequest,
@@ -116,6 +132,42 @@ class ContinuumPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIntegrationsRequest,
                                              Pagination::ListIntegrationsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                           request};
+  }
+
+  /**
+   * Create a paginator for ListPackageDecisions operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPackageDecisionsRequest,
+                                    Pagination::ListPackageDecisionsPaginationTraits<DerivedClient>>
+  ListPackageDecisionsPaginator(const Model::ListPackageDecisionsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPackageDecisionsRequest,
+                                             Pagination::ListPackageDecisionsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListSupplyChainPolicies operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupplyChainPoliciesRequest,
+                                    Pagination::ListSupplyChainPoliciesPaginationTraits<DerivedClient>>
+  ListSupplyChainPoliciesPaginator(const Model::ListSupplyChainPoliciesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupplyChainPoliciesRequest,
+                                             Pagination::ListSupplyChainPoliciesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListSupplyChainPolicyExceptions operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupplyChainPolicyExceptionsRequest,
+                                    Pagination::ListSupplyChainPolicyExceptionsPaginationTraits<DerivedClient>>
+  ListSupplyChainPolicyExceptionsPaginator(const Model::ListSupplyChainPolicyExceptionsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupplyChainPolicyExceptionsRequest,
+                                             Pagination::ListSupplyChainPolicyExceptionsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 };
 }  // namespace Continuum

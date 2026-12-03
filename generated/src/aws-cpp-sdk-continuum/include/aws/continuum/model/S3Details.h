@@ -21,7 +21,7 @@ namespace Model {
 
 /**
  * <p>Public details for a customer-managed S3 integration. The sensitive external
- * ID is intentionally omitted.</p><p><h3>See Also:</h3>   <a
+ * ID is omitted.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/S3Details">AWS
  * API Reference</a></p>
  */

@@ -22,6 +22,7 @@ static const int CONCURRENT_MODIFICATION_HASH = HashingUtils::HashString("Concur
 static const int FEATURE_DISABLED_HASH = HashingUtils::HashString("FeatureDisabled");
 static const int INVALID_AUTHENTICATION_CODE_HASH = HashingUtils::HashString("InvalidAuthenticationCode");
 static const int INVALID_USER_TYPE_HASH = HashingUtils::HashString("InvalidUserType");
+static const int ORGANIZATION_LEVEL_RESOURCES_EXIST_HASH = HashingUtils::HashString("OrganizationLevelResourcesExistException");
 static const int MALFORMED_POLICY_DOCUMENT_HASH = HashingUtils::HashString("MalformedPolicyDocument");
 static const int NAME_CONFLICT_HASH = HashingUtils::HashString("NameConflict");
 static const int SERVICE_NOT_SUPPORTED_HASH = HashingUtils::HashString("NotSupportedService");
@@ -72,6 +73,8 @@ AWSError<CoreErrors> GetErrorForName(const char* errorName) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(IAMErrors::INVALID_AUTHENTICATION_CODE), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == INVALID_USER_TYPE_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(IAMErrors::INVALID_USER_TYPE), RetryableType::NOT_RETRYABLE);
+  } else if (hashCode == ORGANIZATION_LEVEL_RESOURCES_EXIST_HASH) {
+    return AWSError<CoreErrors>(static_cast<CoreErrors>(IAMErrors::ORGANIZATION_LEVEL_RESOURCES_EXIST), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == MALFORMED_POLICY_DOCUMENT_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(IAMErrors::MALFORMED_POLICY_DOCUMENT), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == NAME_CONFLICT_HASH) {

@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Budgets {
 namespace Model {
-enum class ActionType { NOT_SET, APPLY_IAM_POLICY, APPLY_SCP_POLICY, RUN_SSM_DOCUMENTS };
+enum class ActionType { NOT_SET, APPLY_IAM_POLICY, APPLY_SCP_POLICY, RUN_SSM_DOCUMENTS, BLOCK_SERVICE };
 
 namespace ActionTypeMapper {
 AWS_BUDGETS_API ActionType GetActionTypeForName(const Aws::String& name);

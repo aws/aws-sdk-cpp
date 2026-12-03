@@ -25,9 +25,3 @@ Aws::String BatchGetNamedQueryRequest::SerializePayload() const {
 
   return payload.View().WriteReadable();
 }
-
-Aws::Http::HeaderValueCollection BatchGetNamedQueryRequest::GetRequestSpecificHeaders() const {
-  Aws::Http::HeaderValueCollection headers;
-  headers.insert(Aws::Http::HeaderValuePair("X-Amz-Target", "AmazonAthena.BatchGetNamedQuery"));
-  return headers;
-}

@@ -84,6 +84,24 @@ class UpdateAgentRuntimeResult {
 
   ///@{
   /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that the
+   * updated AgentCore Runtime uses.</p>
+   */
+  inline const Aws::String& GetWorkloadIdentityTemplateArn() const { return m_workloadIdentityTemplateArn; }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  void SetWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    m_workloadIdentityTemplateArnHasBeenSet = true;
+    m_workloadIdentityTemplateArn = std::forward<WorkloadIdentityTemplateArnT>(value);
+  }
+  template <typename WorkloadIdentityTemplateArnT = Aws::String>
+  UpdateAgentRuntimeResult& WithWorkloadIdentityTemplateArn(WorkloadIdentityTemplateArnT&& value) {
+    SetWorkloadIdentityTemplateArn(std::forward<WorkloadIdentityTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The version of the updated AgentCore Runtime.</p>
    */
   inline const Aws::String& GetAgentRuntimeVersion() const { return m_agentRuntimeVersion; }
@@ -171,6 +189,8 @@ class UpdateAgentRuntimeResult {
 
   WorkloadIdentityDetails m_workloadIdentityDetails;
 
+  Aws::String m_workloadIdentityTemplateArn;
+
   Aws::String m_agentRuntimeVersion;
 
   Aws::Utils::DateTime m_createdAt{};
@@ -184,6 +204,7 @@ class UpdateAgentRuntimeResult {
   bool m_agentRuntimeArnHasBeenSet = false;
   bool m_agentRuntimeIdHasBeenSet = false;
   bool m_workloadIdentityDetailsHasBeenSet = false;
+  bool m_workloadIdentityTemplateArnHasBeenSet = false;
   bool m_agentRuntimeVersionHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_lastUpdatedAtHasBeenSet = false;

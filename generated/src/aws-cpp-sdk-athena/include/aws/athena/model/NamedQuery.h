@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/athena/Athena_EXPORTS.h>
+#include <aws/athena/model/NamedQueryCompatibilityResult.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
@@ -139,6 +140,25 @@ class NamedQuery {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The result of translating the named query to DuckDB, if a translation has
+   * been performed.</p>
+   */
+  inline const NamedQueryCompatibilityResult& GetCompatibilityResult() const { return m_compatibilityResult; }
+  inline bool CompatibilityResultHasBeenSet() const { return m_compatibilityResultHasBeenSet; }
+  template <typename CompatibilityResultT = NamedQueryCompatibilityResult>
+  void SetCompatibilityResult(CompatibilityResultT&& value) {
+    m_compatibilityResultHasBeenSet = true;
+    m_compatibilityResult = std::forward<CompatibilityResultT>(value);
+  }
+  template <typename CompatibilityResultT = NamedQueryCompatibilityResult>
+  NamedQuery& WithCompatibilityResult(CompatibilityResultT&& value) {
+    SetCompatibilityResult(std::forward<CompatibilityResultT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -151,12 +171,15 @@ class NamedQuery {
   Aws::String m_namedQueryId;
 
   Aws::String m_workGroup;
+
+  NamedQueryCompatibilityResult m_compatibilityResult;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_databaseHasBeenSet = false;
   bool m_queryStringHasBeenSet = false;
   bool m_namedQueryIdHasBeenSet = false;
   bool m_workGroupHasBeenSet = false;
+  bool m_compatibilityResultHasBeenSet = false;
 };
 
 }  // namespace Model

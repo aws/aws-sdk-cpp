@@ -52,7 +52,7 @@ class S3Configuration {
 
   ///@{
   /**
-   * <p>Role Continuum will assume to read from the source bucket.</p>
+   * <p>IAM role Continuum assumes to read from the source bucket.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
@@ -70,7 +70,8 @@ class S3Configuration {
 
   ///@{
   /**
-   * <p>Caller-provided external ID required by the role trust policy.</p>
+   * <p>Caller-provided external ID required by the role's trust policy. Sensitive;
+   * never returned on read operations.</p>
    */
   inline const Aws::String& GetExternalId() const { return m_externalId; }
   inline bool ExternalIdHasBeenSet() const { return m_externalIdHasBeenSet; }

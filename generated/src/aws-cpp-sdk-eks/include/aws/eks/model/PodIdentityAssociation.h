@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/eks/EKS_EXPORTS.h>
+#include <aws/eks/model/WorkloadIdentityConfigResponse.h>
 
 #include <utility>
 
@@ -340,6 +341,27 @@ class PodIdentityAssociation {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The workload identity configuration of the association. This object is absent
+   * if workload identity was never configured for the association. It shows the
+   * stored configuration. After a change, workloads that are already running might
+   * use the previous configuration until their current session expires.</p>
+   */
+  inline const WorkloadIdentityConfigResponse& GetWorkloadIdentityConfig() const { return m_workloadIdentityConfig; }
+  inline bool WorkloadIdentityConfigHasBeenSet() const { return m_workloadIdentityConfigHasBeenSet; }
+  template <typename WorkloadIdentityConfigT = WorkloadIdentityConfigResponse>
+  void SetWorkloadIdentityConfig(WorkloadIdentityConfigT&& value) {
+    m_workloadIdentityConfigHasBeenSet = true;
+    m_workloadIdentityConfig = std::forward<WorkloadIdentityConfigT>(value);
+  }
+  template <typename WorkloadIdentityConfigT = WorkloadIdentityConfigResponse>
+  PodIdentityAssociation& WithWorkloadIdentityConfig(WorkloadIdentityConfigT&& value) {
+    SetWorkloadIdentityConfig(std::forward<WorkloadIdentityConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clusterName;
 
@@ -368,6 +390,8 @@ class PodIdentityAssociation {
   Aws::String m_externalId;
 
   Aws::String m_policy;
+
+  WorkloadIdentityConfigResponse m_workloadIdentityConfig;
   bool m_clusterNameHasBeenSet = false;
   bool m_namespaceHasBeenSet = false;
   bool m_serviceAccountHasBeenSet = false;
@@ -382,6 +406,7 @@ class PodIdentityAssociation {
   bool m_targetRoleArnHasBeenSet = false;
   bool m_externalIdHasBeenSet = false;
   bool m_policyHasBeenSet = false;
+  bool m_workloadIdentityConfigHasBeenSet = false;
 };
 
 }  // namespace Model

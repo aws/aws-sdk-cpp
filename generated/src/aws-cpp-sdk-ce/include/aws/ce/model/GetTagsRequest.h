@@ -169,11 +169,12 @@ class GetTagsRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>This field is only used when SortBy is provided in the request. The maximum
-   * number of objects that are returned for this request. If MaxResults isn't
-   * specified with SortBy, the request returns 1000 results as the default value for
-   * this parameter.</p> <p>For <code>GetTags</code>, MaxResults has an upper quota
-   * of 1000.</p>
+   * <p>The maximum number of objects that are returned for this request. If
+   * MaxResults isn't specified with SortBy, the request returns 1000 results as the
+   * default value for this parameter. You can use this field only when you specify
+   * SortBy in the request. If you specify a nonzero MaxResults without SortBy, the
+   * request fails with a <code>ValidationException</code>.</p> <p>For
+   * <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }

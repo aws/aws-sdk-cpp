@@ -25,7 +25,8 @@ enum class PostRegisterServiceSupportedService {
   azureidentity,
   mcpserversigv4,
   remoteagent,
-  remoteagentsigv4
+  remoteagentsigv4,
+  agentspace
 };
 
 namespace PostRegisterServiceSupportedServiceMapper {

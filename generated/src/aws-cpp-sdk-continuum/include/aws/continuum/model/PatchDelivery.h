@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/continuum/Continuum_EXPORTS.h>
+#include <aws/continuum/model/DeliveredChangeRequest.h>
 #include <aws/continuum/model/DeliveryStatus.h>
 #include <aws/continuum/model/DestinationTarget.h>
 #include <aws/core/utils/DateTime.h>
@@ -88,15 +89,38 @@ class PatchDelivery {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The pull request (GitHub) or merge request (GitLab) this patch was delivered
+   * as, as Continuum last read it from the provider. Absent until Continuum first
+   * reads it, and for deliveries that are not a pull or merge request.</p>
+   */
+  inline const DeliveredChangeRequest& GetChangeRequest() const { return m_changeRequest; }
+  inline bool ChangeRequestHasBeenSet() const { return m_changeRequestHasBeenSet; }
+  template <typename ChangeRequestT = DeliveredChangeRequest>
+  void SetChangeRequest(ChangeRequestT&& value) {
+    m_changeRequestHasBeenSet = true;
+    m_changeRequest = std::forward<ChangeRequestT>(value);
+  }
+  template <typename ChangeRequestT = DeliveredChangeRequest>
+  PatchDelivery& WithChangeRequest(ChangeRequestT&& value) {
+    SetChangeRequest(std::forward<ChangeRequestT>(value));
+    return *this;
+  }
+  ///@}
  private:
   DeliveryStatus m_status{DeliveryStatus::NOT_SET};
 
   DestinationTarget m_target;
 
   Aws::Utils::DateTime m_updatedAt{};
+
+  DeliveredChangeRequest m_changeRequest;
   bool m_statusHasBeenSet = false;
   bool m_targetHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
+  bool m_changeRequestHasBeenSet = false;
 };
 
 }  // namespace Model

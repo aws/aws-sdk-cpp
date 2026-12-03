@@ -34,6 +34,7 @@ static const int azureidentity_HASH = HashingUtils::HashString("azureidentity");
 static const int mcpserversigv4_HASH = HashingUtils::HashString("mcpserversigv4");
 static const int remoteagent_HASH = HashingUtils::HashString("remoteagent");
 static const int remoteagentsigv4_HASH = HashingUtils::HashString("remoteagentsigv4");
+static const int agentspace_HASH = HashingUtils::HashString("agentspace");
 
 Service GetServiceForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -75,6 +76,8 @@ Service GetServiceForName(const Aws::String& name) {
     return Service::remoteagent;
   } else if (hashCode == remoteagentsigv4_HASH) {
     return Service::remoteagentsigv4;
+  } else if (hashCode == agentspace_HASH) {
+    return Service::agentspace;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -127,6 +130,8 @@ Aws::String GetNameForService(Service enumValue) {
       return "remoteagent";
     case Service::remoteagentsigv4:
       return "remoteagentsigv4";
+    case Service::agentspace:
+      return "agentspace";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

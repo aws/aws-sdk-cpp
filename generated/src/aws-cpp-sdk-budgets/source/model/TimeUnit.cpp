@@ -16,6 +16,7 @@ namespace Model {
 namespace TimeUnitMapper {
 
 static const int DAILY_HASH = HashingUtils::HashString("DAILY");
+static const int WEEKLY_HASH = HashingUtils::HashString("WEEKLY");
 static const int MONTHLY_HASH = HashingUtils::HashString("MONTHLY");
 static const int QUARTERLY_HASH = HashingUtils::HashString("QUARTERLY");
 static const int ANNUALLY_HASH = HashingUtils::HashString("ANNUALLY");
@@ -25,6 +26,8 @@ TimeUnit GetTimeUnitForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == DAILY_HASH) {
     return TimeUnit::DAILY;
+  } else if (hashCode == WEEKLY_HASH) {
+    return TimeUnit::WEEKLY;
   } else if (hashCode == MONTHLY_HASH) {
     return TimeUnit::MONTHLY;
   } else if (hashCode == QUARTERLY_HASH) {
@@ -49,6 +52,8 @@ Aws::String GetNameForTimeUnit(TimeUnit enumValue) {
       return {};
     case TimeUnit::DAILY:
       return "DAILY";
+    case TimeUnit::WEEKLY:
+      return "WEEKLY";
     case TimeUnit::MONTHLY:
       return "MONTHLY";
     case TimeUnit::QUARTERLY:

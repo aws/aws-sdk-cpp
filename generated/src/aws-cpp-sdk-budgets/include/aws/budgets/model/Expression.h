@@ -7,6 +7,7 @@
 #include <aws/budgets/Budgets_EXPORTS.h>
 #include <aws/budgets/model/CostCategoryValues.h>
 #include <aws/budgets/model/ExpressionDimensionValues.h>
+#include <aws/budgets/model/IdentityCenterAttributeValues.h>
 #include <aws/budgets/model/ProductAttributeValues.h>
 #include <aws/budgets/model/TagValues.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -122,6 +123,25 @@ class Expression {
 
   ///@{
   /**
+   * <p>The filter that limits results based on the attributes of IAM Identity Center
+   * users.</p>
+   */
+  inline const IdentityCenterAttributeValues& GetIdentityCenterAttributes() const { return m_identityCenterAttributes; }
+  inline bool IdentityCenterAttributesHasBeenSet() const { return m_identityCenterAttributesHasBeenSet; }
+  template <typename IdentityCenterAttributesT = IdentityCenterAttributeValues>
+  void SetIdentityCenterAttributes(IdentityCenterAttributesT&& value) {
+    m_identityCenterAttributesHasBeenSet = true;
+    m_identityCenterAttributes = std::forward<IdentityCenterAttributesT>(value);
+  }
+  template <typename IdentityCenterAttributesT = IdentityCenterAttributeValues>
+  Expression& WithIdentityCenterAttributes(IdentityCenterAttributesT&& value) {
+    SetIdentityCenterAttributes(std::forward<IdentityCenterAttributesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The specific Tag to use for Expression.</p>
    */
   inline const TagValues& GetTags() const { return m_tags; }
@@ -183,6 +203,8 @@ class Expression {
 
   ExpressionDimensionValues m_dimensions;
 
+  IdentityCenterAttributeValues m_identityCenterAttributes;
+
   TagValues m_tags;
 
   CostCategoryValues m_costCategories;
@@ -192,6 +214,7 @@ class Expression {
   bool m_andHasBeenSet = false;
   bool m_notHasBeenSet = false;
   bool m_dimensionsHasBeenSet = false;
+  bool m_identityCenterAttributesHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_costCategoriesHasBeenSet = false;
   bool m_productAttributesHasBeenSet = false;

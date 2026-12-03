@@ -16,11 +16,14 @@ namespace Model {
 namespace AnyResourceSupportedTypesMapper {
 
 static const int TABLE_HASH = HashingUtils::HashString("TABLE");
+static const int ALL_HASH = HashingUtils::HashString("ALL");
 
 AnyResourceSupportedTypes GetAnyResourceSupportedTypesForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == TABLE_HASH) {
     return AnyResourceSupportedTypes::TABLE;
+  } else if (hashCode == ALL_HASH) {
+    return AnyResourceSupportedTypes::ALL;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForAnyResourceSupportedTypes(AnyResourceSupportedTypes enumVa
       return {};
     case AnyResourceSupportedTypes::TABLE:
       return "TABLE";
+    case AnyResourceSupportedTypes::ALL:
+      return "ALL";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

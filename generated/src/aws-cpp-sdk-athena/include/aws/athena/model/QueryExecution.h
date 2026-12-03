@@ -5,6 +5,9 @@
 
 #pragma once
 #include <aws/athena/Athena_EXPORTS.h>
+#include <aws/athena/model/CompatibilityContext.h>
+#include <aws/athena/model/CompatibilityResult.h>
+#include <aws/athena/model/EngineConfiguration.h>
 #include <aws/athena/model/EngineVersion.h>
 #include <aws/athena/model/ManagedQueryResultsConfiguration.h>
 #include <aws/athena/model/QueryExecutionContext.h>
@@ -314,6 +317,65 @@ class QueryExecution {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The effective engine configuration that was applied to the query, such as the
+   * minimum and maximum number of DPUs used when the query runs in a capacity
+   * reservation.</p>
+   */
+  inline const EngineConfiguration& GetEngineConfiguration() const { return m_engineConfiguration; }
+  inline bool EngineConfigurationHasBeenSet() const { return m_engineConfigurationHasBeenSet; }
+  template <typename EngineConfigurationT = EngineConfiguration>
+  void SetEngineConfiguration(EngineConfigurationT&& value) {
+    m_engineConfigurationHasBeenSet = true;
+    m_engineConfiguration = std::forward<EngineConfigurationT>(value);
+  }
+  template <typename EngineConfigurationT = EngineConfiguration>
+  QueryExecution& WithEngineConfiguration(EngineConfigurationT&& value) {
+    SetEngineConfiguration(std::forward<EngineConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The result of translating this query to DuckDB, and of validating the
+   * translated query, if performed. Returned only for queries in the
+   * <code>SUCCEEDED</code> state.</p>
+   */
+  inline const CompatibilityResult& GetCompatibilityResult() const { return m_compatibilityResult; }
+  inline bool CompatibilityResultHasBeenSet() const { return m_compatibilityResultHasBeenSet; }
+  template <typename CompatibilityResultT = CompatibilityResult>
+  void SetCompatibilityResult(CompatibilityResultT&& value) {
+    m_compatibilityResultHasBeenSet = true;
+    m_compatibilityResult = std::forward<CompatibilityResultT>(value);
+  }
+  template <typename CompatibilityResultT = CompatibilityResult>
+  QueryExecution& WithCompatibilityResult(CompatibilityResultT&& value) {
+    SetCompatibilityResult(std::forward<CompatibilityResultT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>For a query that ran on DuckDB as part of a compatibility validation,
+   * identifies the original query that it was translated from.</p>
+   */
+  inline const CompatibilityContext& GetCompatibilityContext() const { return m_compatibilityContext; }
+  inline bool CompatibilityContextHasBeenSet() const { return m_compatibilityContextHasBeenSet; }
+  template <typename CompatibilityContextT = CompatibilityContext>
+  void SetCompatibilityContext(CompatibilityContextT&& value) {
+    m_compatibilityContextHasBeenSet = true;
+    m_compatibilityContext = std::forward<CompatibilityContextT>(value);
+  }
+  template <typename CompatibilityContextT = CompatibilityContext>
+  QueryExecution& WithCompatibilityContext(CompatibilityContextT&& value) {
+    SetCompatibilityContext(std::forward<CompatibilityContextT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_queryExecutionId;
 
@@ -342,6 +404,12 @@ class QueryExecution {
   Aws::String m_substatementType;
 
   QueryResultsS3AccessGrantsConfiguration m_queryResultsS3AccessGrantsConfiguration;
+
+  EngineConfiguration m_engineConfiguration;
+
+  CompatibilityResult m_compatibilityResult;
+
+  CompatibilityContext m_compatibilityContext;
   bool m_queryExecutionIdHasBeenSet = false;
   bool m_queryHasBeenSet = false;
   bool m_statementTypeHasBeenSet = false;
@@ -356,6 +424,9 @@ class QueryExecution {
   bool m_executionParametersHasBeenSet = false;
   bool m_substatementTypeHasBeenSet = false;
   bool m_queryResultsS3AccessGrantsConfigurationHasBeenSet = false;
+  bool m_engineConfigurationHasBeenSet = false;
+  bool m_compatibilityResultHasBeenSet = false;
+  bool m_compatibilityContextHasBeenSet = false;
 };
 
 }  // namespace Model

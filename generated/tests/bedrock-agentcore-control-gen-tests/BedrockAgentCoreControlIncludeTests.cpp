@@ -34,6 +34,7 @@
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeArtifact.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeEndpoint.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeEndpointStatus.h>
+#include <aws/bedrock-agentcore-control/model/AgentRuntimeQuarantineStatus.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeStatus.h>
 #include <aws/bedrock-agentcore-control/model/AgentRuntimeVersionSummary.h>
 #include <aws/bedrock-agentcore-control/model/AgentSkillsDescriptor.h>
@@ -182,6 +183,7 @@
 #include <aws/bedrock-agentcore-control/model/CreatePaymentManagerResult.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyEngineRequest.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyEngineResult.h>
+#include <aws/bedrock-agentcore-control/model/CreatePolicyInformationProviderConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyRequest.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/CreateRegistryRecordRequest.h>
@@ -745,6 +747,14 @@
 #include <aws/bedrock-agentcore-control/model/PolicyGenerationDetails.h>
 #include <aws/bedrock-agentcore-control/model/PolicyGenerationStatus.h>
 #include <aws/bedrock-agentcore-control/model/PolicyGenerationSummary.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderApiKeyCredentialProvider.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderCapability.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderCredentialProvider.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderIamCredentials.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderMethod.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderParameterType.h>
+#include <aws/bedrock-agentcore-control/model/PolicyInformationProviderParameterTypeName.h>
 #include <aws/bedrock-agentcore-control/model/PolicyStatement.h>
 #include <aws/bedrock-agentcore-control/model/PolicyStatus.h>
 #include <aws/bedrock-agentcore-control/model/PolicySummary.h>
@@ -861,6 +871,8 @@
 #include <aws/bedrock-agentcore-control/model/SummaryMemoryStrategyInput.h>
 #include <aws/bedrock-agentcore-control/model/SummaryOverrideConfigurationInput.h>
 #include <aws/bedrock-agentcore-control/model/SummaryOverrideConsolidationConfigurationInput.h>
+#include <aws/bedrock-agentcore-control/model/SvidCredentialProvider.h>
+#include <aws/bedrock-agentcore-control/model/SvidSigningAlgorithm.h>
 #include <aws/bedrock-agentcore-control/model/SynchronizationConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/SynchronizationType.h>
 #include <aws/bedrock-agentcore-control/model/SynchronizeGatewayTargetsRequest.h>
@@ -935,6 +947,7 @@
 #include <aws/bedrock-agentcore-control/model/UpdatePaymentManagerResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyEngineRequest.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyEngineResult.h>
+#include <aws/bedrock-agentcore-control/model/UpdatePolicyInformationProviderConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyRequest.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdateRegistryRecordRequest.h>
@@ -958,6 +971,8 @@
 #include <aws/bedrock-agentcore-control/model/UpdatedHarnessMemoryConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/UpdatedMcpDescriptor.h>
 #include <aws/bedrock-agentcore-control/model/UpdatedMcpDescriptorFields.h>
+#include <aws/bedrock-agentcore-control/model/UpdatedPolicyInformationProviderConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/UpdatedPolicyInformationProviderUrl.h>
 #include <aws/bedrock-agentcore-control/model/UpdatedServerDefinition.h>
 #include <aws/bedrock-agentcore-control/model/UpdatedSkillDefinition.h>
 #include <aws/bedrock-agentcore-control/model/UpdatedSkillMdDefinition.h>

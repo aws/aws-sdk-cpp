@@ -22,7 +22,11 @@ enum class SourceType {
   db_proxy,
   blue_green_deployment,
   db_shard_group,
-  zero_etl
+  zero_etl,
+  db_cluster_group,
+  integration_s3tables,
+  db_cluster_group_snapshot,
+  data_group
 };
 
 namespace SourceTypeMapper {
