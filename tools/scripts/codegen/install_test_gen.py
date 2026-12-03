@@ -100,10 +100,11 @@ class InstallTestGen(object):
         comp_list = " ".join(sorted(set(filter(None, components))))
         block = (
             f"{GENERATED_BLOCK_START}\n"
-            f"find_package(AWSSDK REQUIRED COMPONENTS core {comp_list})\n"
+            f"set(all_services core {comp_list})\n"
+            f"find_package(AWSSDK CONFIG REQUIRED COMPONENTS ${{all_services}})\n"
+            f"list(TRANSFORM all_services PREPEND \"AWS::\")\n"
             f"add_executable(all_services_test all_services_test.cpp)\n"
-            f"target_link_libraries(all_services_test ${{AWSSDK_LINK_LIBRARIES}})\n"
-            f"target_include_directories(all_services_test PRIVATE ${{AWSSDK_INCLUDE_DIRS}})\n"
+            f"target_link_libraries(all_services_test PRIVATE ${{all_services}})\n"
         )
         with open(CMAKE, "r") as f:
             content = f.read()
