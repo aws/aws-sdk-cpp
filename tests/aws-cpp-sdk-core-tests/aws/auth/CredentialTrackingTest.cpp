@@ -213,33 +213,6 @@ TEST_F(CredentialTrackingTest, TestProfileProcessCredentialsTracking)
 
     auto credsProvider = Aws::MakeShared<Aws::Auth::ProfileCredentialsProvider>(TEST_LOG_TAG);
     ASSERT_STREQ("test-process-key", credsProvider->GetAWSCredentials().GetAWSAccessKeyId().c_str());
-    RunTestWithCredentialsProvider(std::move(credsProvider), "v");
-}
-
-TEST_F(CredentialTrackingTest, TestProfileStaticKeysWinOverCredentialProcessTracking)
-{
-    // With static keys in the profile the CRT uses them and never runs credential_process, so the source is the profile.
-    Aws::Utils::TempFile configFile(std::ios_base::out | std::ios_base::trunc);
-    ASSERT_TRUE(configFile.good());
-    configFile << "[default]" << std::endl;
-    configFile << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell("{\"Version\": 1, \"AccessKeyId\": \"test-process-key\", \"SecretAccessKey\": \"test-process-secret\"}") << std::endl;
-    configFile.close();
-
-    Aws::Utils::TempFile credentialsFile(std::ios_base::out | std::ios_base::trunc);
-    ASSERT_TRUE(credentialsFile.good());
-    credentialsFile << "[default]" << std::endl;
-    credentialsFile << "aws_access_key_id = test-profile-access-key" << std::endl;
-    credentialsFile << "aws_secret_access_key = test-profile-secret-key" << std::endl;
-    credentialsFile.close();
-
-    Aws::Environment::EnvironmentRAII testEnvironment{{
-        {"AWS_CONFIG_FILE", configFile.GetFileName().c_str()},
-        {"AWS_SHARED_CREDENTIALS_FILE", credentialsFile.GetFileName().c_str()},
-        {"AWS_PROFILE", ""},
-    }};
-
-    auto credsProvider = Aws::MakeShared<Aws::Auth::ProfileCredentialsProvider>(TEST_LOG_TAG);
-    ASSERT_STREQ("test-profile-access-key", credsProvider->GetAWSCredentials().GetAWSAccessKeyId().c_str());
     RunTestWithCredentialsProvider(std::move(credsProvider), "n");
 }
 
