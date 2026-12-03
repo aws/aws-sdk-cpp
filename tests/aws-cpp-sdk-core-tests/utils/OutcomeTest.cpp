@@ -566,6 +566,8 @@ TEST_F(OutcomeTest, CborServiceNoResultOperationOutcomeTestMoveFromCborOutcome)
     ASSERT_STREQ("Error message", serviceError.GetMessage().c_str());
     ASSERT_STREQ("Detailed info", cborServiceNoResultOperationOutcome.GetError<CborServiceSpecificException>().GetExceptionInfo().c_str());
     ASSERT_STREQ("Detailed info", cborServiceNoResultOperationOutcome.GetError<CborServiceSpecificException>().GetExceptionInfo().c_str());
+}
+
 TEST_F(OutcomeTest, NoResultConvertsOnlyFromXmlJsonAndCborResults)
 {
     EXPECT_TRUE((std::is_convertible<AmazonWebServiceResult<Xml::XmlDocument>, NoResult>::value));
