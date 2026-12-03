@@ -1,5 +1,7 @@
 #pragma once
 
+#include <aws/core/client/AWSError.h>
+#include <aws/core/client/CoreErrors.h>
 #include <aws/core/utils/Array.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -14,6 +16,8 @@
 
 namespace smithy {
 namespace schema {
+
+using DeserializerError = Aws::Client::AWSError<Aws::Client::CoreErrors>;
 
 class SMITHY_API ShapeDeserializer {
  public:
@@ -37,10 +41,12 @@ class SMITHY_API ShapeDeserializer {
   virtual Aws::Crt::Optional<Aws::String> ReadString(const Schema& schema) = 0;
   virtual Aws::Crt::Optional<Aws::Utils::DateTime> ReadTimestamp(const Schema& schema) = 0;
   virtual Aws::Crt::Optional<Aws::Utils::ByteBuffer> ReadBlob(const Schema& schema) = 0;
-  // Null when the member is absent, unparsable, or the protocol does not support documents.
   virtual std::shared_ptr<const Document> ReadDocument(const Schema& schema) = 0;
 
   virtual bool IsNull() = 0;
+
+  // The first failure, if any; once set, reads return empty.
+  virtual Aws::Crt::Optional<DeserializerError> GetError() const = 0;
 };
 
 }  // namespace schema

@@ -185,7 +185,9 @@ TEST_F(ClientProtocolTest, AwsQueryDeserializeResponsePeelsResultWrapper) {
       "</GetCallerIdentityResult><ResponseMetadata><RequestId>req-1</RequestId></ResponseMetadata></GetCallerIdentityResponse>";
   CaptureResult result(CallerIdentityResultSchema());
   OperationRequestContext ctx{"GetCallerIdentity", "2011-06-15"};
-  AwsQueryProtocol().DeserializeResponse(ctx, Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(xml.data()), xml.size()), result);
+  ASSERT_TRUE(AwsQueryProtocol()
+                  .DeserializeResponse(ctx, Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(xml.data()), xml.size()), result)
+                  .IsSuccess());
   EXPECT_EQ(result.arn, "arn:aws:iam::123456789012:user/x");
   EXPECT_EQ(result.userId, "AIDAEXAMPLE");
   EXPECT_EQ(result.account, "123456789012");
@@ -216,4 +218,20 @@ TEST_F(ClientProtocolTest, QueryResponseParsedAsXml) {
   });
   ASSERT_TRUE(got.has_value());
   EXPECT_EQ(got.value(), "ok");
+}
+
+TEST_F(ClientProtocolTest, DeserializeResponseReportsMalformedBody) {
+  CaptureResult result(CallerIdentityResultSchema());
+  OperationRequestContext ctx{"GetCallerIdentity", "2011-06-15"};
+  const Aws::String json = R"({"Arn":"unterminated)";
+  const auto jsonOutcome = RestJsonProtocol().DeserializeResponse(
+      ctx, Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(json.data()), json.size()), result);
+  ASSERT_FALSE(jsonOutcome.IsSuccess());
+  EXPECT_EQ(jsonOutcome.GetError().GetExceptionName(), "SerializationException");
+  EXPECT_NE(jsonOutcome.GetError().GetMessage().find("unterminated"), Aws::String::npos);
+  const Aws::String xml = "<GetCallerIdentityResponse><GetCallerIdentityResult>";
+  const auto xmlOutcome = AwsQueryProtocol().DeserializeResponse(
+      ctx, Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(xml.data()), xml.size()), result);
+  ASSERT_FALSE(xmlOutcome.IsSuccess());
+  EXPECT_EQ(xmlOutcome.GetError().GetExceptionName(), "SerializationException");
 }

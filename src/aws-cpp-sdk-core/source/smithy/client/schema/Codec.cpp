@@ -9,11 +9,18 @@
 #include <smithy/client/schema/JsonShapeSerializer.h>
 #include <smithy/client/schema/XmlShapeDeserializer.h>
 #include <smithy/client/schema/XmlShapeSerializer.h>
+#include <smithy/client/schema/internal/DeserializerState.h>
 
 using namespace smithy::schema;
 
 namespace {
 constexpr char ALLOC_TAG[] = "SmithyCodec";
+}
+
+DeserializerOutcome Codec::DeserializeShape(Aws::Crt::ByteCursor data, SerializableStruct& shape) const {
+  auto deserializer = CreateDeserializer(data);
+  shape.Deserialize(*deserializer);
+  return ToOutcome(*deserializer);
 }
 
 Codec::SerializerOutcome JsonCodec::Serialize(const Schema& schema, const SerializableStruct& shape) const {
