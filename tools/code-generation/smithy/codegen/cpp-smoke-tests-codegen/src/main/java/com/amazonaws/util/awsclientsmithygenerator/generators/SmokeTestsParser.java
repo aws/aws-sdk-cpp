@@ -319,14 +319,16 @@ public class SmokeTestsParser implements Runnable{
                 Path relativePath = Paths.get(c2jClientname);
                 System.out.println(toKebabCase(client) + " mapped to " + c2jClientname);
 
-                delegator.useFileWriter(relativePath.toString() + "/" + removeSpaces(client) + "SmokeTests.cpp", client, writer -> {
-                    System.out.printf("generating smoke test source code=%s%n", relativePath.toString() + "/" + removeSpaces(client) + "SmokeTests.cpp");
+                String testSourceFile = removeSpaces(client) + "SmokeTests.cpp";
+
+                delegator.useFileWriter(relativePath.toString() + "/" + testSourceFile, client, writer -> {
+                    System.out.printf("generating smoke test source code=%s%n", relativePath.toString() + "/" + testSourceFile);
                     writer.generate();
                 });
 
                 cmakedelegator.useFileWriter(relativePath.toString() + "/" + "CMakeLists.txt", c2jClientname, writer -> {
                     System.out.printf("generating smoke test cmake code=%s%n", relativePath.toString() + "/" + "CMakeLists.txt");
-                    writer.generate();
+                    writer.generate(testSourceFile);
                 });
 
                 delegator.flushWriters();

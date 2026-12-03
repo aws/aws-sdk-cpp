@@ -1,36 +1,10 @@
-#set($projectNameCaps = $projectName.toUpperCase())
-#set($awsProjectProtocolTestSrc = "AWS_" + ${projectNameCaps.replace("-", "_")} +"_SRC")
-#set($awsProjectProtocolTestSrcVar = "${" + $awsProjectProtocolTestSrc +"}")
-add_project($projectName
-    "Tests for the protocol $serviceModel.metadata.findFirstSupportedProtocol() of AWS C++ SDK"
-    testing-resources
-    aws-cpp-sdk-protocol-mock
-    aws-cpp-sdk-${serviceModel.metadata.projectName}
-    aws-cpp-sdk-core)
-
-file(GLOB $awsProjectProtocolTestSrc
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp"
-)
-
-if(MSVC AND BUILD_SHARED_LIBS)
-    add_definitions(-DGTEST_LINKED_AS_SHARED_LIBRARY=1)
-endif()
-
-enable_testing()
-
-if(PLATFORM_ANDROID AND BUILD_SHARED_LIBS)
-    add_library(${PROJECT_NAME} "${awsProjectProtocolTestSrcVar}")
-else()
-    add_executable(${PROJECT_NAME} "${awsProjectProtocolTestSrcVar}")
-endif()
-
-set_compiler_flags(${PROJECT_NAME})
-set_compiler_warnings(${PROJECT_NAME})
-
-target_link_libraries(${PROJECT_NAME} ${PROJECT_LIBS})
-
+#set($useTinyXml2 = false)
+#set($extraLink = "")
 #if($serviceModel.metadata.findFirstSupportedProtocol() == "rest-xml" && $projectName.contains("input"))
+#set($useTinyXml2 = true)
+#set($extraLink = " tinyxml2::tinyxml2")
+#end
+#if($useTinyXml2)
 include(FetchContent)
 set(tinyxml2_BUILD_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
@@ -42,10 +16,13 @@ FetchContent_MakeAvailable(tinyxml2)
 # Third-party header: expose it as a system include so the SDK's -Werror warnings don't apply to it.
 get_target_property(TINYXML2_INCLUDE_DIRS tinyxml2 INTERFACE_INCLUDE_DIRECTORIES)
 set_target_properties(tinyxml2 PROPERTIES INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${TINYXML2_INCLUDE_DIRS}")
-target_link_libraries(${PROJECT_NAME} tinyxml2::tinyxml2)
-target_compile_definitions(${PROJECT_NAME} PRIVATE AWS_PROTOCOL_TEST_USE_TINYXML2)
-#end
 
-if(NOT CMAKE_CROSSCOMPILING)
-    SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES OUTPUT_NAME ${PROJECT_NAME})
-endif()
+#end
+file(GLOB sources "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
+aws_sdk_test($projectName
+    SOURCES ${sources}
+    LINK AWS::${serviceModel.metadata.projectName} AWS::protocol-mock${extraLink}
+    LABELS unit protocol)
+#if($useTinyXml2)
+target_compile_definitions($projectName PRIVATE AWS_PROTOCOL_TEST_USE_TINYXML2)
+#end
