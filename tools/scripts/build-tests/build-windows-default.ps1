@@ -10,8 +10,9 @@ param($PREFIX_DIR)
 mkdir "${PREFIX_DIR}/win-build"
 mkdir "${PREFIX_DIR}/win-install"
 cd "${PREFIX_DIR}/win-build"
-&'C:\\Program Files\\CMake\\bin\\cmake.exe' ../aws-sdk-cpp -DCMAKE_INSTALL_PREFIX="${PREFIX_DIR}/win-install" -DAWS_ENABLE_CORE_INTEGRATION_TEST=ON
+&'C:\\Program Files\\CMake\\bin\\cmake.exe' ../aws-sdk-cpp -DCMAKE_INSTALL_PREFIX="${PREFIX_DIR}/win-install" -DBUILD_SHARED_LIBS=ON -DCMAKE_CXX_FLAGS="/DWIN32 /D_WINDOWS /GR /EHsc /WX" -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="${PREFIX_DIR}/win-build/bin"
 &'C:\\Program Files\\CMake\\bin\\cmake.exe' --build . -j 8
+&'C:\\Program Files\\CMake\\bin\\ctest.exe' -C Debug -L unit --output-on-failure
 &'C:\\Program Files\\CMake\\bin\\cmake.exe' --build . --target install
 &cmd.exe /c "del /s /q *.pdb"
 &cmd.exe /c "del /s /q *.ilk"

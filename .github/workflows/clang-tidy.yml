@@ -24,7 +24,6 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-          submodules: recursive
           persist-credentials: false
 
       - name: Install dependencies

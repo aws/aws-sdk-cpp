@@ -7,7 +7,7 @@
 Runs clang-tidy on the lines changed between --base and --head, as the clang-tidy-check
 workflow does.
 
-Running locally (from the repo root, with submodules checked out). Needs git, cmake and clang-tidy:
+Running locally (from the repo root). Needs git, cmake and clang-tidy:
 
     pip install clang-tidy        # or a system clang-tidy (apt install clang-tidy, brew install llvm)
     git fetch origin
@@ -196,8 +196,8 @@ def configure(repo_root: str, build_dir: str, services: list) -> tuple:
     result = subprocess.run(["cmake", "-S", repo_root, "-B", build_dir,
                              "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
                              f"-DBUILD_ONLY={';'.join(services)}",
-                             "-DENABLE_UNITY_BUILD=OFF",
-                             "-DENABLE_TESTING=ON"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                             "-DCMAKE_UNITY_BUILD=OFF",
+                             "-DBUILD_TESTING=ON"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     return result.returncode == 0, result.stdout
 
 
