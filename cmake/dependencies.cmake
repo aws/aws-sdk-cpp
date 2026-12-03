@@ -6,8 +6,6 @@ include(FetchContent)
 
 set(AWSSDK_CRT_VERSION "v0.44.4")
 set(AWSSDK_CRT_COMMIT "07b1d9a9c0ba16551f6184739fd19f2d0f2f986d")
-set(AWSSDK_GTEST_VERSION "v1.15.2")
-set(AWSSDK_GTEST_COMMIT "b514bdc898e2951020cbdca1304b75f5950d1f59")
 
 #[[
 Finds an installed aws-crt-cpp, or fetches the pinned release with its submodules and builds it with the SDK.
@@ -42,38 +40,6 @@ function(aws_sdk_find_or_fetch_crt)
 endfunction()
 
 aws_sdk_find_or_fetch_crt()
-
-#[[
-Finds an installed GoogleTest, or fetches the pinned release and builds it with the tests. Either way, tests link
-GTest::gtest.
-]]
-function(aws_sdk_find_or_fetch_gtest)
-    if (NOT DEFINED FETCHCONTENT_SOURCE_DIR_GOOGLETEST)
-        if (CMAKE_REQUIRE_FIND_PACKAGE_GTest)
-            find_package(GTest CONFIG REQUIRED)
-        else ()
-            find_package(GTest CONFIG QUIET)
-        endif ()
-        if (GTest_FOUND)
-            message(STATUS "GoogleTest: using ${GTest_VERSION} from ${GTest_DIR}")
-            return()
-        endif ()
-    endif ()
-
-    message(STATUS "GoogleTest: building ${AWSSDK_GTEST_VERSION} with the tests")
-    FetchContent_Declare(googletest
-            GIT_REPOSITORY https://github.com/google/googletest.git
-            GIT_TAG ${AWSSDK_GTEST_COMMIT})
-    set(BUILD_GMOCK OFF)
-    set(INSTALL_GTEST OFF)
-    set(gtest_force_shared_crt ON)
-    set(CMAKE_UNITY_BUILD OFF)
-    FetchContent_MakeAvailable(googletest)
-    if (NOT TARGET GTest::gtest)
-        add_library(GTest::gtest ALIAS gtest)
-        add_library(GTest::gtest_main ALIAS gtest_main)
-    endif ()
-endfunction()
 
 find_package(ZLIB)
 if (ZLIB_FOUND)
