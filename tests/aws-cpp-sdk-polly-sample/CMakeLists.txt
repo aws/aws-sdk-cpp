@@ -1,16 +1,7 @@
-add_project(polly_sample
-    "Sample driver app for polly app."
-    aws-cpp-sdk-text-to-speech
-    aws-cpp-sdk-polly    
-    aws-cpp-sdk-core)
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0.
+#
 
-file(GLOB AWS_SAMPLE_SRC
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
-)
-
-add_executable(${PROJECT_NAME} ${AWS_SAMPLE_SRC})
-
-set_compiler_flags(${PROJECT_NAME})
-set_compiler_warnings(${PROJECT_NAME})
-
-target_link_libraries(${PROJECT_NAME} ${PLATFORM_DEP_LIBS} ${PROJECT_LIBS})
+add_executable(polly_sample "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
+target_link_libraries(polly_sample PRIVATE AWS::text-to-speech AWS::polly)
+aws_sdk_set_target_defaults(polly_sample)
