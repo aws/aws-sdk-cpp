@@ -68,6 +68,8 @@ namespace smithy
             Aws::Endpoint::AWSEndpoint m_endpoint;
 
             Aws::Crt::Optional<AwsCoreError> m_lastError;
+            // Why the HTTP request could not be built, when the protocol reported a reason.
+            Aws::Crt::Optional<AwsCoreError> m_requestBuildError;
 
             std::chrono::milliseconds m_attemptSkew{0};
             Aws::Utils::DateTime m_timeRequestSent;
