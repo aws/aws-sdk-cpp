@@ -70,13 +70,11 @@ _build_*
 *.app
 
 # Android Junk
-AndroidTestOutput.txt
 curl
 external
 openssl
 zlib
 credentials
-toolchains/android/
 
 # codegen
 tools/code-generation/generator/target/
