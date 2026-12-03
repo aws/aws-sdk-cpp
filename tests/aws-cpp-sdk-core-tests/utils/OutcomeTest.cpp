@@ -16,6 +16,7 @@
 #include <aws/core/utils/cbor/CborValue.h>
 #include <aws/core/AmazonWebServiceResult.h>
 #include <aws/core/NoResult.h>
+#include <type_traits>
 
 using namespace Aws;
 using namespace Aws::Client;
@@ -565,4 +566,25 @@ TEST_F(OutcomeTest, CborServiceNoResultOperationOutcomeTestMoveFromCborOutcome)
     ASSERT_STREQ("Error message", serviceError.GetMessage().c_str());
     ASSERT_STREQ("Detailed info", cborServiceNoResultOperationOutcome.GetError<CborServiceSpecificException>().GetExceptionInfo().c_str());
     ASSERT_STREQ("Detailed info", cborServiceNoResultOperationOutcome.GetError<CborServiceSpecificException>().GetExceptionInfo().c_str());
+}
+
+
+TEST_F(OutcomeTest, NoResultConvertsOnlyFromXmlJsonAndCborResults)
+{
+    EXPECT_TRUE((std::is_convertible<AmazonWebServiceResult<Xml::XmlDocument>, NoResult>::value));
+    EXPECT_TRUE((std::is_convertible<AmazonWebServiceResult<Json::JsonValue>, NoResult>::value));
+    EXPECT_TRUE((std::is_convertible<AmazonWebServiceResult<Cbor::CborValue>, NoResult>::value));
+    EXPECT_FALSE((std::is_convertible<AmazonWebServiceResult<Aws::String>, NoResult>::value));
+    EXPECT_FALSE((std::is_convertible<AmazonWebServiceResult<Stream::ResponseStream>, NoResult>::value));
+    EXPECT_FALSE((std::is_convertible<AWSError<CoreErrors>, NoResult>::value));
+}
+
+TEST_F(OutcomeTest, NoResultOutcomeFromCborResultAndFromError)
+{
+    typedef Outcome<NoResult, AWSError<CoreErrors>> NoResultOutcome;
+    NoResultOutcome success(CreateAmazonWebServiceResult<Cbor::CborValue>(Cbor::CborValue(), HttpResponseCode::OK));
+    AWS_ASSERT_SUCCESS(success);
+    NoResultOutcome failure(AWSError<CoreErrors>(CoreErrors::INTERNAL_FAILURE, EXCEPTION_NAME, ERROR_MESSAGE, false));
+    ASSERT_FALSE(failure.IsSuccess());
+    ASSERT_STREQ(ERROR_MESSAGE, failure.GetError().GetMessage().c_str());
 }

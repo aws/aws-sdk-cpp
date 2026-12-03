@@ -1,5 +1,6 @@
 #pragma once
 
+#include <aws/core/NoResult.h>
 #include <aws/core/client/AWSError.h>
 #include <aws/core/client/CoreErrors.h>
 #include <aws/core/utils/Outcome.h>
@@ -15,6 +16,8 @@ namespace smithy {
 namespace schema {
 
 class Schema;
+
+using DeserializerOutcome = Aws::Utils::Outcome<Aws::NoResult, DeserializerError>;
 
 // Per-protocol timestamp default threaded to a codec's serializer and deserializer. The format is the
 // fallback used when a member carries no @timestampFormat trait.
@@ -43,9 +46,7 @@ class SMITHY_API Codec {
 
   virtual Aws::UniquePtr<ShapeDeserializer> CreateDeserializer(Aws::Crt::ByteCursor data) const = 0;
 
-  void DeserializeShape(Aws::Crt::ByteCursor data, SerializableStruct& shape) const {
-    shape.Deserialize(*CreateDeserializer(data));
-  }
+  DeserializerOutcome DeserializeShape(Aws::Crt::ByteCursor data, SerializableStruct& shape) const;
 };
 
 class SMITHY_API JsonCodec final : public Codec {

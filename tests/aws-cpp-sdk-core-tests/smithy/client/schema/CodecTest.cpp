@@ -14,6 +14,7 @@
 #include <smithy/client/schema/ShapeDeserializer.h>
 #include <smithy/client/schema/ShapeSerializer.h>
 #include <smithy/client/schema/XmlTraits.h>
+#include <smithy/client/schema/internal/NestingDepth.h>
 
 #include <functional>
 #include <memory>
@@ -135,6 +136,15 @@ TEST_F(CodecTest, JsonDeserializeShapeReturnsTypedObject) {
   codec.DeserializeShape(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(payload.data()), payload.size()), p);
   EXPECT_EQ(p.name, "Alice");
   EXPECT_EQ(p.count, 7);
+}
+
+TEST_F(CodecTest, JsonDeserializeShapeReportsNonObjectRoot) {
+  const Aws::String payload = "hello";
+  JsonCodec codec;
+  Person p;
+  const auto outcome =
+      codec.DeserializeShape(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(payload.data()), payload.size()), p);
+  EXPECT_FALSE(outcome.IsSuccess());
 }
 
 TEST_F(CodecTest, CborDeserializeShapeRoundTrip) {
@@ -456,15 +466,82 @@ TEST_F(CodecTest, JsonDocumentInt64BoundariesStayExactOnLongRung) {
 }
 
 TEST_F(CodecTest, JsonDocumentAtReaderDepthLimitStillSerializes) {
-  // The reader's cap must stay under the serializer's: a document nested inside a struct spends an
-  // extra writer level on the wrapper, so an equal pair rejects on write what it just accepted on read.
-  for (int depth : {254, 255}) {
+  // The wrapper struct is one container, so the document may nest MAX_NESTING_DEPTH - 1 more.
+  for (int depth : {MAX_NESTING_DEPTH - 2, MAX_NESTING_DEPTH - 1}) {
     Aws::String body = "{\"payload\":" + Aws::String(depth, '[') + "1" + Aws::String(depth, ']') + "}";
     JsonCodec codec;
     DocHolder in;
-    codec.DeserializeShape(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(body.c_str()), body.size()), in);
+    ASSERT_TRUE(
+        codec.DeserializeShape(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(body.c_str()), body.size()), in).IsSuccess())
+        << "parse failed at depth " << depth;
     ASSERT_TRUE(in.HasPayload()) << "parse failed at depth " << depth;
     auto reserialized = codec.Serialize(in.GetSchema(), in);
     EXPECT_TRUE(reserialized.IsSuccess()) << "write failed at depth " << depth;
   }
+}
+
+TEST_F(CodecTest, JsonDocumentPastReaderDepthLimitFails) {
+  const int depth = MAX_NESTING_DEPTH;
+  Aws::String body = "{\"payload\":" + Aws::String(depth, '[') + "1" + Aws::String(depth, ']') + "}";
+  DocHolder in;
+  auto outcome =
+      JsonCodec().DeserializeShape(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(body.c_str()), body.size()), in);
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_NE(Aws::String(outcome.GetError().GetMessage()).find("depth"), Aws::String::npos);
+}
+
+namespace {
+Aws::Crt::ByteCursor CursorOf(const Aws::String& s) {
+  return Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(s.data()), s.size());
+}
+}  // namespace
+
+TEST_F(CodecTest, DeserializeShapeSucceedsOnWellFormedInput) {
+  Person p;
+  EXPECT_TRUE(JsonCodec().DeserializeShape(CursorOf("{\"name\":\"Alice\",\"count\":7}"), p).IsSuccess());
+}
+
+TEST_F(CodecTest, DeserializeShapeTreatsEmptyPayloadAsEmptyStruct) {
+  const Aws::String empty;
+  Person json;
+  Person cbor;
+  Person xml;
+  EXPECT_TRUE(JsonCodec().DeserializeShape(CursorOf(empty), json).IsSuccess());
+  EXPECT_TRUE(CborCodec().DeserializeShape(CursorOf(empty), cbor).IsSuccess());
+  EXPECT_TRUE(XmlCodec().DeserializeShape(CursorOf(empty), xml).IsSuccess());
+}
+
+TEST_F(CodecTest, JsonDeserializeShapeReportsUnterminatedString) {
+  Person p;
+  auto outcome = JsonCodec().DeserializeShape(CursorOf("{\"name\":\"Ali"), p);
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(outcome.GetError().GetExceptionName(), "SerializationException");
+  EXPECT_NE(outcome.GetError().GetMessage().find("unterminated"), Aws::String::npos);
+}
+
+TEST_F(CodecTest, JsonDeserializeShapeTypeMismatchIsNotAnError) {
+  Person p;
+  EXPECT_TRUE(JsonCodec().DeserializeShape(CursorOf("{\"name\":5,\"count\":7}"), p).IsSuccess());
+  EXPECT_EQ(p.count, 7);
+}
+
+TEST_F(CodecTest, CborDeserializeShapeReportsTruncatedInput) {
+  Person source;
+  source.name = "Bob";
+  source.count = 9;
+  CborCodec codec;
+  Aws::String encoded = codec.Serialize(source.GetSchema(), source).GetResult();
+  encoded.resize(encoded.size() - 2);
+  Person p;
+  EXPECT_FALSE(codec.DeserializeShape(CursorOf(encoded), p).IsSuccess());
+}
+
+TEST_F(CodecTest, XmlDeserializeShapeReportsNonXmlInput) {
+  Person p;
+  EXPECT_FALSE(XmlCodec().DeserializeShape(CursorOf("not xml at all"), p).IsSuccess());
+}
+
+TEST_F(CodecTest, XmlDeserializeShapeReportsUnclosedRoot) {
+  Person p;
+  EXPECT_FALSE(XmlCodec().DeserializeShape(CursorOf("<Person><name>Bob</name>"), p).IsSuccess());
 }
