@@ -147,6 +147,7 @@ TEST_F(HttpClientTest, TestRandomURLMultiThreaded)
 
 // Test Http Client timeout
 // Run "scripts/dummy_web_server.py -l localhost -p 8778" to setup a dummy web server first.
+#if ENABLE_HTTP_CLIENT_TESTING
 static const char ALLOCATION_TAG[] = "HttpClientTest";
 
 #if ENABLE_CURL_CLIENT
@@ -380,3 +381,4 @@ TEST_F(CURLHttpClientTest, TestHttpRequestWorksFine)
     EXPECT_EQ("", response->GetClientErrorMessage());
 }
 #endif // ENABLE_CURL_CLIENT
+#endif // ENABLE_HTTP_CLIENT_TESTING

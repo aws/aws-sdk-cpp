@@ -146,6 +146,7 @@ list(APPEND SDK_DEPENDENCY_LIST "transfer:s3,core")
 list(APPEND SDK_DEPENDENCY_LIST "s3-transfer:s3,core")
 
 set(TEST_DEPENDENCY_LIST "")
+list(APPEND TEST_DEPENDENCY_LIST "cloudfront:cloudfront-keyvaluestore,core")
 list(APPEND TEST_DEPENDENCY_LIST "cognito-identity:access-management,iam,core")
 list(APPEND TEST_DEPENDENCY_LIST "identity-management:cognito-identity,sts,core")
 list(APPEND TEST_DEPENDENCY_LIST "lambda:access-management,cognito-identity,iam,kinesis,core")
@@ -155,6 +156,7 @@ list(APPEND TEST_DEPENDENCY_LIST "sqs:access-management,cognito-identity,iam,cor
 list(APPEND TEST_DEPENDENCY_LIST "text-to-speech:polly,core")
 list(APPEND TEST_DEPENDENCY_LIST "transfer:s3,core")
 list(APPEND TEST_DEPENDENCY_LIST "logs:access-management,cognito-identity,iam,core")
+list(APPEND TEST_DEPENDENCY_LIST "mediastore-data:mediastore,core")
 list(APPEND TEST_DEPENDENCY_LIST "core:sts,iam,cognito-identity")
 
 set(GENERATED_SERVICE_LIST ${SERVICE_CLIENT_LIST})

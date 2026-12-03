@@ -112,9 +112,6 @@ function(aws_sdk_test name)
 
     add_executable(${name} ${ARG_SOURCES})
     target_link_libraries(${name} PRIVATE testing-resources ${ARG_LINK})
-    if (MSVC AND BUILD_SHARED_LIBS)
-        target_compile_definitions(${name} PRIVATE GTEST_LINKED_AS_SHARED_LIBRARY=1)
-    endif ()
     aws_sdk_set_target_defaults(${name})
 
     add_test(NAME ${name} COMMAND ${name} WORKING_DIRECTORY ${ARG_WORKING_DIRECTORY})
