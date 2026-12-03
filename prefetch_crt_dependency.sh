@@ -98,4 +98,4 @@ DEST=$(cd "${DEST}" && pwd -P)
 
 echo
 echo "aws-crt-cpp ${CRT_VERSION} is in ${DEST}. Configure the SDK with:"
-echo "    -DFETCHCONTENT_SOURCE_DIR_AWS-CRT-CPP=${DEST} -DENFORCE_SUBMODULE_VERSIONS=OFF"
+echo "    -DFETCHCONTENT_SOURCE_DIR_AWS-CRT-CPP=${DEST}"
