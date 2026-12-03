@@ -20,6 +20,7 @@ Adds every test whose SDK components are in the build: unit, integration, genera
 performance tests, and the benchmark.
 ]]
 function(add_sdk_tests)
+    aws_sdk_find_or_fetch_gtest()
     add_subdirectory("${AWSSDK_SOURCE_DIR}/tests/testing-resources" "${AWSSDK_BINARY_DIR}/tests/testing-resources")
 
     foreach (sdk IN LISTS SDK_BUILD_LIST)
