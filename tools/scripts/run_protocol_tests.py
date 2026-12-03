@@ -21,12 +21,6 @@ PROTO_TEST_MOCK_HANDLER = f"{SCRIPTS_DIR}/protocol_tests_mock_server/protocol_te
 # Tests that do not pass with the legacy C2J-generated clients (fail, crash or hang), per (protocol, group).
 # Generated from a baseline run of every test individually; any other failure is a regression.
 KNOWN_FAILURES = {
-    # The schema-serde CBOR reader can't read indefinite-length (chunked) strings yet; aws/aws-sdk-cpp#3973 adds
-    # it. Remove these two once that lands.
-    ("smithy-rpc-v2-cbor", "output"): [
-        "RpcV2CborLists.RpcV2CborIndefiniteStringInsideIndefiniteListCanDeserialize",
-        "RpcV2CborLists.RpcV2CborIndefiniteStringInsideDefiniteListCanDeserialize",
-    ],
     ("ec2", "input"): [
         "EndpointOperation.Ec2QueryEndpointTrait",
         "EndpointWithHostLabelOperation.Ec2QueryEndpointTraitWithHostLabel",
