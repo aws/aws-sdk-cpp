@@ -1,30 +1,7 @@
-add_project(aws-cpp-sdk-rds-integration-tests
-    "Tests for the Amazon RDS C++ SDK"
-    aws-cpp-sdk-rds
-    testing-resources
-    aws-cpp-sdk-core)
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0.
+#
 
-file(GLOB AWS_RDS_SRC
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
-)
-
-file(GLOB AWS_RDS_INTEGRATION_TESTS_SRC
-    ${AWS_RDS_SRC}
-)
-
-if(MSVC AND BUILD_SHARED_LIBS)
-    add_definitions(-DGTEST_LINKED_AS_SHARED_LIBRARY=1)
-endif()
-
-enable_testing()
-
-if(PLATFORM_ANDROID AND BUILD_SHARED_LIBS)
-    add_library(${PROJECT_NAME} ${AWS_RDS_INTEGRATION_TESTS_SRC})
-else()
-    add_executable(${PROJECT_NAME} ${AWS_RDS_INTEGRATION_TESTS_SRC})
-endif()
-
-set_compiler_flags(${PROJECT_NAME})
-set_compiler_warnings(${PROJECT_NAME})
-
-target_link_libraries(${PROJECT_NAME} ${PROJECT_LIBS})
+aws_sdk_test(aws-cpp-sdk-rds-integration-tests
+        LINK AWS::rds
+        LABELS integration)

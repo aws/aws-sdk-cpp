@@ -647,13 +647,10 @@ namespace
         auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
 
         ASSERT_EQ("", ec2MetadataClient->GetDefaultCredentialsSecurely());
-#if !defined(DISABLE_IMDSV1)
         ASSERT_EQ("", ec2MetadataClient->GetDefaultCredentials());
-#endif
         ASSERT_EQ("", ec2MetadataClient->GetCurrentRegion());
     }
 
-#if !defined(DISABLE_IMDSV1)
     TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientFailedGettingCredentialsFromSecureServerWithRetries)
     {
         // Create EC2MetadataClient with default endpoint http://169.254.169.254
@@ -847,7 +844,6 @@ namespace
             ASSERT_TRUE(mockRequests[i].HasHeader(EC2_IMDS_TOKEN_HEADER));
         }
     }
-#endif
 
     TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientGetRegionWithNullResponse)
     {

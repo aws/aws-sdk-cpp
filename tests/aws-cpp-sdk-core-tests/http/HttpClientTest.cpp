@@ -2,7 +2,6 @@
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0.
  */
-#ifndef DISABLE_DNS_REQUIRED_TESTS
 #include <aws/testing/AwsCppSdkGTestSuite.h>
 #include <aws/core/http/HttpRequest.h>
 #include <aws/core/http/HttpResponse.h>
@@ -22,7 +21,6 @@ using namespace Aws::Http;
 using namespace Aws::Utils;
 using namespace Aws::Client;
 
-#ifndef NO_HTTP_CLIENT
 static const char randomUri[] = "http://some.unknown1234xxx.test.aws";
 static const char randomDomain[] = "some.unknown1234xxx.test.aws";
 
@@ -149,7 +147,6 @@ TEST_F(HttpClientTest, TestRandomURLMultiThreaded)
 
 // Test Http Client timeout
 // Run "scripts/dummy_web_server.py -l localhost -p 8778" to setup a dummy web server first.
-#if ENABLE_HTTP_CLIENT_TESTING
 static const char ALLOCATION_TAG[] = "HttpClientTest";
 
 #if ENABLE_CURL_CLIENT
@@ -383,6 +380,3 @@ TEST_F(CURLHttpClientTest, TestHttpRequestWorksFine)
     EXPECT_EQ("", response->GetClientErrorMessage());
 }
 #endif // ENABLE_CURL_CLIENT
-#endif // ENABLE_HTTP_CLIENT_TESTING
-#endif // NO_HTTP_CLIENT
-#endif  // DISABLE_DNS_REQUIRED_TESTS
