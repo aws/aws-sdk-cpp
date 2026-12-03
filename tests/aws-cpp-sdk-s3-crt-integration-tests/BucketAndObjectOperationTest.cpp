@@ -1803,7 +1803,7 @@ namespace
         GetObjectRequest recvBufferRequest;
         recvBufferRequest.SetBucket(bucket);
         recvBufferRequest.SetKey(key);
-        recvBufferRequest.SetRecvBuffer(recvBuffer.data(), recvBuffer.size());
+        recvBufferRequest.SetRecvBuffer(Aws::Crt::ByteBufFromEmptyArray(recvBuffer.data(), recvBuffer.size()));
         GetObjectOutcome recvBufferOutcome = Client->GetObject(recvBufferRequest);
         AWS_ASSERT_SUCCESS(recvBufferOutcome);
         EXPECT_EQ(std::char_traits<char>::eof(), recvBufferOutcome.GetResult().GetBody().peek());
@@ -1815,14 +1815,14 @@ namespace
         partNumberRequest.SetBucket(bucket);
         partNumberRequest.SetKey(key);
         partNumberRequest.SetPartNumber(1);
-        partNumberRequest.SetRecvBuffer(recvBuffer.data(), recvBuffer.size());
+        partNumberRequest.SetRecvBuffer(Aws::Crt::ByteBufFromEmptyArray(recvBuffer.data(), recvBuffer.size()));
         EXPECT_FALSE(Client->GetObject(partNumberRequest).IsSuccess());
 
         Aws::Vector<uint8_t> shortBuffer(1);
         GetObjectRequest shortBufferRequest;
         shortBufferRequest.SetBucket(bucket);
         shortBufferRequest.SetKey(key);
-        shortBufferRequest.SetRecvBuffer(shortBuffer.data(), shortBuffer.size());
+        shortBufferRequest.SetRecvBuffer(Aws::Crt::ByteBufFromEmptyArray(shortBuffer.data(), shortBuffer.size()));
         EXPECT_FALSE(Client->GetObject(shortBufferRequest).IsSuccess());
     }
 

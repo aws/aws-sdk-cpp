@@ -1194,6 +1194,7 @@ void S3CrtClient::CopyObjectAsync(const CopyObjectRequest& request, const CopyOb
 
   aws_s3_meta_request* meta_request = aws_s3_client_make_meta_request(m_s3CrtClient, &options);
   if (meta_request == nullptr) {
+    Aws::Delete(userData);
     return handler(this, request,
                    CopyObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INTERNAL_FAILURE, "INTERNAL_FAILURE",
                                                                         "Unable to create s3 meta request", false)),
@@ -1328,10 +1329,9 @@ void S3CrtClient::GetObjectAsync(const GetObjectRequest& request, const GetObjec
   options.shutdown_callback = GetObjectRequestShutdownCallback;
   options.type = AWS_S3_META_REQUEST_TYPE_GET_OBJECT;
   if (request.RecvBufferHasBeenSet()) {
-    userData->recvBuffer = Aws::MakeUnique<struct aws_byte_buf>(ALLOCATION_TAG);
-    *userData->recvBuffer = aws_byte_buf_from_empty_array(request.GetRecvBuffer(), request.GetRecvBufferCapacity());
+    userData->recvBuffer = request.GetRecvBuffer();
     options.body_callback = nullptr;
-    options.recv_buffer = userData->recvBuffer.get();
+    options.recv_buffer = &userData->recvBuffer;
   }
   struct aws_signing_config_aws signing_config_override = m_s3CrtSigningConfig;
   if (endpointResolutionOutcome.GetResult().GetAttributes() &&
@@ -1371,6 +1371,7 @@ void S3CrtClient::GetObjectAsync(const GetObjectRequest& request, const GetObjec
 
   aws_s3_meta_request* meta_request = aws_s3_client_make_meta_request(m_s3CrtClient, &options);
   if (meta_request == nullptr) {
+    Aws::Delete(userData);
     return handler(this, request,
                    GetObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INTERNAL_FAILURE, "INTERNAL_FAILURE",
                                                                        "Unable to create s3 meta request", false)),
@@ -1568,6 +1569,7 @@ void S3CrtClient::PutObjectAsync(const PutObjectRequest& request, const PutObjec
 
   aws_s3_meta_request* meta_request = aws_s3_client_make_meta_request(m_s3CrtClient, &options);
   if (meta_request == nullptr) {
+    Aws::Delete(userData);
     return handler(this, request,
                    PutObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INTERNAL_FAILURE, "INTERNAL_FAILURE",
                                                                        "Unable to create s3 meta request", false)),

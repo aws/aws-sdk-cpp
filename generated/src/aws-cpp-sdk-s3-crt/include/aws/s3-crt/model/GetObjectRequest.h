@@ -572,30 +572,23 @@ class GetObjectRequest : public S3CrtRequest {
 
   ///@{
   /**
-   * <p>Zero-copy download: writes the response body straight into this caller-owned buffer
+   * <p>Zero-copy download: writes the response body directly into this caller-owned buffer
    * instead of copying through the client's pooled buffer. Not supported together with
-   * <code>PartNumber</code>. <code>data</code> must stay valid, and must not overlap another
-   * request in flight, until the outcome handler fires; its contents are undefined on failure.
-   * <code>capacity</code> must cover the whole requested range.</p>
+   * <code>PartNumber</code>. The buffer must stay valid and not shared with another
+   * in-flight request until the outcome handler fires; its contents are undefined on
+   * failure, and its capacity must cover the full requested range.</p>
    */
-  inline void* GetRecvBuffer() const { return m_recvBuffer; }
-  inline size_t GetRecvBufferCapacity() const { return m_recvBufferCapacity; }
-  inline bool RecvBufferHasBeenSet() const { return m_recvBufferHasBeenSet; }
-  inline void SetRecvBuffer(void* data, size_t capacity) {
-    m_recvBufferHasBeenSet = true;
-    m_recvBuffer = data;
-    m_recvBufferCapacity = capacity;
-  }
-  inline GetObjectRequest& WithRecvBuffer(void* data, size_t capacity) {
-    SetRecvBuffer(data, capacity);
+  inline const Aws::Crt::ByteBuf& GetRecvBuffer() const { return m_recvBuffer; }
+  inline bool RecvBufferHasBeenSet() const { return m_recvBuffer.buffer != nullptr; }
+  inline void SetRecvBuffer(Aws::Crt::ByteBuf buffer) { m_recvBuffer = buffer; }
+  inline GetObjectRequest& WithRecvBuffer(Aws::Crt::ByteBuf buffer) {
+    SetRecvBuffer(buffer);
     return *this;
   }
   ///@}
 
  private:
-  void* m_recvBuffer = nullptr;
-  size_t m_recvBufferCapacity = 0;
-  bool m_recvBufferHasBeenSet = false;
+  Aws::Crt::ByteBuf m_recvBuffer{};
 
   Aws::String m_bucket;
 

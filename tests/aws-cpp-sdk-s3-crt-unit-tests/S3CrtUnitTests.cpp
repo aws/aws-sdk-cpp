@@ -160,17 +160,17 @@ TEST_F(S3CrtUnitTest, DisabledMultiRegionAccessPointsRejectsMrapArn) {
 TEST_F(S3CrtUnitTest, GetObjectRequestRecvBufferDefaultsUnset) {
   Model::GetObjectRequest request;
   EXPECT_FALSE(request.RecvBufferHasBeenSet());
-  EXPECT_EQ(nullptr, request.GetRecvBuffer());
-  EXPECT_EQ(0u, request.GetRecvBufferCapacity());
+  EXPECT_EQ(nullptr, request.GetRecvBuffer().buffer);
+  EXPECT_EQ(0u, request.GetRecvBuffer().capacity);
 }
 
 TEST_F(S3CrtUnitTest, GetObjectRequestRecvBufferRoundTrips) {
   Model::GetObjectRequest request;
   Aws::Vector<uint8_t> buffer(128);
 
-  request.SetRecvBuffer(buffer.data(), buffer.size());
+  request.SetRecvBuffer(Aws::Crt::ByteBufFromEmptyArray(buffer.data(), buffer.size()));
 
   EXPECT_TRUE(request.RecvBufferHasBeenSet());
-  EXPECT_EQ(static_cast<void*>(buffer.data()), request.GetRecvBuffer());
-  EXPECT_EQ(buffer.size(), request.GetRecvBufferCapacity());
+  EXPECT_EQ(static_cast<uint8_t*>(buffer.data()), request.GetRecvBuffer().buffer);
+  EXPECT_EQ(buffer.size(), request.GetRecvBuffer().capacity);
 }
