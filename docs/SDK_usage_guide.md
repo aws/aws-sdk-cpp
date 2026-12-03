@@ -7,11 +7,14 @@ The aws-cpp-sdk-core is the heart of the system and does the heavy lifting. You 
 Several directories are appended with \*integration-tests. After building your project, you can run these executables to ensure everything works properly.
 
 ## Build Defines
-If you dynamically link to the SDK you will need to define the USE_IMPORT_EXPORT symbol for all build targets using the SDK.
-If you wish to install your own memory manager to handle allocations made by the SDK, you will need to pass the CUSTOM_MEMORY_MANAGEMENT cmake parameter (-DCUSTOM_MEMORY_MANAGEMENT) as well as define USE_AWS_MEMORY_MANAGEMENT in all build targets dependent on the SDK.
+Code that uses the SDK needs the definitions the SDK was built with, such as USE_IMPORT_EXPORT for shared libraries. Link the SDK's CMake targets, such as `AWS::s3`, and they carry those definitions for you.
 
-Note, if you use our export file, this will be handled automatically for you. We recommend you use our export file to handle this for you:
-https://aws.amazon.com/blogs/developer/using-cmake-exports-with-the-aws-sdk-for-c/
+```cmake
+find_package(AWSSDK CONFIG REQUIRED COMPONENTS s3)
+target_link_libraries(app PRIVATE AWS::s3)
+```
+
+If you wish to install your own memory manager to handle allocations made by the SDK, build the SDK with `-DCUSTOM_MEMORY_MANAGEMENT=ON`. The installed `aws/core/SDKConfig.h` then defines USE_AWS_MEMORY_MANAGEMENT for code that uses the SDK.
 
 ## Initialization and Shutdown
 We avoid global and static state where ever possible. However, on some platforms, dependencies need to be globally initialized. Also, we have a few global options such as

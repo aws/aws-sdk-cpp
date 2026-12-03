@@ -1,189 +1,97 @@
 # CMake Parameters
 
-## General CMake Variables/Options
-CMake options are variables that can either be ON or OFF, with a controllable default.  You can set an option either with CMake Gui tools or the command line via -D.
+The SDK builds with standard CMake. It has a few options of its own, and everything else is a variable CMake already has. Set any of them on the command line with `-D`.
+
+## SDK Options
 
 ### BUILD_ONLY
-Allows you to only build the clients you want to use. This will resolve low level client dependencies if you set this to a high-level sdk such as aws-cpp-sdk-transfer. This will also build integration and unit tests related to the projects you select if they exist. aws-cpp-sdk-core always builds regardless of the value of this argument. This is a list argument.
-Example:
+A semicolon-separated list of the clients to build. Core always builds, and so does every client a listed one depends on. Empty, the default, builds every client.
 ```sh
 -DBUILD_ONLY="s3;dynamodb;cognito-identity"
 ```
 
-### REGENERATE_CLIENTS
-This argument will wipe out all generated code and generate the client directories from the code-generation/api-definitions folder. To use this argument, you need to have python 2.7, java, jdk1.8, and maven installed in your executable path. Example:
-```sh
--DREGENERATE_CLIENTS=1
-```
-
-### REGENERATE_DEFAULTS
-This argument will wipe out all generated defaults code and generate it again from the code-generation/defaults folder. To use this argument, you need to have python 2.7, java, jdk1.8, and maven installed in your executable path. Example:
-```sh
--DREGENERATE_DEFAULTS=1
-```
+### USE_CRT_HTTP_CLIENT
+(Defaults to ON) Sends requests through the CRT HTTP client. Turn it off to send them through libcurl, or WinHTTP on Windows, instead. Those transports get no new features.
 
 ### CUSTOM_MEMORY_MANAGEMENT
-To use a custom memory manager, set the value to ON. You can install a custom allocator, and all STL types will use the custom allocation interface. If the value is set to OFF, you still might want to use the STL template types to help with DLL safety on Windows.
-
-If static linking is enabled, custom memory management defaults to off. If dynamic linking is enabled, custom memory management defaults to on and avoids cross-DLL allocation and deallocation.
-
-Note: To prevent linker mismatch errors, you must use the same value (ON or OFF) throughout your build system.
-
-### TARGET_ARCH
-To cross compile or build for a mobile platform, you must specify the target platform. By default the build detects the host operating system and builds for that operating system.
-Options: `WINDOWS | LINUX | APPLE | ANDROID`
-
-### G
-Use this variable to generate build artifacts, such as Visual Studio solutions and Xcode projects.
-
-Windows example:
-```sh
--G "Visual Studio 12 Win64"
-```
-
-For more information, see the CMake documentation for your platform.
-
-### CMAKE_CXX_STANDARD
-(Defaults to 17) CMake's standard setting for the C++ standard the SDK builds with. The minimum is 17, and setting anything older fails the build. The SDK's own `CPP_STANDARD` setting was removed in 1.12.
-
-### ENABLE_UNITY_BUILD
-(Defaults to ON) If enabled, most SDK libraries will be built as a single, generated .cpp file.  This can significantly reduce static library size as well as speed up compilation time.
-
-### MINIMIZE_SIZE
-(Defaults to OFF) A superset of ENABLE_UNITY_BUILD, if enabled this option turns on ENABLE_UNITY_BUILD as well as some additional binary size reduction settings.  This is a work-in-progress and may change in the future (symbol stripping in particular).
-
-### BUILD_SHARED_LIBS
-(Defaults to ON) A built-in CMake option, re-exposed here for visibility.  If enabled, shared libraries will be built, otherwise static libraries will be built.
-
-### FORCE_SHARED_CRT
-(Defaults to ON) If enabled, the SDK will link to the C runtime dynamically, otherwise it will use the BUILD_SHARED_LIBS setting (weird but necessary for backwards compatibility with older versions of the SDK)
-
-### SIMPLE_INSTALL
-(Defaults to ON) If enabled, the install process will not insert platform-specific intermediate directories underneath bin/ and lib/.  Turn OFF if you need to make multi-platform releases under a single install directory.
-
-### USE_CRT_HTTP_CLIENT
-(Defaults to ON) If enabled, the common runtime HTTP client will be used, and the legacy systems such as WinHttp and libcurl will not be built or included. Turn it off to build libcurl or WinHttp instead. They get no new features, and new work is built and tested against the CRT.
-
-### USE_CRT_HTTP_CLIENT_ASYNC_IO
-(Defaults to ON) If enabled, async calls on the CRT HTTP client use non-blocking I/O, so a request doesn't hold an executor thread while it waits on the network. Has no effect when USE_CRT_HTTP_CLIENT is off.
-
-### NO_HTTP_CLIENT
-(Defaults to OFF) If enabled, prevents the default platform-specific http client from being built into the library.  Turn this ON if you wish to inject your own http client implementation.
-
-### NO_ENCRYPTION
-(Defaults to OFF) If enabled, prevents the default platform-specific cryptography implementation from being built into the library.  Turn this ON if you wish to inject your own cryptography implementation.
-
-### USE_IXML_HTTP_REQUEST_2 
-(Defaults to OFF) If enabled on windows, the com object IXmlHttpRequest2 will be used for the http stack
-
-### ENABLE_RTTI
-(Defaults to ON) Controls whether or not the SDK is built with RTTI information
-
-### ENABLE_TESTING
-(Defaults to ON) Controls whether or not the unit and integration test projects are built
-
-### AUTORUN_UNIT_TESTS
-(Defaults to ON) Flag to enable/disable automatically run unit tests after building
-
-### FORCE_CURL
-(Defaults to OFF) Forces usage of the Curl client rather than the default OS-specific api
-
-### ENABLE_ADDRESS_SANITIZER
-(Defaults to OFF) Flags to enable/disable Address Sanitizer for gcc or clang
-
-### BYPASS_DEFAULT_PROXY
-(Defaults to ON) Bypass the machine's default proxy settings when using IXmlHttpRequest2
-
-### BUILD_DEPS
-(Defaults to ON) Build third-party dependencies
-
-### USE_OPENSSL
-(Defaults to OFF) Set this if you want to use your system's OpenSSL 1.0.2/1.1.1 compatible libcrypto instead of the CRT's own crypto.
-
-If disabled, the SDK builds [AWS-LC](https://github.com/awslabs/aws-lc) on Linux and macOS when `BUILD_DEPS` is `ON`, and installs its libcrypto alongside the SDK. If you have an OpenSSL installation in the same install prefix, install the SDK to a different prefix.
-
-### ENABLE_CURL_LOGGING
-(Defaults to ON) If enabled, Curl's internal log will be piped to SDK's logger
-
-### ENABLE_HTTP_CLIENT_TESTING
-(Defaults to OFF) If enabled, corresponding http client test suites will be built and run
-
-### ENABLE_VIRTUAL_OPERATIONS
-(Defaults to ON) This option usually works with REGENERATE_CLIENTS.
-If enabled when doing code generation (REGENERATE_CLIENTS=ON), operation related functions in service clients will be marked as `virtual`.
-
-If disabled when doing code generation (REGENERATE_CLIENTS=ON), `virtual` will not be added to operation functions and service client classes will be marked as final.
-
-If disabled, SDK will also add compiler flags `-ffunction-sections -fdata-sections` for gcc and clang when compiling.
-
-You can utilize this feature to work with your linker to reduce binary size of your application on Unix platforms when doing static linking in Release mode.
-
-For example, if your system uses `ld` as linker, then you can turn this option OFF when building SDK, and specify linker flag `--gc-sections` (or `-dead_strip` on Mac) in your own build scripts.
-
-You can also tell gcc or clang to pass these linker flags by specifying `-Wl,--gc-sections`, or `-Wl,-dead_strip`. Or via `-DCMAKE_CXX_FLAGS="-Wl,[flag]"` if you use CMake.
-
-### ENABLE_ZLIB_REQUEST_COMPRESSION
-(Defaults to ON) For services that support it, request content will be compressed. On by default if dependency available
-
-### DISABLE_INTERNAL_IMDSV1_CALLS
-(Defaults to OFF) Set to disable all internal calls to the V1 api of the [Instance Metadata Service](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html)
-
-### BUILD_BENCHMARKS
-(Defaults to OFF) Enables building the benchmark executable
-
-### BUILD_PERFORMANCE_TESTS
-(Defaults to OFF) Enables building the performance test executables for S3 and DynamoDB. These tests measure operation latencies and output results to JSON files. Requires S3 and DynamoDB clients to be built.
+(Defaults to OFF) Routes the SDK's allocations through `Aws::Malloc` and `Aws::Free`, so you can install your own memory manager. It changes the SDK's ABI. See [Memory Management](./Memory_Management.md).
 
 ### BUILD_OPTEL
-(Defaults to OFF) Enables building the open telemetry implementation of tracing
+(Defaults to OFF) Builds the OpenTelemetry implementation of tracing. It needs an installed opentelemetry-cpp.
 
-### AWS_SDK_WARNINGS_ARE_ERRORS
-(Defaults to ON) Compiler warning is treated as an error. Try turning this off when observing errors on a new or uncommon compiler
+### ENABLE_SCHEMA_FUZZ_TESTS
+(Defaults to OFF) Builds the fuzz tests for schema serialization. They build only on Linux with Clang, with static libraries and without `BUILD_TESTING`. See [tests/fuzz](../tests/fuzz/README.md).
 
-### USE_TLS_V1_2
-(Defaults to ON) Set http client to enforce TLS 1.2
+## Legacy Transport Options
 
-### USE_TLS_V1_3
-(Defaults to OFF) Set http client to enforce TLS 1.3
+These exist only when `USE_CRT_HTTP_CLIENT` is OFF.
 
-### AWS_USER_AGENT_CUSTOMIZATION
-User agent extension
+| Option | Default | What it does |
+| --- | --- | --- |
+| `FORCE_CURL` | OFF | On Windows, sends requests through libcurl instead of WinHTTP. |
+| `USE_IXML_HTTP_REQUEST_2` | OFF | On Windows, sends requests through IXmlHttpRequest2 instead of WinHTTP. |
+| `BYPASS_DEFAULT_PROXY` | ON | With IXmlHttpRequest2, bypasses the machine's default proxy through WinHTTP. |
+| `ENABLE_CURL_LOGGING` | ON | Sends libcurl's own log to the SDK's logger. |
+| `USE_TLS_V1_2` | ON | Requires TLS 1.2 or later. |
+| `USE_TLS_V1_3` | OFF | Requires TLS 1.3. |
 
-### AWS_TEST_REGION
-Region to target integration tests against
+## Standard CMake Variables
 
-### AWS_AUTORUN_LD_LIBRARY_PATH
-Path to append into LD_LIBRARY_PATH for unit tests autorun by cmake. Set this if custom runtime libs are required for overridden dependencies.
+| Variable | SDK default | What it does |
+| --- | --- | --- |
+| `BUILD_SHARED_LIBS` | OFF | ON builds shared libraries. |
+| `BUILD_TESTING` | ON | Builds every test. Nothing runs during the build. `ctest -L unit`, `-L integration`, `-L smoke` or `-L protocol` picks which tests run. |
+| `CMAKE_BUILD_TYPE` | Release | `MinSizeRel` builds the smallest binaries. |
+| `CMAKE_UNITY_BUILD` | ON for SDK libraries | OFF compiles each source file on its own. |
+| `CMAKE_CXX_STANDARD` | 17 | 17 is the minimum. |
+| `CMAKE_CXX_FLAGS` | | Compiler flags, such as `-Werror` or `/WX`, `-fsanitize=address`, or `-fno-rtti` or `/GR-`. |
+| `CMAKE_MSVC_RUNTIME_LIBRARY` | CMake's default | `MultiThreaded$<$<CONFIG:Debug>:Debug>` links the static MSVC runtime. |
+| `CMAKE_TOOLCHAIN_FILE` | | Cross-compiles. For Android, use the NDK's `build/cmake/android.toolchain.cmake` with `ANDROID_ABI` and `ANDROID_PLATFORM`. |
+| `CMAKE_INSTALL_PREFIX` | CMake's default | Where `cmake --install` puts the SDK. |
+| `CMAKE_PREFIX_PATH` | | Where CMake looks for installed dependencies, such as the CRT. |
 
-## Android CMake Variables/Options
+## The CRT
 
-### NDK_DIR
-An override path for where the build system should find the Android NDK.  By default, the build system will check environment variables (ANDROID_NDK) if this CMake variable is not set.
+The SDK uses an installed aws-crt-cpp when CMake finds one. Otherwise it downloads the CRT release it pins, with git, and builds it with the SDK. A CRT the SDK builds takes its own options too, such as `USE_OPENSSL`.
 
-### ANDROID_STL
-(Defaults to libc++\_shared)  Controls what flavor of the C++ standard library the SDK will use.  Valid values are one of {libc++\_shared, libc++\_static, gnustl_shared, gnustl_static}.  There are severe performance problems within the SDK if gnustl is used and gnustl was deprecated starting from Android NDK 18, so we recommend libc++.
+| Variable | What it does |
+| --- | --- |
+| `CMAKE_REQUIRE_FIND_PACKAGE_aws-crt-cpp=ON` | Fails the configure step when no installed CRT is found, instead of downloading it. |
+| `CMAKE_DISABLE_FIND_PACKAGE_aws-crt-cpp=ON` | Downloads and builds the CRT even when one is installed. |
+| `FETCHCONTENT_SOURCE_DIR_AWS-CRT-CPP=<dir>` | Builds the CRT from a copy in `<dir>`, with no search and no download. |
 
-### ANDROID_ABI
-(Defaults to armeabi-v7a) Controls what abi to output code for.  Not all valid Android ABI values are currently supported, but we intend to provide full coverage in the future.  We welcome patches to our Openssl build wrapper that speed this process up.  Valid values are one of {arm64, armeabi-v7a, x86_64, x86, mips64, mips}.
+For a build with no git or no network, run `./prefetch_crt_dependency.sh <dir>` on a machine that has a network connection. It downloads the CRT and the libraries it builds as zip files into `<dir>`, then prints the flags to pass to CMake.
 
-### ANDROID_TOOLCHAIN
-(Defaults to clang) Controls which compiler is used to build the SDK.  With GCC being deprecated by Android NDK, we recommend using the default (clang).
+## Removed Options
 
-### ANDROID_NATIVE_API_LEVEL
-(Default varies by STL choice) Controls what API level the SDK will be built against.  If you use gnustl, you have complete freedom with the choice of API level.  If you use libc++, you must use an API level of at least 21.
+These options were removed in 1.12. Passing one fails the configure step, and a build directory configured by 1.11 needs a fresh CMake cache.
 
-### ANDROID_BUILD_CURL
-(Defaults to ON) When building for Android, should curl be built as well
-
-### ANDROID_BUILD_OPENSSL
-(Defaults to ON) When building for Android, should Openssl be built as well
-
-### ANDROID_BUILD_ZLIB
-(Defaults to ON) When building for Android, should Zlib be built as well
-
-### AWS_USE_CRYPTO_SHARED_LIBS
-Forces FindCrypto to use a shared crypto library if found. regardless of the value of BUILD_SHARED_LIBS
-
-
-### AWS_APPSTORE_SAFE
-One of our dependencies [aws-c-cal](https://github.com/awslabs/aws-c-cal) links against several [CommonCrypto](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/Common%20Crypto.3cc.html) APIs that will cause a binary application using these APIs to be rejected from the apple appstore. This will set the corresponding [definition ia aws-c-cal](https://github.com/awslabs/aws-c-cal/blob/027d9760908c649d1f53e397d74d907babbde059/source/darwin/commoncrypto_aes.c#L12-L16) that will no-op AES-GCM functionality. This option is turned `OFF` by default as to no t break AWS-GCM functionality by default.   
+| Option | Use instead |
+| --- | --- |
+| `LEGACY_BUILD` | Nothing, there is only one build |
+| `ENABLE_UNITY_BUILD` | `CMAKE_UNITY_BUILD` |
+| `MINIMIZE_SIZE` | `CMAKE_BUILD_TYPE=MinSizeRel` |
+| `FORCE_SHARED_CRT` | `CMAKE_MSVC_RUNTIME_LIBRARY` |
+| `SIMPLE_INSTALL` | The `CMAKE_INSTALL_<dir>` variables from GNUInstallDirs |
+| `STATIC_LINKING` | `BUILD_SHARED_LIBS=OFF` |
+| `USE_CRT_HTTP_CLIENT_ASYNC_IO` | Nothing, async I/O is always on with the CRT HTTP client |
+| `NO_HTTP_CLIENT` | `SDKOptions::httpOptions.httpClientFactory_create_fn` at runtime |
+| `NO_ENCRYPTION` | The CRT's crypto options, such as `USE_OPENSSL` |
+| `ENABLE_RTTI` | `CMAKE_CXX_FLAGS`, for example `-fno-rtti` or `/GR-` |
+| `NO_CPPSTD_IN_PKG_CONFIG` | Nothing, pkg-config files no longer carry a C++ standard |
+| `ENABLE_TESTING` | `BUILD_TESTING` |
+| `AUTORUN_UNIT_TESTS` | `ctest -L unit` |
+| `AWS_AUTORUN_LD_LIBRARY_PATH` | `ctest` |
+| `ANDROID_BUILD_CURL`, `ANDROID_BUILD_OPENSSL`, `ANDROID_BUILD_ZLIB` | Nothing, an Android build uses the CRT like every other build |
+| `NDK_DIR` | `CMAKE_TOOLCHAIN_FILE=<ndk>/build/cmake/android.toolchain.cmake` |
+| `TARGET_ARCH`, `CUSTOM_PLATFORM_DIR` | `CMAKE_TOOLCHAIN_FILE` |
+| `ENABLE_ADDRESS_SANITIZER` | `CMAKE_CXX_FLAGS=-fsanitize=address` |
+| `AWS_SDK_WARNINGS_ARE_ERRORS` | `CMAKE_CXX_FLAGS`, for example `-Werror` or `/WX` |
+| `REGENERATE_CLIENTS`, `REGENERATE_DEFAULTS`, `ENABLE_VIRTUAL_OPERATIONS`, `ADD_CUSTOM_CLIENTS` | `tools/scripts/run_code_generation.py` |
+| `ENABLE_ZLIB_REQUEST_COMPRESSION` | Nothing, request compression is on whenever zlib is found |
+| `DISABLE_INTERNAL_IMDSV1_CALLS` | `ClientConfiguration::disableImdsV1` or `AWS_EC2_METADATA_V1_DISABLED` at runtime |
+| `AWS_USER_AGENT_CUSTOMIZATION` | `ClientConfiguration::appId` at runtime |
+| `AWS_APPSTORE_SAFE` | Nothing, the SDK no longer calls CommonCrypto |
+| `AWS_SDK_ADDITIONAL_LIBRARIES` | `target_link_libraries` in your own project |
+| `CPP_STANDARD` | `CMAKE_CXX_STANDARD` |
+| `BUILD_BENCHMARKS`, `BUILD_PERFORMANCE_TESTS`, `BUILD_OPTEL_OTLP_BENCHMARKS`, `ENABLE_SMOKE_TESTS`, `ENABLE_PROTOCOL_TESTS`, `ENABLE_HTTP_CLIENT_TESTING`, `AWS_ENABLE_CORE_INTEGRATION_TEST`, `DISABLE_DNS_REQUIRED_TESTS`, `AWS_TEST_REGION` | `BUILD_TESTING` builds every test, and `ctest -L <label>` picks which ones run |

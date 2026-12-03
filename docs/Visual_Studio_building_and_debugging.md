@@ -1,8 +1,8 @@
 In this guide we will be setting up and running this ["Hello S3" application](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/build-cmake.html) in Visual Studio. This was tested with Visual Studio 2022 on Windows 10, but should work on other versions. First, we will start with building this SDK in Visual Studio.
 
-1. Clone this repository with submodules
+1. Clone this repository
   ```sh
-  git clone --recurse-submodules https://github.com/aws/aws-sdk-cpp
+  git clone https://github.com/aws/aws-sdk-cpp
   ```
 2. Open the aws-sdk-cpp folder in Visual Studio
 3. Configure CMake Settings
@@ -20,7 +20,7 @@ In this guide we will be setting up and running this ["Hello S3" application](ht
    - Other [CMake parameters](https://github.com/aws/aws-sdk-cpp/blob/main/docs/CMake_Parameters.md) can be added, but for this example we only need the above.
    - Change any other CMake settings for the aws-sdk-cpp at this time. e.g., Configuration type, Build root, Install directory, etc. (But you can leave them as default for this guide)
    - You can also change the cmake generator by clicking on `Show advanced settings` and selecting the generator that you want from the list. (`Visual Studio 17 2022` works and is a decent choice if you don't know which to pick)
-   - Note: The install directory defaults to `${projectDir}\out\install\${name}` rather than the aws-sdk-cpp default on Windows of `\Program Files (x86)\aws-cpp-sdk-all`.
+   - Note: The install directory defaults to `${projectDir}\out\install\${name}` rather than CMake's default under `Program Files`.
 4. Click `Save and generate CMake cache to load variables` to do the same (or press Ctrl+S on CMakeSettings.json)
 
     ![4 1 Save and generate CMake](https://github.com/aws/aws-sdk-cpp/assets/5644066/26385400-4448-42de-9022-8e317f999b7f)
