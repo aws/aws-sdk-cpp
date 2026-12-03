@@ -33,10 +33,10 @@ These minimums follow the SDK's [toolchain policy](./docs/Toolchain_Policy.md).
 
 #### To create an **out-of-source build**:
 1. Install CMake and the relevant build tools for your platform. Ensure these are available in your executable path.
-2. Clone this repository with submodules
+2. Clone this repository
 
     ```sh
-    git clone --recurse-submodules https://github.com/aws/aws-sdk-cpp
+    git clone https://github.com/aws/aws-sdk-cpp
     ```
 
 3. Create your build directory. Replace `<BUILD_DIR>` with your build directory name:
@@ -48,14 +48,36 @@ These minimums follow the SDK's [toolchain policy](./docs/Toolchain_Policy.md).
     -DCMAKE_BUILD_TYPE=Debug \
     -DCMAKE_INSTALL_PREFIX=<path-to-install> \
     -DBUILD_ONLY="s3"
-   cmake --build . --config=Debug
-   cmake --install . --config=Debug
+   cmake --build . --config Debug
+   cmake --install . --config Debug
    ```
 
-   **_NOTE:_** BUILD_ONLY is an optional flag used to list only the services you are using. Building the whole SDK can take a long time. Also, check out the list of [CMake parameters](./docs/CMake_Parameters.md)
+   **_NOTE:_** BUILD_ONLY is an optional flag used to list only the services you are using. Building the whole SDK can take a long time. Tests build by default. `-DBUILD_TESTING=OFF` skips them, and `ctest` runs them. Also, check out the list of [CMake parameters](./docs/CMake_Parameters.md)
+
+The SDK uses an installed CRT when CMake finds one, and otherwise downloads it with git while configuring. For a build with no git or no network, [`prefetch_crt_dependency.sh`](./docs/CMake_Parameters.md#the-crt) downloads it ahead of time.
+
+#### Using the SDK in your CMake project:
+Find the installed SDK and link a target for each client you use. If CMake doesn't find the SDK, add its install prefix to `CMAKE_PREFIX_PATH`.
+
+```cmake
+find_package(AWSSDK CONFIG REQUIRED COMPONENTS s3)
+target_link_libraries(app PRIVATE AWS::s3)
+```
+
+You can also build the SDK as part of your project, from the source archive of a [release](https://github.com/aws/aws-sdk-cpp/tags).
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(AWSSDK
+    URL https://github.com/aws/aws-sdk-cpp/archive/refs/tags/<version>.tar.gz
+    URL_HASH SHA256=<hash>)
+set(BUILD_ONLY s3)
+FetchContent_MakeAvailable(AWSSDK)
+target_link_libraries(app PRIVATE AWS::s3)
+```
 
 #### Other Dependencies:
-A default build sends requests through the CRT, which comes with the SDK, so it doesn't need libcurl or OpenSSL. To build with libcurl instead (`-DUSE_CRT_HTTP_CLIENT=OFF`) on Linux, you must have the header files for libcurl. The packages are typically available in your package manager.
+A default build sends requests through the CRT, which the SDK finds or downloads, so it doesn't need libcurl or OpenSSL. To build with libcurl instead (`-DUSE_CRT_HTTP_CLIENT=OFF`) on Linux, you must have the header files for libcurl. The packages are typically available in your package manager.
 
 Debian based Linux distributions example:
    `sudo apt-get install libcurl-dev`
@@ -63,21 +85,12 @@ Debian based Linux distributions example:
 RPM based Linux distributions example:
    `sudo [yum|dnf|zypper] install libcurl-devel`
 
-### **Zlib (Optional — for Request Compression Support)**
+### **Zlib (Optional, for Request Compression)**
 
-Zlib is **optional** and only required if you enable **request compression** for specific AWS services that support gzip/deflate encoding.
-* `-DENABLE_ZLIB_REQUEST_COMPRESSION=ON` — enables gzip/deflate request compression (disabled by default).
-
-If you do not enable this option, **zlib is not required** at build time.
-If you do enable it, install zlib as follows:
+Zlib is **optional**. When CMake finds it, the SDK can compress requests to the AWS services that support gzip. Without it, request compression is off. To install zlib:
 
 * **Debian/Ubuntu:** `sudo apt-get install zlib1g-dev`
 * **RPM-based systems:** `sudo yum install zlib-devel` or `sudo dnf install zlib-devel`
-
-**Reference:**
-
-* [CMakeLists.txt (lines 179–192)](https://github.com/aws/aws-sdk-cpp/blob/main/CMakeLists.txt#L179-L192)
-* [CMake Parameters Documentation](https://github.com/aws/aws-sdk-cpp/blob/main/docs/CMake_Parameters.md#enable_zlib_request_compression)
 
 ### Building for MacOS
 
@@ -89,26 +102,20 @@ You must install the [xcode command line tools](https://mac.install.guide/comman
 >
 > ```
 > cmake -DCMAKE_PREFIX_PATH="/opt/homebrew/opt/curl/" \
->  -DAUTORUN_UNIT_TESTS=OFF \
 >  -DBUILD_ONLY="s3" \
 >  -DCMAKE_INSTALL_PREFIX="~/sdk-install" \
 >  ..
 > ```
 
 ### Building for Android
-To build for Android, add `-DTARGET_ARCH=ANDROID` to your CMake command line. Currently, we support Android APIs from 19 to 28 with Android NDK 19c, and we are using the built-in CMake toolchain file supplied by Android NDK, assuming you have the appropriate environment variables (ANDROID_NDK) set.
-
-##### Android on Windows
-Building for Android on Windows requires some additional setup. In particular, you will need to run CMake from a Visual Studio developer command prompt (2015 or higher). Additionally, you will need 'git' and 'patch' in your path. If you have Git installed on a Windows system, then the patch is likely found in a sibling directory (.../Git/usr/bin/). Once you've verified these requirements, your CMake command line will change slightly to use nmake:
+To build for Android, use the CMake toolchain file that comes with the Android NDK.
 
    ```sh
-   cmake -G "NMake Makefiles" -DTARGET_ARCH=ANDROID <other options> ..
-   ```
-
-Nmake builds targets in a serial fashion. To make things quicker, we recommend installing JOM as an alternative to nmake and then changing the CMake invocation to:
-
-   ```sh
-   cmake -G "NMake Makefiles JOM" -DTARGET_ARCH=ANDROID <other options> ..
+   cmake <path-to-root-of-this-source-code> \
+    -DCMAKE_TOOLCHAIN_FILE=<path-to-ndk>/build/cmake/android.toolchain.cmake \
+    -DANDROID_ABI=arm64-v8a \
+    -DANDROID_PLATFORM=<api-level> \
+    -DBUILD_ONLY="s3"
    ```
 
 ### Building aws-sdk-cpp - Using vcpkg
