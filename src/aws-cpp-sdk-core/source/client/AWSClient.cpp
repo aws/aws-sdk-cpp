@@ -186,7 +186,7 @@ AWSClient::AWSClient(const Aws::Client::ClientConfiguration& configuration,
     m_userAgentInterceptor{Aws::MakeShared<smithy::client::UserAgentInterceptor>(AWS_CLIENT_LOG_TAG, configuration, m_retryStrategy->GetStrategyName(), m_serviceName)},
     m_interceptors(CreateClientInterceptors(configuration, m_httpClient, m_userAgentInterceptor)),
     m_isLegacyRetryStrategy{Aws::Client::Internal::IsLegacyRetryStrategy(m_retryStrategy.get())},
-    m_disableExpectHeader(configuration.disableExpectHeader)
+    m_disableExpectHeader(false)
 {
 }
 
@@ -214,7 +214,7 @@ AWSClient::AWSClient(const Aws::Client::ClientConfiguration& configuration,
     m_userAgentInterceptor{Aws::MakeShared<smithy::client::UserAgentInterceptor>(AWS_CLIENT_LOG_TAG, configuration, m_retryStrategy->GetStrategyName(), m_serviceName)},
     m_interceptors(CreateClientInterceptors(configuration, m_httpClient, m_userAgentInterceptor)),
     m_isLegacyRetryStrategy{Aws::Client::Internal::IsLegacyRetryStrategy(m_retryStrategy.get())},
-    m_disableExpectHeader(configuration.disableExpectHeader)
+    m_disableExpectHeader(false)
 {
 }
 
