@@ -44,8 +44,8 @@ namespace smithy {
 namespace client
 {
     namespace detail {
-        // The output of an operation that returns nothing: a structure without members, so its response
-        // is read through the protocol like any other output.
+        // The output of an operation that returns nothing: a structure without members. Reading the
+        // response into it still checks that the body is well formed, as for any other output.
         class NoOutput final : public smithy::schema::SerializableStruct {
          public:
           NoOutput() : m_schema(smithy::schema::Schema::StructureBuilder("Unit").Build()) {}
@@ -279,9 +279,16 @@ namespace client
         // Builds an operation's result from the raw response: the client's protocol parses the body
         // (kept unparsed by the RawOutcomeSerializer) once and fills the result through its adapter, as
         // GetSchemaSerdeOutput() exposes it. An operation without output (NoResult) reads into a member-less
-        // structure.
+        // structure. A malformed body fails the operation, as the legacy XML / JSON parse does; the error
+        // keeps the response's status code and headers.
         template <typename ResultT, typename AwsResultT>
-        ResultT BuildOperationResult(AwsResultT&& awsResult, const smithy::schema::OperationRequestContext& operation) const {
+        Aws::Utils::Outcome<ResultT, Aws::Client::AWSError<Aws::Client::CoreErrors>> BuildOperationResult(
+            AwsResultT&& awsResult, const smithy::schema::OperationRequestContext& operation) const {
+          const auto& protocol = this->GetClientProtocol();
+          if (!protocol) {
+            return Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "SerializationException",
+                                                                  "This client has no protocol to read the response with", false);
+          }
           ResultT typed = [&]() {
             if constexpr (std::is_same<ResultT, Aws::NoResult>::value) {
               return Aws::NoResult();
@@ -289,10 +296,6 @@ namespace client
               return ResultT(awsResult);
             }
           }();
-          const auto& protocol = this->GetClientProtocol();
-          if (!protocol) {
-            return typed;
-          }
           Aws::UniquePtr<smithy::schema::SerializableStruct> output;
           if constexpr (std::is_same<ResultT, Aws::NoResult>::value) {
             output = Aws::MakeUnique<detail::NoOutput>(GetServiceClientName());
@@ -300,9 +303,10 @@ namespace client
             output = typed.GetSchemaSerdeOutput();
           }
           const Aws::String& rawBody = awsResult.GetPayload();
+          smithy::schema::DeserializerOutcome deserialized = Aws::NoResult();
           components::tracing::TracingUtils::MakeCallWithTiming(
               [&]() -> void {
-                protocol->DeserializeHttpResponse(
+                deserialized = protocol->DeserializeHttpResponse(
                     operation, static_cast<int>(awsResult.GetResponseCode()), awsResult.GetHeaderValueCollection(),
                     Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(rawBody.data()), rawBody.size()), *output);
               },
@@ -310,6 +314,12 @@ namespace client
               *m_clientConfiguration.telemetryProvider->getMeter(GetServiceClientName(), {}),
               {{components::tracing::TracingUtils::SMITHY_METHOD_DIMENSION, operation.action},
                {components::tracing::TracingUtils::SMITHY_SERVICE_DIMENSION, GetServiceClientName()}});
+          if (!deserialized.IsSuccess()) {
+            auto error = deserialized.GetError();
+            error.SetResponseCode(awsResult.GetResponseCode());
+            error.SetResponseHeaders(awsResult.GetHeaderValueCollection());
+            return error;
+          }
           return typed;
         }
 

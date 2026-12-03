@@ -74,8 +74,13 @@ class Recorder final : public SerializableStruct {
         m_values[name] = joined;
         break;
       }
-      default:
-        m_values[name] = de.ReadString(member).value();
+      default: {
+        // A truncated value reads as unset, as generated code treats it.
+        const auto value = de.ReadString(member);
+        if (value.has_value()) {
+          m_values[name] = *value;
+        }
+      }
     }
   }
   const Aws::Map<Aws::String, Aws::String>& Values() const { return m_values; }
@@ -240,4 +245,43 @@ TEST_F(HttpBindingTest, DeserializesRawStringPayload) {
   RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {},
                                              Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(body.data()), body.size()), output);
   EXPECT_EQ("plain text", output.Values().at("text"));
+}
+
+namespace {
+Aws::Crt::ByteCursor Cursor(const Aws::String& text) {
+  return Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(text.data()), text.size());
+}
+}  // namespace
+
+TEST_F(HttpBindingTest, MalformedBodyFailsTheResponse) {
+  const auto root = Schema::StructureBuilder("Output")
+                        .PutMember("code", Schema::CreateInteger("code"), {MakeTrait<HttpResponseCodeTrait>()})
+                        .PutMember("name", Schema::CreateString("name"))
+                        .Build();
+  Recorder good(*root);
+  EXPECT_TRUE(RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(R"({"name":"body"})"), good).IsSuccess());
+
+  // Truncated and non-JSON bodies, as a broken proxy or a cut connection can produce.
+  for (const Aws::String body : {R"({"name":"bo)", "<html>bad gateway</html>"}) {
+    Recorder output(*root);
+    const auto outcome = RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(body), output);
+    EXPECT_FALSE(outcome.IsSuccess()) << body;
+    EXPECT_EQ("SerializationException", outcome.GetError().GetExceptionName()) << body;
+  }
+
+  // An empty body is an empty result, not an error.
+  Recorder empty(*root);
+  EXPECT_TRUE(RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(""), empty).IsSuccess());
+}
+
+TEST_F(HttpBindingTest, MalformedRpcBodyFailsTheResponse) {
+  const auto root = Schema::StructureBuilder("Output").PutMember("name", Schema::CreateString("name")).Build();
+  Recorder json(*root);
+  EXPECT_FALSE(AwsJson10Protocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(R"({"name":)"), json).IsSuccess());
+
+  Recorder query(*root);
+  EXPECT_FALSE(AwsQueryProtocol()
+                   .DeserializeHttpResponse(OperationRequestContext{"Op", "2020-01-01"}, 200, {},
+                                            Cursor("<OpResponse><OpResult><name>x</na"), query)
+                   .IsSuccess());
 }

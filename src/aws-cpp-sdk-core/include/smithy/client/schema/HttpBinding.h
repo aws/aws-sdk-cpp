@@ -12,6 +12,7 @@
 #include <aws/crt/Optional.h>
 #include <aws/crt/Types.h>
 #include <smithy/Smithy_EXPORTS.h>
+#include <smithy/client/schema/Codec.h>
 #include <smithy/client/schema/OperationRequestContext.h>
 
 #include <cstdint>
@@ -72,8 +73,9 @@ SMITHY_API HttpRequestOutcome SerializeHttpBindings(const OperationRequestContex
  * the status code first, then the {@code @httpPayload} member, then the body members through
  * {@code bodyProtocol.CreateOutputDeserializer}.
  */
-SMITHY_API void DeserializeHttpBindings(int statusCode, const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
-                                        SerializableStruct& output, const ClientProtocol& bodyProtocol);
+SMITHY_API DeserializerOutcome DeserializeHttpBindings(int statusCode, const Aws::Http::HeaderValueCollection& headers,
+                                                       Aws::Crt::ByteCursor body, SerializableStruct& output,
+                                                       const ClientProtocol& bodyProtocol);
 
 }  // namespace schema
 }  // namespace smithy

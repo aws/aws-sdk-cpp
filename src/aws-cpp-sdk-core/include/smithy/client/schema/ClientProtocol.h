@@ -38,10 +38,13 @@ class SMITHY_API ClientProtocol {
    */
   virtual HttpRequestOutcome SerializeHttpRequest(const OperationRequestContext& operation, const SerializableStruct& input) const;
 
-  /** Deserializes a whole HTTP response into {@code output}. Default (RPC protocols): only the body, via {@link DeserializeResponse}. */
-  virtual void DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode,
-                                       const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
-                                       SerializableStruct& output) const;
+  /**
+   * Deserializes a whole HTTP response into {@code output}. Default (RPC protocols): only the body, via {@link DeserializeResponse}.
+   * Fails when the body is malformed, as the legacy XML / JSON parse does.
+   */
+  virtual DeserializerOutcome DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode,
+                                                  const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
+                                                  SerializableStruct& output) const;
 };
 
 /**
@@ -52,8 +55,9 @@ class SMITHY_API ClientProtocol {
 class SMITHY_API HttpBindingProtocol : public ClientProtocol {
  public:
   HttpRequestOutcome SerializeHttpRequest(const OperationRequestContext& operation, const SerializableStruct& input) const override;
-  void DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode, const Aws::Http::HeaderValueCollection& headers,
-                               Aws::Crt::ByteCursor body, SerializableStruct& output) const override;
+  DeserializerOutcome DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode,
+                                              const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
+                                              SerializableStruct& output) const override;
 
  protected:
   /** Whether an unset structure {@code @httpPayload} still sends an empty structure body (restJson1: {@code {}}). */
