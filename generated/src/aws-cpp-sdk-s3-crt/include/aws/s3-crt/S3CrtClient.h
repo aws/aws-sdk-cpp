@@ -8955,6 +8955,7 @@ class AWS_S3CRT_API S3CrtClient : public Aws::Client::AWSXMLClient,
     std::shared_ptr<Aws::Http::HttpResponse> response;
     std::shared_ptr<Aws::Crt::Http::HttpRequest> crtHttpRequest;
     Aws::UniquePtr<struct aws_s3_checksum_config> checksumConfig;
+    struct aws_byte_buf recvBuffer {};
   };
 
   Aws::Client::XmlOutcome GenerateXmlOutcome(const std::shared_ptr<Http::HttpResponse>& response) const;

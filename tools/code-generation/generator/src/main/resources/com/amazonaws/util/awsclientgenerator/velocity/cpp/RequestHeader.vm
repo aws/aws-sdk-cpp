@@ -162,9 +162,31 @@ namespace Model
 
   public:
 #end
+#if($serviceNamespace == "S3Crt" && $operation.name == "GetObject")
+    ///@{
+    /**
+     * <p>Zero-copy download: writes the response body directly into this caller-owned buffer
+     * instead of copying through the client's pooled buffer. Not supported together with
+     * <code>PartNumber</code>. The buffer must stay valid and not shared with another
+     * in-flight request until the outcome handler fires; its contents are undefined on
+     * failure, and its capacity must cover the full requested range.</p>
+     */
+    inline const Aws::Crt::ByteBuf& GetRecvBuffer() const { return m_recvBuffer; }
+    inline bool RecvBufferHasBeenSet() const { return m_recvBuffer.buffer != nullptr; }
+    inline void SetRecvBuffer(Aws::Crt::ByteBuf buffer) { m_recvBuffer = buffer; }
+    inline ${operation.request.shape.name}& WithRecvBuffer(Aws::Crt::ByteBuf buffer) {
+      SetRecvBuffer(buffer);
+      return *this;
+    }
+    ///@}
+
+#end
 #parse("com/amazonaws/util/awsclientgenerator/velocity/cpp/common/model/ModelGetEndpointRulesContextParamDeclaration.vm")
 #set($useRequiredField = true)
 #parse("com/amazonaws/util/awsclientgenerator/velocity/cpp/ModelClassMembersAndInlines.vm")
+#if($serviceNamespace == "S3Crt" && $operation.name == "GetObject")
+    Aws::Crt::ByteBuf m_recvBuffer{};
+#end
   };
 
 } // namespace Model
