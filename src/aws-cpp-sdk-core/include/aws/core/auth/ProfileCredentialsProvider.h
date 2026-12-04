@@ -16,21 +16,19 @@ namespace Auth {
 class AWS_CORE_API ProfileCredentialsProvider : public AWSCredentialsProvider {
  public:
   /**
-   * Initializes with refreshRateMs as the frequency at which the file is reparsed in milliseconds. Defaults to 5 minutes.
+   * Initializes with the profile from AWS_PROFILE, then "default".
    */
-  ProfileCredentialsProvider(long refreshRateMs = REFRESH_THRESHOLD);
+  ProfileCredentialsProvider();
 
   /**
-   * Initializes with a profile override and
-   * refreshRateMs as the frequency at which the file is reparsed in milliseconds. Defaults to 5 minutes.
+   * Initializes with a profile override.
    */
-  ProfileCredentialsProvider(const char* profile, long refreshRateMs = REFRESH_THRESHOLD);
+  ProfileCredentialsProvider(const char* profile);
 
   /**
    * Initializes from a CredentialProviderConfiguration so settings such as allowSystemProxy can flow through.
    */
-  ProfileCredentialsProvider(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& config,
-                             long refreshRateMs = REFRESH_THRESHOLD);
+  ProfileCredentialsProvider(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& config);
 
   /**
    * Retrieves the credentials if found, otherwise returns empty credential set.
@@ -54,5 +52,7 @@ class AWS_CORE_API ProfileCredentialsProvider : public AWSCredentialsProvider {
   class ProfileCredentialsProviderImp;
   std::shared_ptr<ProfileCredentialsProviderImp> m_impl;
 };
+
+using ProfileConfigFileAWSCredentialsProvider [[deprecated("Use ProfileCredentialsProvider")]] = ProfileCredentialsProvider;
 }  // namespace Auth
 }  // namespace Aws
