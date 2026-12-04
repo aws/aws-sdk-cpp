@@ -12,20 +12,16 @@ namespace Auth {
 /**
  * CRT-based credentials provider that sources credentials from config files with full SEP compliance.
  * Supports assume role, credential_source, role chaining, and all SEP scenarios.
- *
- * The config and credentials files are read once, when the provider is created. Credentials that expire, such as
- * from assume role or credential_process, are refreshed from those settings, but later changes to the files, such
- * as rotated keys, are only picked up by a new provider.
  */
 class AWS_CORE_API ProfileCredentialsProvider : public AWSCredentialsProvider {
  public:
   /**
-   * Initializes with the profile from AWS_PROFILE, then "default". AWS_DEFAULT_PROFILE is not read.
+   * Initializes with the profile from AWS_PROFILE, then "default".
    */
   ProfileCredentialsProvider();
 
   /**
-   * Initializes with a profile override. A null profile behaves like the default constructor.
+   * Initializes with a profile override.
    */
   ProfileCredentialsProvider(const char* profile);
 
