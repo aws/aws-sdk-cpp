@@ -30,6 +30,14 @@ AbWatermarkingCustomProfile& AbWatermarkingCustomProfile::operator=(JsonView jso
     m_targetPsnr = jsonValue.GetDouble("targetPsnr");
     m_targetPsnrHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("frequencyMode")) {
+    m_frequencyMode = AbWatermarkingFrequencyModeMapper::GetAbWatermarkingFrequencyModeForName(jsonValue.GetString("frequencyMode"));
+    m_frequencyModeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("initialOffset")) {
+    m_initialOffset = jsonValue.GetInteger("initialOffset");
+    m_initialOffsetHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +54,14 @@ JsonValue AbWatermarkingCustomProfile::Jsonize() const {
 
   if (m_targetPsnrHasBeenSet) {
     payload.WithDouble("targetPsnr", m_targetPsnr);
+  }
+
+  if (m_frequencyModeHasBeenSet) {
+    payload.WithString("frequencyMode", AbWatermarkingFrequencyModeMapper::GetNameForAbWatermarkingFrequencyMode(m_frequencyMode));
+  }
+
+  if (m_initialOffsetHasBeenSet) {
+    payload.WithInteger("initialOffset", m_initialOffset);
   }
 
   return payload;

@@ -35,7 +35,9 @@ class ProcurementPortalSupplier {
 
   ///@{
   /**
-   * <p>The unique identifier of the supplier within the procurement portal.</p>
+   * <p>The allowlisted supplier identifier in the procurement portal. Use this exact
+   * value as the <code>SupplierIdentifier</code> when you create the procurement
+   * portal preference.</p>
    */
   inline const Aws::String& GetSupplierIdentifier() const { return m_supplierIdentifier; }
   inline bool SupplierIdentifierHasBeenSet() const { return m_supplierIdentifierHasBeenSet; }

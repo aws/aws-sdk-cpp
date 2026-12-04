@@ -1,6 +1,0 @@
-{
-  "type": "feature",
-  "category": "aws-cpp-sdk-s3-crt",
-  "contributor": "benamizilberNvidia",
-  "description": "Add `GetObjectRequest::SetRecvBuffer()` to `S3CrtClient`, downloading directly into a caller-owned buffer instead of the CRT's pooled buffer, via aws-c-s3's `recv_buffer` option. Continues the discussion in [#3993](https://github.com/aws/aws-sdk-cpp/issues/3993)."
-}

@@ -27,7 +27,10 @@
 #include <aws/medialive/model/AacVbrQuality.h>
 #include <aws/medialive/model/AbWatermarkerIdLength.h>
 #include <aws/medialive/model/AbWatermarkingCustomProfile.h>
+#include <aws/medialive/model/AbWatermarkingFrequencyMode.h>
 #include <aws/medialive/model/AbWatermarkingProfile.h>
+#include <aws/medialive/model/AbWatermarkingVmaskPreset.h>
+#include <aws/medialive/model/AbWatermarkingVmaskProfile.h>
 #include <aws/medialive/model/Ac3AttenuationControl.h>
 #include <aws/medialive/model/Ac3BitstreamMode.h>
 #include <aws/medialive/model/Ac3CodingMode.h>
@@ -296,6 +299,7 @@
 #include <aws/medialive/model/DisabledLockingSettings.h>
 #include <aws/medialive/model/DolbyEProgramSelection.h>
 #include <aws/medialive/model/DolbyVision81Settings.h>
+#include <aws/medialive/model/DolbyVision84Settings.h>
 #include <aws/medialive/model/DvbDashAccessibility.h>
 #include <aws/medialive/model/DvbNitSettings.h>
 #include <aws/medialive/model/DvbSdtOutputSdt.h>

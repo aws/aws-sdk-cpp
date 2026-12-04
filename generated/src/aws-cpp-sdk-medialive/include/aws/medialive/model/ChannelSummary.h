@@ -477,7 +477,9 @@ one destination per
 
   ///@{
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is
+   * present only on a channel that ingests JPEG XS video. Such a channel uses this
+   * specification instead of inputSpecification.
    */
   inline const JpegXsInputSpecification& GetJpegXsInputSpecification() const { return m_jpegXsInputSpecification; }
   inline bool JpegXsInputSpecificationHasBeenSet() const { return m_jpegXsInputSpecificationHasBeenSet; }

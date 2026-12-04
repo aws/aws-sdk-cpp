@@ -26,10 +26,6 @@ GetOidcInfoResult& GetOidcInfoResult::operator=(const Aws::AmazonWebServiceResul
     m_openidConnectInfo = jsonValue.GetObject("openidConnectInfo");
     m_openidConnectInfoHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("tokenInfo")) {
-    m_tokenInfo = jsonValue.GetObject("tokenInfo");
-    m_tokenInfoHasBeenSet = true;
-  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

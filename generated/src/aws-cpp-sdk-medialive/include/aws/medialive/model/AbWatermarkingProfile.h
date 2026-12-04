@@ -10,7 +10,7 @@
 namespace Aws {
 namespace MediaLive {
 namespace Model {
-enum class AbWatermarkingProfile { NOT_SET, CAMCORDING, CUSTOM, DEFAULT, HQ, MEZZANINE, ROBUST };
+enum class AbWatermarkingProfile { NOT_SET, CAMCORDING, CUSTOM, DEFAULT, HQ, MEZZANINE, ROBUST, VMASK };
 
 namespace AbWatermarkingProfileMapper {
 AWS_MEDIALIVE_API AbWatermarkingProfile GetAbWatermarkingProfileForName(const Aws::String& name);

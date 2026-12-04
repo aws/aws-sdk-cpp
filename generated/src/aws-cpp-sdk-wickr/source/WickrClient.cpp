@@ -44,6 +44,7 @@
 #include <aws/wickr/model/GetOidcInfoRequest.h>
 #include <aws/wickr/model/GetOpentdfConfigRequest.h>
 #include <aws/wickr/model/GetSecurityGroupRequest.h>
+#include <aws/wickr/model/GetServerlessDataRetentionResourcesRequest.h>
 #include <aws/wickr/model/GetUserRequest.h>
 #include <aws/wickr/model/GetUsersCountRequest.h>
 #include <aws/wickr/model/ListBlockedGuestUsersRequest.h>
@@ -53,10 +54,17 @@
 #include <aws/wickr/model/ListNetworksRequest.h>
 #include <aws/wickr/model/ListSecurityGroupUsersRequest.h>
 #include <aws/wickr/model/ListSecurityGroupsRequest.h>
+#include <aws/wickr/model/ListTagsForResourceRequest.h>
 #include <aws/wickr/model/ListUsersRequest.h>
+#include <aws/wickr/model/PutServerlessDataRetentionResourcesRequest.h>
 #include <aws/wickr/model/RegisterOidcConfigRequest.h>
 #include <aws/wickr/model/RegisterOidcConfigTestRequest.h>
 #include <aws/wickr/model/RegisterOpentdfConfigRequest.h>
+#include <aws/wickr/model/RegisterServerlessDataRetentionPortfolioRequest.h>
+#include <aws/wickr/model/StartServerlessDataRetentionBotDeviceRequest.h>
+#include <aws/wickr/model/StopDataRetentionBotDeviceRequest.h>
+#include <aws/wickr/model/TagResourceRequest.h>
+#include <aws/wickr/model/UntagResourceRequest.h>
 #include <aws/wickr/model/UpdateBotRequest.h>
 #include <aws/wickr/model/UpdateDataRetentionRequest.h>
 #include <aws/wickr/model/UpdateGuestUserRequest.h>
@@ -694,6 +702,26 @@ GetSecurityGroupOutcome WickrClient::GetSecurityGroup(const GetSecurityGroupRequ
                             : GetSecurityGroupOutcome(std::move(result.GetError()));
 }
 
+GetServerlessDataRetentionResourcesOutcome WickrClient::GetServerlessDataRetentionResources(
+    const GetServerlessDataRetentionResourcesRequest& request) const {
+  if (!request.NetworkIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetServerlessDataRetentionResources", "Required field: NetworkId, is not set");
+    return GetServerlessDataRetentionResourcesOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/networks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-retention-bots/serverless/resources");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetServerlessDataRetentionResourcesOutcome(result.GetResultWithOwnership())
+                            : GetServerlessDataRetentionResourcesOutcome(std::move(result.GetError()));
+}
+
 GetUserOutcome WickrClient::GetUser(const GetUserRequest& request) const {
   if (!request.NetworkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUser", "Required field: NetworkId, is not set");
@@ -872,6 +900,24 @@ ListSecurityGroupsOutcome WickrClient::ListSecurityGroups(const ListSecurityGrou
                             : ListSecurityGroupsOutcome(std::move(result.GetError()));
 }
 
+ListTagsForResourceOutcome WickrClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
+  if (!request.ArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: Arn, is not set");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetArn());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
+                            : ListTagsForResourceOutcome(std::move(result.GetError()));
+}
+
 ListUsersOutcome WickrClient::ListUsers(const ListUsersRequest& request) const {
   if (!request.NetworkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListUsers", "Required field: NetworkId, is not set");
@@ -888,6 +934,26 @@ ListUsersOutcome WickrClient::ListUsers(const ListUsersRequest& request) const {
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListUsersOutcome(result.GetResultWithOwnership()) : ListUsersOutcome(std::move(result.GetError()));
+}
+
+PutServerlessDataRetentionResourcesOutcome WickrClient::PutServerlessDataRetentionResources(
+    const PutServerlessDataRetentionResourcesRequest& request) const {
+  if (!request.NetworkIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutServerlessDataRetentionResources", "Required field: NetworkId, is not set");
+    return PutServerlessDataRetentionResourcesOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/networks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-retention-bots/serverless/resources");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? PutServerlessDataRetentionResourcesOutcome(result.GetResultWithOwnership())
+                            : PutServerlessDataRetentionResourcesOutcome(std::move(result.GetError()));
 }
 
 RegisterOidcConfigOutcome WickrClient::RegisterOidcConfig(const RegisterOidcConfigRequest& request) const {
@@ -945,6 +1011,104 @@ RegisterOpentdfConfigOutcome WickrClient::RegisterOpentdfConfig(const RegisterOp
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RegisterOpentdfConfigOutcome(result.GetResultWithOwnership())
                             : RegisterOpentdfConfigOutcome(std::move(result.GetError()));
+}
+
+RegisterServerlessDataRetentionPortfolioOutcome WickrClient::RegisterServerlessDataRetentionPortfolio(
+    const RegisterServerlessDataRetentionPortfolioRequest& request) const {
+  if (!request.NetworkIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("RegisterServerlessDataRetentionPortfolio", "Required field: NetworkId, is not set");
+    return RegisterServerlessDataRetentionPortfolioOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/networks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-retention-bots/serverless/portfolio");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RegisterServerlessDataRetentionPortfolioOutcome(result.GetResultWithOwnership())
+                            : RegisterServerlessDataRetentionPortfolioOutcome(std::move(result.GetError()));
+}
+
+StartServerlessDataRetentionBotDeviceOutcome WickrClient::StartServerlessDataRetentionBotDevice(
+    const StartServerlessDataRetentionBotDeviceRequest& request) const {
+  if (!request.NetworkIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StartServerlessDataRetentionBotDevice", "Required field: NetworkId, is not set");
+    return StartServerlessDataRetentionBotDeviceOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/networks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-retention-bots/device/start");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartServerlessDataRetentionBotDeviceOutcome(result.GetResultWithOwnership())
+                            : StartServerlessDataRetentionBotDeviceOutcome(std::move(result.GetError()));
+}
+
+StopDataRetentionBotDeviceOutcome WickrClient::StopDataRetentionBotDevice(const StopDataRetentionBotDeviceRequest& request) const {
+  if (!request.NetworkIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StopDataRetentionBotDevice", "Required field: NetworkId, is not set");
+    return StopDataRetentionBotDeviceOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [NetworkId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/networks/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNetworkId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/data-retention-bots/device/stop");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StopDataRetentionBotDeviceOutcome(result.GetResultWithOwnership())
+                            : StopDataRetentionBotDeviceOutcome(std::move(result.GetError()));
+}
+
+TagResourceOutcome WickrClient::TagResource(const TagResourceRequest& request) const {
+  if (!request.ArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Arn, is not set");
+    return TagResourceOutcome(
+        Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetArn());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? TagResourceOutcome(result.GetResultWithOwnership()) : TagResourceOutcome(std::move(result.GetError()));
+}
+
+UntagResourceOutcome WickrClient::UntagResource(const UntagResourceRequest& request) const {
+  if (!request.ArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, is not set");
+    return UntagResourceOutcome(
+        Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (!request.TagKeysHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
+    return UntagResourceOutcome(
+        Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TagKeys]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tags/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetArn());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? UntagResourceOutcome(result.GetResultWithOwnership()) : UntagResourceOutcome(std::move(result.GetError()));
 }
 
 UpdateBotOutcome WickrClient::UpdateBot(const UpdateBotRequest& request) const {

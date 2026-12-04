@@ -184,8 +184,8 @@ class PutProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>Whether Marketplace PunchOut is enabled for this connection. Defaults to
-   * false if not provided.</p>
+   * <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for
+   * this connection. The default value is false.</p>
    */
   inline bool GetMarketplacePunchOutEnabled() const { return m_marketplacePunchOutEnabled; }
   inline bool MarketplacePunchOutEnabledHasBeenSet() const { return m_marketplacePunchOutEnabledHasBeenSet; }
@@ -201,8 +201,9 @@ class PutProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>Configuration for Marketplace PunchOut. Required when
-   * MarketplacePunchOutEnabled is true.</p>
+   * <p>The configuration for Amazon Web Services Marketplace PunchOut. This member
+   * is required for Coupa when <code>MarketplacePunchOutEnabled</code> is
+   * <code>true</code>.</p>
    */
   inline const MarketplacePunchOutPreference& GetMarketplacePunchOutPreference() const { return m_marketplacePunchOutPreference; }
   inline bool MarketplacePunchOutPreferenceHasBeenSet() const { return m_marketplacePunchOutPreferenceHasBeenSet; }

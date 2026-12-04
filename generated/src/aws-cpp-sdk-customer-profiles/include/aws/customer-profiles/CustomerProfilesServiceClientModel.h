@@ -27,6 +27,7 @@
 #include <aws/customer-profiles/model/BatchPutProfileObjectResult.h>
 #include <aws/customer-profiles/model/CreateCalculatedAttributeDefinitionResult.h>
 #include <aws/customer-profiles/model/CreateDomainLayoutResult.h>
+#include <aws/customer-profiles/model/CreateDomainReplicaDefinitionResult.h>
 #include <aws/customer-profiles/model/CreateDomainResult.h>
 #include <aws/customer-profiles/model/CreateEventStreamResult.h>
 #include <aws/customer-profiles/model/CreateEventTriggerResult.h>
@@ -64,6 +65,7 @@
 #include <aws/customer-profiles/model/GetCalculatedAttributeForProfileResult.h>
 #include <aws/customer-profiles/model/GetDomainLayoutResult.h>
 #include <aws/customer-profiles/model/GetDomainObjectTypeResult.h>
+#include <aws/customer-profiles/model/GetDomainReplicaDefinitionResult.h>
 #include <aws/customer-profiles/model/GetDomainResult.h>
 #include <aws/customer-profiles/model/GetEventStreamResult.h>
 #include <aws/customer-profiles/model/GetEventTriggerResult.h>
@@ -95,6 +97,7 @@
 #include <aws/customer-profiles/model/ListCalculatedAttributesForProfileResult.h>
 #include <aws/customer-profiles/model/ListDomainLayoutsResult.h>
 #include <aws/customer-profiles/model/ListDomainObjectTypesResult.h>
+#include <aws/customer-profiles/model/ListDomainReplicaDefinitionsResult.h>
 #include <aws/customer-profiles/model/ListDomainsRequest.h>
 #include <aws/customer-profiles/model/ListDomainsResult.h>
 #include <aws/customer-profiles/model/ListEventStreamsResult.h>
@@ -139,6 +142,7 @@
 #include <aws/customer-profiles/model/UntagResourceResult.h>
 #include <aws/customer-profiles/model/UpdateCalculatedAttributeDefinitionResult.h>
 #include <aws/customer-profiles/model/UpdateDomainLayoutResult.h>
+#include <aws/customer-profiles/model/UpdateDomainReplicaDefinitionResult.h>
 #include <aws/customer-profiles/model/UpdateDomainResult.h>
 #include <aws/customer-profiles/model/UpdateEventTriggerResult.h>
 #include <aws/customer-profiles/model/UpdateProfileResult.h>
@@ -185,6 +189,7 @@ class BatchPutProfileObjectRequest;
 class CreateCalculatedAttributeDefinitionRequest;
 class CreateDomainRequest;
 class CreateDomainLayoutRequest;
+class CreateDomainReplicaDefinitionRequest;
 class CreateEventStreamRequest;
 class CreateEventTriggerRequest;
 class CreateIntegrationWorkflowRequest;
@@ -222,6 +227,7 @@ class GetCalculatedAttributeForProfileRequest;
 class GetDomainRequest;
 class GetDomainLayoutRequest;
 class GetDomainObjectTypeRequest;
+class GetDomainReplicaDefinitionRequest;
 class GetEventStreamRequest;
 class GetEventTriggerRequest;
 class GetIdentityResolutionJobRequest;
@@ -252,6 +258,7 @@ class ListCalculatedAttributeDefinitionsRequest;
 class ListCalculatedAttributesForProfileRequest;
 class ListDomainLayoutsRequest;
 class ListDomainObjectTypesRequest;
+class ListDomainReplicaDefinitionsRequest;
 class ListDomainsRequest;
 class ListEventStreamsRequest;
 class ListEventTriggersRequest;
@@ -293,6 +300,7 @@ class UntagResourceRequest;
 class UpdateCalculatedAttributeDefinitionRequest;
 class UpdateDomainRequest;
 class UpdateDomainLayoutRequest;
+class UpdateDomainReplicaDefinitionRequest;
 class UpdateEventTriggerRequest;
 class UpdateProfileRequest;
 class UpdateRecommenderRequest;
@@ -309,6 +317,7 @@ typedef Aws::Utils::Outcome<BatchPutProfileObjectResult, CustomerProfilesError> 
 typedef Aws::Utils::Outcome<CreateCalculatedAttributeDefinitionResult, CustomerProfilesError> CreateCalculatedAttributeDefinitionOutcome;
 typedef Aws::Utils::Outcome<CreateDomainResult, CustomerProfilesError> CreateDomainOutcome;
 typedef Aws::Utils::Outcome<CreateDomainLayoutResult, CustomerProfilesError> CreateDomainLayoutOutcome;
+typedef Aws::Utils::Outcome<CreateDomainReplicaDefinitionResult, CustomerProfilesError> CreateDomainReplicaDefinitionOutcome;
 typedef Aws::Utils::Outcome<CreateEventStreamResult, CustomerProfilesError> CreateEventStreamOutcome;
 typedef Aws::Utils::Outcome<CreateEventTriggerResult, CustomerProfilesError> CreateEventTriggerOutcome;
 typedef Aws::Utils::Outcome<CreateIntegrationWorkflowResult, CustomerProfilesError> CreateIntegrationWorkflowOutcome;
@@ -346,6 +355,7 @@ typedef Aws::Utils::Outcome<GetCalculatedAttributeForProfileResult, CustomerProf
 typedef Aws::Utils::Outcome<GetDomainResult, CustomerProfilesError> GetDomainOutcome;
 typedef Aws::Utils::Outcome<GetDomainLayoutResult, CustomerProfilesError> GetDomainLayoutOutcome;
 typedef Aws::Utils::Outcome<GetDomainObjectTypeResult, CustomerProfilesError> GetDomainObjectTypeOutcome;
+typedef Aws::Utils::Outcome<GetDomainReplicaDefinitionResult, CustomerProfilesError> GetDomainReplicaDefinitionOutcome;
 typedef Aws::Utils::Outcome<GetEventStreamResult, CustomerProfilesError> GetEventStreamOutcome;
 typedef Aws::Utils::Outcome<GetEventTriggerResult, CustomerProfilesError> GetEventTriggerOutcome;
 typedef Aws::Utils::Outcome<GetIdentityResolutionJobResult, CustomerProfilesError> GetIdentityResolutionJobOutcome;
@@ -376,6 +386,7 @@ typedef Aws::Utils::Outcome<ListCalculatedAttributeDefinitionsResult, CustomerPr
 typedef Aws::Utils::Outcome<ListCalculatedAttributesForProfileResult, CustomerProfilesError> ListCalculatedAttributesForProfileOutcome;
 typedef Aws::Utils::Outcome<ListDomainLayoutsResult, CustomerProfilesError> ListDomainLayoutsOutcome;
 typedef Aws::Utils::Outcome<ListDomainObjectTypesResult, CustomerProfilesError> ListDomainObjectTypesOutcome;
+typedef Aws::Utils::Outcome<ListDomainReplicaDefinitionsResult, CustomerProfilesError> ListDomainReplicaDefinitionsOutcome;
 typedef Aws::Utils::Outcome<ListDomainsResult, CustomerProfilesError> ListDomainsOutcome;
 typedef Aws::Utils::Outcome<ListEventStreamsResult, CustomerProfilesError> ListEventStreamsOutcome;
 typedef Aws::Utils::Outcome<ListEventTriggersResult, CustomerProfilesError> ListEventTriggersOutcome;
@@ -417,6 +428,7 @@ typedef Aws::Utils::Outcome<UntagResourceResult, CustomerProfilesError> UntagRes
 typedef Aws::Utils::Outcome<UpdateCalculatedAttributeDefinitionResult, CustomerProfilesError> UpdateCalculatedAttributeDefinitionOutcome;
 typedef Aws::Utils::Outcome<UpdateDomainResult, CustomerProfilesError> UpdateDomainOutcome;
 typedef Aws::Utils::Outcome<UpdateDomainLayoutResult, CustomerProfilesError> UpdateDomainLayoutOutcome;
+typedef Aws::Utils::Outcome<UpdateDomainReplicaDefinitionResult, CustomerProfilesError> UpdateDomainReplicaDefinitionOutcome;
 typedef Aws::Utils::Outcome<UpdateEventTriggerResult, CustomerProfilesError> UpdateEventTriggerOutcome;
 typedef Aws::Utils::Outcome<UpdateProfileResult, CustomerProfilesError> UpdateProfileOutcome;
 typedef Aws::Utils::Outcome<UpdateRecommenderResult, CustomerProfilesError> UpdateRecommenderOutcome;
@@ -432,6 +444,7 @@ typedef std::future<BatchPutProfileObjectOutcome> BatchPutProfileObjectOutcomeCa
 typedef std::future<CreateCalculatedAttributeDefinitionOutcome> CreateCalculatedAttributeDefinitionOutcomeCallable;
 typedef std::future<CreateDomainOutcome> CreateDomainOutcomeCallable;
 typedef std::future<CreateDomainLayoutOutcome> CreateDomainLayoutOutcomeCallable;
+typedef std::future<CreateDomainReplicaDefinitionOutcome> CreateDomainReplicaDefinitionOutcomeCallable;
 typedef std::future<CreateEventStreamOutcome> CreateEventStreamOutcomeCallable;
 typedef std::future<CreateEventTriggerOutcome> CreateEventTriggerOutcomeCallable;
 typedef std::future<CreateIntegrationWorkflowOutcome> CreateIntegrationWorkflowOutcomeCallable;
@@ -469,6 +482,7 @@ typedef std::future<GetCalculatedAttributeForProfileOutcome> GetCalculatedAttrib
 typedef std::future<GetDomainOutcome> GetDomainOutcomeCallable;
 typedef std::future<GetDomainLayoutOutcome> GetDomainLayoutOutcomeCallable;
 typedef std::future<GetDomainObjectTypeOutcome> GetDomainObjectTypeOutcomeCallable;
+typedef std::future<GetDomainReplicaDefinitionOutcome> GetDomainReplicaDefinitionOutcomeCallable;
 typedef std::future<GetEventStreamOutcome> GetEventStreamOutcomeCallable;
 typedef std::future<GetEventTriggerOutcome> GetEventTriggerOutcomeCallable;
 typedef std::future<GetIdentityResolutionJobOutcome> GetIdentityResolutionJobOutcomeCallable;
@@ -499,6 +513,7 @@ typedef std::future<ListCalculatedAttributeDefinitionsOutcome> ListCalculatedAtt
 typedef std::future<ListCalculatedAttributesForProfileOutcome> ListCalculatedAttributesForProfileOutcomeCallable;
 typedef std::future<ListDomainLayoutsOutcome> ListDomainLayoutsOutcomeCallable;
 typedef std::future<ListDomainObjectTypesOutcome> ListDomainObjectTypesOutcomeCallable;
+typedef std::future<ListDomainReplicaDefinitionsOutcome> ListDomainReplicaDefinitionsOutcomeCallable;
 typedef std::future<ListDomainsOutcome> ListDomainsOutcomeCallable;
 typedef std::future<ListEventStreamsOutcome> ListEventStreamsOutcomeCallable;
 typedef std::future<ListEventTriggersOutcome> ListEventTriggersOutcomeCallable;
@@ -540,6 +555,7 @@ typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdateCalculatedAttributeDefinitionOutcome> UpdateCalculatedAttributeDefinitionOutcomeCallable;
 typedef std::future<UpdateDomainOutcome> UpdateDomainOutcomeCallable;
 typedef std::future<UpdateDomainLayoutOutcome> UpdateDomainLayoutOutcomeCallable;
+typedef std::future<UpdateDomainReplicaDefinitionOutcome> UpdateDomainReplicaDefinitionOutcomeCallable;
 typedef std::future<UpdateEventTriggerOutcome> UpdateEventTriggerOutcomeCallable;
 typedef std::future<UpdateProfileOutcome> UpdateProfileOutcomeCallable;
 typedef std::future<UpdateRecommenderOutcome> UpdateRecommenderOutcomeCallable;
@@ -578,6 +594,10 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::CreateDom
 typedef std::function<void(const CustomerProfilesClient*, const Model::CreateDomainLayoutRequest&, const Model::CreateDomainLayoutOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateDomainLayoutResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::CreateDomainReplicaDefinitionRequest&,
+                           const Model::CreateDomainReplicaDefinitionOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateDomainReplicaDefinitionResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::CreateEventStreamRequest&, const Model::CreateEventStreamOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateEventStreamResponseReceivedHandler;
@@ -693,6 +713,9 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::GetDomain
 typedef std::function<void(const CustomerProfilesClient*, const Model::GetDomainObjectTypeRequest&,
                            const Model::GetDomainObjectTypeOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetDomainObjectTypeResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::GetDomainReplicaDefinitionRequest&,
+                           const Model::GetDomainReplicaDefinitionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetDomainReplicaDefinitionResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::GetEventStreamRequest&, const Model::GetEventStreamOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetEventStreamResponseReceivedHandler;
@@ -787,6 +810,10 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::ListDomai
 typedef std::function<void(const CustomerProfilesClient*, const Model::ListDomainObjectTypesRequest&,
                            const Model::ListDomainObjectTypesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListDomainObjectTypesResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::ListDomainReplicaDefinitionsRequest&,
+                           const Model::ListDomainReplicaDefinitionsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListDomainReplicaDefinitionsResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::ListDomainsRequest&, const Model::ListDomainsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListDomainsResponseReceivedHandler;
@@ -914,6 +941,10 @@ typedef std::function<void(const CustomerProfilesClient*, const Model::UpdateDom
 typedef std::function<void(const CustomerProfilesClient*, const Model::UpdateDomainLayoutRequest&, const Model::UpdateDomainLayoutOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateDomainLayoutResponseReceivedHandler;
+typedef std::function<void(const CustomerProfilesClient*, const Model::UpdateDomainReplicaDefinitionRequest&,
+                           const Model::UpdateDomainReplicaDefinitionOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateDomainReplicaDefinitionResponseReceivedHandler;
 typedef std::function<void(const CustomerProfilesClient*, const Model::UpdateEventTriggerRequest&, const Model::UpdateEventTriggerOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateEventTriggerResponseReceivedHandler;

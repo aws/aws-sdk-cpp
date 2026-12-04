@@ -9,6 +9,7 @@
 #include <aws/customer-profiles/model/GetSimilarProfilesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListDomainLayoutsPaginationTraits.h>
 #include <aws/customer-profiles/model/ListDomainObjectTypesPaginationTraits.h>
+#include <aws/customer-profiles/model/ListDomainReplicaDefinitionsPaginationTraits.h>
 #include <aws/customer-profiles/model/ListEventStreamsPaginationTraits.h>
 #include <aws/customer-profiles/model/ListEventTriggersPaginationTraits.h>
 #include <aws/customer-profiles/model/ListIntentTypesPaginationTraits.h>
@@ -33,6 +34,9 @@ using ListDomainLayoutsPaginator = Aws::Utils::Pagination::Paginator<CustomerPro
 using ListDomainObjectTypesPaginator =
     Aws::Utils::Pagination::Paginator<CustomerProfilesClient, Model::ListDomainObjectTypesRequest,
                                       Pagination::ListDomainObjectTypesPaginationTraits<CustomerProfilesClient>>;
+using ListDomainReplicaDefinitionsPaginator =
+    Aws::Utils::Pagination::Paginator<CustomerProfilesClient, Model::ListDomainReplicaDefinitionsRequest,
+                                      Pagination::ListDomainReplicaDefinitionsPaginationTraits<CustomerProfilesClient>>;
 using ListEventStreamsPaginator = Aws::Utils::Pagination::Paginator<CustomerProfilesClient, Model::ListEventStreamsRequest,
                                                                     Pagination::ListEventStreamsPaginationTraits<CustomerProfilesClient>>;
 using ListEventTriggersPaginator = Aws::Utils::Pagination::Paginator<CustomerProfilesClient, Model::ListEventTriggersRequest,

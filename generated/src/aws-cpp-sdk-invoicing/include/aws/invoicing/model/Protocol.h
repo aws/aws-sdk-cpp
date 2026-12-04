@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Invoicing {
 namespace Model {
-enum class Protocol { NOT_SET, CXML };
+enum class Protocol { NOT_SET, CXML, UBL };
 
 namespace ProtocolMapper {
 AWS_INVOICING_API Protocol GetProtocolForName(const Aws::String& name);

@@ -21,6 +21,7 @@ static const int DEFAULT_HASH = HashingUtils::HashString("DEFAULT");
 static const int HQ_HASH = HashingUtils::HashString("HQ");
 static const int MEZZANINE_HASH = HashingUtils::HashString("MEZZANINE");
 static const int ROBUST_HASH = HashingUtils::HashString("ROBUST");
+static const int VMASK_HASH = HashingUtils::HashString("VMASK");
 
 AbWatermarkingProfile GetAbWatermarkingProfileForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -36,6 +37,8 @@ AbWatermarkingProfile GetAbWatermarkingProfileForName(const Aws::String& name) {
     return AbWatermarkingProfile::MEZZANINE;
   } else if (hashCode == ROBUST_HASH) {
     return AbWatermarkingProfile::ROBUST;
+  } else if (hashCode == VMASK_HASH) {
+    return AbWatermarkingProfile::VMASK;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -62,6 +65,8 @@ Aws::String GetNameForAbWatermarkingProfile(AbWatermarkingProfile enumValue) {
       return "MEZZANINE";
     case AbWatermarkingProfile::ROBUST:
       return "ROBUST";
+    case AbWatermarkingProfile::VMASK:
+      return "VMASK";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -45,7 +45,12 @@ enum class MarketplaceReportingErrors {
   ///////////////////////////////////////////////////////////////////////////////////////////
 
   BAD_REQUEST = static_cast<int>(Aws::Client::CoreErrors::SERVICE_EXTENSION_START_RANGE) + 1,
+  CONFLICT,
+  IDEMPOTENT_PARAMETER_MISMATCH,
   INTERNAL_SERVER,
+  KMS_KEY_ACCESS,
+  S3_ACCESS,
+  SERVICE_QUOTA_EXCEEDED,
   UNAUTHORIZED
 };
 

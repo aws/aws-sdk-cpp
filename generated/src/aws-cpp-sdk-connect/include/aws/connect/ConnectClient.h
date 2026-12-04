@@ -12690,9 +12690,10 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Updates the visibility setting of a workspace, controlling whether it is
-   * available to all users, assigned users only, or none.</p><p><h3>See Also:</h3>
-   * <a
+   * <p>Updates the visibility setting of a workspace. The setting controls whether
+   * the workspace is available to all users, only to assigned users and routing
+   * profiles, to end customers who sign in with a customer profile, or to no
+   * one.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateWorkspaceVisibility">AWS
    * API Reference</a></p>
    */

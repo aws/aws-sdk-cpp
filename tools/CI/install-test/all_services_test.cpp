@@ -319,6 +319,7 @@
 #include <aws/osis/OSISClient.h>
 #include <aws/outposts/OutpostsClient.h>
 #include <aws/partnercentral-account/PartnerCentralAccountClient.h>
+#include <aws/partnercentral-analytics/PartnerCentralAnalyticsClient.h>
 #include <aws/partnercentral-benefits/PartnerCentralBenefitsClient.h>
 #include <aws/partnercentral-channel/PartnerCentralChannelClient.h>
 #include <aws/partnercentral-marketing/PartnerCentralMarketingClient.h>

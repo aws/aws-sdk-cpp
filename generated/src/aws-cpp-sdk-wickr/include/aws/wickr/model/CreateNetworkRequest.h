@@ -4,6 +4,8 @@
  */
 
 #pragma once
+#include <aws/core/utils/UUID.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/wickr/WickrRequest.h>
 #include <aws/wickr/Wickr_EXPORTS.h>
@@ -28,6 +30,8 @@ class CreateNetworkRequest : public WickrRequest {
   inline virtual const char* GetServiceRequestName() const override { return "CreateNetwork"; }
 
   AWS_WICKR_API Aws::String SerializePayload() const override;
+
+  AWS_WICKR_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
 
   ///@{
   /**
@@ -84,6 +88,26 @@ class CreateNetworkRequest : public WickrRequest {
 
   ///@{
   /**
+   * <p>A unique token used to make CreateNetwork idempotent. Requests using the same
+   * token and identical parameters return the original result for eight hours;
+   * reusing the token with different parameters returns a validation error.</p>
+   */
+  inline const Aws::String& GetClientToken() const { return m_clientToken; }
+  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
+  template <typename ClientTokenT = Aws::String>
+  void SetClientToken(ClientTokenT&& value) {
+    m_clientTokenHasBeenSet = true;
+    m_clientToken = std::forward<ClientTokenT>(value);
+  }
+  template <typename ClientTokenT = Aws::String>
+  CreateNetworkRequest& WithClientToken(ClientTokenT&& value) {
+    SetClientToken(std::forward<ClientTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ARN of the Amazon Web Services KMS customer managed key to use for
    * encrypting sensitive data in the network.</p>
    */
@@ -100,6 +124,31 @@ class CreateNetworkRequest : public WickrRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The tag key-value pairs to apply to the network when it is created. If you
+   * don't specify tags, the network is created without any.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
+  inline bool TagsHasBeenSet() const { return m_tagsHasBeenSet; }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetTags(TagsT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags = std::forward<TagsT>(value);
+  }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  CreateNetworkRequest& WithTags(TagsT&& value) {
+    SetTags(std::forward<TagsT>(value));
+    return *this;
+  }
+  template <typename TagsKeyT = Aws::String, typename TagsValueT = Aws::String>
+  CreateNetworkRequest& AddTags(TagsKeyT&& key, TagsValueT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags.emplace(std::forward<TagsKeyT>(key), std::forward<TagsValueT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_networkName;
 
@@ -107,11 +156,17 @@ class CreateNetworkRequest : public WickrRequest {
 
   bool m_enablePremiumFreeTrial{false};
 
+  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
   Aws::String m_encryptionKeyArn;
+
+  Aws::Map<Aws::String, Aws::String> m_tags;
   bool m_networkNameHasBeenSet = false;
   bool m_accessLevelHasBeenSet = false;
   bool m_enablePremiumFreeTrialHasBeenSet = false;
+  bool m_clientTokenHasBeenSet = true;
   bool m_encryptionKeyArnHasBeenSet = false;
+  bool m_tagsHasBeenSet = false;
 };
 
 }  // namespace Model

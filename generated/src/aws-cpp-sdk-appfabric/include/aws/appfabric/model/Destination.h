@@ -53,8 +53,7 @@ class Destination {
 
   ///@{
   /**
-   * <p>Contains information about an Amazon Kinesis Data Firehose delivery
-   * stream.</p>
+   * <p>Contains information about an Amazon Data Firehose delivery stream.</p>
    */
   inline const FirehoseStream& GetFirehoseStream() const { return m_firehoseStream; }
   inline bool FirehoseStreamHasBeenSet() const { return m_firehoseStreamHasBeenSet; }

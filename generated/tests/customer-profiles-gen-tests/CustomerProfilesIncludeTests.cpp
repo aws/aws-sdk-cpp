@@ -58,6 +58,7 @@
 #include <aws/customer-profiles/model/ComparisonOperator.h>
 #include <aws/customer-profiles/model/ConditionOverrides.h>
 #include <aws/customer-profiles/model/Conditions.h>
+#include <aws/customer-profiles/model/ConflictException.h>
 #include <aws/customer-profiles/model/ConflictResolution.h>
 #include <aws/customer-profiles/model/ConflictResolvingModel.h>
 #include <aws/customer-profiles/model/ConnectorOperator.h>
@@ -69,6 +70,8 @@
 #include <aws/customer-profiles/model/CreateCalculatedAttributeDefinitionResult.h>
 #include <aws/customer-profiles/model/CreateDomainLayoutRequest.h>
 #include <aws/customer-profiles/model/CreateDomainLayoutResult.h>
+#include <aws/customer-profiles/model/CreateDomainReplicaDefinitionRequest.h>
+#include <aws/customer-profiles/model/CreateDomainReplicaDefinitionResult.h>
 #include <aws/customer-profiles/model/CreateDomainRequest.h>
 #include <aws/customer-profiles/model/CreateDomainResult.h>
 #include <aws/customer-profiles/model/CreateEventStreamRequest.h>
@@ -147,6 +150,7 @@
 #include <aws/customer-profiles/model/DiversityConfig.h>
 #include <aws/customer-profiles/model/DomainObjectTypeField.h>
 #include <aws/customer-profiles/model/DomainObjectTypesListItem.h>
+#include <aws/customer-profiles/model/DomainReplicaDefinition.h>
 #include <aws/customer-profiles/model/DomainStats.h>
 #include <aws/customer-profiles/model/EngagementPreferences.h>
 #include <aws/customer-profiles/model/EstimateStatus.h>
@@ -187,6 +191,8 @@
 #include <aws/customer-profiles/model/GetDomainLayoutResult.h>
 #include <aws/customer-profiles/model/GetDomainObjectTypeRequest.h>
 #include <aws/customer-profiles/model/GetDomainObjectTypeResult.h>
+#include <aws/customer-profiles/model/GetDomainReplicaDefinitionRequest.h>
+#include <aws/customer-profiles/model/GetDomainReplicaDefinitionResult.h>
 #include <aws/customer-profiles/model/GetDomainRequest.h>
 #include <aws/customer-profiles/model/GetDomainResult.h>
 #include <aws/customer-profiles/model/GetEventStreamRequest.h>
@@ -284,6 +290,9 @@
 #include <aws/customer-profiles/model/ListDomainObjectTypesPaginationTraits.h>
 #include <aws/customer-profiles/model/ListDomainObjectTypesRequest.h>
 #include <aws/customer-profiles/model/ListDomainObjectTypesResult.h>
+#include <aws/customer-profiles/model/ListDomainReplicaDefinitionsPaginationTraits.h>
+#include <aws/customer-profiles/model/ListDomainReplicaDefinitionsRequest.h>
+#include <aws/customer-profiles/model/ListDomainReplicaDefinitionsResult.h>
 #include <aws/customer-profiles/model/ListDomainsRequest.h>
 #include <aws/customer-profiles/model/ListDomainsResult.h>
 #include <aws/customer-profiles/model/ListEventStreamsPaginationTraits.h>
@@ -485,6 +494,8 @@
 #include <aws/customer-profiles/model/UpdateCalculatedAttributeDefinitionResult.h>
 #include <aws/customer-profiles/model/UpdateDomainLayoutRequest.h>
 #include <aws/customer-profiles/model/UpdateDomainLayoutResult.h>
+#include <aws/customer-profiles/model/UpdateDomainReplicaDefinitionRequest.h>
+#include <aws/customer-profiles/model/UpdateDomainReplicaDefinitionResult.h>
 #include <aws/customer-profiles/model/UpdateDomainRequest.h>
 #include <aws/customer-profiles/model/UpdateDomainResult.h>
 #include <aws/customer-profiles/model/UpdateEventTriggerRequest.h>

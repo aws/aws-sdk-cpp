@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Invoicing {
 namespace Model {
-enum class ProcurementPortalName { NOT_SET, SAP_BUSINESS_NETWORK, COUPA };
+enum class ProcurementPortalName { NOT_SET, SAP_BUSINESS_NETWORK, COUPA, ZIP };
 
 namespace ProcurementPortalNameMapper {
 AWS_INVOICING_API ProcurementPortalName GetProcurementPortalNameForName(const Aws::String& name);

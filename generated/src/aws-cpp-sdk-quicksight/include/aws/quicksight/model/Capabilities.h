@@ -5920,6 +5920,913 @@ class Capabilities {
 
   ///@{
   /**
+   * <p>The ability to perform actions using Amplitude connectors.</p>
+   */
+  inline CapabilityState GetAmplitudeAction() const { return m_amplitudeAction; }
+  inline bool AmplitudeActionHasBeenSet() const { return m_amplitudeActionHasBeenSet; }
+  inline void SetAmplitudeAction(CapabilityState value) {
+    m_amplitudeActionHasBeenSet = true;
+    m_amplitudeAction = value;
+  }
+  inline Capabilities& WithAmplitudeAction(CapabilityState value) {
+    SetAmplitudeAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Amplitude actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateAmplitudeAction() const { return m_createAndUpdateAmplitudeAction; }
+  inline bool CreateAndUpdateAmplitudeActionHasBeenSet() const { return m_createAndUpdateAmplitudeActionHasBeenSet; }
+  inline void SetCreateAndUpdateAmplitudeAction(CapabilityState value) {
+    m_createAndUpdateAmplitudeActionHasBeenSet = true;
+    m_createAndUpdateAmplitudeAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateAmplitudeAction(CapabilityState value) {
+    SetCreateAndUpdateAmplitudeAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Amplitude actions.</p>
+   */
+  inline CapabilityState GetShareAmplitudeAction() const { return m_shareAmplitudeAction; }
+  inline bool ShareAmplitudeActionHasBeenSet() const { return m_shareAmplitudeActionHasBeenSet; }
+  inline void SetShareAmplitudeAction(CapabilityState value) {
+    m_shareAmplitudeActionHasBeenSet = true;
+    m_shareAmplitudeAction = value;
+  }
+  inline Capabilities& WithShareAmplitudeAction(CapabilityState value) {
+    SetShareAmplitudeAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Amplitude actions.</p>
+   */
+  inline CapabilityState GetUseAmplitudeAction() const { return m_useAmplitudeAction; }
+  inline bool UseAmplitudeActionHasBeenSet() const { return m_useAmplitudeActionHasBeenSet; }
+  inline void SetUseAmplitudeAction(CapabilityState value) {
+    m_useAmplitudeActionHasBeenSet = true;
+    m_useAmplitudeAction = value;
+  }
+  inline Capabilities& WithUseAmplitudeAction(CapabilityState value) {
+    SetUseAmplitudeAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Amazon Selling Partner connectors.</p>
+   */
+  inline CapabilityState GetAmazonSellingPartnerAction() const { return m_amazonSellingPartnerAction; }
+  inline bool AmazonSellingPartnerActionHasBeenSet() const { return m_amazonSellingPartnerActionHasBeenSet; }
+  inline void SetAmazonSellingPartnerAction(CapabilityState value) {
+    m_amazonSellingPartnerActionHasBeenSet = true;
+    m_amazonSellingPartnerAction = value;
+  }
+  inline Capabilities& WithAmazonSellingPartnerAction(CapabilityState value) {
+    SetAmazonSellingPartnerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Amazon Selling Partner actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateAmazonSellingPartnerAction() const { return m_createAndUpdateAmazonSellingPartnerAction; }
+  inline bool CreateAndUpdateAmazonSellingPartnerActionHasBeenSet() const { return m_createAndUpdateAmazonSellingPartnerActionHasBeenSet; }
+  inline void SetCreateAndUpdateAmazonSellingPartnerAction(CapabilityState value) {
+    m_createAndUpdateAmazonSellingPartnerActionHasBeenSet = true;
+    m_createAndUpdateAmazonSellingPartnerAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateAmazonSellingPartnerAction(CapabilityState value) {
+    SetCreateAndUpdateAmazonSellingPartnerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Amazon Selling Partner actions.</p>
+   */
+  inline CapabilityState GetShareAmazonSellingPartnerAction() const { return m_shareAmazonSellingPartnerAction; }
+  inline bool ShareAmazonSellingPartnerActionHasBeenSet() const { return m_shareAmazonSellingPartnerActionHasBeenSet; }
+  inline void SetShareAmazonSellingPartnerAction(CapabilityState value) {
+    m_shareAmazonSellingPartnerActionHasBeenSet = true;
+    m_shareAmazonSellingPartnerAction = value;
+  }
+  inline Capabilities& WithShareAmazonSellingPartnerAction(CapabilityState value) {
+    SetShareAmazonSellingPartnerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Amazon Selling Partner actions.</p>
+   */
+  inline CapabilityState GetUseAmazonSellingPartnerAction() const { return m_useAmazonSellingPartnerAction; }
+  inline bool UseAmazonSellingPartnerActionHasBeenSet() const { return m_useAmazonSellingPartnerActionHasBeenSet; }
+  inline void SetUseAmazonSellingPartnerAction(CapabilityState value) {
+    m_useAmazonSellingPartnerActionHasBeenSet = true;
+    m_useAmazonSellingPartnerAction = value;
+  }
+  inline Capabilities& WithUseAmazonSellingPartnerAction(CapabilityState value) {
+    SetUseAmazonSellingPartnerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Docusign connectors.</p>
+   */
+  inline CapabilityState GetDocusignAction() const { return m_docusignAction; }
+  inline bool DocusignActionHasBeenSet() const { return m_docusignActionHasBeenSet; }
+  inline void SetDocusignAction(CapabilityState value) {
+    m_docusignActionHasBeenSet = true;
+    m_docusignAction = value;
+  }
+  inline Capabilities& WithDocusignAction(CapabilityState value) {
+    SetDocusignAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Docusign actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateDocusignAction() const { return m_createAndUpdateDocusignAction; }
+  inline bool CreateAndUpdateDocusignActionHasBeenSet() const { return m_createAndUpdateDocusignActionHasBeenSet; }
+  inline void SetCreateAndUpdateDocusignAction(CapabilityState value) {
+    m_createAndUpdateDocusignActionHasBeenSet = true;
+    m_createAndUpdateDocusignAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateDocusignAction(CapabilityState value) {
+    SetCreateAndUpdateDocusignAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Docusign actions.</p>
+   */
+  inline CapabilityState GetShareDocusignAction() const { return m_shareDocusignAction; }
+  inline bool ShareDocusignActionHasBeenSet() const { return m_shareDocusignActionHasBeenSet; }
+  inline void SetShareDocusignAction(CapabilityState value) {
+    m_shareDocusignActionHasBeenSet = true;
+    m_shareDocusignAction = value;
+  }
+  inline Capabilities& WithShareDocusignAction(CapabilityState value) {
+    SetShareDocusignAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Docusign actions.</p>
+   */
+  inline CapabilityState GetUseDocusignAction() const { return m_useDocusignAction; }
+  inline bool UseDocusignActionHasBeenSet() const { return m_useDocusignActionHasBeenSet; }
+  inline void SetUseDocusignAction(CapabilityState value) {
+    m_useDocusignActionHasBeenSet = true;
+    m_useDocusignAction = value;
+  }
+  inline Capabilities& WithUseDocusignAction(CapabilityState value) {
+    SetUseDocusignAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Epiq AI connectors.</p>
+   */
+  inline CapabilityState GetEpiqAIAction() const { return m_epiqAIAction; }
+  inline bool EpiqAIActionHasBeenSet() const { return m_epiqAIActionHasBeenSet; }
+  inline void SetEpiqAIAction(CapabilityState value) {
+    m_epiqAIActionHasBeenSet = true;
+    m_epiqAIAction = value;
+  }
+  inline Capabilities& WithEpiqAIAction(CapabilityState value) {
+    SetEpiqAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Epiq AI actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateEpiqAIAction() const { return m_createAndUpdateEpiqAIAction; }
+  inline bool CreateAndUpdateEpiqAIActionHasBeenSet() const { return m_createAndUpdateEpiqAIActionHasBeenSet; }
+  inline void SetCreateAndUpdateEpiqAIAction(CapabilityState value) {
+    m_createAndUpdateEpiqAIActionHasBeenSet = true;
+    m_createAndUpdateEpiqAIAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateEpiqAIAction(CapabilityState value) {
+    SetCreateAndUpdateEpiqAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Epiq AI actions.</p>
+   */
+  inline CapabilityState GetShareEpiqAIAction() const { return m_shareEpiqAIAction; }
+  inline bool ShareEpiqAIActionHasBeenSet() const { return m_shareEpiqAIActionHasBeenSet; }
+  inline void SetShareEpiqAIAction(CapabilityState value) {
+    m_shareEpiqAIActionHasBeenSet = true;
+    m_shareEpiqAIAction = value;
+  }
+  inline Capabilities& WithShareEpiqAIAction(CapabilityState value) {
+    SetShareEpiqAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Epiq AI actions.</p>
+   */
+  inline CapabilityState GetUseEpiqAIAction() const { return m_useEpiqAIAction; }
+  inline bool UseEpiqAIActionHasBeenSet() const { return m_useEpiqAIActionHasBeenSet; }
+  inline void SetUseEpiqAIAction(CapabilityState value) {
+    m_useEpiqAIActionHasBeenSet = true;
+    m_useEpiqAIAction = value;
+  }
+  inline Capabilities& WithUseEpiqAIAction(CapabilityState value) {
+    SetUseEpiqAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Informatica Catalog Discovery
+   * connectors.</p>
+   */
+  inline CapabilityState GetInformaticaCatalogDiscoveryAction() const { return m_informaticaCatalogDiscoveryAction; }
+  inline bool InformaticaCatalogDiscoveryActionHasBeenSet() const { return m_informaticaCatalogDiscoveryActionHasBeenSet; }
+  inline void SetInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    m_informaticaCatalogDiscoveryActionHasBeenSet = true;
+    m_informaticaCatalogDiscoveryAction = value;
+  }
+  inline Capabilities& WithInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    SetInformaticaCatalogDiscoveryAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Informatica Catalog Discovery actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateInformaticaCatalogDiscoveryAction() const {
+    return m_createAndUpdateInformaticaCatalogDiscoveryAction;
+  }
+  inline bool CreateAndUpdateInformaticaCatalogDiscoveryActionHasBeenSet() const {
+    return m_createAndUpdateInformaticaCatalogDiscoveryActionHasBeenSet;
+  }
+  inline void SetCreateAndUpdateInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    m_createAndUpdateInformaticaCatalogDiscoveryActionHasBeenSet = true;
+    m_createAndUpdateInformaticaCatalogDiscoveryAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    SetCreateAndUpdateInformaticaCatalogDiscoveryAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Informatica Catalog Discovery actions.</p>
+   */
+  inline CapabilityState GetShareInformaticaCatalogDiscoveryAction() const { return m_shareInformaticaCatalogDiscoveryAction; }
+  inline bool ShareInformaticaCatalogDiscoveryActionHasBeenSet() const { return m_shareInformaticaCatalogDiscoveryActionHasBeenSet; }
+  inline void SetShareInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    m_shareInformaticaCatalogDiscoveryActionHasBeenSet = true;
+    m_shareInformaticaCatalogDiscoveryAction = value;
+  }
+  inline Capabilities& WithShareInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    SetShareInformaticaCatalogDiscoveryAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Informatica Catalog Discovery actions.</p>
+   */
+  inline CapabilityState GetUseInformaticaCatalogDiscoveryAction() const { return m_useInformaticaCatalogDiscoveryAction; }
+  inline bool UseInformaticaCatalogDiscoveryActionHasBeenSet() const { return m_useInformaticaCatalogDiscoveryActionHasBeenSet; }
+  inline void SetUseInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    m_useInformaticaCatalogDiscoveryActionHasBeenSet = true;
+    m_useInformaticaCatalogDiscoveryAction = value;
+  }
+  inline Capabilities& WithUseInformaticaCatalogDiscoveryAction(CapabilityState value) {
+    SetUseInformaticaCatalogDiscoveryAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Informatica Data Exploration Agent
+   * connectors.</p>
+   */
+  inline CapabilityState GetInformaticaDataExplorerAction() const { return m_informaticaDataExplorerAction; }
+  inline bool InformaticaDataExplorerActionHasBeenSet() const { return m_informaticaDataExplorerActionHasBeenSet; }
+  inline void SetInformaticaDataExplorerAction(CapabilityState value) {
+    m_informaticaDataExplorerActionHasBeenSet = true;
+    m_informaticaDataExplorerAction = value;
+  }
+  inline Capabilities& WithInformaticaDataExplorerAction(CapabilityState value) {
+    SetInformaticaDataExplorerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Informatica Data Exploration Agent
+   * actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateInformaticaDataExplorerAction() const { return m_createAndUpdateInformaticaDataExplorerAction; }
+  inline bool CreateAndUpdateInformaticaDataExplorerActionHasBeenSet() const {
+    return m_createAndUpdateInformaticaDataExplorerActionHasBeenSet;
+  }
+  inline void SetCreateAndUpdateInformaticaDataExplorerAction(CapabilityState value) {
+    m_createAndUpdateInformaticaDataExplorerActionHasBeenSet = true;
+    m_createAndUpdateInformaticaDataExplorerAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateInformaticaDataExplorerAction(CapabilityState value) {
+    SetCreateAndUpdateInformaticaDataExplorerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Informatica Data Exploration Agent actions.</p>
+   */
+  inline CapabilityState GetShareInformaticaDataExplorerAction() const { return m_shareInformaticaDataExplorerAction; }
+  inline bool ShareInformaticaDataExplorerActionHasBeenSet() const { return m_shareInformaticaDataExplorerActionHasBeenSet; }
+  inline void SetShareInformaticaDataExplorerAction(CapabilityState value) {
+    m_shareInformaticaDataExplorerActionHasBeenSet = true;
+    m_shareInformaticaDataExplorerAction = value;
+  }
+  inline Capabilities& WithShareInformaticaDataExplorerAction(CapabilityState value) {
+    SetShareInformaticaDataExplorerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Informatica Data Exploration Agent actions.</p>
+   */
+  inline CapabilityState GetUseInformaticaDataExplorerAction() const { return m_useInformaticaDataExplorerAction; }
+  inline bool UseInformaticaDataExplorerActionHasBeenSet() const { return m_useInformaticaDataExplorerActionHasBeenSet; }
+  inline void SetUseInformaticaDataExplorerAction(CapabilityState value) {
+    m_useInformaticaDataExplorerActionHasBeenSet = true;
+    m_useInformaticaDataExplorerAction = value;
+  }
+  inline Capabilities& WithUseInformaticaDataExplorerAction(CapabilityState value) {
+    SetUseInformaticaDataExplorerAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using NetDocuments connectors.</p>
+   */
+  inline CapabilityState GetNetDocumentsAction() const { return m_netDocumentsAction; }
+  inline bool NetDocumentsActionHasBeenSet() const { return m_netDocumentsActionHasBeenSet; }
+  inline void SetNetDocumentsAction(CapabilityState value) {
+    m_netDocumentsActionHasBeenSet = true;
+    m_netDocumentsAction = value;
+  }
+  inline Capabilities& WithNetDocumentsAction(CapabilityState value) {
+    SetNetDocumentsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update NetDocuments actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateNetDocumentsAction() const { return m_createAndUpdateNetDocumentsAction; }
+  inline bool CreateAndUpdateNetDocumentsActionHasBeenSet() const { return m_createAndUpdateNetDocumentsActionHasBeenSet; }
+  inline void SetCreateAndUpdateNetDocumentsAction(CapabilityState value) {
+    m_createAndUpdateNetDocumentsActionHasBeenSet = true;
+    m_createAndUpdateNetDocumentsAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateNetDocumentsAction(CapabilityState value) {
+    SetCreateAndUpdateNetDocumentsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share NetDocuments actions.</p>
+   */
+  inline CapabilityState GetShareNetDocumentsAction() const { return m_shareNetDocumentsAction; }
+  inline bool ShareNetDocumentsActionHasBeenSet() const { return m_shareNetDocumentsActionHasBeenSet; }
+  inline void SetShareNetDocumentsAction(CapabilityState value) {
+    m_shareNetDocumentsActionHasBeenSet = true;
+    m_shareNetDocumentsAction = value;
+  }
+  inline Capabilities& WithShareNetDocumentsAction(CapabilityState value) {
+    SetShareNetDocumentsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use NetDocuments actions.</p>
+   */
+  inline CapabilityState GetUseNetDocumentsAction() const { return m_useNetDocumentsAction; }
+  inline bool UseNetDocumentsActionHasBeenSet() const { return m_useNetDocumentsActionHasBeenSet; }
+  inline void SetUseNetDocumentsAction(CapabilityState value) {
+    m_useNetDocumentsActionHasBeenSet = true;
+    m_useNetDocumentsAction = value;
+  }
+  inline Capabilities& WithUseNetDocumentsAction(CapabilityState value) {
+    SetUseNetDocumentsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Verisk Underwriting Intelligence
+   * connectors.</p>
+   */
+  inline CapabilityState GetVeriskAction() const { return m_veriskAction; }
+  inline bool VeriskActionHasBeenSet() const { return m_veriskActionHasBeenSet; }
+  inline void SetVeriskAction(CapabilityState value) {
+    m_veriskActionHasBeenSet = true;
+    m_veriskAction = value;
+  }
+  inline Capabilities& WithVeriskAction(CapabilityState value) {
+    SetVeriskAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Verisk Underwriting Intelligence
+   * actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateVeriskAction() const { return m_createAndUpdateVeriskAction; }
+  inline bool CreateAndUpdateVeriskActionHasBeenSet() const { return m_createAndUpdateVeriskActionHasBeenSet; }
+  inline void SetCreateAndUpdateVeriskAction(CapabilityState value) {
+    m_createAndUpdateVeriskActionHasBeenSet = true;
+    m_createAndUpdateVeriskAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateVeriskAction(CapabilityState value) {
+    SetCreateAndUpdateVeriskAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Verisk Underwriting Intelligence actions.</p>
+   */
+  inline CapabilityState GetShareVeriskAction() const { return m_shareVeriskAction; }
+  inline bool ShareVeriskActionHasBeenSet() const { return m_shareVeriskActionHasBeenSet; }
+  inline void SetShareVeriskAction(CapabilityState value) {
+    m_shareVeriskActionHasBeenSet = true;
+    m_shareVeriskAction = value;
+  }
+  inline Capabilities& WithShareVeriskAction(CapabilityState value) {
+    SetShareVeriskAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Verisk Underwriting Intelligence actions.</p>
+   */
+  inline CapabilityState GetUseVeriskAction() const { return m_useVeriskAction; }
+  inline bool UseVeriskActionHasBeenSet() const { return m_useVeriskActionHasBeenSet; }
+  inline void SetUseVeriskAction(CapabilityState value) {
+    m_useVeriskActionHasBeenSet = true;
+    m_useVeriskAction = value;
+  }
+  inline Capabilities& WithUseVeriskAction(CapabilityState value) {
+    SetUseVeriskAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Harvey Legal AI connectors.</p>
+   */
+  inline CapabilityState GetHarveyLegalAIAction() const { return m_harveyLegalAIAction; }
+  inline bool HarveyLegalAIActionHasBeenSet() const { return m_harveyLegalAIActionHasBeenSet; }
+  inline void SetHarveyLegalAIAction(CapabilityState value) {
+    m_harveyLegalAIActionHasBeenSet = true;
+    m_harveyLegalAIAction = value;
+  }
+  inline Capabilities& WithHarveyLegalAIAction(CapabilityState value) {
+    SetHarveyLegalAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Harvey Legal AI actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateHarveyLegalAIAction() const { return m_createAndUpdateHarveyLegalAIAction; }
+  inline bool CreateAndUpdateHarveyLegalAIActionHasBeenSet() const { return m_createAndUpdateHarveyLegalAIActionHasBeenSet; }
+  inline void SetCreateAndUpdateHarveyLegalAIAction(CapabilityState value) {
+    m_createAndUpdateHarveyLegalAIActionHasBeenSet = true;
+    m_createAndUpdateHarveyLegalAIAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateHarveyLegalAIAction(CapabilityState value) {
+    SetCreateAndUpdateHarveyLegalAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Harvey Legal AI actions.</p>
+   */
+  inline CapabilityState GetShareHarveyLegalAIAction() const { return m_shareHarveyLegalAIAction; }
+  inline bool ShareHarveyLegalAIActionHasBeenSet() const { return m_shareHarveyLegalAIActionHasBeenSet; }
+  inline void SetShareHarveyLegalAIAction(CapabilityState value) {
+    m_shareHarveyLegalAIActionHasBeenSet = true;
+    m_shareHarveyLegalAIAction = value;
+  }
+  inline Capabilities& WithShareHarveyLegalAIAction(CapabilityState value) {
+    SetShareHarveyLegalAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Harvey Legal AI actions.</p>
+   */
+  inline CapabilityState GetUseHarveyLegalAIAction() const { return m_useHarveyLegalAIAction; }
+  inline bool UseHarveyLegalAIActionHasBeenSet() const { return m_useHarveyLegalAIActionHasBeenSet; }
+  inline void SetUseHarveyLegalAIAction(CapabilityState value) {
+    m_useHarveyLegalAIActionHasBeenSet = true;
+    m_useHarveyLegalAIAction = value;
+  }
+  inline Capabilities& WithUseHarveyLegalAIAction(CapabilityState value) {
+    SetUseHarveyLegalAIAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using AWS Events Central connectors.</p>
+   */
+  inline CapabilityState GetAWSEventsCentralAction() const { return m_aWSEventsCentralAction; }
+  inline bool AWSEventsCentralActionHasBeenSet() const { return m_aWSEventsCentralActionHasBeenSet; }
+  inline void SetAWSEventsCentralAction(CapabilityState value) {
+    m_aWSEventsCentralActionHasBeenSet = true;
+    m_aWSEventsCentralAction = value;
+  }
+  inline Capabilities& WithAWSEventsCentralAction(CapabilityState value) {
+    SetAWSEventsCentralAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update AWS Events Central actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateAWSEventsCentralAction() const { return m_createAndUpdateAWSEventsCentralAction; }
+  inline bool CreateAndUpdateAWSEventsCentralActionHasBeenSet() const { return m_createAndUpdateAWSEventsCentralActionHasBeenSet; }
+  inline void SetCreateAndUpdateAWSEventsCentralAction(CapabilityState value) {
+    m_createAndUpdateAWSEventsCentralActionHasBeenSet = true;
+    m_createAndUpdateAWSEventsCentralAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateAWSEventsCentralAction(CapabilityState value) {
+    SetCreateAndUpdateAWSEventsCentralAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share AWS Events Central actions.</p>
+   */
+  inline CapabilityState GetShareAWSEventsCentralAction() const { return m_shareAWSEventsCentralAction; }
+  inline bool ShareAWSEventsCentralActionHasBeenSet() const { return m_shareAWSEventsCentralActionHasBeenSet; }
+  inline void SetShareAWSEventsCentralAction(CapabilityState value) {
+    m_shareAWSEventsCentralActionHasBeenSet = true;
+    m_shareAWSEventsCentralAction = value;
+  }
+  inline Capabilities& WithShareAWSEventsCentralAction(CapabilityState value) {
+    SetShareAWSEventsCentralAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use AWS Events Central actions.</p>
+   */
+  inline CapabilityState GetUseAWSEventsCentralAction() const { return m_useAWSEventsCentralAction; }
+  inline bool UseAWSEventsCentralActionHasBeenSet() const { return m_useAWSEventsCentralActionHasBeenSet; }
+  inline void SetUseAWSEventsCentralAction(CapabilityState value) {
+    m_useAWSEventsCentralActionHasBeenSet = true;
+    m_useAWSEventsCentralAction = value;
+  }
+  inline Capabilities& WithUseAWSEventsCentralAction(CapabilityState value) {
+    SetUseAWSEventsCentralAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Tableau connectors.</p>
+   */
+  inline CapabilityState GetTableauAction() const { return m_tableauAction; }
+  inline bool TableauActionHasBeenSet() const { return m_tableauActionHasBeenSet; }
+  inline void SetTableauAction(CapabilityState value) {
+    m_tableauActionHasBeenSet = true;
+    m_tableauAction = value;
+  }
+  inline Capabilities& WithTableauAction(CapabilityState value) {
+    SetTableauAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Tableau actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateTableauAction() const { return m_createAndUpdateTableauAction; }
+  inline bool CreateAndUpdateTableauActionHasBeenSet() const { return m_createAndUpdateTableauActionHasBeenSet; }
+  inline void SetCreateAndUpdateTableauAction(CapabilityState value) {
+    m_createAndUpdateTableauActionHasBeenSet = true;
+    m_createAndUpdateTableauAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateTableauAction(CapabilityState value) {
+    SetCreateAndUpdateTableauAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Tableau actions.</p>
+   */
+  inline CapabilityState GetShareTableauAction() const { return m_shareTableauAction; }
+  inline bool ShareTableauActionHasBeenSet() const { return m_shareTableauActionHasBeenSet; }
+  inline void SetShareTableauAction(CapabilityState value) {
+    m_shareTableauActionHasBeenSet = true;
+    m_shareTableauAction = value;
+  }
+  inline Capabilities& WithShareTableauAction(CapabilityState value) {
+    SetShareTableauAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Tableau actions.</p>
+   */
+  inline CapabilityState GetUseTableauAction() const { return m_useTableauAction; }
+  inline bool UseTableauActionHasBeenSet() const { return m_useTableauActionHasBeenSet; }
+  inline void SetUseTableauAction(CapabilityState value) {
+    m_useTableauActionHasBeenSet = true;
+    m_useTableauAction = value;
+  }
+  inline Capabilities& WithUseTableauAction(CapabilityState value) {
+    SetUseTableauAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Clio connectors.</p>
+   */
+  inline CapabilityState GetClioAction() const { return m_clioAction; }
+  inline bool ClioActionHasBeenSet() const { return m_clioActionHasBeenSet; }
+  inline void SetClioAction(CapabilityState value) {
+    m_clioActionHasBeenSet = true;
+    m_clioAction = value;
+  }
+  inline Capabilities& WithClioAction(CapabilityState value) {
+    SetClioAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Clio actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateClioAction() const { return m_createAndUpdateClioAction; }
+  inline bool CreateAndUpdateClioActionHasBeenSet() const { return m_createAndUpdateClioActionHasBeenSet; }
+  inline void SetCreateAndUpdateClioAction(CapabilityState value) {
+    m_createAndUpdateClioActionHasBeenSet = true;
+    m_createAndUpdateClioAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateClioAction(CapabilityState value) {
+    SetCreateAndUpdateClioAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Clio actions.</p>
+   */
+  inline CapabilityState GetShareClioAction() const { return m_shareClioAction; }
+  inline bool ShareClioActionHasBeenSet() const { return m_shareClioActionHasBeenSet; }
+  inline void SetShareClioAction(CapabilityState value) {
+    m_shareClioActionHasBeenSet = true;
+    m_shareClioAction = value;
+  }
+  inline Capabilities& WithShareClioAction(CapabilityState value) {
+    SetShareClioAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Clio actions.</p>
+   */
+  inline CapabilityState GetUseClioAction() const { return m_useClioAction; }
+  inline bool UseClioActionHasBeenSet() const { return m_useClioActionHasBeenSet; }
+  inline void SetUseClioAction(CapabilityState value) {
+    m_useClioActionHasBeenSet = true;
+    m_useClioAction = value;
+  }
+  inline Capabilities& WithUseClioAction(CapabilityState value) {
+    SetUseClioAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Legora connectors.</p>
+   */
+  inline CapabilityState GetLegoraAction() const { return m_legoraAction; }
+  inline bool LegoraActionHasBeenSet() const { return m_legoraActionHasBeenSet; }
+  inline void SetLegoraAction(CapabilityState value) {
+    m_legoraActionHasBeenSet = true;
+    m_legoraAction = value;
+  }
+  inline Capabilities& WithLegoraAction(CapabilityState value) {
+    SetLegoraAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Legora actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateLegoraAction() const { return m_createAndUpdateLegoraAction; }
+  inline bool CreateAndUpdateLegoraActionHasBeenSet() const { return m_createAndUpdateLegoraActionHasBeenSet; }
+  inline void SetCreateAndUpdateLegoraAction(CapabilityState value) {
+    m_createAndUpdateLegoraActionHasBeenSet = true;
+    m_createAndUpdateLegoraAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateLegoraAction(CapabilityState value) {
+    SetCreateAndUpdateLegoraAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Legora actions.</p>
+   */
+  inline CapabilityState GetShareLegoraAction() const { return m_shareLegoraAction; }
+  inline bool ShareLegoraActionHasBeenSet() const { return m_shareLegoraActionHasBeenSet; }
+  inline void SetShareLegoraAction(CapabilityState value) {
+    m_shareLegoraActionHasBeenSet = true;
+    m_shareLegoraAction = value;
+  }
+  inline Capabilities& WithShareLegoraAction(CapabilityState value) {
+    SetShareLegoraAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Legora actions.</p>
+   */
+  inline CapabilityState GetUseLegoraAction() const { return m_useLegoraAction; }
+  inline bool UseLegoraActionHasBeenSet() const { return m_useLegoraActionHasBeenSet; }
+  inline void SetUseLegoraAction(CapabilityState value) {
+    m_useLegoraActionHasBeenSet = true;
+    m_useLegoraAction = value;
+  }
+  inline Capabilities& WithUseLegoraAction(CapabilityState value) {
+    SetUseLegoraAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to perform actions using Meta Ads connectors.</p>
+   */
+  inline CapabilityState GetMetaAdsAction() const { return m_metaAdsAction; }
+  inline bool MetaAdsActionHasBeenSet() const { return m_metaAdsActionHasBeenSet; }
+  inline void SetMetaAdsAction(CapabilityState value) {
+    m_metaAdsActionHasBeenSet = true;
+    m_metaAdsAction = value;
+  }
+  inline Capabilities& WithMetaAdsAction(CapabilityState value) {
+    SetMetaAdsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update Meta Ads actions.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateMetaAdsAction() const { return m_createAndUpdateMetaAdsAction; }
+  inline bool CreateAndUpdateMetaAdsActionHasBeenSet() const { return m_createAndUpdateMetaAdsActionHasBeenSet; }
+  inline void SetCreateAndUpdateMetaAdsAction(CapabilityState value) {
+    m_createAndUpdateMetaAdsActionHasBeenSet = true;
+    m_createAndUpdateMetaAdsAction = value;
+  }
+  inline Capabilities& WithCreateAndUpdateMetaAdsAction(CapabilityState value) {
+    SetCreateAndUpdateMetaAdsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share Meta Ads actions.</p>
+   */
+  inline CapabilityState GetShareMetaAdsAction() const { return m_shareMetaAdsAction; }
+  inline bool ShareMetaAdsActionHasBeenSet() const { return m_shareMetaAdsActionHasBeenSet; }
+  inline void SetShareMetaAdsAction(CapabilityState value) {
+    m_shareMetaAdsActionHasBeenSet = true;
+    m_shareMetaAdsAction = value;
+  }
+  inline Capabilities& WithShareMetaAdsAction(CapabilityState value) {
+    SetShareMetaAdsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use Meta Ads actions.</p>
+   */
+  inline CapabilityState GetUseMetaAdsAction() const { return m_useMetaAdsAction; }
+  inline bool UseMetaAdsActionHasBeenSet() const { return m_useMetaAdsActionHasBeenSet; }
+  inline void SetUseMetaAdsAction(CapabilityState value) {
+    m_useMetaAdsActionHasBeenSet = true;
+    m_useMetaAdsAction = value;
+  }
+  inline Capabilities& WithUseMetaAdsAction(CapabilityState value) {
+    SetUseMetaAdsAction(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ability to perform Topic-related actions.</p>
    */
   inline CapabilityState GetTopic() const { return m_topic; }
@@ -9226,6 +10133,409 @@ class Capabilities {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The ability to automate remote managed browser actions.</p>
+   */
+  inline CapabilityState GetRemoteManagedBrowserAutomation() const { return m_remoteManagedBrowserAutomation; }
+  inline bool RemoteManagedBrowserAutomationHasBeenSet() const { return m_remoteManagedBrowserAutomationHasBeenSet; }
+  inline void SetRemoteManagedBrowserAutomation(CapabilityState value) {
+    m_remoteManagedBrowserAutomationHasBeenSet = true;
+    m_remoteManagedBrowserAutomation = value;
+  }
+  inline Capabilities& WithRemoteManagedBrowserAutomation(CapabilityState value) {
+    SetRemoteManagedBrowserAutomation(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to automate browser actions.</p>
+   */
+  inline CapabilityState GetBrowserAutomation() const { return m_browserAutomation; }
+  inline bool BrowserAutomationHasBeenSet() const { return m_browserAutomationHasBeenSet; }
+  inline void SetBrowserAutomation(CapabilityState value) {
+    m_browserAutomationHasBeenSet = true;
+    m_browserAutomation = value;
+  }
+  inline Capabilities& WithBrowserAutomation(CapabilityState value) {
+    SetBrowserAutomation(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to build and manage engrams.</p>
+   */
+  inline CapabilityState GetEngramBuilder() const { return m_engramBuilder; }
+  inline bool EngramBuilderHasBeenSet() const { return m_engramBuilderHasBeenSet; }
+  inline void SetEngramBuilder(CapabilityState value) {
+    m_engramBuilderHasBeenSet = true;
+    m_engramBuilder = value;
+  }
+  inline Capabilities& WithEngramBuilder(CapabilityState value) {
+    SetEngramBuilder(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and access knowledge memory.</p>
+   */
+  inline CapabilityState GetKnowledgeMemory() const { return m_knowledgeMemory; }
+  inline bool KnowledgeMemoryHasBeenSet() const { return m_knowledgeMemoryHasBeenSet; }
+  inline void SetKnowledgeMemory(CapabilityState value) {
+    m_knowledgeMemoryHasBeenSet = true;
+    m_knowledgeMemory = value;
+  }
+  inline Capabilities& WithKnowledgeMemory(CapabilityState value) {
+    SetKnowledgeMemory(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to create and update brand kits.</p>
+   */
+  inline CapabilityState GetCreateAndUpdateBrandKit() const { return m_createAndUpdateBrandKit; }
+  inline bool CreateAndUpdateBrandKitHasBeenSet() const { return m_createAndUpdateBrandKitHasBeenSet; }
+  inline void SetCreateAndUpdateBrandKit(CapabilityState value) {
+    m_createAndUpdateBrandKitHasBeenSet = true;
+    m_createAndUpdateBrandKit = value;
+  }
+  inline Capabilities& WithCreateAndUpdateBrandKit(CapabilityState value) {
+    SetCreateAndUpdateBrandKit(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to execute code locally.</p>
+   */
+  inline CapabilityState GetCodeExecution() const { return m_codeExecution; }
+  inline bool CodeExecutionHasBeenSet() const { return m_codeExecutionHasBeenSet; }
+  inline void SetCodeExecution(CapabilityState value) {
+    m_codeExecutionHasBeenSet = true;
+    m_codeExecution = value;
+  }
+  inline Capabilities& WithCodeExecution(CapabilityState value) {
+    SetCodeExecution(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share flows.</p>
+   */
+  inline CapabilityState GetShareFlows() const { return m_shareFlows; }
+  inline bool ShareFlowsHasBeenSet() const { return m_shareFlowsHasBeenSet; }
+  inline void SetShareFlows(CapabilityState value) {
+    m_shareFlowsHasBeenSet = true;
+    m_shareFlows = value;
+  }
+  inline Capabilities& WithShareFlows(CapabilityState value) {
+    SetShareFlows(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share flows with all users in the namespace.</p>
+   */
+  inline CapabilityState GetShareFlowsWithNamespace() const { return m_shareFlowsWithNamespace; }
+  inline bool ShareFlowsWithNamespaceHasBeenSet() const { return m_shareFlowsWithNamespaceHasBeenSet; }
+  inline void SetShareFlowsWithNamespace(CapabilityState value) {
+    m_shareFlowsWithNamespaceHasBeenSet = true;
+    m_shareFlowsWithNamespace = value;
+  }
+  inline Capabilities& WithShareFlowsWithNamespace(CapabilityState value) {
+    SetShareFlowsWithNamespace(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to generate images.</p>
+   */
+  inline CapabilityState GetImageGeneration() const { return m_imageGeneration; }
+  inline bool ImageGenerationHasBeenSet() const { return m_imageGenerationHasBeenSet; }
+  inline void SetImageGeneration(CapabilityState value) {
+    m_imageGenerationHasBeenSet = true;
+    m_imageGeneration = value;
+  }
+  inline Capabilities& WithImageGeneration(CapabilityState value) {
+    SetImageGeneration(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to manage tasks.</p>
+   */
+  inline CapabilityState GetTaskManagement() const { return m_taskManagement; }
+  inline bool TaskManagementHasBeenSet() const { return m_taskManagementHasBeenSet; }
+  inline void SetTaskManagement(CapabilityState value) {
+    m_taskManagementHasBeenSet = true;
+    m_taskManagement = value;
+  }
+  inline Capabilities& WithTaskManagement(CapabilityState value) {
+    SetTaskManagement(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use desktop features.</p>
+   */
+  inline CapabilityState GetQuickDesktop() const { return m_quickDesktop; }
+  inline bool QuickDesktopHasBeenSet() const { return m_quickDesktopHasBeenSet; }
+  inline void SetQuickDesktop(CapabilityState value) {
+    m_quickDesktopHasBeenSet = true;
+    m_quickDesktop = value;
+  }
+  inline Capabilities& WithQuickDesktop(CapabilityState value) {
+    SetQuickDesktop(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to receive chat notifications.</p>
+   */
+  inline CapabilityState GetChatNotifications() const { return m_chatNotifications; }
+  inline bool ChatNotificationsHasBeenSet() const { return m_chatNotificationsHasBeenSet; }
+  inline void SetChatNotifications(CapabilityState value) {
+    m_chatNotificationsHasBeenSet = true;
+    m_chatNotifications = value;
+  }
+  inline Capabilities& WithChatNotifications(CapabilityState value) {
+    SetChatNotifications(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use skills.</p>
+   */
+  inline CapabilityState GetSkill() const { return m_skill; }
+  inline bool SkillHasBeenSet() const { return m_skillHasBeenSet; }
+  inline void SetSkill(CapabilityState value) {
+    m_skillHasBeenSet = true;
+    m_skill = value;
+  }
+  inline Capabilities& WithSkill(CapabilityState value) {
+    SetSkill(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share skills.</p>
+   */
+  inline CapabilityState GetShareSkill() const { return m_shareSkill; }
+  inline bool ShareSkillHasBeenSet() const { return m_shareSkillHasBeenSet; }
+  inline void SetShareSkill(CapabilityState value) {
+    m_shareSkillHasBeenSet = true;
+    m_shareSkill = value;
+  }
+  inline Capabilities& WithShareSkill(CapabilityState value) {
+    SetShareSkill(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share skills with all users in the namespace.</p>
+   */
+  inline CapabilityState GetShareSkillWithNamespace() const { return m_shareSkillWithNamespace; }
+  inline bool ShareSkillWithNamespaceHasBeenSet() const { return m_shareSkillWithNamespaceHasBeenSet; }
+  inline void SetShareSkillWithNamespace(CapabilityState value) {
+    m_shareSkillWithNamespaceHasBeenSet = true;
+    m_shareSkillWithNamespace = value;
+  }
+  inline Capabilities& WithShareSkillWithNamespace(CapabilityState value) {
+    SetShareSkillWithNamespace(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use plugins.</p>
+   */
+  inline CapabilityState GetPlugin() const { return m_plugin; }
+  inline bool PluginHasBeenSet() const { return m_pluginHasBeenSet; }
+  inline void SetPlugin(CapabilityState value) {
+    m_pluginHasBeenSet = true;
+    m_plugin = value;
+  }
+  inline Capabilities& WithPlugin(CapabilityState value) {
+    SetPlugin(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to share plugins.</p>
+   */
+  inline CapabilityState GetSharePlugin() const { return m_sharePlugin; }
+  inline bool SharePluginHasBeenSet() const { return m_sharePluginHasBeenSet; }
+  inline void SetSharePlugin(CapabilityState value) {
+    m_sharePluginHasBeenSet = true;
+    m_sharePlugin = value;
+  }
+  inline Capabilities& WithSharePlugin(CapabilityState value) {
+    SetSharePlugin(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use smart approvals.</p>
+   */
+  inline CapabilityState GetUseSmartApprovals() const { return m_useSmartApprovals; }
+  inline bool UseSmartApprovalsHasBeenSet() const { return m_useSmartApprovalsHasBeenSet; }
+  inline void SetUseSmartApprovals(CapabilityState value) {
+    m_useSmartApprovalsHasBeenSet = true;
+    m_useSmartApprovals = value;
+  }
+  inline Capabilities& WithUseSmartApprovals(CapabilityState value) {
+    SetUseSmartApprovals(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use voice mode.</p>
+   */
+  inline CapabilityState GetUseVoiceMode() const { return m_useVoiceMode; }
+  inline bool UseVoiceModeHasBeenSet() const { return m_useVoiceModeHasBeenSet; }
+  inline void SetUseVoiceMode(CapabilityState value) {
+    m_useVoiceModeHasBeenSet = true;
+    m_useVoiceMode = value;
+  }
+  inline Capabilities& WithUseVoiceMode(CapabilityState value) {
+    SetUseVoiceMode(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to manage triggers.</p>
+   */
+  inline CapabilityState GetManageTriggers() const { return m_manageTriggers; }
+  inline bool ManageTriggersHasBeenSet() const { return m_manageTriggersHasBeenSet; }
+  inline void SetManageTriggers(CapabilityState value) {
+    m_manageTriggersHasBeenSet = true;
+    m_manageTriggers = value;
+  }
+  inline Capabilities& WithManageTriggers(CapabilityState value) {
+    SetManageTriggers(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use briefings.</p>
+   */
+  inline CapabilityState GetBriefing() const { return m_briefing; }
+  inline bool BriefingHasBeenSet() const { return m_briefingHasBeenSet; }
+  inline void SetBriefing(CapabilityState value) {
+    m_briefingHasBeenSet = true;
+    m_briefing = value;
+  }
+  inline Capabilities& WithBriefing(CapabilityState value) {
+    SetBriefing(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to use coding agents.</p>
+   */
+  inline CapabilityState GetACPAgents() const { return m_aCPAgents; }
+  inline bool ACPAgentsHasBeenSet() const { return m_aCPAgentsHasBeenSet; }
+  inline void SetACPAgents(CapabilityState value) {
+    m_aCPAgentsHasBeenSet = true;
+    m_aCPAgents = value;
+  }
+  inline Capabilities& WithACPAgents(CapabilityState value) {
+    SetACPAgents(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to publish skills that are installed by default for other
+   * users.</p>
+   */
+  inline CapabilityState GetSetSkillDefaultInstall() const { return m_setSkillDefaultInstall; }
+  inline bool SetSkillDefaultInstallHasBeenSet() const { return m_setSkillDefaultInstallHasBeenSet; }
+  inline void SetSetSkillDefaultInstall(CapabilityState value) {
+    m_setSkillDefaultInstallHasBeenSet = true;
+    m_setSkillDefaultInstall = value;
+  }
+  inline Capabilities& WithSetSkillDefaultInstall(CapabilityState value) {
+    SetSetSkillDefaultInstall(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to publish skills that are installed by default for all users in
+   * the namespace.</p>
+   */
+  inline CapabilityState GetSetSkillDefaultInstallForNamespace() const { return m_setSkillDefaultInstallForNamespace; }
+  inline bool SetSkillDefaultInstallForNamespaceHasBeenSet() const { return m_setSkillDefaultInstallForNamespaceHasBeenSet; }
+  inline void SetSetSkillDefaultInstallForNamespace(CapabilityState value) {
+    m_setSkillDefaultInstallForNamespaceHasBeenSet = true;
+    m_setSkillDefaultInstallForNamespace = value;
+  }
+  inline Capabilities& WithSetSkillDefaultInstallForNamespace(CapabilityState value) {
+    SetSetSkillDefaultInstallForNamespace(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ability to publish chat agents that are installed by default for other
+   * users.</p>
+   */
+  inline CapabilityState GetSetChatAgentDefaultInstall() const { return m_setChatAgentDefaultInstall; }
+  inline bool SetChatAgentDefaultInstallHasBeenSet() const { return m_setChatAgentDefaultInstallHasBeenSet; }
+  inline void SetSetChatAgentDefaultInstall(CapabilityState value) {
+    m_setChatAgentDefaultInstallHasBeenSet = true;
+    m_setChatAgentDefaultInstall = value;
+  }
+  inline Capabilities& WithSetChatAgentDefaultInstall(CapabilityState value) {
+    SetSetChatAgentDefaultInstall(value);
+    return *this;
+  }
+  ///@}
  private:
   CapabilityState m_exportToCsv{CapabilityState::NOT_SET};
 
@@ -9971,6 +11281,118 @@ class Capabilities {
 
   CapabilityState m_useGongAction{CapabilityState::NOT_SET};
 
+  CapabilityState m_amplitudeAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateAmplitudeAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareAmplitudeAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useAmplitudeAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_amazonSellingPartnerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateAmazonSellingPartnerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareAmazonSellingPartnerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useAmazonSellingPartnerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_docusignAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateDocusignAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareDocusignAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useDocusignAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_epiqAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateEpiqAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareEpiqAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useEpiqAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_informaticaCatalogDiscoveryAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateInformaticaCatalogDiscoveryAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareInformaticaCatalogDiscoveryAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useInformaticaCatalogDiscoveryAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_informaticaDataExplorerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateInformaticaDataExplorerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareInformaticaDataExplorerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useInformaticaDataExplorerAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_netDocumentsAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateNetDocumentsAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareNetDocumentsAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useNetDocumentsAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_veriskAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateVeriskAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareVeriskAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useVeriskAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_harveyLegalAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateHarveyLegalAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareHarveyLegalAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useHarveyLegalAIAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_aWSEventsCentralAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateAWSEventsCentralAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareAWSEventsCentralAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useAWSEventsCentralAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_tableauAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateTableauAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareTableauAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useTableauAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_clioAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateClioAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareClioAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useClioAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_legoraAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateLegoraAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareLegoraAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useLegoraAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_metaAdsAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateMetaAdsAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareMetaAdsAction{CapabilityState::NOT_SET};
+
+  CapabilityState m_useMetaAdsAction{CapabilityState::NOT_SET};
+
   CapabilityState m_topic{CapabilityState::NOT_SET};
 
   CapabilityState m_editVisualWithQ{CapabilityState::NOT_SET};
@@ -10382,6 +11804,56 @@ class Capabilities {
   CapabilityState m_updateDynamoDbDataSource{CapabilityState::NOT_SET};
 
   CapabilityState m_shareDynamoDbDataSource{CapabilityState::NOT_SET};
+
+  CapabilityState m_remoteManagedBrowserAutomation{CapabilityState::NOT_SET};
+
+  CapabilityState m_browserAutomation{CapabilityState::NOT_SET};
+
+  CapabilityState m_engramBuilder{CapabilityState::NOT_SET};
+
+  CapabilityState m_knowledgeMemory{CapabilityState::NOT_SET};
+
+  CapabilityState m_createAndUpdateBrandKit{CapabilityState::NOT_SET};
+
+  CapabilityState m_codeExecution{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareFlows{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareFlowsWithNamespace{CapabilityState::NOT_SET};
+
+  CapabilityState m_imageGeneration{CapabilityState::NOT_SET};
+
+  CapabilityState m_taskManagement{CapabilityState::NOT_SET};
+
+  CapabilityState m_quickDesktop{CapabilityState::NOT_SET};
+
+  CapabilityState m_chatNotifications{CapabilityState::NOT_SET};
+
+  CapabilityState m_skill{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareSkill{CapabilityState::NOT_SET};
+
+  CapabilityState m_shareSkillWithNamespace{CapabilityState::NOT_SET};
+
+  CapabilityState m_plugin{CapabilityState::NOT_SET};
+
+  CapabilityState m_sharePlugin{CapabilityState::NOT_SET};
+
+  CapabilityState m_useSmartApprovals{CapabilityState::NOT_SET};
+
+  CapabilityState m_useVoiceMode{CapabilityState::NOT_SET};
+
+  CapabilityState m_manageTriggers{CapabilityState::NOT_SET};
+
+  CapabilityState m_briefing{CapabilityState::NOT_SET};
+
+  CapabilityState m_aCPAgents{CapabilityState::NOT_SET};
+
+  CapabilityState m_setSkillDefaultInstall{CapabilityState::NOT_SET};
+
+  CapabilityState m_setSkillDefaultInstallForNamespace{CapabilityState::NOT_SET};
+
+  CapabilityState m_setChatAgentDefaultInstall{CapabilityState::NOT_SET};
   bool m_exportToCsvHasBeenSet = false;
   bool m_exportToExcelHasBeenSet = false;
   bool m_exportToPdfHasBeenSet = false;
@@ -10754,6 +12226,62 @@ class Capabilities {
   bool m_createAndUpdateGongActionHasBeenSet = false;
   bool m_shareGongActionHasBeenSet = false;
   bool m_useGongActionHasBeenSet = false;
+  bool m_amplitudeActionHasBeenSet = false;
+  bool m_createAndUpdateAmplitudeActionHasBeenSet = false;
+  bool m_shareAmplitudeActionHasBeenSet = false;
+  bool m_useAmplitudeActionHasBeenSet = false;
+  bool m_amazonSellingPartnerActionHasBeenSet = false;
+  bool m_createAndUpdateAmazonSellingPartnerActionHasBeenSet = false;
+  bool m_shareAmazonSellingPartnerActionHasBeenSet = false;
+  bool m_useAmazonSellingPartnerActionHasBeenSet = false;
+  bool m_docusignActionHasBeenSet = false;
+  bool m_createAndUpdateDocusignActionHasBeenSet = false;
+  bool m_shareDocusignActionHasBeenSet = false;
+  bool m_useDocusignActionHasBeenSet = false;
+  bool m_epiqAIActionHasBeenSet = false;
+  bool m_createAndUpdateEpiqAIActionHasBeenSet = false;
+  bool m_shareEpiqAIActionHasBeenSet = false;
+  bool m_useEpiqAIActionHasBeenSet = false;
+  bool m_informaticaCatalogDiscoveryActionHasBeenSet = false;
+  bool m_createAndUpdateInformaticaCatalogDiscoveryActionHasBeenSet = false;
+  bool m_shareInformaticaCatalogDiscoveryActionHasBeenSet = false;
+  bool m_useInformaticaCatalogDiscoveryActionHasBeenSet = false;
+  bool m_informaticaDataExplorerActionHasBeenSet = false;
+  bool m_createAndUpdateInformaticaDataExplorerActionHasBeenSet = false;
+  bool m_shareInformaticaDataExplorerActionHasBeenSet = false;
+  bool m_useInformaticaDataExplorerActionHasBeenSet = false;
+  bool m_netDocumentsActionHasBeenSet = false;
+  bool m_createAndUpdateNetDocumentsActionHasBeenSet = false;
+  bool m_shareNetDocumentsActionHasBeenSet = false;
+  bool m_useNetDocumentsActionHasBeenSet = false;
+  bool m_veriskActionHasBeenSet = false;
+  bool m_createAndUpdateVeriskActionHasBeenSet = false;
+  bool m_shareVeriskActionHasBeenSet = false;
+  bool m_useVeriskActionHasBeenSet = false;
+  bool m_harveyLegalAIActionHasBeenSet = false;
+  bool m_createAndUpdateHarveyLegalAIActionHasBeenSet = false;
+  bool m_shareHarveyLegalAIActionHasBeenSet = false;
+  bool m_useHarveyLegalAIActionHasBeenSet = false;
+  bool m_aWSEventsCentralActionHasBeenSet = false;
+  bool m_createAndUpdateAWSEventsCentralActionHasBeenSet = false;
+  bool m_shareAWSEventsCentralActionHasBeenSet = false;
+  bool m_useAWSEventsCentralActionHasBeenSet = false;
+  bool m_tableauActionHasBeenSet = false;
+  bool m_createAndUpdateTableauActionHasBeenSet = false;
+  bool m_shareTableauActionHasBeenSet = false;
+  bool m_useTableauActionHasBeenSet = false;
+  bool m_clioActionHasBeenSet = false;
+  bool m_createAndUpdateClioActionHasBeenSet = false;
+  bool m_shareClioActionHasBeenSet = false;
+  bool m_useClioActionHasBeenSet = false;
+  bool m_legoraActionHasBeenSet = false;
+  bool m_createAndUpdateLegoraActionHasBeenSet = false;
+  bool m_shareLegoraActionHasBeenSet = false;
+  bool m_useLegoraActionHasBeenSet = false;
+  bool m_metaAdsActionHasBeenSet = false;
+  bool m_createAndUpdateMetaAdsActionHasBeenSet = false;
+  bool m_shareMetaAdsActionHasBeenSet = false;
+  bool m_useMetaAdsActionHasBeenSet = false;
   bool m_topicHasBeenSet = false;
   bool m_editVisualWithQHasBeenSet = false;
   bool m_buildCalculatedFieldWithQHasBeenSet = false;
@@ -10960,6 +12488,31 @@ class Capabilities {
   bool m_createDynamoDbDataSourceHasBeenSet = false;
   bool m_updateDynamoDbDataSourceHasBeenSet = false;
   bool m_shareDynamoDbDataSourceHasBeenSet = false;
+  bool m_remoteManagedBrowserAutomationHasBeenSet = false;
+  bool m_browserAutomationHasBeenSet = false;
+  bool m_engramBuilderHasBeenSet = false;
+  bool m_knowledgeMemoryHasBeenSet = false;
+  bool m_createAndUpdateBrandKitHasBeenSet = false;
+  bool m_codeExecutionHasBeenSet = false;
+  bool m_shareFlowsHasBeenSet = false;
+  bool m_shareFlowsWithNamespaceHasBeenSet = false;
+  bool m_imageGenerationHasBeenSet = false;
+  bool m_taskManagementHasBeenSet = false;
+  bool m_quickDesktopHasBeenSet = false;
+  bool m_chatNotificationsHasBeenSet = false;
+  bool m_skillHasBeenSet = false;
+  bool m_shareSkillHasBeenSet = false;
+  bool m_shareSkillWithNamespaceHasBeenSet = false;
+  bool m_pluginHasBeenSet = false;
+  bool m_sharePluginHasBeenSet = false;
+  bool m_useSmartApprovalsHasBeenSet = false;
+  bool m_useVoiceModeHasBeenSet = false;
+  bool m_manageTriggersHasBeenSet = false;
+  bool m_briefingHasBeenSet = false;
+  bool m_aCPAgentsHasBeenSet = false;
+  bool m_setSkillDefaultInstallHasBeenSet = false;
+  bool m_setSkillDefaultInstallForNamespaceHasBeenSet = false;
+  bool m_setChatAgentDefaultInstallHasBeenSet = false;
 };
 
 }  // namespace Model

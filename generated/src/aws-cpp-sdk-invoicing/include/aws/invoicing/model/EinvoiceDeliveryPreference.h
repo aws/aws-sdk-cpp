@@ -90,7 +90,10 @@ class EinvoiceDeliveryPreference {
 
   ///@{
   /**
-   * <p>The communication protocol to use for e-invoice delivery.</p>
+   * <p>The communication protocol to use for e-invoice delivery. The value depends
+   * on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language
+   * (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use
+   * commerce eXtensible Markup Language (cXML).</p> </li> </ul>
    */
   inline Protocol GetProtocol() const { return m_protocol; }
   inline bool ProtocolHasBeenSet() const { return m_protocolHasBeenSet; }

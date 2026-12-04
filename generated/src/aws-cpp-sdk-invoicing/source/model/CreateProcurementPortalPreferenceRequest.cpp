@@ -27,6 +27,10 @@ Aws::String CreateProcurementPortalPreferenceRequest::SerializePayload() const {
     payload.WithString("BuyerIdentifier", m_buyerIdentifier);
   }
 
+  if (m_einvoiceDeliveryEmailHasBeenSet) {
+    payload.WithString("EinvoiceDeliveryEmail", m_einvoiceDeliveryEmail);
+  }
+
   if (m_supplierDomainHasBeenSet) {
     payload.WithString("SupplierDomain", SupplierDomainMapper::GetNameForSupplierDomain(m_supplierDomain));
   }

@@ -20,7 +20,14 @@
 #include <aws/marketplace-reporting/MarketplaceReportingClient.h>
 #include <aws/marketplace-reporting/MarketplaceReportingEndpointProvider.h>
 #include <aws/marketplace-reporting/MarketplaceReportingErrorMarshaller.h>
+#include <aws/marketplace-reporting/model/CreateDataSubscriptionRequest.h>
+#include <aws/marketplace-reporting/model/DeleteDataSubscriptionRequest.h>
 #include <aws/marketplace-reporting/model/GetBuyerDashboardRequest.h>
+#include <aws/marketplace-reporting/model/GetDataSubscriptionRequest.h>
+#include <aws/marketplace-reporting/model/ListDataSubscriptionsRequest.h>
+#include <aws/marketplace-reporting/model/ListTagsForResourceRequest.h>
+#include <aws/marketplace-reporting/model/TagResourceRequest.h>
+#include <aws/marketplace-reporting/model/UntagResourceRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -185,6 +192,28 @@ MarketplaceReportingClient::InvokeOperationOutcome MarketplaceReportingClient::I
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+CreateDataSubscriptionOutcome MarketplaceReportingClient::CreateDataSubscription(const CreateDataSubscriptionRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/createDataSubscription");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateDataSubscriptionOutcome(result.GetResultWithOwnership())
+                            : CreateDataSubscriptionOutcome(std::move(result.GetError()));
+}
+
+DeleteDataSubscriptionOutcome MarketplaceReportingClient::DeleteDataSubscription(const DeleteDataSubscriptionRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/deleteDataSubscription");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteDataSubscriptionOutcome(result.GetResultWithOwnership())
+                            : DeleteDataSubscriptionOutcome(std::move(result.GetError()));
+}
+
 GetBuyerDashboardOutcome MarketplaceReportingClient::GetBuyerDashboard(const GetBuyerDashboardRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -194,4 +223,57 @@ GetBuyerDashboardOutcome MarketplaceReportingClient::GetBuyerDashboard(const Get
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetBuyerDashboardOutcome(result.GetResultWithOwnership())
                             : GetBuyerDashboardOutcome(std::move(result.GetError()));
+}
+
+GetDataSubscriptionOutcome MarketplaceReportingClient::GetDataSubscription(const GetDataSubscriptionRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/getDataSubscription");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetDataSubscriptionOutcome(result.GetResultWithOwnership())
+                            : GetDataSubscriptionOutcome(std::move(result.GetError()));
+}
+
+ListDataSubscriptionsOutcome MarketplaceReportingClient::ListDataSubscriptions(const ListDataSubscriptionsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/listDataSubscriptions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListDataSubscriptionsOutcome(result.GetResultWithOwnership())
+                            : ListDataSubscriptionsOutcome(std::move(result.GetError()));
+}
+
+ListTagsForResourceOutcome MarketplaceReportingClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/listTagsForResource");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
+                            : ListTagsForResourceOutcome(std::move(result.GetError()));
+}
+
+TagResourceOutcome MarketplaceReportingClient::TagResource(const TagResourceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/tagResource");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? TagResourceOutcome(result.GetResultWithOwnership()) : TagResourceOutcome(std::move(result.GetError()));
+}
+
+UntagResourceOutcome MarketplaceReportingClient::UntagResource(const UntagResourceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/untagResource");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UntagResourceOutcome(result.GetResultWithOwnership()) : UntagResourceOutcome(std::move(result.GetError()));
 }

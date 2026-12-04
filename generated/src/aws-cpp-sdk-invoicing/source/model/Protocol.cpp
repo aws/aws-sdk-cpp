@@ -16,11 +16,14 @@ namespace Model {
 namespace ProtocolMapper {
 
 static const int CXML_HASH = HashingUtils::HashString("CXML");
+static const int UBL_HASH = HashingUtils::HashString("UBL");
 
 Protocol GetProtocolForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == CXML_HASH) {
     return Protocol::CXML;
+  } else if (hashCode == UBL_HASH) {
+    return Protocol::UBL;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForProtocol(Protocol enumValue) {
       return {};
     case Protocol::CXML:
       return "CXML";
+    case Protocol::UBL:
+      return "UBL";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

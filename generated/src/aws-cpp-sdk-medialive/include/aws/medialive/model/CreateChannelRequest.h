@@ -408,7 +408,12 @@ creating multiple resources.
 
   ///@{
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. Set this field
+   * instead of inputSpecification when the channel ingests JPEG XS video in an
+   * MPEG-2 transport stream. Every input attached to the channel must be a
+   * MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together
+   * with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere
+   * channel, or on a channel that has a multiplex output destination.
    */
   inline const JpegXsInputSpecification& GetJpegXsInputSpecification() const { return m_jpegXsInputSpecification; }
   inline bool JpegXsInputSpecificationHasBeenSet() const { return m_jpegXsInputSpecificationHasBeenSet; }

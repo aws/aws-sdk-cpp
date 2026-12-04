@@ -131,6 +131,66 @@ class AWS_MARKETPLACEREPORTING_API MarketplaceReportingClient
   virtual ~MarketplaceReportingClient();
 
   /**
+   * <p>Creates a data subscription that delivers a seller dataset to an S3 bucket in
+   * the caller's AWS account on a schedule. The delivery destination is validated
+   * before the subscription is created: the service performs a test write to the
+   * bucket as its delivery principal using the supplied KMS key. Subscriptions are
+   * immutable; delete and recreate to change one.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/CreateDataSubscription">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateDataSubscriptionOutcome CreateDataSubscription(const Model::CreateDataSubscriptionRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateDataSubscription that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateDataSubscriptionRequestT = Model::CreateDataSubscriptionRequest>
+  Model::CreateDataSubscriptionOutcomeCallable CreateDataSubscriptionCallable(const CreateDataSubscriptionRequestT& request) const {
+    return SubmitCallable(&MarketplaceReportingClient::CreateDataSubscription, request);
+  }
+
+  /**
+   * An Async wrapper for CreateDataSubscription that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateDataSubscriptionRequestT = Model::CreateDataSubscriptionRequest>
+  void CreateDataSubscriptionAsync(const CreateDataSubscriptionRequestT& request,
+                                   const CreateDataSubscriptionResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceReportingClient::CreateDataSubscription, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a data subscription owned by the calling account. Delivery stops
+   * immediately; data already delivered stays in the caller's bucket. Deleting an
+   * already-deleted subscription succeeds.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/DeleteDataSubscription">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteDataSubscriptionOutcome DeleteDataSubscription(const Model::DeleteDataSubscriptionRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteDataSubscription that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteDataSubscriptionRequestT = Model::DeleteDataSubscriptionRequest>
+  Model::DeleteDataSubscriptionOutcomeCallable DeleteDataSubscriptionCallable(const DeleteDataSubscriptionRequestT& request) const {
+    return SubmitCallable(&MarketplaceReportingClient::DeleteDataSubscription, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteDataSubscription that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteDataSubscriptionRequestT = Model::DeleteDataSubscriptionRequest>
+  void DeleteDataSubscriptionAsync(const DeleteDataSubscriptionRequestT& request,
+                                   const DeleteDataSubscriptionResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceReportingClient::DeleteDataSubscription, request, handler, context);
+  }
+
+  /**
    * <p>Generates an embedding URL for an Amazon QuickSight dashboard for an
    * anonymous user.</p>  <p>This API is available only to Amazon Web Services
    * Organization management accounts or delegated administrators registered for the
@@ -163,6 +223,142 @@ class AWS_MARKETPLACEREPORTING_API MarketplaceReportingClient
   void GetBuyerDashboardAsync(const GetBuyerDashboardRequestT& request, const GetBuyerDashboardResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&MarketplaceReportingClient::GetBuyerDashboard, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the full details of a data subscription owned by the calling account,
+   * including its delivery status and how far delivery has progressed.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/GetDataSubscription">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetDataSubscriptionOutcome GetDataSubscription(const Model::GetDataSubscriptionRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetDataSubscription that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetDataSubscriptionRequestT = Model::GetDataSubscriptionRequest>
+  Model::GetDataSubscriptionOutcomeCallable GetDataSubscriptionCallable(const GetDataSubscriptionRequestT& request) const {
+    return SubmitCallable(&MarketplaceReportingClient::GetDataSubscription, request);
+  }
+
+  /**
+   * An Async wrapper for GetDataSubscription that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetDataSubscriptionRequestT = Model::GetDataSubscriptionRequest>
+  void GetDataSubscriptionAsync(const GetDataSubscriptionRequestT& request, const GetDataSubscriptionResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceReportingClient::GetDataSubscription, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the data subscriptions owned by the calling account. Deleted
+   * subscriptions are not listed; use GetDataSubscription to retrieve a deleted
+   * subscription by its ARN.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListDataSubscriptions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListDataSubscriptionsOutcome ListDataSubscriptions(const Model::ListDataSubscriptionsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListDataSubscriptions that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListDataSubscriptionsRequestT = Model::ListDataSubscriptionsRequest>
+  Model::ListDataSubscriptionsOutcomeCallable ListDataSubscriptionsCallable(const ListDataSubscriptionsRequestT& request = {}) const {
+    return SubmitCallable(&MarketplaceReportingClient::ListDataSubscriptions, request);
+  }
+
+  /**
+   * An Async wrapper for ListDataSubscriptions that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListDataSubscriptionsRequestT = Model::ListDataSubscriptionsRequest>
+  void ListDataSubscriptionsAsync(const ListDataSubscriptionsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                  const ListDataSubscriptionsRequestT& request = {}) const {
+    return SubmitAsync(&MarketplaceReportingClient::ListDataSubscriptions, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the tags on a data subscription owned by the calling
+   * account.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListTagsForResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListTagsForResourceOutcome ListTagsForResource(const Model::ListTagsForResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListTagsForResource that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListTagsForResourceRequestT = Model::ListTagsForResourceRequest>
+  Model::ListTagsForResourceOutcomeCallable ListTagsForResourceCallable(const ListTagsForResourceRequestT& request) const {
+    return SubmitCallable(&MarketplaceReportingClient::ListTagsForResource, request);
+  }
+
+  /**
+   * An Async wrapper for ListTagsForResource that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListTagsForResourceRequestT = Model::ListTagsForResourceRequest>
+  void ListTagsForResourceAsync(const ListTagsForResourceRequestT& request, const ListTagsForResourceResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceReportingClient::ListTagsForResource, request, handler, context);
+  }
+
+  /**
+   * <p>Adds or overwrites tags on a data subscription owned by the calling
+   * account.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/TagResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::TagResourceOutcome TagResource(const Model::TagResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for TagResource that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename TagResourceRequestT = Model::TagResourceRequest>
+  Model::TagResourceOutcomeCallable TagResourceCallable(const TagResourceRequestT& request) const {
+    return SubmitCallable(&MarketplaceReportingClient::TagResource, request);
+  }
+
+  /**
+   * An Async wrapper for TagResource that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename TagResourceRequestT = Model::TagResourceRequest>
+  void TagResourceAsync(const TagResourceRequestT& request, const TagResourceResponseReceivedHandler& handler,
+                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceReportingClient::TagResource, request, handler, context);
+  }
+
+  /**
+   * <p>Removes the named tag keys from a data subscription owned by the calling
+   * account.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/UntagResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UntagResourceOutcome UntagResource(const Model::UntagResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for UntagResource that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename UntagResourceRequestT = Model::UntagResourceRequest>
+  Model::UntagResourceOutcomeCallable UntagResourceCallable(const UntagResourceRequestT& request) const {
+    return SubmitCallable(&MarketplaceReportingClient::UntagResource, request);
+  }
+
+  /**
+   * An Async wrapper for UntagResource that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename UntagResourceRequestT = Model::UntagResourceRequest>
+  void UntagResourceAsync(const UntagResourceRequestT& request, const UntagResourceResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceReportingClient::UntagResource, request, handler, context);
   }
 
   virtual void OverrideEndpoint(const Aws::String& endpoint);

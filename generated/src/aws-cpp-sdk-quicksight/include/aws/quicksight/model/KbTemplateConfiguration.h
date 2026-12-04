@@ -83,7 +83,7 @@ class KbTemplateConfiguration {
    * <code>true</code>, provide ACLs either in a global ACL configuration file
    * (<code>aclConfigurationFilePath</code>) or in per-document metadata files.</p>
    * </li> <li> <p> <code>aclConfigurationFilePath</code> – The Amazon S3 URI of the
-   * global ACL configuration file. Type: String. Length: 1–1,024 characters.
+   * global ACL configuration file. Type: String. Length: 1��1,024 characters.
    * Optional. If you don't provide a global ACL configuration file, define ACLs in
    * per-document metadata files.</p> </li> <li> <p> <code>defaultAccessType</code> –
    * The access behavior applied to Amazon S3 prefixes that are not listed in the ACL

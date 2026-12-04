@@ -28,6 +28,7 @@
 #include <aws/customer-profiles/model/BatchPutProfileObjectRequest.h>
 #include <aws/customer-profiles/model/CreateCalculatedAttributeDefinitionRequest.h>
 #include <aws/customer-profiles/model/CreateDomainLayoutRequest.h>
+#include <aws/customer-profiles/model/CreateDomainReplicaDefinitionRequest.h>
 #include <aws/customer-profiles/model/CreateDomainRequest.h>
 #include <aws/customer-profiles/model/CreateEventStreamRequest.h>
 #include <aws/customer-profiles/model/CreateEventTriggerRequest.h>
@@ -65,6 +66,7 @@
 #include <aws/customer-profiles/model/GetCalculatedAttributeForProfileRequest.h>
 #include <aws/customer-profiles/model/GetDomainLayoutRequest.h>
 #include <aws/customer-profiles/model/GetDomainObjectTypeRequest.h>
+#include <aws/customer-profiles/model/GetDomainReplicaDefinitionRequest.h>
 #include <aws/customer-profiles/model/GetDomainRequest.h>
 #include <aws/customer-profiles/model/GetEventStreamRequest.h>
 #include <aws/customer-profiles/model/GetEventTriggerRequest.h>
@@ -96,6 +98,7 @@
 #include <aws/customer-profiles/model/ListCalculatedAttributesForProfileRequest.h>
 #include <aws/customer-profiles/model/ListDomainLayoutsRequest.h>
 #include <aws/customer-profiles/model/ListDomainObjectTypesRequest.h>
+#include <aws/customer-profiles/model/ListDomainReplicaDefinitionsRequest.h>
 #include <aws/customer-profiles/model/ListDomainsRequest.h>
 #include <aws/customer-profiles/model/ListEventStreamsRequest.h>
 #include <aws/customer-profiles/model/ListEventTriggersRequest.h>
@@ -136,6 +139,7 @@
 #include <aws/customer-profiles/model/UntagResourceRequest.h>
 #include <aws/customer-profiles/model/UpdateCalculatedAttributeDefinitionRequest.h>
 #include <aws/customer-profiles/model/UpdateDomainLayoutRequest.h>
+#include <aws/customer-profiles/model/UpdateDomainReplicaDefinitionRequest.h>
 #include <aws/customer-profiles/model/UpdateDomainRequest.h>
 #include <aws/customer-profiles/model/UpdateEventTriggerRequest.h>
 #include <aws/customer-profiles/model/UpdateProfileRequest.h>
@@ -495,6 +499,26 @@ CreateDomainLayoutOutcome CustomerProfilesClient::CreateDomainLayout(const Creat
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateDomainLayoutOutcome(result.GetResultWithOwnership())
                             : CreateDomainLayoutOutcome(std::move(result.GetError()));
+}
+
+CreateDomainReplicaDefinitionOutcome CustomerProfilesClient::CreateDomainReplicaDefinition(
+    const CreateDomainReplicaDefinitionRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateDomainReplicaDefinition", "Required field: DomainName, is not set");
+    return CreateDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/replica-definitions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateDomainReplicaDefinitionOutcome(result.GetResultWithOwnership())
+                            : CreateDomainReplicaDefinitionOutcome(std::move(result.GetError()));
 }
 
 CreateEventStreamOutcome CustomerProfilesClient::CreateEventStream(const CreateEventStreamRequest& request) const {
@@ -1350,6 +1374,32 @@ GetDomainObjectTypeOutcome CustomerProfilesClient::GetDomainObjectType(const Get
                             : GetDomainObjectTypeOutcome(std::move(result.GetError()));
 }
 
+GetDomainReplicaDefinitionOutcome CustomerProfilesClient::GetDomainReplicaDefinition(
+    const GetDomainReplicaDefinitionRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDomainReplicaDefinition", "Required field: DomainName, is not set");
+    return GetDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.RegionHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDomainReplicaDefinition", "Required field: Region, is not set");
+    return GetDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Region]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/replica-definitions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRegion());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetDomainReplicaDefinitionOutcome(result.GetResultWithOwnership())
+                            : GetDomainReplicaDefinitionOutcome(std::move(result.GetError()));
+}
+
 GetEventStreamOutcome CustomerProfilesClient::GetEventStream(const GetEventStreamRequest& request) const {
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEventStream", "Required field: DomainName, is not set");
@@ -2061,6 +2111,26 @@ ListDomainObjectTypesOutcome CustomerProfilesClient::ListDomainObjectTypes(const
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListDomainObjectTypesOutcome(result.GetResultWithOwnership())
                             : ListDomainObjectTypesOutcome(std::move(result.GetError()));
+}
+
+ListDomainReplicaDefinitionsOutcome CustomerProfilesClient::ListDomainReplicaDefinitions(
+    const ListDomainReplicaDefinitionsRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListDomainReplicaDefinitions", "Required field: DomainName, is not set");
+    return ListDomainReplicaDefinitionsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/replica-definitions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListDomainReplicaDefinitionsOutcome(result.GetResultWithOwnership())
+                            : ListDomainReplicaDefinitionsOutcome(std::move(result.GetError()));
 }
 
 ListDomainsOutcome CustomerProfilesClient::ListDomains(const ListDomainsRequest& request) const {
@@ -2903,6 +2973,32 @@ UpdateDomainLayoutOutcome CustomerProfilesClient::UpdateDomainLayout(const Updat
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? UpdateDomainLayoutOutcome(result.GetResultWithOwnership())
                             : UpdateDomainLayoutOutcome(std::move(result.GetError()));
+}
+
+UpdateDomainReplicaDefinitionOutcome CustomerProfilesClient::UpdateDomainReplicaDefinition(
+    const UpdateDomainReplicaDefinitionRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainReplicaDefinition", "Required field: DomainName, is not set");
+    return UpdateDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.RegionHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainReplicaDefinition", "Required field: Region, is not set");
+    return UpdateDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Region]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/domains/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/replica-definitions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRegion());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateDomainReplicaDefinitionOutcome(result.GetResultWithOwnership())
+                            : UpdateDomainReplicaDefinitionOutcome(std::move(result.GetError()));
 }
 
 UpdateEventTriggerOutcome CustomerProfilesClient::UpdateEventTrigger(const UpdateEventTriggerRequest& request) const {

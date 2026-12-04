@@ -57,6 +57,10 @@ CmafIngestAbWatermarkerIrdetoSettings& CmafIngestAbWatermarkerIrdetoSettings::op
     m_watermarkIdLength = AbWatermarkerIdLengthMapper::GetAbWatermarkerIdLengthForName(jsonValue.GetString("watermarkIdLength"));
     m_watermarkIdLengthHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("vmaskProfile")) {
+    m_vmaskProfile = jsonValue.GetObject("vmaskProfile");
+    m_vmaskProfileHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -100,6 +104,10 @@ JsonValue CmafIngestAbWatermarkerIrdetoSettings::Jsonize() const {
 
   if (m_watermarkIdLengthHasBeenSet) {
     payload.WithString("watermarkIdLength", AbWatermarkerIdLengthMapper::GetNameForAbWatermarkerIdLength(m_watermarkIdLength));
+  }
+
+  if (m_vmaskProfileHasBeenSet) {
+    payload.WithObject("vmaskProfile", m_vmaskProfile.Jsonize());
   }
 
   return payload;

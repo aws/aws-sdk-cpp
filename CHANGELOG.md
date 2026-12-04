@@ -1,3 +1,27 @@
+# 1.11.945 (2026-12-04)
+
+## SDK Highlights
+* **Bug Fix**: Add ProfileCredentialsProvider constructors without refreshRateMs, log a warning when refreshRateMs is passed or Reload is called since neither does anything, document the 1.11.760 ProfileCredentialsProvider runtime change in the CHANGELOG, and remove a stray deprecation comment from ProfileConfigFileAWSCredentialsProvider.
+* **Feature**: Add `GetObjectRequest::SetRecvBuffer()` to `S3CrtClient`, downloading directly into a caller-owned buffer instead of the CRT's pooled buffer, via aws-c-s3's `recv_buffer` option. Continues the discussion in [#3993](https://github.com/aws/aws-sdk-cpp/issues/3993).
+
+## Service Updates
+* **AppFabric**: Documentation update release for AWS service
+* **Application Insights**: Documentation update release for AWS service
+* **Connect**: Updating workspace visibility in docs for end customer workspace launch
+* **ConnectHealth**: Documentation update for EncounterContext.unstructuredContext. The description now covers its two uses, background context the service uses to generate the clinical documentation after the session, and the optional periodontal exam setup block for real-time periodontal chart events (preview).
+* **ControlCatalog**: Documentation update release for AWS service
+* **Customer Profiles**: Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.
+* **EFS**: We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.
+* **GroundStation**: Documentation update release for AWS service
+* **Invoicing**: Add Zip as an AWS-supported 3rd party procurement portal.
+* **Marketplace Catalog**: This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+* **Marketplace Reporting**: This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own.
+* **MediaLive**: AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs.
+* **Medical Imaging**: Documentation update release for AWS service
+* **PartnerCentral Analytics**: This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own.
+* **QuickSight**: Adds support for new capability configurations.
+* **Wickr**: Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags.
+
 # 1.11.944 (2026-12-02)
 
 ## Service Updates

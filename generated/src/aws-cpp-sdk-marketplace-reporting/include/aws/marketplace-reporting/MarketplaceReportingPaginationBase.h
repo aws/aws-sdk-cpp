@@ -7,6 +7,7 @@
 
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/utils/pagination/Paginator.h>
+#include <aws/marketplace-reporting/model/ListDataSubscriptionsPaginationTraits.h>
 
 #include <memory>
 
@@ -16,7 +17,17 @@ namespace MarketplaceReporting {
 template <typename DerivedClient>
 class MarketplaceReportingPaginationBase {
  public:
-  virtual ~MarketplaceReportingPaginationBase() = default;
+  /**
+   * Create a paginator for ListDataSubscriptions operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDataSubscriptionsRequest,
+                                    Pagination::ListDataSubscriptionsPaginationTraits<DerivedClient>>
+  ListDataSubscriptionsPaginator(const Model::ListDataSubscriptionsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDataSubscriptionsRequest,
+                                             Pagination::ListDataSubscriptionsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
 };
 }  // namespace MarketplaceReporting
 }  // namespace Aws

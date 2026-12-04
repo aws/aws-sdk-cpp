@@ -61,18 +61,6 @@ UpdateUserResult& UpdateUserResult::operator=(const Aws::AmazonWebServiceResult<
     m_status = jsonValue.GetInteger("status");
     m_statusHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("inviteCode")) {
-    m_inviteCode = jsonValue.GetString("inviteCode");
-    m_inviteCodeHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("inviteExpiration")) {
-    m_inviteExpiration = jsonValue.GetInteger("inviteExpiration");
-    m_inviteExpirationHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("codeValidation")) {
-    m_codeValidation = jsonValue.GetBool("codeValidation");
-    m_codeValidationHasBeenSet = true;
-  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

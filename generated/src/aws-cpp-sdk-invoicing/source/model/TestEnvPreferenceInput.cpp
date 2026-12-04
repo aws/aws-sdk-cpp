@@ -42,6 +42,10 @@ TestEnvPreferenceInput& TestEnvPreferenceInput::operator=(JsonView jsonValue) {
     m_procurementPortalInstanceEndpoint = jsonValue.GetString("ProcurementPortalInstanceEndpoint");
     m_procurementPortalInstanceEndpointHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("EinvoiceDeliveryEmail")) {
+    m_einvoiceDeliveryEmail = jsonValue.GetString("EinvoiceDeliveryEmail");
+    m_einvoiceDeliveryEmailHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -70,6 +74,10 @@ JsonValue TestEnvPreferenceInput::Jsonize() const {
 
   if (m_procurementPortalInstanceEndpointHasBeenSet) {
     payload.WithString("ProcurementPortalInstanceEndpoint", m_procurementPortalInstanceEndpoint);
+  }
+
+  if (m_einvoiceDeliveryEmailHasBeenSet) {
+    payload.WithString("EinvoiceDeliveryEmail", m_einvoiceDeliveryEmail);
   }
 
   return payload;

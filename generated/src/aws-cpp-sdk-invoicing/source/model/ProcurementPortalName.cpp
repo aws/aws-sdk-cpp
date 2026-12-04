@@ -17,6 +17,7 @@ namespace ProcurementPortalNameMapper {
 
 static const int SAP_BUSINESS_NETWORK_HASH = HashingUtils::HashString("SAP_BUSINESS_NETWORK");
 static const int COUPA_HASH = HashingUtils::HashString("COUPA");
+static const int ZIP_HASH = HashingUtils::HashString("ZIP");
 
 ProcurementPortalName GetProcurementPortalNameForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ ProcurementPortalName GetProcurementPortalNameForName(const Aws::String& name) {
     return ProcurementPortalName::SAP_BUSINESS_NETWORK;
   } else if (hashCode == COUPA_HASH) {
     return ProcurementPortalName::COUPA;
+  } else if (hashCode == ZIP_HASH) {
+    return ProcurementPortalName::ZIP;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForProcurementPortalName(ProcurementPortalName enumValue) {
       return "SAP_BUSINESS_NETWORK";
     case ProcurementPortalName::COUPA:
       return "COUPA";
+    case ProcurementPortalName::ZIP:
+      return "ZIP";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

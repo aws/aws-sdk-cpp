@@ -184,54 +184,6 @@ class UpdateUserResult {
   ///@}
 
   ///@{
-  /**
-   * <p>The updated invite code for the user, if applicable.</p>
-   */
-  inline const Aws::String& GetInviteCode() const { return m_inviteCode; }
-  template <typename InviteCodeT = Aws::String>
-  void SetInviteCode(InviteCodeT&& value) {
-    m_inviteCodeHasBeenSet = true;
-    m_inviteCode = std::forward<InviteCodeT>(value);
-  }
-  template <typename InviteCodeT = Aws::String>
-  UpdateUserResult& WithInviteCode(InviteCodeT&& value) {
-    SetInviteCode(std::forward<InviteCodeT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The expiration time of the user's invite code, specified in epoch
-   * seconds.</p>
-   */
-  inline int GetInviteExpiration() const { return m_inviteExpiration; }
-  inline void SetInviteExpiration(int value) {
-    m_inviteExpirationHasBeenSet = true;
-    m_inviteExpiration = value;
-  }
-  inline UpdateUserResult& WithInviteExpiration(int value) {
-    SetInviteExpiration(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Indicates whether the user can be verified through a custom invite code.</p>
-   */
-  inline bool GetCodeValidation() const { return m_codeValidation; }
-  inline void SetCodeValidation(bool value) {
-    m_codeValidationHasBeenSet = true;
-    m_codeValidation = value;
-  }
-  inline UpdateUserResult& WithCodeValidation(bool value) {
-    SetCodeValidation(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -266,12 +218,6 @@ class UpdateUserResult {
 
   int m_status{0};
 
-  Aws::String m_inviteCode;
-
-  int m_inviteExpiration{0};
-
-  bool m_codeValidation{false};
-
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_userIdHasBeenSet = false;
@@ -283,9 +229,6 @@ class UpdateUserResult {
   bool m_suspendedHasBeenSet = false;
   bool m_modifiedHasBeenSet = false;
   bool m_statusHasBeenSet = false;
-  bool m_inviteCodeHasBeenSet = false;
-  bool m_inviteExpirationHasBeenSet = false;
-  bool m_codeValidationHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

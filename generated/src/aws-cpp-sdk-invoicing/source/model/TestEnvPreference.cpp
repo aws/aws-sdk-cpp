@@ -46,6 +46,10 @@ TestEnvPreference& TestEnvPreference::operator=(JsonView jsonValue) {
     m_purchaseOrderRetrievalEndpoint = jsonValue.GetString("PurchaseOrderRetrievalEndpoint");
     m_purchaseOrderRetrievalEndpointHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("EinvoiceDeliveryEmail")) {
+    m_einvoiceDeliveryEmail = jsonValue.GetString("EinvoiceDeliveryEmail");
+    m_einvoiceDeliveryEmailHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -78,6 +82,10 @@ JsonValue TestEnvPreference::Jsonize() const {
 
   if (m_purchaseOrderRetrievalEndpointHasBeenSet) {
     payload.WithString("PurchaseOrderRetrievalEndpoint", m_purchaseOrderRetrievalEndpoint);
+  }
+
+  if (m_einvoiceDeliveryEmailHasBeenSet) {
+    payload.WithString("EinvoiceDeliveryEmail", m_einvoiceDeliveryEmail);
   }
 
   return payload;

@@ -20,7 +20,7 @@ namespace AppFabric {
 namespace Model {
 
 /**
- * <p>Contains information about an Amazon Kinesis Data Firehose delivery
+ * <p>Contains information about an Amazon Data Firehose delivery
  * stream.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/appfabric-2023-05-19/FirehoseStream">AWS
  * API Reference</a></p>
@@ -34,7 +34,7 @@ class FirehoseStream {
 
   ///@{
   /**
-   * <p>The name of the Amazon Kinesis Data Firehose delivery stream.</p>
+   * <p>The name of the Amazon Data Firehose delivery stream.</p>
    */
   inline const Aws::String& GetStreamName() const { return m_streamName; }
   inline bool StreamNameHasBeenSet() const { return m_streamNameHasBeenSet; }

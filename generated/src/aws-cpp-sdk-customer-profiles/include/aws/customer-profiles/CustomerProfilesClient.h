@@ -387,6 +387,48 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Creates a replica definition for a domain. The replica definition enables
+   * replication of the domain's Customer Profiles configuration to the specified
+   * replica Region.</p> <p>This API is available only to Amazon Connect Global
+   * Resiliency customers. To onboard Customer Profiles to Amazon Connect Global
+   * Resiliency, contact AWS Support.</p> <p>A domain can have only one replica
+   * definition. Replication is supported between US East (N. Virginia) and US West
+   * (Oregon), so the replica Region is the other Region of this pair. You can create
+   * a replica definition only for a domain that contains no profiles, and you cannot
+   * create one for a domain that was itself created by replication. After you create
+   * a replica definition, you cannot change its <code>KmsKey</code>.</p> <p>If the
+   * domain is associated with an Amazon Connect instance, it must be an Amazon
+   * Connect Customer instance, and the caller must have permission to call
+   * <code>connect:DescribeInstanceAttribute</code> on it.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/CreateDomainReplicaDefinition">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateDomainReplicaDefinitionOutcome CreateDomainReplicaDefinition(
+      const Model::CreateDomainReplicaDefinitionRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateDomainReplicaDefinition that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename CreateDomainReplicaDefinitionRequestT = Model::CreateDomainReplicaDefinitionRequest>
+  Model::CreateDomainReplicaDefinitionOutcomeCallable CreateDomainReplicaDefinitionCallable(
+      const CreateDomainReplicaDefinitionRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::CreateDomainReplicaDefinition, request);
+  }
+
+  /**
+   * An Async wrapper for CreateDomainReplicaDefinition that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateDomainReplicaDefinitionRequestT = Model::CreateDomainReplicaDefinitionRequest>
+  void CreateDomainReplicaDefinitionAsync(const CreateDomainReplicaDefinitionRequestT& request,
+                                          const CreateDomainReplicaDefinitionResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::CreateDomainReplicaDefinition, request, handler, context);
+  }
+
+  /**
    * <p>Creates an event stream, which is a subscription to real-time events, such as
    * when profiles are created and updated through Connect Customer Customer
    * Profiles.</p> <p>Each event stream can be associated with only one Kinesis Data
@@ -1426,6 +1468,38 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Returns the replica definition of a domain for the specified replica
+   * Region.</p> <p>This API is available only to Amazon Connect Global Resiliency
+   * customers. To onboard Customer Profiles to Amazon Connect Global Resiliency,
+   * contact AWS Support.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetDomainReplicaDefinition">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetDomainReplicaDefinitionOutcome GetDomainReplicaDefinition(
+      const Model::GetDomainReplicaDefinitionRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetDomainReplicaDefinition that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetDomainReplicaDefinitionRequestT = Model::GetDomainReplicaDefinitionRequest>
+  Model::GetDomainReplicaDefinitionOutcomeCallable GetDomainReplicaDefinitionCallable(
+      const GetDomainReplicaDefinitionRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::GetDomainReplicaDefinition, request);
+  }
+
+  /**
+   * An Async wrapper for GetDomainReplicaDefinition that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetDomainReplicaDefinitionRequestT = Model::GetDomainReplicaDefinitionRequest>
+  void GetDomainReplicaDefinitionAsync(const GetDomainReplicaDefinitionRequestT& request,
+                                       const GetDomainReplicaDefinitionResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::GetDomainReplicaDefinition, request, handler, context);
+  }
+
+  /**
    * <p>Returns information about the specified event stream in a specific
    * domain.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetEventStream">AWS
@@ -2283,6 +2357,38 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   void ListDomainObjectTypesAsync(const ListDomainObjectTypesRequestT& request, const ListDomainObjectTypesResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CustomerProfilesClient::ListDomainObjectTypes, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the replica definitions of a domain.</p> <p>This API is available
+   * only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles
+   * to Amazon Connect Global Resiliency, contact AWS Support.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListDomainReplicaDefinitions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListDomainReplicaDefinitionsOutcome ListDomainReplicaDefinitions(
+      const Model::ListDomainReplicaDefinitionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListDomainReplicaDefinitions that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListDomainReplicaDefinitionsRequestT = Model::ListDomainReplicaDefinitionsRequest>
+  Model::ListDomainReplicaDefinitionsOutcomeCallable ListDomainReplicaDefinitionsCallable(
+      const ListDomainReplicaDefinitionsRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::ListDomainReplicaDefinitions, request);
+  }
+
+  /**
+   * An Async wrapper for ListDomainReplicaDefinitions that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListDomainReplicaDefinitionsRequestT = Model::ListDomainReplicaDefinitionsRequest>
+  void ListDomainReplicaDefinitionsAsync(const ListDomainReplicaDefinitionsRequestT& request,
+                                         const ListDomainReplicaDefinitionsResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::ListDomainReplicaDefinitions, request, handler, context);
   }
 
   /**
@@ -3499,6 +3605,43 @@ class AWS_CUSTOMERPROFILES_API CustomerProfilesClient : public Aws::Client::AWSJ
   void UpdateDomainLayoutAsync(const UpdateDomainLayoutRequestT& request, const UpdateDomainLayoutResponseReceivedHandler& handler,
                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CustomerProfilesClient::UpdateDomainLayout, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the replica definition of a domain for the specified replica Region.
+   * Only <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and
+   * <code>KmsKey</code> cannot be changed.</p> <p>If the domain is associated with
+   * an Amazon Connect instance, it must be an Amazon Connect Customer instance, and
+   * the caller must have permission to call
+   * <code>connect:DescribeInstanceAttribute</code> on it.</p> <p>This API is
+   * available only to Amazon Connect Global Resiliency customers. To onboard
+   * Customer Profiles to Amazon Connect Global Resiliency, contact AWS
+   * Support.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpdateDomainReplicaDefinition">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateDomainReplicaDefinitionOutcome UpdateDomainReplicaDefinition(
+      const Model::UpdateDomainReplicaDefinitionRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateDomainReplicaDefinition that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateDomainReplicaDefinitionRequestT = Model::UpdateDomainReplicaDefinitionRequest>
+  Model::UpdateDomainReplicaDefinitionOutcomeCallable UpdateDomainReplicaDefinitionCallable(
+      const UpdateDomainReplicaDefinitionRequestT& request) const {
+    return SubmitCallable(&CustomerProfilesClient::UpdateDomainReplicaDefinition, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateDomainReplicaDefinition that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateDomainReplicaDefinitionRequestT = Model::UpdateDomainReplicaDefinitionRequest>
+  void UpdateDomainReplicaDefinitionAsync(const UpdateDomainReplicaDefinitionRequestT& request,
+                                          const UpdateDomainReplicaDefinitionResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CustomerProfilesClient::UpdateDomainReplicaDefinition, request, handler, context);
   }
 
   /**

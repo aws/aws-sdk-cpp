@@ -16,7 +16,7 @@
 namespace Aws {
 namespace ApplicationInsights {
 /**
- * <fullname>Amazon CloudWatch Application Insights</fullname> <p> Amazon
+ * <p><fullname>Amazon CloudWatch Application Insights</fullname> <p> Amazon
  * CloudWatch Application Insights is a service that helps you detect common
  * problems with your applications. It enables you to pinpoint the source of issues
  * in your applications (built with technologies such as Microsoft IIS, .NET, and
@@ -28,7 +28,7 @@ namespace ApplicationInsights {
  * unresponsive and leading to HTTP 500 errors in your Application Load Balancer
  * (ALB), Application Insights informs you that a memory pressure problem with your
  * SQL Server database is occurring. It bases this analysis on impactful metrics
- * and log errors. </p>
+ * and log errors. </p></p>
  */
 class AWS_APPLICATIONINSIGHTS_API ApplicationInsightsClient : public Aws::Client::AWSRpcV2CborClient,
                                                               public Aws::Client::ClientWithAsyncTemplateMethods<ApplicationInsightsClient>,

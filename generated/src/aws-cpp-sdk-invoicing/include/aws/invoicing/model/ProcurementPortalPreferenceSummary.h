@@ -143,7 +143,7 @@ class ProcurementPortalPreferenceSummary {
 
   ///@{
   /**
-   * <p>The unique identifier for the supplier in the procurement portal.</p>
+   * <p>The supplier identifier in the procurement portal.</p>
    */
   inline const Aws::String& GetSupplierIdentifier() const { return m_supplierIdentifier; }
   inline bool SupplierIdentifierHasBeenSet() const { return m_supplierIdentifierHasBeenSet; }
@@ -211,8 +211,8 @@ class ProcurementPortalPreferenceSummary {
 
   ///@{
   /**
-   * <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal
-   * preference. Defaults to <code>false</code>.</p>
+   * <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for
+   * this procurement portal preference. Defaults to <code>false</code>.</p>
    */
   inline bool GetMarketplacePunchOutEnabled() const { return m_marketplacePunchOutEnabled; }
   inline bool MarketplacePunchOutEnabledHasBeenSet() const { return m_marketplacePunchOutEnabledHasBeenSet; }

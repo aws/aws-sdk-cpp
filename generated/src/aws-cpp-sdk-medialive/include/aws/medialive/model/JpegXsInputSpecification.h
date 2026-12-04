@@ -22,8 +22,11 @@ namespace MediaLive {
 namespace Model {
 
 /**
- * Specification of the JPEG XS input for this channel. Use instead of
- * inputSpecification when the input codec is JPEG XS.<p><h3>See Also:</h3>   <a
+ * Specification of the JPEG XS (TR-07) input for a channel. Use this specification
+ * instead of InputSpecification for a channel that ingests JPEG XS video in an
+ * MPEG-2 transport stream from MEDIACONNECT or MEDIACONNECT_ROUTER inputs. All
+ * three fields are required, and each field has one valid value.<p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/JpegXsInputSpecification">AWS
  * API Reference</a></p>
  */
@@ -36,7 +39,7 @@ class JpegXsInputSpecification {
 
   ///@{
   /**
-   * Input codec. Must be JPEGXS.
+   * The input codec. The only valid value is JPEGXS.
    */
   inline InputCodec GetCodec() const { return m_codec; }
   inline bool CodecHasBeenSet() const { return m_codecHasBeenSet; }
@@ -52,7 +55,7 @@ class JpegXsInputSpecification {
 
   ///@{
   /**
-   * Maximum JPEG XS input bitrate
+   * The maximum input bitrate. The only valid value is MAX_500_MBPS.
    */
   inline JpegXsInputMaximumBitrate GetMaximumBitrate() const { return m_maximumBitrate; }
   inline bool MaximumBitrateHasBeenSet() const { return m_maximumBitrateHasBeenSet; }
@@ -68,7 +71,7 @@ class JpegXsInputSpecification {
 
   ///@{
   /**
-   * Maximum JPEG XS input resolution
+   * The maximum input resolution. The only valid value is HD.
    */
   inline JpegXsInputResolution GetResolution() const { return m_resolution; }
   inline bool ResolutionHasBeenSet() const { return m_resolutionHasBeenSet; }

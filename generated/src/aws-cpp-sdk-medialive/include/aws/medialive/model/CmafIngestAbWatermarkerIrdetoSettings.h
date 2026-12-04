@@ -10,6 +10,7 @@
 #include <aws/medialive/model/AbWatermarkerIdLength.h>
 #include <aws/medialive/model/AbWatermarkingCustomProfile.h>
 #include <aws/medialive/model/AbWatermarkingProfile.h>
+#include <aws/medialive/model/AbWatermarkingVmaskProfile.h>
 #include <aws/medialive/model/OutputLocationRef.h>
 
 #include <utility>
@@ -187,6 +188,28 @@ should be the LCM (least common multiple) of all segments sizes
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * The vendor-provided visibility mask profile values. Used when profile is set to
+   * "vmask".
+Vmask provides content-adaptive embedding that masks out frame areas
+   * where the watermark
+may become visible.
+   */
+  inline const AbWatermarkingVmaskProfile& GetVmaskProfile() const { return m_vmaskProfile; }
+  inline bool VmaskProfileHasBeenSet() const { return m_vmaskProfileHasBeenSet; }
+  template <typename VmaskProfileT = AbWatermarkingVmaskProfile>
+  void SetVmaskProfile(VmaskProfileT&& value) {
+    m_vmaskProfileHasBeenSet = true;
+    m_vmaskProfile = std::forward<VmaskProfileT>(value);
+  }
+  template <typename VmaskProfileT = AbWatermarkingVmaskProfile>
+  CmafIngestAbWatermarkerIrdetoSettings& WithVmaskProfile(VmaskProfileT&& value) {
+    SetVmaskProfile(std::forward<VmaskProfileT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<OutputLocationRef> m_additionalDestinationsAlternateDestinations;
 
@@ -203,6 +226,8 @@ should be the LCM (least common multiple) of all segments sizes
   AbWatermarkingProfile m_profile{AbWatermarkingProfile::NOT_SET};
 
   AbWatermarkerIdLength m_watermarkIdLength{AbWatermarkerIdLength::NOT_SET};
+
+  AbWatermarkingVmaskProfile m_vmaskProfile;
   bool m_additionalDestinationsAlternateDestinationsHasBeenSet = false;
   bool m_alternateDestinationHasBeenSet = false;
   bool m_customProfileHasBeenSet = false;
@@ -211,6 +236,7 @@ should be the LCM (least common multiple) of all segments sizes
   bool m_polyPeriodHasBeenSet = false;
   bool m_profileHasBeenSet = false;
   bool m_watermarkIdLengthHasBeenSet = false;
+  bool m_vmaskProfileHasBeenSet = false;
 };
 
 }  // namespace Model

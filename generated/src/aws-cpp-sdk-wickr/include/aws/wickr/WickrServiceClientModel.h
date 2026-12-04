@@ -19,6 +19,7 @@
 /* End of generic header includes */
 
 /* Service model headers required in WickrClient header */
+#include <aws/core/NoResult.h>
 #include <aws/wickr/model/BatchCreateUserResult.h>
 #include <aws/wickr/model/BatchDeleteUserResult.h>
 #include <aws/wickr/model/BatchLookupUserUnameResult.h>
@@ -43,6 +44,7 @@
 #include <aws/wickr/model/GetOidcInfoResult.h>
 #include <aws/wickr/model/GetOpentdfConfigResult.h>
 #include <aws/wickr/model/GetSecurityGroupResult.h>
+#include <aws/wickr/model/GetServerlessDataRetentionResourcesResult.h>
 #include <aws/wickr/model/GetUserResult.h>
 #include <aws/wickr/model/GetUsersCountResult.h>
 #include <aws/wickr/model/ListBlockedGuestUsersResult.h>
@@ -53,10 +55,15 @@
 #include <aws/wickr/model/ListNetworksResult.h>
 #include <aws/wickr/model/ListSecurityGroupUsersResult.h>
 #include <aws/wickr/model/ListSecurityGroupsResult.h>
+#include <aws/wickr/model/ListTagsForResourceResult.h>
 #include <aws/wickr/model/ListUsersResult.h>
+#include <aws/wickr/model/PutServerlessDataRetentionResourcesResult.h>
 #include <aws/wickr/model/RegisterOidcConfigResult.h>
 #include <aws/wickr/model/RegisterOidcConfigTestResult.h>
 #include <aws/wickr/model/RegisterOpentdfConfigResult.h>
+#include <aws/wickr/model/RegisterServerlessDataRetentionPortfolioResult.h>
+#include <aws/wickr/model/StartServerlessDataRetentionBotDeviceResult.h>
+#include <aws/wickr/model/StopDataRetentionBotDeviceResult.h>
 #include <aws/wickr/model/UpdateBotResult.h>
 #include <aws/wickr/model/UpdateDataRetentionResult.h>
 #include <aws/wickr/model/UpdateGuestUserResult.h>
@@ -121,6 +128,7 @@ class GetNetworkSettingsRequest;
 class GetOidcInfoRequest;
 class GetOpentdfConfigRequest;
 class GetSecurityGroupRequest;
+class GetServerlessDataRetentionResourcesRequest;
 class GetUserRequest;
 class GetUsersCountRequest;
 class ListBlockedGuestUsersRequest;
@@ -130,10 +138,17 @@ class ListGuestUsersRequest;
 class ListNetworksRequest;
 class ListSecurityGroupUsersRequest;
 class ListSecurityGroupsRequest;
+class ListTagsForResourceRequest;
 class ListUsersRequest;
+class PutServerlessDataRetentionResourcesRequest;
 class RegisterOidcConfigRequest;
 class RegisterOidcConfigTestRequest;
 class RegisterOpentdfConfigRequest;
+class RegisterServerlessDataRetentionPortfolioRequest;
+class StartServerlessDataRetentionBotDeviceRequest;
+class StopDataRetentionBotDeviceRequest;
+class TagResourceRequest;
+class UntagResourceRequest;
 class UpdateBotRequest;
 class UpdateDataRetentionRequest;
 class UpdateGuestUserRequest;
@@ -168,6 +183,7 @@ typedef Aws::Utils::Outcome<GetNetworkSettingsResult, WickrError> GetNetworkSett
 typedef Aws::Utils::Outcome<GetOidcInfoResult, WickrError> GetOidcInfoOutcome;
 typedef Aws::Utils::Outcome<GetOpentdfConfigResult, WickrError> GetOpentdfConfigOutcome;
 typedef Aws::Utils::Outcome<GetSecurityGroupResult, WickrError> GetSecurityGroupOutcome;
+typedef Aws::Utils::Outcome<GetServerlessDataRetentionResourcesResult, WickrError> GetServerlessDataRetentionResourcesOutcome;
 typedef Aws::Utils::Outcome<GetUserResult, WickrError> GetUserOutcome;
 typedef Aws::Utils::Outcome<GetUsersCountResult, WickrError> GetUsersCountOutcome;
 typedef Aws::Utils::Outcome<ListBlockedGuestUsersResult, WickrError> ListBlockedGuestUsersOutcome;
@@ -177,10 +193,17 @@ typedef Aws::Utils::Outcome<ListGuestUsersResult, WickrError> ListGuestUsersOutc
 typedef Aws::Utils::Outcome<ListNetworksResult, WickrError> ListNetworksOutcome;
 typedef Aws::Utils::Outcome<ListSecurityGroupUsersResult, WickrError> ListSecurityGroupUsersOutcome;
 typedef Aws::Utils::Outcome<ListSecurityGroupsResult, WickrError> ListSecurityGroupsOutcome;
+typedef Aws::Utils::Outcome<ListTagsForResourceResult, WickrError> ListTagsForResourceOutcome;
 typedef Aws::Utils::Outcome<ListUsersResult, WickrError> ListUsersOutcome;
+typedef Aws::Utils::Outcome<PutServerlessDataRetentionResourcesResult, WickrError> PutServerlessDataRetentionResourcesOutcome;
 typedef Aws::Utils::Outcome<RegisterOidcConfigResult, WickrError> RegisterOidcConfigOutcome;
 typedef Aws::Utils::Outcome<RegisterOidcConfigTestResult, WickrError> RegisterOidcConfigTestOutcome;
 typedef Aws::Utils::Outcome<RegisterOpentdfConfigResult, WickrError> RegisterOpentdfConfigOutcome;
+typedef Aws::Utils::Outcome<RegisterServerlessDataRetentionPortfolioResult, WickrError> RegisterServerlessDataRetentionPortfolioOutcome;
+typedef Aws::Utils::Outcome<StartServerlessDataRetentionBotDeviceResult, WickrError> StartServerlessDataRetentionBotDeviceOutcome;
+typedef Aws::Utils::Outcome<StopDataRetentionBotDeviceResult, WickrError> StopDataRetentionBotDeviceOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, WickrError> TagResourceOutcome;
+typedef Aws::Utils::Outcome<Aws::NoResult, WickrError> UntagResourceOutcome;
 typedef Aws::Utils::Outcome<UpdateBotResult, WickrError> UpdateBotOutcome;
 typedef Aws::Utils::Outcome<UpdateDataRetentionResult, WickrError> UpdateDataRetentionOutcome;
 typedef Aws::Utils::Outcome<UpdateGuestUserResult, WickrError> UpdateGuestUserOutcome;
@@ -215,6 +238,7 @@ typedef std::future<GetNetworkSettingsOutcome> GetNetworkSettingsOutcomeCallable
 typedef std::future<GetOidcInfoOutcome> GetOidcInfoOutcomeCallable;
 typedef std::future<GetOpentdfConfigOutcome> GetOpentdfConfigOutcomeCallable;
 typedef std::future<GetSecurityGroupOutcome> GetSecurityGroupOutcomeCallable;
+typedef std::future<GetServerlessDataRetentionResourcesOutcome> GetServerlessDataRetentionResourcesOutcomeCallable;
 typedef std::future<GetUserOutcome> GetUserOutcomeCallable;
 typedef std::future<GetUsersCountOutcome> GetUsersCountOutcomeCallable;
 typedef std::future<ListBlockedGuestUsersOutcome> ListBlockedGuestUsersOutcomeCallable;
@@ -224,10 +248,17 @@ typedef std::future<ListGuestUsersOutcome> ListGuestUsersOutcomeCallable;
 typedef std::future<ListNetworksOutcome> ListNetworksOutcomeCallable;
 typedef std::future<ListSecurityGroupUsersOutcome> ListSecurityGroupUsersOutcomeCallable;
 typedef std::future<ListSecurityGroupsOutcome> ListSecurityGroupsOutcomeCallable;
+typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
 typedef std::future<ListUsersOutcome> ListUsersOutcomeCallable;
+typedef std::future<PutServerlessDataRetentionResourcesOutcome> PutServerlessDataRetentionResourcesOutcomeCallable;
 typedef std::future<RegisterOidcConfigOutcome> RegisterOidcConfigOutcomeCallable;
 typedef std::future<RegisterOidcConfigTestOutcome> RegisterOidcConfigTestOutcomeCallable;
 typedef std::future<RegisterOpentdfConfigOutcome> RegisterOpentdfConfigOutcomeCallable;
+typedef std::future<RegisterServerlessDataRetentionPortfolioOutcome> RegisterServerlessDataRetentionPortfolioOutcomeCallable;
+typedef std::future<StartServerlessDataRetentionBotDeviceOutcome> StartServerlessDataRetentionBotDeviceOutcomeCallable;
+typedef std::future<StopDataRetentionBotDeviceOutcome> StopDataRetentionBotDeviceOutcomeCallable;
+typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
+typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdateBotOutcome> UpdateBotOutcomeCallable;
 typedef std::future<UpdateDataRetentionOutcome> UpdateDataRetentionOutcomeCallable;
 typedef std::future<UpdateGuestUserOutcome> UpdateGuestUserOutcomeCallable;
@@ -315,6 +346,10 @@ typedef std::function<void(const WickrClient*, const Model::GetOpentdfConfigRequ
 typedef std::function<void(const WickrClient*, const Model::GetSecurityGroupRequest&, const Model::GetSecurityGroupOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetSecurityGroupResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::GetServerlessDataRetentionResourcesRequest&,
+                           const Model::GetServerlessDataRetentionResourcesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetServerlessDataRetentionResourcesResponseReceivedHandler;
 typedef std::function<void(const WickrClient*, const Model::GetUserRequest&, const Model::GetUserOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetUserResponseReceivedHandler;
@@ -342,9 +377,16 @@ typedef std::function<void(const WickrClient*, const Model::ListSecurityGroupUse
 typedef std::function<void(const WickrClient*, const Model::ListSecurityGroupsRequest&, const Model::ListSecurityGroupsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListSecurityGroupsResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::ListTagsForResourceRequest&, const Model::ListTagsForResourceOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListTagsForResourceResponseReceivedHandler;
 typedef std::function<void(const WickrClient*, const Model::ListUsersRequest&, const Model::ListUsersOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListUsersResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::PutServerlessDataRetentionResourcesRequest&,
+                           const Model::PutServerlessDataRetentionResourcesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutServerlessDataRetentionResourcesResponseReceivedHandler;
 typedef std::function<void(const WickrClient*, const Model::RegisterOidcConfigRequest&, const Model::RegisterOidcConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RegisterOidcConfigResponseReceivedHandler;
@@ -354,6 +396,23 @@ typedef std::function<void(const WickrClient*, const Model::RegisterOidcConfigTe
 typedef std::function<void(const WickrClient*, const Model::RegisterOpentdfConfigRequest&, const Model::RegisterOpentdfConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RegisterOpentdfConfigResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::RegisterServerlessDataRetentionPortfolioRequest&,
+                           const Model::RegisterServerlessDataRetentionPortfolioOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    RegisterServerlessDataRetentionPortfolioResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::StartServerlessDataRetentionBotDeviceRequest&,
+                           const Model::StartServerlessDataRetentionBotDeviceOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StartServerlessDataRetentionBotDeviceResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::StopDataRetentionBotDeviceRequest&,
+                           const Model::StopDataRetentionBotDeviceOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StopDataRetentionBotDeviceResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::TagResourceRequest&, const Model::TagResourceOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    TagResourceResponseReceivedHandler;
+typedef std::function<void(const WickrClient*, const Model::UntagResourceRequest&, const Model::UntagResourceOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UntagResourceResponseReceivedHandler;
 typedef std::function<void(const WickrClient*, const Model::UpdateBotRequest&, const Model::UpdateBotOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateBotResponseReceivedHandler;

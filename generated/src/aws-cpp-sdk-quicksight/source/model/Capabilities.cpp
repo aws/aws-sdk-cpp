@@ -1583,6 +1583,246 @@ Capabilities& Capabilities::operator=(JsonView jsonValue) {
     m_useGongAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseGongAction"));
     m_useGongActionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AmplitudeAction")) {
+    m_amplitudeAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("AmplitudeAction"));
+    m_amplitudeActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateAmplitudeAction")) {
+    m_createAndUpdateAmplitudeAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateAmplitudeAction"));
+    m_createAndUpdateAmplitudeActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareAmplitudeAction")) {
+    m_shareAmplitudeAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareAmplitudeAction"));
+    m_shareAmplitudeActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseAmplitudeAction")) {
+    m_useAmplitudeAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseAmplitudeAction"));
+    m_useAmplitudeActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("AmazonSellingPartnerAction")) {
+    m_amazonSellingPartnerAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("AmazonSellingPartnerAction"));
+    m_amazonSellingPartnerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateAmazonSellingPartnerAction")) {
+    m_createAndUpdateAmazonSellingPartnerAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateAmazonSellingPartnerAction"));
+    m_createAndUpdateAmazonSellingPartnerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareAmazonSellingPartnerAction")) {
+    m_shareAmazonSellingPartnerAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareAmazonSellingPartnerAction"));
+    m_shareAmazonSellingPartnerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseAmazonSellingPartnerAction")) {
+    m_useAmazonSellingPartnerAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseAmazonSellingPartnerAction"));
+    m_useAmazonSellingPartnerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("DocusignAction")) {
+    m_docusignAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("DocusignAction"));
+    m_docusignActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateDocusignAction")) {
+    m_createAndUpdateDocusignAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateDocusignAction"));
+    m_createAndUpdateDocusignActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareDocusignAction")) {
+    m_shareDocusignAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareDocusignAction"));
+    m_shareDocusignActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseDocusignAction")) {
+    m_useDocusignAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseDocusignAction"));
+    m_useDocusignActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("EpiqAIAction")) {
+    m_epiqAIAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("EpiqAIAction"));
+    m_epiqAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateEpiqAIAction")) {
+    m_createAndUpdateEpiqAIAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateEpiqAIAction"));
+    m_createAndUpdateEpiqAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareEpiqAIAction")) {
+    m_shareEpiqAIAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareEpiqAIAction"));
+    m_shareEpiqAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseEpiqAIAction")) {
+    m_useEpiqAIAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseEpiqAIAction"));
+    m_useEpiqAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("InformaticaCatalogDiscoveryAction")) {
+    m_informaticaCatalogDiscoveryAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("InformaticaCatalogDiscoveryAction"));
+    m_informaticaCatalogDiscoveryActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateInformaticaCatalogDiscoveryAction")) {
+    m_createAndUpdateInformaticaCatalogDiscoveryAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateInformaticaCatalogDiscoveryAction"));
+    m_createAndUpdateInformaticaCatalogDiscoveryActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareInformaticaCatalogDiscoveryAction")) {
+    m_shareInformaticaCatalogDiscoveryAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareInformaticaCatalogDiscoveryAction"));
+    m_shareInformaticaCatalogDiscoveryActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseInformaticaCatalogDiscoveryAction")) {
+    m_useInformaticaCatalogDiscoveryAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseInformaticaCatalogDiscoveryAction"));
+    m_useInformaticaCatalogDiscoveryActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("InformaticaDataExplorerAction")) {
+    m_informaticaDataExplorerAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("InformaticaDataExplorerAction"));
+    m_informaticaDataExplorerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateInformaticaDataExplorerAction")) {
+    m_createAndUpdateInformaticaDataExplorerAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateInformaticaDataExplorerAction"));
+    m_createAndUpdateInformaticaDataExplorerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareInformaticaDataExplorerAction")) {
+    m_shareInformaticaDataExplorerAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareInformaticaDataExplorerAction"));
+    m_shareInformaticaDataExplorerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseInformaticaDataExplorerAction")) {
+    m_useInformaticaDataExplorerAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseInformaticaDataExplorerAction"));
+    m_useInformaticaDataExplorerActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("NetDocumentsAction")) {
+    m_netDocumentsAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("NetDocumentsAction"));
+    m_netDocumentsActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateNetDocumentsAction")) {
+    m_createAndUpdateNetDocumentsAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateNetDocumentsAction"));
+    m_createAndUpdateNetDocumentsActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareNetDocumentsAction")) {
+    m_shareNetDocumentsAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareNetDocumentsAction"));
+    m_shareNetDocumentsActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseNetDocumentsAction")) {
+    m_useNetDocumentsAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseNetDocumentsAction"));
+    m_useNetDocumentsActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("VeriskAction")) {
+    m_veriskAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("VeriskAction"));
+    m_veriskActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateVeriskAction")) {
+    m_createAndUpdateVeriskAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateVeriskAction"));
+    m_createAndUpdateVeriskActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareVeriskAction")) {
+    m_shareVeriskAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareVeriskAction"));
+    m_shareVeriskActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseVeriskAction")) {
+    m_useVeriskAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseVeriskAction"));
+    m_useVeriskActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("HarveyLegalAIAction")) {
+    m_harveyLegalAIAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("HarveyLegalAIAction"));
+    m_harveyLegalAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateHarveyLegalAIAction")) {
+    m_createAndUpdateHarveyLegalAIAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateHarveyLegalAIAction"));
+    m_createAndUpdateHarveyLegalAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareHarveyLegalAIAction")) {
+    m_shareHarveyLegalAIAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareHarveyLegalAIAction"));
+    m_shareHarveyLegalAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseHarveyLegalAIAction")) {
+    m_useHarveyLegalAIAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseHarveyLegalAIAction"));
+    m_useHarveyLegalAIActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("AWSEventsCentralAction")) {
+    m_aWSEventsCentralAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("AWSEventsCentralAction"));
+    m_aWSEventsCentralActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateAWSEventsCentralAction")) {
+    m_createAndUpdateAWSEventsCentralAction =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateAWSEventsCentralAction"));
+    m_createAndUpdateAWSEventsCentralActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareAWSEventsCentralAction")) {
+    m_shareAWSEventsCentralAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareAWSEventsCentralAction"));
+    m_shareAWSEventsCentralActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseAWSEventsCentralAction")) {
+    m_useAWSEventsCentralAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseAWSEventsCentralAction"));
+    m_useAWSEventsCentralActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("TableauAction")) {
+    m_tableauAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("TableauAction"));
+    m_tableauActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateTableauAction")) {
+    m_createAndUpdateTableauAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateTableauAction"));
+    m_createAndUpdateTableauActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareTableauAction")) {
+    m_shareTableauAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareTableauAction"));
+    m_shareTableauActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseTableauAction")) {
+    m_useTableauAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseTableauAction"));
+    m_useTableauActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ClioAction")) {
+    m_clioAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ClioAction"));
+    m_clioActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateClioAction")) {
+    m_createAndUpdateClioAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateClioAction"));
+    m_createAndUpdateClioActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareClioAction")) {
+    m_shareClioAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareClioAction"));
+    m_shareClioActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseClioAction")) {
+    m_useClioAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseClioAction"));
+    m_useClioActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("LegoraAction")) {
+    m_legoraAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("LegoraAction"));
+    m_legoraActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateLegoraAction")) {
+    m_createAndUpdateLegoraAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateLegoraAction"));
+    m_createAndUpdateLegoraActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareLegoraAction")) {
+    m_shareLegoraAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareLegoraAction"));
+    m_shareLegoraActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseLegoraAction")) {
+    m_useLegoraAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseLegoraAction"));
+    m_useLegoraActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("MetaAdsAction")) {
+    m_metaAdsAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("MetaAdsAction"));
+    m_metaAdsActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateMetaAdsAction")) {
+    m_createAndUpdateMetaAdsAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateMetaAdsAction"));
+    m_createAndUpdateMetaAdsActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareMetaAdsAction")) {
+    m_shareMetaAdsAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareMetaAdsAction"));
+    m_shareMetaAdsActionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseMetaAdsAction")) {
+    m_useMetaAdsAction = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseMetaAdsAction"));
+    m_useMetaAdsActionHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("Topic")) {
     m_topic = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("Topic"));
     m_topicHasBeenSet = true;
@@ -2423,6 +2663,108 @@ Capabilities& Capabilities::operator=(JsonView jsonValue) {
   if (jsonValue.ValueExists("ShareDynamoDbDataSource")) {
     m_shareDynamoDbDataSource = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareDynamoDbDataSource"));
     m_shareDynamoDbDataSourceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("RemoteManagedBrowserAutomation")) {
+    m_remoteManagedBrowserAutomation =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("RemoteManagedBrowserAutomation"));
+    m_remoteManagedBrowserAutomationHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("BrowserAutomation")) {
+    m_browserAutomation = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("BrowserAutomation"));
+    m_browserAutomationHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("EngramBuilder")) {
+    m_engramBuilder = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("EngramBuilder"));
+    m_engramBuilderHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("KnowledgeMemory")) {
+    m_knowledgeMemory = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("KnowledgeMemory"));
+    m_knowledgeMemoryHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreateAndUpdateBrandKit")) {
+    m_createAndUpdateBrandKit = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CreateAndUpdateBrandKit"));
+    m_createAndUpdateBrandKitHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CodeExecution")) {
+    m_codeExecution = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("CodeExecution"));
+    m_codeExecutionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareFlows")) {
+    m_shareFlows = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareFlows"));
+    m_shareFlowsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareFlowsWithNamespace")) {
+    m_shareFlowsWithNamespace = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareFlowsWithNamespace"));
+    m_shareFlowsWithNamespaceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ImageGeneration")) {
+    m_imageGeneration = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ImageGeneration"));
+    m_imageGenerationHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("TaskManagement")) {
+    m_taskManagement = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("TaskManagement"));
+    m_taskManagementHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("QuickDesktop")) {
+    m_quickDesktop = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("QuickDesktop"));
+    m_quickDesktopHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ChatNotifications")) {
+    m_chatNotifications = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ChatNotifications"));
+    m_chatNotificationsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("Skill")) {
+    m_skill = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("Skill"));
+    m_skillHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareSkill")) {
+    m_shareSkill = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareSkill"));
+    m_shareSkillHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ShareSkillWithNamespace")) {
+    m_shareSkillWithNamespace = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ShareSkillWithNamespace"));
+    m_shareSkillWithNamespaceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("Plugin")) {
+    m_plugin = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("Plugin"));
+    m_pluginHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("SharePlugin")) {
+    m_sharePlugin = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("SharePlugin"));
+    m_sharePluginHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseSmartApprovals")) {
+    m_useSmartApprovals = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseSmartApprovals"));
+    m_useSmartApprovalsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("UseVoiceMode")) {
+    m_useVoiceMode = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("UseVoiceMode"));
+    m_useVoiceModeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ManageTriggers")) {
+    m_manageTriggers = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ManageTriggers"));
+    m_manageTriggersHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("Briefing")) {
+    m_briefing = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("Briefing"));
+    m_briefingHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ACPAgents")) {
+    m_aCPAgents = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("ACPAgents"));
+    m_aCPAgentsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("SetSkillDefaultInstall")) {
+    m_setSkillDefaultInstall = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("SetSkillDefaultInstall"));
+    m_setSkillDefaultInstallHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("SetSkillDefaultInstallForNamespace")) {
+    m_setSkillDefaultInstallForNamespace =
+        CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("SetSkillDefaultInstallForNamespace"));
+    m_setSkillDefaultInstallForNamespaceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("SetChatAgentDefaultInstall")) {
+    m_setChatAgentDefaultInstall = CapabilityStateMapper::GetCapabilityStateForName(jsonValue.GetString("SetChatAgentDefaultInstall"));
+    m_setChatAgentDefaultInstallHasBeenSet = true;
   }
   return *this;
 }
@@ -3976,6 +4318,243 @@ JsonValue Capabilities::Jsonize() const {
     payload.WithString("UseGongAction", CapabilityStateMapper::GetNameForCapabilityState(m_useGongAction));
   }
 
+  if (m_amplitudeActionHasBeenSet) {
+    payload.WithString("AmplitudeAction", CapabilityStateMapper::GetNameForCapabilityState(m_amplitudeAction));
+  }
+
+  if (m_createAndUpdateAmplitudeActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateAmplitudeAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateAmplitudeAction));
+  }
+
+  if (m_shareAmplitudeActionHasBeenSet) {
+    payload.WithString("ShareAmplitudeAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareAmplitudeAction));
+  }
+
+  if (m_useAmplitudeActionHasBeenSet) {
+    payload.WithString("UseAmplitudeAction", CapabilityStateMapper::GetNameForCapabilityState(m_useAmplitudeAction));
+  }
+
+  if (m_amazonSellingPartnerActionHasBeenSet) {
+    payload.WithString("AmazonSellingPartnerAction", CapabilityStateMapper::GetNameForCapabilityState(m_amazonSellingPartnerAction));
+  }
+
+  if (m_createAndUpdateAmazonSellingPartnerActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateAmazonSellingPartnerAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateAmazonSellingPartnerAction));
+  }
+
+  if (m_shareAmazonSellingPartnerActionHasBeenSet) {
+    payload.WithString("ShareAmazonSellingPartnerAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_shareAmazonSellingPartnerAction));
+  }
+
+  if (m_useAmazonSellingPartnerActionHasBeenSet) {
+    payload.WithString("UseAmazonSellingPartnerAction", CapabilityStateMapper::GetNameForCapabilityState(m_useAmazonSellingPartnerAction));
+  }
+
+  if (m_docusignActionHasBeenSet) {
+    payload.WithString("DocusignAction", CapabilityStateMapper::GetNameForCapabilityState(m_docusignAction));
+  }
+
+  if (m_createAndUpdateDocusignActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateDocusignAction", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateDocusignAction));
+  }
+
+  if (m_shareDocusignActionHasBeenSet) {
+    payload.WithString("ShareDocusignAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareDocusignAction));
+  }
+
+  if (m_useDocusignActionHasBeenSet) {
+    payload.WithString("UseDocusignAction", CapabilityStateMapper::GetNameForCapabilityState(m_useDocusignAction));
+  }
+
+  if (m_epiqAIActionHasBeenSet) {
+    payload.WithString("EpiqAIAction", CapabilityStateMapper::GetNameForCapabilityState(m_epiqAIAction));
+  }
+
+  if (m_createAndUpdateEpiqAIActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateEpiqAIAction", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateEpiqAIAction));
+  }
+
+  if (m_shareEpiqAIActionHasBeenSet) {
+    payload.WithString("ShareEpiqAIAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareEpiqAIAction));
+  }
+
+  if (m_useEpiqAIActionHasBeenSet) {
+    payload.WithString("UseEpiqAIAction", CapabilityStateMapper::GetNameForCapabilityState(m_useEpiqAIAction));
+  }
+
+  if (m_informaticaCatalogDiscoveryActionHasBeenSet) {
+    payload.WithString("InformaticaCatalogDiscoveryAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_informaticaCatalogDiscoveryAction));
+  }
+
+  if (m_createAndUpdateInformaticaCatalogDiscoveryActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateInformaticaCatalogDiscoveryAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateInformaticaCatalogDiscoveryAction));
+  }
+
+  if (m_shareInformaticaCatalogDiscoveryActionHasBeenSet) {
+    payload.WithString("ShareInformaticaCatalogDiscoveryAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_shareInformaticaCatalogDiscoveryAction));
+  }
+
+  if (m_useInformaticaCatalogDiscoveryActionHasBeenSet) {
+    payload.WithString("UseInformaticaCatalogDiscoveryAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_useInformaticaCatalogDiscoveryAction));
+  }
+
+  if (m_informaticaDataExplorerActionHasBeenSet) {
+    payload.WithString("InformaticaDataExplorerAction", CapabilityStateMapper::GetNameForCapabilityState(m_informaticaDataExplorerAction));
+  }
+
+  if (m_createAndUpdateInformaticaDataExplorerActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateInformaticaDataExplorerAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateInformaticaDataExplorerAction));
+  }
+
+  if (m_shareInformaticaDataExplorerActionHasBeenSet) {
+    payload.WithString("ShareInformaticaDataExplorerAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_shareInformaticaDataExplorerAction));
+  }
+
+  if (m_useInformaticaDataExplorerActionHasBeenSet) {
+    payload.WithString("UseInformaticaDataExplorerAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_useInformaticaDataExplorerAction));
+  }
+
+  if (m_netDocumentsActionHasBeenSet) {
+    payload.WithString("NetDocumentsAction", CapabilityStateMapper::GetNameForCapabilityState(m_netDocumentsAction));
+  }
+
+  if (m_createAndUpdateNetDocumentsActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateNetDocumentsAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateNetDocumentsAction));
+  }
+
+  if (m_shareNetDocumentsActionHasBeenSet) {
+    payload.WithString("ShareNetDocumentsAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareNetDocumentsAction));
+  }
+
+  if (m_useNetDocumentsActionHasBeenSet) {
+    payload.WithString("UseNetDocumentsAction", CapabilityStateMapper::GetNameForCapabilityState(m_useNetDocumentsAction));
+  }
+
+  if (m_veriskActionHasBeenSet) {
+    payload.WithString("VeriskAction", CapabilityStateMapper::GetNameForCapabilityState(m_veriskAction));
+  }
+
+  if (m_createAndUpdateVeriskActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateVeriskAction", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateVeriskAction));
+  }
+
+  if (m_shareVeriskActionHasBeenSet) {
+    payload.WithString("ShareVeriskAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareVeriskAction));
+  }
+
+  if (m_useVeriskActionHasBeenSet) {
+    payload.WithString("UseVeriskAction", CapabilityStateMapper::GetNameForCapabilityState(m_useVeriskAction));
+  }
+
+  if (m_harveyLegalAIActionHasBeenSet) {
+    payload.WithString("HarveyLegalAIAction", CapabilityStateMapper::GetNameForCapabilityState(m_harveyLegalAIAction));
+  }
+
+  if (m_createAndUpdateHarveyLegalAIActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateHarveyLegalAIAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateHarveyLegalAIAction));
+  }
+
+  if (m_shareHarveyLegalAIActionHasBeenSet) {
+    payload.WithString("ShareHarveyLegalAIAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareHarveyLegalAIAction));
+  }
+
+  if (m_useHarveyLegalAIActionHasBeenSet) {
+    payload.WithString("UseHarveyLegalAIAction", CapabilityStateMapper::GetNameForCapabilityState(m_useHarveyLegalAIAction));
+  }
+
+  if (m_aWSEventsCentralActionHasBeenSet) {
+    payload.WithString("AWSEventsCentralAction", CapabilityStateMapper::GetNameForCapabilityState(m_aWSEventsCentralAction));
+  }
+
+  if (m_createAndUpdateAWSEventsCentralActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateAWSEventsCentralAction",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateAWSEventsCentralAction));
+  }
+
+  if (m_shareAWSEventsCentralActionHasBeenSet) {
+    payload.WithString("ShareAWSEventsCentralAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareAWSEventsCentralAction));
+  }
+
+  if (m_useAWSEventsCentralActionHasBeenSet) {
+    payload.WithString("UseAWSEventsCentralAction", CapabilityStateMapper::GetNameForCapabilityState(m_useAWSEventsCentralAction));
+  }
+
+  if (m_tableauActionHasBeenSet) {
+    payload.WithString("TableauAction", CapabilityStateMapper::GetNameForCapabilityState(m_tableauAction));
+  }
+
+  if (m_createAndUpdateTableauActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateTableauAction", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateTableauAction));
+  }
+
+  if (m_shareTableauActionHasBeenSet) {
+    payload.WithString("ShareTableauAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareTableauAction));
+  }
+
+  if (m_useTableauActionHasBeenSet) {
+    payload.WithString("UseTableauAction", CapabilityStateMapper::GetNameForCapabilityState(m_useTableauAction));
+  }
+
+  if (m_clioActionHasBeenSet) {
+    payload.WithString("ClioAction", CapabilityStateMapper::GetNameForCapabilityState(m_clioAction));
+  }
+
+  if (m_createAndUpdateClioActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateClioAction", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateClioAction));
+  }
+
+  if (m_shareClioActionHasBeenSet) {
+    payload.WithString("ShareClioAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareClioAction));
+  }
+
+  if (m_useClioActionHasBeenSet) {
+    payload.WithString("UseClioAction", CapabilityStateMapper::GetNameForCapabilityState(m_useClioAction));
+  }
+
+  if (m_legoraActionHasBeenSet) {
+    payload.WithString("LegoraAction", CapabilityStateMapper::GetNameForCapabilityState(m_legoraAction));
+  }
+
+  if (m_createAndUpdateLegoraActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateLegoraAction", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateLegoraAction));
+  }
+
+  if (m_shareLegoraActionHasBeenSet) {
+    payload.WithString("ShareLegoraAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareLegoraAction));
+  }
+
+  if (m_useLegoraActionHasBeenSet) {
+    payload.WithString("UseLegoraAction", CapabilityStateMapper::GetNameForCapabilityState(m_useLegoraAction));
+  }
+
+  if (m_metaAdsActionHasBeenSet) {
+    payload.WithString("MetaAdsAction", CapabilityStateMapper::GetNameForCapabilityState(m_metaAdsAction));
+  }
+
+  if (m_createAndUpdateMetaAdsActionHasBeenSet) {
+    payload.WithString("CreateAndUpdateMetaAdsAction", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateMetaAdsAction));
+  }
+
+  if (m_shareMetaAdsActionHasBeenSet) {
+    payload.WithString("ShareMetaAdsAction", CapabilityStateMapper::GetNameForCapabilityState(m_shareMetaAdsAction));
+  }
+
+  if (m_useMetaAdsActionHasBeenSet) {
+    payload.WithString("UseMetaAdsAction", CapabilityStateMapper::GetNameForCapabilityState(m_useMetaAdsAction));
+  }
+
   if (m_topicHasBeenSet) {
     payload.WithString("Topic", CapabilityStateMapper::GetNameForCapabilityState(m_topic));
   }
@@ -4812,6 +5391,108 @@ JsonValue Capabilities::Jsonize() const {
 
   if (m_shareDynamoDbDataSourceHasBeenSet) {
     payload.WithString("ShareDynamoDbDataSource", CapabilityStateMapper::GetNameForCapabilityState(m_shareDynamoDbDataSource));
+  }
+
+  if (m_remoteManagedBrowserAutomationHasBeenSet) {
+    payload.WithString("RemoteManagedBrowserAutomation",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_remoteManagedBrowserAutomation));
+  }
+
+  if (m_browserAutomationHasBeenSet) {
+    payload.WithString("BrowserAutomation", CapabilityStateMapper::GetNameForCapabilityState(m_browserAutomation));
+  }
+
+  if (m_engramBuilderHasBeenSet) {
+    payload.WithString("EngramBuilder", CapabilityStateMapper::GetNameForCapabilityState(m_engramBuilder));
+  }
+
+  if (m_knowledgeMemoryHasBeenSet) {
+    payload.WithString("KnowledgeMemory", CapabilityStateMapper::GetNameForCapabilityState(m_knowledgeMemory));
+  }
+
+  if (m_createAndUpdateBrandKitHasBeenSet) {
+    payload.WithString("CreateAndUpdateBrandKit", CapabilityStateMapper::GetNameForCapabilityState(m_createAndUpdateBrandKit));
+  }
+
+  if (m_codeExecutionHasBeenSet) {
+    payload.WithString("CodeExecution", CapabilityStateMapper::GetNameForCapabilityState(m_codeExecution));
+  }
+
+  if (m_shareFlowsHasBeenSet) {
+    payload.WithString("ShareFlows", CapabilityStateMapper::GetNameForCapabilityState(m_shareFlows));
+  }
+
+  if (m_shareFlowsWithNamespaceHasBeenSet) {
+    payload.WithString("ShareFlowsWithNamespace", CapabilityStateMapper::GetNameForCapabilityState(m_shareFlowsWithNamespace));
+  }
+
+  if (m_imageGenerationHasBeenSet) {
+    payload.WithString("ImageGeneration", CapabilityStateMapper::GetNameForCapabilityState(m_imageGeneration));
+  }
+
+  if (m_taskManagementHasBeenSet) {
+    payload.WithString("TaskManagement", CapabilityStateMapper::GetNameForCapabilityState(m_taskManagement));
+  }
+
+  if (m_quickDesktopHasBeenSet) {
+    payload.WithString("QuickDesktop", CapabilityStateMapper::GetNameForCapabilityState(m_quickDesktop));
+  }
+
+  if (m_chatNotificationsHasBeenSet) {
+    payload.WithString("ChatNotifications", CapabilityStateMapper::GetNameForCapabilityState(m_chatNotifications));
+  }
+
+  if (m_skillHasBeenSet) {
+    payload.WithString("Skill", CapabilityStateMapper::GetNameForCapabilityState(m_skill));
+  }
+
+  if (m_shareSkillHasBeenSet) {
+    payload.WithString("ShareSkill", CapabilityStateMapper::GetNameForCapabilityState(m_shareSkill));
+  }
+
+  if (m_shareSkillWithNamespaceHasBeenSet) {
+    payload.WithString("ShareSkillWithNamespace", CapabilityStateMapper::GetNameForCapabilityState(m_shareSkillWithNamespace));
+  }
+
+  if (m_pluginHasBeenSet) {
+    payload.WithString("Plugin", CapabilityStateMapper::GetNameForCapabilityState(m_plugin));
+  }
+
+  if (m_sharePluginHasBeenSet) {
+    payload.WithString("SharePlugin", CapabilityStateMapper::GetNameForCapabilityState(m_sharePlugin));
+  }
+
+  if (m_useSmartApprovalsHasBeenSet) {
+    payload.WithString("UseSmartApprovals", CapabilityStateMapper::GetNameForCapabilityState(m_useSmartApprovals));
+  }
+
+  if (m_useVoiceModeHasBeenSet) {
+    payload.WithString("UseVoiceMode", CapabilityStateMapper::GetNameForCapabilityState(m_useVoiceMode));
+  }
+
+  if (m_manageTriggersHasBeenSet) {
+    payload.WithString("ManageTriggers", CapabilityStateMapper::GetNameForCapabilityState(m_manageTriggers));
+  }
+
+  if (m_briefingHasBeenSet) {
+    payload.WithString("Briefing", CapabilityStateMapper::GetNameForCapabilityState(m_briefing));
+  }
+
+  if (m_aCPAgentsHasBeenSet) {
+    payload.WithString("ACPAgents", CapabilityStateMapper::GetNameForCapabilityState(m_aCPAgents));
+  }
+
+  if (m_setSkillDefaultInstallHasBeenSet) {
+    payload.WithString("SetSkillDefaultInstall", CapabilityStateMapper::GetNameForCapabilityState(m_setSkillDefaultInstall));
+  }
+
+  if (m_setSkillDefaultInstallForNamespaceHasBeenSet) {
+    payload.WithString("SetSkillDefaultInstallForNamespace",
+                       CapabilityStateMapper::GetNameForCapabilityState(m_setSkillDefaultInstallForNamespace));
+  }
+
+  if (m_setChatAgentDefaultInstallHasBeenSet) {
+    payload.WithString("SetChatAgentDefaultInstall", CapabilityStateMapper::GetNameForCapabilityState(m_setChatAgentDefaultInstall));
   }
 
   return payload;

@@ -20,8 +20,8 @@ namespace Invoicing {
 namespace Model {
 
 /**
- * <p>Represents the Marketplace PunchOut configuration for a procurement portal
- * preference.</p><p><h3>See Also:</h3>   <a
+ * <p>Represents the Amazon Web Services Marketplace PunchOut configuration for a
+ * procurement portal preference.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/MarketplacePunchOutPreference">AWS
  * API Reference</a></p>
  */

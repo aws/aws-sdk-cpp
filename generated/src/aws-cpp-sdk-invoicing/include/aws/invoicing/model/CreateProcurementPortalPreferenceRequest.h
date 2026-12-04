@@ -93,6 +93,24 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
+   * <p>The production email address that receives customer invoices for Zip.</p>
+   */
+  inline const Aws::String& GetEinvoiceDeliveryEmail() const { return m_einvoiceDeliveryEmail; }
+  inline bool EinvoiceDeliveryEmailHasBeenSet() const { return m_einvoiceDeliveryEmailHasBeenSet; }
+  template <typename EinvoiceDeliveryEmailT = Aws::String>
+  void SetEinvoiceDeliveryEmail(EinvoiceDeliveryEmailT&& value) {
+    m_einvoiceDeliveryEmailHasBeenSet = true;
+    m_einvoiceDeliveryEmail = std::forward<EinvoiceDeliveryEmailT>(value);
+  }
+  template <typename EinvoiceDeliveryEmailT = Aws::String>
+  CreateProcurementPortalPreferenceRequest& WithEinvoiceDeliveryEmail(EinvoiceDeliveryEmailT&& value) {
+    SetEinvoiceDeliveryEmail(std::forward<EinvoiceDeliveryEmailT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The domain identifier for the supplier in the procurement portal.</p>
    */
   inline SupplierDomain GetSupplierDomain() const { return m_supplierDomain; }
@@ -109,7 +127,13 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>The unique identifier for the supplier in the procurement portal.</p>
+   * <p>Specifies the supplier identifier in the procurement portal. The value
+   * depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form
+   * value.</p> </li> <li> <p>For all other portals, call
+   * <code>ListProcurementPortals</code> to get the portal identifier, and then call
+   * <code>ListProcurementPortalSuppliers</code>. Use the exact
+   * <code>SupplierIdentifier</code> that the operation returns for the appropriate
+   * environment.</p> </li> </ul>
    */
   inline const Aws::String& GetSupplierIdentifier() const { return m_supplierIdentifier; }
   inline bool SupplierIdentifierHasBeenSet() const { return m_supplierIdentifierHasBeenSet; }
@@ -255,7 +279,8 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>Defaults to false if not provided.</p>
+   * <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for
+   * this procurement portal connection. The default value is false.</p>
    */
   inline bool GetMarketplacePunchOutEnabled() const { return m_marketplacePunchOutEnabled; }
   inline bool MarketplacePunchOutEnabledHasBeenSet() const { return m_marketplacePunchOutEnabledHasBeenSet; }
@@ -271,7 +296,9 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>Required for Coupa when MarketplacePunchOutEnabled is true.</p>
+   * <p>The configuration for Amazon Web Services Marketplace PunchOut. This member
+   * is required for Coupa when <code>MarketplacePunchOutEnabled</code> is
+   * <code>true</code>.</p>
    */
   inline const MarketplacePunchOutPreference& GetMarketplacePunchOutPreference() const { return m_marketplacePunchOutPreference; }
   inline bool MarketplacePunchOutPreferenceHasBeenSet() const { return m_marketplacePunchOutPreferenceHasBeenSet; }
@@ -362,6 +389,8 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   Aws::String m_buyerIdentifier;
 
+  Aws::String m_einvoiceDeliveryEmail;
+
   SupplierDomain m_supplierDomain{SupplierDomain::NOT_SET};
 
   Aws::String m_supplierIdentifier;
@@ -392,6 +421,7 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   bool m_procurementPortalNameHasBeenSet = false;
   bool m_buyerDomainHasBeenSet = false;
   bool m_buyerIdentifierHasBeenSet = false;
+  bool m_einvoiceDeliveryEmailHasBeenSet = false;
   bool m_supplierDomainHasBeenSet = false;
   bool m_supplierIdentifierHasBeenSet = false;
   bool m_selectorHasBeenSet = false;

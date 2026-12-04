@@ -7,6 +7,7 @@
 #include <aws/medialive/MediaLive_EXPORTS.h>
 #include <aws/medialive/model/ColorSpacePassthroughSettings.h>
 #include <aws/medialive/model/DolbyVision81Settings.h>
+#include <aws/medialive/model/DolbyVision84Settings.h>
 #include <aws/medialive/model/Hdr10Settings.h>
 #include <aws/medialive/model/Hlg2020Settings.h>
 #include <aws/medialive/model/Rec601Settings.h>
@@ -131,6 +132,22 @@ class H265ColorSpaceSettings {
     return *this;
   }
   ///@}
+
+  ///@{
+
+  inline const DolbyVision84Settings& GetDolbyVision84Settings() const { return m_dolbyVision84Settings; }
+  inline bool DolbyVision84SettingsHasBeenSet() const { return m_dolbyVision84SettingsHasBeenSet; }
+  template <typename DolbyVision84SettingsT = DolbyVision84Settings>
+  void SetDolbyVision84Settings(DolbyVision84SettingsT&& value) {
+    m_dolbyVision84SettingsHasBeenSet = true;
+    m_dolbyVision84Settings = std::forward<DolbyVision84SettingsT>(value);
+  }
+  template <typename DolbyVision84SettingsT = DolbyVision84Settings>
+  H265ColorSpaceSettings& WithDolbyVision84Settings(DolbyVision84SettingsT&& value) {
+    SetDolbyVision84Settings(std::forward<DolbyVision84SettingsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   ColorSpacePassthroughSettings m_colorSpacePassthroughSettings;
 
@@ -143,12 +160,15 @@ class H265ColorSpaceSettings {
   Rec709Settings m_rec709Settings;
 
   Hlg2020Settings m_hlg2020Settings;
+
+  DolbyVision84Settings m_dolbyVision84Settings;
   bool m_colorSpacePassthroughSettingsHasBeenSet = false;
   bool m_dolbyVision81SettingsHasBeenSet = false;
   bool m_hdr10SettingsHasBeenSet = false;
   bool m_rec601SettingsHasBeenSet = false;
   bool m_rec709SettingsHasBeenSet = false;
   bool m_hlg2020SettingsHasBeenSet = false;
+  bool m_dolbyVision84SettingsHasBeenSet = false;
 };
 
 }  // namespace Model

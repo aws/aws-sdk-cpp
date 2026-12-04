@@ -133,6 +133,24 @@ class ProcurementPortalPreference {
 
   ///@{
   /**
+   * <p>The production email address that receives customer invoices for Zip.</p>
+   */
+  inline const Aws::String& GetEinvoiceDeliveryEmail() const { return m_einvoiceDeliveryEmail; }
+  inline bool EinvoiceDeliveryEmailHasBeenSet() const { return m_einvoiceDeliveryEmailHasBeenSet; }
+  template <typename EinvoiceDeliveryEmailT = Aws::String>
+  void SetEinvoiceDeliveryEmail(EinvoiceDeliveryEmailT&& value) {
+    m_einvoiceDeliveryEmailHasBeenSet = true;
+    m_einvoiceDeliveryEmail = std::forward<EinvoiceDeliveryEmailT>(value);
+  }
+  template <typename EinvoiceDeliveryEmailT = Aws::String>
+  ProcurementPortalPreference& WithEinvoiceDeliveryEmail(EinvoiceDeliveryEmailT&& value) {
+    SetEinvoiceDeliveryEmail(std::forward<EinvoiceDeliveryEmailT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The domain identifier for the supplier in the procurement portal.</p>
    */
   inline SupplierDomain GetSupplierDomain() const { return m_supplierDomain; }
@@ -149,7 +167,7 @@ class ProcurementPortalPreference {
 
   ///@{
   /**
-   * <p>The unique identifier for the supplier in the procurement portal.</p>
+   * <p>The supplier identifier in the procurement portal.</p>
    */
   inline const Aws::String& GetSupplierIdentifier() const { return m_supplierIdentifier; }
   inline bool SupplierIdentifierHasBeenSet() const { return m_supplierIdentifierHasBeenSet; }
@@ -312,8 +330,8 @@ class ProcurementPortalPreference {
 
   ///@{
   /**
-   * <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal
-   * preference. Defaults to <code>false</code>.</p>
+   * <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for
+   * this procurement portal preference. Defaults to <code>false</code>.</p>
    */
   inline bool GetMarketplacePunchOutEnabled() const { return m_marketplacePunchOutEnabled; }
   inline bool MarketplacePunchOutEnabledHasBeenSet() const { return m_marketplacePunchOutEnabledHasBeenSet; }
@@ -329,9 +347,9 @@ class ProcurementPortalPreference {
 
   ///@{
   /**
-   * <p>The Marketplace PunchOut configuration for this procurement portal
-   * preference. This is present when <code>MarketplacePunchOutEnabled</code> is
-   * <code>true</code>.</p>
+   * <p>The Amazon Web Services Marketplace PunchOut configuration for this
+   * procurement portal preference. This is present when
+   * <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
    */
   inline const MarketplacePunchOutPreference& GetMarketplacePunchOutPreference() const { return m_marketplacePunchOutPreference; }
   inline bool MarketplacePunchOutPreferenceHasBeenSet() const { return m_marketplacePunchOutPreferenceHasBeenSet; }
@@ -509,6 +527,8 @@ class ProcurementPortalPreference {
 
   Aws::String m_buyerIdentifier;
 
+  Aws::String m_einvoiceDeliveryEmail;
+
   SupplierDomain m_supplierDomain{SupplierDomain::NOT_SET};
 
   Aws::String m_supplierIdentifier;
@@ -553,6 +573,7 @@ class ProcurementPortalPreference {
   bool m_procurementPortalNameHasBeenSet = false;
   bool m_buyerDomainHasBeenSet = false;
   bool m_buyerIdentifierHasBeenSet = false;
+  bool m_einvoiceDeliveryEmailHasBeenSet = false;
   bool m_supplierDomainHasBeenSet = false;
   bool m_supplierIdentifierHasBeenSet = false;
   bool m_selectorHasBeenSet = false;

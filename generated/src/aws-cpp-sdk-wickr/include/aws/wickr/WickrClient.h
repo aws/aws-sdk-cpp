@@ -722,8 +722,7 @@ class AWS_WICKR_API WickrClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network,
-   * including SSO settings and optional token information if access token parameters
-   * are provided.</p><p><h3>See Also:</h3>   <a
+   * including SSO settings.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetOidcInfo">AWS
    * API Reference</a></p>
    */
@@ -800,6 +799,37 @@ class AWS_WICKR_API WickrClient : public Aws::Client::AWSJsonClient,
   void GetSecurityGroupAsync(const GetSecurityGroupRequestT& request, const GetSecurityGroupResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WickrClient::GetSecurityGroup, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the serverless data retention resources configured for a Wickr
+   * network, including the Amazon S3 bucket and Amazon Web Services KMS
+   * keys.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetServerlessDataRetentionResources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetServerlessDataRetentionResourcesOutcome GetServerlessDataRetentionResources(
+      const Model::GetServerlessDataRetentionResourcesRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetServerlessDataRetentionResources that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename GetServerlessDataRetentionResourcesRequestT = Model::GetServerlessDataRetentionResourcesRequest>
+  Model::GetServerlessDataRetentionResourcesOutcomeCallable GetServerlessDataRetentionResourcesCallable(
+      const GetServerlessDataRetentionResourcesRequestT& request) const {
+    return SubmitCallable(&WickrClient::GetServerlessDataRetentionResources, request);
+  }
+
+  /**
+   * An Async wrapper for GetServerlessDataRetentionResources that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename GetServerlessDataRetentionResourcesRequestT = Model::GetServerlessDataRetentionResourcesRequest>
+  void GetServerlessDataRetentionResourcesAsync(const GetServerlessDataRetentionResourcesRequestT& request,
+                                                const GetServerlessDataRetentionResourcesResponseReceivedHandler& handler,
+                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::GetServerlessDataRetentionResources, request, handler, context);
   }
 
   /**
@@ -1047,6 +1077,33 @@ class AWS_WICKR_API WickrClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists the tags associated with a specified Wickr network.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListTagsForResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListTagsForResourceOutcome ListTagsForResource(const Model::ListTagsForResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListTagsForResource that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListTagsForResourceRequestT = Model::ListTagsForResourceRequest>
+  Model::ListTagsForResourceOutcomeCallable ListTagsForResourceCallable(const ListTagsForResourceRequestT& request) const {
+    return SubmitCallable(&WickrClient::ListTagsForResource, request);
+  }
+
+  /**
+   * An Async wrapper for ListTagsForResource that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListTagsForResourceRequestT = Model::ListTagsForResourceRequest>
+  void ListTagsForResourceAsync(const ListTagsForResourceRequestT& request, const ListTagsForResourceResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::ListTagsForResource, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves a paginated list of users in a specified Wickr network. You can
    * filter and sort the results based on various criteria such as name, status, or
    * security group membership.</p><p><h3>See Also:</h3>   <a
@@ -1071,6 +1128,37 @@ class AWS_WICKR_API WickrClient : public Aws::Client::AWSJsonClient,
   void ListUsersAsync(const ListUsersRequestT& request, const ListUsersResponseReceivedHandler& handler,
                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WickrClient::ListUsers, request, handler, context);
+  }
+
+  /**
+   * <p>Configures the serverless data retention resources for a Wickr network,
+   * including the Amazon S3 bucket and Amazon Web Services KMS key used to store
+   * retained data.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/PutServerlessDataRetentionResources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutServerlessDataRetentionResourcesOutcome PutServerlessDataRetentionResources(
+      const Model::PutServerlessDataRetentionResourcesRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutServerlessDataRetentionResources that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename PutServerlessDataRetentionResourcesRequestT = Model::PutServerlessDataRetentionResourcesRequest>
+  Model::PutServerlessDataRetentionResourcesOutcomeCallable PutServerlessDataRetentionResourcesCallable(
+      const PutServerlessDataRetentionResourcesRequestT& request) const {
+    return SubmitCallable(&WickrClient::PutServerlessDataRetentionResources, request);
+  }
+
+  /**
+   * An Async wrapper for PutServerlessDataRetentionResources that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename PutServerlessDataRetentionResourcesRequestT = Model::PutServerlessDataRetentionResourcesRequest>
+  void PutServerlessDataRetentionResourcesAsync(const PutServerlessDataRetentionResourcesRequestT& request,
+                                                const PutServerlessDataRetentionResourcesResponseReceivedHandler& handler,
+                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::PutServerlessDataRetentionResources, request, handler, context);
   }
 
   /**
@@ -1156,6 +1244,151 @@ class AWS_WICKR_API WickrClient : public Aws::Client::AWSJsonClient,
   void RegisterOpentdfConfigAsync(const RegisterOpentdfConfigRequestT& request, const RegisterOpentdfConfigResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&WickrClient::RegisterOpentdfConfig, request, handler, context);
+  }
+
+  /**
+   * <p>Registers a Wickr network for serverless data retention by associating the
+   * network with a Service Catalog portfolio, and returns the portfolio
+   * identifier.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/RegisterServerlessDataRetentionPortfolio">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::RegisterServerlessDataRetentionPortfolioOutcome RegisterServerlessDataRetentionPortfolio(
+      const Model::RegisterServerlessDataRetentionPortfolioRequest& request) const;
+
+  /**
+   * A Callable wrapper for RegisterServerlessDataRetentionPortfolio that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename RegisterServerlessDataRetentionPortfolioRequestT = Model::RegisterServerlessDataRetentionPortfolioRequest>
+  Model::RegisterServerlessDataRetentionPortfolioOutcomeCallable RegisterServerlessDataRetentionPortfolioCallable(
+      const RegisterServerlessDataRetentionPortfolioRequestT& request) const {
+    return SubmitCallable(&WickrClient::RegisterServerlessDataRetentionPortfolio, request);
+  }
+
+  /**
+   * An Async wrapper for RegisterServerlessDataRetentionPortfolio that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename RegisterServerlessDataRetentionPortfolioRequestT = Model::RegisterServerlessDataRetentionPortfolioRequest>
+  void RegisterServerlessDataRetentionPortfolioAsync(
+      const RegisterServerlessDataRetentionPortfolioRequestT& request,
+      const RegisterServerlessDataRetentionPortfolioResponseReceivedHandler& handler,
+      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::RegisterServerlessDataRetentionPortfolio, request, handler, context);
+  }
+
+  /**
+   * <p>Starts the serverless data retention bot device for a Wickr
+   * network.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StartServerlessDataRetentionBotDevice">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartServerlessDataRetentionBotDeviceOutcome StartServerlessDataRetentionBotDevice(
+      const Model::StartServerlessDataRetentionBotDeviceRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartServerlessDataRetentionBotDevice that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename StartServerlessDataRetentionBotDeviceRequestT = Model::StartServerlessDataRetentionBotDeviceRequest>
+  Model::StartServerlessDataRetentionBotDeviceOutcomeCallable StartServerlessDataRetentionBotDeviceCallable(
+      const StartServerlessDataRetentionBotDeviceRequestT& request) const {
+    return SubmitCallable(&WickrClient::StartServerlessDataRetentionBotDevice, request);
+  }
+
+  /**
+   * An Async wrapper for StartServerlessDataRetentionBotDevice that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename StartServerlessDataRetentionBotDeviceRequestT = Model::StartServerlessDataRetentionBotDeviceRequest>
+  void StartServerlessDataRetentionBotDeviceAsync(const StartServerlessDataRetentionBotDeviceRequestT& request,
+                                                  const StartServerlessDataRetentionBotDeviceResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::StartServerlessDataRetentionBotDevice, request, handler, context);
+  }
+
+  /**
+   * <p>Stops the data retention bot device for a Wickr network.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StopDataRetentionBotDevice">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StopDataRetentionBotDeviceOutcome StopDataRetentionBotDevice(
+      const Model::StopDataRetentionBotDeviceRequest& request) const;
+
+  /**
+   * A Callable wrapper for StopDataRetentionBotDevice that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StopDataRetentionBotDeviceRequestT = Model::StopDataRetentionBotDeviceRequest>
+  Model::StopDataRetentionBotDeviceOutcomeCallable StopDataRetentionBotDeviceCallable(
+      const StopDataRetentionBotDeviceRequestT& request) const {
+    return SubmitCallable(&WickrClient::StopDataRetentionBotDevice, request);
+  }
+
+  /**
+   * An Async wrapper for StopDataRetentionBotDevice that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StopDataRetentionBotDeviceRequestT = Model::StopDataRetentionBotDeviceRequest>
+  void StopDataRetentionBotDeviceAsync(const StopDataRetentionBotDeviceRequestT& request,
+                                       const StopDataRetentionBotDeviceResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::StopDataRetentionBotDevice, request, handler, context);
+  }
+
+  /**
+   * <p>Adds or updates tags for a specified Wickr network. If a tag key is already
+   * associated with the network, this operation replaces its value.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/TagResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::TagResourceOutcome TagResource(const Model::TagResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for TagResource that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename TagResourceRequestT = Model::TagResourceRequest>
+  Model::TagResourceOutcomeCallable TagResourceCallable(const TagResourceRequestT& request) const {
+    return SubmitCallable(&WickrClient::TagResource, request);
+  }
+
+  /**
+   * An Async wrapper for TagResource that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename TagResourceRequestT = Model::TagResourceRequest>
+  void TagResourceAsync(const TagResourceRequestT& request, const TagResourceResponseReceivedHandler& handler,
+                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::TagResource, request, handler, context);
+  }
+
+  /**
+   * <p>Removes the specified tag keys from a Wickr network.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/UntagResource">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UntagResourceOutcome UntagResource(const Model::UntagResourceRequest& request) const;
+
+  /**
+   * A Callable wrapper for UntagResource that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename UntagResourceRequestT = Model::UntagResourceRequest>
+  Model::UntagResourceOutcomeCallable UntagResourceCallable(const UntagResourceRequestT& request) const {
+    return SubmitCallable(&WickrClient::UntagResource, request);
+  }
+
+  /**
+   * An Async wrapper for UntagResource that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename UntagResourceRequestT = Model::UntagResourceRequest>
+  void UntagResourceAsync(const UntagResourceRequestT& request, const UntagResourceResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WickrClient::UntagResource, request, handler, context);
   }
 
   /**

@@ -16,11 +16,14 @@ namespace Model {
 namespace OfferTargetAgreementIntentStringMapper {
 
 static const int Renew_HASH = HashingUtils::HashString("Renew");
+static const int Amend_HASH = HashingUtils::HashString("Amend");
 
 OfferTargetAgreementIntentString GetOfferTargetAgreementIntentStringForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == Renew_HASH) {
     return OfferTargetAgreementIntentString::Renew;
+  } else if (hashCode == Amend_HASH) {
+    return OfferTargetAgreementIntentString::Amend;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForOfferTargetAgreementIntentString(OfferTargetAgreementInten
       return {};
     case OfferTargetAgreementIntentString::Renew:
       return "Renew";
+    case OfferTargetAgreementIntentString::Amend:
+      return "Amend";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

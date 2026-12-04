@@ -18,6 +18,8 @@ namespace InvoiceTypeMapper {
 static const int INVOICE_HASH = HashingUtils::HashString("INVOICE");
 static const int CREDIT_MEMO_HASH = HashingUtils::HashString("CREDIT_MEMO");
 static const int PAYMENT_RECEIPT_HASH = HashingUtils::HashString("PAYMENT_RECEIPT");
+static const int SETTLEMENT_STATEMENT_HASH = HashingUtils::HashString("SETTLEMENT_STATEMENT");
+static const int SETTLEMENT_STATEMENT_CREDIT_HASH = HashingUtils::HashString("SETTLEMENT_STATEMENT_CREDIT");
 
 InvoiceType GetInvoiceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +29,10 @@ InvoiceType GetInvoiceTypeForName(const Aws::String& name) {
     return InvoiceType::CREDIT_MEMO;
   } else if (hashCode == PAYMENT_RECEIPT_HASH) {
     return InvoiceType::PAYMENT_RECEIPT;
+  } else if (hashCode == SETTLEMENT_STATEMENT_HASH) {
+    return InvoiceType::SETTLEMENT_STATEMENT;
+  } else if (hashCode == SETTLEMENT_STATEMENT_CREDIT_HASH) {
+    return InvoiceType::SETTLEMENT_STATEMENT_CREDIT;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +53,10 @@ Aws::String GetNameForInvoiceType(InvoiceType enumValue) {
       return "CREDIT_MEMO";
     case InvoiceType::PAYMENT_RECEIPT:
       return "PAYMENT_RECEIPT";
+    case InvoiceType::SETTLEMENT_STATEMENT:
+      return "SETTLEMENT_STATEMENT";
+    case InvoiceType::SETTLEMENT_STATEMENT_CREDIT:
+      return "SETTLEMENT_STATEMENT_CREDIT";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

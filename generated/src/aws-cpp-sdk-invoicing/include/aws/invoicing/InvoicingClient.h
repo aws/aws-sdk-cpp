@@ -451,8 +451,9 @@ class AWS_INVOICING_API InvoicingClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Returns the suppliers configured for a specified procurement portal,
-   * including supplier identifiers and associated metadata. For faster, more
+   * <p>Returns the allowlisted suppliers for a specified procurement portal,
+   * including supplier identifiers and associated metadata. Use this operation to
+   * select a supplier identifier for every portal except Coupa. For faster, more
    * reliable responses, use pagination.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/ListProcurementPortalSuppliers">AWS
    * API Reference</a></p>

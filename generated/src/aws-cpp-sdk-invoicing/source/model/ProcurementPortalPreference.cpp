@@ -38,6 +38,10 @@ ProcurementPortalPreference& ProcurementPortalPreference::operator=(JsonView jso
     m_buyerIdentifier = jsonValue.GetString("BuyerIdentifier");
     m_buyerIdentifierHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("EinvoiceDeliveryEmail")) {
+    m_einvoiceDeliveryEmail = jsonValue.GetString("EinvoiceDeliveryEmail");
+    m_einvoiceDeliveryEmailHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("SupplierDomain")) {
     m_supplierDomain = SupplierDomainMapper::GetSupplierDomainForName(jsonValue.GetString("SupplierDomain"));
     m_supplierDomainHasBeenSet = true;
@@ -147,6 +151,10 @@ JsonValue ProcurementPortalPreference::Jsonize() const {
 
   if (m_buyerIdentifierHasBeenSet) {
     payload.WithString("BuyerIdentifier", m_buyerIdentifier);
+  }
+
+  if (m_einvoiceDeliveryEmailHasBeenSet) {
+    payload.WithString("EinvoiceDeliveryEmail", m_einvoiceDeliveryEmail);
   }
 
   if (m_supplierDomainHasBeenSet) {

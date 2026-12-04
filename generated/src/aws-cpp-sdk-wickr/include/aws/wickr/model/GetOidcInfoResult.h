@@ -8,7 +8,6 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/wickr/Wickr_EXPORTS.h>
 #include <aws/wickr/model/OidcConfigInfo.h>
-#include <aws/wickr/model/OidcTokenInfo.h>
 
 #include <utility>
 
@@ -48,24 +47,6 @@ class GetOidcInfoResult {
   ///@}
 
   ///@{
-  /**
-   * <p>OAuth token information including access token, refresh token, and expiration
-   * details (only present if token parameters were provided in the request).</p>
-   */
-  inline const OidcTokenInfo& GetTokenInfo() const { return m_tokenInfo; }
-  template <typename TokenInfoT = OidcTokenInfo>
-  void SetTokenInfo(TokenInfoT&& value) {
-    m_tokenInfoHasBeenSet = true;
-    m_tokenInfo = std::forward<TokenInfoT>(value);
-  }
-  template <typename TokenInfoT = OidcTokenInfo>
-  GetOidcInfoResult& WithTokenInfo(TokenInfoT&& value) {
-    SetTokenInfo(std::forward<TokenInfoT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -84,12 +65,9 @@ class GetOidcInfoResult {
  private:
   OidcConfigInfo m_openidConnectInfo;
 
-  OidcTokenInfo m_tokenInfo;
-
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_openidConnectInfoHasBeenSet = false;
-  bool m_tokenInfoHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

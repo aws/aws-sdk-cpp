@@ -42,6 +42,10 @@ H265ColorSpaceSettings& H265ColorSpaceSettings::operator=(JsonView jsonValue) {
     m_hlg2020Settings = jsonValue.GetObject("hlg2020Settings");
     m_hlg2020SettingsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("dolbyVision84Settings")) {
+    m_dolbyVision84Settings = jsonValue.GetObject("dolbyVision84Settings");
+    m_dolbyVision84SettingsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -70,6 +74,10 @@ JsonValue H265ColorSpaceSettings::Jsonize() const {
 
   if (m_hlg2020SettingsHasBeenSet) {
     payload.WithObject("hlg2020Settings", m_hlg2020Settings.Jsonize());
+  }
+
+  if (m_dolbyVision84SettingsHasBeenSet) {
+    payload.WithObject("dolbyVision84Settings", m_dolbyVision84Settings.Jsonize());
   }
 
   return payload;

@@ -86,7 +86,11 @@ class TestEnvPreferenceInput {
 
   ///@{
   /**
-   * <p>The unique identifier to use for the supplier in the test environment.</p>
+   * <p>Specifies the supplier identifier in the test environment. The value depends
+   * on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li>
+   * <li> <p>For all other portals, use the exact <code>SupplierIdentifier</code>
+   * that <code>ListProcurementPortalSuppliers</code> returns for the test
+   * environment.</p> </li> </ul>
    */
   inline const Aws::String& GetSupplierIdentifier() const { return m_supplierIdentifier; }
   inline bool SupplierIdentifierHasBeenSet() const { return m_supplierIdentifierHasBeenSet; }
@@ -139,6 +143,25 @@ class TestEnvPreferenceInput {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The test environment email address that receives customer invoices for
+   * Zip.</p>
+   */
+  inline const Aws::String& GetEinvoiceDeliveryEmail() const { return m_einvoiceDeliveryEmail; }
+  inline bool EinvoiceDeliveryEmailHasBeenSet() const { return m_einvoiceDeliveryEmailHasBeenSet; }
+  template <typename EinvoiceDeliveryEmailT = Aws::String>
+  void SetEinvoiceDeliveryEmail(EinvoiceDeliveryEmailT&& value) {
+    m_einvoiceDeliveryEmailHasBeenSet = true;
+    m_einvoiceDeliveryEmail = std::forward<EinvoiceDeliveryEmailT>(value);
+  }
+  template <typename EinvoiceDeliveryEmailT = Aws::String>
+  TestEnvPreferenceInput& WithEinvoiceDeliveryEmail(EinvoiceDeliveryEmailT&& value) {
+    SetEinvoiceDeliveryEmail(std::forward<EinvoiceDeliveryEmailT>(value));
+    return *this;
+  }
+  ///@}
  private:
   BuyerDomain m_buyerDomain{BuyerDomain::NOT_SET};
 
@@ -151,12 +174,15 @@ class TestEnvPreferenceInput {
   Aws::String m_procurementPortalSharedSecret;
 
   Aws::String m_procurementPortalInstanceEndpoint;
+
+  Aws::String m_einvoiceDeliveryEmail;
   bool m_buyerDomainHasBeenSet = false;
   bool m_buyerIdentifierHasBeenSet = false;
   bool m_supplierDomainHasBeenSet = false;
   bool m_supplierIdentifierHasBeenSet = false;
   bool m_procurementPortalSharedSecretHasBeenSet = false;
   bool m_procurementPortalInstanceEndpointHasBeenSet = false;
+  bool m_einvoiceDeliveryEmailHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -4,6 +4,7 @@
  */
 
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/wickr/model/CreateNetworkRequest.h>
 
 #include <utility>
@@ -31,5 +32,25 @@ Aws::String CreateNetworkRequest::SerializePayload() const {
     payload.WithString("encryptionKeyArn", m_encryptionKeyArn);
   }
 
+  if (m_tagsHasBeenSet) {
+    JsonValue tagsJsonMap;
+    for (auto& tagsItem : m_tags) {
+      tagsJsonMap.WithString(tagsItem.first, tagsItem.second);
+    }
+    payload.WithObject("tags", std::move(tagsJsonMap));
+  }
+
   return payload.View().WriteReadable();
+}
+
+Aws::Http::HeaderValueCollection CreateNetworkRequest::GetRequestSpecificHeaders() const {
+  Aws::Http::HeaderValueCollection headers;
+  Aws::StringStream ss;
+  if (m_clientTokenHasBeenSet) {
+    ss << m_clientToken;
+    headers.emplace("x-client-token", ss.str());
+    ss.str("");
+  }
+
+  return headers;
 }

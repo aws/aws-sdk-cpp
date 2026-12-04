@@ -10,7 +10,7 @@
 namespace Aws {
 namespace MarketplaceCatalog {
 namespace Model {
-enum class OfferTargetAgreementIntentString { NOT_SET, Renew };
+enum class OfferTargetAgreementIntentString { NOT_SET, Renew, Amend };
 
 namespace OfferTargetAgreementIntentStringMapper {
 AWS_MARKETPLACECATALOG_API OfferTargetAgreementIntentString GetOfferTargetAgreementIntentStringForName(const Aws::String& name);
