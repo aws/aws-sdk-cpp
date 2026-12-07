@@ -191,15 +191,33 @@ def generate_crosslink_data(api_definitions_path, generated_source_path):
     return {"uids": dict((uid, d) for uid, d in uids.items() if d in modules), "modules": modules}
 
 
-def insert_crosslink_data(api_definitions_path, generated_source_path, template_path, output_path):
+def compact_json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def write_crosslink_files(api_definitions_path, generated_source_path, template_path, output_path, data_path):
+    """Write the redirect page and one data file per module (<data_path>/<module directory>.json).
+
+    The page holds only what every link needs: uid -> module directory, and each module's
+    namespace and client class. It fetches the module's file for the names, which keeps the page
+    small; the data directory must be published as "crosslink/" next to the page.
+    """
     data = generate_crosslink_data(api_definitions_path, generated_source_path)
+    page_data = {
+        "uids": data["uids"],
+        "clients": dict((d, module[:2]) for d, module in data["modules"].items()),
+    }
     with codecs.open(template_path, "rb", "utf-8") as redirect_template:
         template = redirect_template.read()
     if "${CROSSLINK_DATA}" not in template:
         raise RuntimeError(f"{template_path} has no ${{CROSSLINK_DATA}} placeholder")
-    output = template.replace("${CROSSLINK_DATA}", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     with codecs.open(output_path, "w", "utf-8") as redirect_output:
-        redirect_output.write(output)
+        redirect_output.write(template.replace("${CROSSLINK_DATA}", compact_json(page_data)))
+
+    os.makedirs(data_path, exist_ok=True)
+    for directory, module in data["modules"].items():
+        with codecs.open(os.path.join(data_path, directory + ".json"), "w", "utf-8") as module_output:
+            module_output.write(compact_json(module[2:]))
 
 
 def main():
@@ -210,10 +228,14 @@ def main():
                         default=os.path.join(SDK_ROOT, "generated", "src"))
     parser.add_argument("--templatePath", action="store",
                         default=os.path.join(SDK_ROOT, "docs", "doxygen", "static", "crosslink_redirect.html"))
-    parser.add_argument("--outputPath", action="store", required=True)
+    parser.add_argument("--outputPath", action="store", required=True,
+                        help="Where to write crosslink_redirect.html")
+    parser.add_argument("--dataOutputPath", action="store", required=True,
+                        help="Directory for the per-module data files, published as crosslink/ next to the page")
     args = parser.parse_args()
 
-    insert_crosslink_data(args.apiDefinitionsPath, args.generatedSourcePath, args.templatePath, args.outputPath)
+    write_crosslink_files(args.apiDefinitionsPath, args.generatedSourcePath, args.templatePath, args.outputPath,
+                          args.dataOutputPath)
 
 
 if __name__ == "__main__":
