@@ -6,6 +6,7 @@
 #include <aws/crt/cbor/Cbor.h>
 #include <smithy/client/schema/CborShapeDeserializer.h>
 #include <smithy/client/schema/Document.h>
+#include <smithy/client/schema/SerdeTraits.h>
 #include <smithy/client/schema/internal/DeserializerState.h>
 
 #include <algorithm>
@@ -28,7 +29,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     }
   }
 
-  void ReadList(const Schema&, const ListElementConsumer& consumer) override {
+  void ReadList(const Schema& schema, const ListElementConsumer& consumer) override {
     bool indefinite = false;
     size_t count = 0;
     if (!OpenArray(indefinite, count)) {
@@ -38,12 +39,18 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!scope.Entered()) {
       return;
     }
+    const bool sparse = IsSparse(schema);
     for (size_t i = 0; MoreEntries(indefinite, count, i); ++i) {
       if (!HasNextItem()) {
         break;
       }
       if (IsNull()) {
-        SkipValue();
+        // A @sparse list keeps its null elements; any other list drops them.
+        if (sparse) {
+          DeliverNull([&]() { consumer(*this); });
+        } else {
+          SkipValue();
+        }
       } else {
         consumer(*this);
       }
@@ -51,7 +58,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     CloseIndefinite(indefinite);
   }
 
-  void ReadMap(const Schema&, const MapEntryConsumer& consumer) override {
+  void ReadMap(const Schema& schema, const MapEntryConsumer& consumer) override {
     bool indefinite = false;
     size_t count = 0;
     if (!OpenMap(indefinite, count)) {
@@ -61,6 +68,7 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
     if (!scope.Entered()) {
       return;
     }
+    const bool sparse = IsSparse(schema);
     for (size_t i = 0; MoreEntries(indefinite, count, i); ++i) {
       auto key = ReadText();
       if (!key.has_value()) {
@@ -71,7 +79,12 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
         break;
       }
       if (IsNull()) {
-        SkipValue();
+        // A @sparse map keeps keys whose value is null; any other map drops them.
+        if (sparse) {
+          DeliverNull([&]() { consumer(*key, *this); });
+        } else {
+          SkipValue();
+        }
       } else {
         consumer(*key, *this);
       }
@@ -245,6 +258,28 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
       }
     }
     CloseIndefinite(indefinite);
+  }
+
+  /** Same rule as the JSON reader: {@code @sparse} on the member or on its target. */
+  static bool IsSparse(const Schema& schema) {
+    if (schema.HasTrait(SparseTrait::KEY())) {
+      return true;
+    }
+    const auto target = schema.GetMemberTarget();
+    return target && (*target)->HasTrait(SparseTrait::KEY());
+  }
+
+  /**
+   * Hands a null element / value to the consumer, which records it as an empty Optional. A typed read of a
+   * CBOR null consumes nothing, so the null is skipped afterwards unless the consumer used it up.
+   */
+  template <typename Deliver>
+  void DeliverNull(const Deliver& deliver) {
+    const size_t before = m_decoder.GetRemainingLength();
+    deliver();
+    if (m_decoder.GetRemainingLength() == before && IsNull()) {
+      SkipValue();
+    }
   }
 
   // Only the root can fail to decode here. Empty input and a null root are an empty struct, as in JSON.
