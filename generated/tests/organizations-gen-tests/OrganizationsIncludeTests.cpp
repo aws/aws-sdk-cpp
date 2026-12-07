@@ -163,6 +163,7 @@
 #include <aws/organizations/model/ListTargetsForPolicyRequest.h>
 #include <aws/organizations/model/ListTargetsForPolicyResult.h>
 #include <aws/organizations/model/MoveAccountRequest.h>
+#include <aws/organizations/model/OneTimePasscodeResendCooldownException.h>
 #include <aws/organizations/model/Organization.h>
 #include <aws/organizations/model/OrganizationFeatureSet.h>
 #include <aws/organizations/model/OrganizationalUnit.h>
@@ -178,6 +179,8 @@
 #include <aws/organizations/model/PutResourcePolicyResult.h>
 #include <aws/organizations/model/RegisterDelegatedAdministratorRequest.h>
 #include <aws/organizations/model/RemoveAccountFromOrganizationRequest.h>
+#include <aws/organizations/model/ResendOneTimePasscodeRequest.h>
+#include <aws/organizations/model/ResendOneTimePasscodeResult.h>
 #include <aws/organizations/model/ResourcePolicy.h>
 #include <aws/organizations/model/ResourcePolicySummary.h>
 #include <aws/organizations/model/ResponsibilityTransfer.h>

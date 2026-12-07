@@ -10,6 +10,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/ReservedCapacitySummary.h>
+#include <aws/sagemaker/model/ResourceAssociation.h>
 #include <aws/sagemaker/model/SageMakerResourceName.h>
 #include <aws/sagemaker/model/TrainingPlanStatus.h>
 
@@ -297,16 +298,18 @@ class DescribeTrainingPlanResult {
   ///@{
   /**
    * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
-   * SageMaker Endpoints, Studio apps) that can use this training plan.</p>
-   * <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A
-   * training plan designed for SageMaker training jobs can only be used to schedule
-   * and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters
-   * can be used exclusively to provide compute resources to a cluster's instance
-   * group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used
-   * exclusively to provide compute resources to SageMaker endpoints for model
-   * deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to
-   * launch JupyterLab and Code Editor apps on reserved training plan capacity.</p>
-   * </li> </ul>
+   * SageMaker Endpoints, Studio apps) that can use this training plan.</p> <p>You
+   * buy a training plan for one target resource. After you buy it, you can associate
+   * the plan with other target resources by using <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
+   * <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run
+   * training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide
+   * compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker
+   * endpoints use the capacity to provide compute resources for model
+   * deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab
+   * and Code Editor apps.</p> </li> </ul> <p>The first value is the target resource
+   * that the plan was bought for. The other values are the other target resources
+   * that can use the plan's capacity.</p>
    */
   inline const Aws::Vector<SageMakerResourceName>& GetTargetResources() const { return m_targetResources; }
   template <typename TargetResourcesT = Aws::Vector<SageMakerResourceName>>
@@ -322,6 +325,35 @@ class DescribeTrainingPlanResult {
   inline DescribeTrainingPlanResult& AddTargetResources(SageMakerResourceName value) {
     m_targetResourcesHasBeenSet = true;
     m_targetResources.push_back(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The target resources that the training plan is associated with by using
+   * <code> <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>
+   * </code>, and the status of each association. The target resource that the plan
+   * was bought for isn't included. A target resource that can use the plan's
+   * capacity without an association appears only in
+   * <code>TargetResources</code>.</p>
+   */
+  inline const Aws::Vector<ResourceAssociation>& GetResourceAssociations() const { return m_resourceAssociations; }
+  template <typename ResourceAssociationsT = Aws::Vector<ResourceAssociation>>
+  void SetResourceAssociations(ResourceAssociationsT&& value) {
+    m_resourceAssociationsHasBeenSet = true;
+    m_resourceAssociations = std::forward<ResourceAssociationsT>(value);
+  }
+  template <typename ResourceAssociationsT = Aws::Vector<ResourceAssociation>>
+  DescribeTrainingPlanResult& WithResourceAssociations(ResourceAssociationsT&& value) {
+    SetResourceAssociations(std::forward<ResourceAssociationsT>(value));
+    return *this;
+  }
+  template <typename ResourceAssociationsT = ResourceAssociation>
+  DescribeTrainingPlanResult& AddResourceAssociations(ResourceAssociationsT&& value) {
+    m_resourceAssociationsHasBeenSet = true;
+    m_resourceAssociations.emplace_back(std::forward<ResourceAssociationsT>(value));
     return *this;
   }
   ///@}
@@ -401,6 +433,8 @@ class DescribeTrainingPlanResult {
 
   Aws::Vector<SageMakerResourceName> m_targetResources;
 
+  Aws::Vector<ResourceAssociation> m_resourceAssociations;
+
   Aws::Vector<ReservedCapacitySummary> m_reservedCapacitySummaries;
 
   Aws::String m_requestId;
@@ -422,6 +456,7 @@ class DescribeTrainingPlanResult {
   bool m_availableSpareInstanceCountHasBeenSet = false;
   bool m_totalUltraServerCountHasBeenSet = false;
   bool m_targetResourcesHasBeenSet = false;
+  bool m_resourceAssociationsHasBeenSet = false;
   bool m_reservedCapacitySummariesHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

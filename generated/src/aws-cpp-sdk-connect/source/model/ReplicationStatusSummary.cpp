@@ -30,6 +30,10 @@ ReplicationStatusSummary& ReplicationStatusSummary::operator=(JsonView jsonValue
     m_replicationStatusReason = jsonValue.GetString("ReplicationStatusReason");
     m_replicationStatusReasonHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("RegionalAccessUrl")) {
+    m_regionalAccessUrl = jsonValue.GetString("RegionalAccessUrl");
+    m_regionalAccessUrlHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue ReplicationStatusSummary::Jsonize() const {
 
   if (m_replicationStatusReasonHasBeenSet) {
     payload.WithString("ReplicationStatusReason", m_replicationStatusReason);
+  }
+
+  if (m_regionalAccessUrlHasBeenSet) {
+    payload.WithString("RegionalAccessUrl", m_regionalAccessUrl);
   }
 
   return payload;

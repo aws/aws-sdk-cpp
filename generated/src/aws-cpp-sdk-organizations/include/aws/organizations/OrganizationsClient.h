@@ -187,12 +187,20 @@ class AWS_ORGANIZATIONS_API OrganizationsClient : public Aws::Client::AWSJsonCli
    * href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html">Responding
    * to invitations</a> and <a
    * href="https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite">Enabling
-   * all features</a> in the <i>Organizations User Guide</i>.</p> <p>When a handshake
-   * is accepted, Organizations logs membership events in CloudTrail, available only
-   * in the management account's event history. If the account was standalone and
-   * joined a new organization, an <code>AccountJoinedOrganization</code> event is
-   * logged with <code>joinedMethod:INVITED</code> and <code>joinedTime</code>
-   * fields. If the account departed one organization and joined another, both an
+   * all features</a> in the <i>Organizations User Guide</i>.</p> <p>Some invitation
+   * handshakes require a one-time passcode to join an organization. For these
+   * invitations, the handshake's <code>Resources</code> includes a
+   * <code>VERIFICATION_METHOD</code> entry with the value
+   * <code>ONE_TIME_PASSCODE</code>, and we send a one-time passcode to the primary
+   * email address of the invited account. To accept the invitation, specify the
+   * passcode in the <code>OneTimePasscode</code> parameter. A passcode is valid for
+   * 15 minutes. To get a new passcode, call <a>ResendOneTimePasscode</a>.</p>
+   * <p>When a handshake is accepted, Organizations logs membership events in
+   * CloudTrail, available only in the management account's event history. If the
+   * account was standalone and joined a new organization, an
+   * <code>AccountJoinedOrganization</code> event is logged with
+   * <code>joinedMethod:INVITED</code> and <code>joinedTime</code> fields. If the
+   * account departed one organization and joined another, both an
    * <code>AccountDepartedOrganization</code> event with
    * <code>departureMethod:LEFT</code> and <code>departureTime</code> and an
    * <code>AccountJoinedOrganization</code> event with
@@ -2482,6 +2490,39 @@ class AWS_ORGANIZATIONS_API OrganizationsClient : public Aws::Client::AWSJsonCli
                                           const RemoveAccountFromOrganizationResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&OrganizationsClient::RemoveAccountFromOrganization, request, handler, context);
+  }
+
+  /**
+   * <p>Sends a new one-time passcode for a resource that requires one. We send the
+   * passcode to the primary email address of the account. The new passcode replaces
+   * the previous one, which no longer works. The new passcode is valid for 15
+   * minutes.</p> <p>You can request up to three new passcodes for each resource. If
+   * you request one too soon after the previous one was sent, the operation fails
+   * with <code>OneTimePasscodeResendCooldownException</code>, which tells you when
+   * you can request the next passcode.</p> <p>Only the account that receives the
+   * one-time passcode can call this operation.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/ResendOneTimePasscode">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ResendOneTimePasscodeOutcome ResendOneTimePasscode(const Model::ResendOneTimePasscodeRequest& request) const;
+
+  /**
+   * A Callable wrapper for ResendOneTimePasscode that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ResendOneTimePasscodeRequestT = Model::ResendOneTimePasscodeRequest>
+  Model::ResendOneTimePasscodeOutcomeCallable ResendOneTimePasscodeCallable(const ResendOneTimePasscodeRequestT& request) const {
+    return SubmitCallable(&OrganizationsClient::ResendOneTimePasscode, request);
+  }
+
+  /**
+   * An Async wrapper for ResendOneTimePasscode that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ResendOneTimePasscodeRequestT = Model::ResendOneTimePasscodeRequest>
+  void ResendOneTimePasscodeAsync(const ResendOneTimePasscodeRequestT& request, const ResendOneTimePasscodeResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OrganizationsClient::ResendOneTimePasscode, request, handler, context);
   }
 
   /**

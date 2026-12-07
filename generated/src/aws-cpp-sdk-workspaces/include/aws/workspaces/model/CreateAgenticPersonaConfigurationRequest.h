@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/workspaces/WorkSpacesRequest.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
+#include <aws/workspaces/model/AgenticManagementMode.h>
 #include <aws/workspaces/model/Tag.h>
 
 #include <utility>
@@ -210,6 +211,34 @@ class CreateAgenticPersonaConfigurationRequest : public WorkSpacesRequest {
 
   ///@{
   /**
+   * <p>The management mode of WorkSpaces that you create with this persona
+   * configuration. The management mode specifies who manages the agent. Valid
+   * values:</p> <ul> <li> <p> <code>AMAZON_MANAGED</code> – WorkSpaces applies the
+   * configuration's models, connectors, contexts, and policies to the WorkSpace, and
+   * routes the agent's model requests through the WorkSpaces gateway.</p> </li> <li>
+   * <p> <code>SELF_MANAGED</code> – You manage how the agent is configured and used,
+   * and users sign in with the methods that you allow. WorkSpaces stores the
+   * configuration but doesn't apply any of it or use the WorkSpaces gateway.
+   * WorkSpaces that you create with this configuration don't enforce its
+   * WorkSpace-enforced or agent-enforced policies.</p> </li> </ul> <p>If you don't
+   * specify a management mode, the persona configuration is
+   * <code>AMAZON_MANAGED</code>.</p> <p>You can't change the management mode after
+   * you create the configuration.</p>
+   */
+  inline AgenticManagementMode GetAgenticManagementMode() const { return m_agenticManagementMode; }
+  inline bool AgenticManagementModeHasBeenSet() const { return m_agenticManagementModeHasBeenSet; }
+  inline void SetAgenticManagementMode(AgenticManagementMode value) {
+    m_agenticManagementModeHasBeenSet = true;
+    m_agenticManagementMode = value;
+  }
+  inline CreateAgenticPersonaConfigurationRequest& WithAgenticManagementMode(AgenticManagementMode value) {
+    SetAgenticManagementMode(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The tags to add to the persona configuration.</p>
    */
   inline const Aws::Vector<Tag>& GetTags() const { return m_tags; }
@@ -248,6 +277,8 @@ class CreateAgenticPersonaConfigurationRequest : public WorkSpacesRequest {
 
   Aws::String m_agentEnforcedPolicyId;
 
+  AgenticManagementMode m_agenticManagementMode{AgenticManagementMode::NOT_SET};
+
   Aws::Vector<Tag> m_tags;
   bool m_clientTokenHasBeenSet = true;
   bool m_nameHasBeenSet = false;
@@ -257,6 +288,7 @@ class CreateAgenticPersonaConfigurationRequest : public WorkSpacesRequest {
   bool m_agenticContextIdsHasBeenSet = false;
   bool m_workspaceEnforcedPolicyIdHasBeenSet = false;
   bool m_agentEnforcedPolicyIdHasBeenSet = false;
+  bool m_agenticManagementModeHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
 };
 

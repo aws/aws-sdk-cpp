@@ -164,6 +164,7 @@
 #include <aws/storagegateway/model/InvalidGatewayRequestException.h>
 #include <aws/storagegateway/model/JoinDomainRequest.h>
 #include <aws/storagegateway/model/JoinDomainResult.h>
+#include <aws/storagegateway/model/LdapTransport.h>
 #include <aws/storagegateway/model/ListAutomaticTapeCreationPoliciesRequest.h>
 #include <aws/storagegateway/model/ListAutomaticTapeCreationPoliciesResult.h>
 #include <aws/storagegateway/model/ListCacheReportsPaginationTraits.h>
@@ -216,6 +217,8 @@
 #include <aws/storagegateway/model/RetrieveTapeRecoveryPointRequest.h>
 #include <aws/storagegateway/model/RetrieveTapeRecoveryPointResult.h>
 #include <aws/storagegateway/model/SMBFileShareInfo.h>
+#include <aws/storagegateway/model/SMBLdapsCertificateInfo.h>
+#include <aws/storagegateway/model/SMBLdapsSettings.h>
 #include <aws/storagegateway/model/SMBLocalGroups.h>
 #include <aws/storagegateway/model/SMBSecurityStrategy.h>
 #include <aws/storagegateway/model/ServiceUnavailableError.h>
@@ -262,6 +265,8 @@
 #include <aws/storagegateway/model/UpdateSMBFileShareResult.h>
 #include <aws/storagegateway/model/UpdateSMBFileShareVisibilityRequest.h>
 #include <aws/storagegateway/model/UpdateSMBFileShareVisibilityResult.h>
+#include <aws/storagegateway/model/UpdateSMBLdapsSettingsRequest.h>
+#include <aws/storagegateway/model/UpdateSMBLdapsSettingsResult.h>
 #include <aws/storagegateway/model/UpdateSMBLocalGroupsRequest.h>
 #include <aws/storagegateway/model/UpdateSMBLocalGroupsResult.h>
 #include <aws/storagegateway/model/UpdateSMBSecurityStrategyRequest.h>

@@ -18,7 +18,8 @@ enum class FieldValidationCode {
   INVALID_STRING_FORMAT,
   TOO_MANY_VALUES,
   ACTION_NOT_PERMITTED,
-  INVALID_ENUM_VALUE
+  INVALID_ENUM_VALUE,
+  INVALID_DATE_RANGE
 };
 
 namespace FieldValidationCodeMapper {

@@ -486,6 +486,7 @@
 #include <aws/sagemaker/model/UpdateProjectResult.h>
 #include <aws/sagemaker/model/UpdateSpaceResult.h>
 #include <aws/sagemaker/model/UpdateTrainingJobResult.h>
+#include <aws/sagemaker/model/UpdateTrainingPlanResult.h>
 #include <aws/sagemaker/model/UpdateTrialComponentResult.h>
 #include <aws/sagemaker/model/UpdateTrialResult.h>
 #include <aws/sagemaker/model/UpdateUserProfileResult.h>
@@ -972,6 +973,7 @@ class UpdatePipelineVersionRequest;
 class UpdateProjectRequest;
 class UpdateSpaceRequest;
 class UpdateTrainingJobRequest;
+class UpdateTrainingPlanRequest;
 class UpdateTrialRequest;
 class UpdateTrialComponentRequest;
 class UpdateUserProfileRequest;
@@ -1430,6 +1432,7 @@ typedef Aws::Utils::Outcome<UpdatePipelineVersionResult, SageMakerError> UpdateP
 typedef Aws::Utils::Outcome<UpdateProjectResult, SageMakerError> UpdateProjectOutcome;
 typedef Aws::Utils::Outcome<UpdateSpaceResult, SageMakerError> UpdateSpaceOutcome;
 typedef Aws::Utils::Outcome<UpdateTrainingJobResult, SageMakerError> UpdateTrainingJobOutcome;
+typedef Aws::Utils::Outcome<UpdateTrainingPlanResult, SageMakerError> UpdateTrainingPlanOutcome;
 typedef Aws::Utils::Outcome<UpdateTrialResult, SageMakerError> UpdateTrialOutcome;
 typedef Aws::Utils::Outcome<UpdateTrialComponentResult, SageMakerError> UpdateTrialComponentOutcome;
 typedef Aws::Utils::Outcome<UpdateUserProfileResult, SageMakerError> UpdateUserProfileOutcome;
@@ -1886,6 +1889,7 @@ typedef std::future<UpdatePipelineVersionOutcome> UpdatePipelineVersionOutcomeCa
 typedef std::future<UpdateProjectOutcome> UpdateProjectOutcomeCallable;
 typedef std::future<UpdateSpaceOutcome> UpdateSpaceOutcomeCallable;
 typedef std::future<UpdateTrainingJobOutcome> UpdateTrainingJobOutcomeCallable;
+typedef std::future<UpdateTrainingPlanOutcome> UpdateTrainingPlanOutcomeCallable;
 typedef std::future<UpdateTrialOutcome> UpdateTrialOutcomeCallable;
 typedef std::future<UpdateTrialComponentOutcome> UpdateTrialComponentOutcomeCallable;
 typedef std::future<UpdateUserProfileOutcome> UpdateUserProfileOutcomeCallable;
@@ -3301,6 +3305,9 @@ typedef std::function<void(const SageMakerClient*, const Model::UpdateSpaceReque
 typedef std::function<void(const SageMakerClient*, const Model::UpdateTrainingJobRequest&, const Model::UpdateTrainingJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateTrainingJobResponseReceivedHandler;
+typedef std::function<void(const SageMakerClient*, const Model::UpdateTrainingPlanRequest&, const Model::UpdateTrainingPlanOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateTrainingPlanResponseReceivedHandler;
 typedef std::function<void(const SageMakerClient*, const Model::UpdateTrialRequest&, const Model::UpdateTrialOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateTrialResponseReceivedHandler;

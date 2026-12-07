@@ -78,6 +78,13 @@ static const int UNMET_BILLING_PREREQUISITE_HASH = HashingUtils::HashString("UNM
 static const int ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY_HASH =
     HashingUtils::HashString("ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY");
 static const int TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED_HASH = HashingUtils::HashString("TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED");
+static const int ONE_TIME_PASSCODE_NOT_APPLICABLE_HASH = HashingUtils::HashString("ONE_TIME_PASSCODE_NOT_APPLICABLE");
+static const int ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED_HASH = HashingUtils::HashString("ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED");
+static const int INVALID_RESOURCE_STATE_HASH = HashingUtils::HashString("INVALID_RESOURCE_STATE");
+static const int ONE_TIME_PASSCODE_REQUIRED_HASH = HashingUtils::HashString("ONE_TIME_PASSCODE_REQUIRED");
+static const int ONE_TIME_PASSCODE_INVALID_HASH = HashingUtils::HashString("ONE_TIME_PASSCODE_INVALID");
+static const int ONE_TIME_PASSCODE_EXPIRED_HASH = HashingUtils::HashString("ONE_TIME_PASSCODE_EXPIRED");
+static const int ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED_HASH = HashingUtils::HashString("ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED");
 
 ConstraintViolationExceptionReason GetConstraintViolationExceptionReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -177,6 +184,20 @@ ConstraintViolationExceptionReason GetConstraintViolationExceptionReasonForName(
     return ConstraintViolationExceptionReason::ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY;
   } else if (hashCode == TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED_HASH) {
     return ConstraintViolationExceptionReason::TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED;
+  } else if (hashCode == ONE_TIME_PASSCODE_NOT_APPLICABLE_HASH) {
+    return ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_NOT_APPLICABLE;
+  } else if (hashCode == ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED_HASH) {
+    return ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED;
+  } else if (hashCode == INVALID_RESOURCE_STATE_HASH) {
+    return ConstraintViolationExceptionReason::INVALID_RESOURCE_STATE;
+  } else if (hashCode == ONE_TIME_PASSCODE_REQUIRED_HASH) {
+    return ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_REQUIRED;
+  } else if (hashCode == ONE_TIME_PASSCODE_INVALID_HASH) {
+    return ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_INVALID;
+  } else if (hashCode == ONE_TIME_PASSCODE_EXPIRED_HASH) {
+    return ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_EXPIRED;
+  } else if (hashCode == ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED_HASH) {
+    return ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -287,6 +308,20 @@ Aws::String GetNameForConstraintViolationExceptionReason(ConstraintViolationExce
       return "ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY";
     case ConstraintViolationExceptionReason::TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED:
       return "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED";
+    case ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_NOT_APPLICABLE:
+      return "ONE_TIME_PASSCODE_NOT_APPLICABLE";
+    case ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED:
+      return "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED";
+    case ConstraintViolationExceptionReason::INVALID_RESOURCE_STATE:
+      return "INVALID_RESOURCE_STATE";
+    case ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_REQUIRED:
+      return "ONE_TIME_PASSCODE_REQUIRED";
+    case ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_INVALID:
+      return "ONE_TIME_PASSCODE_INVALID";
+    case ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_EXPIRED:
+      return "ONE_TIME_PASSCODE_EXPIRED";
+    case ConstraintViolationExceptionReason::ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED:
+      return "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

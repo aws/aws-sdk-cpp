@@ -61,7 +61,10 @@ class HandshakeResource {
    * recipient.</p> </li> <li> <p> <b>OWNER_EMAIL</b>: Email address for the
    * sender.</p> </li> <li> <p> <b>OWNER_NAME</b>: Name of the sender.</p> </li> <li>
    * <p> <b>NOTES</b>: Additional text included by the sender for the recipient.</p>
-   * </li> </ul>
+   * </li> <li> <p> <b>VERIFICATION_METHOD</b>: Verification required to accept the
+   * handshake. The value <code>ONE_TIME_PASSCODE</code> means the recipient must
+   * specify a one-time passcode in the <code>OneTimePasscode</code> parameter of
+   * <code>AcceptHandshake</code>.</p> </li> </ul>
    */
   inline HandshakeResourceType GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }

@@ -22,6 +22,7 @@ static const int INVALID_STRING_FORMAT_HASH = HashingUtils::HashString("INVALID_
 static const int TOO_MANY_VALUES_HASH = HashingUtils::HashString("TOO_MANY_VALUES");
 static const int ACTION_NOT_PERMITTED_HASH = HashingUtils::HashString("ACTION_NOT_PERMITTED");
 static const int INVALID_ENUM_VALUE_HASH = HashingUtils::HashString("INVALID_ENUM_VALUE");
+static const int INVALID_DATE_RANGE_HASH = HashingUtils::HashString("INVALID_DATE_RANGE");
 
 FieldValidationCode GetFieldValidationCodeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -39,6 +40,8 @@ FieldValidationCode GetFieldValidationCodeForName(const Aws::String& name) {
     return FieldValidationCode::ACTION_NOT_PERMITTED;
   } else if (hashCode == INVALID_ENUM_VALUE_HASH) {
     return FieldValidationCode::INVALID_ENUM_VALUE;
+  } else if (hashCode == INVALID_DATE_RANGE_HASH) {
+    return FieldValidationCode::INVALID_DATE_RANGE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -67,6 +70,8 @@ Aws::String GetNameForFieldValidationCode(FieldValidationCode enumValue) {
       return "ACTION_NOT_PERMITTED";
     case FieldValidationCode::INVALID_ENUM_VALUE:
       return "INVALID_ENUM_VALUE";
+    case FieldValidationCode::INVALID_DATE_RANGE:
+      return "INVALID_DATE_RANGE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

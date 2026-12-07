@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
+#include <aws/workspaces/model/AgenticManagementMode.h>
 
 #include <utility>
 
@@ -85,15 +86,34 @@ class AgenticPersonaConfigurationSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The management mode of the persona configuration.</p>
+   */
+  inline AgenticManagementMode GetAgenticManagementMode() const { return m_agenticManagementMode; }
+  inline bool AgenticManagementModeHasBeenSet() const { return m_agenticManagementModeHasBeenSet; }
+  inline void SetAgenticManagementMode(AgenticManagementMode value) {
+    m_agenticManagementModeHasBeenSet = true;
+    m_agenticManagementMode = value;
+  }
+  inline AgenticPersonaConfigurationSummary& WithAgenticManagementMode(AgenticManagementMode value) {
+    SetAgenticManagementMode(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
   Aws::String m_name;
 
   Aws::String m_description;
+
+  AgenticManagementMode m_agenticManagementMode{AgenticManagementMode::NOT_SET};
   bool m_idHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_agenticManagementModeHasBeenSet = false;
 };
 
 }  // namespace Model

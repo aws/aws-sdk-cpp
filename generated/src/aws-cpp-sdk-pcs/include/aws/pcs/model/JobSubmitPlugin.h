@@ -37,8 +37,8 @@ class JobSubmitPlugin {
   ///@{
   /**
    * <p>A unique name for the plugin. The name can be up to 64 characters long. Valid
-   * characters are letters, numbers, spaces, underscores (<code>_</code>), and
-   * hyphens (<code>-</code>). The first character must be a letter or a number.</p>
+   * characters are letters, numbers, underscores (<code>_</code>), and hyphens
+   * (<code>-</code>). The first character must be a letter or a number.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }

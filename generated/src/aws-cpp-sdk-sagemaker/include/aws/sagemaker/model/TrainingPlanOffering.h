@@ -60,16 +60,16 @@ class TrainingPlanOffering {
   ///@{
   /**
    * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
-   * SageMaker Endpoints, Studio apps) for this training plan offering.</p>
-   * <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A
-   * training plan designed for SageMaker training jobs can only be used to schedule
-   * and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters
-   * can be used exclusively to provide compute resources to a cluster's instance
-   * group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used
-   * exclusively to provide compute resources to SageMaker endpoints for model
-   * deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to
-   * launch JupyterLab and Code Editor apps on reserved training plan capacity.</p>
-   * </li> </ul>
+   * SageMaker Endpoints, Studio apps) for this training plan offering.</p> <p>You
+   * buy a training plan for one target resource. After you buy it, you can associate
+   * the plan with other target resources by using <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
+   * <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run
+   * training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide
+   * compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker
+   * endpoints use the capacity to provide compute resources for model
+   * deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab
+   * and Code Editor apps.</p> </li> </ul>
    */
   inline const Aws::Vector<SageMakerResourceName>& GetTargetResources() const { return m_targetResources; }
   inline bool TargetResourcesHasBeenSet() const { return m_targetResourcesHasBeenSet; }
@@ -86,6 +86,32 @@ class TrainingPlanOffering {
   inline TrainingPlanOffering& AddTargetResources(SageMakerResourceName value) {
     m_targetResourcesHasBeenSet = true;
     m_targetResources.push_back(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The target resources that a training plan bought from this offering can be
+   * associated with by using <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>,
+   * in addition to the offering's target resource.</p>
+   */
+  inline const Aws::Vector<SageMakerResourceName>& GetEligibleResources() const { return m_eligibleResources; }
+  inline bool EligibleResourcesHasBeenSet() const { return m_eligibleResourcesHasBeenSet; }
+  template <typename EligibleResourcesT = Aws::Vector<SageMakerResourceName>>
+  void SetEligibleResources(EligibleResourcesT&& value) {
+    m_eligibleResourcesHasBeenSet = true;
+    m_eligibleResources = std::forward<EligibleResourcesT>(value);
+  }
+  template <typename EligibleResourcesT = Aws::Vector<SageMakerResourceName>>
+  TrainingPlanOffering& WithEligibleResources(EligibleResourcesT&& value) {
+    SetEligibleResources(std::forward<EligibleResourcesT>(value));
+    return *this;
+  }
+  inline TrainingPlanOffering& AddEligibleResources(SageMakerResourceName value) {
+    m_eligibleResourcesHasBeenSet = true;
+    m_eligibleResources.push_back(value);
     return *this;
   }
   ///@}
@@ -227,6 +253,8 @@ class TrainingPlanOffering {
 
   Aws::Vector<SageMakerResourceName> m_targetResources;
 
+  Aws::Vector<SageMakerResourceName> m_eligibleResources;
+
   Aws::Utils::DateTime m_requestedStartTimeAfter{};
 
   Aws::Utils::DateTime m_requestedEndTimeBefore{};
@@ -242,6 +270,7 @@ class TrainingPlanOffering {
   Aws::Vector<ReservedCapacityOffering> m_reservedCapacityOfferings;
   bool m_trainingPlanOfferingIdHasBeenSet = false;
   bool m_targetResourcesHasBeenSet = false;
+  bool m_eligibleResourcesHasBeenSet = false;
   bool m_requestedStartTimeAfterHasBeenSet = false;
   bool m_requestedEndTimeBeforeHasBeenSet = false;
   bool m_durationHoursHasBeenSet = false;

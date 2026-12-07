@@ -30,6 +30,10 @@ DataflowDetail& DataflowDetail::operator=(JsonView jsonValue) {
     m_errorMessage = jsonValue.GetString("errorMessage");
     m_errorMessageHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("dataflowId")) {
+    m_dataflowId = jsonValue.GetString("dataflowId");
+    m_dataflowIdHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue DataflowDetail::Jsonize() const {
 
   if (m_errorMessageHasBeenSet) {
     payload.WithString("errorMessage", m_errorMessage);
+  }
+
+  if (m_dataflowIdHasBeenSet) {
+    payload.WithString("dataflowId", m_dataflowId);
   }
 
   return payload;

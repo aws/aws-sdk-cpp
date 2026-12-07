@@ -17,6 +17,7 @@ namespace AccessDeniedExceptionReasonMapper {
 
 static const int ACCESS_DENIED_HASH = HashingUtils::HashString("ACCESS_DENIED");
 static const int INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE_HASH = HashingUtils::HashString("INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE");
+static const int INCOMPATIBLE_PARTNER_STATE_HASH = HashingUtils::HashString("INCOMPATIBLE_PARTNER_STATE");
 
 AccessDeniedExceptionReason GetAccessDeniedExceptionReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ AccessDeniedExceptionReason GetAccessDeniedExceptionReasonForName(const Aws::Str
     return AccessDeniedExceptionReason::ACCESS_DENIED;
   } else if (hashCode == INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE_HASH) {
     return AccessDeniedExceptionReason::INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE;
+  } else if (hashCode == INCOMPATIBLE_PARTNER_STATE_HASH) {
+    return AccessDeniedExceptionReason::INCOMPATIBLE_PARTNER_STATE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForAccessDeniedExceptionReason(AccessDeniedExceptionReason en
       return "ACCESS_DENIED";
     case AccessDeniedExceptionReason::INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE:
       return "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE";
+    case AccessDeniedExceptionReason::INCOMPATIBLE_PARTNER_STATE:
+      return "INCOMPATIBLE_PARTNER_STATE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -26,6 +26,10 @@ UplinkSpectrumConfig& UplinkSpectrumConfig::operator=(JsonView jsonValue) {
     m_polarization = PolarizationMapper::GetPolarizationForName(jsonValue.GetString("polarization"));
     m_polarizationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("bandwidth")) {
+    m_bandwidth = jsonValue.GetObject("bandwidth");
+    m_bandwidthHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue UplinkSpectrumConfig::Jsonize() const {
 
   if (m_polarizationHasBeenSet) {
     payload.WithString("polarization", PolarizationMapper::GetNameForPolarization(m_polarization));
+  }
+
+  if (m_bandwidthHasBeenSet) {
+    payload.WithObject("bandwidth", m_bandwidth.Jsonize());
   }
 
   return payload;

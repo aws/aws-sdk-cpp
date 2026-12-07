@@ -60,6 +60,7 @@
 #include <aws/workspaces/model/AgenticContextMetadata.h>
 #include <aws/workspaces/model/AgenticContextSummary.h>
 #include <aws/workspaces/model/AgenticContextType.h>
+#include <aws/workspaces/model/AgenticManagementMode.h>
 #include <aws/workspaces/model/AgenticPersonaConfiguration.h>
 #include <aws/workspaces/model/AgenticPersonaConfigurationError.h>
 #include <aws/workspaces/model/AgenticPersonaConfigurationErrorCode.h>

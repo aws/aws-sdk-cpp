@@ -20,7 +20,7 @@ namespace GroundStation {
 namespace Model {
 
 /**
- * <p>Object that describes the frequency.</p><p><h3>See Also:</h3>   <a
+ * <p>Describes the frequency.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/Frequency">AWS
  * API Reference</a></p>
  */
@@ -33,8 +33,12 @@ class Frequency {
 
   ///@{
   /**
-   * <p>Frequency value. Valid values are between 2200 to 2300 MHz and 7750 to 8400
-   * MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+   * <p>Specifies the frequency value. Valid values depend on the antenna
+   * capabilities at the ground station used for the contact. For the frequency
+   * ranges supported at public ground stations, see the <a
+   * href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+   * Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna,
+   * the Dedicated Antenna contract holder can provide this information.</p>
    */
   inline double GetValue() const { return m_value; }
   inline bool ValueHasBeenSet() const { return m_valueHasBeenSet; }

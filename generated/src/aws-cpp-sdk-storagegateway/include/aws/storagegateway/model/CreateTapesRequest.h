@@ -150,10 +150,10 @@ class CreateTapesRequest : public StorageGatewayRequest {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
-   * for Amazon S3 server-side encryption. Storage Gateway does not support
-   * asymmetric CMKs. This value can only be set when <code>KMSEncrypted</code> is
-   * <code>true</code>. Optional.</p>
+   * <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3
+   * server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+   * This value can only be set when <code>KMSEncrypted</code> is <code>true</code>.
+   * Optional.</p>
    */
   inline const Aws::String& GetKMSKey() const { return m_kMSKey; }
   inline bool KMSKeyHasBeenSet() const { return m_kMSKeyHasBeenSet; }

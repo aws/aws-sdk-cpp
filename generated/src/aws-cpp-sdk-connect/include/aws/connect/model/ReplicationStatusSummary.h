@@ -92,15 +92,38 @@ class ReplicationStatusSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The URL that you use to access your Connect Customer instance in this Region.
+   * This value is returned only when <code>ReplicationStatus</code> is
+   * <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>
+   */
+  inline const Aws::String& GetRegionalAccessUrl() const { return m_regionalAccessUrl; }
+  inline bool RegionalAccessUrlHasBeenSet() const { return m_regionalAccessUrlHasBeenSet; }
+  template <typename RegionalAccessUrlT = Aws::String>
+  void SetRegionalAccessUrl(RegionalAccessUrlT&& value) {
+    m_regionalAccessUrlHasBeenSet = true;
+    m_regionalAccessUrl = std::forward<RegionalAccessUrlT>(value);
+  }
+  template <typename RegionalAccessUrlT = Aws::String>
+  ReplicationStatusSummary& WithRegionalAccessUrl(RegionalAccessUrlT&& value) {
+    SetRegionalAccessUrl(std::forward<RegionalAccessUrlT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_region;
 
   InstanceReplicationStatus m_replicationStatus{InstanceReplicationStatus::NOT_SET};
 
   Aws::String m_replicationStatusReason;
+
+  Aws::String m_regionalAccessUrl;
   bool m_regionHasBeenSet = false;
   bool m_replicationStatusHasBeenSet = false;
   bool m_replicationStatusReasonHasBeenSet = false;
+  bool m_regionalAccessUrlHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -26,6 +26,12 @@ static const int LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY_HASH =
     HashingUtils::HashString("LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY");
 static const int LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY_HASH =
     HashingUtils::HashString("LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY");
+static const int LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN_HASH =
+    HashingUtils::HashString("LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN");
+static const int LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN_HASH =
+    HashingUtils::HashString("LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN");
+static const int LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR_HASH =
+    HashingUtils::HashString("LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR");
 
 ServiceQuotaExceededExceptionReason GetServiceQuotaExceededExceptionReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -43,6 +49,12 @@ ServiceQuotaExceededExceptionReason GetServiceQuotaExceededExceptionReasonForNam
     return ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY;
   } else if (hashCode == LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY_HASH) {
     return ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY;
+  } else if (hashCode == LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN_HASH) {
+    return ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN;
+  } else if (hashCode == LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN_HASH) {
+    return ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN;
+  } else if (hashCode == LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR_HASH) {
+    return ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -71,6 +83,12 @@ Aws::String GetNameForServiceQuotaExceededExceptionReason(ServiceQuotaExceededEx
       return "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY";
     case ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY:
       return "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY";
+    case ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN:
+      return "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN";
+    case ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN:
+      return "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN";
+    case ServiceQuotaExceededExceptionReason::LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR:
+      return "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

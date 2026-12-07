@@ -83,15 +83,36 @@ class DataflowDetail {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The UUID of the dataflow.</p>
+   */
+  inline const Aws::String& GetDataflowId() const { return m_dataflowId; }
+  inline bool DataflowIdHasBeenSet() const { return m_dataflowIdHasBeenSet; }
+  template <typename DataflowIdT = Aws::String>
+  void SetDataflowId(DataflowIdT&& value) {
+    m_dataflowIdHasBeenSet = true;
+    m_dataflowId = std::forward<DataflowIdT>(value);
+  }
+  template <typename DataflowIdT = Aws::String>
+  DataflowDetail& WithDataflowId(DataflowIdT&& value) {
+    SetDataflowId(std::forward<DataflowIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Source m_source;
 
   Destination m_destination;
 
   Aws::String m_errorMessage;
+
+  Aws::String m_dataflowId;
   bool m_sourceHasBeenSet = false;
   bool m_destinationHasBeenSet = false;
   bool m_errorMessageHasBeenSet = false;
+  bool m_dataflowIdHasBeenSet = false;
 };
 
 }  // namespace Model

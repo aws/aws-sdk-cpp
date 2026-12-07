@@ -94,6 +94,14 @@ DescribeTrainingPlanResult& DescribeTrainingPlanResult::operator=(const Aws::Ama
     }
     m_targetResourcesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ResourceAssociations")) {
+    Aws::Utils::Array<JsonView> resourceAssociationsJsonList = jsonValue.GetArray("ResourceAssociations");
+    for (unsigned resourceAssociationsIndex = 0; resourceAssociationsIndex < resourceAssociationsJsonList.GetLength();
+         ++resourceAssociationsIndex) {
+      m_resourceAssociations.push_back(resourceAssociationsJsonList[resourceAssociationsIndex].AsObject());
+    }
+    m_resourceAssociationsHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("ReservedCapacitySummaries")) {
     Aws::Utils::Array<JsonView> reservedCapacitySummariesJsonList = jsonValue.GetArray("ReservedCapacitySummaries");
     for (unsigned reservedCapacitySummariesIndex = 0; reservedCapacitySummariesIndex < reservedCapacitySummariesJsonList.GetLength();

@@ -30,6 +30,14 @@ TrainingPlanOffering& TrainingPlanOffering::operator=(JsonView jsonValue) {
     }
     m_targetResourcesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("EligibleResources")) {
+    Aws::Utils::Array<JsonView> eligibleResourcesJsonList = jsonValue.GetArray("EligibleResources");
+    for (unsigned eligibleResourcesIndex = 0; eligibleResourcesIndex < eligibleResourcesJsonList.GetLength(); ++eligibleResourcesIndex) {
+      m_eligibleResources.push_back(
+          SageMakerResourceNameMapper::GetSageMakerResourceNameForName(eligibleResourcesJsonList[eligibleResourcesIndex].AsString()));
+    }
+    m_eligibleResourcesHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("RequestedStartTimeAfter")) {
     m_requestedStartTimeAfter = jsonValue.GetDouble("RequestedStartTimeAfter");
     m_requestedStartTimeAfterHasBeenSet = true;
@@ -79,6 +87,15 @@ JsonValue TrainingPlanOffering::Jsonize() const {
           SageMakerResourceNameMapper::GetNameForSageMakerResourceName(m_targetResources[targetResourcesIndex]));
     }
     payload.WithArray("TargetResources", std::move(targetResourcesJsonList));
+  }
+
+  if (m_eligibleResourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> eligibleResourcesJsonList(m_eligibleResources.size());
+    for (unsigned eligibleResourcesIndex = 0; eligibleResourcesIndex < eligibleResourcesJsonList.GetLength(); ++eligibleResourcesIndex) {
+      eligibleResourcesJsonList[eligibleResourcesIndex].AsString(
+          SageMakerResourceNameMapper::GetNameForSageMakerResourceName(m_eligibleResources[eligibleResourcesIndex]));
+    }
+    payload.WithArray("EligibleResources", std::move(eligibleResourcesJsonList));
   }
 
   if (m_requestedStartTimeAfterHasBeenSet) {

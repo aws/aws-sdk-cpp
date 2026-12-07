@@ -27,6 +27,12 @@ static const int VERIFICATION_NOT_FOUND_HASH = HashingUtils::HashString("VERIFIC
 static const int QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND_HASH = HashingUtils::HashString("QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND");
 static const int QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND_HASH =
     HashingUtils::HashString("QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND");
+static const int BUSINESS_PLAN_NOT_FOUND_HASH = HashingUtils::HashString("BUSINESS_PLAN_NOT_FOUND");
+static const int BUSINESS_PLAN_ITEM_NOT_FOUND_HASH = HashingUtils::HashString("BUSINESS_PLAN_ITEM_NOT_FOUND");
+static const int BUSINESS_PLAN_ATTACHMENT_NOT_FOUND_HASH = HashingUtils::HashString("BUSINESS_PLAN_ATTACHMENT_NOT_FOUND");
+static const int BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND_HASH = HashingUtils::HashString("BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND");
+static const int BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND_HASH =
+    HashingUtils::HashString("BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND");
 
 ResourceNotFoundExceptionReason GetResourceNotFoundExceptionReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -52,6 +58,16 @@ ResourceNotFoundExceptionReason GetResourceNotFoundExceptionReasonForName(const 
     return ResourceNotFoundExceptionReason::QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND;
   } else if (hashCode == QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND_HASH) {
     return ResourceNotFoundExceptionReason::QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND;
+  } else if (hashCode == BUSINESS_PLAN_NOT_FOUND_HASH) {
+    return ResourceNotFoundExceptionReason::BUSINESS_PLAN_NOT_FOUND;
+  } else if (hashCode == BUSINESS_PLAN_ITEM_NOT_FOUND_HASH) {
+    return ResourceNotFoundExceptionReason::BUSINESS_PLAN_ITEM_NOT_FOUND;
+  } else if (hashCode == BUSINESS_PLAN_ATTACHMENT_NOT_FOUND_HASH) {
+    return ResourceNotFoundExceptionReason::BUSINESS_PLAN_ATTACHMENT_NOT_FOUND;
+  } else if (hashCode == BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND_HASH) {
+    return ResourceNotFoundExceptionReason::BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND;
+  } else if (hashCode == BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND_HASH) {
+    return ResourceNotFoundExceptionReason::BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -88,6 +104,16 @@ Aws::String GetNameForResourceNotFoundExceptionReason(ResourceNotFoundExceptionR
       return "QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND";
     case ResourceNotFoundExceptionReason::QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND:
       return "QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND";
+    case ResourceNotFoundExceptionReason::BUSINESS_PLAN_NOT_FOUND:
+      return "BUSINESS_PLAN_NOT_FOUND";
+    case ResourceNotFoundExceptionReason::BUSINESS_PLAN_ITEM_NOT_FOUND:
+      return "BUSINESS_PLAN_ITEM_NOT_FOUND";
+    case ResourceNotFoundExceptionReason::BUSINESS_PLAN_ATTACHMENT_NOT_FOUND:
+      return "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND";
+    case ResourceNotFoundExceptionReason::BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND:
+      return "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND";
+    case ResourceNotFoundExceptionReason::BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND:
+      return "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

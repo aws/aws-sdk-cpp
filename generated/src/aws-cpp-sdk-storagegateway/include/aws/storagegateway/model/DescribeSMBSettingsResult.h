@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/storagegateway/StorageGateway_EXPORTS.h>
 #include <aws/storagegateway/model/ActiveDirectoryStatus.h>
+#include <aws/storagegateway/model/SMBLdapsSettings.h>
 #include <aws/storagegateway/model/SMBLocalGroups.h>
 #include <aws/storagegateway/model/SMBSecurityStrategy.h>
 
@@ -177,6 +178,26 @@ class DescribeSMBSettingsResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The transport that is set for the gateway's communication with your Active
+   * Directory domain controllers, and details of the certificates in the certificate
+   * authority (CA) certificate bundle that the gateway stores for LDAPS. Only
+   * supported for Amazon S3 File Gateways.</p>
+   */
+  inline const SMBLdapsSettings& GetSMBLdapsSettings() const { return m_sMBLdapsSettings; }
+  template <typename SMBLdapsSettingsT = SMBLdapsSettings>
+  void SetSMBLdapsSettings(SMBLdapsSettingsT&& value) {
+    m_sMBLdapsSettingsHasBeenSet = true;
+    m_sMBLdapsSettings = std::forward<SMBLdapsSettingsT>(value);
+  }
+  template <typename SMBLdapsSettingsT = SMBLdapsSettings>
+  DescribeSMBSettingsResult& WithSMBLdapsSettings(SMBLdapsSettingsT&& value) {
+    SetSMBLdapsSettings(std::forward<SMBLdapsSettingsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -207,6 +228,8 @@ class DescribeSMBSettingsResult {
 
   SMBLocalGroups m_sMBLocalGroups;
 
+  SMBLdapsSettings m_sMBLdapsSettings;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_gatewayARNHasBeenSet = false;
@@ -216,6 +239,7 @@ class DescribeSMBSettingsResult {
   bool m_sMBSecurityStrategyHasBeenSet = false;
   bool m_fileSharesVisibleHasBeenSet = false;
   bool m_sMBLocalGroupsHasBeenSet = false;
+  bool m_sMBLdapsSettingsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

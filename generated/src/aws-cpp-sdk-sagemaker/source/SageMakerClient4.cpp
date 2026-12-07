@@ -68,6 +68,7 @@
 #include <aws/sagemaker/model/UpdateProjectRequest.h>
 #include <aws/sagemaker/model/UpdateSpaceRequest.h>
 #include <aws/sagemaker/model/UpdateTrainingJobRequest.h>
+#include <aws/sagemaker/model/UpdateTrainingPlanRequest.h>
 #include <aws/sagemaker/model/UpdateTrialComponentRequest.h>
 #include <aws/sagemaker/model/UpdateTrialRequest.h>
 #include <aws/sagemaker/model/UpdateUserProfileRequest.h>
@@ -364,6 +365,12 @@ UpdateTrainingJobOutcome SageMakerClient::UpdateTrainingJob(const UpdateTraining
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateTrainingJobOutcome(result.GetResultWithOwnership())
                             : UpdateTrainingJobOutcome(std::move(result.GetError()));
+}
+
+UpdateTrainingPlanOutcome SageMakerClient::UpdateTrainingPlan(const UpdateTrainingPlanRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateTrainingPlanOutcome(result.GetResultWithOwnership())
+                            : UpdateTrainingPlanOutcome(std::move(result.GetError()));
 }
 
 UpdateTrialOutcome SageMakerClient::UpdateTrial(const UpdateTrialRequest& request) const {

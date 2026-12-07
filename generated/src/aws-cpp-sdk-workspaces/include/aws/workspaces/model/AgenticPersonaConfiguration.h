@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
+#include <aws/workspaces/model/AgenticManagementMode.h>
 
 #include <utility>
 
@@ -233,6 +234,24 @@ class AgenticPersonaConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code>
+   * or <code>SELF_MANAGED</code>. For what each value means, see
+   * <code>CreateAgenticPersonaConfiguration</code>.</p>
+   */
+  inline AgenticManagementMode GetAgenticManagementMode() const { return m_agenticManagementMode; }
+  inline bool AgenticManagementModeHasBeenSet() const { return m_agenticManagementModeHasBeenSet; }
+  inline void SetAgenticManagementMode(AgenticManagementMode value) {
+    m_agenticManagementModeHasBeenSet = true;
+    m_agenticManagementMode = value;
+  }
+  inline AgenticPersonaConfiguration& WithAgenticManagementMode(AgenticManagementMode value) {
+    SetAgenticManagementMode(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
@@ -253,6 +272,8 @@ class AgenticPersonaConfiguration {
   Aws::String m_workspaceEnforcedPolicyId;
 
   Aws::String m_agentEnforcedPolicyId;
+
+  AgenticManagementMode m_agenticManagementMode{AgenticManagementMode::NOT_SET};
   bool m_idHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
@@ -263,6 +284,7 @@ class AgenticPersonaConfiguration {
   bool m_createdAtHasBeenSet = false;
   bool m_workspaceEnforcedPolicyIdHasBeenSet = false;
   bool m_agentEnforcedPolicyIdHasBeenSet = false;
+  bool m_agenticManagementModeHasBeenSet = false;
 };
 
 }  // namespace Model

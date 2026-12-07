@@ -111,7 +111,8 @@ class DescribeTableRequest : public RedshiftDataAPIServiceRequest {
   ///@{
   /**
    * <p>A database name. The connected database is specified when you connect with
-   * your authentication credentials. </p>
+   * your authentication credentials. This parameter isn't supported when connecting
+   * to Amazon Redshift Serverless with express configuration.</p>
    */
   inline const Aws::String& GetConnectedDatabase() const { return m_connectedDatabase; }
   inline bool ConnectedDatabaseHasBeenSet() const { return m_connectedDatabaseHasBeenSet; }

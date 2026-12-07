@@ -20,7 +20,7 @@ namespace GroundStation {
 namespace Model {
 
 /**
- * <p>Object that describes the frequency bandwidth. </p><p><h3>See Also:</h3>   <a
+ * <p>Describes the signal bandwidth.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/FrequencyBandwidth">AWS
  * API Reference</a></p>
  */
@@ -33,13 +33,13 @@ class FrequencyBandwidth {
 
   ///@{
   /**
-   * <p>Frequency bandwidth value. AWS Ground Station currently has the following
-   * bandwidth limitations:</p> <ul> <li> <p>For
-   * <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz
-   * to 650 MHz.</p> </li> <li> <p>For <code>AntennaDownlinkconfig</code>, valid
-   * values are between 10 kHz to 54 MHz.</p> </li> <li> <p>For
-   * <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p>
-   * </li> </ul>
+   * <p>Specifies the signal bandwidth value. Valid values depend on the
+   * <code>Config</code> type and on the antenna capabilities at the ground station
+   * used for the contact. For the bandwidths supported at public ground stations,
+   * see the <a
+   * href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+   * Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna,
+   * the Dedicated Antenna contract holder can provide this information.</p>
    */
   inline double GetValue() const { return m_value; }
   inline bool ValueHasBeenSet() const { return m_valueHasBeenSet; }
@@ -55,7 +55,7 @@ class FrequencyBandwidth {
 
   ///@{
   /**
-   * <p>Frequency bandwidth units.</p>
+   * <p>Signal bandwidth units.</p>
    */
   inline BandwidthUnits GetUnits() const { return m_units; }
   inline bool UnitsHasBeenSet() const { return m_unitsHasBeenSet; }

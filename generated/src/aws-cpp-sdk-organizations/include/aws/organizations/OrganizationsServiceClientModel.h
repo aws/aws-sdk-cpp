@@ -77,6 +77,7 @@
 #include <aws/organizations/model/ListTagsForResourceResult.h>
 #include <aws/organizations/model/ListTargetsForPolicyResult.h>
 #include <aws/organizations/model/PutResourcePolicyResult.h>
+#include <aws/organizations/model/ResendOneTimePasscodeResult.h>
 #include <aws/organizations/model/TerminateResponsibilityTransferResult.h>
 #include <aws/organizations/model/UpdateOrganizationalUnitResult.h>
 #include <aws/organizations/model/UpdatePolicyResult.h>
@@ -171,6 +172,7 @@ class MoveAccountRequest;
 class PutResourcePolicyRequest;
 class RegisterDelegatedAdministratorRequest;
 class RemoveAccountFromOrganizationRequest;
+class ResendOneTimePasscodeRequest;
 class TagResourceRequest;
 class TerminateResponsibilityTransferRequest;
 class UntagResourceRequest;
@@ -238,6 +240,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, OrganizationsError> MoveAccountOutcom
 typedef Aws::Utils::Outcome<PutResourcePolicyResult, OrganizationsError> PutResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, OrganizationsError> RegisterDelegatedAdministratorOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, OrganizationsError> RemoveAccountFromOrganizationOutcome;
+typedef Aws::Utils::Outcome<ResendOneTimePasscodeResult, OrganizationsError> ResendOneTimePasscodeOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, OrganizationsError> TagResourceOutcome;
 typedef Aws::Utils::Outcome<TerminateResponsibilityTransferResult, OrganizationsError> TerminateResponsibilityTransferOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, OrganizationsError> UntagResourceOutcome;
@@ -304,6 +307,7 @@ typedef std::future<MoveAccountOutcome> MoveAccountOutcomeCallable;
 typedef std::future<PutResourcePolicyOutcome> PutResourcePolicyOutcomeCallable;
 typedef std::future<RegisterDelegatedAdministratorOutcome> RegisterDelegatedAdministratorOutcomeCallable;
 typedef std::future<RemoveAccountFromOrganizationOutcome> RemoveAccountFromOrganizationOutcomeCallable;
+typedef std::future<ResendOneTimePasscodeOutcome> ResendOneTimePasscodeOutcomeCallable;
 typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
 typedef std::future<TerminateResponsibilityTransferOutcome> TerminateResponsibilityTransferOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
@@ -500,6 +504,9 @@ typedef std::function<void(const OrganizationsClient*, const Model::RemoveAccoun
                            const Model::RemoveAccountFromOrganizationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RemoveAccountFromOrganizationResponseReceivedHandler;
+typedef std::function<void(const OrganizationsClient*, const Model::ResendOneTimePasscodeRequest&,
+                           const Model::ResendOneTimePasscodeOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ResendOneTimePasscodeResponseReceivedHandler;
 typedef std::function<void(const OrganizationsClient*, const Model::TagResourceRequest&, const Model::TagResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     TagResourceResponseReceivedHandler;

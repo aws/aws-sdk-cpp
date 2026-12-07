@@ -19,6 +19,10 @@ Aws::String AcceptHandshakeRequest::SerializePayload() const {
     payload.WithString("HandshakeId", m_handshakeId);
   }
 
+  if (m_oneTimePasscodeHasBeenSet) {
+    payload.WithString("OneTimePasscode", m_oneTimePasscode);
+  }
+
   return payload.View().WriteReadable();
 }
 

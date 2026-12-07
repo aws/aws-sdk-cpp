@@ -115,8 +115,10 @@ class AWS_GROUNDSTATION_API GroundStationClient : public Aws::Client::AWSJsonCli
 
   /**
    * <p>Creates a <code>Config</code> with the specified <code>configData</code>
-   * parameters.</p> <p>Only one type of <code>configData</code> can be
-   * specified.</p><p><h3>See Also:</h3>   <a
+   * parameters.</p> <p>If you omit <code>bandwidth</code> from an
+   * <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth
+   * of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can
+   * be specified.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/CreateConfig">AWS
    * API Reference</a></p>
    */

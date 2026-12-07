@@ -49,9 +49,30 @@ class UpdateGatewaySoftwareNowRequest : public StorageGatewayRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The available software version that you want to update the gateway to.</p>
+   */
+  inline const Aws::String& GetTargetSoftwareVersion() const { return m_targetSoftwareVersion; }
+  inline bool TargetSoftwareVersionHasBeenSet() const { return m_targetSoftwareVersionHasBeenSet; }
+  template <typename TargetSoftwareVersionT = Aws::String>
+  void SetTargetSoftwareVersion(TargetSoftwareVersionT&& value) {
+    m_targetSoftwareVersionHasBeenSet = true;
+    m_targetSoftwareVersion = std::forward<TargetSoftwareVersionT>(value);
+  }
+  template <typename TargetSoftwareVersionT = Aws::String>
+  UpdateGatewaySoftwareNowRequest& WithTargetSoftwareVersion(TargetSoftwareVersionT&& value) {
+    SetTargetSoftwareVersion(std::forward<TargetSoftwareVersionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_gatewayARN;
+
+  Aws::String m_targetSoftwareVersion;
   bool m_gatewayARNHasBeenSet = false;
+  bool m_targetSoftwareVersionHasBeenSet = false;
 };
 
 }  // namespace Model

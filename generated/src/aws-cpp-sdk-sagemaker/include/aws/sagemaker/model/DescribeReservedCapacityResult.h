@@ -98,6 +98,24 @@ class DescribeReservedCapacityResult {
 
   ///@{
   /**
+   * <p>The ID of the Availability Zone where the reserved capacity is provisioned,
+   * for example <code>usw2-az1</code>.</p>
+   */
+  inline const Aws::String& GetAvailabilityZoneId() const { return m_availabilityZoneId; }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  void SetAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    m_availabilityZoneIdHasBeenSet = true;
+    m_availabilityZoneId = std::forward<AvailabilityZoneIdT>(value);
+  }
+  template <typename AvailabilityZoneIdT = Aws::String>
+  DescribeReservedCapacityResult& WithAvailabilityZoneId(AvailabilityZoneIdT&& value) {
+    SetAvailabilityZoneId(std::forward<AvailabilityZoneIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The total duration of the reserved capacity in hours.</p>
    */
   inline long long GetDurationHours() const { return m_durationHours; }
@@ -265,6 +283,8 @@ class DescribeReservedCapacityResult {
 
   Aws::String m_availabilityZone;
 
+  Aws::String m_availabilityZoneId;
+
   long long m_durationHours{0};
 
   long long m_durationMinutes{0};
@@ -289,6 +309,7 @@ class DescribeReservedCapacityResult {
   bool m_reservedCapacityTypeHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_availabilityZoneHasBeenSet = false;
+  bool m_availabilityZoneIdHasBeenSet = false;
   bool m_durationHoursHasBeenSet = false;
   bool m_durationMinutesHasBeenSet = false;
   bool m_startTimeHasBeenSet = false;

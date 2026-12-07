@@ -53,7 +53,9 @@ class ListDatabasesRequest : public RedshiftDataAPIServiceRequest {
   ///@{
   /**
    * <p>The name of the database. This parameter is required when authenticating
-   * using either Secrets Manager or temporary credentials. </p>
+   * using either Secrets Manager or temporary credentials. This parameter isn't
+   * supported when connecting to Amazon Redshift Serverless with express
+   * configuration.</p>
    */
   inline const Aws::String& GetDatabase() const { return m_database; }
   inline bool DatabaseHasBeenSet() const { return m_databaseHasBeenSet; }

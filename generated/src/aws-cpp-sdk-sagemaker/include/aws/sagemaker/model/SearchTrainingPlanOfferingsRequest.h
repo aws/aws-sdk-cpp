@@ -165,16 +165,19 @@ class SearchTrainingPlanOfferingsRequest : public SageMakerRequest {
   ///@{
   /**
    * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
-   * SageMaker Endpoints, Studio apps) to search for in the offerings.</p>
-   * <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A
-   * training plan designed for SageMaker training jobs can only be used to schedule
-   * and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters
-   * can be used exclusively to provide compute resources to a cluster's instance
-   * group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used
-   * exclusively to provide compute resources to SageMaker endpoints for model
-   * deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to
-   * launch JupyterLab and Code Editor apps on reserved training plan capacity.</p>
-   * </li> </ul>
+   * SageMaker Endpoints, Studio apps) to search for in the offerings.</p> <p>You buy
+   * a training plan for one target resource. After you buy it, you can associate the
+   * plan with other target resources by using <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
+   * <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run
+   * training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide
+   * compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker
+   * endpoints use the capacity to provide compute resources for model
+   * deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab
+   * and Code Editor apps.</p> </li> </ul> <p>SageMaker searches for offerings for
+   * the first target resource in the list. Each offering's
+   * <code>EligibleResources</code> lists the target resources that you can associate
+   * with a plan bought from that offering.</p>
    */
   inline const Aws::Vector<SageMakerResourceName>& GetTargetResources() const { return m_targetResources; }
   inline bool TargetResourcesHasBeenSet() const { return m_targetResourcesHasBeenSet; }

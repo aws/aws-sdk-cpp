@@ -41,6 +41,9 @@ Aws::String CreateAgenticPersonaConfigurationRequest::SerializePayload() const {
   if (m_agentEnforcedPolicyIdHasBeenSet) {
     mapSize++;
   }
+  if (m_agenticManagementModeHasBeenSet) {
+    mapSize++;
+  }
   if (m_tagsHasBeenSet) {
     mapSize++;
   }
@@ -94,6 +97,12 @@ Aws::String CreateAgenticPersonaConfigurationRequest::SerializePayload() const {
   if (m_agentEnforcedPolicyIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgentEnforcedPolicyId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_agentEnforcedPolicyId.c_str()));
+  }
+
+  if (m_agenticManagementModeHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgenticManagementMode"));
+    encoder.WriteText(
+        Aws::Crt::ByteCursorFromCString(AgenticManagementModeMapper::GetNameForAgenticManagementMode(m_agenticManagementMode).c_str()));
   }
 
   if (m_tagsHasBeenSet) {

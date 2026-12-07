@@ -52,6 +52,12 @@ class StartCacheReportRequest : public StorageGatewayRequest {
   ///@{
   /**
    * <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+   *  <p>The IAM role you specify must have the following permissions to write
+   * objects and stop multipart uploads to the report bucket:</p> <ul> <li> <p>
+   * <code>s3:PutObject</code> </p> </li> <li> <p>
+   * <code>s3:AbortMultipartUpload</code> </p> </li> </ul> <p>The role must also
+   * allow the <code>storagegateway.amazonaws.com</code> service to assume the role
+   * using the <code>sts:AssumeRole</code> action.</p>
    */
   inline const Aws::String& GetRole() const { return m_role; }
   inline bool RoleHasBeenSet() const { return m_roleHasBeenSet; }
@@ -109,8 +115,12 @@ class StartCacheReportRequest : public StorageGatewayRequest {
 
   ///@{
   /**
-   * <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want
-   * to save the cache report. Optional.</p>
+   * <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where
+   * you want to save the cache report. Optional.</p>  <p>If your file share
+   * uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend
+   * using the same VPC in your <code>StartCacheReport</code> request. Cache report
+   * creation will fail if the gateway can't connect to the Amazon S3 bucket for any
+   * reason, including invalid VPC configuration.</p>
    */
   inline const Aws::String& GetVPCEndpointDNSName() const { return m_vPCEndpointDNSName; }
   inline bool VPCEndpointDNSNameHasBeenSet() const { return m_vPCEndpointDNSNameHasBeenSet; }

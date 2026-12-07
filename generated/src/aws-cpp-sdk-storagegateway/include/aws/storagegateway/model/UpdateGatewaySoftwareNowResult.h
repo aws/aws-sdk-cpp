@@ -49,6 +49,23 @@ class UpdateGatewaySoftwareNowResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The available software version that you want to update the gateway to.</p>
+   */
+  inline const Aws::String& GetTargetSoftwareVersion() const { return m_targetSoftwareVersion; }
+  template <typename TargetSoftwareVersionT = Aws::String>
+  void SetTargetSoftwareVersion(TargetSoftwareVersionT&& value) {
+    m_targetSoftwareVersionHasBeenSet = true;
+    m_targetSoftwareVersion = std::forward<TargetSoftwareVersionT>(value);
+  }
+  template <typename TargetSoftwareVersionT = Aws::String>
+  UpdateGatewaySoftwareNowResult& WithTargetSoftwareVersion(TargetSoftwareVersionT&& value) {
+    SetTargetSoftwareVersion(std::forward<TargetSoftwareVersionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -67,9 +84,12 @@ class UpdateGatewaySoftwareNowResult {
  private:
   Aws::String m_gatewayARN;
 
+  Aws::String m_targetSoftwareVersion;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_gatewayARNHasBeenSet = false;
+  bool m_targetSoftwareVersionHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -50,6 +50,10 @@ DescribeSMBSettingsResult& DescribeSMBSettingsResult::operator=(const Aws::Amazo
     m_sMBLocalGroups = jsonValue.GetObject("SMBLocalGroups");
     m_sMBLocalGroupsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("SMBLdapsSettings")) {
+    m_sMBLdapsSettings = jsonValue.GetObject("SMBLdapsSettings");
+    m_sMBLdapsSettingsHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

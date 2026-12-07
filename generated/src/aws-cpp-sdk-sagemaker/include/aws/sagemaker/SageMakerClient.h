@@ -3073,7 +3073,10 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
    * infrastructure. </p> <p> <b>How it works</b> </p> <p>Plans can be created for
    * specific resources such as SageMaker Training Jobs or SageMaker HyperPod
    * clusters, automatically provisioning resources, setting up infrastructure,
-   * executing workloads, and handling infrastructure failures.</p> <p> <b>Plan
+   * executing workloads, and handling infrastructure failures.</p> <p>After you
+   * create a plan, you can associate it with more target resources by using <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>,
+   * so that several types of workloads can use one plan's capacity.</p> <p> <b>Plan
    * creation workflow</b> </p> <ul> <li> <p>Users search for available plan
    * offerings based on their requirements (e.g., instance type, count, start time,
    * duration) using the <code> <a
@@ -13784,6 +13787,53 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   void UpdateTrainingJobAsync(const UpdateTrainingJobRequestT& request, const UpdateTrainingJobResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SageMakerClient::UpdateTrainingJob, request, handler, context);
+  }
+
+  /**
+   * <p>Use this operation to update a training plan. You can update the target
+   * resources that the plan is associated with: add a target resource so that more
+   * than one type of workload can use the plan's capacity, or remove one. Specify
+   * the complete list of target resources that you want the plan to have. Your list
+   * must differ from the plan's current list by exactly one target resource.</p>
+   * <p>When you add a target resource, the status of its association is
+   * <code>Pending</code> until the target resource can use the plan's capacity, and
+   * then <code>Active</code>. If the association fails, its status is
+   * <code>Failed</code>. To try again, call UpdateTrainingPlan with the same list.
+   * To check the status, call <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html">DescribeTrainingPlan</a>
+   * and look at <code>ResourceAssociations</code>. To find which target resources a
+   * training plan offering supports, see <code>EligibleResources</code> in the
+   * response of <a
+   * href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a>.</p>
+   * <p>The following rules apply:</p> <ul> <li> <p>Only the account that owns the
+   * training plan can update it.</p> </li> <li> <p>The plan's status must be
+   * <code>Scheduled</code> (bought, and waiting for its start time) or
+   * <code>Active</code> (its capacity is available now).</p> </li> <li> <p>You can't
+   * remove the target resource that the plan was bought for.</p> </li> <li> <p>You
+   * can't change the target resources of an UltraServer plan.</p> </li>
+   * </ul><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlan">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateTrainingPlanOutcome UpdateTrainingPlan(const Model::UpdateTrainingPlanRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateTrainingPlan that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateTrainingPlanRequestT = Model::UpdateTrainingPlanRequest>
+  Model::UpdateTrainingPlanOutcomeCallable UpdateTrainingPlanCallable(const UpdateTrainingPlanRequestT& request) const {
+    return SubmitCallable(&SageMakerClient::UpdateTrainingPlan, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateTrainingPlan that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateTrainingPlanRequestT = Model::UpdateTrainingPlanRequest>
+  void UpdateTrainingPlanAsync(const UpdateTrainingPlanRequestT& request, const UpdateTrainingPlanResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SageMakerClient::UpdateTrainingPlan, request, handler, context);
   }
 
   /**

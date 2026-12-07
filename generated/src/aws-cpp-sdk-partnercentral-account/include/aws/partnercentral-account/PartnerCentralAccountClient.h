@@ -146,6 +146,97 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
   }
 
   /**
+   * <p>Links an item in a business plan to an opportunity or a campaign in AWS
+   * Partner Central. If the link already exists, the request succeeds without
+   * changing anything. You can link items in a plan of any status, and each item can
+   * have up to 20 associations.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AssociateBusinessPlan">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateBusinessPlanOutcome AssociateBusinessPlan(const Model::AssociateBusinessPlanRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateBusinessPlan that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename AssociateBusinessPlanRequestT = Model::AssociateBusinessPlanRequest>
+  Model::AssociateBusinessPlanOutcomeCallable AssociateBusinessPlanCallable(const AssociateBusinessPlanRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::AssociateBusinessPlan, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateBusinessPlan that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AssociateBusinessPlanRequestT = Model::AssociateBusinessPlanRequest>
+  void AssociateBusinessPlanAsync(const AssociateBusinessPlanRequestT& request, const AssociateBusinessPlanResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::AssociateBusinessPlan, request, handler, context);
+  }
+
+  /**
+   * <p>Cancels a business plan in <code>DRAFT</code>, <code>IN_REVIEW</code>, or
+   * <code>ACTIVE</code> status and returns the canceled plan. You can't undo this
+   * action. Canceling an <code>IN_REVIEW</code> plan also cancels its open
+   * submission task.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlan">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CancelBusinessPlanOutcome CancelBusinessPlan(const Model::CancelBusinessPlanRequest& request) const;
+
+  /**
+   * A Callable wrapper for CancelBusinessPlan that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CancelBusinessPlanRequestT = Model::CancelBusinessPlanRequest>
+  Model::CancelBusinessPlanOutcomeCallable CancelBusinessPlanCallable(const CancelBusinessPlanRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::CancelBusinessPlan, request);
+  }
+
+  /**
+   * An Async wrapper for CancelBusinessPlan that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CancelBusinessPlanRequestT = Model::CancelBusinessPlanRequest>
+  void CancelBusinessPlanAsync(const CancelBusinessPlanRequestT& request, const CancelBusinessPlanResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::CancelBusinessPlan, request, handler, context);
+  }
+
+  /**
+   * <p>Cancels the open submission task of a business plan, which withdraws the plan
+   * from review. The task status changes to <code>CANCELED</code>, and the plan
+   * returns from <code>IN_REVIEW</code> to <code>DRAFT</code> status. You can cancel
+   * only the plan's most recent submission task, and only while its status is
+   * <code>IN_PROGRESS</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlanSubmissionTask">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CancelBusinessPlanSubmissionTaskOutcome CancelBusinessPlanSubmissionTask(
+      const Model::CancelBusinessPlanSubmissionTaskRequest& request) const;
+
+  /**
+   * A Callable wrapper for CancelBusinessPlanSubmissionTask that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename CancelBusinessPlanSubmissionTaskRequestT = Model::CancelBusinessPlanSubmissionTaskRequest>
+  Model::CancelBusinessPlanSubmissionTaskOutcomeCallable CancelBusinessPlanSubmissionTaskCallable(
+      const CancelBusinessPlanSubmissionTaskRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::CancelBusinessPlanSubmissionTask, request);
+  }
+
+  /**
+   * An Async wrapper for CancelBusinessPlanSubmissionTask that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename CancelBusinessPlanSubmissionTaskRequestT = Model::CancelBusinessPlanSubmissionTaskRequest>
+  void CancelBusinessPlanSubmissionTaskAsync(const CancelBusinessPlanSubmissionTaskRequestT& request,
+                                             const CancelBusinessPlanSubmissionTaskResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::CancelBusinessPlanSubmissionTask, request, handler, context);
+  }
+
+  /**
    * <p>Cancels an existing connection between partners, terminating the partnership
    * relationship.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelConnection">AWS
@@ -231,6 +322,78 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
   }
 
   /**
+   * <p>Creates a business plan in <code>DRAFT</code> status. The UTC calendar year
+   * of <code>EndedAt</code> is the plan year, and it must be the current year or the
+   * next year. Plan names must be unique in your account for each catalog. If you
+   * don't provide an <code>AnalysisDocument</code>, the plan starts with a narrative
+   * template.</p> <p>The <i>Rate of business plans per account per year</i> quota
+   * limits how many business plans you can create each year. For more information,
+   * see <a
+   * href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+   * for the AWS Partner Central Account API</a>. For more information about business
+   * plans, see <a
+   * href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working
+   * with business plans</a> in the <i>AWS Partner Central Developer
+   * Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlan">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateBusinessPlanOutcome CreateBusinessPlan(const Model::CreateBusinessPlanRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateBusinessPlan that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateBusinessPlanRequestT = Model::CreateBusinessPlanRequest>
+  Model::CreateBusinessPlanOutcomeCallable CreateBusinessPlanCallable(const CreateBusinessPlanRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::CreateBusinessPlan, request);
+  }
+
+  /**
+   * An Async wrapper for CreateBusinessPlan that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateBusinessPlanRequestT = Model::CreateBusinessPlanRequest>
+  void CreateBusinessPlanAsync(const CreateBusinessPlanRequestT& request, const CreateBusinessPlanResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::CreateBusinessPlan, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an item in a business plan. An item is a goal, key performance
+   * indicator (KPI), initiative, or activity. The plan must be in <code>DRAFT</code>
+   * or <code>ACTIVE</code> status.</p> <p>The item's <code>Detail</code> must follow
+   * the plan's item schema. To get the schema, call
+   * <code>GetBusinessPlanItemSchema</code>. The <i>Items per business plan</i> quota
+   * limits how many items a plan can contain. For more information, see <a
+   * href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+   * for the AWS Partner Central Account API</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlanItem">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateBusinessPlanItemOutcome CreateBusinessPlanItem(const Model::CreateBusinessPlanItemRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateBusinessPlanItem that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateBusinessPlanItemRequestT = Model::CreateBusinessPlanItemRequest>
+  Model::CreateBusinessPlanItemOutcomeCallable CreateBusinessPlanItemCallable(const CreateBusinessPlanItemRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::CreateBusinessPlanItem, request);
+  }
+
+  /**
+   * An Async wrapper for CreateBusinessPlanItem that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateBusinessPlanItemRequestT = Model::CreateBusinessPlanItemRequest>
+  void CreateBusinessPlanItemAsync(const CreateBusinessPlanItemRequestT& request,
+                                   const CreateBusinessPlanItemResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::CreateBusinessPlanItem, request, handler, context);
+  }
+
+  /**
    * <p>Creates a new connection invitation to establish a partnership with another
    * organization.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateConnectionInvitation">AWS
@@ -287,6 +450,69 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
   }
 
   /**
+   * <p>Deletes an attachment from a business plan and returns the details of the
+   * deleted attachment. The plan must be in <code>DRAFT</code> or
+   * <code>ACTIVE</code> status. You can't delete an attachment while an attachment
+   * import task for it is in progress.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteBusinessPlanAttachmentOutcome DeleteBusinessPlanAttachment(
+      const Model::DeleteBusinessPlanAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteBusinessPlanAttachment that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DeleteBusinessPlanAttachmentRequestT = Model::DeleteBusinessPlanAttachmentRequest>
+  Model::DeleteBusinessPlanAttachmentOutcomeCallable DeleteBusinessPlanAttachmentCallable(
+      const DeleteBusinessPlanAttachmentRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::DeleteBusinessPlanAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteBusinessPlanAttachment that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteBusinessPlanAttachmentRequestT = Model::DeleteBusinessPlanAttachmentRequest>
+  void DeleteBusinessPlanAttachmentAsync(const DeleteBusinessPlanAttachmentRequestT& request,
+                                         const DeleteBusinessPlanAttachmentResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::DeleteBusinessPlanAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Permanently deletes an item from a business plan. The plan must be in
+   * <code>DRAFT</code> status.</p> <p>Before you delete an item, remove its child
+   * activities, contribution links, and associations.</p> <p>To stop working on an
+   * item without deleting it, call <code>UpdateBusinessPlanItem</code> and set its
+   * <code>Status</code> to <code>DROPPED</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanItem">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteBusinessPlanItemOutcome DeleteBusinessPlanItem(const Model::DeleteBusinessPlanItemRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteBusinessPlanItem that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteBusinessPlanItemRequestT = Model::DeleteBusinessPlanItemRequest>
+  Model::DeleteBusinessPlanItemOutcomeCallable DeleteBusinessPlanItemCallable(const DeleteBusinessPlanItemRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::DeleteBusinessPlanItem, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteBusinessPlanItem that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteBusinessPlanItemRequestT = Model::DeleteBusinessPlanItemRequest>
+  void DeleteBusinessPlanItemAsync(const DeleteBusinessPlanItemRequestT& request,
+                                   const DeleteBusinessPlanItemResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::DeleteBusinessPlanItem, request, handler, context);
+  }
+
+  /**
    * <p>Removes the association between an email domain and AWS training and
    * certification for the partner account.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DisassociateAwsTrainingCertificationEmailDomain">AWS
@@ -320,6 +546,35 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
   }
 
   /**
+   * <p>Removes the link between an item in a business plan and an opportunity or a
+   * campaign. If the link doesn't exist, the request succeeds without changing
+   * anything.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DisassociateBusinessPlan">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateBusinessPlanOutcome DisassociateBusinessPlan(const Model::DisassociateBusinessPlanRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateBusinessPlan that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DisassociateBusinessPlanRequestT = Model::DisassociateBusinessPlanRequest>
+  Model::DisassociateBusinessPlanOutcomeCallable DisassociateBusinessPlanCallable(const DisassociateBusinessPlanRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::DisassociateBusinessPlan, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateBusinessPlan that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DisassociateBusinessPlanRequestT = Model::DisassociateBusinessPlanRequest>
+  void DisassociateBusinessPlanAsync(const DisassociateBusinessPlanRequestT& request,
+                                     const DisassociateBusinessPlanResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::DisassociateBusinessPlan, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves the alliance lead contact information for a partner
    * account.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetAllianceLeadContact">AWS
@@ -345,6 +600,217 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
                                    const GetAllianceLeadContactResponseReceivedHandler& handler,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&PartnerCentralAccountClient::GetAllianceLeadContact, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the details of a business plan. To get the plan's items, attachments,
+   * and change history, call <code>ListBusinessPlanItems</code>,
+   * <code>ListBusinessPlanAttachments</code>, and
+   * <code>ListBusinessPlanHistory</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlan">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBusinessPlanOutcome GetBusinessPlan(const Model::GetBusinessPlanRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBusinessPlan that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetBusinessPlanRequestT = Model::GetBusinessPlanRequest>
+  Model::GetBusinessPlanOutcomeCallable GetBusinessPlanCallable(const GetBusinessPlanRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::GetBusinessPlan, request);
+  }
+
+  /**
+   * An Async wrapper for GetBusinessPlan that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetBusinessPlanRequestT = Model::GetBusinessPlanRequest>
+  void GetBusinessPlanAsync(const GetBusinessPlanRequestT& request, const GetBusinessPlanResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::GetBusinessPlan, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the details of an attachment in a business plan and a presigned URL
+   * that you can use to download the file. You can get an attachment only after its
+   * attachment import task succeeds.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachment">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBusinessPlanAttachmentOutcome GetBusinessPlanAttachment(const Model::GetBusinessPlanAttachmentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBusinessPlanAttachment that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetBusinessPlanAttachmentRequestT = Model::GetBusinessPlanAttachmentRequest>
+  Model::GetBusinessPlanAttachmentOutcomeCallable GetBusinessPlanAttachmentCallable(
+      const GetBusinessPlanAttachmentRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::GetBusinessPlanAttachment, request);
+  }
+
+  /**
+   * An Async wrapper for GetBusinessPlanAttachment that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetBusinessPlanAttachmentRequestT = Model::GetBusinessPlanAttachmentRequest>
+  void GetBusinessPlanAttachmentAsync(const GetBusinessPlanAttachmentRequestT& request,
+                                      const GetBusinessPlanAttachmentResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::GetBusinessPlanAttachment, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the details of an attachment import task. If the task status is
+   * <code>FAILED</code>, <code>ErrorDetailList</code> describes why the file wasn't
+   * attached.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachmentImportTask">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBusinessPlanAttachmentImportTaskOutcome GetBusinessPlanAttachmentImportTask(
+      const Model::GetBusinessPlanAttachmentImportTaskRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBusinessPlanAttachmentImportTask that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename GetBusinessPlanAttachmentImportTaskRequestT = Model::GetBusinessPlanAttachmentImportTaskRequest>
+  Model::GetBusinessPlanAttachmentImportTaskOutcomeCallable GetBusinessPlanAttachmentImportTaskCallable(
+      const GetBusinessPlanAttachmentImportTaskRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::GetBusinessPlanAttachmentImportTask, request);
+  }
+
+  /**
+   * An Async wrapper for GetBusinessPlanAttachmentImportTask that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename GetBusinessPlanAttachmentImportTaskRequestT = Model::GetBusinessPlanAttachmentImportTaskRequest>
+  void GetBusinessPlanAttachmentImportTaskAsync(const GetBusinessPlanAttachmentImportTaskRequestT& request,
+                                                const GetBusinessPlanAttachmentImportTaskResponseReceivedHandler& handler,
+                                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::GetBusinessPlanAttachmentImportTask, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the details of an item in a business plan, including its
+   * <code>Detail</code>. You can get the items of a plan in any
+   * status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItem">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBusinessPlanItemOutcome GetBusinessPlanItem(const Model::GetBusinessPlanItemRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBusinessPlanItem that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetBusinessPlanItemRequestT = Model::GetBusinessPlanItemRequest>
+  Model::GetBusinessPlanItemOutcomeCallable GetBusinessPlanItemCallable(const GetBusinessPlanItemRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::GetBusinessPlanItem, request);
+  }
+
+  /**
+   * An Async wrapper for GetBusinessPlanItem that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetBusinessPlanItemRequestT = Model::GetBusinessPlanItemRequest>
+  void GetBusinessPlanItemAsync(const GetBusinessPlanItemRequestT& request, const GetBusinessPlanItemResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::GetBusinessPlanItem, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the JSON Schema (draft-07) that the items of a business plan must
+   * follow. Use the schema to build the <code>Detail</code> of each item. A plan
+   * keeps the schema that it was created with.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItemSchema">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBusinessPlanItemSchemaOutcome GetBusinessPlanItemSchema(const Model::GetBusinessPlanItemSchemaRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBusinessPlanItemSchema that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetBusinessPlanItemSchemaRequestT = Model::GetBusinessPlanItemSchemaRequest>
+  Model::GetBusinessPlanItemSchemaOutcomeCallable GetBusinessPlanItemSchemaCallable(
+      const GetBusinessPlanItemSchemaRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::GetBusinessPlanItemSchema, request);
+  }
+
+  /**
+   * An Async wrapper for GetBusinessPlanItemSchema that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetBusinessPlanItemSchemaRequestT = Model::GetBusinessPlanItemSchemaRequest>
+  void GetBusinessPlanItemSchemaAsync(const GetBusinessPlanItemSchemaRequestT& request,
+                                      const GetBusinessPlanItemSchemaResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::GetBusinessPlanItemSchema, request, handler, context);
+  }
+
+  /**
+   * <p>Returns your business plan settings for a catalog, including whether you
+   * allow AWS to make changes to your business plans. If you have never turned on
+   * AWS engagement in the catalog, <code>AllowAwsEngagement</code> is
+   * <code>DISABLED</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSettings">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBusinessPlanSettingsOutcome GetBusinessPlanSettings(const Model::GetBusinessPlanSettingsRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBusinessPlanSettings that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetBusinessPlanSettingsRequestT = Model::GetBusinessPlanSettingsRequest>
+  Model::GetBusinessPlanSettingsOutcomeCallable GetBusinessPlanSettingsCallable(const GetBusinessPlanSettingsRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::GetBusinessPlanSettings, request);
+  }
+
+  /**
+   * An Async wrapper for GetBusinessPlanSettings that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetBusinessPlanSettingsRequestT = Model::GetBusinessPlanSettingsRequest>
+  void GetBusinessPlanSettingsAsync(const GetBusinessPlanSettingsRequestT& request,
+                                    const GetBusinessPlanSettingsResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::GetBusinessPlanSettings, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the details of a submission task. When AWS approves the plan, the
+   * task status is <code>SUCCEEDED</code> and the plan status is
+   * <code>ACTIVE</code>. When AWS asks for changes, the task status is
+   * <code>FAILED</code>, <code>ErrorDetailList</code> contains the reason
+   * <code>REWORK_NEEDED</code>, and the plan returns to <code>DRAFT</code>
+   * status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSubmissionTask">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetBusinessPlanSubmissionTaskOutcome GetBusinessPlanSubmissionTask(
+      const Model::GetBusinessPlanSubmissionTaskRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetBusinessPlanSubmissionTask that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetBusinessPlanSubmissionTaskRequestT = Model::GetBusinessPlanSubmissionTaskRequest>
+  Model::GetBusinessPlanSubmissionTaskOutcomeCallable GetBusinessPlanSubmissionTaskCallable(
+      const GetBusinessPlanSubmissionTaskRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::GetBusinessPlanSubmissionTask, request);
+  }
+
+  /**
+   * An Async wrapper for GetBusinessPlanSubmissionTask that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetBusinessPlanSubmissionTaskRequestT = Model::GetBusinessPlanSubmissionTaskRequest>
+  void GetBusinessPlanSubmissionTaskAsync(const GetBusinessPlanSubmissionTaskRequestT& request,
+                                          const GetBusinessPlanSubmissionTaskResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::GetBusinessPlanSubmissionTask, request, handler, context);
   }
 
   /**
@@ -634,6 +1100,232 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
   }
 
   /**
+   * <p>Lists the associations between your business plan items and opportunities or
+   * campaigns, newest first. To narrow the results, filter by plan, by associated
+   * resource, or by both. Without filters, the operation lists the associations of
+   * all your plans in the catalog. If the response includes <code>NextToken</code>,
+   * call the operation again with that token to get the next page.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListBusinessPlanAssociationsOutcome ListBusinessPlanAssociations(
+      const Model::ListBusinessPlanAssociationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListBusinessPlanAssociations that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListBusinessPlanAssociationsRequestT = Model::ListBusinessPlanAssociationsRequest>
+  Model::ListBusinessPlanAssociationsOutcomeCallable ListBusinessPlanAssociationsCallable(
+      const ListBusinessPlanAssociationsRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::ListBusinessPlanAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for ListBusinessPlanAssociations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListBusinessPlanAssociationsRequestT = Model::ListBusinessPlanAssociationsRequest>
+  void ListBusinessPlanAssociationsAsync(const ListBusinessPlanAssociationsRequestT& request,
+                                         const ListBusinessPlanAssociationsResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::ListBusinessPlanAssociations, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the attachment import tasks of a business plan, newest first. If the
+   * response includes <code>NextToken</code>, call the operation again with that
+   * token to get the next page.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachmentImportTasks">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListBusinessPlanAttachmentImportTasksOutcome ListBusinessPlanAttachmentImportTasks(
+      const Model::ListBusinessPlanAttachmentImportTasksRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListBusinessPlanAttachmentImportTasks that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename ListBusinessPlanAttachmentImportTasksRequestT = Model::ListBusinessPlanAttachmentImportTasksRequest>
+  Model::ListBusinessPlanAttachmentImportTasksOutcomeCallable ListBusinessPlanAttachmentImportTasksCallable(
+      const ListBusinessPlanAttachmentImportTasksRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::ListBusinessPlanAttachmentImportTasks, request);
+  }
+
+  /**
+   * An Async wrapper for ListBusinessPlanAttachmentImportTasks that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename ListBusinessPlanAttachmentImportTasksRequestT = Model::ListBusinessPlanAttachmentImportTasksRequest>
+  void ListBusinessPlanAttachmentImportTasksAsync(const ListBusinessPlanAttachmentImportTasksRequestT& request,
+                                                  const ListBusinessPlanAttachmentImportTasksResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::ListBusinessPlanAttachmentImportTasks, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the attachments of a business plan in file name order. The list
+   * includes only attachments whose import task succeeded.</p> <p>A page can contain
+   * fewer results than <code>MaxResults</code>, or none, while more results remain.
+   * If the response includes <code>NextToken</code>, call the operation again with
+   * that token to get the next page. To download a file, call
+   * <code>GetBusinessPlanAttachment</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachments">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListBusinessPlanAttachmentsOutcome ListBusinessPlanAttachments(
+      const Model::ListBusinessPlanAttachmentsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListBusinessPlanAttachments that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListBusinessPlanAttachmentsRequestT = Model::ListBusinessPlanAttachmentsRequest>
+  Model::ListBusinessPlanAttachmentsOutcomeCallable ListBusinessPlanAttachmentsCallable(
+      const ListBusinessPlanAttachmentsRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::ListBusinessPlanAttachments, request);
+  }
+
+  /**
+   * An Async wrapper for ListBusinessPlanAttachments that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListBusinessPlanAttachmentsRequestT = Model::ListBusinessPlanAttachmentsRequest>
+  void ListBusinessPlanAttachmentsAsync(const ListBusinessPlanAttachmentsRequestT& request,
+                                        const ListBusinessPlanAttachmentsResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::ListBusinessPlanAttachments, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the change history of a business plan and its items, newest first. Each
+   * entry lists the attributes that one change modified, and whether you or AWS made
+   * the change. If the response includes <code>NextToken</code>, call the operation
+   * again with that token to get the next page.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanHistory">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListBusinessPlanHistoryOutcome ListBusinessPlanHistory(const Model::ListBusinessPlanHistoryRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListBusinessPlanHistory that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListBusinessPlanHistoryRequestT = Model::ListBusinessPlanHistoryRequest>
+  Model::ListBusinessPlanHistoryOutcomeCallable ListBusinessPlanHistoryCallable(const ListBusinessPlanHistoryRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::ListBusinessPlanHistory, request);
+  }
+
+  /**
+   * An Async wrapper for ListBusinessPlanHistory that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListBusinessPlanHistoryRequestT = Model::ListBusinessPlanHistoryRequest>
+  void ListBusinessPlanHistoryAsync(const ListBusinessPlanHistoryRequestT& request,
+                                    const ListBusinessPlanHistoryResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::ListBusinessPlanHistory, request, handler, context);
+  }
+
+  /**
+   * <p>Lists business plan items, most recently updated first. To list the items of
+   * one plan, provide <code>PlanIdentifier</code>. If you don't, the operation lists
+   * the items of all your plans in the catalog. If the response includes
+   * <code>NextToken</code>, call the operation again with that token to get the next
+   * page.</p> <p>The filters match item fields such as <code>Type</code> and
+   * <code>Status</code>, not the fields in an item's <code>Detail</code>. Use
+   * <code>ParentItemId</code> to list an initiative's activities,
+   * <code>ContributionByItemId</code> to list the goals and key performance
+   * indicators (KPIs) that an item contributes to, and
+   * <code>ContributionToItemId</code> to list the items that contribute to a goal or
+   * KPI.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanItems">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListBusinessPlanItemsOutcome ListBusinessPlanItems(const Model::ListBusinessPlanItemsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListBusinessPlanItems that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListBusinessPlanItemsRequestT = Model::ListBusinessPlanItemsRequest>
+  Model::ListBusinessPlanItemsOutcomeCallable ListBusinessPlanItemsCallable(const ListBusinessPlanItemsRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::ListBusinessPlanItems, request);
+  }
+
+  /**
+   * An Async wrapper for ListBusinessPlanItems that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListBusinessPlanItemsRequestT = Model::ListBusinessPlanItemsRequest>
+  void ListBusinessPlanItemsAsync(const ListBusinessPlanItemsRequestT& request, const ListBusinessPlanItemsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::ListBusinessPlanItems, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the submission tasks of a business plan, newest first. The list
+   * includes every time that the plan was submitted for review. If the response
+   * includes <code>NextToken</code>, call the operation again with that token to get
+   * the next page.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanSubmissionTasks">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListBusinessPlanSubmissionTasksOutcome ListBusinessPlanSubmissionTasks(
+      const Model::ListBusinessPlanSubmissionTasksRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListBusinessPlanSubmissionTasks that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListBusinessPlanSubmissionTasksRequestT = Model::ListBusinessPlanSubmissionTasksRequest>
+  Model::ListBusinessPlanSubmissionTasksOutcomeCallable ListBusinessPlanSubmissionTasksCallable(
+      const ListBusinessPlanSubmissionTasksRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::ListBusinessPlanSubmissionTasks, request);
+  }
+
+  /**
+   * An Async wrapper for ListBusinessPlanSubmissionTasks that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListBusinessPlanSubmissionTasksRequestT = Model::ListBusinessPlanSubmissionTasksRequest>
+  void ListBusinessPlanSubmissionTasksAsync(const ListBusinessPlanSubmissionTasksRequestT& request,
+                                            const ListBusinessPlanSubmissionTasksResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::ListBusinessPlanSubmissionTasks, request, handler, context);
+  }
+
+  /**
+   * <p>Lists your business plans in a catalog, most recently updated first. You can
+   * filter the results by status, name, location, and end date. If the response
+   * includes <code>NextToken</code>, call the operation again with that token to get
+   * the next page.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlans">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListBusinessPlansOutcome ListBusinessPlans(const Model::ListBusinessPlansRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListBusinessPlans that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListBusinessPlansRequestT = Model::ListBusinessPlansRequest>
+  Model::ListBusinessPlansOutcomeCallable ListBusinessPlansCallable(const ListBusinessPlansRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::ListBusinessPlans, request);
+  }
+
+  /**
+   * An Async wrapper for ListBusinessPlans that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListBusinessPlansRequestT = Model::ListBusinessPlansRequest>
+  void ListBusinessPlansAsync(const ListBusinessPlansRequestT& request, const ListBusinessPlansResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::ListBusinessPlans, request, handler, context);
+  }
+
+  /**
    * <p>Lists connection invitations for the partner account, with optional filtering
    * by status, type, and other criteria.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListConnectionInvitations">AWS
@@ -770,6 +1462,42 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
   }
 
   /**
+   * <p>Updates your business plan settings for a catalog. To allow AWS to make
+   * changes to your business plans in the catalog, set
+   * <code>AllowAwsEngagement</code> to <code>ENABLED</code>. To stop allowing
+   * changes, set it to <code>DISABLED</code>. The setting doesn't affect AWS access
+   * to view your plans.</p> <p>AWS can make changes only when your account also has
+   * the <code>AWSServiceRoleForPartnerCentralAccount</code> service-linked role.
+   * This operation doesn't create the role. For more information, see <a
+   * href="https://docs.aws.amazon.com/partner-central/latest/getting-started/using-roles-for-partner-central-account.html">Managing
+   * service-linked roles for business plans</a> in the <i>AWS Partner Central
+   * Getting Started Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/PutBusinessPlanSettings">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutBusinessPlanSettingsOutcome PutBusinessPlanSettings(const Model::PutBusinessPlanSettingsRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutBusinessPlanSettings that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutBusinessPlanSettingsRequestT = Model::PutBusinessPlanSettingsRequest>
+  Model::PutBusinessPlanSettingsOutcomeCallable PutBusinessPlanSettingsCallable(const PutBusinessPlanSettingsRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::PutBusinessPlanSettings, request);
+  }
+
+  /**
+   * An Async wrapper for PutBusinessPlanSettings that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutBusinessPlanSettingsRequestT = Model::PutBusinessPlanSettingsRequest>
+  void PutBusinessPlanSettingsAsync(const PutBusinessPlanSettingsRequestT& request,
+                                    const PutBusinessPlanSettingsResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::PutBusinessPlanSettings, request, handler, context);
+  }
+
+  /**
    * <p>Sets the visibility level for a partner profile, controlling who can view the
    * profile information.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/PutProfileVisibility">AWS
@@ -853,6 +1581,81 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
                                       const SendEmailVerificationCodeResponseReceivedHandler& handler,
                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&PartnerCentralAccountClient::SendEmailVerificationCode, request, handler, context);
+  }
+
+  /**
+   * <p>Starts a task that attaches a file to a business plan. In
+   * <code>FileUrl</code>, provide an HTTPS URL for the file. The plan must be in
+   * <code>DRAFT</code> or <code>ACTIVE</code> status.</p> <p>The attachment's file
+   * name is the last segment of the URL path. If the plan already has an attachment
+   * with that name, the new file replaces it. To check whether the file was
+   * attached, call <code>GetBusinessPlanAttachmentImportTask</code>. The
+   * <i>Attachments per business plan</i> quota limits how many attachments a plan
+   * can contain, including imports in progress. For more information, see <a
+   * href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+   * for the AWS Partner Central Account API</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanAttachmentImportTask">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartBusinessPlanAttachmentImportTaskOutcome StartBusinessPlanAttachmentImportTask(
+      const Model::StartBusinessPlanAttachmentImportTaskRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartBusinessPlanAttachmentImportTask that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename StartBusinessPlanAttachmentImportTaskRequestT = Model::StartBusinessPlanAttachmentImportTaskRequest>
+  Model::StartBusinessPlanAttachmentImportTaskOutcomeCallable StartBusinessPlanAttachmentImportTaskCallable(
+      const StartBusinessPlanAttachmentImportTaskRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::StartBusinessPlanAttachmentImportTask, request);
+  }
+
+  /**
+   * An Async wrapper for StartBusinessPlanAttachmentImportTask that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename StartBusinessPlanAttachmentImportTaskRequestT = Model::StartBusinessPlanAttachmentImportTaskRequest>
+  void StartBusinessPlanAttachmentImportTaskAsync(const StartBusinessPlanAttachmentImportTaskRequestT& request,
+                                                  const StartBusinessPlanAttachmentImportTaskResponseReceivedHandler& handler,
+                                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::StartBusinessPlanAttachmentImportTask, request, handler, context);
+  }
+
+  /**
+   * <p>Submits a business plan in <code>DRAFT</code> status for AWS review. The plan
+   * status changes to <code>IN_REVIEW</code>, and the task status is
+   * <code>IN_PROGRESS</code>. To get the result of the review, call
+   * <code>GetBusinessPlanSubmissionTask</code>.</p> <p>The plan must contain the
+   * content that its item schema requires. A plan can have only one open submission
+   * task. For more information, see <a
+   * href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working
+   * with business plans</a> in the <i>AWS Partner Central Developer
+   * Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanSubmissionTask">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartBusinessPlanSubmissionTaskOutcome StartBusinessPlanSubmissionTask(
+      const Model::StartBusinessPlanSubmissionTaskRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartBusinessPlanSubmissionTask that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StartBusinessPlanSubmissionTaskRequestT = Model::StartBusinessPlanSubmissionTaskRequest>
+  Model::StartBusinessPlanSubmissionTaskOutcomeCallable StartBusinessPlanSubmissionTaskCallable(
+      const StartBusinessPlanSubmissionTaskRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::StartBusinessPlanSubmissionTask, request);
+  }
+
+  /**
+   * An Async wrapper for StartBusinessPlanSubmissionTask that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename StartBusinessPlanSubmissionTaskRequestT = Model::StartBusinessPlanSubmissionTaskRequest>
+  void StartBusinessPlanSubmissionTaskAsync(const StartBusinessPlanSubmissionTaskRequestT& request,
+                                            const StartBusinessPlanSubmissionTaskResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::StartBusinessPlanSubmissionTask, request, handler, context);
   }
 
   /**
@@ -1028,6 +1831,70 @@ class AWS_PARTNERCENTRALACCOUNT_API PartnerCentralAccountClient
   void UntagResourceAsync(const UntagResourceRequestT& request, const UntagResourceResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&PartnerCentralAccountClient::UntagResource, request, handler, context);
+  }
+
+  /**
+   * <p>Updates a business plan and returns the updated plan. Only the fields that
+   * you provide change. The plan must be in <code>DRAFT</code> or
+   * <code>ACTIVE</code> status. If you change <code>EndedAt</code>, the new end date
+   * must be in the same UTC calendar year as the current one.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlan">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateBusinessPlanOutcome UpdateBusinessPlan(const Model::UpdateBusinessPlanRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateBusinessPlan that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateBusinessPlanRequestT = Model::UpdateBusinessPlanRequest>
+  Model::UpdateBusinessPlanOutcomeCallable UpdateBusinessPlanCallable(const UpdateBusinessPlanRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::UpdateBusinessPlan, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateBusinessPlan that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateBusinessPlanRequestT = Model::UpdateBusinessPlanRequest>
+  void UpdateBusinessPlanAsync(const UpdateBusinessPlanRequestT& request, const UpdateBusinessPlanResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::UpdateBusinessPlan, request, handler, context);
+  }
+
+  /**
+   * <p>Updates an item in a business plan and returns the updated item. Only the
+   * fields that you provide change. <code>ContributesToItemIds</code> and
+   * <code>Keywords</code> are exceptions: a list that you provide replaces the
+   * current list. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code>
+   * status, and you can't change the item's <code>Type</code>.</p> <p>You must
+   * provide <code>Name</code> in every update, even one that changes only the
+   * <code>Status</code>. To stop working on an item without deleting it, set its
+   * <code>Status</code> to <code>DROPPED</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlanItem">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateBusinessPlanItemOutcome UpdateBusinessPlanItem(const Model::UpdateBusinessPlanItemRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateBusinessPlanItem that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateBusinessPlanItemRequestT = Model::UpdateBusinessPlanItemRequest>
+  Model::UpdateBusinessPlanItemOutcomeCallable UpdateBusinessPlanItemCallable(const UpdateBusinessPlanItemRequestT& request) const {
+    return SubmitCallable(&PartnerCentralAccountClient::UpdateBusinessPlanItem, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateBusinessPlanItem that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateBusinessPlanItemRequestT = Model::UpdateBusinessPlanItemRequest>
+  void UpdateBusinessPlanItemAsync(const UpdateBusinessPlanItemRequestT& request,
+                                   const UpdateBusinessPlanItemResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&PartnerCentralAccountClient::UpdateBusinessPlanItem, request, handler, context);
   }
 
   /**

@@ -72,8 +72,8 @@ class UpdateMissionProfileRequest : public GroundStationRequest {
 
   ///@{
   /**
-   * <p>Amount of time after a contact ends that you'd like to receive a Ground
-   * Station Contact State Change event indicating the pass has finished.</p>
+   * <p>Amount of time prior to contact start you'd like to receive a Ground Station
+   * Contact State Change event indicating an upcoming pass.</p>
    */
   inline int GetContactPrePassDurationSeconds() const { return m_contactPrePassDurationSeconds; }
   inline bool ContactPrePassDurationSecondsHasBeenSet() const { return m_contactPrePassDurationSecondsHasBeenSet; }

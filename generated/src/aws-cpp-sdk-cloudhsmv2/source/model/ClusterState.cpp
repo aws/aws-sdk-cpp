@@ -23,6 +23,7 @@ static const int ACTIVE_HASH = HashingUtils::HashString("ACTIVE");
 static const int UPDATE_IN_PROGRESS_HASH = HashingUtils::HashString("UPDATE_IN_PROGRESS");
 static const int MODIFY_IN_PROGRESS_HASH = HashingUtils::HashString("MODIFY_IN_PROGRESS");
 static const int ROLLBACK_IN_PROGRESS_HASH = HashingUtils::HashString("ROLLBACK_IN_PROGRESS");
+static const int PENDING_ROLLBACK_HASH = HashingUtils::HashString("PENDING_ROLLBACK");
 static const int DELETE_IN_PROGRESS_HASH = HashingUtils::HashString("DELETE_IN_PROGRESS");
 static const int DELETED_HASH = HashingUtils::HashString("DELETED");
 static const int DEGRADED_HASH = HashingUtils::HashString("DEGRADED");
@@ -45,6 +46,8 @@ ClusterState GetClusterStateForName(const Aws::String& name) {
     return ClusterState::MODIFY_IN_PROGRESS;
   } else if (hashCode == ROLLBACK_IN_PROGRESS_HASH) {
     return ClusterState::ROLLBACK_IN_PROGRESS;
+  } else if (hashCode == PENDING_ROLLBACK_HASH) {
+    return ClusterState::PENDING_ROLLBACK;
   } else if (hashCode == DELETE_IN_PROGRESS_HASH) {
     return ClusterState::DELETE_IN_PROGRESS;
   } else if (hashCode == DELETED_HASH) {
@@ -81,6 +84,8 @@ Aws::String GetNameForClusterState(ClusterState enumValue) {
       return "MODIFY_IN_PROGRESS";
     case ClusterState::ROLLBACK_IN_PROGRESS:
       return "ROLLBACK_IN_PROGRESS";
+    case ClusterState::PENDING_ROLLBACK:
+      return "PENDING_ROLLBACK";
     case ClusterState::DELETE_IN_PROGRESS:
       return "DELETE_IN_PROGRESS";
     case ClusterState::DELETED:

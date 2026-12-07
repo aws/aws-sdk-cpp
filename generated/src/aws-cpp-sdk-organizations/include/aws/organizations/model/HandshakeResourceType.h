@@ -25,7 +25,8 @@ enum class HandshakeResourceType {
   TRANSFER_TYPE,
   MANAGEMENT_ACCOUNT,
   MANAGEMENT_EMAIL,
-  MANAGEMENT_NAME
+  MANAGEMENT_NAME,
+  VERIFICATION_METHOD
 };
 
 namespace HandshakeResourceTypeMapper {

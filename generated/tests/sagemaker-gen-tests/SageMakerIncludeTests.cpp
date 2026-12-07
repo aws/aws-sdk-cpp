@@ -1860,6 +1860,8 @@
 #include <aws/sagemaker/model/ReservedCapacitySummary.h>
 #include <aws/sagemaker/model/ReservedCapacityType.h>
 #include <aws/sagemaker/model/ResolvedAttributes.h>
+#include <aws/sagemaker/model/ResourceAssociation.h>
+#include <aws/sagemaker/model/ResourceAssociationStatus.h>
 #include <aws/sagemaker/model/ResourceCatalog.h>
 #include <aws/sagemaker/model/ResourceCatalogSortBy.h>
 #include <aws/sagemaker/model/ResourceCatalogSortOrder.h>
@@ -2219,6 +2221,8 @@
 #include <aws/sagemaker/model/UpdateTemplateProvider.h>
 #include <aws/sagemaker/model/UpdateTrainingJobRequest.h>
 #include <aws/sagemaker/model/UpdateTrainingJobResult.h>
+#include <aws/sagemaker/model/UpdateTrainingPlanRequest.h>
+#include <aws/sagemaker/model/UpdateTrainingPlanResult.h>
 #include <aws/sagemaker/model/UpdateTrialComponentRequest.h>
 #include <aws/sagemaker/model/UpdateTrialComponentResult.h>
 #include <aws/sagemaker/model/UpdateTrialRequest.h>

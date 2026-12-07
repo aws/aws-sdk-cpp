@@ -112,8 +112,16 @@ class AWS_REDSHIFTDATAAPISERVICE_API RedshiftDataAPIServiceClient
    * </li> <li> <p>When connecting to a cluster as a database user, specify the
    * cluster identifier, the database name, and the database user name. Also,
    * permission to call the <code>redshift:GetClusterCredentials</code> operation is
-   * required.</p> </li> </ul> </li> </ul> <p>For more information about the Amazon
-   * Redshift Data API and CLI usage examples, see <a
+   * required.</p> </li> </ul> </li> <li> <p>Express configuration - to run SQL on
+   * Amazon Redshift Serverless with express configuration, omit
+   * <code>ClusterIdentifier</code> and <code>WorkgroupName</code>, or set
+   * <code>WorkgroupName</code> to <code>express-default</code>. The Data API signs
+   * in with your IAM identity. Also, permission to call the
+   * <code>redshift-serverless:GetCredentials</code> operation is required.
+   * <code>SecretArn</code> isn't supported. Omit <code>Database</code> to use
+   * <code>dev</code>, or specify <code>dev</code> or an external database in the
+   * format <code>database@catalog</code>.</p> </li> </ul> <p>For more information
+   * about the Amazon Redshift Data API and CLI usage examples, see <a
    * href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
    * Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>.
    * </p><p><h3>See Also:</h3>   <a
@@ -230,8 +238,16 @@ class AWS_REDSHIFTDATAAPISERVICE_API RedshiftDataAPIServiceClient
    * </li> <li> <p>When connecting to a cluster as a database user, specify the
    * cluster identifier, the database name, and the database user name. Also,
    * permission to call the <code>redshift:GetClusterCredentials</code> operation is
-   * required.</p> </li> </ul> </li> </ul> <p>For more information about the Amazon
-   * Redshift Data API and CLI usage examples, see <a
+   * required.</p> </li> </ul> </li> <li> <p>Express configuration - to look up
+   * schemas, tables, or columns in Amazon Redshift Serverless with express
+   * configuration, set <code>Database</code> to the database that contains them, and
+   * omit <code>ClusterIdentifier</code> and <code>WorkgroupName</code> or set
+   * <code>WorkgroupName</code> to <code>express-default</code>. Access uses your IAM
+   * identity. Also, permission to call the
+   * <code>redshift-serverless:GetCredentials</code> operation is required.
+   * <code>SecretArn</code> and <code>ConnectedDatabase</code> aren't supported.</p>
+   * </li> </ul> <p>For more information about the Amazon Redshift Data API and CLI
+   * usage examples, see <a
    * href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
    * Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>.
    * </p><p><h3>See Also:</h3>   <a
@@ -285,8 +301,16 @@ class AWS_REDSHIFTDATAAPISERVICE_API RedshiftDataAPIServiceClient
    * </li> <li> <p>When connecting to a cluster as a database user, specify the
    * cluster identifier, the database name, and the database user name. Also,
    * permission to call the <code>redshift:GetClusterCredentials</code> operation is
-   * required.</p> </li> </ul> </li> </ul> <p>For more information about the Amazon
-   * Redshift Data API and CLI usage examples, see <a
+   * required.</p> </li> </ul> </li> <li> <p>Express configuration - to run SQL on
+   * Amazon Redshift Serverless with express configuration, omit
+   * <code>ClusterIdentifier</code> and <code>WorkgroupName</code>, or set
+   * <code>WorkgroupName</code> to <code>express-default</code>. The Data API signs
+   * in with your IAM identity. Also, permission to call the
+   * <code>redshift-serverless:GetCredentials</code> operation is required.
+   * <code>SecretArn</code> isn't supported. Omit <code>Database</code> to use
+   * <code>dev</code>, or specify <code>dev</code> or an external database in the
+   * format <code>database@catalog</code>.</p> </li> </ul> <p>For more information
+   * about the Amazon Redshift Data API and CLI usage examples, see <a
    * href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
    * Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>.
    * </p><p><h3>See Also:</h3>   <a
@@ -408,8 +432,15 @@ class AWS_REDSHIFTDATAAPISERVICE_API RedshiftDataAPIServiceClient
    * </li> <li> <p>When connecting to a cluster as a database user, specify the
    * cluster identifier, the database name, and the database user name. Also,
    * permission to call the <code>redshift:GetClusterCredentials</code> operation is
-   * required.</p> </li> </ul> </li> </ul> <p>For more information about the Amazon
-   * Redshift Data API and CLI usage examples, see <a
+   * required.</p> </li> </ul> </li> <li> <p>Express configuration - to list the
+   * databases in Amazon Redshift Serverless with express configuration, omit
+   * <code>ClusterIdentifier</code>, <code>WorkgroupName</code>, and
+   * <code>Database</code>, or set only <code>WorkgroupName</code> to
+   * <code>express-default</code>. The Data API uses your IAM identity, and
+   * <code>SecretArn</code> isn't supported. Also, permission to call the
+   * <code>redshift-serverless:GetCredentials</code> operation is required.</p> </li>
+   * </ul> <p>For more information about the Amazon Redshift Data API and CLI usage
+   * examples, see <a
    * href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
    * Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>.
    * </p><p><h3>See Also:</h3>   <a
@@ -463,8 +494,16 @@ class AWS_REDSHIFTDATAAPISERVICE_API RedshiftDataAPIServiceClient
    * </li> <li> <p>When connecting to a cluster as a database user, specify the
    * cluster identifier, the database name, and the database user name. Also,
    * permission to call the <code>redshift:GetClusterCredentials</code> operation is
-   * required.</p> </li> </ul> </li> </ul> <p>For more information about the Amazon
-   * Redshift Data API and CLI usage examples, see <a
+   * required.</p> </li> </ul> </li> <li> <p>Express configuration - to look up
+   * schemas, tables, or columns in Amazon Redshift Serverless with express
+   * configuration, set <code>Database</code> to the database that contains them, and
+   * omit <code>ClusterIdentifier</code> and <code>WorkgroupName</code> or set
+   * <code>WorkgroupName</code> to <code>express-default</code>. Access uses your IAM
+   * identity. Also, permission to call the
+   * <code>redshift-serverless:GetCredentials</code> operation is required.
+   * <code>SecretArn</code> and <code>ConnectedDatabase</code> aren't supported.</p>
+   * </li> </ul> <p>For more information about the Amazon Redshift Data API and CLI
+   * usage examples, see <a
    * href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
    * Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>.
    * </p><p><h3>See Also:</h3>   <a
@@ -594,8 +633,16 @@ class AWS_REDSHIFTDATAAPISERVICE_API RedshiftDataAPIServiceClient
    * </li> <li> <p>When connecting to a cluster as a database user, specify the
    * cluster identifier, the database name, and the database user name. Also,
    * permission to call the <code>redshift:GetClusterCredentials</code> operation is
-   * required.</p> </li> </ul> </li> </ul> <p>For more information about the Amazon
-   * Redshift Data API and CLI usage examples, see <a
+   * required.</p> </li> </ul> </li> <li> <p>Express configuration - to look up
+   * schemas, tables, or columns in Amazon Redshift Serverless with express
+   * configuration, set <code>Database</code> to the database that contains them, and
+   * omit <code>ClusterIdentifier</code> and <code>WorkgroupName</code> or set
+   * <code>WorkgroupName</code> to <code>express-default</code>. Access uses your IAM
+   * identity. Also, permission to call the
+   * <code>redshift-serverless:GetCredentials</code> operation is required.
+   * <code>SecretArn</code> and <code>ConnectedDatabase</code> aren't supported.</p>
+   * </li> </ul> <p>For more information about the Amazon Redshift Data API and CLI
+   * usage examples, see <a
    * href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
    * Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>.
    * </p><p><h3>See Also:</h3>   <a

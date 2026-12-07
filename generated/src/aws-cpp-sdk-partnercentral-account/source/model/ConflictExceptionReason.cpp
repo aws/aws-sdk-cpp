@@ -30,6 +30,11 @@ static const int ACCOUNT_ALREADY_VERIFIED_HASH = HashingUtils::HashString("ACCOU
 static const int VERIFICATION_ALREADY_IN_PROGRESS_HASH = HashingUtils::HashString("VERIFICATION_ALREADY_IN_PROGRESS");
 static const int INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE_HASH =
     HashingUtils::HashString("INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE");
+static const int DUPLICATE_METRIC_NAME_HASH = HashingUtils::HashString("DUPLICATE_METRIC_NAME");
+static const int INCOMPATIBLE_TASK_STATE_HASH = HashingUtils::HashString("INCOMPATIBLE_TASK_STATE");
+static const int DUPLICATE_BUSINESS_PLAN_NAME_HASH = HashingUtils::HashString("DUPLICATE_BUSINESS_PLAN_NAME");
+static const int INCOMPATIBLE_BUSINESS_PLAN_STATE_HASH = HashingUtils::HashString("INCOMPATIBLE_BUSINESS_PLAN_STATE");
+static const int INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM_HASH = HashingUtils::HashString("INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM");
 
 ConflictExceptionReason GetConflictExceptionReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -59,6 +64,16 @@ ConflictExceptionReason GetConflictExceptionReasonForName(const Aws::String& nam
     return ConflictExceptionReason::VERIFICATION_ALREADY_IN_PROGRESS;
   } else if (hashCode == INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE_HASH) {
     return ConflictExceptionReason::INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE;
+  } else if (hashCode == DUPLICATE_METRIC_NAME_HASH) {
+    return ConflictExceptionReason::DUPLICATE_METRIC_NAME;
+  } else if (hashCode == INCOMPATIBLE_TASK_STATE_HASH) {
+    return ConflictExceptionReason::INCOMPATIBLE_TASK_STATE;
+  } else if (hashCode == DUPLICATE_BUSINESS_PLAN_NAME_HASH) {
+    return ConflictExceptionReason::DUPLICATE_BUSINESS_PLAN_NAME;
+  } else if (hashCode == INCOMPATIBLE_BUSINESS_PLAN_STATE_HASH) {
+    return ConflictExceptionReason::INCOMPATIBLE_BUSINESS_PLAN_STATE;
+  } else if (hashCode == INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM_HASH) {
+    return ConflictExceptionReason::INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -99,6 +114,16 @@ Aws::String GetNameForConflictExceptionReason(ConflictExceptionReason enumValue)
       return "VERIFICATION_ALREADY_IN_PROGRESS";
     case ConflictExceptionReason::INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE:
       return "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE";
+    case ConflictExceptionReason::DUPLICATE_METRIC_NAME:
+      return "DUPLICATE_METRIC_NAME";
+    case ConflictExceptionReason::INCOMPATIBLE_TASK_STATE:
+      return "INCOMPATIBLE_TASK_STATE";
+    case ConflictExceptionReason::DUPLICATE_BUSINESS_PLAN_NAME:
+      return "DUPLICATE_BUSINESS_PLAN_NAME";
+    case ConflictExceptionReason::INCOMPATIBLE_BUSINESS_PLAN_STATE:
+      return "INCOMPATIBLE_BUSINESS_PLAN_STATE";
+    case ConflictExceptionReason::INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM:
+      return "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

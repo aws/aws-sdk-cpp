@@ -77,6 +77,7 @@
 #include <aws/organizations/model/PutResourcePolicyRequest.h>
 #include <aws/organizations/model/RegisterDelegatedAdministratorRequest.h>
 #include <aws/organizations/model/RemoveAccountFromOrganizationRequest.h>
+#include <aws/organizations/model/ResendOneTimePasscodeRequest.h>
 #include <aws/organizations/model/TagResourceRequest.h>
 #include <aws/organizations/model/TerminateResponsibilityTransferRequest.h>
 #include <aws/organizations/model/UntagResourceRequest.h>
@@ -579,6 +580,12 @@ RemoveAccountFromOrganizationOutcome OrganizationsClient::RemoveAccountFromOrgan
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RemoveAccountFromOrganizationOutcome(result.GetResultWithOwnership())
                             : RemoveAccountFromOrganizationOutcome(std::move(result.GetError()));
+}
+
+ResendOneTimePasscodeOutcome OrganizationsClient::ResendOneTimePasscode(const ResendOneTimePasscodeRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ResendOneTimePasscodeOutcome(result.GetResultWithOwnership())
+                            : ResendOneTimePasscodeOutcome(std::move(result.GetError()));
 }
 
 TagResourceOutcome OrganizationsClient::TagResource(const TagResourceRequest& request) const {

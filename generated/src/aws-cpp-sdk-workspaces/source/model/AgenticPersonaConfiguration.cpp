@@ -474,6 +474,15 @@ AgenticPersonaConfiguration& AgenticPersonaConfiguration::operator=(const std::s
                   }
                 }
                 m_agentEnforcedPolicyIdHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "AgenticManagementMode") {
+                auto val = decoder->PopNextTextVal();
+                if (val.has_value()) {
+                  m_agenticManagementMode = AgenticManagementModeMapper::GetAgenticManagementModeForName(
+                      Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+                }
+                m_agenticManagementModeHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -945,6 +954,15 @@ AgenticPersonaConfiguration& AgenticPersonaConfiguration::operator=(const std::s
                 }
               }
               m_agentEnforcedPolicyIdHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "AgenticManagementMode") {
+              auto val = decoder->PopNextTextVal();
+              if (val.has_value()) {
+                m_agenticManagementMode = AgenticManagementModeMapper::GetAgenticManagementModeForName(
+                    Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+              }
+              m_agenticManagementModeHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -989,6 +1007,9 @@ void AgenticPersonaConfiguration::CborEncode(Aws::Crt::Cbor::CborEncoder& encode
     mapSize++;
   }
   if (m_agentEnforcedPolicyIdHasBeenSet) {
+    mapSize++;
+  }
+  if (m_agenticManagementModeHasBeenSet) {
     mapSize++;
   }
 
@@ -1052,6 +1073,12 @@ void AgenticPersonaConfiguration::CborEncode(Aws::Crt::Cbor::CborEncoder& encode
   if (m_agentEnforcedPolicyIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgentEnforcedPolicyId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_agentEnforcedPolicyId.c_str()));
+  }
+
+  if (m_agenticManagementModeHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgenticManagementMode"));
+    encoder.WriteText(
+        Aws::Crt::ByteCursorFromCString(AgenticManagementModeMapper::GetNameForAgenticManagementMode(m_agenticManagementMode).c_str()));
   }
 }
 

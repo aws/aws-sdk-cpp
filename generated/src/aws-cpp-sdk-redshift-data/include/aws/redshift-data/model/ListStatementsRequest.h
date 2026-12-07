@@ -140,7 +140,10 @@ class ListStatementsRequest : public RedshiftDataAPIServiceRequest {
   ///@{
   /**
    * <p>The name of the database when listing statements run against a
-   * <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. </p>
+   * <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing
+   * statements run against the <code>express-default</code> workgroup, omit this
+   * parameter to list statements for all databases, or specify <code>dev</code> or
+   * an external database in the format <code>database@catalog</code>. </p>
    */
   inline const Aws::String& GetDatabase() const { return m_database; }
   inline bool DatabaseHasBeenSet() const { return m_databaseHasBeenSet; }

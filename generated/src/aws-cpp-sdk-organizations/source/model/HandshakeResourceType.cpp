@@ -29,6 +29,7 @@ static const int TRANSFER_TYPE_HASH = HashingUtils::HashString("TRANSFER_TYPE");
 static const int MANAGEMENT_ACCOUNT_HASH = HashingUtils::HashString("MANAGEMENT_ACCOUNT");
 static const int MANAGEMENT_EMAIL_HASH = HashingUtils::HashString("MANAGEMENT_EMAIL");
 static const int MANAGEMENT_NAME_HASH = HashingUtils::HashString("MANAGEMENT_NAME");
+static const int VERIFICATION_METHOD_HASH = HashingUtils::HashString("VERIFICATION_METHOD");
 
 HandshakeResourceType GetHandshakeResourceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -60,6 +61,8 @@ HandshakeResourceType GetHandshakeResourceTypeForName(const Aws::String& name) {
     return HandshakeResourceType::MANAGEMENT_EMAIL;
   } else if (hashCode == MANAGEMENT_NAME_HASH) {
     return HandshakeResourceType::MANAGEMENT_NAME;
+  } else if (hashCode == VERIFICATION_METHOD_HASH) {
+    return HandshakeResourceType::VERIFICATION_METHOD;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -102,6 +105,8 @@ Aws::String GetNameForHandshakeResourceType(HandshakeResourceType enumValue) {
       return "MANAGEMENT_EMAIL";
     case HandshakeResourceType::MANAGEMENT_NAME:
       return "MANAGEMENT_NAME";
+    case HandshakeResourceType::VERIFICATION_METHOD:
+      return "VERIFICATION_METHOD";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

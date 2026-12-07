@@ -33,8 +33,8 @@ class DownlinkDataflowDetails {
 
   ///@{
   /**
-   * <p>Downlink connection details for customer to Agent and Agent to Ground
-   * Station</p>
+   * <p>Downlink connection details for Ground Station to Agent and Agent to
+   * customer</p>
    */
   inline const DownlinkConnectionDetails& GetAgentConnectionDetails() const { return m_agentConnectionDetails; }
   inline bool AgentConnectionDetailsHasBeenSet() const { return m_agentConnectionDetailsHasBeenSet; }

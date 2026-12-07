@@ -47,6 +47,9 @@ static const int LocalStorageLimitExceeded_HASH = HashingUtils::HashString("Loca
 static const int LunAlreadyAllocated_HASH = HashingUtils::HashString("LunAlreadyAllocated ");
 static const int LunInvalid_HASH = HashingUtils::HashString("LunInvalid");
 static const int JoinDomainInProgress_HASH = HashingUtils::HashString("JoinDomainInProgress");
+static const int LdapsCertificateExpired_HASH = HashingUtils::HashString("LdapsCertificateExpired");
+static const int LdapsCertificateInvalid_HASH = HashingUtils::HashString("LdapsCertificateInvalid");
+static const int LdapsCertificateNotFound_HASH = HashingUtils::HashString("LdapsCertificateNotFound");
 static const int MaximumContentLengthExceeded_HASH = HashingUtils::HashString("MaximumContentLengthExceeded");
 static const int MaximumTapeCartridgeCountExceeded_HASH = HashingUtils::HashString("MaximumTapeCartridgeCountExceeded");
 static const int MaximumVolumeCountExceeded_HASH = HashingUtils::HashString("MaximumVolumeCountExceeded");
@@ -144,6 +147,12 @@ ErrorCode GetErrorCodeForName(const Aws::String& name) {
     return ErrorCode::LunInvalid;
   } else if (hashCode == JoinDomainInProgress_HASH) {
     return ErrorCode::JoinDomainInProgress;
+  } else if (hashCode == LdapsCertificateExpired_HASH) {
+    return ErrorCode::LdapsCertificateExpired;
+  } else if (hashCode == LdapsCertificateInvalid_HASH) {
+    return ErrorCode::LdapsCertificateInvalid;
+  } else if (hashCode == LdapsCertificateNotFound_HASH) {
+    return ErrorCode::LdapsCertificateNotFound;
   } else if (hashCode == MaximumContentLengthExceeded_HASH) {
     return ErrorCode::MaximumContentLengthExceeded;
   } else if (hashCode == MaximumTapeCartridgeCountExceeded_HASH) {
@@ -282,6 +291,12 @@ Aws::String GetNameForErrorCode(ErrorCode enumValue) {
       return "LunInvalid";
     case ErrorCode::JoinDomainInProgress:
       return "JoinDomainInProgress";
+    case ErrorCode::LdapsCertificateExpired:
+      return "LdapsCertificateExpired";
+    case ErrorCode::LdapsCertificateInvalid:
+      return "LdapsCertificateInvalid";
+    case ErrorCode::LdapsCertificateNotFound:
+      return "LdapsCertificateNotFound";
     case ErrorCode::MaximumContentLengthExceeded:
       return "MaximumContentLengthExceeded";
     case ErrorCode::MaximumTapeCartridgeCountExceeded:

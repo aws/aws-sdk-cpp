@@ -29,6 +29,19 @@ static const int INCOMPATIBLE_PRIMARY_PARTNER_HASH = HashingUtils::HashString("I
 static const int QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED_HASH = HashingUtils::HashString("QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED");
 static const int QUALIFICATIONS_ASSOCIATION_NOT_FOUND_HASH = HashingUtils::HashString("QUALIFICATIONS_ASSOCIATION_NOT_FOUND");
 static const int QUALIFICATIONS_ASSOCIATION_EXISTS_HASH = HashingUtils::HashString("QUALIFICATIONS_ASSOCIATION_EXISTS");
+static const int INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION_HASH = HashingUtils::HashString("INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION");
+static const int INCOMPATIBLE_BUSINESS_PLAN_DATE_HASH = HashingUtils::HashString("INCOMPATIBLE_BUSINESS_PLAN_DATE");
+static const int INVALID_VALUE_HASH = HashingUtils::HashString("INVALID_VALUE");
+static const int INCOMPATIBLE_CATALOG_HASH = HashingUtils::HashString("INCOMPATIBLE_CATALOG");
+static const int INCOMPATIBLE_LOCATION_HASH = HashingUtils::HashString("INCOMPATIBLE_LOCATION");
+static const int INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM_HASH = HashingUtils::HashString("INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM");
+static const int INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM_HASH = HashingUtils::HashString("INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM");
+static const int INCOMPATIBLE_BUSINESS_PLAN_ITEM_HASH = HashingUtils::HashString("INCOMPATIBLE_BUSINESS_PLAN_ITEM");
+static const int INCOMPATIBLE_ASSOCIATION_RESOURCE_HASH = HashingUtils::HashString("INCOMPATIBLE_ASSOCIATION_RESOURCE");
+static const int INCOMPATIBLE_ANALYSIS_DOCUMENT_HASH = HashingUtils::HashString("INCOMPATIBLE_ANALYSIS_DOCUMENT");
+static const int INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION_HASH = HashingUtils::HashString("INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION");
+static const int INTERNAL_PROCESSING_ERROR_HASH = HashingUtils::HashString("INTERNAL_PROCESSING_ERROR");
+static const int REWORK_NEEDED_HASH = HashingUtils::HashString("REWORK_NEEDED");
 
 BusinessValidationCode GetBusinessValidationCodeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -60,6 +73,32 @@ BusinessValidationCode GetBusinessValidationCodeForName(const Aws::String& name)
     return BusinessValidationCode::QUALIFICATIONS_ASSOCIATION_NOT_FOUND;
   } else if (hashCode == QUALIFICATIONS_ASSOCIATION_EXISTS_HASH) {
     return BusinessValidationCode::QUALIFICATIONS_ASSOCIATION_EXISTS;
+  } else if (hashCode == INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION;
+  } else if (hashCode == INCOMPATIBLE_BUSINESS_PLAN_DATE_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_DATE;
+  } else if (hashCode == INVALID_VALUE_HASH) {
+    return BusinessValidationCode::INVALID_VALUE;
+  } else if (hashCode == INCOMPATIBLE_CATALOG_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_CATALOG;
+  } else if (hashCode == INCOMPATIBLE_LOCATION_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_LOCATION;
+  } else if (hashCode == INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM;
+  } else if (hashCode == INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM;
+  } else if (hashCode == INCOMPATIBLE_BUSINESS_PLAN_ITEM_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_ITEM;
+  } else if (hashCode == INCOMPATIBLE_ASSOCIATION_RESOURCE_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_ASSOCIATION_RESOURCE;
+  } else if (hashCode == INCOMPATIBLE_ANALYSIS_DOCUMENT_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_ANALYSIS_DOCUMENT;
+  } else if (hashCode == INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION_HASH) {
+    return BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION;
+  } else if (hashCode == INTERNAL_PROCESSING_ERROR_HASH) {
+    return BusinessValidationCode::INTERNAL_PROCESSING_ERROR;
+  } else if (hashCode == REWORK_NEEDED_HASH) {
+    return BusinessValidationCode::REWORK_NEEDED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -102,6 +141,32 @@ Aws::String GetNameForBusinessValidationCode(BusinessValidationCode enumValue) {
       return "QUALIFICATIONS_ASSOCIATION_NOT_FOUND";
     case BusinessValidationCode::QUALIFICATIONS_ASSOCIATION_EXISTS:
       return "QUALIFICATIONS_ASSOCIATION_EXISTS";
+    case BusinessValidationCode::INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION:
+      return "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION";
+    case BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_DATE:
+      return "INCOMPATIBLE_BUSINESS_PLAN_DATE";
+    case BusinessValidationCode::INVALID_VALUE:
+      return "INVALID_VALUE";
+    case BusinessValidationCode::INCOMPATIBLE_CATALOG:
+      return "INCOMPATIBLE_CATALOG";
+    case BusinessValidationCode::INCOMPATIBLE_LOCATION:
+      return "INCOMPATIBLE_LOCATION";
+    case BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM:
+      return "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM";
+    case BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM:
+      return "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM";
+    case BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_ITEM:
+      return "INCOMPATIBLE_BUSINESS_PLAN_ITEM";
+    case BusinessValidationCode::INCOMPATIBLE_ASSOCIATION_RESOURCE:
+      return "INCOMPATIBLE_ASSOCIATION_RESOURCE";
+    case BusinessValidationCode::INCOMPATIBLE_ANALYSIS_DOCUMENT:
+      return "INCOMPATIBLE_ANALYSIS_DOCUMENT";
+    case BusinessValidationCode::INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION:
+      return "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION";
+    case BusinessValidationCode::INTERNAL_PROCESSING_ERROR:
+      return "INTERNAL_PROCESSING_ERROR";
+    case BusinessValidationCode::REWORK_NEEDED:
+      return "REWORK_NEEDED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

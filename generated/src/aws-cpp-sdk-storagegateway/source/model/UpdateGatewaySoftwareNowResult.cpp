@@ -26,6 +26,10 @@ UpdateGatewaySoftwareNowResult& UpdateGatewaySoftwareNowResult::operator=(const 
     m_gatewayARN = jsonValue.GetString("GatewayARN");
     m_gatewayARNHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("TargetSoftwareVersion")) {
+    m_targetSoftwareVersion = jsonValue.GetString("TargetSoftwareVersion");
+    m_targetSoftwareVersionHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

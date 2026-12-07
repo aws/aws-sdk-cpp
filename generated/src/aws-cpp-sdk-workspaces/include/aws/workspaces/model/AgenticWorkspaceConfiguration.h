@@ -8,6 +8,7 @@
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
 #include <aws/workspaces/model/AgentEnforcedPolicyAssociation.h>
+#include <aws/workspaces/model/AgenticManagementMode.h>
 #include <aws/workspaces/model/AgenticRuntimeState.h>
 #include <aws/workspaces/model/WorkspaceAgentRuntime.h>
 #include <aws/workspaces/model/WorkspaceAgenticConnector.h>
@@ -185,6 +186,23 @@ class AgenticWorkspaceConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The management mode of the persona configuration that the WorkSpace was
+   * created from.</p>
+   */
+  inline AgenticManagementMode GetAgenticManagementMode() const { return m_agenticManagementMode; }
+  inline bool AgenticManagementModeHasBeenSet() const { return m_agenticManagementModeHasBeenSet; }
+  inline void SetAgenticManagementMode(AgenticManagementMode value) {
+    m_agenticManagementModeHasBeenSet = true;
+    m_agenticManagementMode = value;
+  }
+  inline AgenticWorkspaceConfiguration& WithAgenticManagementMode(AgenticManagementMode value) {
+    SetAgenticManagementMode(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<WorkspaceModel> m_models;
 
@@ -199,6 +217,8 @@ class AgenticWorkspaceConfiguration {
   AgentEnforcedPolicyAssociation m_agentEnforcedPolicy;
 
   AgenticRuntimeState m_agenticRuntimeState;
+
+  AgenticManagementMode m_agenticManagementMode{AgenticManagementMode::NOT_SET};
   bool m_modelsHasBeenSet = false;
   bool m_agentRuntimeHasBeenSet = false;
   bool m_connectorsHasBeenSet = false;
@@ -206,6 +226,7 @@ class AgenticWorkspaceConfiguration {
   bool m_workspaceEnforcedPolicyHasBeenSet = false;
   bool m_agentEnforcedPolicyHasBeenSet = false;
   bool m_agenticRuntimeStateHasBeenSet = false;
+  bool m_agenticManagementModeHasBeenSet = false;
 };
 
 }  // namespace Model

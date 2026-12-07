@@ -10,6 +10,7 @@
 #include <aws/organizations/model/ConstraintViolationException.h>
 #include <aws/organizations/model/HandshakeConstraintViolationException.h>
 #include <aws/organizations/model/InvalidInputException.h>
+#include <aws/organizations/model/OneTimePasscodeResendCooldownException.h>
 #include <aws/organizations/model/TooManyRequestsException.h>
 
 using namespace Aws::Client;
@@ -19,6 +20,12 @@ using namespace Aws::Organizations::Model;
 
 namespace Aws {
 namespace Organizations {
+template <>
+AWS_ORGANIZATIONS_API OneTimePasscodeResendCooldownException OrganizationsError::GetModeledError() {
+  assert(this->GetErrorType() == OrganizationsErrors::ONE_TIME_PASSCODE_RESEND_COOLDOWN);
+  return OneTimePasscodeResendCooldownException(this->GetJsonPayload().View());
+}
+
 template <>
 AWS_ORGANIZATIONS_API HandshakeConstraintViolationException OrganizationsError::GetModeledError() {
   assert(this->GetErrorType() == OrganizationsErrors::HANDSHAKE_CONSTRAINT_VIOLATION);
@@ -57,6 +64,7 @@ static const int FINALIZING_ORGANIZATION_HASH = HashingUtils::HashString("Finali
 static const int INVALID_RESPONSIBILITY_TRANSFER_TRANSITION_HASH =
     HashingUtils::HashString("InvalidResponsibilityTransferTransitionException");
 static const int PARENT_NOT_FOUND_HASH = HashingUtils::HashString("ParentNotFoundException");
+static const int ONE_TIME_PASSCODE_RESEND_COOLDOWN_HASH = HashingUtils::HashString("OneTimePasscodeResendCooldownException");
 static const int CHILD_NOT_FOUND_HASH = HashingUtils::HashString("ChildNotFoundException");
 static const int ROOT_NOT_FOUND_HASH = HashingUtils::HashString("RootNotFoundException");
 static const int ORGANIZATIONAL_UNIT_NOT_FOUND_HASH = HashingUtils::HashString("OrganizationalUnitNotFoundException");
@@ -118,6 +126,9 @@ AWSError<CoreErrors> GetErrorForName(const char* errorName) {
                                 RetryableType::NOT_RETRYABLE);
   } else if (hashCode == PARENT_NOT_FOUND_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(OrganizationsErrors::PARENT_NOT_FOUND), RetryableType::NOT_RETRYABLE);
+  } else if (hashCode == ONE_TIME_PASSCODE_RESEND_COOLDOWN_HASH) {
+    return AWSError<CoreErrors>(static_cast<CoreErrors>(OrganizationsErrors::ONE_TIME_PASSCODE_RESEND_COOLDOWN),
+                                RetryableType::NOT_RETRYABLE);
   } else if (hashCode == CHILD_NOT_FOUND_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(OrganizationsErrors::CHILD_NOT_FOUND), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == ROOT_NOT_FOUND_HASH) {

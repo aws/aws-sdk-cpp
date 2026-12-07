@@ -120,6 +120,7 @@
 #include <aws/storagegateway/model/UpdateNFSFileShareResult.h>
 #include <aws/storagegateway/model/UpdateSMBFileShareResult.h>
 #include <aws/storagegateway/model/UpdateSMBFileShareVisibilityResult.h>
+#include <aws/storagegateway/model/UpdateSMBLdapsSettingsResult.h>
 #include <aws/storagegateway/model/UpdateSMBLocalGroupsResult.h>
 #include <aws/storagegateway/model/UpdateSMBSecurityStrategyResult.h>
 #include <aws/storagegateway/model/UpdateSnapshotScheduleResult.h>
@@ -249,6 +250,7 @@ class UpdateMaintenanceStartTimeRequest;
 class UpdateNFSFileShareRequest;
 class UpdateSMBFileShareRequest;
 class UpdateSMBFileShareVisibilityRequest;
+class UpdateSMBLdapsSettingsRequest;
 class UpdateSMBLocalGroupsRequest;
 class UpdateSMBSecurityStrategyRequest;
 class UpdateSnapshotScheduleRequest;
@@ -359,6 +361,7 @@ typedef Aws::Utils::Outcome<UpdateNFSFileShareResult, Aws::StorageGateway::Stora
 typedef Aws::Utils::Outcome<UpdateSMBFileShareResult, Aws::StorageGateway::StorageGatewayError> UpdateSMBFileShareOutcome;
 typedef Aws::Utils::Outcome<UpdateSMBFileShareVisibilityResult, Aws::StorageGateway::StorageGatewayError>
     UpdateSMBFileShareVisibilityOutcome;
+typedef Aws::Utils::Outcome<UpdateSMBLdapsSettingsResult, Aws::StorageGateway::StorageGatewayError> UpdateSMBLdapsSettingsOutcome;
 typedef Aws::Utils::Outcome<UpdateSMBLocalGroupsResult, Aws::StorageGateway::StorageGatewayError> UpdateSMBLocalGroupsOutcome;
 typedef Aws::Utils::Outcome<UpdateSMBSecurityStrategyResult, Aws::StorageGateway::StorageGatewayError> UpdateSMBSecurityStrategyOutcome;
 typedef Aws::Utils::Outcome<UpdateSnapshotScheduleResult, Aws::StorageGateway::StorageGatewayError> UpdateSnapshotScheduleOutcome;
@@ -458,6 +461,7 @@ typedef std::future<UpdateMaintenanceStartTimeOutcome> UpdateMaintenanceStartTim
 typedef std::future<UpdateNFSFileShareOutcome> UpdateNFSFileShareOutcomeCallable;
 typedef std::future<UpdateSMBFileShareOutcome> UpdateSMBFileShareOutcomeCallable;
 typedef std::future<UpdateSMBFileShareVisibilityOutcome> UpdateSMBFileShareVisibilityOutcomeCallable;
+typedef std::future<UpdateSMBLdapsSettingsOutcome> UpdateSMBLdapsSettingsOutcomeCallable;
 typedef std::future<UpdateSMBLocalGroupsOutcome> UpdateSMBLocalGroupsOutcomeCallable;
 typedef std::future<UpdateSMBSecurityStrategyOutcome> UpdateSMBSecurityStrategyOutcomeCallable;
 typedef std::future<UpdateSnapshotScheduleOutcome> UpdateSnapshotScheduleOutcomeCallable;
@@ -755,6 +759,9 @@ typedef std::function<void(const StorageGatewayClient*, const Model::UpdateSMBFi
                            const Model::UpdateSMBFileShareVisibilityOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSMBFileShareVisibilityResponseReceivedHandler;
+typedef std::function<void(const StorageGatewayClient*, const Model::UpdateSMBLdapsSettingsRequest&,
+                           const Model::UpdateSMBLdapsSettingsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateSMBLdapsSettingsResponseReceivedHandler;
 typedef std::function<void(const StorageGatewayClient*, const Model::UpdateSMBLocalGroupsRequest&,
                            const Model::UpdateSMBLocalGroupsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSMBLocalGroupsResponseReceivedHandler;

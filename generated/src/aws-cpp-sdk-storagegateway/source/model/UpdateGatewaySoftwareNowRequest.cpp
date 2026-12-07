@@ -19,6 +19,10 @@ Aws::String UpdateGatewaySoftwareNowRequest::SerializePayload() const {
     payload.WithString("GatewayARN", m_gatewayARN);
   }
 
+  if (m_targetSoftwareVersionHasBeenSet) {
+    payload.WithString("TargetSoftwareVersion", m_targetSoftwareVersion);
+  }
+
   return payload.View().WriteReadable();
 }
 

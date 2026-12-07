@@ -112,6 +112,7 @@
 #include <aws/storagegateway/model/UpdateNFSFileShareRequest.h>
 #include <aws/storagegateway/model/UpdateSMBFileShareRequest.h>
 #include <aws/storagegateway/model/UpdateSMBFileShareVisibilityRequest.h>
+#include <aws/storagegateway/model/UpdateSMBLdapsSettingsRequest.h>
 #include <aws/storagegateway/model/UpdateSMBLocalGroupsRequest.h>
 #include <aws/storagegateway/model/UpdateSMBSecurityStrategyRequest.h>
 #include <aws/storagegateway/model/UpdateSnapshotScheduleRequest.h>
@@ -806,6 +807,12 @@ UpdateSMBFileShareVisibilityOutcome StorageGatewayClient::UpdateSMBFileShareVisi
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateSMBFileShareVisibilityOutcome(result.GetResultWithOwnership())
                             : UpdateSMBFileShareVisibilityOutcome(std::move(result.GetError()));
+}
+
+UpdateSMBLdapsSettingsOutcome StorageGatewayClient::UpdateSMBLdapsSettings(const UpdateSMBLdapsSettingsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateSMBLdapsSettingsOutcome(result.GetResultWithOwnership())
+                            : UpdateSMBLdapsSettingsOutcome(std::move(result.GetError()));
 }
 
 UpdateSMBLocalGroupsOutcome StorageGatewayClient::UpdateSMBLocalGroups(const UpdateSMBLocalGroupsRequest& request) const {

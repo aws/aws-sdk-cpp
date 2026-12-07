@@ -49,9 +49,37 @@ class AcceptHandshakeRequest : public OrganizationsRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The one-time passcode that we sent to the primary email address of the
+   * invited account. Required only when the handshake's <code>Resources</code>
+   * includes a <code>VERIFICATION_METHOD</code> entry with the value
+   * <code>ONE_TIME_PASSCODE</code>. If you requested a new passcode, specify the
+   * most recent one. If you specify this parameter for a handshake that doesn't
+   * require a passcode, the operation fails with
+   * <code>ConstraintViolationException</code> and the reason
+   * <code>ONE_TIME_PASSCODE_NOT_APPLICABLE</code>.</p>
+   */
+  inline const Aws::String& GetOneTimePasscode() const { return m_oneTimePasscode; }
+  inline bool OneTimePasscodeHasBeenSet() const { return m_oneTimePasscodeHasBeenSet; }
+  template <typename OneTimePasscodeT = Aws::String>
+  void SetOneTimePasscode(OneTimePasscodeT&& value) {
+    m_oneTimePasscodeHasBeenSet = true;
+    m_oneTimePasscode = std::forward<OneTimePasscodeT>(value);
+  }
+  template <typename OneTimePasscodeT = Aws::String>
+  AcceptHandshakeRequest& WithOneTimePasscode(OneTimePasscodeT&& value) {
+    SetOneTimePasscode(std::forward<OneTimePasscodeT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_handshakeId;
+
+  Aws::String m_oneTimePasscode;
   bool m_handshakeIdHasBeenSet = false;
+  bool m_oneTimePasscodeHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -38,6 +38,10 @@ DescribeReservedCapacityResult& DescribeReservedCapacityResult::operator=(const 
     m_availabilityZone = jsonValue.GetString("AvailabilityZone");
     m_availabilityZoneHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AvailabilityZoneId")) {
+    m_availabilityZoneId = jsonValue.GetString("AvailabilityZoneId");
+    m_availabilityZoneIdHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("DurationHours")) {
     m_durationHours = jsonValue.GetInt64("DurationHours");
     m_durationHoursHasBeenSet = true;

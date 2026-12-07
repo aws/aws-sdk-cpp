@@ -137,6 +137,15 @@ AgenticWorkspaceConfiguration& AgenticWorkspaceConfiguration::operator=(const st
               else if (initialKeyStr == "AgenticRuntimeState") {
                 m_agenticRuntimeState = AgenticRuntimeState(decoder);
                 m_agenticRuntimeStateHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "AgenticManagementMode") {
+                auto val = decoder->PopNextTextVal();
+                if (val.has_value()) {
+                  m_agenticManagementMode = AgenticManagementModeMapper::GetAgenticManagementModeForName(
+                      Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+                }
+                m_agenticManagementModeHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -269,6 +278,15 @@ AgenticWorkspaceConfiguration& AgenticWorkspaceConfiguration::operator=(const st
             else if (initialKeyStr == "AgenticRuntimeState") {
               m_agenticRuntimeState = AgenticRuntimeState(decoder);
               m_agenticRuntimeStateHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "AgenticManagementMode") {
+              auto val = decoder->PopNextTextVal();
+              if (val.has_value()) {
+                m_agenticManagementMode = AgenticManagementModeMapper::GetAgenticManagementModeForName(
+                    Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+              }
+              m_agenticManagementModeHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -304,6 +322,9 @@ void AgenticWorkspaceConfiguration::CborEncode(Aws::Crt::Cbor::CborEncoder& enco
     mapSize++;
   }
   if (m_agenticRuntimeStateHasBeenSet) {
+    mapSize++;
+  }
+  if (m_agenticManagementModeHasBeenSet) {
     mapSize++;
   }
 
@@ -351,6 +372,12 @@ void AgenticWorkspaceConfiguration::CborEncode(Aws::Crt::Cbor::CborEncoder& enco
   if (m_agenticRuntimeStateHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgenticRuntimeState"));
     m_agenticRuntimeState.CborEncode(encoder);
+  }
+
+  if (m_agenticManagementModeHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgenticManagementMode"));
+    encoder.WriteText(
+        Aws::Crt::ByteCursorFromCString(AgenticManagementModeMapper::GetNameForAgenticManagementMode(m_agenticManagementMode).c_str()));
   }
 }
 
