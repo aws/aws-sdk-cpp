@@ -19,6 +19,7 @@
 #include <smithy/client/schema/SerializableStruct.h>
 #include <smithy/client/schema/ShapeDeserializer.h>
 #include <smithy/client/schema/SpecificShapeSerializer.h>
+#include <smithy/client/schema/internal/DeserializerState.h>
 
 #include <limits>
 #include <utility>
@@ -572,8 +573,8 @@ HttpRequestOutcome SerializeHttpBindings(const OperationRequestContext& operatio
   return parts;
 }
 
-void DeserializeHttpBindings(int statusCode, const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
-                             SerializableStruct& output, const ClientProtocol& bodyProtocol) {
+DeserializerOutcome DeserializeHttpBindings(int statusCode, const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
+                                            SerializableStruct& output, const ClientProtocol& bodyProtocol) {
   Aws::Map<Aws::String, Aws::String> lowered;
   for (const auto& header : headers) {
     lowered[Lower(header.first)] = header.second;
@@ -628,18 +629,18 @@ void DeserializeHttpBindings(int statusCode, const Aws::Http::HeaderValueCollect
   }
 
   if (body.len == 0) {
-    return;
+    return Aws::NoResult();
   }
   if (payloadMember) {
     const ShapeType type = payloadMember->GetType();
     if (type == ShapeType::Blob || type == ShapeType::String || type == ShapeType::Enum) {
       RawBodyDeserializer raw(body);
       output.From(*payloadMember, raw);
-    } else {
-      auto deserializer = bodyProtocol.CreateOutputDeserializer(body);
-      output.From(*payloadMember, *deserializer);
+      return Aws::NoResult();
     }
-    return;
+    auto deserializer = bodyProtocol.CreateOutputDeserializer(body);
+    output.From(*payloadMember, *deserializer);
+    return ToOutcome(*deserializer);
   }
   if (hasBodyMembers) {
     auto deserializer = bodyProtocol.CreateOutputDeserializer(body);
@@ -648,7 +649,12 @@ void DeserializeHttpBindings(int statusCode, const Aws::Http::HeaderValueCollect
         output.From(member, memberDeserializer);
       }
     });
+    return ToOutcome(*deserializer);
   }
+  // No member reads the body; a non-empty one is still read, so a malformed body fails.
+  auto deserializer = bodyProtocol.CreateOutputDeserializer(body);
+  deserializer->ReadStruct(schema, [](const Schema&, ShapeDeserializer&) {});
+  return ToOutcome(*deserializer);
 }
 
 }  // namespace schema

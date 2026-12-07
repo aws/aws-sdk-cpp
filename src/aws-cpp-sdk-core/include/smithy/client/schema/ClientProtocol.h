@@ -35,18 +35,19 @@ class SMITHY_API ClientProtocol {
   /** The HTTP request parts for input. RPC protocols produce only the body. */
   virtual HttpRequestOutcome SerializeHttpRequest(const OperationRequestContext& operation, const SerializableStruct& input) const;
 
-  /** Reads a whole HTTP response into output. RPC protocols read only the body. */
-  virtual void DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode,
-                                       const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
-                                       SerializableStruct& output) const;
+  /** Reads a whole HTTP response into output; fails on a malformed body. RPC protocols read only the body. */
+  virtual DeserializerOutcome DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode,
+                                                  const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
+                                                  SerializableStruct& output) const;
 };
 
 /** restJson1 and restXml: members bound to headers, query, labels, status and payload by the Smithy HTTP binding traits. */
 class SMITHY_API HttpBindingProtocol : public ClientProtocol {
  public:
   HttpRequestOutcome SerializeHttpRequest(const OperationRequestContext& operation, const SerializableStruct& input) const override;
-  void DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode, const Aws::Http::HeaderValueCollection& headers,
-                               Aws::Crt::ByteCursor body, SerializableStruct& output) const override;
+  DeserializerOutcome DeserializeHttpResponse(const OperationRequestContext& operation, int statusCode,
+                                              const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
+                                              SerializableStruct& output) const override;
 
  protected:
   /** Whether an unset structure {@code @httpPayload} still sends an empty structure body (restJson1: {@code {}}). */
