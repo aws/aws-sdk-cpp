@@ -120,23 +120,45 @@
                 name = getQueryStringParameter("operation", url);
             }
 
+            // Navigate once: to the target if the module's data file loads within the timeout, otherwise
+            // to the client page.
+            var navigated = false;
+            function go(names) {
+                if(!navigated) {
+                    navigated = true;
+                    window.location.replace(targetPage(uid, name, names));
+                }
+            }
+
             if(uid != null && has(crosslinkData.uids, uid) && isClassName(name)) {
-                fetch("crosslink/" + crosslinkData.uids[uid] + ".json")
-                    .then(function(response) {
-                        if(!response.ok) {
-                            throw new Error(response.status);
+                var request = new XMLHttpRequest();
+                request.open("GET", "crosslink/" + crosslinkData.uids[uid] + ".json", true);
+                request.timeout = 5000;
+                request.onload = function() {
+                    var names = null;
+                    if(request.status == 200) {
+                        try {
+                            names = JSON.parse(request.responseText);
                         }
-                        return response.json();
-                    })
-                    .then(function(names) {
-                        window.location.replace(targetPage(uid, name, names));
-                    })
-                    .catch(function() {
-                        window.location.replace(targetPage(uid, name, null));
-                    });
+                        catch(err) {
+                            names = null;
+                        }
+                    }
+                    go(names);
+                };
+                request.onerror = request.ontimeout = request.onabort = function() {
+                    go(null);
+                };
+                setTimeout(function() { go(null); }, 6000);
+                try {
+                    request.send();
+                }
+                catch(err) {
+                    go(null);
+                }
             }
             else {
-                window.location.replace(targetPage(uid, name, null));
+                go(null);
             }
 
         </script>

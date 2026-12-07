@@ -38,6 +38,8 @@ echo "Staging static files"
 mkdir -p "${OUTPUT_DIR}/root/html"
 cp "${SRC_DIR}/LICENSE" "${OUTPUT_DIR}/root/html"
 mkdir -p "${OUTPUT_DIR}/LATEST"
+# The crosslink data is regenerated each build; drop files of modules that no longer exist.
+rm -rf "${OUTPUT_DIR}/LATEST/crosslink"
 rsync -av "${OUTPUT_DIR}"/"${VERSION_NUM}"/* "${OUTPUT_DIR}/LATEST"
 
 cp "${SRC_DIR}/docs/doxygen/static/index.html" -p "${OUTPUT_DIR}/"
