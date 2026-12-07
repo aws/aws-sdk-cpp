@@ -239,9 +239,18 @@ AwsSmithyClientBase::BuildHttpRequest(const std::shared_ptr<AwsSmithyClientAsync
                 if (!partsOutcome.IsSuccess()) {
                     AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG,
                                         "schema-serde request serialization failed: " << partsOutcome.GetError().GetMessage());
+                    pRequestCtx->m_requestBuildError = partsOutcome.GetError();
                     return nullptr;
                 }
                 const smithy::schema::HttpRequestParts& parts = partsOutcome.GetResult();
+                // As in C2J, the host with its @endpoint prefix must be a valid host name.
+                if (!parts.hostPrefix.empty() && IsHostPrefixInjectionEnabled() &&
+                    !Aws::Utils::IsValidHost(parts.hostPrefix + httpRequest->GetUri().GetAuthority())) {
+                    AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG, "Invalid DNS host: " << parts.hostPrefix << httpRequest->GetUri().GetAuthority());
+                    pRequestCtx->m_requestBuildError =
+                        ClientError(CoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER", "Host is invalid", false/*retryable*/);
+                    return nullptr;
+                }
                 ApplyHttpRequestParts(parts, *httpRequest);
                 std::shared_ptr<Aws::IOStream> body;
                 if (parts.body) {
@@ -518,6 +527,7 @@ std::shared_ptr<Aws::Http::HttpRequest> AwsSmithyClientBase::AttemptOneRequestAs
     //This is extracted here so that on retry with correct region, signer region override is honored
     UpdateAuthSchemeFromEndpoint(pRequestCtx->m_endpoint, pRequestCtx->m_authSchemeOption);
 
+    pRequestCtx->m_requestBuildError.reset();
     TracingUtils::MakeCallWithTiming(
       [&]() -> void {
           pRequestCtx->m_httpRequest = BuildHttpRequest(pRequestCtx, pRequestCtx->m_endpoint.GetURI(), pRequestCtx->m_method);
@@ -530,7 +540,9 @@ std::shared_ptr<Aws::Http::HttpRequest> AwsSmithyClientBase::AttemptOneRequestAs
     if (!pRequestCtx->m_httpRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG, "Failed to BuildHttpRequest");
-        pRequestCtx->m_outcome = HttpResponseOutcome(ClientError(CoreErrors::VALIDATION, "", "Unable to create HttpRequest object", false/*retryable*/));
+        pRequestCtx->m_outcome = pRequestCtx->m_requestBuildError
+            ? HttpResponseOutcome(*pRequestCtx->m_requestBuildError)
+            : HttpResponseOutcome(ClientError(CoreErrors::VALIDATION, "", "Unable to create HttpRequest object", false/*retryable*/));
         return nullptr;
     }
 
