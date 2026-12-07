@@ -29,8 +29,10 @@ python3 "${SRC_DIR}/docs/doxygen/run_docs_generation.py" --sdk_root "${SRC_DIR}"
 echo "Creating Cross Links"
 python3 "${SRC_DIR}/docs/doxygen/generate_cross_link_data.py" \
   --apiDefinitionsPath "${SRC_DIR}/tools/code-generation/api-descriptions/" \
+  --generatedSourcesPath "${SRC_DIR}/generated/src" \
   --templatePath "${SRC_DIR}/docs/doxygen/static/crosslink_redirect.html" \
-  --outputPath "${OUTPUT_DIR}/crosslink_redirect.html"
+  --outputPath "${OUTPUT_DIR}/crosslink_redirect.html" \
+  --docsPath "${OUTPUT_DIR}/${VERSION_NUM}"
 
 echo "Staging static files"
 mkdir -p "${OUTPUT_DIR}/root/html"

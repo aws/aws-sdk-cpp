@@ -1,0 +1,6 @@
+{
+  "type": "documentation",
+  "category": "tools",
+  "contributor": "sbaluja",
+  "description": "Fix API reference cross-link redirects by resolving each service's docs folder from its serviceId and its namespace and client class from the generated client, and fail the docs build if a cross-link target page is missing"
+}

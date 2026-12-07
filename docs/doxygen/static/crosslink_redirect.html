@@ -6,7 +6,7 @@
         
             var uidServiceData = '${UID_SERVICE_MAPPING}';
             
-            var uidToServiceName = JSON.parse(uidServiceData);            
+            var uidToService = JSON.parse(uidServiceData);
             
             var defaultUrl = "root/html/index.html";
             
@@ -21,55 +21,36 @@
                 return decodeURIComponent(results[2].replace(/\+/g, " "));
             }
             
-            function escapeCharacters(toEscape) {
-                var escapedString = "";
-                
-                for(var i = 0; i < toEscape.length; ++i) {
-                    var character = toEscape.charAt(i);
-                    if(character != character.toLowerCase()) {
-                        escapedString += '_' + character.toLowerCase();
-                    }
-                    else if(character == ':') {
-                        escapadString += "_1";
-                    }
-                    else {
-                        escapedString += character;
-                    }
-                }
-                
-                return escapedString;
+            // Doxygen file names with CASE_SENSE_NAMES = NO; must match doxygenClassPage in generate_cross_link_data.py.
+            function doxygenClassPage(qualifiedName) {
+                var escaped = qualifiedName.replace(/::/g, "_1_1").replace(/[A-Z]/g, function(character) {
+                    return "_" + character.toLowerCase();
+                });
+                return "class" + escaped + ".html";
             }
-            
-            function transformRequestToDoxygenLink(url, typeName, operation) {                
-                var uid = getQueryStringParameter("uid", url);                
-                
-                var serviceName = uidToServiceName[uid];
-                
-                if(serviceName == null) {
+
+            function transformRequestToDoxygenLink(url, typeName, operation) {
+                var uid = getQueryStringParameter("uid", url);
+
+                var service = uidToService[uid];
+
+                if(service == null) {
                     return defaultUrl;
                 }
-                
-                var dirtyName = "class_aws_1_1_";
-                dirtyName += serviceName.charAt(0).toLowerCase() + serviceName.substring(1);
-                
-                if(typeName != null) {                    
-                    dirtyName += "_1_1_model_1_1_";
-                    var firstCharLowered = typeName.charAt(0).toLowerCase() + typeName.substring(1);
-                    var operationCanonicalizedStr = firstCharLowered.replace("Input", "Request").replace("Output", "Result");
-                    
-                    dirtyName += operationCanonicalizedStr;
+
+                var qualifiedName = "Aws::" + service.namespace + "::";
+
+                if(typeName != null) {
+                    // The first character is excluded so shapes like InputDeviceSummary keep their leading word.
+                    var operationCanonicalizedStr = typeName.charAt(0) + typeName.substring(1).replace("Input", "Request").replace("Output", "Result");
+
+                    qualifiedName += "Model::" + operationCanonicalizedStr;
                 }
                 else if(operation != null) {
-                    dirtyName += "_1_1_";
-                    var firstCharLowered = serviceName.charAt(0).toLowerCase() + serviceName.substring(1);
-                    dirtyName += firstCharLowered;
-                    dirtyName += "_client";
-                    //once we figure out the operation link, add the #stuff here:
-                    //dirtyName += "#operationName";
+                    qualifiedName += service.client;
                 }
-                
-                dirtyName += ".html";
-                return "aws-cpp-sdk-" + serviceName.toLowerCase() + "/html/" + escapeCharacters(dirtyName);
+
+                return "aws-cpp-sdk-" + service.folder + "/html/" + doxygenClassPage(qualifiedName);
             }
             
             function checkResourceExists(url) {  
