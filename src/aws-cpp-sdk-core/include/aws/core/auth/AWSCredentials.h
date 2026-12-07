@@ -100,6 +100,18 @@ namespace Aws
                   m_accountId(accountId) {}
 
             /**
+             * Creates credentials that request anonymous access: requests signed with them are sent unsigned.
+             * AnonymousAWSCredentialsProvider returns these. Empty credentials that were not created here mean
+             * no credentials were found, and signing fails.
+             */
+            static AWSCredentials Anonymous()
+            {
+                AWSCredentials credentials;
+                credentials.m_anonymous = true;
+                return credentials;
+            }
+
+            /**
              * Copy constructor.
              */
             AWSCredentials(const AWSCredentials& other) = default;
@@ -141,8 +153,8 @@ namespace Aws
                     && m_secretKey    == other.m_secretKey
                     && m_sessionToken == other.m_sessionToken
                     && m_expiration   == other.m_expiration
-                    && m_accountId    == other.m_accountId;
-
+                    && m_accountId    == other.m_accountId
+                    && m_anonymous    == other.m_anonymous;
             }
 
             bool operator != (const AWSCredentials& other) const
@@ -155,6 +167,12 @@ namespace Aws
              * Expiration date does not affect the result of this function.
              */
             inline bool IsEmpty() const { return m_accessKeyId.empty() && m_secretKey.empty(); }
+
+            /**
+             * True for credentials created by Anonymous() that still hold no keys.
+             * Signers send these requests unsigned; empty credentials that are not anonymous fail signing.
+             */
+            inline bool IsAnonymous() const { return m_anonymous && IsEmpty(); }
 
             inline bool IsExpired() const { return m_expiration <= Aws::Utils::DateTime::Now(); }
 
@@ -298,6 +316,7 @@ namespace Aws
             Aws::String m_sessionToken;
             Aws::Utils::DateTime m_expiration;
             Aws::String m_accountId;
+            bool m_anonymous = false;
             CredentialsResolutionContext m_context;
         };
     }
