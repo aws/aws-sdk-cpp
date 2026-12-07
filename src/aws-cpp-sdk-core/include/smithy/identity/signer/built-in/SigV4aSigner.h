@@ -84,10 +84,17 @@ namespace smithy {
                 return {identity.accessKeyId(), identity.secretAccessKey()};
             }();
 
-            //don't sign anonymous requests
-            if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+            // Anonymous access was requested explicitly: send the request unsigned.
+            if (credentials.IsAnonymous())
             {
                 return  SigningFutureOutcome(std::move(httpRequest)) ;
+            }
+            // No credentials were found: fail instead of sending the request unsigned.
+            if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+            {
+                return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
+                                    "No AWS credentials were found, so the request can't be signed. "
+                                    "To send requests unsigned, use AnonymousAWSCredentialsProvider.", false);
             }
             return sign(httpRequest, identity, properties, signingRegion, signingServiceName, expirationTimeInSeconds, signatureType);
         }
@@ -201,10 +208,17 @@ namespace smithy {
 
             auto &request = *httpRequest;
 
-            //don't sign anonymous requests
-            if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty())
+            // Anonymous access was requested explicitly: send the request unsigned.
+            if (legacyCreds.IsAnonymous())
             {
                 return SigningFutureOutcome(std::move(httpRequest));
+            }
+            // No credentials were found: fail instead of sending the request unsigned.
+            if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty())
+            {
+                return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
+                                    "No AWS credentials were found, so the request can't be signed. "
+                                    "To send requests unsigned, use AnonymousAWSCredentialsProvider.", false);
             }
 
             httpRequest->SetSigningAccessKey(legacyCreds.GetAWSAccessKeyId());

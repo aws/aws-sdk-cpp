@@ -15,7 +15,9 @@
 #include <smithy/identity/resolver/built-in/DefaultAwsCredentialIdentityResolver.h>
 #include <smithy/identity/resolver/built-in/NoAuthIdentityResolver.h>
 #include <smithy/identity/resolver/built-in/SimpleAwsCredentialIdentityResolver.h>
+#include <aws/core/auth/signer/AWSAuthV4Signer.h>
 #include <smithy/identity/signer/built-in/SigV4Signer.h>
+#include <smithy/identity/signer/built-in/SigV4aSigner.h>
 
 using namespace Aws::Auth;
 
@@ -72,4 +74,83 @@ TEST_F(AnonymousIdentityTest, SigV4SignerSendsAnonymousRequestsUnsigned) {
   const auto outcome = signer.sign(request, smithy::AwsCredentialIdentity::Anonymous(), {});
   ASSERT_TRUE(outcome.IsSuccess());
   EXPECT_FALSE(request->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
+}
+
+namespace {
+std::shared_ptr<Aws::Http::HttpRequest> MakeTestRequest() {
+  return Aws::MakeShared<Aws::Http::Standard::StandardHttpRequest>(
+      ALLOCATION_TAG, Aws::Http::URI("https://a-public-bucket.s3.us-east-1.amazonaws.com/"), Aws::Http::HttpMethod::HTTP_GET);
+}
+
+std::shared_ptr<Aws::Client::AWSAuthV4Signer> MakeLegacySigner(const AWSCredentials& credentials) {
+  return Aws::MakeShared<Aws::Client::AWSAuthV4Signer>(ALLOCATION_TAG,
+      Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials), "s3", "us-east-1");
+}
+}  // namespace
+
+// Signers send anonymous requests unsigned, fail when no credentials were found, and sign when keys are present.
+class SignerCredentialsTest : public Aws::Testing::AwsCppSdkGTestSuite {};
+
+TEST_F(SignerCredentialsTest, LegacySignerSendsAnonymousRequestsUnsigned) {
+  auto request = MakeTestRequest();
+  EXPECT_TRUE(MakeLegacySigner(AWSCredentials::Anonymous())->SignRequest(*request));
+  EXPECT_FALSE(request->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
+}
+
+TEST_F(SignerCredentialsTest, LegacySignerFailsWithoutCredentials) {
+  auto request = MakeTestRequest();
+  EXPECT_FALSE(MakeLegacySigner(AWSCredentials())->SignRequest(*request));
+  EXPECT_FALSE(request->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
+}
+
+TEST_F(SignerCredentialsTest, LegacySignerFailsWithPartialCredentials) {
+  auto request = MakeTestRequest();
+  EXPECT_FALSE(MakeLegacySigner(AWSCredentials("AKIDEXAMPLE", ""))->SignRequest(*request));
+}
+
+TEST_F(SignerCredentialsTest, LegacySignerSignsWithCredentials) {
+  auto request = MakeTestRequest();
+  EXPECT_TRUE(MakeLegacySigner(AWSCredentials("AKIDEXAMPLE", "secret"))->SignRequest(*request));
+  EXPECT_TRUE(request->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
+}
+
+TEST_F(SignerCredentialsTest, LegacyPresignLeavesAnonymousUrlsUnsigned) {
+  auto request = MakeTestRequest();
+  EXPECT_TRUE(MakeLegacySigner(AWSCredentials::Anonymous())->PresignRequest(*request, 900));
+  EXPECT_EQ(Aws::String::npos, request->GetURIString().find("X-Amz-Signature"));
+}
+
+TEST_F(SignerCredentialsTest, LegacyPresignFailsWithoutCredentials) {
+  auto request = MakeTestRequest();
+  EXPECT_FALSE(MakeLegacySigner(AWSCredentials())->PresignRequest(*request, 900));
+  EXPECT_EQ(Aws::String::npos, request->GetURIString().find("X-Amz-Signature"));
+}
+
+TEST_F(SignerCredentialsTest, LegacyPresignSignsWithCredentials) {
+  auto request = MakeTestRequest();
+  EXPECT_TRUE(MakeLegacySigner(AWSCredentials("AKIDEXAMPLE", "secret"))->PresignRequest(*request, 900));
+  EXPECT_NE(Aws::String::npos, request->GetURIString().find("X-Amz-Signature"));
+}
+
+TEST_F(SignerCredentialsTest, SmithySigV4SignerFailsWithoutCredentials) {
+  smithy::AwsSigV4Signer signer("s3", "us-east-1");
+  auto request = MakeTestRequest();
+  EXPECT_FALSE(signer.sign(request, smithy::AwsCredentialIdentity(), {}).IsSuccess());
+  EXPECT_FALSE(request->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
+}
+
+TEST_F(SignerCredentialsTest, SmithySigV4SignerPresignFailsWithoutCredentials) {
+  smithy::AwsSigV4Signer signer("s3", "us-east-1");
+  EXPECT_FALSE(signer.presign(MakeTestRequest(), smithy::AwsCredentialIdentity(), {}, "us-east-1", "s3", 900).IsSuccess());
+  EXPECT_TRUE(signer.presign(MakeTestRequest(), smithy::AwsCredentialIdentity::Anonymous(), {}, "us-east-1", "s3", 900).IsSuccess());
+}
+
+TEST_F(SignerCredentialsTest, SmithySigV4aSignerHandlesAnonymousAndMissingCredentials) {
+  smithy::AwsSigV4aSigner signer("s3", "us-east-1");
+  auto anonymousRequest = MakeTestRequest();
+  EXPECT_TRUE(signer.sign(anonymousRequest, smithy::AwsCredentialIdentity::Anonymous(), {}).IsSuccess());
+  EXPECT_FALSE(anonymousRequest->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
+
+  EXPECT_FALSE(signer.sign(MakeTestRequest(), smithy::AwsCredentialIdentity(), {}).IsSuccess());
+  EXPECT_FALSE(signer.presign(MakeTestRequest(), smithy::AwsCredentialIdentity(), {}, "us-east-1", "s3", 900).IsSuccess());
 }
