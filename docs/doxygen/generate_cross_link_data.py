@@ -5,8 +5,11 @@ For every model uid it records which module directory the service's docs are in,
 service's C++ namespace and the names of its operations, so the page can compute the target
 page without guessing:
 
-  - an operation goes to its request class      (PutObject -> Aws::S3::Model::PutObjectRequest)
-  - a shape goes to its model class             (Bucket    -> Aws::S3::Model::Bucket)
+  - an operation goes to its request class      (PutObject       -> Aws::S3::Model::PutObjectRequest)
+  - <Op>Input and <Op>Output go to the operation's request and result classes
+                                                (GetItemOutput   -> Aws::DynamoDB::Model::GetItemResult)
+  - a shape goes to its model class             (Bucket          -> Aws::S3::Model::Bucket,
+                                                 CopyObjectResult -> Aws::S3::Model::CopyObjectResultDetails)
   - an operation or shape the C++ SDK doesn't generate goes to the service client class
   - no name goes to the service client class    (Aws::S3::S3Client)
 
@@ -31,9 +34,24 @@ from codegen.model_utils import ModelUtils, SERVICE_MODEL_FILENAME_PATTERN  # no
 #   virtual void StartStreamTranscriptionAsync(Model::StartStreamTranscriptionRequest& request, ...  (event streams)
 # Long declarations are wrapped by clang-format, so allow whitespace and line breaks.
 REQUEST_CLASS_PATTERN = re.compile(r"virtual\s+(?:Model::\w+Outcome|void)\s+\w+\(\s*(?:const\s+)?Model::(\w+Request)&\s*request")
+# Result class of each operation, from <Service>ServiceClientModel.h:
+#   typedef Aws::Utils::Outcome<CopyObjectResult, S3Error> CopyObjectOutcome;
+#   typedef Aws::Utils::Outcome<Aws::NoResult, S3Error> DeleteBucketOutcome;
+RESULT_CLASS_PATTERN = re.compile(r"typedef\s+Aws::Utils::Outcome<\s*([\w:]+)\s*,\s*\w+\s*>\s*(\w+)Outcome;")
 NAMESPACE_PATTERN = re.compile(r"namespace Aws\s*\{\s*namespace (\w+)\s*\{")
 # class AWS_S3_API S3Client : public Aws::Client::AWSXMLClient,
 CLIENT_CLASS_PATTERN = re.compile(r"^class AWS_\w+_API (\w+Client)\b", re.MULTILINE)
+# Some clients put the API version in their class names, e.g. CloudFront's
+# CreateDistribution2020_05_31Request.
+API_VERSION_SUFFIX = r"(?:\d{4}_\d{2}_\d{2})?"
+
+# Shapes the code generator renames to free their name for an operation's result class
+# (C2jModelToGeneratorModelTransformer.renameShape; that list is frozen).
+LEGACY_SHAPE_RENAMES = {
+    "CopyObjectResult": "CopyObjectResultDetails",
+    "GeneratedPolicyResult": "GeneratedPolicyResults",
+    "SearchResult": "SearchResultDetails",
+}
 
 
 def load_service_map(api_definitions_path):
@@ -46,54 +64,95 @@ def load_service_map(api_definitions_path):
         return json.load(f)
 
 
-def read_client_header(module_path):
-    """Return (namespace, client class, {request classes}, {model classes}) for a generated client, or None."""
+def read_file(path):
+    with codecs.open(path, "rb", "utf-8") as f:
+        return f.read()
+
+
+def read_generated_client(module_path):
+    """Return what the generated code of one module declares, or None if it has no client:
+    (namespace, client class, {request classes}, {result prefix: result class}, {model classes})."""
     for header in sorted(glob.glob(os.path.join(module_path, "include", "aws", "*", "*Client.h"))):
-        with codecs.open(header, "rb", "utf-8") as f:
-            content = f.read()
+        content = read_file(header)
         namespace = NAMESPACE_PATTERN.search(content)
         client_class = CLIENT_CLASS_PATTERN.search(content)
         if namespace is None or client_class is None:
             continue
-        model_dir = os.path.join(os.path.dirname(header), "model")
+        include_dir = os.path.dirname(header)
+        results = {}
+        for client_model in glob.glob(os.path.join(include_dir, "*ServiceClientModel.h")):
+            for result_class, prefix in RESULT_CLASS_PATTERN.findall(read_file(client_model)):
+                results[prefix] = result_class
+        model_dir = os.path.join(include_dir, "model")
         model_classes = set(f[:-2] for f in os.listdir(model_dir) if f.endswith(".h")) if os.path.isdir(model_dir) else set()
-        return namespace.group(1), client_class.group(1), set(REQUEST_CLASS_PATTERN.findall(content)), model_classes
+        return (namespace.group(1), client_class.group(1), set(REQUEST_CLASS_PATTERN.findall(content)), results,
+                model_classes)
     return None
 
 
-def module_entry(model, client_header):
-    """[namespace, client class, operations whose request class is <Op>Request, {other name: class}]
+def result_class_of(operation, operations, requests, results):
+    """The result class the page uses for an operation, or "" if there is none."""
+    if operation not in operations and requests.get(operation, "") == "":
+        return ""
+    return results.get(operation, operation + "Result")
 
-    In the exceptions, an empty class means there is no class for the name, so its links go to
-    the client page: operations that aren't generated (deprecated or removed from the C++ SDK)
-    and shapes the generator drops because no operation uses them.
+
+def module_entry(model, generated):
+    """[namespace, client class, [operations], {operation: request}, {operation: result}, {shape: class}]
+
+    [operations] are the generated operations whose request class is <Op>Request. The maps hold only
+    what differs from the default (<Op>Request, <Op>Result, a shape's own name); an empty class
+    means there is none, so the link goes to the client page.
     """
-    namespace, client_class, request_classes, model_classes = client_header
+    namespace, client_class, request_classes, result_classes, model_classes = generated
     model_operations = model.get("operations", {})
-    operations = []
-    exceptions = {}
-    for operation in sorted(model_operations):
-        if operation + "Request" in request_classes:
-            operations.append(operation)
-            continue
-        # Some clients put the API version in the operation names, e.g. CloudFront's
-        # CreateDistribution2020_05_31Request.
-        versioned = [c for c in request_classes
-                     if re.fullmatch(re.escape(operation) + r"\d{4}_\d{2}_\d{2}Request", c)]
-        exceptions[operation] = versioned[0] if len(versioned) == 1 else ""
+    model_shapes = model.get("shapes", {})
 
-    # Operation inputs and outputs become <Op>Request and <Op>Result. The API references have no
-    # data type pages for them, so only other structures are checked.
+    operations = []
+    requests = {}
+    results = {}
+    for operation in sorted(model_operations):
+        pattern = re.compile(re.escape(operation) + API_VERSION_SUFFIX + "Request")
+        request = [c for c in request_classes if pattern.fullmatch(c)]
+        if len(request) != 1:
+            # Not generated: deprecated or removed from the C++ SDK.
+            requests[operation] = ""
+            continue
+        if request[0] == operation + "Request":
+            operations.append(operation)
+        else:
+            requests[operation] = request[0]
+        if model_operations[operation].get("output"):
+            result = result_classes.get(request[0][:-len("Request")], "")
+            result = "" if result.startswith("Aws::") else result  # Aws::NoResult
+            if result != operation + "Result":
+                results[operation] = result
+
+    shapes = {}
     operation_shapes = set()
     for operation in model_operations.values():
         for io in ("input", "output"):
             if operation.get(io):
                 operation_shapes.add(operation[io]["shape"])
-    for name, shape in model.get("shapes", {}).items():
-        if (shape.get("type") == "structure" and name not in operation_shapes and name not in model_classes
-                and name not in model_operations):
-            exceptions[name] = ""
-    return [namespace, client_class, operations, exceptions]
+    for name, shape in model_shapes.items():
+        if shape.get("type") != "structure" or name in operation_shapes or name in model_operations:
+            continue
+        alias = re.match(r"(\w+)(?:Input|Output)$", name)
+        if LEGACY_SHAPE_RENAMES.get(name) in model_classes:
+            shapes[name] = LEGACY_SHAPE_RENAMES[name]
+        elif name not in model_classes:
+            # Dropped by the generator because no operation uses it. A dropped <Op>Result that has
+            # the same members as the operation's output is documented by the operation's result class.
+            result_of = re.match(r"(\w+)Result$", name)
+            operation = result_of.group(1) if result_of else None
+            output = model_operations.get(operation, {}).get("output") if operation else None
+            same = output and set(model_shapes.get(output["shape"], {}).get("members", {})) == \
+                set(shape.get("members", {}))
+            shapes[name] = result_class_of(operation, operations, requests, results) if same else ""
+        elif alias and alias.group(1) in model_operations:
+            # A data type named like an operation's <Op>Input/<Op>Output alias keeps its own page.
+            shapes[name] = name
+    return [namespace, client_class, operations, requests, results, shapes]
 
 
 def generate_crosslink_data(api_definitions_path, generated_source_path):
@@ -121,11 +180,11 @@ def generate_crosslink_data(api_definitions_path, generated_source_path):
     modules = {}
     skipped = []
     for directory, (_, model) in sorted(latest_model.items()):
-        client_header = read_client_header(os.path.join(generated_source_path, "aws-cpp-sdk-" + directory))
-        if client_header is None:
+        generated = read_generated_client(os.path.join(generated_source_path, "aws-cpp-sdk-" + directory))
+        if generated is None:
             skipped.append("aws-cpp-sdk-" + directory)
             continue
-        modules[directory] = module_entry(model, client_header)
+        modules[directory] = module_entry(model, generated)
 
     if skipped:
         print("No generated client, links will go to the index page: " + ", ".join(skipped), file=sys.stderr)

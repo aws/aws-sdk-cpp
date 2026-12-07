@@ -6,9 +6,11 @@
 
             // Filled in by generate_cross_link_data.py:
             // {"uids": {uid: moduleDirectory},
-            //  "modules": {moduleDirectory: [namespace, clientClass, [operations], {name: className}]}}
-            // [operations] have the request class <operation>Request. The map holds the operations with
-            // another request class, and names with no class at all (empty string), which go to the client.
+            //  "modules": {moduleDirectory: [namespace, clientClass, [operations],
+            //                                {operation: requestClass}, {operation: resultClass}, {shape: className}]}}
+            // [operations] have the request class <operation>Request. The maps hold only what differs from
+            // <operation>Request, <operation>Result and a shape's own name; an empty class means there is
+            // none, so the link goes to the client page.
             var crosslinkData = ${CROSSLINK_DATA};
 
             var defaultUrl = "root/html/index.html";
@@ -21,7 +23,16 @@
                 results = regex.exec(url);
                 if (!results) return null;
                 if (!results[2]) return '';
-                return decodeURIComponent(results[2].replace(/\+/g, " "));
+                try {
+                    return decodeURIComponent(results[2].replace(/\+/g, " "));
+                }
+                catch(err) {
+                    return null;
+                }
+            }
+
+            function has(map, key) {
+                return Object.prototype.hasOwnProperty.call(map, key);
             }
 
             // Doxygen file name of a class: Aws::S3::Model::PutObjectRequest ->
@@ -50,30 +61,51 @@
             // The page for a /goto/SdkForCpp/<uid>/<name> link. The name is an operation (from an
             // action page) or a shape (from a data type page).
             function targetPage(uid, name) {
-                var directory = uid == null ? null : crosslinkData.uids[uid];
-                if(directory == null) {
+                if(uid == null || !has(crosslinkData.uids, uid)) {
                     return defaultUrl;
                 }
+                var directory = crosslinkData.uids[uid];
                 var module = crosslinkData.modules[directory];
                 var namespace = module[0];
-                var clientClass = module[1];
                 var operations = module[2];
-                var exceptions = module[3];
+                var requests = module[3];
+                var results = module[4];
+                var shapes = module[5];
+
+                function isOperation(operation) {
+                    return operations.indexOf(operation) >= 0 || has(requests, operation);
+                }
+                function requestClass(operation) {
+                    return has(requests, operation) ? requests[operation] : operation + "Request";
+                }
+                function resultClass(operation) {
+                    if(requestClass(operation) == "") {
+                        return "";
+                    }
+                    return has(results, operation) ? results[operation] : operation + "Result";
+                }
 
                 var className;
-                if(name == null || name == "" || exceptions[name] === "") {
-                    className = "Aws::" + namespace + "::" + clientClass;
+                var alias = name == null ? null : /^(\w+)(Input|Output)$/.exec(name);
+                if(name == null || !/^\w+$/.test(name)) {
+                    className = "";
                 }
-                else if(exceptions.hasOwnProperty(name)) {
-                    className = "Aws::" + namespace + "::Model::" + exceptions[name];
+                else if(has(shapes, name)) {
+                    className = shapes[name];
                 }
-                else if(operations.indexOf(name) >= 0) {
-                    className = "Aws::" + namespace + "::Model::" + name + "Request";
+                else if(isOperation(name)) {
+                    className = requestClass(name);
+                }
+                else if(alias != null && isOperation(alias[1])) {
+                    className = alias[2] == "Input" ? requestClass(alias[1]) : resultClass(alias[1]);
                 }
                 else {
-                    className = "Aws::" + namespace + "::Model::" + name;
+                    className = name;
                 }
-                return "aws-cpp-sdk-" + directory + "/html/" + doxygenClassPage(className);
+
+                var qualifiedName = className == "" ? "Aws::" + namespace + "::" + module[1]
+                                                    : "Aws::" + namespace + "::Model::" + className;
+                return "aws-cpp-sdk-" + directory + "/html/" + doxygenClassPage(qualifiedName);
             }
 
             var url = window.location.href;
