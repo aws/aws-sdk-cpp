@@ -31,7 +31,8 @@ python3 "${SRC_DIR}/docs/doxygen/generate_cross_link_data.py" \
   --apiDefinitionsPath "${SRC_DIR}/tools/code-generation/api-descriptions/" \
   --generatedSourcePath "${SRC_DIR}/generated/src" \
   --templatePath "${SRC_DIR}/docs/doxygen/static/crosslink_redirect.html" \
-  --outputPath "${OUTPUT_DIR}/crosslink_redirect.html"
+  --outputPath "${OUTPUT_DIR}/crosslink_redirect.html" \
+  --dataOutputPath "${OUTPUT_DIR}/${VERSION_NUM}/crosslink"
 
 echo "Staging static files"
 mkdir -p "${OUTPUT_DIR}/root/html"
