@@ -107,8 +107,6 @@ namespace Aws
                 }
             }
 
-            Aws::String GetSigningFailureMessage() const override;
-
             /**
              * Signs the request itself based on info in the request and uri.
              * Uses AWS Auth V4 signing method with SHA256 HMAC algorithm.

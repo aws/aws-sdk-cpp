@@ -7,7 +7,6 @@
 
 #include "aws/core/Core_EXPORTS.h"
 #include "aws/core/utils/DateTime.h"
-#include "aws/core/utils/memory/stl/AWSString.h"
 
 #include <memory>
 #include <atomic>
@@ -122,11 +121,6 @@ namespace Aws
              * Return the signer's name
              */
             virtual const char* GetName() const = 0;
-
-            /**
-             * The error message to report when SignRequest fails.
-             */
-            virtual Aws::String GetSigningFailureMessage() const { return "SDK failed to sign the request"; }
 
             /**
              * This handles detection of clock skew between clients and the server and adjusts the clock so that the next request will not
