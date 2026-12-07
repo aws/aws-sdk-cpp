@@ -1,5 +1,6 @@
 #include <aws/core/Aws.h>
 #include <aws/core/auth/AWSCredentials.h>
+#include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/client/RetryStrategy.h>
 #include <aws/core/client/DefaultRetryStrategy.h>
 #include <aws/core/utils/DateTime.h>
@@ -14,6 +15,7 @@
 #include <aws/s3/model/DeleteObjectsRequest.h>
 #include <aws/s3/model/GetObjectRequest.h>
 #include <aws/s3/model/HeadBucketRequest.h>
+#include <aws/s3/model/ListBucketsRequest.h>
 #include <aws/s3/model/ListObjectsV2Request.h>
 #include <aws/s3/model/PutObjectRequest.h>
 #include <aws/s3/model/UploadPartRequest.h>
@@ -1062,4 +1064,54 @@ TEST_F(S3UnitTest, ServiceSpecificBuiltInParametersReachTheEndpointProvider) {
   EXPECT_TRUE(builtIns.GetParameter("DisableMultiRegionAccessPoints").GetBoolValueNoCheck());
   EXPECT_TRUE(builtIns.GetParameter("DisableS3ExpressSessionAuth").GetBoolValueNoCheck());
   EXPECT_TRUE(builtIns.GetParameter("UseGlobalEndpoint").GetBoolValueNoCheck());
+}
+
+namespace {
+S3Client MakeS3ClientWithProvider(const std::shared_ptr<AWSCredentialsProvider>& provider) {
+  S3ClientConfiguration config;
+  config.region = "us-east-1";
+  config.retryStrategy = Aws::MakeShared<NoRetry>(ALLOCATION_TAG);
+  return S3Client{provider, Aws::MakeShared<S3EndpointProvider>(ALLOCATION_TAG), config};
+}
+
+std::shared_ptr<Standard::StandardHttpResponse> MakeOkResponse(const Aws::String& body) {
+  auto mockRequest = Aws::MakeShared<Standard::StandardHttpRequest>(ALLOCATION_TAG, "mockuri", HttpMethod::HTTP_GET);
+  mockRequest->SetResponseStreamFactory([]() -> IOStream* {
+    return Aws::New<StringStream>(ALLOCATION_TAG, "", std::ios_base::in | std::ios_base::binary);
+  });
+  auto mockResponse = Aws::MakeShared<Standard::StandardHttpResponse>(ALLOCATION_TAG, mockRequest);
+  mockResponse->SetResponseCode(HttpResponseCode::OK);
+  mockResponse->GetResponseBody() << body;
+  return mockResponse;
+}
+}  // namespace
+
+TEST_F(S3UnitTest, ListBucketsWithoutCredentialsFailsInsteadOfParsingAnHtmlPage) {
+  _mockHttpClient->Reset();
+  auto client = MakeS3ClientWithProvider(Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
+  _mockHttpClient->AddResponseToReturn(MakeOkResponse("<html><body>Sign in</body></html>"));
+
+  const auto outcome = client.ListBuckets(ListBucketsRequest());
+
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+  EXPECT_TRUE(_mockHttpClient->GetAllRequestsMade().empty());
+  _mockHttpClient->Reset();
+}
+
+TEST_F(S3UnitTest, AnonymousListObjectsV2IsSentUnsigned) {
+  _mockHttpClient->Reset();
+  auto client = MakeS3ClientWithProvider(Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
+  _mockHttpClient->AddResponseToReturn(MakeOkResponse(
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+    "<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">"
+    "<Name>a-public-bucket</Name><KeyCount>0</KeyCount><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated>"
+    "</ListBucketResult>"));
+
+  const auto outcome = client.ListObjectsV2(ListObjectsV2Request().WithBucket("a-public-bucket"));
+
+  AWS_ASSERT_SUCCESS(outcome);
+  ASSERT_EQ(1u, _mockHttpClient->GetAllRequestsMade().size());
+  EXPECT_FALSE(_mockHttpClient->GetMostRecentHttpRequest().HasAuthorization());
+  _mockHttpClient->Reset();
 }
