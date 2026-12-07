@@ -62,9 +62,10 @@ HttpRequestOutcome ClientProtocol::SerializeHttpRequest(const OperationRequestCo
   return parts;
 }
 
-void ClientProtocol::DeserializeHttpResponse(const OperationRequestContext& operation, int, const Aws::Http::HeaderValueCollection&,
-                                             Aws::Crt::ByteCursor body, SerializableStruct& output) const {
-  DeserializeResponse(operation, body, output);
+DeserializerOutcome ClientProtocol::DeserializeHttpResponse(const OperationRequestContext& operation, int,
+                                                            const Aws::Http::HeaderValueCollection&, Aws::Crt::ByteCursor body,
+                                                            SerializableStruct& output) const {
+  return DeserializeResponse(operation, body, output);
 }
 
 HttpRequestOutcome HttpBindingProtocol::SerializeHttpRequest(const OperationRequestContext& operation,
@@ -72,10 +73,10 @@ HttpRequestOutcome HttpBindingProtocol::SerializeHttpRequest(const OperationRequ
   return SerializeHttpBindings(operation, input, *this, AllowsEmptyStructPayload());
 }
 
-void HttpBindingProtocol::DeserializeHttpResponse(const OperationRequestContext&, int statusCode,
-                                                  const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
-                                                  SerializableStruct& output) const {
-  DeserializeHttpBindings(statusCode, headers, body, output, *this);
+DeserializerOutcome HttpBindingProtocol::DeserializeHttpResponse(const OperationRequestContext&, int statusCode,
+                                                                 const Aws::Http::HeaderValueCollection& headers,
+                                                                 Aws::Crt::ByteCursor body, SerializableStruct& output) const {
+  return DeserializeHttpBindings(statusCode, headers, body, output, *this);
 }
 
 Aws::String RestJsonProtocol::GetProtocolId() const { return "aws.protocols#restJson1"; }
