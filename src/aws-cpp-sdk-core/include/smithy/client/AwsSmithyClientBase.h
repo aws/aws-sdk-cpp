@@ -74,6 +74,7 @@ namespace Aws
 }
 
 namespace smithy {
+namespace schema { class ClientProtocol; struct HttpRequestParts; }
 namespace client
 {
     class AwsSmithyClientAsyncRequestContext;
@@ -170,6 +171,10 @@ namespace client
         inline virtual const std::shared_ptr<Aws::Http::HttpClient>& GetHttpClient() { return m_httpClient; }
         const std::shared_ptr<Aws::Http::HttpClient>& GetHttpClient() const { return m_httpClient; }
 
+        /** The protocol that writes requests and reads responses for schema-serde shapes; null for legacy clients. */
+        void SetClientProtocol(const std::shared_ptr<smithy::schema::ClientProtocol>& protocol) { m_clientProtocol = protocol; }
+        const std::shared_ptr<smithy::schema::ClientProtocol>& GetClientProtocol() const { return m_clientProtocol; }
+
     protected:
         template <typename OutcomeT, typename ClientT, typename RequestT, typename HandlerT>
         friend class SmithyBidirectionalEventStreamingTask;
@@ -230,6 +235,11 @@ namespace client
             Aws::AmazonWebServiceRequest const * const request,
             const char* requestName,
             EndpointUpdateCallback&& endpointCallback) const;
+        /**
+         * Whether the @endpoint host prefix is added to the host. AwsSmithyClientT reads it from the service's client
+         * configuration; services without the setting keep it on, as in C2J.
+         */
+        virtual bool IsHostPrefixInjectionEnabled() const { return true; }
 
         /* AwsSmithyClientT class binds its config reference to this pointer, so don't remove const and don't re-allocate it.
          * This is done to avoid duplication of config object between this base and actual service template classes.
@@ -243,7 +253,9 @@ namespace client
         Aws::Vector<std::shared_ptr<smithy::interceptor::Interceptor>> m_interceptors{};
         std::shared_ptr<smithy::client::UserAgentInterceptor> m_userAgentInterceptor;
         mutable std::shared_ptr<Aws::Internal::ClientSkew> m_clientSkew;
+        std::shared_ptr<smithy::schema::ClientProtocol> m_clientProtocol;
     private:
+        void ApplyHttpRequestParts(const smithy::schema::HttpRequestParts& parts, Aws::Http::HttpRequest& httpRequest) const;
         void UpdateAuthSchemeFromEndpoint(const Aws::Endpoint::AWSEndpoint& endpoint, AuthSchemeOption& authscheme) const;
         static StreamOutcome ProcessUnparsedResponse(HttpResponseOutcome& httpResponseOutcome);
         std::shared_ptr<AwsSmithyClientAsyncRequestContext> CreateRequestContext(Aws::AmazonWebServiceRequest const * const request,

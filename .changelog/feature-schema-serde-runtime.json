@@ -1,0 +1,6 @@
+{
+  "type": "feature",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "pulimsr",
+  "description": "Add the schema-serde runtime: the client's ClientProtocol writes and reads requests and responses of schema-serde shapes from their schema, including HTTP bindings for path labels, query strings, headers, host prefixes and status codes. A malformed response body fails the operation, request compression applies to the body the protocol built, and a request that cannot be built returns the protocol's error. Clients without a ClientProtocol are unchanged."
+}
