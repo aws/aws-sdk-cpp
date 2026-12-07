@@ -218,6 +218,38 @@ TEST_F(AWSClientTestSuite, TestCreateHttpRequestWithIpV6KeepsEndpointWhenPortInU
     ASSERT_STREQ("http://[fd00:ec2::254]:8080/latest/meta-data/placement/availability-zone", parsedUri.c_str());
 }
 
+static ClientConfiguration MissingCredentialsTestConfig()
+{
+    ClientConfiguration config;
+    config.scheme = Scheme::HTTP;
+    config.retryStrategy = Aws::MakeShared<CountedRetryStrategy>(ALLOCATION_TAG);
+    return config;
+}
+
+TEST_F(AWSClientTestSuite, TestMissingCredentialsFailBeforeSending)
+{
+    MockAWSClient emptyCredentialsClient(MissingCredentialsTestConfig(),
+        Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
+    QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
+    AmazonWebServiceRequestMock request;
+    auto outcome = emptyCredentialsClient.MakeRequest(request);
+    ASSERT_FALSE(outcome.IsSuccess());
+    EXPECT_EQ(CoreErrors::CLIENT_SIGNING_FAILURE, outcome.GetError().GetErrorType());
+    EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+    EXPECT_TRUE(mockHttpClient->GetAllRequestsMade().empty());
+}
+
+TEST_F(AWSClientTestSuite, TestAnonymousCredentialsSendUnsigned)
+{
+    MockAWSClient anonymousClient(MissingCredentialsTestConfig(), Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
+    QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
+    AmazonWebServiceRequestMock request;
+    auto outcome = anonymousClient.MakeRequest(request);
+    AWS_ASSERT_SUCCESS(outcome);
+    ASSERT_EQ(1u, mockHttpClient->GetAllRequestsMade().size());
+    EXPECT_FALSE(mockHttpClient->GetMostRecentHttpRequest().HasHeader(Aws::Http::AUTHORIZATION_HEADER));
+}
+
 TEST_F(AWSClientTestSuite, TestValidateInvalidURI)
 {
     const Aws::Http::URI uri("-west-3.domain.com/something");

@@ -93,8 +93,7 @@ namespace smithy {
             if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
             {
                 return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
-                                    "No AWS credentials were found, so the request can't be signed. "
-                                    "To send requests unsigned, use AnonymousAWSCredentialsProvider.", false);
+                                    "No AWS credentials found. To send unsigned requests, use AnonymousAWSCredentialsProvider.", false);
             }
             return sign(httpRequest, identity, properties, signingRegion, signingServiceName, expirationTimeInSeconds, signatureType);
         }
@@ -217,8 +216,7 @@ namespace smithy {
             if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty())
             {
                 return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
-                                    "No AWS credentials were found, so the request can't be signed. "
-                                    "To send requests unsigned, use AnonymousAWSCredentialsProvider.", false);
+                                    "No AWS credentials found. To send unsigned requests, use AnonymousAWSCredentialsProvider.", false);
             }
 
             httpRequest->SetSigningAccessKey(legacyCreds.GetAWSAccessKeyId());

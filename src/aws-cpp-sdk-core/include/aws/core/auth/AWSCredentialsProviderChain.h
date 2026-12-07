@@ -70,5 +70,10 @@ namespace Aws
             DefaultAWSCredentialsProviderChain(const DefaultAWSCredentialsProviderChain& chain);
         };
 
+        /**
+         * Error message for a request that can't be signed because the provider returned no credentials.
+         */
+        AWS_CORE_API Aws::String GetMissingCredentialsMessage(const AWSCredentialsProvider* provider);
+
     } // namespace Auth
 } // namespace Aws

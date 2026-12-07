@@ -52,11 +52,43 @@ TEST_F(AnonymousIdentityTest, SimpleResolverKeepsTheAnonymousMarker) {
   EXPECT_TRUE(outcome.GetResult()->isAnonymous());
 }
 
-TEST_F(AnonymousIdentityTest, ChainThatFoundNothingIsNotAnonymous) {
+TEST_F(AnonymousIdentityTest, ChainThatFoundNothingFails) {
   smithy::DefaultAwsCredentialIdentityResolver resolver(Aws::MakeShared<EmptyCredentialsProviderChain>(ALLOCATION_TAG));
   const auto outcome = resolver.getIdentity({}, {});
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, outcome.GetError().GetErrorType());
+  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+}
+
+TEST_F(AnonymousIdentityTest, ProviderResolverFailsWithoutCredentials) {
+  smithy::AwsCredentialsProviderIdentityResolver resolver(Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
+  const auto outcome = resolver.getIdentity({}, {});
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+}
+
+TEST_F(AnonymousIdentityTest, ProviderResolverFailsWithPartialCredentials) {
+  smithy::AwsCredentialsProviderIdentityResolver resolver(
+      Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials("AKIDEXAMPLE", "")));
+  EXPECT_FALSE(resolver.getIdentity({}, {}).IsSuccess());
+}
+
+TEST_F(AnonymousIdentityTest, ProviderResolverReturnsCredentials) {
+  smithy::AwsCredentialsProviderIdentityResolver resolver(
+      Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials("AKIDEXAMPLE", "secret")));
+  const auto outcome = resolver.getIdentity({}, {});
   ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_EQ("AKIDEXAMPLE", outcome.GetResult()->accessKeyId());
   EXPECT_FALSE(outcome.GetResult()->isAnonymous());
+}
+
+TEST_F(AnonymousIdentityTest, MissingCredentialsMessageNamesTheProvider) {
+  DefaultAWSCredentialsProviderChain defaultChain;
+  EXPECT_NE(Aws::String::npos, GetMissingCredentialsMessage(&defaultChain).find("in the default credentials provider chain"));
+  SimpleAWSCredentialsProvider simpleProvider(AWSCredentials{});
+  const auto message = GetMissingCredentialsMessage(&simpleProvider);
+  EXPECT_NE(Aws::String::npos, message.find("from the configured credentials provider"));
+  EXPECT_NE(Aws::String::npos, message.find("AnonymousAWSCredentialsProvider"));
 }
 
 TEST_F(AnonymousIdentityTest, NoAuthResolverReturnsAnonymousIdentity) {
