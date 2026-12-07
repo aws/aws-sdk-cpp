@@ -4,9 +4,12 @@
         <meta charset="UTF-8">
         <script type="text/javascript">
 
-            var uidServiceData = '${UID_SERVICE_MAPPING}';
-
-            var uidToServiceName = JSON.parse(uidServiceData);
+            // Filled in by generate_cross_link_data.py:
+            // {"uids": {uid: moduleDirectory},
+            //  "modules": {moduleDirectory: [namespace, clientClass, [operations], {name: className}]}}
+            // [operations] have the request class <operation>Request. The map holds the operations with
+            // another request class, and names with no class at all (empty string), which go to the client.
+            var crosslinkData = ${CROSSLINK_DATA};
 
             var defaultUrl = "root/html/index.html";
 
@@ -21,122 +24,64 @@
                 return decodeURIComponent(results[2].replace(/\+/g, " "));
             }
 
-            function escapeCharacters(toEscape) {
-                var escapedString = "";
-
-                for(var i = 0; i < toEscape.length; ++i) {
-                    var character = toEscape.charAt(i);
-                    if(character != character.toLowerCase()) {
-                        escapedString += '_' + character.toLowerCase();
-                    }
-                    else if(character == ':') {
+            // Doxygen file name of a class: Aws::S3::Model::PutObjectRequest ->
+            // class_aws_1_1_s3_1_1_model_1_1_put_object_request.html (':' -> "_1", '_' -> "__",
+            // upper case -> '_' + lower case)
+            function doxygenClassPage(qualifiedName) {
+                var escapedString = "class_";
+                for(var i = 0; i < qualifiedName.length; ++i) {
+                    var character = qualifiedName.charAt(i);
+                    if(character == ':') {
                         escapedString += "_1";
+                    }
+                    else if(character == '_') {
+                        escapedString += "__";
+                    }
+                    else if(character != character.toLowerCase()) {
+                        escapedString += '_' + character.toLowerCase();
                     }
                     else {
                         escapedString += character;
                     }
                 }
-
-                return escapedString;
+                return escapedString.replace("class__", "class_") + ".html";
             }
 
-            function lowerFirst(str) {
-                return str.charAt(0).toLowerCase() + str.substring(1);
-            }
-
-            // Directories the service's pages may be in. The module directory is usually named after
-            // the model file, which is the uid without its date (logs-2014-03-28 -> aws-cpp-sdk-logs),
-            // not after the namespace (CloudWatchLogs), so try that first.
-            function serviceDirectories(uid, serviceName) {
-                var dirs = [];
-                var uidPrefix = uid.replace(/-\d{4}-\d{2}-\d{2}$/, "");
-                if(uidPrefix != uid) {
-                    dirs.push("aws-cpp-sdk-" + uidPrefix);
+            // The page for a /goto/SdkForCpp/<uid>/<name> link. The name is an operation (from an
+            // action page) or a shape (from a data type page).
+            function targetPage(uid, name) {
+                var directory = uid == null ? null : crosslinkData.uids[uid];
+                if(directory == null) {
+                    return defaultUrl;
                 }
-                var namespaceDir = "aws-cpp-sdk-" + serviceName.toLowerCase();
-                if(dirs.indexOf(namespaceDir) < 0) {
-                    dirs.push(namespaceDir);
+                var module = crosslinkData.modules[directory];
+                var namespace = module[0];
+                var clientClass = module[1];
+                var operations = module[2];
+                var exceptions = module[3];
+
+                var className;
+                if(name == null || name == "" || exceptions[name] === "") {
+                    className = "Aws::" + namespace + "::" + clientClass;
                 }
-                return dirs;
-            }
-
-            function servicePage(dir, dirtyName) {
-                return dir + "/html/" + escapeCharacters(dirtyName + ".html");
-            }
-
-            // Page of the model class (shape) typeName, e.g. Aws::S3::Model::Bucket.
-            function modelPage(dir, serviceName, typeName) {
-                var canonicalized = lowerFirst(typeName).replace("Input", "Request").replace("Output", "Result");
-                return servicePage(dir, "class_aws_1_1_" + lowerFirst(serviceName) + "_1_1_model_1_1_" + canonicalized);
-            }
-
-            // Page of the service client class, e.g. Aws::S3::S3Client.
-            function clientPage(dir, serviceName) {
-                return servicePage(dir, "class_aws_1_1_" + lowerFirst(serviceName) + "_1_1_" + lowerFirst(serviceName) + "_client");
-            }
-
-            // Pages to try, best first. "type" can be a shape (Bucket) or, from the API reference
-            // "See Also" links, an operation (PutObject). An operation has no model class of its own,
-            // so try its request class (PutObjectRequest) and then the client class that has the method.
-            function candidatePages(url, typeName, operation) {
-                var uid = getQueryStringParameter("uid", url);
-                var serviceName = uid == null ? null : uidToServiceName[uid];
-                if(serviceName == null) {
-                    return [];
+                else if(exceptions.hasOwnProperty(name)) {
+                    className = "Aws::" + namespace + "::Model::" + exceptions[name];
                 }
-
-                var candidates = [];
-                var dirs = serviceDirectories(uid, serviceName);
-                var names = [typeName, operation];
-                for(var d = 0; d < dirs.length; ++d) {
-                    for(var i = 0; i < names.length; ++i) {
-                        var name = names[i];
-                        if(name == null || name == "") {
-                            continue;
-                        }
-                        candidates.push(modelPage(dirs[d], serviceName, name));
-                        if(!/(Request|Input|Result|Output)$/.test(name)) {
-                            candidates.push(modelPage(dirs[d], serviceName, name + "Request"));
-                        }
-                    }
-                    candidates.push(clientPage(dirs[d], serviceName));
+                else if(operations.indexOf(name) >= 0) {
+                    className = "Aws::" + namespace + "::Model::" + name + "Request";
                 }
-                return candidates;
-            }
-
-            // True only if url itself answers 200. The docs host answers a missing page with a
-            // redirect to the service index, which XHR follows silently, so a response that came
-            // from a different URL counts as not found.
-            function checkResourceExists(url) {
-                try {
-                    var requested = new URL(url, window.location.href).href;
-                    var xmlHttp = new XMLHttpRequest();
-                    xmlHttp.open( "HEAD", requested, false );
-                    xmlHttp.send( null );
-                    if(xmlHttp.status != 200) {
-                        return false;
-                    }
-                    return !xmlHttp.responseURL || xmlHttp.responseURL == requested;
+                else {
+                    className = "Aws::" + namespace + "::Model::" + name;
                 }
-                catch(err) {
-                    return false;
-                }
+                return "aws-cpp-sdk-" + directory + "/html/" + doxygenClassPage(className);
             }
 
             var url = window.location.href;
-            var typeName = getQueryStringParameter("type", url);
-            var operation = getQueryStringParameter("operation", url);
-            var candidates = candidatePages(url, typeName, operation);
-
-            //load the first page that exists, otherwise fall back to the default page.
-            var target = defaultUrl;
-            for(var i = 0; i < candidates.length; ++i) {
-                if(checkResourceExists(candidates[i])) {
-                    target = candidates[i];
-                    break;
-                }
+            var name = getQueryStringParameter("type", url);
+            if(name == null || name == "") {
+                name = getQueryStringParameter("operation", url);
             }
-            window.location.href = target;
+            window.location.replace(targetPage(getQueryStringParameter("uid", url), name));
 
         </script>
     </head>
