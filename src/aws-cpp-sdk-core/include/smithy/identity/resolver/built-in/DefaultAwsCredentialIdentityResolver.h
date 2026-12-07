@@ -44,6 +44,9 @@ class DefaultAwsCredentialIdentityResolver : public AwsCredentialIdentityResolve
     AWS_UNREFERENCED_PARAM(additionalParameters);
 
     auto legacyCreds = legacyChain_sp->GetAWSCredentials();
+    if (legacyCreds.IsAnonymous()) {
+      return ResolveIdentityFutureOutcome(Aws::MakeUnique<AwsCredentialIdentity>("DefaultAwsCredentialIdentityResolver", AwsCredentialIdentity::Anonymous()));
+    }
 
     auto smithyCreds = Aws::MakeUnique<AwsCredentialIdentity>(
         "DefaultAwsCredentialIdentityResolver", legacyCreds.GetAWSAccessKeyId(), legacyCreds.GetAWSSecretKey(),

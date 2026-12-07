@@ -33,6 +33,10 @@ namespace smithy
             AWS_UNREFERENCED_PARAM(identityProperties);
             AWS_UNREFERENCED_PARAM(additionalParameters);
 
+            if (m_credentials.IsAnonymous()) {
+                return {Aws::MakeUnique<AwsCredentialIdentity>("SimpleAwsCredentialIdentityResolver", AwsCredentialIdentity::Anonymous())};
+            }
+
             auto smithyCreds = Aws::MakeUnique<AwsCredentialIdentity>("SimpleAwsCredentialIdentityResolver",
                                                                      m_credentials.GetAWSAccessKeyId(),
                                                                      m_credentials.GetAWSSecretKey(),

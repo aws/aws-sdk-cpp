@@ -44,6 +44,10 @@ namespace smithy {
         SigningFutureOutcome sign(std::shared_ptr<HttpRequest> httpRequest, const AwsCredentialIdentityBase& identity, SigningProperties properties) override
         {
             const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
+                if (identity.isAnonymous())
+                {
+                    return Aws::Auth::AWSCredentials::Anonymous();
+                }
                 if(identity.sessionToken().has_value() && identity.expiration().has_value())
                 {
                     return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
@@ -78,6 +82,10 @@ namespace smithy {
         {
             AWS_UNREFERENCED_PARAM(properties);
             const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
+                if (identity.isAnonymous())
+                {
+                    return Aws::Auth::AWSCredentials::Anonymous();
+                }
                 if(identity.sessionToken().has_value() && identity.expiration().has_value())
                 {
                     return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
@@ -98,6 +106,10 @@ namespace smithy {
         SigningEventOutcome signMessage(Aws::Utils::Event::Message& msg, Aws::String& seed, const AwsCredentialIdentityBase& identity, SigningProperties properties) override {
           AWS_UNREFERENCED_PARAM(properties);
           const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
+            if (identity.isAnonymous())
+            {
+                return Aws::Auth::AWSCredentials::Anonymous();
+            }
             if(identity.sessionToken().has_value() && identity.expiration().has_value())
             {
               return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};

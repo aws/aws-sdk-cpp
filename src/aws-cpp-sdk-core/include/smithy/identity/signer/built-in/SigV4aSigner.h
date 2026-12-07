@@ -69,6 +69,10 @@ namespace smithy {
             Aws::Crt::Auth::SignatureType signatureType = Aws::Crt::Auth::SignatureType::HttpRequestViaQueryParams;
 
             const auto credentials = [&identity]() -> Aws::Auth::AWSCredentials {
+                if (identity.isAnonymous())
+                {
+                    return Aws::Auth::AWSCredentials::Anonymous();
+                }
                 if(identity.sessionToken().has_value() && identity.expiration().has_value())
                 {
                     return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
@@ -167,6 +171,10 @@ namespace smithy {
             assert(httpRequest);
 
             const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
+                if (identity.isAnonymous())
+                {
+                    return Aws::Auth::AWSCredentials::Anonymous();
+                }
               if(identity.sessionToken().has_value() && identity.expiration().has_value())
               {
                 return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};

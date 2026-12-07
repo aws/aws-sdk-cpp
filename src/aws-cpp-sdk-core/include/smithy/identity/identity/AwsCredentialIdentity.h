@@ -25,6 +25,17 @@ public:
   Aws::Crt::Optional<Aws::String> sessionToken() const override;
   Aws::Crt::Optional<AwsIdentity::DateTime> expiration() const override;
   Aws::Crt::Optional<Aws::String> accountId() const override;
+  bool isAnonymous() const override;
+
+  /**
+   * Creates an identity that requests anonymous access. Built from AWSCredentials::Anonymous().
+   */
+  static AwsCredentialIdentity Anonymous()
+  {
+    AwsCredentialIdentity identity;
+    identity.m_anonymous = true;
+    return identity;
+  }
 
   AwsCredentialIdentity() = default;
 
@@ -34,6 +45,7 @@ protected:
   Aws::Crt::Optional<Aws::String> m_sessionToken;
   Aws::Crt::Optional<AwsIdentity::DateTime> m_expiration;
   Aws::Crt::Optional<Aws::String> m_accountId;
+  bool m_anonymous = false;
 };
 }
 
