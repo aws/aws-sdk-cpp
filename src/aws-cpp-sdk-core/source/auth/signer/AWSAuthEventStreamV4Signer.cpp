@@ -8,6 +8,7 @@
 #include <aws/core/auth/signer/AWSAuthSignerHelper.h>
 
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/http/HttpRequest.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/HashingUtils.h>
@@ -336,4 +337,14 @@ Aws::Utils::ByteBuffer AWSAuthEventStreamV4Signer::ComputeHash(const Aws::String
         return {};
     }
     return hashResult;
+}
+
+Aws::String AWSAuthEventStreamV4Signer::GetSigningFailureMessage() const
+{
+    const auto credentials = m_credentialsProvider->GetAWSCredentials();
+    if (!credentials.IsAnonymous() && (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty()))
+    {
+        return Aws::Auth::GetMissingCredentialsMessage(m_credentialsProvider.get());
+    }
+    return AWSAuthSigner::GetSigningFailureMessage();
 }

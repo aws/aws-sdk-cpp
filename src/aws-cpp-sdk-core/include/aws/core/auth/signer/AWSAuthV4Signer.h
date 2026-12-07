@@ -107,7 +107,7 @@ namespace Aws
                 }
             }
 
-            std::shared_ptr<Auth::AWSCredentialsProvider> GetCredentialsProvider() const override { return m_credentialsProvider; }
+            Aws::String GetSigningFailureMessage() const override;
 
             /**
              * Signs the request itself based on info in the request and uri.

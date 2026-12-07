@@ -7,6 +7,7 @@
 
 #include "aws/core/Core_EXPORTS.h"
 #include "aws/core/utils/DateTime.h"
+#include "aws/core/utils/memory/stl/AWSString.h"
 
 #include <memory>
 #include <atomic>
@@ -18,11 +19,6 @@ namespace Aws
     {
         class HttpRequest;
     } // namespace Http
-
-    namespace Auth
-    {
-        class AWSCredentialsProvider;
-    } // namespace Auth
 
     namespace Utils
     {
@@ -128,9 +124,9 @@ namespace Aws
             virtual const char* GetName() const = 0;
 
             /**
-             * The provider this signer gets credentials from, or nullptr if it doesn't use one.
+             * The error message to report when SignRequest fails.
              */
-            virtual std::shared_ptr<Aws::Auth::AWSCredentialsProvider> GetCredentialsProvider() const { return nullptr; }
+            virtual Aws::String GetSigningFailureMessage() const { return "SDK failed to sign the request"; }
 
             /**
              * This handles detection of clock skew between clients and the server and adjusts the clock so that the next request will not
