@@ -552,6 +552,7 @@ check_cxx_source_compiles("
         }" AWS_HAS_ALIGNED_ALLOC)
 
 add_library(${PROJECT_NAME} ${AWS_NATIVE_SDK_SRC})
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 add_library(AWS::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC "AWS_SDK_VERSION_MAJOR=${AWSSDK_VERSION_MAJOR}")
