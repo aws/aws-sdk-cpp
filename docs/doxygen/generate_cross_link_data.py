@@ -214,7 +214,11 @@ def write_crosslink_files(api_definitions_path, generated_source_path, template_
     with codecs.open(output_path, "w", "utf-8") as redirect_output:
         redirect_output.write(template.replace("${CROSSLINK_DATA}", compact_json(page_data)))
 
+    # Remove earlier data files so modules that no longer exist leave none behind. Only .json files
+    # are removed, in case the directory is shared.
     os.makedirs(data_path, exist_ok=True)
+    for stale in glob.glob(os.path.join(data_path, "*.json")):
+        os.remove(stale)
     for directory, module in data["modules"].items():
         with codecs.open(os.path.join(data_path, directory + ".json"), "w", "utf-8") as module_output:
             module_output.write(compact_json(module[2:]))
