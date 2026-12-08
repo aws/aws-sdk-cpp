@@ -155,7 +155,7 @@ bool GeneralHTTPCredentialsProvider::ShouldCreateGeneralHTTPProvider(const Aws::
 
 GeneralHTTPCredentialsProvider::GeneralHTTPCredentialsProvider(const Aws::String& relativeUri, const Aws::String& absoluteUri,
                                                                const Aws::String& authToken, const Aws::String& authTokenFilePath,
-                                                               long refreshRateMs, ShouldCreateFunc shouldCreateFunc)
+                                                               long refreshRateMs, const ShouldCreateFunc& shouldCreateFunc)
     : m_authTokenFilePath(authTokenFilePath),
       m_cachingProvider(
           Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(GEN_HTTP_LOG_TAG, [this]() { return RetrieveForCache(); })) {

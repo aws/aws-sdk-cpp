@@ -72,7 +72,7 @@ class AWS_CORE_API CredentialsCachingProvider final : public Aws::Auth::AWSCrede
  public:
   using RetrieveFunction = std::function<CredentialRetrieveOutcome()>;
 
-  explicit CredentialsCachingProvider(RetrieveFunction retrieve,
+  explicit CredentialsCachingProvider(const RetrieveFunction& retrieve,
                                       RefreshFailurePolicy failurePolicy = RefreshFailurePolicy::StaticStability);
 
   Aws::Auth::AWSCredentials GetAWSCredentials() override;

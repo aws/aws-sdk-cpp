@@ -711,7 +711,7 @@ namespace Aws
             httpRequest->AddQueryStringParameter("role_name", request.m_ssoRoleName);
 
             const AmazonWebServiceResult<Aws::String> credentialsResult = GetResourceWithAWSWebServiceResult(httpRequest);
-            const Aws::String credentialsStr = credentialsResult.GetPayload();
+            const Aws::String& credentialsStr = credentialsResult.GetPayload();
 
             Json::JsonValue credentialsDoc(credentialsStr);
             AWS_LOGSTREAM_TRACE(SSO_RESOURCE_CLIENT_LOG_TAG, "Raw creds returned: " << credentialsStr);

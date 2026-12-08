@@ -38,8 +38,8 @@ std::shared_ptr<const RefreshFailureStrategy> MakeFailureStrategy(const char* ta
 
 static const char CREDENTIALS_CACHING_PROVIDER_LOG_TAG[] = "CredentialsCachingProvider";
 
-CredentialsCachingProvider::CredentialsCachingProvider(RetrieveFunction retrieve, RefreshFailurePolicy failurePolicy)
-    : m_retrieve(std::move(retrieve)),
+CredentialsCachingProvider::CredentialsCachingProvider(const RetrieveFunction& retrieve, RefreshFailurePolicy failurePolicy)
+    : m_retrieve(retrieve),
       m_cachingState(Aws::MakeShared<Aws::Internal::CredentialsCachingStateImpl>(
           CREDENTIALS_CACHING_PROVIDER_LOG_TAG,
           [this]() -> Aws::Internal::RefreshResult<AWSCredentials> {

@@ -39,7 +39,7 @@ namespace Aws
                                            const Aws::String& authToken = "",
                                            const Aws::String& authTokenFilePath = "",
                                            long refreshRateMs = REFRESH_THRESHOLD,
-                                           ShouldCreateFunc shouldCreateFunc = ShouldCreateGeneralHTTPProvider);
+                                           const ShouldCreateFunc& shouldCreateFunc = ShouldCreateGeneralHTTPProvider);
 
             /**
              * Check if GeneralHTTPCredentialsProvider was initialized with allowed configuration
