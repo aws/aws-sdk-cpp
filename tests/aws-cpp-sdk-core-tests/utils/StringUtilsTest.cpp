@@ -12,6 +12,7 @@
 #include <clocale>
 #include <cmath>
 #include <cstdlib>
+#include <iomanip>
 #include <limits>
 #include <locale>
 #include <string>
