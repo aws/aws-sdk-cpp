@@ -245,9 +245,9 @@ void AWSClient::SetUserAgentExecutor(const Aws::Utils::Threading::Executor& exec
   m_userAgentInterceptor->SetExecutor(executor);
 }
 
-Aws::String AWSClient::GetSigningFailureMessage() const
+Aws::String AWSClient::GetSigningFailureMessage(const Aws::Client::AWSAuthSigner& signer) const
 {
-    const auto provider = GetCredentialsProvider();
+    const auto provider = signer.GetCredentialsProvider();
     if (provider)
     {
         const auto credentials = provider->GetAWSCredentials();
@@ -668,7 +668,7 @@ HttpResponseOutcome AWSClient::AttemptOneRequest(const std::shared_ptr<Aws::Http
     if (!signedRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_CLIENT_LOG_TAG, "Request signing failed. Returning error.");
-        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(), false/*retryable*/));
+        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(*signer), false/*retryable*/));
     }
 
     if (request.GetRequestSignedHandler())
@@ -735,7 +735,7 @@ HttpResponseOutcome AWSClient::AttemptOneRequest(const std::shared_ptr<Aws::Http
     if (!signedRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_CLIENT_LOG_TAG, "Request signing failed. Returning error.");
-        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(), false/*retryable*/));
+        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(*signer), false/*retryable*/));
     }
 
     AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG, "Request Successfully signed");
@@ -876,7 +876,7 @@ std::shared_ptr<Aws::Http::HttpRequest> AWSClient::StartOneAttemptAsync(const st
     if (!signedRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_CLIENT_LOG_TAG, "Request signing failed. Returning error.");
-        context->outcome = HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(), false/*retryable*/));
+        context->outcome = HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(*signer), false/*retryable*/));
         return nullptr;
     }
 
