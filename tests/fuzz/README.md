@@ -5,7 +5,7 @@ Coverage-guided fuzzing for the schema-based serde in `aws-cpp-sdk-core`
 [google/fuzztest](https://github.com/google/fuzztest).
 
 FuzzTest supports only Linux with Clang (GCC is not supported), so on every host, macOS included, the build and the runs
-happen in an Amazon Linux 2023 container (`tools/CI/docker-file/AmazonLinux2023-schema-fuzz`) with Clang 18.
+happen in an Amazon Linux 2023 container, which `tools/scripts/run_fuzz.sh` builds, with Clang 18.
 `tools/scripts/run_fuzz.sh build` configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON` and builds
 `aws-cpp-sdk-schema-fuzz-tests`; every other mode only runs a binary built that way. The build trees live in the Docker
 volume `aws-sdk-cpp-schema-fuzz-build`. `BUILD_ONLY=sts` is there because an empty `BUILD_ONLY` configures every service;
