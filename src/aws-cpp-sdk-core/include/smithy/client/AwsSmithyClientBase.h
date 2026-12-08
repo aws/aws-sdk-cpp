@@ -151,18 +151,22 @@ namespace client
                               EndpointUpdateCallback&& endpointCallback,
                               ResponseHandlerFunc&& responseHandler,
                               AuthResolvedCallback&& authCallback,
-                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = nullptr) const;
+                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = nullptr,
+                              std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts = nullptr) const;
 
         HttpResponseOutcome MakeRequestSync(Aws::AmazonWebServiceRequest const * const request,
                                             const char* requestName,
                                             Aws::Http::HttpMethod method,
                                             EndpointUpdateCallback&& endpointCallback,
-                                            AuthResolvedCallback&& authCallback) const;
+                                            AuthResolvedCallback&& authCallback,
+                                            std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts = nullptr) const;
 
+        // httpRequestParts: a schema-serde request's HTTP parts, built once by the client's protocol.
         StreamOutcome MakeRequestWithUnparsedResponse(Aws::AmazonWebServiceRequest const * const request,
                                 const char* requestName,
                                 Aws::Http::HttpMethod method,
-                                EndpointUpdateCallback&& endpointCallback
+                                EndpointUpdateCallback&& endpointCallback,
+                                std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts = nullptr
                                 ) const;
         void AppendToUserAgent(const Aws::String& valueToAppend);
         virtual void DisableRequestProcessing();
@@ -264,7 +268,8 @@ namespace client
                                                                                 EndpointUpdateCallback&& endpointCallback,
                                                                                 ResponseHandlerFunc&& responseHandler,
                                                                                 AuthResolvedCallback&& authCallback,
-                                                                                std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor) const;
+                                                                                std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
+                                                                                std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const;
         void RunAttemptsAsync(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
         void RunAttemptsBlocking(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
 

@@ -9,9 +9,9 @@
 #include <aws/core/http/HttpClient.h>
 #include <aws/core/http/HttpRequest.h>
 #include <smithy/client/features/RequestPayloadCompression.h>
-#include <smithy/client/schema/SerializableStruct.h>
 #include <smithy/interceptor/Interceptor.h>
 
+#include <cstdlib>
 #include <memory>
 
 namespace smithy {
@@ -37,12 +37,11 @@ class RequestCompressionInterceptor : public smithy::interceptor::Interceptor {
       return httpRequest;
     }
 
-    // A schema-serde request's body is on the HTTP request; its own GetBody() is empty.
-    const bool schemaSerde = request.GetSchemaSerdeInput() != nullptr;
-    const std::shared_ptr<Aws::IOStream> body = schemaSerde ? httpRequest->GetContentBody() : request.GetBody();
+    // The minimum size applies to the body the client attached, so a request whose body the protocol built is sized
+    // the same way as one that built its own.
     Aws::Client::RequestCompressionConfig compressionConfig = m_compressionConfig;
-    if (schemaSerde && !request.IsStreaming()) {
-      if (!body || BodySize(*body) < compressionConfig.requestMinCompressionSizeBytes) {
+    if (!request.IsStreaming()) {
+      if (ContentLength(*httpRequest) < compressionConfig.requestMinCompressionSizeBytes) {
         return httpRequest;
       }
       compressionConfig.requestMinCompressionSizeBytes = 0;
@@ -59,7 +58,7 @@ class RequestCompressionInterceptor : public smithy::interceptor::Interceptor {
     if (request.ShouldComputeContentMd5()) {
       httpRequest->DeleteHeader(Aws::Http::CONTENT_MD5_HEADER);
     }
-    smithy::client::RequestPayloadCompression::AddCompressedContentBodyToRequest(&request, body, httpRequest, algorithm, m_httpClient);
+    smithy::client::RequestPayloadCompression::AddCompressedContentBodyToRequest(&request, httpRequest, algorithm, m_httpClient);
 
     if (algorithm == Aws::Client::CompressionAlgorithm::GZIP) {
       request.AddUserAgentFeature(Aws::Client::UserAgentFeature::GZIP_REQUEST_COMPRESSION);
@@ -72,12 +71,11 @@ class RequestCompressionInterceptor : public smithy::interceptor::Interceptor {
   }
 
  private:
-  static size_t BodySize(Aws::IOStream& body) {
-    const auto start = body.tellg();
-    body.seekg(0, body.end);
-    const auto end = body.tellg();
-    body.seekg(start);
-    return end > start ? static_cast<size_t>(end - start) : 0;
+  static size_t ContentLength(const Aws::Http::HttpRequest& httpRequest) {
+    if (!httpRequest.HasHeader(Aws::Http::CONTENT_LENGTH_HEADER)) {
+      return 0;
+    }
+    return static_cast<size_t>(std::strtoull(httpRequest.GetHeaderValue(Aws::Http::CONTENT_LENGTH_HEADER).c_str(), nullptr, 10));
   }
 
   Aws::Client::RequestCompressionConfig m_compressionConfig;

@@ -4,13 +4,11 @@
  */
 #include <aws/core/AmazonWebServiceRequest.h>
 #include <aws/core/http/standard/StandardHttpRequest.h>
+#include <aws/core/utils/StringUtils.h>
 #include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/testing/AwsCppSdkGTestSuite.h>
 #include <aws/testing/mocks/http/MockHttpClient.h>
 #include <smithy/client/features/RequestCompressionInterceptor.h>
-#include <smithy/client/schema/Schema.h>
-#include <smithy/client/schema/SchemaBuilder.h>
-#include <smithy/client/schema/SerializableStruct.h>
 #include <smithy/interceptor/InterceptorContext.h>
 
 using Aws::Client::CompressionAlgorithm;
@@ -28,27 +26,13 @@ Aws::String Read(Aws::IOStream& stream) {
   return Aws::String(std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>());
 }
 
-class EmptyInput final : public smithy::schema::SerializableStruct {
- public:
-  EmptyInput() : m_schema(smithy::schema::Schema::StructureBuilder("Input").Build()) {}
-  const smithy::schema::Schema& GetSchema() const override { return *m_schema; }
-  void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
-  void From(const smithy::schema::Schema&, smithy::schema::ShapeDeserializer&) override {}
-
- private:
-  std::shared_ptr<const smithy::schema::Schema> m_schema;
-};
-
 // A request with a compressible operation. Like generated code, it sizes its own GetBody() to pick the algorithm.
 class CompressibleRequest : public Aws::AmazonWebServiceRequest {
  public:
-  CompressibleRequest(Aws::String ownBody, bool schemaSerde) : m_ownBody(std::move(ownBody)), m_schemaSerde(schemaSerde) {}
+  explicit CompressibleRequest(Aws::String ownBody) : m_ownBody(std::move(ownBody)) {}
   std::shared_ptr<Aws::IOStream> GetBody() const override { return Stream(m_ownBody); }
   Aws::Http::HeaderValueCollection GetHeaders() const override { return {}; }
   const char* GetServiceRequestName() const override { return "Compressible"; }
-  Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override {
-    return m_schemaSerde ? Aws::MakeUnique<EmptyInput>(TAG) : nullptr;
-  }
   CompressionAlgorithm GetSelectedCompressionAlgorithm(RequestCompressionConfig config) const override {
     if (config.useRequestCompression == Aws::Client::UseRequestCompression::DISABLE) {
       return CompressionAlgorithm::NONE;
@@ -58,7 +42,6 @@ class CompressibleRequest : public Aws::AmazonWebServiceRequest {
 
  private:
   Aws::String m_ownBody;
-  bool m_schemaSerde;
 };
 
 class RequestCompressionInterceptorTest : public Aws::Testing::AwsCppSdkGTestSuite {
@@ -73,6 +56,7 @@ class RequestCompressionInterceptorTest : public Aws::Testing::AwsCppSdkGTestSui
 
     auto httpRequest = Aws::MakeShared<Aws::Http::Standard::StandardHttpRequest>(TAG, "https://example.com", Aws::Http::HttpMethod::HTTP_POST);
     httpRequest->AddContentBody(Stream(httpBody));
+    httpRequest->SetHeaderValue(Aws::Http::CONTENT_LENGTH_HEADER, Aws::Utils::StringUtils::to_string(httpBody.size()));
     smithy::interceptor::InterceptorContext context(request);
     context.SetTransmitRequest(httpRequest);
     auto outcome = interceptor.ModifyBeforeSigning(context);
@@ -90,7 +74,7 @@ const Aws::String GZIP_MAGIC = "\x1f\x8b";
 #ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 // The protocol attached the body to the HTTP request; the request's own GetBody() is empty.
 TEST_F(RequestCompressionInterceptorTest, CompressesTheProtocolBodyOfASchemaSerdeRequest) {
-  auto httpRequest = Run(CompressibleRequest("", true), LARGE_BODY);
+  auto httpRequest = Run(CompressibleRequest(""), LARGE_BODY);
   ASSERT_TRUE(httpRequest->HasHeader(Aws::Http::CONTENT_ENCODING_HEADER));
   EXPECT_EQ("gzip", httpRequest->GetHeaderValue(Aws::Http::CONTENT_ENCODING_HEADER));
   const Aws::String sent = Read(*httpRequest->GetContentBody());
@@ -101,13 +85,13 @@ TEST_F(RequestCompressionInterceptorTest, CompressesTheProtocolBodyOfASchemaSerd
 #endif
 
 TEST_F(RequestCompressionInterceptorTest, LeavesASmallSchemaSerdeBodyUncompressed) {
-  auto httpRequest = Run(CompressibleRequest("", true), "{}");
+  auto httpRequest = Run(CompressibleRequest(""), "{}");
   EXPECT_FALSE(httpRequest->HasHeader(Aws::Http::CONTENT_ENCODING_HEADER));
   EXPECT_EQ("{}", Read(*httpRequest->GetContentBody()));
 }
 
 TEST_F(RequestCompressionInterceptorTest, LeavesASchemaSerdeBodyUncompressedWhenDisabled) {
-  auto httpRequest = Run(CompressibleRequest("", true), LARGE_BODY, Aws::Client::UseRequestCompression::DISABLE);
+  auto httpRequest = Run(CompressibleRequest(""), LARGE_BODY, Aws::Client::UseRequestCompression::DISABLE);
   EXPECT_FALSE(httpRequest->HasHeader(Aws::Http::CONTENT_ENCODING_HEADER));
   EXPECT_EQ(LARGE_BODY, Read(*httpRequest->GetContentBody()));
 }
@@ -115,7 +99,7 @@ TEST_F(RequestCompressionInterceptorTest, LeavesASchemaSerdeBodyUncompressedWhen
 #ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 // A legacy request's body is its own GetBody(), which the client also attached to the HTTP request.
 TEST_F(RequestCompressionInterceptorTest, CompressesALegacyRequestBody) {
-  auto httpRequest = Run(CompressibleRequest(LARGE_BODY, false), LARGE_BODY);
+  auto httpRequest = Run(CompressibleRequest(LARGE_BODY), LARGE_BODY);
   ASSERT_TRUE(httpRequest->HasHeader(Aws::Http::CONTENT_ENCODING_HEADER));
   EXPECT_EQ("gzip", httpRequest->GetHeaderValue(Aws::Http::CONTENT_ENCODING_HEADER));
   EXPECT_EQ(GZIP_MAGIC, Read(*httpRequest->GetContentBody()).substr(0, 2));

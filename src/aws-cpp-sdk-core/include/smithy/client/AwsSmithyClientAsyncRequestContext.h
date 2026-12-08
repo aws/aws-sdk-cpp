@@ -19,6 +19,10 @@
 
 namespace smithy
 {
+    namespace schema
+    {
+        struct HttpRequestParts;
+    }
     namespace client
     {
         class AwsSmithyClientAsyncRequestContext
@@ -69,6 +73,8 @@ namespace smithy
 
             Aws::Crt::Optional<AwsCoreError> m_lastError;
             Aws::Crt::Optional<AwsCoreError> m_requestBuildError;
+            // Set for schema-serde requests: the protocol built these once, and each attempt places them on its endpoint.
+            std::shared_ptr<const smithy::schema::HttpRequestParts> m_httpRequestParts;
 
             std::chrono::milliseconds m_attemptSkew{0};
             Aws::Utils::DateTime m_timeRequestSent;

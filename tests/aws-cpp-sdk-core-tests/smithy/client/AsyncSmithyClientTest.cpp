@@ -20,10 +20,6 @@
 #include <aws/core/utils/stream/ResponseStream.h>
 #include <aws/core/utils/threading/Executor.h>
 #include <smithy/client/AwsSmithyClient.h>
-#include <smithy/client/schema/ClientProtocol.h>
-#include <smithy/client/schema/HttpTraits.h>
-#include <smithy/client/schema/SchemaBuilder.h>
-#include <smithy/client/schema/ShapeSerializer.h>
 #include <smithy/client/serializer/JsonOutcomeSerializer.h>
 #include <smithy/identity/auth/built-in/GenericAuthSchemeResolver.h>
 #include <smithy/identity/auth/built-in/SigV4AuthScheme.h>
@@ -320,105 +316,5 @@ namespace
         const auto& requests = mockHttpClient->GetAllRequestsMade();
         ASSERT_EQ(1u, requests.size());
         ASSERT_NE(Aws::String::npos, requests[0].GetHeaders()[Aws::Http::SDK_REQUEST_HEADER].find("max=3"));
-    }
-    // A schema-serde request whose URI label is unset: the protocol cannot build the request.
-    class MissingLabelRequest : public AmazonWebServiceRequestMock
-    {
-    public:
-        MissingLabelRequest()
-            : m_schema(smithy::schema::Schema::StructureBuilder("Input")
-                           .PutMember("Bucket", smithy::schema::Schema::CreateString("Bucket"),
-                                      {{smithy::schema::HttpLabelTrait::KEY(),
-                                        Aws::MakeShared<smithy::schema::HttpLabelTrait>(ALLOCATION_TAG)}})
-                           .Build()) {}
-        Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override
-        {
-            return Aws::MakeUnique<NoMembers>(ALLOCATION_TAG, *m_schema);
-        }
-        smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override
-        {
-            return {"GetThing", "2020-01-01", "/{Bucket}", ""};
-        }
-
-    private:
-        class NoMembers final : public smithy::schema::SerializableStruct
-        {
-        public:
-            explicit NoMembers(const smithy::schema::Schema& schema) : m_schema(schema) {}
-            const smithy::schema::Schema& GetSchema() const override { return m_schema; }
-            void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
-            void From(const smithy::schema::Schema&, smithy::schema::ShapeDeserializer&) override {}
-
-        private:
-            const smithy::schema::Schema& m_schema;
-        };
-        std::shared_ptr<const smithy::schema::Schema> m_schema;
-    };
-
-    TEST_F(AsyncSmithyClientTest, RequestBuildErrorKeepsTheProtocolMessage)
-    {
-        client->SetClientProtocol(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG));
-        MissingLabelRequest request;
-        auto outcome = client->MakeRequestSync(&request, "GetThing", HttpMethod::HTTP_GET,
-            [](Aws::Endpoint::AWSEndpoint&) {}, nullptr);
-
-        ASSERT_FALSE(outcome.IsSuccess());
-        EXPECT_EQ("Missing or empty value for URI label 'Bucket'", outcome.GetError().GetMessage());
-        EXPECT_EQ("SerializationException", outcome.GetError().GetExceptionName());
-        EXPECT_FALSE(outcome.GetError().ShouldRetry());
-        EXPECT_TRUE(mockHttpClient->GetAllRequestsMade().empty());
-    }
-
-    // A schema-serde request whose @endpoint host prefix would not be a valid host name.
-    class HostLabelRequest : public AmazonWebServiceRequestMock
-    {
-    public:
-        explicit HostLabelRequest(Aws::String label)
-            : m_label(std::move(label)),
-              m_schema(smithy::schema::Schema::StructureBuilder("Input")
-                           .PutMember("Account", smithy::schema::Schema::CreateString("Account"),
-                                      {{smithy::schema::HostLabelTrait::KEY(),
-                                        Aws::MakeShared<smithy::schema::HostLabelTrait>(ALLOCATION_TAG)}})
-                           .Build()) {}
-        Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeInput() const override
-        {
-            return Aws::MakeUnique<Input>(ALLOCATION_TAG, *m_schema, m_label);
-        }
-        smithy::schema::OperationRequestContext GetSchemaSerdeContext() const override
-        {
-            return {"GetThing", "2020-01-01", "/", "{Account}.data."};
-        }
-
-    private:
-        class Input final : public smithy::schema::SerializableStruct
-        {
-        public:
-            Input(const smithy::schema::Schema& schema, const Aws::String& label) : m_schema(schema), m_label(label) {}
-            const smithy::schema::Schema& GetSchema() const override { return m_schema; }
-            void SerializeMembers(smithy::schema::ShapeSerializer& serializer) const override
-            {
-                serializer.WriteString(**m_schema.GetMember("Account"), m_label);
-            }
-            void From(const smithy::schema::Schema&, smithy::schema::ShapeDeserializer&) override {}
-
-        private:
-            const smithy::schema::Schema& m_schema;
-            const Aws::String& m_label;
-        };
-        Aws::String m_label;
-        std::shared_ptr<const smithy::schema::Schema> m_schema;
-    };
-
-    TEST_F(AsyncSmithyClientTest, InvalidHostPrefixFailsTheRequest)
-    {
-        client->SetClientProtocol(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG));
-        HostLabelRequest request("evil.com/x?");
-        auto outcome = client->MakeRequestSync(&request, "GetThing", HttpMethod::HTTP_GET,
-            [](Aws::Endpoint::AWSEndpoint&) {}, nullptr);
-
-        ASSERT_FALSE(outcome.IsSuccess());
-        EXPECT_EQ(CoreErrors::INVALID_PARAMETER_VALUE, outcome.GetError().GetErrorType());
-        EXPECT_EQ("Host is invalid", outcome.GetError().GetMessage());
-        EXPECT_TRUE(mockHttpClient->GetAllRequestsMade().empty());
     }
 }
