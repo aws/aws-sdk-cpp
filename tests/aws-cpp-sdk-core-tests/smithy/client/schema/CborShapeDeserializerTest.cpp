@@ -700,6 +700,42 @@ TEST_F(CborShapeDeserializerTest, BigIntegerRejectsWrongTypes) {
   }
 }
 
+TEST_F(CborShapeDeserializerTest, MalformedBigNumberDoesNotDerailFollowingMembers) {
+  auto root = Schema::StructureBuilder("Root")
+                  .PutMember("a", Schema::CreateBigInteger("BI1"))
+                  .PutMember("b", Schema::CreateBigInteger("BI2"))
+                  .PutMember("c", Schema::CreateBigDecimal("BD"))
+                  .PutMember("d", Schema::CreateBigInteger("BI3"))
+                  .Build();
+  // {"a": "x", "b": 1.5, "c": "y", "d": 42}
+  const Aws::String payload(
+      "\xA4"
+      "\x61\x61\x61\x78"
+      "\x61\x62\xFB\x3F\xF8\x00\x00\x00\x00\x00\x00"
+      "\x61\x63\x61\x79"
+      "\x61\x64\x18\x2A",
+      24);
+  CborShapeDeserializer d(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(payload.data()), payload.size()));
+  Aws::Map<Aws::String, bool> parsed;
+  Aws::String dValue;
+  d.ReadStruct(*root, [&](const Schema& m, ShapeDeserializer& de) {
+    if (m.GetMemberName() == "c") {
+      parsed[m.GetMemberName()] = de.ReadBigDecimal(m).has_value();
+      return;
+    }
+    auto v = de.ReadBigInteger(m);
+    parsed[m.GetMemberName()] = v.has_value();
+    if (v.has_value() && m.GetMemberName() == "d") {
+      dValue = v.value().ToString().c_str();
+    }
+  });
+  EXPECT_FALSE(parsed.at("a"));
+  EXPECT_FALSE(parsed.at("b"));
+  EXPECT_FALSE(parsed.at("c"));
+  EXPECT_TRUE(parsed.at("d"));
+  EXPECT_EQ(dValue, "42");
+}
+
 TEST_F(CborShapeDeserializerTest, BigIntegerRejectsEmptyPayload) {
   auto scalar = Schema::CreateBigInteger("BI");
   const unsigned char empty[1] = {0};
