@@ -58,7 +58,8 @@ bool UsesCredentialProcess(const Aws::String& profileName) {
   const bool hasProcess = !config.GetCredentialProcess().empty() || !credentials.GetCredentialProcess().empty();
   const bool hasRoleArn = !config.GetRoleArn().empty() || !credentials.GetRoleArn().empty();
   const bool hasStaticKeys = !config.GetCredentials().GetAWSAccessKeyId().empty() || !config.GetCredentials().GetAWSSecretKey().empty() ||
-                             !credentials.GetCredentials().GetAWSAccessKeyId().empty() || !credentials.GetCredentials().GetAWSSecretKey().empty();
+                             !credentials.GetCredentials().GetAWSAccessKeyId().empty() ||
+                             !credentials.GetCredentials().GetAWSSecretKey().empty();
   return hasProcess && !hasRoleArn && !hasStaticKeys;
 }
 
@@ -83,8 +84,7 @@ class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCred
   ProfileCredentialsProviderImp(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialsConfig)
       : CrtCredentialsProvider(
             [credentialsConfig]() -> std::shared_ptr<ICredentialsProvider> { return GetProfileCrtProvider(credentialsConfig); },
-            std::chrono::milliseconds(PROVIDER_FUTURES_TIMEOUT_MS), UserAgentFeature::CREDENTIALS_PROFILE,
-            "ProfileCredentialsProvider",
+            std::chrono::milliseconds(PROVIDER_FUTURES_TIMEOUT_MS), UserAgentFeature::CREDENTIALS_PROFILE, "ProfileCredentialsProvider",
             FailurePolicyFor(credentialsConfig.profile.empty() ? GetConfigProfileName() : credentialsConfig.profile)) {}
 
   static Aws::String GetCredentialsProfileFilename() {

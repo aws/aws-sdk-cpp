@@ -378,7 +378,6 @@ INSTANTIATE_TEST_SUITE_P(RequestConstructionTest,
                          GeneralHTTPCredentialsProviderRequestConstructionTests,
                          ::testing::Range((size_t) 0u, GeneralHTTPCredentialsProviderRequestConstructionTests::RC_TEST_CASES_COUNT));
 
-
 const char GeneralHTTPCredentialsProviderParamsTest::RH_TEST_CASES[] = R"([
   {
     "description": "application/json error response",
@@ -588,7 +587,9 @@ TEST_F(TaskRoleCredentialsProviderTest, TestECSCredentialsClientReturnsGoodData)
 {
     auto mockClient = Aws::MakeShared<MockECSCredentialsClient>(ALLOCATION_TAG, "/path/to/res");
 
-    const char* validCredentials = "{ \"AccessKeyId\": \"goodAccessKey\", \"SecretAccessKey\": \"goodSecretKey\", \"Token\": \"goodToken\", \"Expiration\": \"2037-02-25T06:03:31Z\" }";
+    const char* validCredentials =
+        "{ \"AccessKeyId\": \"goodAccessKey\", \"SecretAccessKey\": \"goodSecretKey\", \"Token\": \"goodToken\", \"Expiration\": "
+        "\"2037-02-25T06:03:31Z\" }";
     mockClient->SetMockedCredentialsValue(validCredentials);
 
     TaskRoleCredentialsProvider provider(mockClient, 1000 * 60 * 15);

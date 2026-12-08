@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 #include <aws/core/auth/CrtCredentialsProvider.h>
-#include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/core/client/UserAgent.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/threading/ReaderWriterLock.h>
 #include <aws/crt/auth/Credentials.h>
@@ -47,7 +47,8 @@ CrtCredentialsProvider::CrtCredentialsProvider(
       m_providerFuturesTimeoutMs{providerFuturesTimeoutMs},
       m_userAgentFeature{userAgentFeature},
       m_providerName{providerName},
-      m_cachingProvider{Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(CRT_CREDS_PROVIDER_TAG, [this]() { return RetrieveForCache(); }, failurePolicy)} {
+      m_cachingProvider{Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(
+          CRT_CREDS_PROVIDER_TAG, [this]() { return RetrieveForCache(); }, failurePolicy)} {
   if (m_credentialsProvider && m_credentialsProvider->IsValid()) {
     m_state = STATE::INITIALIZED;
   }

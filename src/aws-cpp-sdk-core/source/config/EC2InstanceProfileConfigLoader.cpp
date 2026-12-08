@@ -3,14 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
+#include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/client/ClientConfiguration.h>
 #include <aws/core/config/AWSProfileConfigLoader.h>
 #include <aws/core/internal/AWSHttpResourceClient.h>
-#include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
-#include <aws/core/client/ClientConfiguration.h>
-#include <aws/core/utils/memory/stl/AWSList.h>
-#include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/logging/LogMacros.h>
+#include <aws/core/utils/memory/stl/AWSList.h>
+
 #include <fstream>
 
 namespace Aws
@@ -24,105 +25,87 @@ namespace Aws
 
         static const char* const EC2_INSTANCE_PROFILE_LOG_TAG = "Aws::Config::EC2InstanceProfileConfigLoader";
 
-        AWSCredentials EC2InstanceProfileConfigLoader::RetrieveForCache()
-        {
-            if (!RetrieveCredentials())
-            {
-                return AWSCredentials();
-            }
-            return m_profiles[INSTANCE_PROFILE_KEY].GetCredentials();
+        AWSCredentials EC2InstanceProfileConfigLoader::RetrieveForCache() {
+          if (!RetrieveCredentials()) {
+            return AWSCredentials();
+          }
+          return m_profiles[INSTANCE_PROFILE_KEY].GetCredentials();
         }
 
-        EC2InstanceProfileConfigLoader::EC2InstanceProfileConfigLoader(const std::shared_ptr<Aws::Internal::EC2MetadataClient>& client) :
-            m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(EC2_INSTANCE_PROFILE_LOG_TAG, [this]() { return RetrieveForCache(); }))
-        {
-            if(client == nullptr)
-            {
-                Aws::Internal::InitEC2MetadataClient();
-                m_ec2metadataClient = Aws::Internal::GetEC2MetadataClient();
-            }
-            else
-            {
-                m_ec2metadataClient = client;
-            }
-        }
-        
-        EC2InstanceProfileConfigLoader::EC2InstanceProfileConfigLoader(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig) :
-            m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(EC2_INSTANCE_PROFILE_LOG_TAG, [this]() { return RetrieveForCache(); }))
-        {
-            Aws::Internal::InitEC2MetadataClient(credentialConfig);
+        EC2InstanceProfileConfigLoader::EC2InstanceProfileConfigLoader(const std::shared_ptr<Aws::Internal::EC2MetadataClient>& client)
+            : m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(EC2_INSTANCE_PROFILE_LOG_TAG,
+                                                                                           [this]() { return RetrieveForCache(); })) {
+          if (client == nullptr) {
+            Aws::Internal::InitEC2MetadataClient();
             m_ec2metadataClient = Aws::Internal::GetEC2MetadataClient();
+          } else {
+            m_ec2metadataClient = client;
+          }
         }
 
-        bool EC2InstanceProfileConfigLoader::LoadInternal()
-        {
-            return !GetCredentials().IsEmpty();
+        EC2InstanceProfileConfigLoader::EC2InstanceProfileConfigLoader(
+            const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig)
+            : m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(EC2_INSTANCE_PROFILE_LOG_TAG,
+                                                                                           [this]() { return RetrieveForCache(); })) {
+          Aws::Internal::InitEC2MetadataClient(credentialConfig);
+          m_ec2metadataClient = Aws::Internal::GetEC2MetadataClient();
         }
 
-        AWSCredentials EC2InstanceProfileConfigLoader::GetCredentials() const
-        {
-            return m_cachingProvider->GetAWSCredentials();
-        }
+        bool EC2InstanceProfileConfigLoader::LoadInternal() { return !GetCredentials().IsEmpty(); }
 
-        void EC2InstanceProfileConfigLoader::Invalidate(const Aws::String& accessKeyId)
-        {
-            m_cachingProvider->Invalidate(accessKeyId);
-        }
+        AWSCredentials EC2InstanceProfileConfigLoader::GetCredentials() const { return m_cachingProvider->GetAWSCredentials(); }
 
-        bool EC2InstanceProfileConfigLoader::RetrieveCredentials()
-        {
-            if (!m_ec2metadataClient) {
-                AWS_LOGSTREAM_FATAL(EC2_INSTANCE_PROFILE_LOG_TAG, "EC2MetadataClient is a nullptr!");
-                return false;
-            }
-            auto credentialsStr = m_ec2metadataClient->GetDefaultCredentialsSecurely();
-            if(credentialsStr.empty()) return false;
+        void EC2InstanceProfileConfigLoader::Invalidate(const Aws::String& accessKeyId) { m_cachingProvider->Invalidate(accessKeyId); }
 
-            Json::JsonValue credentialsDoc(credentialsStr);
-            if (!credentialsDoc.WasParseSuccessful())
-            {
-                AWS_LOGSTREAM_ERROR(EC2_INSTANCE_PROFILE_LOG_TAG,
-                        "Failed to parse output from EC2MetadataService.");
-                return false;
-            }
+        bool EC2InstanceProfileConfigLoader::RetrieveCredentials() {
+          if (!m_ec2metadataClient) {
+            AWS_LOGSTREAM_FATAL(EC2_INSTANCE_PROFILE_LOG_TAG, "EC2MetadataClient is a nullptr!");
+            return false;
+          }
+          auto credentialsStr = m_ec2metadataClient->GetDefaultCredentialsSecurely();
+          if (credentialsStr.empty()) return false;
 
-            const char* accessKeyId = "AccessKeyId";
-            const char* secretAccessKey = "SecretAccessKey";
-            const char* expiration = "Expiration";
-            const char* code = "Code";
-            Aws::String accessKey, secretKey, token;
+          Json::JsonValue credentialsDoc(credentialsStr);
+          if (!credentialsDoc.WasParseSuccessful()) {
+            AWS_LOGSTREAM_ERROR(EC2_INSTANCE_PROFILE_LOG_TAG, "Failed to parse output from EC2MetadataService.");
+            return false;
+          }
 
-            auto credentialsView = credentialsDoc.View();
-            DateTime expirationTime(credentialsView.GetString(expiration), Aws::Utils::DateFormat::ISO_8601);
-            // re-use old credentials and not block if the IMDS call failed or if the latest credential is in the past
-            if (expirationTime.WasParseSuccessful() && DateTime::Now() > expirationTime && m_profiles.find(INSTANCE_PROFILE_KEY) != m_profiles.end()) {
-                AWS_LOGSTREAM_ERROR(EC2_INSTANCE_PROFILE_LOG_TAG,
-                                    "Expiration Time of Credentials in the past, refusing to update credentials");
-                return false;
-            } else if (credentialsView.GetString(code) == INTERNAL_EXCEPTION_PHRASE) {
-                AWS_LOGSTREAM_ERROR(EC2_INSTANCE_PROFILE_LOG_TAG,
-                                    "IMDS call failed, refusing to update credentials");
-                return false;
-            }
-            accessKey = credentialsView.GetString(accessKeyId);
-            AWS_LOGSTREAM_INFO(EC2_INSTANCE_PROFILE_LOG_TAG,
-                    "Successfully pulled credentials from metadata service with access key " << accessKey);
+          const char* accessKeyId = "AccessKeyId";
+          const char* secretAccessKey = "SecretAccessKey";
+          const char* expiration = "Expiration";
+          const char* code = "Code";
+          Aws::String accessKey, secretKey, token;
 
-            secretKey = credentialsView.GetString(secretAccessKey);
-            token = credentialsView.GetString("Token");
+          auto credentialsView = credentialsDoc.View();
+          DateTime expirationTime(credentialsView.GetString(expiration), Aws::Utils::DateFormat::ISO_8601);
+          // re-use old credentials and not block if the IMDS call failed or if the latest credential is in the past
+          if (expirationTime.WasParseSuccessful() && DateTime::Now() > expirationTime &&
+              m_profiles.find(INSTANCE_PROFILE_KEY) != m_profiles.end()) {
+            AWS_LOGSTREAM_ERROR(EC2_INSTANCE_PROFILE_LOG_TAG, "Expiration Time of Credentials in the past, refusing to update credentials");
+            return false;
+          } else if (credentialsView.GetString(code) == INTERNAL_EXCEPTION_PHRASE) {
+            AWS_LOGSTREAM_ERROR(EC2_INSTANCE_PROFILE_LOG_TAG, "IMDS call failed, refusing to update credentials");
+            return false;
+          }
+          accessKey = credentialsView.GetString(accessKeyId);
+          AWS_LOGSTREAM_INFO(EC2_INSTANCE_PROFILE_LOG_TAG,
+                             "Successfully pulled credentials from metadata service with access key " << accessKey);
 
-            auto region = m_ec2metadataClient->GetCurrentRegion();
+          secretKey = credentialsView.GetString(secretAccessKey);
+          token = credentialsView.GetString("Token");
 
-            Profile profile;
-            profile.SetCredentials(expirationTime.WasParseSuccessful()
-                ? AWSCredentials(accessKey, secretKey, token, expirationTime)
-                : AWSCredentials(accessKey, secretKey, token));
-            profile.SetRegion(region);
-            profile.SetName(INSTANCE_PROFILE_KEY);
+          auto region = m_ec2metadataClient->GetCurrentRegion();
 
-            m_profiles[INSTANCE_PROFILE_KEY] = profile;
+          Profile profile;
+          profile.SetCredentials(expirationTime.WasParseSuccessful() ? AWSCredentials(accessKey, secretKey, token, expirationTime)
+                                                                     : AWSCredentials(accessKey, secretKey, token));
+          profile.SetRegion(region);
+          profile.SetName(INSTANCE_PROFILE_KEY);
 
-            return true;
+          m_profiles[INSTANCE_PROFILE_KEY] = profile;
+
+          return true;
         }
     } // Config namespace
 } // Aws namespace

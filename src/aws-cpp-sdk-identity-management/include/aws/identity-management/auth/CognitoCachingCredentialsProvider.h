@@ -31,7 +31,7 @@ namespace Aws
              */
             void Invalidate(const Aws::String& accessKeyId) override;
 
-        protected:
+           protected:
             /**
              * PersistentCognitoIdentityProvider is responsible for storing and retrieving cognito identity information
              * from memory or file system.

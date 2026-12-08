@@ -78,7 +78,7 @@ namespace Aws
              */
             virtual void Invalidate(const Aws::String& /*rejectedAccessKeyId*/) {}
 
-        protected:
+           protected:
             /**
              * The default implementation keeps up with the cache times and lets you know if it's time to refresh your internal caching
              *  to aid your implementation of GetAWSCredentials.
@@ -236,11 +236,11 @@ namespace Aws
              */
             void Invalidate(const Aws::String& accessKeyId) override;
 
-        protected:
+           protected:
             void Reload() override;
 
         private:
-            std::shared_ptr<Aws::Config::EC2InstanceProfileConfigLoader> m_ec2MetadataConfigLoader;
+         std::shared_ptr<Aws::Config::EC2InstanceProfileConfigLoader> m_ec2MetadataConfigLoader;
         };
 
         /**

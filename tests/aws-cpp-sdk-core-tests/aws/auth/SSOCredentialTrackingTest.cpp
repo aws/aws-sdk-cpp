@@ -281,7 +281,7 @@ TEST_F(SSOCredentialsProviderTrackingTest, TestSSOLegacyCredentialsTracking){
   RunTestWithCredentialsProvider(provider, "u");
 }
 
-TEST_F(SSOCredentialsProviderTrackingTest, GetRoleCredentials401IsNonRecoverableAndCached){
+TEST_F(SSOCredentialsProviderTrackingTest, GetRoleCredentials401IsNonRecoverableAndCached) {
   const Aws::String startUrl = "https://test.awsapps.com/start";
 
   // Legacy SSO config with a valid cached token, so the failure comes from the portal, not the token.
@@ -290,7 +290,8 @@ TEST_F(SSOCredentialsProviderTrackingTest, GetRoleCredentials401IsNonRecoverable
          "sso_account_id = 123456789012\n"
          "sso_region = us-east-1\n"
          "sso_role_name = TestRole\n"
-         "sso_start_url = " << startUrl << "\n";
+         "sso_start_url = "
+      << startUrl << "\n";
   cfg.close();
   Aws::Config::ReloadCachedConfigFile();
   CreateSSOTokenFile(startUrl);
@@ -298,9 +299,8 @@ TEST_F(SSOCredentialsProviderTrackingTest, GetRoleCredentials401IsNonRecoverable
   // Queue two 401 UnauthorizedException responses; only the first call should reach the portal, because the
   // non-recoverable error is cached and the second call re-raises it without contacting the portal.
   for (int i = 0; i < 2; ++i) {
-    auto ssoReq = CreateHttpRequest(
-        URI("https://portal.sso.us-east-1.amazonaws.com/federation/credentials"),
-        HttpMethod::HTTP_GET, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+    auto ssoReq = CreateHttpRequest(URI("https://portal.sso.us-east-1.amazonaws.com/federation/credentials"), HttpMethod::HTTP_GET,
+                                    Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
     auto ssoResp = Aws::MakeShared<StandardHttpResponse>(TEST_LOG_TAG, ssoReq);
     ssoResp->SetResponseCode(HttpResponseCode::UNAUTHORIZED);
     mockHttpClient->AddResponseToReturn(ssoResp);
@@ -313,6 +313,5 @@ TEST_F(SSOCredentialsProviderTrackingTest, GetRoleCredentials401IsNonRecoverable
 
   EXPECT_TRUE(provider->GetAWSCredentials().IsEmpty());
   const size_t afterSecondCall = mockHttpClient->GetAllRequestsMade().size();
-  EXPECT_EQ(afterFirstCall, afterSecondCall)
-      << "the non-recoverable 401 was not cached; the portal was contacted again";
+  EXPECT_EQ(afterFirstCall, afterSecondCall) << "the non-recoverable 401 was not cached; the portal was contacted again";
 }

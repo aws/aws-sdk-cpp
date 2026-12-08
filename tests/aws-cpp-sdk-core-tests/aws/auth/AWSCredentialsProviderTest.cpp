@@ -324,13 +324,11 @@ class InstanceProfileCredentialsProviderTest : public Aws::Testing::AwsCppSdkGTe
 // time since the last poll, so tests that need a second real retrieve attempt use an expiration a couple
 // seconds out: that's already within the 1 minute mandatory window by the time of the second call.
 static Aws::String BuildIMDSCredentialsJson(const char* accessKeyId, const char* secretAccessKey, const char* token,
-                                             const DateTime& expiration)
-{
-    Aws::StringStream ss;
-    ss << R"({ "AccessKeyId": ")" << accessKeyId << R"(", "SecretAccessKey": ")" << secretAccessKey
-       << R"(", "Token": ")" << token << R"(", "Code": "Success", "Expiration": ")"
-       << expiration.ToGmtString(DateFormat::ISO_8601) << R"(" })";
-    return ss.str();
+                                            const DateTime& expiration) {
+  Aws::StringStream ss;
+  ss << R"({ "AccessKeyId": ")" << accessKeyId << R"(", "SecretAccessKey": ")" << secretAccessKey << R"(", "Token": ")" << token
+     << R"(", "Code": "Success", "Expiration": ")" << expiration.ToGmtString(DateFormat::ISO_8601) << R"(" })";
+  return ss.str();
 }
 
 TEST_F(InstanceProfileCredentialsProviderTest, TestEC2MetadataClientReturnsGoodData)

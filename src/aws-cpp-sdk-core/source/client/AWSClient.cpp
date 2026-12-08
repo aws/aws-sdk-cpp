@@ -3,61 +3,60 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-#include <aws/core/client/AWSClient.h>
-#include <aws/core/client/AsyncOperationState.h>
 #include <aws/core/AmazonWebServiceRequest.h>
+#include <aws/core/Globals.h>
+#include <aws/core/Region.h>
+#include <aws/core/Version.h>
 #include <aws/core/auth/AWSAuthSigner.h>
 #include <aws/core/auth/AWSAuthSignerProvider.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
-#include <aws/core/client/AWSUrlPresigner.h>
+#include <aws/core/client/AWSClient.h>
 #include <aws/core/client/AWSError.h>
 #include <aws/core/client/AWSErrorMarshaller.h>
+#include <aws/core/client/AWSUrlPresigner.h>
+#include <aws/core/client/AsyncOperationState.h>
 #include <aws/core/client/ClientConfiguration.h>
 #include <aws/core/client/CoreErrors.h>
-#include <aws/core/client/RetryStrategy.h>
-#include <aws/core/internal/RetryErrorClassification.h>
-#include <aws/core/internal/RetryStrategyImpl.h>
 #include <aws/core/client/RequestCompression.h>
+#include <aws/core/client/RetryStrategy.h>
 #include <aws/core/http/HttpClient.h>
 #include <aws/core/http/HttpClientFactory.h>
 #include <aws/core/http/HttpResponse.h>
-#include <aws/core/http/standard/StandardHttpResponse.h>
 #include <aws/core/http/URI.h>
-#include <aws/core/utils/stream/ResponseStream.h>
-#include <aws/core/utils/json/JsonSerializer.h>
-#include <aws/core/utils/Outcome.h>
-#include <aws/core/utils/StringUtils.h>
-#include <aws/core/utils/xml/XmlSerializer.h>
-#include <aws/core/utils/memory/stl/AWSStringStream.h>
-#include <aws/core/utils/logging/LogMacros.h>
-#include <aws/core/Globals.h>
-#include <aws/core/utils/EnumParseOverflowContainer.h>
+#include <aws/core/http/standard/StandardHttpResponse.h>
 #include <aws/core/internal/ClockSkew.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
-#include <aws/core/utils/crypto/MD5.h>
-#include <aws/core/utils/crypto/CRC32.h>
-#include <aws/core/utils/crypto/Sha256.h>
-#include <aws/core/utils/crypto/Sha1.h>
-#include <aws/core/utils/crypto/PrecalculatedHash.h>
-#include <aws/core/utils/HashingUtils.h>
-#include <aws/core/utils/crypto/Factories.h>
-#include <aws/core/utils/event/EventStream.h>
-#include <aws/core/utils/UUID.h>
+#include <aws/core/internal/RetryErrorClassification.h>
+#include <aws/core/internal/RetryStrategyImpl.h>
 #include <aws/core/monitoring/MonitoringManager.h>
-#include <aws/core/utils/threading/Executor.h>
-#include <aws/crt/Optional.h>
-#include <aws/core/Region.h>
-#include <aws/core/utils/DNS.h>
-#include <aws/core/Version.h>
 #include <aws/core/platform/Environment.h>
 #include <aws/core/platform/OSVersionInfo.h>
-
-#include <smithy/tracing/TracingUtils.h>
+#include <aws/core/utils/DNS.h>
+#include <aws/core/utils/EnumParseOverflowContainer.h>
+#include <aws/core/utils/HashingUtils.h>
+#include <aws/core/utils/Outcome.h>
+#include <aws/core/utils/StringUtils.h>
+#include <aws/core/utils/UUID.h>
+#include <aws/core/utils/crypto/CRC32.h>
+#include <aws/core/utils/crypto/Factories.h>
+#include <aws/core/utils/crypto/MD5.h>
+#include <aws/core/utils/crypto/PrecalculatedHash.h>
+#include <aws/core/utils/crypto/Sha1.h>
+#include <aws/core/utils/crypto/Sha256.h>
+#include <aws/core/utils/event/EventStream.h>
+#include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/logging/LogMacros.h>
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
+#include <aws/core/utils/stream/ResponseStream.h>
+#include <aws/core/utils/threading/Executor.h>
+#include <aws/core/utils/xml/XmlSerializer.h>
+#include <aws/crt/Optional.h>
 #include <smithy/client/features/ChecksumInterceptor.h>
 #include <smithy/client/features/ChunkingInterceptor.h>
+#include <smithy/tracing/TracingUtils.h>
 
-#include <cstring>
 #include <cassert>
+#include <cstring>
 #include <iomanip>
 
 using namespace Aws;
@@ -266,26 +265,24 @@ static DateTime GetServerTimeFromError(const AWSError<CoreErrors> error)
     }
 }
 
-void AWSClient::InvalidateCredentials(const AWSError<CoreErrors>& error, const Aws::String& accessKeyId) const
-{
-    if (!Aws::Internal::IsCredentialsRejectedError(error))
-    {
-        return;
-    }
-    const Aws::String& errorCode = error.GetExceptionName();
-    if (accessKeyId.empty())
-    {
-        AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG, "Not invalidating credentials after " << errorCode << ": the request was not signed with an access key.");
-        return;
-    }
-    const auto provider = GetCredentialsProvider();
-    if (!provider)
-    {
-        AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG, "Not invalidating credentials after " << errorCode << ": the client has no credentials provider.");
-        return;
-    }
-    AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG, "Invalidating credentials after " << errorCode << ".");
-    provider->Invalidate(accessKeyId);
+void AWSClient::InvalidateCredentials(const AWSError<CoreErrors>& error, const Aws::String& accessKeyId) const {
+  if (!Aws::Internal::IsCredentialsRejectedError(error)) {
+    return;
+  }
+  const Aws::String& errorCode = error.GetExceptionName();
+  if (accessKeyId.empty()) {
+    AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG,
+                        "Not invalidating credentials after " << errorCode << ": the request was not signed with an access key.");
+    return;
+  }
+  const auto provider = GetCredentialsProvider();
+  if (!provider) {
+    AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG,
+                        "Not invalidating credentials after " << errorCode << ": the client has no credentials provider.");
+    return;
+  }
+  AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG, "Invalidating credentials after " << errorCode << ".");
+  provider->Invalidate(accessKeyId);
 }
 
 bool AWSClient::AdjustClockSkew(HttpResponseOutcome& outcome, const Aws::Utils::DateTime& timeRequestSent, const Aws::Utils::DateTime& timeResponseReceived, std::chrono::milliseconds attemptSkew) const

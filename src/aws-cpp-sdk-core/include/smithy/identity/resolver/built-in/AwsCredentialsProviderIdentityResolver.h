@@ -45,12 +45,9 @@ namespace smithy
             return {std::move(smithyCreds)};
         }
 
-        void invalidate(const Aws::String& rejectedIdentifier) override
-        {
-            m_credentialsProvider->Invalidate(rejectedIdentifier);
-        }
+        void invalidate(const Aws::String& rejectedIdentifier) override { m_credentialsProvider->Invalidate(rejectedIdentifier); }
 
-    protected:
+       protected:
         std::shared_ptr<Aws::Auth::AWSCredentialsProvider> m_credentialsProvider;
     };
 }

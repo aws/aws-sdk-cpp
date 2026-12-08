@@ -250,7 +250,8 @@ AWSError<CoreErrors> AWSErrorMarshaller::Marshall(const Aws::String& exceptionNa
     // Use the formal (prefix-stripped) name so an unmodeled error such as DynamoDB's
     // "com.amazon.coral.service#ExpiredTokenException" is recorded as "ExpiredTokenException", which callers
     // match on (for example, the credential-rejection check that triggers invalidation).
-    return AWSError<CoreErrors>(CoreErrors::UNKNOWN, formalExceptionName, "Unable to parse ExceptionName: " + formalExceptionName + " Message: " + message, false);
+    return AWSError<CoreErrors>(CoreErrors::UNKNOWN, formalExceptionName,
+                                "Unable to parse ExceptionName: " + formalExceptionName + " Message: " + message, false);
 }
 
 AWSError<CoreErrors> AWSErrorMarshaller::FindErrorByName(const char* errorName) const

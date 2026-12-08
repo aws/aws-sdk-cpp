@@ -65,13 +65,12 @@ namespace smithy
         }
 
         static void InvalidateIdentity(const client::AwsSmithyClientAsyncRequestContext& ctx,
-          const Aws::UnorderedMap<Aws::String, AuthSchemesVariantT>& authSchemes,
-          const Aws::String& rejectedIdentifier)
-        {
+                                       const Aws::UnorderedMap<Aws::String, AuthSchemesVariantT>& authSchemes,
+                                       const Aws::String& rejectedIdentifier) {
           auto authSchemeOutcome = ResolveAuthScheme(ctx.m_authSchemeOption, authSchemes);
-          if (!authSchemeOutcome.IsSuccess())
-          {
-            AWS_LOGSTREAM_DEBUG(AWS_SMITHY_CLIENT_SIGNING_TAG, "Not invalidating identity: no auth scheme for " << ctx.m_authSchemeOption.schemeId);
+          if (!authSchemeOutcome.IsSuccess()) {
+            AWS_LOGSTREAM_DEBUG(AWS_SMITHY_CLIENT_SIGNING_TAG,
+                                "Not invalidating identity: no auth scheme for " << ctx.m_authSchemeOption.schemeId);
             return;
           }
           InvalidateVisitor visitor(rejectedIdentifier);
@@ -202,25 +201,20 @@ namespace smithy
             }
         };
 
-        struct InvalidateVisitor
-        {
-            explicit InvalidateVisitor(const Aws::String& rejectedIdentifier): m_rejectedIdentifier(rejectedIdentifier)
-            {
-            }
+        struct InvalidateVisitor {
+          explicit InvalidateVisitor(const Aws::String& rejectedIdentifier) : m_rejectedIdentifier(rejectedIdentifier) {}
 
-            const Aws::String& m_rejectedIdentifier;
+          const Aws::String& m_rejectedIdentifier;
 
-            template <typename AuthSchemeAlternativeT>
-            void operator()(AuthSchemeAlternativeT& authScheme)
-            {
-              auto identityResolver = authScheme.identityResolver();
-              if (!identityResolver)
-              {
-                AWS_LOGSTREAM_DEBUG(AWS_SMITHY_CLIENT_SIGNING_TAG, "Not invalidating identity: auth scheme has no identity resolver");
-                return;
-              }
-              identityResolver->invalidate(m_rejectedIdentifier);
+          template <typename AuthSchemeAlternativeT>
+          void operator()(AuthSchemeAlternativeT& authScheme) {
+            auto identityResolver = authScheme.identityResolver();
+            if (!identityResolver) {
+              AWS_LOGSTREAM_DEBUG(AWS_SMITHY_CLIENT_SIGNING_TAG, "Not invalidating identity: auth scheme has no identity resolver");
+              return;
             }
+            identityResolver->invalidate(m_rejectedIdentifier);
+          }
         };
 
         struct SignerVisitor

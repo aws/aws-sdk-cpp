@@ -5,13 +5,13 @@
 
 #pragma once
 
-#include <aws/identity-management/IdentityManagment_EXPORTS.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
+#include <aws/identity-management/IdentityManagment_EXPORTS.h>
 
+#include <atomic>
 #include <memory>
 #include <mutex>
-#include <atomic>
 
 namespace Aws
 {
@@ -56,7 +56,7 @@ namespace Aws
              */
             void Invalidate(const Aws::String& accessKeyId) override;
 
-        private:
+           private:
             Aws::Internal::CredentialRetrieveError LoadCredentialsFromSTS();
 
             std::shared_ptr<Aws::STS::STSClient> m_stsClient;

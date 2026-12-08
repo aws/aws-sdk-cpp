@@ -10,6 +10,7 @@
 #include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/auth/bearer-token-provider/SSOBearerTokenProvider.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
+
 #include <memory>
 
 namespace Aws {
@@ -33,7 +34,7 @@ namespace Aws {
              */
             void Invalidate(const Aws::String& accessKeyId) override;
 
-        private:
+           private:
             Aws::UniquePtr<Aws::Internal::SSOCredentialsClient> m_client;
             Aws::Auth::AWSCredentials m_credentials;
 

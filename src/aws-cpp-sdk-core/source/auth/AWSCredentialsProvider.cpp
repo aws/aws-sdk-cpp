@@ -3,28 +3,25 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-
 #include <aws/core/auth/AWSCredentialsProvider.h>
-#include <aws/core/internal/CredentialsCachingProvider.h>
-
-#include <aws/core/config/AWSProfileConfigLoader.h>
+#include <aws/core/client/AWSError.h>
 #include <aws/core/client/ClientConfiguration.h>
+#include <aws/core/client/UserAgent.h>
+#include <aws/core/config/AWSProfileConfigLoader.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/core/platform/Environment.h>
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/platform/OSVersionInfo.h>
-#include <aws/core/utils/logging/LogMacros.h>
+#include <aws/core/utils/FileSystemUtils.h>
 #include <aws/core/utils/StringUtils.h>
 #include <aws/core/utils/json/JsonSerializer.h>
-#include <aws/core/utils/FileSystemUtils.h>
-#include <aws/core/client/AWSError.h>
-#include <aws/core/utils/StringUtils.h>
+#include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/xml/XmlSerializer.h>
-#include <aws/core/client/UserAgent.h>
+#include <string.h>
+
+#include <climits>
 #include <cstdlib>
 #include <fstream>
-#include <string.h>
-#include <climits>
-
 
 using namespace Aws::Utils;
 using namespace Aws::Utils::Logging;
@@ -238,35 +235,35 @@ void ProfileConfigFileAWSCredentialsProvider::RefreshIfExpired()
 
 static const char* INSTANCE_LOG_TAG = "InstanceProfileCredentialsProvider";
 
-InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(long refreshRateMs) :
-    m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG))
-{
-    AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG, "Creating Instance with default EC2MetadataClient and refresh rate " << refreshRateMs);
+InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(long refreshRateMs)
+    : m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG)) {
+  AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG, "Creating Instance with default EC2MetadataClient and refresh rate " << refreshRateMs);
 }
 
-
-InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(const std::shared_ptr<Aws::Config::EC2InstanceProfileConfigLoader>& loader, long refreshRateMs) :
-    m_ec2MetadataConfigLoader(loader)
-{
-    AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG, "Creating Instance with injected EC2MetadataClient and refresh rate " << refreshRateMs);
+InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(
+    const std::shared_ptr<Aws::Config::EC2InstanceProfileConfigLoader>& loader, long refreshRateMs)
+    : m_ec2MetadataConfigLoader(loader) {
+  AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG, "Creating Instance with injected EC2MetadataClient and refresh rate " << refreshRateMs);
 }
 
-InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig, long refreshRateMs) :
-    m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG, credentialConfig))
-{
-    AWS_UNREFERENCED_PARAM(refreshRateMs);
-    AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG, "Creating Instance with IMDS timeout: " << credentialConfig.imdsConfig.metadataServiceTimeout << "s, attempts: " << credentialConfig.imdsConfig.metadataServiceNumAttempts);
+InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(
+    const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig, long refreshRateMs)
+    : m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG, credentialConfig)) {
+  AWS_UNREFERENCED_PARAM(refreshRateMs);
+  AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG,
+                     "Creating Instance with IMDS timeout: " << credentialConfig.imdsConfig.metadataServiceTimeout
+                                                             << "s, attempts: " << credentialConfig.imdsConfig.metadataServiceNumAttempts);
 }
 
 AWSCredentials InstanceProfileCredentialsProvider::GetAWSCredentials()
 {
     if (m_ec2MetadataConfigLoader)
     {
-        AWSCredentials credentials = m_ec2MetadataConfigLoader->GetCredentials();
-        if (!credentials.IsEmpty()) {
-            credentials.AddUserAgentFeature(UserAgentFeature::CREDENTIALS_IMDS);
-        }
-        return credentials;
+      AWSCredentials credentials = m_ec2MetadataConfigLoader->GetCredentials();
+      if (!credentials.IsEmpty()) {
+        credentials.AddUserAgentFeature(UserAgentFeature::CREDENTIALS_IMDS);
+      }
+      return credentials;
     }
     else
     {
@@ -276,21 +273,18 @@ AWSCredentials InstanceProfileCredentialsProvider::GetAWSCredentials()
     return AWSCredentials();
 }
 
-void InstanceProfileCredentialsProvider::Invalidate(const Aws::String& accessKeyId)
-{
-    if (m_ec2MetadataConfigLoader)
-    {
-        m_ec2MetadataConfigLoader->Invalidate(accessKeyId);
-    }
+void InstanceProfileCredentialsProvider::Invalidate(const Aws::String& accessKeyId) {
+  if (m_ec2MetadataConfigLoader) {
+    m_ec2MetadataConfigLoader->Invalidate(accessKeyId);
+  }
 }
 
 void InstanceProfileCredentialsProvider::Reload()
 {
-    if (m_ec2MetadataConfigLoader)
-    {
-        m_ec2MetadataConfigLoader->GetCredentials();
-    }
-    AWSCredentialsProvider::Reload();
+  if (m_ec2MetadataConfigLoader) {
+    m_ec2MetadataConfigLoader->GetCredentials();
+  }
+  AWSCredentialsProvider::Reload();
 }
 
 static const char PROCESS_LOG_TAG[] = "ProcessCredentialsProvider";
