@@ -51,6 +51,11 @@ LEGACY_SHAPE_RENAMES = {
 # A shape the code generator removes for the same reason (renameShape).
 LEGACY_SHAPE_REMOVED = "BatchUpdateScheduleResult"
 
+# For models with the "ec2" protocol, the code generator then renames every class whose name ends in
+# Result to end in Response, e.g. DescribeInstancesResult -> DescribeInstancesResponse
+# (Ec2CppClientGenerator.legacyPatchEc2Model).
+EC2_PROTOCOL = "ec2"
+
 
 # --- Model files ---------------------------------------------------------------------------------
 
@@ -129,6 +134,13 @@ def codegen_class_name(base_name, own_shape, suffixes, model_shapes):
     return None
 
 
+def generated_name(name, model):
+    """A shape's class name after the code generator's last, protocol-specific renaming."""
+    if name and model.get("metadata", {}).get("protocol") == EC2_PROTOCOL and name.endswith("Result"):
+        return name[:-len("Result")] + "Response"
+    return name
+
+
 def operation_classes(model, model_classes):
     """{operation key: (request class, result class)}; "" where the SDK has no such class."""
     shapes = model.get("shapes", {})
@@ -140,12 +152,12 @@ def operation_classes(model, model_classes):
         input_shape = operation.get("input", {}).get("shape")
         output_shape = operation.get("output", {}).get("shape")
 
-        request = codegen_class_name(base_name, input_shape, REQUEST_SUFFIXES, shapes)
+        request = generated_name(codegen_class_name(base_name, input_shape, REQUEST_SUFFIXES, shapes), model)
         if request not in model_classes:
             request = ""  # not generated: deprecated or removed from the C++ SDK
         result = ""
         if request and output_shape:
-            result = codegen_class_name(base_name, output_shape, RESULT_SUFFIXES, shapes)
+            result = generated_name(codegen_class_name(base_name, output_shape, RESULT_SUFFIXES, shapes), model)
             if result not in model_classes:
                 result = ""  # e.g. event streams, whose results come through handlers
         classes[key] = (request, result)
@@ -156,8 +168,8 @@ def data_type_class(name, shape, model, model_classes, classes):
     """The class of a data type (a structure that isn't an operation's input or output)."""
     if name in LEGACY_SHAPE_RENAMES and LEGACY_SHAPE_RENAMES[name] in model_classes:
         return LEGACY_SHAPE_RENAMES[name]
-    if name in model_classes:
-        return name
+    if generated_name(name, model) in model_classes:
+        return generated_name(name, model)
     # Not generated, because no operation uses it. A dropped <operation>Result with the same members
     # as the operation's output is documented by the operation's result class.
     if name.endswith("Result"):
@@ -184,13 +196,20 @@ def module_names(model, model_classes):
     operations = model.get("operations", {})
     classes = operation_classes(model, model_classes)
 
+    # An input or output shape that is also used as a member keeps a class of its own name (API
+    # Gateway's ApiKey, the output of CreateApiKey). Otherwise it goes to its operation's class; a
+    # shape several operations share goes to the first of them that has one.
     io_shapes = {}
     for key, operation in operations.items():
         request, result = classes[key]
-        if operation.get("input"):
-            io_shapes.setdefault(operation["input"]["shape"], request)
-        if operation.get("output"):
-            io_shapes.setdefault(operation["output"]["shape"], result)
+        for shape_ref, cls in ((operation.get("input"), request), (operation.get("output"), result)):
+            if not shape_ref:
+                continue
+            name = shape_ref["shape"]
+            if name in model_classes:
+                io_shapes[name] = name
+            elif not io_shapes.get(name):
+                io_shapes[name] = cls
 
     names = {}
     for name, shape in shapes.items():
