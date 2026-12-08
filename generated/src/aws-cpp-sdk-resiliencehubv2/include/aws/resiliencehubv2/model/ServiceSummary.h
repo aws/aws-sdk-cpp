@@ -13,6 +13,7 @@
 #include <aws/resiliencehubv2/model/AssociatedSystem.h>
 #include <aws/resiliencehubv2/model/DependencyDiscoveryConfig.h>
 #include <aws/resiliencehubv2/model/DevOpsAgentConnectionStatus.h>
+#include <aws/resiliencehubv2/model/ResilienceScoreSummary.h>
 
 #include <utility>
 
@@ -313,6 +314,24 @@ class ServiceSummary {
 
   ///@{
   /**
+   * <p>The resilience score of the service, without its signals.</p>
+   */
+  inline const ResilienceScoreSummary& GetResilienceScore() const { return m_resilienceScore; }
+  inline bool ResilienceScoreHasBeenSet() const { return m_resilienceScoreHasBeenSet; }
+  template <typename ResilienceScoreT = ResilienceScoreSummary>
+  void SetResilienceScore(ResilienceScoreT&& value) {
+    m_resilienceScoreHasBeenSet = true;
+    m_resilienceScore = std::forward<ResilienceScoreT>(value);
+  }
+  template <typename ResilienceScoreT = ResilienceScoreSummary>
+  ServiceSummary& WithResilienceScore(ResilienceScoreT&& value) {
+    SetResilienceScore(std::forward<ResilienceScoreT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The timestamp when the service was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
@@ -377,6 +396,8 @@ class ServiceSummary {
 
   Aws::String m_accountId;
 
+  ResilienceScoreSummary m_resilienceScore;
+
   Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
@@ -395,6 +416,7 @@ class ServiceSummary {
   bool m_organizationIdHasBeenSet = false;
   bool m_ouIdHasBeenSet = false;
   bool m_accountIdHasBeenSet = false;
+  bool m_resilienceScoreHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
 };

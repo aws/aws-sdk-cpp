@@ -10,7 +10,7 @@
 namespace Aws {
 namespace resiliencehubv2 {
 namespace Model {
-enum class TestRunStatus { NOT_SET, INITIALIZING, RUNNING, STOPPING, PASSED, FAILED, STOPPED, ERROR_ };
+enum class TestRunStatus { NOT_SET, INITIALIZING, RUNNING, STOPPING, PASSED, FAILED, STOPPED, ERROR_, FAILED_TO_COMPLETE };
 
 namespace TestRunStatusMapper {
 AWS_RESILIENCEHUBV2_API TestRunStatus GetTestRunStatusForName(const Aws::String& name);

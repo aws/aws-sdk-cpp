@@ -46,6 +46,10 @@ TestRunSummary& TestRunSummary::operator=(JsonView jsonValue) {
     m_errorMessage = jsonValue.GetString("errorMessage");
     m_errorMessageHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("reasonCode")) {
+    m_reasonCode = TestRunReasonCodeMapper::GetTestRunReasonCodeForName(jsonValue.GetString("reasonCode"));
+    m_reasonCodeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("accountTargeting")) {
     m_accountTargeting = AccountTargetingMapper::GetAccountTargetingForName(jsonValue.GetString("accountTargeting"));
     m_accountTargetingHasBeenSet = true;
@@ -82,6 +86,10 @@ JsonValue TestRunSummary::Jsonize() const {
 
   if (m_errorMessageHasBeenSet) {
     payload.WithString("errorMessage", m_errorMessage);
+  }
+
+  if (m_reasonCodeHasBeenSet) {
+    payload.WithString("reasonCode", TestRunReasonCodeMapper::GetNameForTestRunReasonCode(m_reasonCode));
   }
 
   if (m_accountTargetingHasBeenSet) {

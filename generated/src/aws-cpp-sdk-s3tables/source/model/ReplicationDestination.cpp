@@ -22,6 +22,10 @@ ReplicationDestination& ReplicationDestination::operator=(JsonView jsonValue) {
     m_destinationTableBucketARN = jsonValue.GetString("destinationTableBucketARN");
     m_destinationTableBucketARNHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("metrics")) {
+    m_metrics = jsonValue.GetObject("metrics");
+    m_metricsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue ReplicationDestination::Jsonize() const {
 
   if (m_destinationTableBucketARNHasBeenSet) {
     payload.WithString("destinationTableBucketARN", m_destinationTableBucketARN);
+  }
+
+  if (m_metricsHasBeenSet) {
+    payload.WithObject("metrics", m_metrics.Jsonize());
   }
 
   return payload;

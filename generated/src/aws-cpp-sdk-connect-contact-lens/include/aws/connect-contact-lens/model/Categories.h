@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect-contact-lens/ConnectContactLens_EXPORTS.h>
 #include <aws/connect-contact-lens/model/CategoryDetails.h>
+#include <aws/connect-contact-lens/model/InteractionStage.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -83,12 +84,36 @@ class Categories {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The stage of the contact in which the categories matched. The value is one of
+   * the following:</p> <ul> <li> <p> <code>AGENT_INTERACTION</code>: The part of the
+   * contact after an agent joins and before the contact disconnects or the agent
+   * starts after contact work (ACW).</p> </li> <li> <p>
+   * <code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the
+   * conversation with the agent ends.</p> </li> </ul>
+   */
+  inline InteractionStage GetInteractionStage() const { return m_interactionStage; }
+  inline bool InteractionStageHasBeenSet() const { return m_interactionStageHasBeenSet; }
+  inline void SetInteractionStage(InteractionStage value) {
+    m_interactionStageHasBeenSet = true;
+    m_interactionStage = value;
+  }
+  inline Categories& WithInteractionStage(InteractionStage value) {
+    SetInteractionStage(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Aws::String> m_matchedCategories;
 
   Aws::Map<Aws::String, CategoryDetails> m_matchedDetails;
+
+  InteractionStage m_interactionStage{InteractionStage::NOT_SET};
   bool m_matchedCategoriesHasBeenSet = false;
   bool m_matchedDetailsHasBeenSet = false;
+  bool m_interactionStageHasBeenSet = false;
 };
 
 }  // namespace Model

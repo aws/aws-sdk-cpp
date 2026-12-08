@@ -34,6 +34,10 @@ ServiceAchievabilityUpdatedMetadata& ServiceAchievabilityUpdatedMetadata::operat
     m_multiRegionRtoRpo = jsonValue.GetString("multiRegionRtoRpo");
     m_multiRegionRtoRpoHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("dataRecoveryTimeBetweenBackups")) {
+    m_dataRecoveryTimeBetweenBackups = jsonValue.GetString("dataRecoveryTimeBetweenBackups");
+    m_dataRecoveryTimeBetweenBackupsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +58,10 @@ JsonValue ServiceAchievabilityUpdatedMetadata::Jsonize() const {
 
   if (m_multiRegionRtoRpoHasBeenSet) {
     payload.WithString("multiRegionRtoRpo", m_multiRegionRtoRpo);
+  }
+
+  if (m_dataRecoveryTimeBetweenBackupsHasBeenSet) {
+    payload.WithString("dataRecoveryTimeBetweenBackups", m_dataRecoveryTimeBetweenBackups);
   }
 
   return payload;

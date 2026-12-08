@@ -7,6 +7,7 @@
 #include <aws/connect-contact-lens/ConnectContactLens_EXPORTS.h>
 #include <aws/connect-contact-lens/model/ExtractedInformationFailureCode.h>
 #include <aws/connect-contact-lens/model/ExtractedInformationValue.h>
+#include <aws/connect-contact-lens/model/InteractionStage.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 
@@ -139,6 +140,25 @@ class ExtractedInformation {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The stage of the contact from which the information was extracted. For
+   * extracted information, the value is <code>AGENT_INTERACTION</code>: the part of
+   * the contact after an agent joins and before the contact disconnects or the agent
+   * starts after contact work (ACW).</p>
+   */
+  inline InteractionStage GetInteractionStage() const { return m_interactionStage; }
+  inline bool InteractionStageHasBeenSet() const { return m_interactionStageHasBeenSet; }
+  inline void SetInteractionStage(InteractionStage value) {
+    m_interactionStageHasBeenSet = true;
+    m_interactionStage = value;
+  }
+  inline ExtractedInformation& WithInteractionStage(InteractionStage value) {
+    SetInteractionStage(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_extractionDefinitionId;
 
@@ -149,11 +169,14 @@ class ExtractedInformation {
   Aws::Vector<ExtractedInformationValue> m_extractedValues;
 
   ExtractedInformationFailureCode m_failureCode{ExtractedInformationFailureCode::NOT_SET};
+
+  InteractionStage m_interactionStage{InteractionStage::NOT_SET};
   bool m_extractionDefinitionIdHasBeenSet = false;
   bool m_extractionDefinitionNameHasBeenSet = false;
   bool m_extractionDefinitionDisplayLabelHasBeenSet = false;
   bool m_extractedValuesHasBeenSet = false;
   bool m_failureCodeHasBeenSet = false;
+  bool m_interactionStageHasBeenSet = false;
 };
 
 }  // namespace Model

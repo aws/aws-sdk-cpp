@@ -43,6 +43,8 @@
 #include <aws/resiliencehubv2/model/GetDependencyInsightsRequest.h>
 #include <aws/resiliencehubv2/model/GetFailureModeFindingRequest.h>
 #include <aws/resiliencehubv2/model/GetPolicyRequest.h>
+#include <aws/resiliencehubv2/model/GetResilienceScoreRequest.h>
+#include <aws/resiliencehubv2/model/GetScoringConfigurationRequest.h>
 #include <aws/resiliencehubv2/model/GetServiceRequest.h>
 #include <aws/resiliencehubv2/model/GetSystemRequest.h>
 #include <aws/resiliencehubv2/model/GetTestRequest.h>
@@ -63,6 +65,7 @@
 #include <aws/resiliencehubv2/model/ListResourcesRequest.h>
 #include <aws/resiliencehubv2/model/ListServiceEventsRequest.h>
 #include <aws/resiliencehubv2/model/ListServiceFunctionsRequest.h>
+#include <aws/resiliencehubv2/model/ListServiceScoreEventsRequest.h>
 #include <aws/resiliencehubv2/model/ListServiceTopologyEdgesRequest.h>
 #include <aws/resiliencehubv2/model/ListServicesRequest.h>
 #include <aws/resiliencehubv2/model/ListSystemEventsRequest.h>
@@ -77,6 +80,7 @@
 #include <aws/resiliencehubv2/model/ListTestTemplatesRequest.h>
 #include <aws/resiliencehubv2/model/ListTestsRequest.h>
 #include <aws/resiliencehubv2/model/ListUserJourneysRequest.h>
+#include <aws/resiliencehubv2/model/PutScoringConfigurationRequest.h>
 #include <aws/resiliencehubv2/model/PutTestSourcesRequest.h>
 #include <aws/resiliencehubv2/model/StartDependencyInsightsRequest.h>
 #include <aws/resiliencehubv2/model/StartFailureModeAssessmentRequest.h>
@@ -520,6 +524,28 @@ GetPolicyOutcome Resiliencehubv2Client::GetPolicy(const GetPolicyRequest& reques
   return result.IsSuccess() ? GetPolicyOutcome(result.GetResultWithOwnership()) : GetPolicyOutcome(std::move(result.GetError()));
 }
 
+GetResilienceScoreOutcome Resiliencehubv2Client::GetResilienceScore(const GetResilienceScoreRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/get-resilience-score");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetResilienceScoreOutcome(result.GetResultWithOwnership())
+                            : GetResilienceScoreOutcome(std::move(result.GetError()));
+}
+
+GetScoringConfigurationOutcome Resiliencehubv2Client::GetScoringConfiguration(const GetScoringConfigurationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/get-scoring-configuration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetScoringConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetScoringConfigurationOutcome(std::move(result.GetError()));
+}
+
 GetServiceOutcome Resiliencehubv2Client::GetService(const GetServiceRequest& request) const {
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetService", "Required field: ServiceArn, is not set");
@@ -843,6 +869,23 @@ ListServiceFunctionsOutcome Resiliencehubv2Client::ListServiceFunctions(const Li
                             : ListServiceFunctionsOutcome(std::move(result.GetError()));
 }
 
+ListServiceScoreEventsOutcome Resiliencehubv2Client::ListServiceScoreEvents(const ListServiceScoreEventsRequest& request) const {
+  if (!request.ServiceArnHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListServiceScoreEvents", "Required field: ServiceArn, is not set");
+    return ListServiceScoreEventsOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
+        Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ServiceArn]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/list-service-score-events");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListServiceScoreEventsOutcome(result.GetResultWithOwnership())
+                            : ListServiceScoreEventsOutcome(std::move(result.GetError()));
+}
+
 ListServiceTopologyEdgesOutcome Resiliencehubv2Client::ListServiceTopologyEdges(const ListServiceTopologyEdgesRequest& request) const {
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListServiceTopologyEdges", "Required field: ServiceArn, is not set");
@@ -1098,6 +1141,17 @@ ListUserJourneysOutcome Resiliencehubv2Client::ListUserJourneys(const ListUserJo
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListUserJourneysOutcome(result.GetResultWithOwnership())
                             : ListUserJourneysOutcome(std::move(result.GetError()));
+}
+
+PutScoringConfigurationOutcome Resiliencehubv2Client::PutScoringConfiguration(const PutScoringConfigurationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/put-scoring-configuration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutScoringConfigurationOutcome(result.GetResultWithOwnership())
+                            : PutScoringConfigurationOutcome(std::move(result.GetError()));
 }
 
 PutTestSourcesOutcome Resiliencehubv2Client::PutTestSources(const PutTestSourcesRequest& request) const {

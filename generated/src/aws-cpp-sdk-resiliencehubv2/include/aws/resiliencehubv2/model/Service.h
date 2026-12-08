@@ -17,6 +17,7 @@
 #include <aws/resiliencehubv2/model/DevOpsAgentConfigurationView.h>
 #include <aws/resiliencehubv2/model/EffectivePolicyValues.h>
 #include <aws/resiliencehubv2/model/PermissionModel.h>
+#include <aws/resiliencehubv2/model/ResilienceScore.h>
 #include <aws/resiliencehubv2/model/ResourceDiscoveryStatus.h>
 #include <aws/resiliencehubv2/model/ServiceReportConfiguration.h>
 
@@ -457,6 +458,24 @@ class Service {
 
   ///@{
   /**
+   * <p>The resilience score of the service.</p>
+   */
+  inline const ResilienceScore& GetResilienceScore() const { return m_resilienceScore; }
+  inline bool ResilienceScoreHasBeenSet() const { return m_resilienceScoreHasBeenSet; }
+  template <typename ResilienceScoreT = ResilienceScore>
+  void SetResilienceScore(ResilienceScoreT&& value) {
+    m_resilienceScoreHasBeenSet = true;
+    m_resilienceScore = std::forward<ResilienceScoreT>(value);
+  }
+  template <typename ResilienceScoreT = ResilienceScore>
+  Service& WithResilienceScore(ResilienceScoreT&& value) {
+    SetResilienceScore(std::forward<ResilienceScoreT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The timestamp when the service was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
@@ -537,6 +556,8 @@ class Service {
 
   DevOpsAgentConfigurationView m_devOpsAgentConfiguration;
 
+  ResilienceScore m_resilienceScore;
+
   Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
@@ -563,6 +584,7 @@ class Service {
   bool m_ouIdHasBeenSet = false;
   bool m_accountIdHasBeenSet = false;
   bool m_devOpsAgentConfigurationHasBeenSet = false;
+  bool m_resilienceScoreHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
 };

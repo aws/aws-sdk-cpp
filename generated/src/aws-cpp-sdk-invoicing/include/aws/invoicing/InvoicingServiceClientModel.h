@@ -24,6 +24,7 @@
 #include <aws/invoicing/model/CreateProcurementPortalPreferenceResult.h>
 #include <aws/invoicing/model/DeleteInvoiceUnitResult.h>
 #include <aws/invoicing/model/DeleteProcurementPortalPreferenceResult.h>
+#include <aws/invoicing/model/GetEinvoiceDocumentResult.h>
 #include <aws/invoicing/model/GetInvoicePDFResult.h>
 #include <aws/invoicing/model/GetInvoiceUnitResult.h>
 #include <aws/invoicing/model/GetProcurementPortalPreferenceResult.h>
@@ -81,6 +82,7 @@ class CreateInvoiceUnitRequest;
 class CreateProcurementPortalPreferenceRequest;
 class DeleteInvoiceUnitRequest;
 class DeleteProcurementPortalPreferenceRequest;
+class GetEinvoiceDocumentRequest;
 class GetInvoicePDFRequest;
 class GetInvoiceUnitRequest;
 class GetProcurementPortalPreferenceRequest;
@@ -105,6 +107,7 @@ typedef Aws::Utils::Outcome<CreateInvoiceUnitResult, InvoicingError> CreateInvoi
 typedef Aws::Utils::Outcome<CreateProcurementPortalPreferenceResult, InvoicingError> CreateProcurementPortalPreferenceOutcome;
 typedef Aws::Utils::Outcome<DeleteInvoiceUnitResult, InvoicingError> DeleteInvoiceUnitOutcome;
 typedef Aws::Utils::Outcome<DeleteProcurementPortalPreferenceResult, InvoicingError> DeleteProcurementPortalPreferenceOutcome;
+typedef Aws::Utils::Outcome<GetEinvoiceDocumentResult, InvoicingError> GetEinvoiceDocumentOutcome;
 typedef Aws::Utils::Outcome<GetInvoicePDFResult, InvoicingError> GetInvoicePDFOutcome;
 typedef Aws::Utils::Outcome<GetInvoiceUnitResult, InvoicingError> GetInvoiceUnitOutcome;
 typedef Aws::Utils::Outcome<GetProcurementPortalPreferenceResult, InvoicingError> GetProcurementPortalPreferenceOutcome;
@@ -129,6 +132,7 @@ typedef std::future<CreateInvoiceUnitOutcome> CreateInvoiceUnitOutcomeCallable;
 typedef std::future<CreateProcurementPortalPreferenceOutcome> CreateProcurementPortalPreferenceOutcomeCallable;
 typedef std::future<DeleteInvoiceUnitOutcome> DeleteInvoiceUnitOutcomeCallable;
 typedef std::future<DeleteProcurementPortalPreferenceOutcome> DeleteProcurementPortalPreferenceOutcomeCallable;
+typedef std::future<GetEinvoiceDocumentOutcome> GetEinvoiceDocumentOutcomeCallable;
 typedef std::future<GetInvoicePDFOutcome> GetInvoicePDFOutcomeCallable;
 typedef std::future<GetInvoiceUnitOutcome> GetInvoiceUnitOutcomeCallable;
 typedef std::future<GetProcurementPortalPreferenceOutcome> GetProcurementPortalPreferenceOutcomeCallable;
@@ -168,6 +172,9 @@ typedef std::function<void(const InvoicingClient*, const Model::DeleteProcuremen
                            const Model::DeleteProcurementPortalPreferenceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteProcurementPortalPreferenceResponseReceivedHandler;
+typedef std::function<void(const InvoicingClient*, const Model::GetEinvoiceDocumentRequest&, const Model::GetEinvoiceDocumentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetEinvoiceDocumentResponseReceivedHandler;
 typedef std::function<void(const InvoicingClient*, const Model::GetInvoicePDFRequest&, const Model::GetInvoicePDFOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetInvoicePDFResponseReceivedHandler;

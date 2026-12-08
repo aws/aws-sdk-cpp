@@ -688,6 +688,61 @@ class AWS_RESILIENCEHUBV2_API Resiliencehubv2Client : public Aws::Client::AWSJso
   }
 
   /**
+   * <p>Retrieves the resilience score of a service, or previews it under a proposed
+   * scoring configuration.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetResilienceScoreOutcome GetResilienceScore(const Model::GetResilienceScoreRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetResilienceScore that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetResilienceScoreRequestT = Model::GetResilienceScoreRequest>
+  Model::GetResilienceScoreOutcomeCallable GetResilienceScoreCallable(const GetResilienceScoreRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::GetResilienceScore, request);
+  }
+
+  /**
+   * An Async wrapper for GetResilienceScore that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetResilienceScoreRequestT = Model::GetResilienceScoreRequest>
+  void GetResilienceScoreAsync(const GetResilienceScoreRequestT& request, const GetResilienceScoreResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::GetResilienceScore, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the active resilience scoring configuration for your
+   * account.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetScoringConfigurationOutcome GetScoringConfiguration(const Model::GetScoringConfigurationRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetScoringConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetScoringConfigurationRequestT = Model::GetScoringConfigurationRequest>
+  Model::GetScoringConfigurationOutcomeCallable GetScoringConfigurationCallable(const GetScoringConfigurationRequestT& request = {}) const {
+    return SubmitCallable(&Resiliencehubv2Client::GetScoringConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for GetScoringConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetScoringConfigurationRequestT = Model::GetScoringConfigurationRequest>
+  void GetScoringConfigurationAsync(const GetScoringConfigurationResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                    const GetScoringConfigurationRequestT& request = {}) const {
+    return SubmitAsync(&Resiliencehubv2Client::GetScoringConfiguration, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves a service by ARN.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetService">AWS
    * API Reference</a></p>
@@ -1214,6 +1269,33 @@ class AWS_RESILIENCEHUBV2_API Resiliencehubv2Client : public Aws::Client::AWSJso
   }
 
   /**
+   * <p>Lists score events for a service.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListServiceScoreEventsOutcome ListServiceScoreEvents(const Model::ListServiceScoreEventsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListServiceScoreEvents that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListServiceScoreEventsRequestT = Model::ListServiceScoreEventsRequest>
+  Model::ListServiceScoreEventsOutcomeCallable ListServiceScoreEventsCallable(const ListServiceScoreEventsRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::ListServiceScoreEvents, request);
+  }
+
+  /**
+   * An Async wrapper for ListServiceScoreEvents that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListServiceScoreEventsRequestT = Model::ListServiceScoreEventsRequest>
+  void ListServiceScoreEventsAsync(const ListServiceScoreEventsRequestT& request,
+                                   const ListServiceScoreEventsResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::ListServiceScoreEvents, request, handler, context);
+  }
+
+  /**
    * <p>Lists topology edges for a service.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceTopologyEdges">AWS
    * API Reference</a></p>
@@ -1586,6 +1668,34 @@ class AWS_RESILIENCEHUBV2_API Resiliencehubv2Client : public Aws::Client::AWSJso
   void ListUserJourneysAsync(const ListUserJourneysRequestT& request, const ListUserJourneysResponseReceivedHandler& handler,
                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Resiliencehubv2Client::ListUserJourneys, request, handler, context);
+  }
+
+  /**
+   * <p>Sets the resilience scoring configuration for your account.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutScoringConfigurationOutcome PutScoringConfiguration(const Model::PutScoringConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutScoringConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutScoringConfigurationRequestT = Model::PutScoringConfigurationRequest>
+  Model::PutScoringConfigurationOutcomeCallable PutScoringConfigurationCallable(const PutScoringConfigurationRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::PutScoringConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for PutScoringConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutScoringConfigurationRequestT = Model::PutScoringConfigurationRequest>
+  void PutScoringConfigurationAsync(const PutScoringConfigurationRequestT& request,
+                                    const PutScoringConfigurationResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::PutScoringConfiguration, request, handler, context);
   }
 
   /**

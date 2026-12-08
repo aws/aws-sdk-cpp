@@ -17,6 +17,9 @@
 #include <aws/connect-contact-lens/ConnectContactLensWaiter.h>
 #include <aws/connect-contact-lens/ConnectContactLens_EXPORTS.h>
 #include <aws/connect-contact-lens/internal/ConnectContactLensEndpointRules.h>
+#include <aws/connect-contact-lens/model/AutomatedInteractionSummary.h>
+#include <aws/connect-contact-lens/model/AutomatedInteractionSummaryFailureCode.h>
+#include <aws/connect-contact-lens/model/AutomatedInteractionSummaryStatus.h>
 #include <aws/connect-contact-lens/model/Categories.h>
 #include <aws/connect-contact-lens/model/CategoriesAttributeAndCondition.h>
 #include <aws/connect-contact-lens/model/CategoriesAttributeFilter.h>
@@ -25,6 +28,8 @@
 #include <aws/connect-contact-lens/model/ExtractedInformation.h>
 #include <aws/connect-contact-lens/model/ExtractedInformationFailureCode.h>
 #include <aws/connect-contact-lens/model/ExtractedInformationValue.h>
+#include <aws/connect-contact-lens/model/InputType.h>
+#include <aws/connect-contact-lens/model/InteractionStage.h>
 #include <aws/connect-contact-lens/model/IssueDetected.h>
 #include <aws/connect-contact-lens/model/ListRealtimeContactAnalysisSegmentsPaginationTraits.h>
 #include <aws/connect-contact-lens/model/ListRealtimeContactAnalysisSegmentsRequest.h>

@@ -172,6 +172,8 @@
 #include <aws/s3tables/model/ReplicationDestination.h>
 #include <aws/s3tables/model/ReplicationDestinationStatusModel.h>
 #include <aws/s3tables/model/ReplicationInformation.h>
+#include <aws/s3tables/model/ReplicationMetrics.h>
+#include <aws/s3tables/model/ReplicationMetricsStatus.h>
 #include <aws/s3tables/model/ReplicationStatus.h>
 #include <aws/s3tables/model/ReportOverview.h>
 #include <aws/s3tables/model/S3BucketDestination.h>

@@ -25,6 +25,7 @@
 #include <aws/invoicing/model/CreateProcurementPortalPreferenceRequest.h>
 #include <aws/invoicing/model/DeleteInvoiceUnitRequest.h>
 #include <aws/invoicing/model/DeleteProcurementPortalPreferenceRequest.h>
+#include <aws/invoicing/model/GetEinvoiceDocumentRequest.h>
 #include <aws/invoicing/model/GetInvoicePDFRequest.h>
 #include <aws/invoicing/model/GetInvoiceUnitRequest.h>
 #include <aws/invoicing/model/GetProcurementPortalPreferenceRequest.h>
@@ -223,6 +224,12 @@ DeleteProcurementPortalPreferenceOutcome InvoicingClient::DeleteProcurementPorta
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteProcurementPortalPreferenceOutcome(result.GetResultWithOwnership())
                             : DeleteProcurementPortalPreferenceOutcome(std::move(result.GetError()));
+}
+
+GetEinvoiceDocumentOutcome InvoicingClient::GetEinvoiceDocument(const GetEinvoiceDocumentRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetEinvoiceDocumentOutcome(result.GetResultWithOwnership())
+                            : GetEinvoiceDocumentOutcome(std::move(result.GetError()));
 }
 
 GetInvoicePDFOutcome InvoicingClient::GetInvoicePDF(const GetInvoicePDFRequest& request) const {

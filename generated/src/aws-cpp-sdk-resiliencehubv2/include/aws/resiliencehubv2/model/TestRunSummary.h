@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/resiliencehubv2/Resiliencehubv2_EXPORTS.h>
 #include <aws/resiliencehubv2/model/AccountTargeting.h>
+#include <aws/resiliencehubv2/model/TestRunReasonCode.h>
 #include <aws/resiliencehubv2/model/TestRunStatus.h>
 
 #include <utility>
@@ -161,6 +162,22 @@ class TestRunSummary {
 
   ///@{
   /**
+   * <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+   */
+  inline TestRunReasonCode GetReasonCode() const { return m_reasonCode; }
+  inline bool ReasonCodeHasBeenSet() const { return m_reasonCodeHasBeenSet; }
+  inline void SetReasonCode(TestRunReasonCode value) {
+    m_reasonCodeHasBeenSet = true;
+    m_reasonCode = value;
+  }
+  inline TestRunSummary& WithReasonCode(TestRunReasonCode value) {
+    SetReasonCode(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Indicates whether the test run targets resources in a single AWS account or
    * across multiple accounts.</p>
    */
@@ -190,6 +207,8 @@ class TestRunSummary {
 
   Aws::String m_errorMessage;
 
+  TestRunReasonCode m_reasonCode{TestRunReasonCode::NOT_SET};
+
   AccountTargeting m_accountTargeting{AccountTargeting::NOT_SET};
   bool m_testRunIdHasBeenSet = false;
   bool m_statusHasBeenSet = false;
@@ -198,6 +217,7 @@ class TestRunSummary {
   bool m_testTemplateArnHasBeenSet = false;
   bool m_serviceArnHasBeenSet = false;
   bool m_errorMessageHasBeenSet = false;
+  bool m_reasonCodeHasBeenSet = false;
   bool m_accountTargetingHasBeenSet = false;
 };
 

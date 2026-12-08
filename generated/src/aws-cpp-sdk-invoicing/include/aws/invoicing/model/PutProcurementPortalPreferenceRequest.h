@@ -75,7 +75,8 @@ class PutProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>The updated shared secret or authentication credential for the procurement
-   * portal. This value must be encrypted at rest.</p>
+   * portal. This value must be encrypted at rest. Not supported for a
+   * <code>CUSTOM</code> preference.</p>
    */
   inline const Aws::String& GetProcurementPortalSharedSecret() const { return m_procurementPortalSharedSecret; }
   inline bool ProcurementPortalSharedSecretHasBeenSet() const { return m_procurementPortalSharedSecretHasBeenSet; }
@@ -94,7 +95,8 @@ class PutProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>The updated endpoint URL where e-invoices will be delivered to the
-   * procurement portal. Must be a valid HTTPS URL.</p>
+   * procurement portal. Must be a valid HTTPS URL. Not supported for a
+   * <code>CUSTOM</code> preference.</p>
    */
   inline const Aws::String& GetProcurementPortalInstanceEndpoint() const { return m_procurementPortalInstanceEndpoint; }
   inline bool ProcurementPortalInstanceEndpointHasBeenSet() const { return m_procurementPortalInstanceEndpointHasBeenSet; }
@@ -113,7 +115,7 @@ class PutProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>Updated configuration settings for the test environment of the procurement
-   * portal.</p>
+   * portal. Not supported for a <code>CUSTOM</code> preference.</p>
    */
   inline const TestEnvPreferenceInput& GetTestEnvPreference() const { return m_testEnvPreference; }
   inline bool TestEnvPreferenceHasBeenSet() const { return m_testEnvPreferenceHasBeenSet; }
@@ -168,7 +170,8 @@ class PutProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>Updated flag indicating whether purchase order retrieval is enabled for this
-   * procurement portal preference.</p>
+   * procurement portal preference. Must be <code>false</code> for a
+   * <code>CUSTOM</code> preference.</p>
    */
   inline bool GetPurchaseOrderRetrievalEnabled() const { return m_purchaseOrderRetrievalEnabled; }
   inline bool PurchaseOrderRetrievalEnabledHasBeenSet() const { return m_purchaseOrderRetrievalEnabledHasBeenSet; }
@@ -222,7 +225,10 @@ class PutProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>Updated list of contact information for portal administrators and technical
-   * contacts.</p>
+   * contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code>
+   * or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every
+   * procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code>
+   * preference, omit this member.</p>
    */
   inline const Aws::Vector<Contact>& GetContacts() const { return m_contacts; }
   inline bool ContactsHasBeenSet() const { return m_contactsHasBeenSet; }

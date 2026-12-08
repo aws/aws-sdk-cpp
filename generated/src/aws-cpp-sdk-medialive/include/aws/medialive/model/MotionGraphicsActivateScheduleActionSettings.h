@@ -5,7 +5,9 @@
 
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/medialive/MediaLive_EXPORTS.h>
+#include <aws/medialive/model/MotionGraphicsOverlayActivateSettings.h>
 
 #include <utility>
 
@@ -103,6 +105,34 @@ class MotionGraphicsActivateScheduleActionSettings {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * Content to render into each named motion graphics overlay configured on the
+   * channel. Each entry applies only to the overlay it names. The url, username and
+   * passwordParam properties of this action apply only to the main motion graphic of
+   * the channel. The url property is optional only when this list contains at least
+   * one entry.
+   */
+  inline const Aws::Vector<MotionGraphicsOverlayActivateSettings>& GetOverlays() const { return m_overlays; }
+  inline bool OverlaysHasBeenSet() const { return m_overlaysHasBeenSet; }
+  template <typename OverlaysT = Aws::Vector<MotionGraphicsOverlayActivateSettings>>
+  void SetOverlays(OverlaysT&& value) {
+    m_overlaysHasBeenSet = true;
+    m_overlays = std::forward<OverlaysT>(value);
+  }
+  template <typename OverlaysT = Aws::Vector<MotionGraphicsOverlayActivateSettings>>
+  MotionGraphicsActivateScheduleActionSettings& WithOverlays(OverlaysT&& value) {
+    SetOverlays(std::forward<OverlaysT>(value));
+    return *this;
+  }
+  template <typename OverlaysT = MotionGraphicsOverlayActivateSettings>
+  MotionGraphicsActivateScheduleActionSettings& AddOverlays(OverlaysT&& value) {
+    m_overlaysHasBeenSet = true;
+    m_overlays.emplace_back(std::forward<OverlaysT>(value));
+    return *this;
+  }
+  ///@}
  private:
   long long m_duration{0};
 
@@ -111,10 +141,13 @@ class MotionGraphicsActivateScheduleActionSettings {
   Aws::String m_url;
 
   Aws::String m_username;
+
+  Aws::Vector<MotionGraphicsOverlayActivateSettings> m_overlays;
   bool m_durationHasBeenSet = false;
   bool m_passwordParamHasBeenSet = false;
   bool m_urlHasBeenSet = false;
   bool m_usernameHasBeenSet = false;
+  bool m_overlaysHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -98,7 +98,7 @@ This parameter
    * or "frames".
 The offset value cannot exceed the value of the embeddingFrequency
    * parameter.
-Set this paramter to -1 if there are no particular preferences.
+Set this parameter to -1 if there are no particular preferences.
    */
   inline int GetInitialOffset() const { return m_initialOffset; }
   inline bool InitialOffsetHasBeenSet() const { return m_initialOffsetHasBeenSet; }

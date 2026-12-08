@@ -4,8 +4,10 @@
  */
 
 #pragma once
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/medialive/MediaLive_EXPORTS.h>
 #include <aws/medialive/model/MotionGraphicsInsertion.h>
+#include <aws/medialive/model/MotionGraphicsOverlay.h>
 #include <aws/medialive/model/MotionGraphicsSettings.h>
 
 #include <utility>
@@ -63,12 +65,43 @@ class MotionGraphicsConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * Named overlays composited onto specific video descriptions (for example Starfish
+   * smart-crop renditions). Each
+overlay is driven independently by schedule actions
+   * that reference it by name, alongside the regular full-frame
+overlay.
+   */
+  inline const Aws::Vector<MotionGraphicsOverlay>& GetMotionGraphicsOverlays() const { return m_motionGraphicsOverlays; }
+  inline bool MotionGraphicsOverlaysHasBeenSet() const { return m_motionGraphicsOverlaysHasBeenSet; }
+  template <typename MotionGraphicsOverlaysT = Aws::Vector<MotionGraphicsOverlay>>
+  void SetMotionGraphicsOverlays(MotionGraphicsOverlaysT&& value) {
+    m_motionGraphicsOverlaysHasBeenSet = true;
+    m_motionGraphicsOverlays = std::forward<MotionGraphicsOverlaysT>(value);
+  }
+  template <typename MotionGraphicsOverlaysT = Aws::Vector<MotionGraphicsOverlay>>
+  MotionGraphicsConfiguration& WithMotionGraphicsOverlays(MotionGraphicsOverlaysT&& value) {
+    SetMotionGraphicsOverlays(std::forward<MotionGraphicsOverlaysT>(value));
+    return *this;
+  }
+  template <typename MotionGraphicsOverlaysT = MotionGraphicsOverlay>
+  MotionGraphicsConfiguration& AddMotionGraphicsOverlays(MotionGraphicsOverlaysT&& value) {
+    m_motionGraphicsOverlaysHasBeenSet = true;
+    m_motionGraphicsOverlays.emplace_back(std::forward<MotionGraphicsOverlaysT>(value));
+    return *this;
+  }
+  ///@}
  private:
   MotionGraphicsInsertion m_motionGraphicsInsertion{MotionGraphicsInsertion::NOT_SET};
 
   MotionGraphicsSettings m_motionGraphicsSettings;
+
+  Aws::Vector<MotionGraphicsOverlay> m_motionGraphicsOverlays;
   bool m_motionGraphicsInsertionHasBeenSet = false;
   bool m_motionGraphicsSettingsHasBeenSet = false;
+  bool m_motionGraphicsOverlaysHasBeenSet = false;
 };
 
 }  // namespace Model

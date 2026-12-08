@@ -40,7 +40,8 @@ class EinvoiceDeliveryPreference {
 
   ///@{
   /**
-   * <p>The types of e-invoice documents to be delivered.</p>
+   * <p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code>
+   * preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
    */
   inline const Aws::Vector<EinvoiceDeliveryDocumentType>& GetEinvoiceDeliveryDocumentTypes() const {
     return m_einvoiceDeliveryDocumentTypes;
@@ -65,7 +66,8 @@ class EinvoiceDeliveryPreference {
 
   ///@{
   /**
-   * <p>The types of attachments to include with the e-invoice delivery.</p>
+   * <p>The types of attachments to include with the e-invoice delivery. Not
+   * supported for a <code>CUSTOM</code> preference.</p>
    */
   inline const Aws::Vector<EinvoiceDeliveryAttachmentType>& GetEinvoiceDeliveryAttachmentTypes() const {
     return m_einvoiceDeliveryAttachmentTypes;
@@ -92,8 +94,10 @@ class EinvoiceDeliveryPreference {
   /**
    * <p>The communication protocol to use for e-invoice delivery. The value depends
    * on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language
-   * (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use
-   * commerce eXtensible Markup Language (cXML).</p> </li> </ul>
+   * (<code>UBL</code>).</p> </li> <li> <p>For <code>CUSTOM</code>, this is a
+   * placeholder. Set it to <code>CXML</code>.</p> </li> <li> <p>For all other
+   * procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li>
+   * </ul>
    */
   inline Protocol GetProtocol() const { return m_protocol; }
   inline bool ProtocolHasBeenSet() const { return m_protocolHasBeenSet; }
@@ -110,7 +114,8 @@ class EinvoiceDeliveryPreference {
   ///@{
   /**
    * <p>The sources of purchase order data to use for e-invoice generation and
-   * delivery.</p>
+   * delivery. A <code>CUSTOM</code> preference doesn't support an entry for
+   * <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
    */
   inline const Aws::Vector<PurchaseOrderDataSource>& GetPurchaseOrderDataSources() const { return m_purchaseOrderDataSources; }
   inline bool PurchaseOrderDataSourcesHasBeenSet() const { return m_purchaseOrderDataSourcesHasBeenSet; }
@@ -134,7 +139,11 @@ class EinvoiceDeliveryPreference {
 
   ///@{
   /**
-   * <p>The method to use for testing the connection to the procurement portal.</p>
+   * <p>The method to use for testing the connection to the procurement portal. For a
+   * <code>CUSTOM</code> preference, this is a placeholder. Set it to
+   * <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't
+   * supported. Amazon Web Services sends one test event with the e-invoice ID
+   * <code>TEST-EINVOICE</code> instead.</p>
    */
   inline ConnectionTestingMethod GetConnectionTestingMethod() const { return m_connectionTestingMethod; }
   inline bool ConnectionTestingMethodHasBeenSet() const { return m_connectionTestingMethodHasBeenSet; }

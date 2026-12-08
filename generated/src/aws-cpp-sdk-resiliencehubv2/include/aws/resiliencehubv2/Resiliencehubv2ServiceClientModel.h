@@ -42,6 +42,9 @@
 #include <aws/resiliencehubv2/model/GetDependencyInsightsResult.h>
 #include <aws/resiliencehubv2/model/GetFailureModeFindingResult.h>
 #include <aws/resiliencehubv2/model/GetPolicyResult.h>
+#include <aws/resiliencehubv2/model/GetResilienceScoreResult.h>
+#include <aws/resiliencehubv2/model/GetScoringConfigurationRequest.h>
+#include <aws/resiliencehubv2/model/GetScoringConfigurationResult.h>
 #include <aws/resiliencehubv2/model/GetServiceResult.h>
 #include <aws/resiliencehubv2/model/GetSystemResult.h>
 #include <aws/resiliencehubv2/model/GetTestResult.h>
@@ -65,6 +68,7 @@
 #include <aws/resiliencehubv2/model/ListResourcesResult.h>
 #include <aws/resiliencehubv2/model/ListServiceEventsResult.h>
 #include <aws/resiliencehubv2/model/ListServiceFunctionsResult.h>
+#include <aws/resiliencehubv2/model/ListServiceScoreEventsResult.h>
 #include <aws/resiliencehubv2/model/ListServiceTopologyEdgesResult.h>
 #include <aws/resiliencehubv2/model/ListServicesRequest.h>
 #include <aws/resiliencehubv2/model/ListServicesResult.h>
@@ -82,6 +86,7 @@
 #include <aws/resiliencehubv2/model/ListTestTemplatesResult.h>
 #include <aws/resiliencehubv2/model/ListTestsResult.h>
 #include <aws/resiliencehubv2/model/ListUserJourneysResult.h>
+#include <aws/resiliencehubv2/model/PutScoringConfigurationResult.h>
 #include <aws/resiliencehubv2/model/PutTestSourcesResult.h>
 #include <aws/resiliencehubv2/model/StartDependencyInsightsResult.h>
 #include <aws/resiliencehubv2/model/StartFailureModeAssessmentResult.h>
@@ -154,6 +159,8 @@ class DeleteUserJourneyRequest;
 class GetDependencyInsightsRequest;
 class GetFailureModeFindingRequest;
 class GetPolicyRequest;
+class GetResilienceScoreRequest;
+class GetScoringConfigurationRequest;
 class GetServiceRequest;
 class GetSystemRequest;
 class GetTestRequest;
@@ -174,6 +181,7 @@ class ListResolvedTestRunTargetResourcesRequest;
 class ListResourcesRequest;
 class ListServiceEventsRequest;
 class ListServiceFunctionsRequest;
+class ListServiceScoreEventsRequest;
 class ListServiceTopologyEdgesRequest;
 class ListServicesRequest;
 class ListSystemEventsRequest;
@@ -188,6 +196,7 @@ class ListTestSourcesRequest;
 class ListTestTemplatesRequest;
 class ListTestsRequest;
 class ListUserJourneysRequest;
+class PutScoringConfigurationRequest;
 class PutTestSourcesRequest;
 class StartDependencyInsightsRequest;
 class StartFailureModeAssessmentRequest;
@@ -230,6 +239,8 @@ typedef Aws::Utils::Outcome<DeleteUserJourneyResult, Resiliencehubv2Error> Delet
 typedef Aws::Utils::Outcome<GetDependencyInsightsResult, Resiliencehubv2Error> GetDependencyInsightsOutcome;
 typedef Aws::Utils::Outcome<GetFailureModeFindingResult, Resiliencehubv2Error> GetFailureModeFindingOutcome;
 typedef Aws::Utils::Outcome<GetPolicyResult, Resiliencehubv2Error> GetPolicyOutcome;
+typedef Aws::Utils::Outcome<GetResilienceScoreResult, Resiliencehubv2Error> GetResilienceScoreOutcome;
+typedef Aws::Utils::Outcome<GetScoringConfigurationResult, Resiliencehubv2Error> GetScoringConfigurationOutcome;
 typedef Aws::Utils::Outcome<GetServiceResult, Resiliencehubv2Error> GetServiceOutcome;
 typedef Aws::Utils::Outcome<GetSystemResult, Resiliencehubv2Error> GetSystemOutcome;
 typedef Aws::Utils::Outcome<GetTestResult, Resiliencehubv2Error> GetTestOutcome;
@@ -250,6 +261,7 @@ typedef Aws::Utils::Outcome<ListResolvedTestRunTargetResourcesResult, Resilience
 typedef Aws::Utils::Outcome<ListResourcesResult, Resiliencehubv2Error> ListResourcesOutcome;
 typedef Aws::Utils::Outcome<ListServiceEventsResult, Resiliencehubv2Error> ListServiceEventsOutcome;
 typedef Aws::Utils::Outcome<ListServiceFunctionsResult, Resiliencehubv2Error> ListServiceFunctionsOutcome;
+typedef Aws::Utils::Outcome<ListServiceScoreEventsResult, Resiliencehubv2Error> ListServiceScoreEventsOutcome;
 typedef Aws::Utils::Outcome<ListServiceTopologyEdgesResult, Resiliencehubv2Error> ListServiceTopologyEdgesOutcome;
 typedef Aws::Utils::Outcome<ListServicesResult, Resiliencehubv2Error> ListServicesOutcome;
 typedef Aws::Utils::Outcome<ListSystemEventsResult, Resiliencehubv2Error> ListSystemEventsOutcome;
@@ -264,6 +276,7 @@ typedef Aws::Utils::Outcome<ListTestSourcesResult, Resiliencehubv2Error> ListTes
 typedef Aws::Utils::Outcome<ListTestTemplatesResult, Resiliencehubv2Error> ListTestTemplatesOutcome;
 typedef Aws::Utils::Outcome<ListTestsResult, Resiliencehubv2Error> ListTestsOutcome;
 typedef Aws::Utils::Outcome<ListUserJourneysResult, Resiliencehubv2Error> ListUserJourneysOutcome;
+typedef Aws::Utils::Outcome<PutScoringConfigurationResult, Resiliencehubv2Error> PutScoringConfigurationOutcome;
 typedef Aws::Utils::Outcome<PutTestSourcesResult, Resiliencehubv2Error> PutTestSourcesOutcome;
 typedef Aws::Utils::Outcome<StartDependencyInsightsResult, Resiliencehubv2Error> StartDependencyInsightsOutcome;
 typedef Aws::Utils::Outcome<StartFailureModeAssessmentResult, Resiliencehubv2Error> StartFailureModeAssessmentOutcome;
@@ -306,6 +319,8 @@ typedef std::future<DeleteUserJourneyOutcome> DeleteUserJourneyOutcomeCallable;
 typedef std::future<GetDependencyInsightsOutcome> GetDependencyInsightsOutcomeCallable;
 typedef std::future<GetFailureModeFindingOutcome> GetFailureModeFindingOutcomeCallable;
 typedef std::future<GetPolicyOutcome> GetPolicyOutcomeCallable;
+typedef std::future<GetResilienceScoreOutcome> GetResilienceScoreOutcomeCallable;
+typedef std::future<GetScoringConfigurationOutcome> GetScoringConfigurationOutcomeCallable;
 typedef std::future<GetServiceOutcome> GetServiceOutcomeCallable;
 typedef std::future<GetSystemOutcome> GetSystemOutcomeCallable;
 typedef std::future<GetTestOutcome> GetTestOutcomeCallable;
@@ -326,6 +341,7 @@ typedef std::future<ListResolvedTestRunTargetResourcesOutcome> ListResolvedTestR
 typedef std::future<ListResourcesOutcome> ListResourcesOutcomeCallable;
 typedef std::future<ListServiceEventsOutcome> ListServiceEventsOutcomeCallable;
 typedef std::future<ListServiceFunctionsOutcome> ListServiceFunctionsOutcomeCallable;
+typedef std::future<ListServiceScoreEventsOutcome> ListServiceScoreEventsOutcomeCallable;
 typedef std::future<ListServiceTopologyEdgesOutcome> ListServiceTopologyEdgesOutcomeCallable;
 typedef std::future<ListServicesOutcome> ListServicesOutcomeCallable;
 typedef std::future<ListSystemEventsOutcome> ListSystemEventsOutcomeCallable;
@@ -340,6 +356,7 @@ typedef std::future<ListTestSourcesOutcome> ListTestSourcesOutcomeCallable;
 typedef std::future<ListTestTemplatesOutcome> ListTestTemplatesOutcomeCallable;
 typedef std::future<ListTestsOutcome> ListTestsOutcomeCallable;
 typedef std::future<ListUserJourneysOutcome> ListUserJourneysOutcomeCallable;
+typedef std::future<PutScoringConfigurationOutcome> PutScoringConfigurationOutcomeCallable;
 typedef std::future<PutTestSourcesOutcome> PutTestSourcesOutcomeCallable;
 typedef std::future<StartDependencyInsightsOutcome> StartDependencyInsightsOutcomeCallable;
 typedef std::future<StartFailureModeAssessmentOutcome> StartFailureModeAssessmentOutcomeCallable;
@@ -433,6 +450,12 @@ typedef std::function<void(const Resiliencehubv2Client*, const Model::GetFailure
 typedef std::function<void(const Resiliencehubv2Client*, const Model::GetPolicyRequest&, const Model::GetPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetPolicyResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::GetResilienceScoreRequest&, const Model::GetResilienceScoreOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetResilienceScoreResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::GetScoringConfigurationRequest&,
+                           const Model::GetScoringConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetScoringConfigurationResponseReceivedHandler;
 typedef std::function<void(const Resiliencehubv2Client*, const Model::GetServiceRequest&, const Model::GetServiceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetServiceResponseReceivedHandler;
@@ -494,6 +517,9 @@ typedef std::function<void(const Resiliencehubv2Client*, const Model::ListServic
 typedef std::function<void(const Resiliencehubv2Client*, const Model::ListServiceFunctionsRequest&,
                            const Model::ListServiceFunctionsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListServiceFunctionsResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::ListServiceScoreEventsRequest&,
+                           const Model::ListServiceScoreEventsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListServiceScoreEventsResponseReceivedHandler;
 typedef std::function<void(const Resiliencehubv2Client*, const Model::ListServiceTopologyEdgesRequest&,
                            const Model::ListServiceTopologyEdgesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListServiceTopologyEdgesResponseReceivedHandler;
@@ -536,6 +562,9 @@ typedef std::function<void(const Resiliencehubv2Client*, const Model::ListTestsR
 typedef std::function<void(const Resiliencehubv2Client*, const Model::ListUserJourneysRequest&, const Model::ListUserJourneysOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListUserJourneysResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::PutScoringConfigurationRequest&,
+                           const Model::PutScoringConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutScoringConfigurationResponseReceivedHandler;
 typedef std::function<void(const Resiliencehubv2Client*, const Model::PutTestSourcesRequest&, const Model::PutTestSourcesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutTestSourcesResponseReceivedHandler;

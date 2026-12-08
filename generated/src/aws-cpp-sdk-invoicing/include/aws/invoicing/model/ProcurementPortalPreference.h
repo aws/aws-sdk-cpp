@@ -367,8 +367,8 @@ class ProcurementPortalPreference {
 
   ///@{
   /**
-   * <p>List of contact information for portal administrators and technical
-   * contacts.</p>
+   * <p>List of contact information for portal administrators and technical contacts.
+   * This list is empty for a <code>CUSTOM</code> preference.</p>
    */
   inline const Aws::Vector<Contact>& GetContacts() const { return m_contacts; }
   inline bool ContactsHasBeenSet() const { return m_contactsHasBeenSet; }

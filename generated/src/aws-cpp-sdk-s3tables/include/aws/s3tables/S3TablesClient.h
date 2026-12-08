@@ -1566,7 +1566,7 @@ class AWS_S3TABLES_API S3TablesClient : public Aws::Client::AWSJsonClient,
    * following limits apply to each request:</p> <ul> <li> <p>The maximum payload
    * size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails
    * with a <code>BadRequestException</code> error.</p> </li> <li> <p>The maximum
-   * number of rows in a payload is 500,000. If the payload contains more rows, the
+   * number of rows in a payload is 100,000. If the payload contains more rows, the
    * request fails with a <code>BadRequestException</code> error.</p> </li> <li>
    * <p>Only the <code>default</code> channel is supported. If you specify any other
    * <code>channelId</code>, the request fails with a

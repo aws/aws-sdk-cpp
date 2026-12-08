@@ -19,6 +19,7 @@
 #include <aws/resiliencehubv2/model/ListResourcesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServiceEventsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServiceFunctionsPaginationTraits.h>
+#include <aws/resiliencehubv2/model/ListServiceScoreEventsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServiceTopologyEdgesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServicesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListSystemEventsPaginationTraits.h>
@@ -190,6 +191,18 @@ class Resiliencehubv2PaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListServicesRequest,
                                              Pagination::ListServicesPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                       request};
+  }
+
+  /**
+   * Create a paginator for ListServiceScoreEvents operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListServiceScoreEventsRequest,
+                                    Pagination::ListServiceScoreEventsPaginationTraits<DerivedClient>>
+  ListServiceScoreEventsPaginator(const Model::ListServiceScoreEventsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListServiceScoreEventsRequest,
+                                             Pagination::ListServiceScoreEventsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 
   /**

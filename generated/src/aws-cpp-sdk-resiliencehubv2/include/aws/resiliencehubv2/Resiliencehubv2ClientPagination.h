@@ -18,6 +18,7 @@
 #include <aws/resiliencehubv2/model/ListResourcesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServiceEventsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServiceFunctionsPaginationTraits.h>
+#include <aws/resiliencehubv2/model/ListServiceScoreEventsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServiceTopologyEdgesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListServicesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListSystemEventsPaginationTraits.h>
@@ -65,6 +66,9 @@ using ListServiceFunctionsPaginator =
                                       Pagination::ListServiceFunctionsPaginationTraits<Resiliencehubv2Client>>;
 using ListServicesPaginator = Aws::Utils::Pagination::Paginator<Resiliencehubv2Client, Model::ListServicesRequest,
                                                                 Pagination::ListServicesPaginationTraits<Resiliencehubv2Client>>;
+using ListServiceScoreEventsPaginator =
+    Aws::Utils::Pagination::Paginator<Resiliencehubv2Client, Model::ListServiceScoreEventsRequest,
+                                      Pagination::ListServiceScoreEventsPaginationTraits<Resiliencehubv2Client>>;
 using ListServiceTopologyEdgesPaginator =
     Aws::Utils::Pagination::Paginator<Resiliencehubv2Client, Model::ListServiceTopologyEdgesRequest,
                                       Pagination::ListServiceTopologyEdgesPaginationTraits<Resiliencehubv2Client>>;

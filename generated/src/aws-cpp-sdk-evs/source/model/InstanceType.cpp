@@ -20,6 +20,7 @@ static const int i7i_metal_24xl_HASH = HashingUtils::HashString("i7i.metal-24xl"
 static const int i7i_metal_48xl_HASH = HashingUtils::HashString("i7i.metal-48xl");
 static const int r7i_metal_24xl_HASH = HashingUtils::HashString("r7i.metal-24xl");
 static const int r7i_metal_48xl_HASH = HashingUtils::HashString("r7i.metal-48xl");
+static const int i7ie_metal_24xl_HASH = HashingUtils::HashString("i7ie.metal-24xl");
 
 InstanceType GetInstanceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -33,6 +34,8 @@ InstanceType GetInstanceTypeForName(const Aws::String& name) {
     return InstanceType::r7i_metal_24xl;
   } else if (hashCode == r7i_metal_48xl_HASH) {
     return InstanceType::r7i_metal_48xl;
+  } else if (hashCode == i7ie_metal_24xl_HASH) {
+    return InstanceType::i7ie_metal_24xl;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -57,6 +60,8 @@ Aws::String GetNameForInstanceType(InstanceType enumValue) {
       return "r7i.metal-24xl";
     case InstanceType::r7i_metal_48xl:
       return "r7i.metal-48xl";
+    case InstanceType::i7ie_metal_24xl:
+      return "i7ie.metal-24xl";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

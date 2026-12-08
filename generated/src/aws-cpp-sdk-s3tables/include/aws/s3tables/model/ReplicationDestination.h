@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/s3tables/S3Tables_EXPORTS.h>
+#include <aws/s3tables/model/ReplicationMetrics.h>
 
 #include <utility>
 
@@ -50,9 +51,32 @@ class ReplicationDestination {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The replication metrics configuration for a destination. If you don't specify
+   * <code>metrics</code>, Amazon S3 Tables doesn't publish replication metrics for
+   * the destination.</p>
+   */
+  inline const ReplicationMetrics& GetMetrics() const { return m_metrics; }
+  inline bool MetricsHasBeenSet() const { return m_metricsHasBeenSet; }
+  template <typename MetricsT = ReplicationMetrics>
+  void SetMetrics(MetricsT&& value) {
+    m_metricsHasBeenSet = true;
+    m_metrics = std::forward<MetricsT>(value);
+  }
+  template <typename MetricsT = ReplicationMetrics>
+  ReplicationDestination& WithMetrics(MetricsT&& value) {
+    SetMetrics(std::forward<MetricsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_destinationTableBucketARN;
+
+  ReplicationMetrics m_metrics;
   bool m_destinationTableBucketARNHasBeenSet = false;
+  bool m_metricsHasBeenSet = false;
 };
 
 }  // namespace Model

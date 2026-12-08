@@ -1968,6 +1968,7 @@
 #include <aws/sagemaker/model/SpaceAppLifecycleManagement.h>
 #include <aws/sagemaker/model/SpaceCodeEditorAppSettings.h>
 #include <aws/sagemaker/model/SpaceDetails.h>
+#include <aws/sagemaker/model/SpaceFeature.h>
 #include <aws/sagemaker/model/SpaceIdleSettings.h>
 #include <aws/sagemaker/model/SpaceJupyterLabAppSettings.h>
 #include <aws/sagemaker/model/SpaceSettings.h>

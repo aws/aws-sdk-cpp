@@ -5,6 +5,8 @@
 
 #pragma once
 #include <aws/connect-contact-lens/ConnectContactLens_EXPORTS.h>
+#include <aws/connect-contact-lens/model/InputType.h>
+#include <aws/connect-contact-lens/model/InteractionStage.h>
 #include <aws/connect-contact-lens/model/IssueDetected.h>
 #include <aws/connect-contact-lens/model/SentimentValue.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -196,6 +198,45 @@ class Transcript {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The stage of the contact in which this piece of transcript occurred. For
+   * transcripts, the value is one of the following:</p> <ul> <li> <p>
+   * <code>AUTOMATED_INTERACTION</code>: The self-service part of the contact, such
+   * as an interactive voice response (IVR) system, before an agent joins.</p> </li>
+   * <li> <p> <code>AGENT_INTERACTION</code>: The part of the contact after an agent
+   * joins and before the contact disconnects or the agent starts after contact work
+   * (ACW).</p> </li> </ul>
+   */
+  inline InteractionStage GetInteractionStage() const { return m_interactionStage; }
+  inline bool InteractionStageHasBeenSet() const { return m_interactionStageHasBeenSet; }
+  inline void SetInteractionStage(InteractionStage value) {
+    m_interactionStageHasBeenSet = true;
+    m_interactionStage = value;
+  }
+  inline Transcript& WithInteractionStage(InteractionStage value) {
+    SetInteractionStage(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>How the customer provided this input. Valid values are <code>VOICE</code> and
+   * <code>DTMF</code> (keypad entry).</p>
+   */
+  inline InputType GetInputType() const { return m_inputType; }
+  inline bool InputTypeHasBeenSet() const { return m_inputTypeHasBeenSet; }
+  inline void SetInputType(InputType value) {
+    m_inputTypeHasBeenSet = true;
+    m_inputType = value;
+  }
+  inline Transcript& WithInputType(InputType value) {
+    SetInputType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
@@ -214,6 +255,10 @@ class Transcript {
   Aws::Vector<IssueDetected> m_issuesDetected;
 
   Aws::String m_languageCode;
+
+  InteractionStage m_interactionStage{InteractionStage::NOT_SET};
+
+  InputType m_inputType{InputType::NOT_SET};
   bool m_idHasBeenSet = false;
   bool m_participantIdHasBeenSet = false;
   bool m_participantRoleHasBeenSet = false;
@@ -223,6 +268,8 @@ class Transcript {
   bool m_sentimentHasBeenSet = false;
   bool m_issuesDetectedHasBeenSet = false;
   bool m_languageCodeHasBeenSet = false;
+  bool m_interactionStageHasBeenSet = false;
+  bool m_inputTypeHasBeenSet = false;
 };
 
 }  // namespace Model

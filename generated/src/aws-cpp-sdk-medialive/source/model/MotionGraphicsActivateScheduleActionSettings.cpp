@@ -34,6 +34,13 @@ MotionGraphicsActivateScheduleActionSettings& MotionGraphicsActivateScheduleActi
     m_username = jsonValue.GetString("username");
     m_usernameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("overlays")) {
+    Aws::Utils::Array<JsonView> overlaysJsonList = jsonValue.GetArray("overlays");
+    for (unsigned overlaysIndex = 0; overlaysIndex < overlaysJsonList.GetLength(); ++overlaysIndex) {
+      m_overlays.push_back(overlaysJsonList[overlaysIndex].AsObject());
+    }
+    m_overlaysHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +61,14 @@ JsonValue MotionGraphicsActivateScheduleActionSettings::Jsonize() const {
 
   if (m_usernameHasBeenSet) {
     payload.WithString("username", m_username);
+  }
+
+  if (m_overlaysHasBeenSet) {
+    Aws::Utils::Array<JsonValue> overlaysJsonList(m_overlays.size());
+    for (unsigned overlaysIndex = 0; overlaysIndex < overlaysJsonList.GetLength(); ++overlaysIndex) {
+      overlaysJsonList[overlaysIndex].AsObject(m_overlays[overlaysIndex].Jsonize());
+    }
+    payload.WithArray("overlays", std::move(overlaysJsonList));
   }
 
   return payload;

@@ -56,6 +56,15 @@ StudioWebPortalSettings& StudioWebPortalSettings::operator=(JsonView jsonValue) 
         ExecutionRoleSessionNameModeMapper::GetExecutionRoleSessionNameModeForName(jsonValue.GetString("ExecutionRoleSessionNameMode"));
     m_executionRoleSessionNameModeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("HiddenSpaceFeatures")) {
+    Aws::Utils::Array<JsonView> hiddenSpaceFeaturesJsonList = jsonValue.GetArray("HiddenSpaceFeatures");
+    for (unsigned hiddenSpaceFeaturesIndex = 0; hiddenSpaceFeaturesIndex < hiddenSpaceFeaturesJsonList.GetLength();
+         ++hiddenSpaceFeaturesIndex) {
+      m_hiddenSpaceFeatures.push_back(
+          SpaceFeatureMapper::GetSpaceFeatureForName(hiddenSpaceFeaturesJsonList[hiddenSpaceFeaturesIndex].AsString()));
+    }
+    m_hiddenSpaceFeaturesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -102,6 +111,16 @@ JsonValue StudioWebPortalSettings::Jsonize() const {
   if (m_executionRoleSessionNameModeHasBeenSet) {
     payload.WithString("ExecutionRoleSessionNameMode",
                        ExecutionRoleSessionNameModeMapper::GetNameForExecutionRoleSessionNameMode(m_executionRoleSessionNameMode));
+  }
+
+  if (m_hiddenSpaceFeaturesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> hiddenSpaceFeaturesJsonList(m_hiddenSpaceFeatures.size());
+    for (unsigned hiddenSpaceFeaturesIndex = 0; hiddenSpaceFeaturesIndex < hiddenSpaceFeaturesJsonList.GetLength();
+         ++hiddenSpaceFeaturesIndex) {
+      hiddenSpaceFeaturesJsonList[hiddenSpaceFeaturesIndex].AsString(
+          SpaceFeatureMapper::GetNameForSpaceFeature(m_hiddenSpaceFeatures[hiddenSpaceFeaturesIndex]));
+    }
+    payload.WithArray("HiddenSpaceFeatures", std::move(hiddenSpaceFeaturesJsonList));
   }
 
   return payload;

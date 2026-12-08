@@ -41,6 +41,10 @@ ExtractedInformation& ExtractedInformation::operator=(JsonView jsonValue) {
     m_failureCode = ExtractedInformationFailureCodeMapper::GetExtractedInformationFailureCodeForName(jsonValue.GetString("FailureCode"));
     m_failureCodeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("InteractionStage")) {
+    m_interactionStage = InteractionStageMapper::GetInteractionStageForName(jsonValue.GetString("InteractionStage"));
+    m_interactionStageHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -69,6 +73,10 @@ JsonValue ExtractedInformation::Jsonize() const {
 
   if (m_failureCodeHasBeenSet) {
     payload.WithString("FailureCode", ExtractedInformationFailureCodeMapper::GetNameForExtractedInformationFailureCode(m_failureCode));
+  }
+
+  if (m_interactionStageHasBeenSet) {
+    payload.WithString("InteractionStage", InteractionStageMapper::GetNameForInteractionStage(m_interactionStage));
   }
 
   return payload;

@@ -57,6 +57,14 @@ Transcript& Transcript::operator=(JsonView jsonValue) {
     m_languageCode = jsonValue.GetString("LanguageCode");
     m_languageCodeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("InteractionStage")) {
+    m_interactionStage = InteractionStageMapper::GetInteractionStageForName(jsonValue.GetString("InteractionStage"));
+    m_interactionStageHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("InputType")) {
+    m_inputType = InputTypeMapper::GetInputTypeForName(jsonValue.GetString("InputType"));
+    m_inputTypeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -101,6 +109,14 @@ JsonValue Transcript::Jsonize() const {
 
   if (m_languageCodeHasBeenSet) {
     payload.WithString("LanguageCode", m_languageCode);
+  }
+
+  if (m_interactionStageHasBeenSet) {
+    payload.WithString("InteractionStage", InteractionStageMapper::GetNameForInteractionStage(m_interactionStage));
+  }
+
+  if (m_inputTypeHasBeenSet) {
+    payload.WithString("InputType", InputTypeMapper::GetNameForInputType(m_inputType));
   }
 
   return payload;

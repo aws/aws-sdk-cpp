@@ -80,7 +80,9 @@ class PostContactSummary {
    * code occurs when, for example, you're using a <a
    * href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens">language</a>
    * that isn't supported by generative AI-powered post-contact summaries. </p> </li>
-   * <li> <p> <code>INTERNAL_ERROR</code>: Internal system error.</p> </li> </ul>
+   * <li> <p> <code>INTERNAL_ERROR</code>: Internal system error.</p> </li> <li> <p>
+   * <code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region inference,
+   * which is not enabled for your instance.</p> </li> </ul>
    */
   inline PostContactSummaryFailureCode GetFailureCode() const { return m_failureCode; }
   inline bool FailureCodeHasBeenSet() const { return m_failureCodeHasBeenSet; }

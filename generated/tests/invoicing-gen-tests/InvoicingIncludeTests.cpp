@@ -40,6 +40,7 @@
 #include <aws/invoicing/model/DeleteProcurementPortalPreferenceResult.h>
 #include <aws/invoicing/model/DiscountsBreakdown.h>
 #include <aws/invoicing/model/DiscountsBreakdownAmount.h>
+#include <aws/invoicing/model/DocumentFormat.h>
 #include <aws/invoicing/model/EinvoiceDeliveryAttachmentType.h>
 #include <aws/invoicing/model/EinvoiceDeliveryDocumentType.h>
 #include <aws/invoicing/model/EinvoiceDeliveryPreference.h>
@@ -49,6 +50,8 @@
 #include <aws/invoicing/model/FeesBreakdown.h>
 #include <aws/invoicing/model/FeesBreakdownAmount.h>
 #include <aws/invoicing/model/Filters.h>
+#include <aws/invoicing/model/GetEinvoiceDocumentRequest.h>
+#include <aws/invoicing/model/GetEinvoiceDocumentResult.h>
 #include <aws/invoicing/model/GetInvoicePDFRequest.h>
 #include <aws/invoicing/model/GetInvoicePDFResult.h>
 #include <aws/invoicing/model/GetInvoiceUnitRequest.h>

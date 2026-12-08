@@ -103,6 +103,25 @@ class ServiceAchievabilityUpdatedMetadata {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the updated achievability status of the data recovery time between
+   * backups.</p>
+   */
+  inline const Aws::String& GetDataRecoveryTimeBetweenBackups() const { return m_dataRecoveryTimeBetweenBackups; }
+  inline bool DataRecoveryTimeBetweenBackupsHasBeenSet() const { return m_dataRecoveryTimeBetweenBackupsHasBeenSet; }
+  template <typename DataRecoveryTimeBetweenBackupsT = Aws::String>
+  void SetDataRecoveryTimeBetweenBackups(DataRecoveryTimeBetweenBackupsT&& value) {
+    m_dataRecoveryTimeBetweenBackupsHasBeenSet = true;
+    m_dataRecoveryTimeBetweenBackups = std::forward<DataRecoveryTimeBetweenBackupsT>(value);
+  }
+  template <typename DataRecoveryTimeBetweenBackupsT = Aws::String>
+  ServiceAchievabilityUpdatedMetadata& WithDataRecoveryTimeBetweenBackups(DataRecoveryTimeBetweenBackupsT&& value) {
+    SetDataRecoveryTimeBetweenBackups(std::forward<DataRecoveryTimeBetweenBackupsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_assessmentId;
 
@@ -111,10 +130,13 @@ class ServiceAchievabilityUpdatedMetadata {
   Aws::String m_multiAzRtoRpo;
 
   Aws::String m_multiRegionRtoRpo;
+
+  Aws::String m_dataRecoveryTimeBetweenBackups;
   bool m_assessmentIdHasBeenSet = false;
   bool m_availabilitySloHasBeenSet = false;
   bool m_multiAzRtoRpoHasBeenSet = false;
   bool m_multiRegionRtoRpoHasBeenSet = false;
+  bool m_dataRecoveryTimeBetweenBackupsHasBeenSet = false;
 };
 
 }  // namespace Model

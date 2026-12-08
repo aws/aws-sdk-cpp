@@ -119,6 +119,10 @@ Service& Service::operator=(JsonView jsonValue) {
     m_devOpsAgentConfiguration = jsonValue.GetObject("devOpsAgentConfiguration");
     m_devOpsAgentConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("resilienceScore")) {
+    m_resilienceScore = jsonValue.GetObject("resilienceScore");
+    m_resilienceScoreHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("createdAt")) {
     m_createdAt = jsonValue.GetDouble("createdAt");
     m_createdAtHasBeenSet = true;
@@ -235,6 +239,10 @@ JsonValue Service::Jsonize() const {
 
   if (m_devOpsAgentConfigurationHasBeenSet) {
     payload.WithObject("devOpsAgentConfiguration", m_devOpsAgentConfiguration.Jsonize());
+  }
+
+  if (m_resilienceScoreHasBeenSet) {
+    payload.WithObject("resilienceScore", m_resilienceScore.Jsonize());
   }
 
   if (m_createdAtHasBeenSet) {

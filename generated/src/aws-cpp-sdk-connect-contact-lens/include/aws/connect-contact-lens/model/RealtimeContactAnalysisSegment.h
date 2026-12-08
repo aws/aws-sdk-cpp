@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/connect-contact-lens/ConnectContactLens_EXPORTS.h>
+#include <aws/connect-contact-lens/model/AutomatedInteractionSummary.h>
 #include <aws/connect-contact-lens/model/Categories.h>
 #include <aws/connect-contact-lens/model/ExtractedInformation.h>
 #include <aws/connect-contact-lens/model/PostContactSummary.h>
@@ -106,6 +107,25 @@ class RealtimeContactAnalysisSegment {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Information about the automated interaction summary. This summary describes
+   * the self-service part of the contact, before the contact reaches an agent.</p>
+   */
+  inline const AutomatedInteractionSummary& GetAutomatedInteractionSummary() const { return m_automatedInteractionSummary; }
+  inline bool AutomatedInteractionSummaryHasBeenSet() const { return m_automatedInteractionSummaryHasBeenSet; }
+  template <typename AutomatedInteractionSummaryT = AutomatedInteractionSummary>
+  void SetAutomatedInteractionSummary(AutomatedInteractionSummaryT&& value) {
+    m_automatedInteractionSummaryHasBeenSet = true;
+    m_automatedInteractionSummary = std::forward<AutomatedInteractionSummaryT>(value);
+  }
+  template <typename AutomatedInteractionSummaryT = AutomatedInteractionSummary>
+  RealtimeContactAnalysisSegment& WithAutomatedInteractionSummary(AutomatedInteractionSummaryT&& value) {
+    SetAutomatedInteractionSummary(std::forward<AutomatedInteractionSummaryT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Transcript m_transcript;
 
@@ -114,10 +134,13 @@ class RealtimeContactAnalysisSegment {
   PostContactSummary m_postContactSummary;
 
   ExtractedInformation m_extractedInformation;
+
+  AutomatedInteractionSummary m_automatedInteractionSummary;
   bool m_transcriptHasBeenSet = false;
   bool m_categoriesHasBeenSet = false;
   bool m_postContactSummaryHasBeenSet = false;
   bool m_extractedInformationHasBeenSet = false;
+  bool m_automatedInteractionSummaryHasBeenSet = false;
 };
 
 }  // namespace Model

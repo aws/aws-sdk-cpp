@@ -34,6 +34,10 @@ RealtimeContactAnalysisSegment& RealtimeContactAnalysisSegment::operator=(JsonVi
     m_extractedInformation = jsonValue.GetObject("ExtractedInformation");
     m_extractedInformationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AutomatedInteractionSummary")) {
+    m_automatedInteractionSummary = jsonValue.GetObject("AutomatedInteractionSummary");
+    m_automatedInteractionSummaryHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +58,10 @@ JsonValue RealtimeContactAnalysisSegment::Jsonize() const {
 
   if (m_extractedInformationHasBeenSet) {
     payload.WithObject("ExtractedInformation", m_extractedInformation.Jsonize());
+  }
+
+  if (m_automatedInteractionSummaryHasBeenSet) {
+    payload.WithObject("AutomatedInteractionSummary", m_automatedInteractionSummary.Jsonize());
   }
 
   return payload;

@@ -32,6 +32,10 @@ Categories& Categories::operator=(JsonView jsonValue) {
     }
     m_matchedDetailsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("InteractionStage")) {
+    m_interactionStage = InteractionStageMapper::GetInteractionStageForName(jsonValue.GetString("InteractionStage"));
+    m_interactionStageHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -52,6 +56,10 @@ JsonValue Categories::Jsonize() const {
       matchedDetailsJsonMap.WithObject(matchedDetailsItem.first, matchedDetailsItem.second.Jsonize());
     }
     payload.WithObject("MatchedDetails", std::move(matchedDetailsJsonMap));
+  }
+
+  if (m_interactionStageHasBeenSet) {
+    payload.WithString("InteractionStage", InteractionStageMapper::GetNameForInteractionStage(m_interactionStage));
   }
 
   return payload;

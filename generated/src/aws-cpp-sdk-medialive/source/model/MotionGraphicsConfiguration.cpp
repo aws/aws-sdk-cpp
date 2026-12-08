@@ -27,6 +27,14 @@ MotionGraphicsConfiguration& MotionGraphicsConfiguration::operator=(JsonView jso
     m_motionGraphicsSettings = jsonValue.GetObject("motionGraphicsSettings");
     m_motionGraphicsSettingsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("motionGraphicsOverlays")) {
+    Aws::Utils::Array<JsonView> motionGraphicsOverlaysJsonList = jsonValue.GetArray("motionGraphicsOverlays");
+    for (unsigned motionGraphicsOverlaysIndex = 0; motionGraphicsOverlaysIndex < motionGraphicsOverlaysJsonList.GetLength();
+         ++motionGraphicsOverlaysIndex) {
+      m_motionGraphicsOverlays.push_back(motionGraphicsOverlaysJsonList[motionGraphicsOverlaysIndex].AsObject());
+    }
+    m_motionGraphicsOverlaysHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -40,6 +48,15 @@ JsonValue MotionGraphicsConfiguration::Jsonize() const {
 
   if (m_motionGraphicsSettingsHasBeenSet) {
     payload.WithObject("motionGraphicsSettings", m_motionGraphicsSettings.Jsonize());
+  }
+
+  if (m_motionGraphicsOverlaysHasBeenSet) {
+    Aws::Utils::Array<JsonValue> motionGraphicsOverlaysJsonList(m_motionGraphicsOverlays.size());
+    for (unsigned motionGraphicsOverlaysIndex = 0; motionGraphicsOverlaysIndex < motionGraphicsOverlaysJsonList.GetLength();
+         ++motionGraphicsOverlaysIndex) {
+      motionGraphicsOverlaysJsonList[motionGraphicsOverlaysIndex].AsObject(m_motionGraphicsOverlays[motionGraphicsOverlaysIndex].Jsonize());
+    }
+    payload.WithArray("motionGraphicsOverlays", std::move(motionGraphicsOverlaysJsonList));
   }
 
   return payload;

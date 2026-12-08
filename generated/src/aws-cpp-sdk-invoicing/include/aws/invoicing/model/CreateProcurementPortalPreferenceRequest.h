@@ -43,7 +43,13 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>The name of the procurement portal.</p>
+   * <p>The name of the procurement portal. Valid values:</p> <ul> <li> <p>
+   * <code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business
+   * Network.</p> </li> <li> <p> <code>COUPA</code>: Deliver e-invoices to Coupa.</p>
+   * </li> <li> <p> <code>CUSTOM</code>: Receive an Amazon EventBridge event for each
+   * matching e-invoice instead of delivering e-invoices to a procurement portal.
+   * After you create the preference, Amazon Web Services sends one test event with
+   * the e-invoice ID <code>TEST-EINVOICE</code>.</p> </li> </ul>
    */
   inline ProcurementPortalName GetProcurementPortalName() const { return m_procurementPortalName; }
   inline bool ProcurementPortalNameHasBeenSet() const { return m_procurementPortalNameHasBeenSet; }
@@ -59,7 +65,9 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>The domain identifier for the buyer in the procurement portal.</p>
+   * <p>The domain identifier for the buyer in the procurement portal. For a
+   * <code>CUSTOM</code> preference, this is a placeholder. Set it to
+   * <code>NetworkID</code>.</p>
    */
   inline BuyerDomain GetBuyerDomain() const { return m_buyerDomain; }
   inline bool BuyerDomainHasBeenSet() const { return m_buyerDomainHasBeenSet; }
@@ -75,7 +83,9 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>The unique identifier for the buyer in the procurement portal. </p>
+   * <p>The unique identifier for the buyer in the procurement portal. For a
+   * <code>CUSTOM</code> preference, specify a label of your choice, without
+   * spaces.</p>
    */
   inline const Aws::String& GetBuyerIdentifier() const { return m_buyerIdentifier; }
   inline bool BuyerIdentifierHasBeenSet() const { return m_buyerIdentifierHasBeenSet; }
@@ -111,7 +121,9 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
 
   ///@{
   /**
-   * <p>The domain identifier for the supplier in the procurement portal.</p>
+   * <p>The domain identifier for the supplier in the procurement portal. For a
+   * <code>CUSTOM</code> preference, this is a placeholder. Set it to
+   * <code>NetworkID</code>.</p>
    */
   inline SupplierDomain GetSupplierDomain() const { return m_supplierDomain; }
   inline bool SupplierDomainHasBeenSet() const { return m_supplierDomainHasBeenSet; }
@@ -129,7 +141,8 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   /**
    * <p>Specifies the supplier identifier in the procurement portal. The value
    * depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form
-   * value.</p> </li> <li> <p>For all other portals, call
+   * value.</p> </li> <li> <p>For <code>CUSTOM</code>, this is a placeholder. Set it
+   * to <code>AWS</code>.</p> </li> <li> <p>For all other portals, call
    * <code>ListProcurementPortals</code> to get the portal identifier, and then call
    * <code>ListProcurementPortalSuppliers</code>. Use the exact
    * <code>SupplierIdentifier</code> that the operation returns for the appropriate
@@ -168,8 +181,8 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>The shared secret or authentication credential used to establish secure
-   * communication with the procurement portal. This value must be encrypted at
-   * rest.</p>
+   * communication with the procurement portal. This value must be encrypted at rest.
+   * Not supported for a <code>CUSTOM</code> preference.</p>
    */
   inline const Aws::String& GetProcurementPortalSharedSecret() const { return m_procurementPortalSharedSecret; }
   inline bool ProcurementPortalSharedSecretHasBeenSet() const { return m_procurementPortalSharedSecretHasBeenSet; }
@@ -188,7 +201,8 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>The endpoint URL where e-invoices will be delivered to the procurement
-   * portal. Must be a valid HTTPS URL.</p>
+   * portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code>
+   * preference.</p>
    */
   inline const Aws::String& GetProcurementPortalInstanceEndpoint() const { return m_procurementPortalInstanceEndpoint; }
   inline bool ProcurementPortalInstanceEndpointHasBeenSet() const { return m_procurementPortalInstanceEndpointHasBeenSet; }
@@ -208,7 +222,7 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   /**
    * <p>Configuration settings for the test environment of the procurement portal.
    * Includes test credentials and endpoints that are used for validation before
-   * production deployment.</p>
+   * production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
    */
   inline const TestEnvPreferenceInput& GetTestEnvPreference() const { return m_testEnvPreference; }
   inline bool TestEnvPreferenceHasBeenSet() const { return m_testEnvPreferenceHasBeenSet; }
@@ -227,7 +241,9 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>Indicates whether e-invoice delivery is enabled for this procurement portal
-   * preference. Set to true to enable e-invoice delivery, false to disable.</p>
+   * preference. Set to true to enable e-invoice delivery, false to disable. A
+   * <code>CUSTOM</code> preference sends events only when this is
+   * <code>true</code>.</p>
    */
   inline bool GetEinvoiceDeliveryEnabled() const { return m_einvoiceDeliveryEnabled; }
   inline bool EinvoiceDeliveryEnabledHasBeenSet() const { return m_einvoiceDeliveryEnabledHasBeenSet; }
@@ -263,7 +279,8 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>Indicates whether purchase order retrieval is enabled for this procurement
-   * portal preference. Set to true to enable PO retrieval, false to disable.</p>
+   * portal preference. Set to true to enable PO retrieval, false to disable. Must be
+   * <code>false</code> for a <code>CUSTOM</code> preference.</p>
    */
   inline bool GetPurchaseOrderRetrievalEnabled() const { return m_purchaseOrderRetrievalEnabled; }
   inline bool PurchaseOrderRetrievalEnabledHasBeenSet() const { return m_purchaseOrderRetrievalEnabledHasBeenSet; }
@@ -317,7 +334,11 @@ class CreateProcurementPortalPreferenceRequest : public InvoicingRequest {
   ///@{
   /**
    * <p>List of contact information for portal administrators and technical contacts
-   * responsible for the e-invoice integration.</p>
+   * responsible for the e-invoice integration. Specify exactly one contact when
+   * <code>EinvoiceDeliveryEnabled</code> or
+   * <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every
+   * procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code>
+   * preference, omit this member.</p>
    */
   inline const Aws::Vector<Contact>& GetContacts() const { return m_contacts; }
   inline bool ContactsHasBeenSet() const { return m_contactsHasBeenSet; }

@@ -20,6 +20,7 @@ static const int INSUFFICIENT_CONVERSATION_CONTENT_HASH = HashingUtils::HashStri
 static const int FAILED_SAFETY_GUIDELINES_HASH = HashingUtils::HashString("FAILED_SAFETY_GUIDELINES");
 static const int INVALID_ANALYSIS_CONFIGURATION_HASH = HashingUtils::HashString("INVALID_ANALYSIS_CONFIGURATION");
 static const int INTERNAL_ERROR_HASH = HashingUtils::HashString("INTERNAL_ERROR");
+static const int CRIS_ONLY_FEATURE_HASH = HashingUtils::HashString("CRIS_ONLY_FEATURE");
 
 PostContactSummaryFailureCode GetPostContactSummaryFailureCodeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -33,6 +34,8 @@ PostContactSummaryFailureCode GetPostContactSummaryFailureCodeForName(const Aws:
     return PostContactSummaryFailureCode::INVALID_ANALYSIS_CONFIGURATION;
   } else if (hashCode == INTERNAL_ERROR_HASH) {
     return PostContactSummaryFailureCode::INTERNAL_ERROR;
+  } else if (hashCode == CRIS_ONLY_FEATURE_HASH) {
+    return PostContactSummaryFailureCode::CRIS_ONLY_FEATURE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -57,6 +60,8 @@ Aws::String GetNameForPostContactSummaryFailureCode(PostContactSummaryFailureCod
       return "INVALID_ANALYSIS_CONFIGURATION";
     case PostContactSummaryFailureCode::INTERNAL_ERROR:
       return "INTERNAL_ERROR";
+    case PostContactSummaryFailureCode::CRIS_ONLY_FEATURE:
+      return "CRIS_ONLY_FEATURE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

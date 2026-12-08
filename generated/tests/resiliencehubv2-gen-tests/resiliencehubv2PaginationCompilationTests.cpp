@@ -8,6 +8,7 @@
 
 #include <aws/resiliencehubv2/Resiliencehubv2ClientPagination.h>
 #include <aws/resiliencehubv2/Resiliencehubv2PaginationBase.h>
+#include <aws/resiliencehubv2/model/ListServiceScoreEventsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestRunsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListUserJourneysPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestRunSourcesPaginationTraits.h>

@@ -426,6 +426,7 @@
 #include <aws/sso-admin/SSOAdminClient.h>
 #include <aws/sso-oidc/SSOOIDCClient.h>
 #include <aws/sso/SSOClient.h>
+#include <aws/startups/StartupsClient.h>
 #include <aws/states/SFNClient.h>
 #include <aws/storagegateway/StorageGatewayClient.h>
 #include <aws/sts/STSClient.h>

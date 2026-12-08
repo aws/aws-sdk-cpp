@@ -18,6 +18,7 @@
 #include <aws/resiliencehubv2/model/StopCondition.h>
 #include <aws/resiliencehubv2/model/TestRunEffectivePolicyValues.h>
 #include <aws/resiliencehubv2/model/TestRunPolicySnapshot.h>
+#include <aws/resiliencehubv2/model/TestRunReasonCode.h>
 #include <aws/resiliencehubv2/model/TestRunReportConfiguration.h>
 #include <aws/resiliencehubv2/model/TestRunStatus.h>
 
@@ -233,6 +234,22 @@ class TestRun {
   template <typename ErrorMessageT = Aws::String>
   TestRun& WithErrorMessage(ErrorMessageT&& value) {
     SetErrorMessage(std::forward<ErrorMessageT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+   */
+  inline TestRunReasonCode GetReasonCode() const { return m_reasonCode; }
+  inline bool ReasonCodeHasBeenSet() const { return m_reasonCodeHasBeenSet; }
+  inline void SetReasonCode(TestRunReasonCode value) {
+    m_reasonCodeHasBeenSet = true;
+    m_reasonCode = value;
+  }
+  inline TestRun& WithReasonCode(TestRunReasonCode value) {
+    SetReasonCode(value);
     return *this;
   }
   ///@}
@@ -530,6 +547,8 @@ class TestRun {
 
   Aws::String m_errorMessage;
 
+  TestRunReasonCode m_reasonCode{TestRunReasonCode::NOT_SET};
+
   Aws::Vector<StopCondition> m_stopConditions;
 
   LoggingConfiguration m_loggingConfiguration;
@@ -567,6 +586,7 @@ class TestRun {
   bool m_eventCountHasBeenSet = false;
   bool m_parametersHasBeenSet = false;
   bool m_errorMessageHasBeenSet = false;
+  bool m_reasonCodeHasBeenSet = false;
   bool m_stopConditionsHasBeenSet = false;
   bool m_loggingConfigurationHasBeenSet = false;
   bool m_roleNameHasBeenSet = false;

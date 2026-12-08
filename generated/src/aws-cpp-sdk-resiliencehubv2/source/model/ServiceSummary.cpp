@@ -85,6 +85,10 @@ ServiceSummary& ServiceSummary::operator=(JsonView jsonValue) {
     m_accountId = jsonValue.GetString("accountId");
     m_accountIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("resilienceScore")) {
+    m_resilienceScore = jsonValue.GetObject("resilienceScore");
+    m_resilienceScoreHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("createdAt")) {
     m_createdAt = jsonValue.GetDouble("createdAt");
     m_createdAtHasBeenSet = true;
@@ -165,6 +169,10 @@ JsonValue ServiceSummary::Jsonize() const {
 
   if (m_accountIdHasBeenSet) {
     payload.WithString("accountId", m_accountId);
+  }
+
+  if (m_resilienceScoreHasBeenSet) {
+    payload.WithObject("resilienceScore", m_resilienceScore.Jsonize());
   }
 
   if (m_createdAtHasBeenSet) {

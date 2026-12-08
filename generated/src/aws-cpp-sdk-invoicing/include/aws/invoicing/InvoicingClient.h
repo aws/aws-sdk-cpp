@@ -43,9 +43,13 @@ namespace Invoicing {
  * purchase orders and deliver Amazon Web Services invoices on the same day they
  * are generated. You can also set up testing environments to validate invoice
  * delivery without affecting live transactions, and manage contact information for
- * portal setup and support. </p> <p>Administrative users should understand that
- * billing read-only policies will show all procurement portal connection details.
- * Review your IAM policies to ensure appropriate access controls are in place for
+ * portal setup and support. </p> <p>If you don't use a supported procurement
+ * portal, you can create a <code>CUSTOM</code> procurement portal preference.
+ * Amazon Web Services then sends an Amazon EventBridge event to your account each
+ * time it issues a matching e-invoice, so you can build your own e-invoice
+ * integration.</p> <p>Administrative users should understand that billing
+ * read-only policies will show all procurement portal connection details. Review
+ * your IAM policies to ensure appropriate access controls are in place for
  * procurement portal preferences.</p> <p> <b>Amazon Web Services Invoice
  * Management</b> </p> <p>You can use Amazon Web Services Invoice Management APIs
  * to programmatically list invoice summaries and get invoice documents. You can
@@ -182,8 +186,18 @@ class AWS_INVOICING_API InvoicingClient : public Aws::Client::AWSJsonClient,
    * Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Creates a
    * procurement portal preference configuration for e-invoice delivery and purchase
    * order retrieval. This preference defines how invoices are delivered to a
-   * procurement portal and how purchase orders are retrieved.</p><p><h3>See
-   * Also:</h3>   <a
+   * procurement portal and how purchase orders are retrieved.</p> <p>A
+   * <code>CUSTOM</code> preference doesn't connect to a procurement portal. When
+   * Amazon Web Services issues an e-invoice that matches the preference, Amazon Web
+   * Services sends an <code>Einvoice Issued</code> event to the default Amazon
+   * EventBridge event bus in your account in the US East (N. Virginia) Region. A
+   * <code>CUSTOM</code> preference supports e-invoice delivery only. Some required
+   * members don't apply to <code>CUSTOM</code> and take placeholder values, as
+   * described for each member. A <code>CUSTOM</code> preference doesn't support
+   * Marketplace PunchOut. If you set <code>MarketplacePunchOutEnabled</code> to
+   * <code>true</code> or specify <code>MarketplacePunchOutPreference</code>, the
+   * request fails with a <code>ValidationException</code>.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/CreateProcurementPortalPreference">AWS
    * API Reference</a></p>
    */
@@ -270,6 +284,44 @@ class AWS_INVOICING_API InvoicingClient : public Aws::Client::AWSJsonClient,
                                               const DeleteProcurementPortalPreferenceResponseReceivedHandler& handler,
                                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&InvoicingClient::DeleteProcurementPortalPreference, request, handler, context);
+  }
+
+  /**
+   * <p> <i> <b>This feature API is subject to changing at any time. For more
+   * information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web
+   * Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Returns one of
+   * your e-invoices as a document in a standard e-invoicing format. You can import
+   * the document into procurement or accounts payable systems that accept Universal
+   * Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2.
+   * These systems can then process your Amazon Web Services invoices without manual
+   * data entry.</p> <p>You can get only the e-invoices that belong to the Amazon Web
+   * Services account that makes the request. If the e-invoice doesn't exist or
+   * belongs to another account, you receive a
+   * <code>ResourceNotFoundException</code>. E-invoices for billing periods that
+   * start before January 1, 2024 (UTC) aren't supported, and you receive a
+   * <code>ValidationException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/GetEinvoiceDocument">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetEinvoiceDocumentOutcome GetEinvoiceDocument(const Model::GetEinvoiceDocumentRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetEinvoiceDocument that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetEinvoiceDocumentRequestT = Model::GetEinvoiceDocumentRequest>
+  Model::GetEinvoiceDocumentOutcomeCallable GetEinvoiceDocumentCallable(const GetEinvoiceDocumentRequestT& request) const {
+    return SubmitCallable(&InvoicingClient::GetEinvoiceDocument, request);
+  }
+
+  /**
+   * An Async wrapper for GetEinvoiceDocument that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetEinvoiceDocumentRequestT = Model::GetEinvoiceDocumentRequest>
+  void GetEinvoiceDocumentAsync(const GetEinvoiceDocumentRequestT& request, const GetEinvoiceDocumentResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&InvoicingClient::GetEinvoiceDocument, request, handler, context);
   }
 
   /**

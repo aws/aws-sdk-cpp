@@ -692,6 +692,8 @@
 #include <aws/medialive/model/MotionGraphicsConfiguration.h>
 #include <aws/medialive/model/MotionGraphicsDeactivateScheduleActionSettings.h>
 #include <aws/medialive/model/MotionGraphicsInsertion.h>
+#include <aws/medialive/model/MotionGraphicsOverlay.h>
+#include <aws/medialive/model/MotionGraphicsOverlayActivateSettings.h>
 #include <aws/medialive/model/MotionGraphicsSettings.h>
 #include <aws/medialive/model/Mp2CodingMode.h>
 #include <aws/medialive/model/Mp2Settings.h>

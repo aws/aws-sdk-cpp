@@ -22,6 +22,7 @@ static const int PASSED_HASH = HashingUtils::HashString("PASSED");
 static const int FAILED_HASH = HashingUtils::HashString("FAILED");
 static const int STOPPED_HASH = HashingUtils::HashString("STOPPED");
 static const int ERROR__HASH = HashingUtils::HashString("ERROR");
+static const int FAILED_TO_COMPLETE_HASH = HashingUtils::HashString("FAILED_TO_COMPLETE");
 
 TestRunStatus GetTestRunStatusForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -39,6 +40,8 @@ TestRunStatus GetTestRunStatusForName(const Aws::String& name) {
     return TestRunStatus::STOPPED;
   } else if (hashCode == ERROR__HASH) {
     return TestRunStatus::ERROR_;
+  } else if (hashCode == FAILED_TO_COMPLETE_HASH) {
+    return TestRunStatus::FAILED_TO_COMPLETE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -67,6 +70,8 @@ Aws::String GetNameForTestRunStatus(TestRunStatus enumValue) {
       return "STOPPED";
     case TestRunStatus::ERROR_:
       return "ERROR";
+    case TestRunStatus::FAILED_TO_COMPLETE:
+      return "FAILED_TO_COMPLETE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {
