@@ -34,10 +34,8 @@ namespace Aws
              * @param refreshRateMs The number of milliseconds after which the credentials will be fetched again.
              * @param ShouldCreateFunc
              */
-            GeneralHTTPCredentialsProvider(const Aws::String& relativeUri,
-                                           const Aws::String& absoluteUri,
-                                           const Aws::String& authToken = "",
-                                           const Aws::String& authTokenFilePath = "",
+            GeneralHTTPCredentialsProvider(const Aws::String& relativeUri, const Aws::String& absoluteUri,
+                                           const Aws::String& authToken = "", const Aws::String& authTokenFilePath = "",
                                            long refreshRateMs = REFRESH_THRESHOLD,
                                            const ShouldCreateFunc& shouldCreateFunc = ShouldCreateGeneralHTTPProvider);
 
