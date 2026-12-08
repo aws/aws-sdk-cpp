@@ -315,7 +315,7 @@ void BigNumberRoundTrip(const Codec& codec, const std::shared_ptr<const Schema>&
   });
   auto payload = codec.Serialize(*root, shape);
   ASSERT_TRUE(payload.IsSuccess());
-  const Aws::String bytes = payload.GetResult();
+  const auto& bytes = payload.GetResult();
 
   auto d = codec.CreateDeserializer(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(bytes.data()), bytes.size()));
   ASSERT_NE(d, nullptr);
