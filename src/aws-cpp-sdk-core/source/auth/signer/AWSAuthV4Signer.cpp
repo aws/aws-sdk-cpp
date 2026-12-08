@@ -197,16 +197,13 @@ bool AWSAuthV4Signer::SignRequestWithCreds(Aws::Http::HttpRequest& request, cons
     Aws::String signingRegion = region ? region : m_region;
     Aws::String signingServiceName = serviceName ? serviceName : m_serviceName;
 
-    // Anonymous access was requested explicitly: send the request unsigned.
     if (credentials.IsAnonymous())
     {
         return true;
     }
-    // No credentials were found: fail instead of sending the request unsigned.
     if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
     {
-        AWS_LOGSTREAM_ERROR(v4LogTag, "No AWS credentials were found, so the request can't be signed. "
-                                "To send requests unsigned, use AnonymousAWSCredentialsProvider.");
+        AWS_LOGSTREAM_ERROR(v4LogTag, MISSING_CREDENTIALS_MESSAGE);
         return false;
     }
 
@@ -353,16 +350,13 @@ bool AWSAuthV4Signer::PresignRequest(Aws::Http::HttpRequest& request, const Aws:
     Aws::String signingRegion = region ? region : m_region;
     Aws::String signingServiceName = serviceName ? serviceName : m_serviceName;
 
-    // Anonymous access was requested explicitly: send the request unsigned.
     if (credentials.IsAnonymous())
     {
         return true;
     }
-    // No credentials were found: fail instead of sending the request unsigned.
     if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
     {
-        AWS_LOGSTREAM_ERROR(v4LogTag, "No AWS credentials were found, so the request can't be signed. "
-                                "To send requests unsigned, use AnonymousAWSCredentialsProvider.");
+        AWS_LOGSTREAM_ERROR(v4LogTag, MISSING_CREDENTIALS_MESSAGE);
         return false;
     }
 

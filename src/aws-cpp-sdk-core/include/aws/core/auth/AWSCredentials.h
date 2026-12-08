@@ -15,6 +15,11 @@ namespace Aws
     namespace Auth
     {
         /**
+         * Error message for a request that can't be signed because no credentials were found.
+         */
+        AWS_CORE_API extern const char MISSING_CREDENTIALS_MESSAGE[];
+
+        /**
          * Context class for credential resolution that tracks features used during credential retrieval.
          */
         class AWS_CORE_API CredentialsResolutionContext

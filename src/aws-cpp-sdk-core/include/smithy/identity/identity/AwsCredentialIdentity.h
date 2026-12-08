@@ -28,7 +28,7 @@ public:
   bool isAnonymous() const override;
 
   /**
-   * Creates an identity that requests anonymous access. Built from AWSCredentials::Anonymous().
+   * Creates an identity that requests anonymous access.
    */
   static AwsCredentialIdentity Anonymous()
   {

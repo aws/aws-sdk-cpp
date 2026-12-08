@@ -5,7 +5,6 @@
 
 #pragma once
 
-#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <smithy/identity/signer/AwsSignerBase.h>
 #include <smithy/identity/identity/AwsCredentialIdentityBase.h>
 #include <aws/core/auth/AWSCredentials.h>
@@ -69,28 +68,12 @@ namespace smithy {
             Aws::String signingServiceName = !serviceName.empty() ? serviceName : m_serviceName;
             Aws::Crt::Auth::SignatureType signatureType = Aws::Crt::Auth::SignatureType::HttpRequestViaQueryParams;
 
-            const auto credentials = [&identity]() -> Aws::Auth::AWSCredentials {
-                if (identity.isAnonymous())
-                {
-                    return Aws::Auth::AWSCredentials::Anonymous();
-                }
-                if(identity.sessionToken().has_value() && identity.expiration().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
-                }
-                if(identity.sessionToken().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
-                }
-                return {identity.accessKeyId(), identity.secretAccessKey()};
-            }();
+            const auto credentials = toLegacyCredentials(identity);
 
-            // Anonymous access was requested explicitly: send the request unsigned.
             if (credentials.IsAnonymous())
             {
                 return  SigningFutureOutcome(std::move(httpRequest)) ;
             }
-            // No credentials were found: fail instead of sending the request unsigned.
             if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
             {
                 return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
@@ -177,21 +160,7 @@ namespace smithy {
         {
             assert(httpRequest);
 
-            const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
-                if (identity.isAnonymous())
-                {
-                    return Aws::Auth::AWSCredentials::Anonymous();
-                }
-              if(identity.sessionToken().has_value() && identity.expiration().has_value())
-              {
-                return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
-              }
-              if(identity.sessionToken().has_value())
-              {
-                return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
-              }
-              return {identity.accessKeyId(), identity.secretAccessKey()};
-            }();
+            const auto legacyCreds = toLegacyCredentials(identity);
 
             auto signPayloadIt = properties.find("SignPayload");
             bool signPayload = signPayloadIt == properties.end() ? true : signPayloadIt->second.get<Aws::String>() == "true";
@@ -208,12 +177,10 @@ namespace smithy {
 
             auto &request = *httpRequest;
 
-            // Anonymous access was requested explicitly: send the request unsigned.
             if (legacyCreds.IsAnonymous())
             {
                 return SigningFutureOutcome(std::move(httpRequest));
             }
-            // No credentials were found: fail instead of sending the request unsigned.
             if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty())
             {
                 return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",

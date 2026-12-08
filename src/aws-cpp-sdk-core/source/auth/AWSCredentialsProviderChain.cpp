@@ -138,5 +138,3 @@ DefaultAWSCredentialsProviderChain::DefaultAWSCredentialsProviderChain(const Def
         AddProvider(provider);
     }
 }
-
-const char Aws::Auth::MISSING_CREDENTIALS_MESSAGE[] = "No AWS credentials found in the credentials provider chain. To send unsigned requests, use AnonymousAWSCredentialsProvider.";

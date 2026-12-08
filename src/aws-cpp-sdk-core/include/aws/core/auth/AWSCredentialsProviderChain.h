@@ -70,10 +70,5 @@ namespace Aws
             DefaultAWSCredentialsProviderChain(const DefaultAWSCredentialsProviderChain& chain);
         };
 
-        /**
-         * Error message for a request that can't be signed because no credentials were found.
-         */
-        AWS_CORE_API extern const char MISSING_CREDENTIALS_MESSAGE[];
-
     } // namespace Auth
 } // namespace Aws

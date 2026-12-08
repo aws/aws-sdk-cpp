@@ -17,7 +17,6 @@
 #include <aws/testing/platform/PlatformTesting.h>
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
-#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/auth/ProfileCredentialsProvider.h>
 #include <aws/core/platform/Environment.h>
 

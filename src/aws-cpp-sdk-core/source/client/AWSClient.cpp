@@ -16,7 +16,6 @@
 #include <aws/core/client/RetryStrategy.h>
 #include <aws/core/internal/RetryErrorClassification.h>
 #include <aws/core/internal/RetryStrategyImpl.h>
-#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/client/RequestCompression.h>
 #include <aws/core/http/HttpClient.h>
 #include <aws/core/http/HttpClientFactory.h>

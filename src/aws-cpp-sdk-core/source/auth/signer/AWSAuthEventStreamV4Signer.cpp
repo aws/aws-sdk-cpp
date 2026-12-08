@@ -65,16 +65,13 @@ bool AWSAuthEventStreamV4Signer::SignRequest(Aws::Http::HttpRequest& request, co
 
 bool AWSAuthEventStreamV4Signer::SignRequestWithCreds(Http::HttpRequest& request, const Auth::AWSCredentials& credentials, const char* region, const char* serviceName, bool) const
 {
-    // Anonymous access was requested explicitly: send the request unsigned.
     if (credentials.IsAnonymous())
     {
         return true;
     }
-    // No credentials were found: fail instead of sending the request unsigned.
     if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
     {
-        AWS_LOGSTREAM_ERROR(v4StreamingLogTag, "No AWS credentials were found, so the request can't be signed. "
-                                "To send requests unsigned, use AnonymousAWSCredentialsProvider.");
+        AWS_LOGSTREAM_ERROR(v4StreamingLogTag, MISSING_CREDENTIALS_MESSAGE);
         return false;
     }
 

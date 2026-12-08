@@ -4,6 +4,7 @@
  */
 #pragma once
 
+#include <aws/core/auth/AWSCredentials.h>
 #include <smithy/identity/identity/AwsIdentity.h>
 
 namespace smithy {
@@ -19,4 +20,17 @@ namespace smithy {
          */
         virtual bool isAnonymous() const { return false; }
     };
+
+    inline Aws::Auth::AWSCredentials toLegacyCredentials(const AwsCredentialIdentityBase& identity) {
+        if (identity.isAnonymous()) {
+            return Aws::Auth::AWSCredentials::Anonymous();
+        }
+        if (identity.sessionToken().has_value() && identity.expiration().has_value()) {
+            return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
+        }
+        if (identity.sessionToken().has_value()) {
+            return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
+        }
+        return {identity.accessKeyId(), identity.secretAccessKey()};
+    }
 }
