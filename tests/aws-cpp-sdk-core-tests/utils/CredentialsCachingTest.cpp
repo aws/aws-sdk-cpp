@@ -35,7 +35,8 @@ namespace
     using Result = RefreshResult<Creds>;
     using Cache = CredentialsCachingState<Creds>;
 
-    // Fixed jitter so the pinned durations are exact: backoff = 420 s, non-recoverable cache = 2.6 s.
+    // Fixed jitter so the pinned durations are exact: the failed-refresh backoff for expired or invalidated
+    // credentials is 72 s (the 60-90 s band), and the non-recoverable error cache is 2.6 s.
     const double JITTER = 0.4;
 
     std::shared_ptr<const RefreshFailureStrategy> StaticStability()
@@ -183,11 +184,9 @@ TEST_F(CredentialsCachingTest, RunsSepTestCases)
         auto now = std::make_shared<DateTime>(DateTime::Now());
         auto next = std::make_shared<Result>(Result::Recoverable("unscripted"));
         auto calls = std::make_shared<int>(0);
-        auto handedOut = std::make_shared<Aws::String>();
-        Cache cache([next, calls, handedOut]()
+        Cache cache([next, calls]()
                     {
                         ++*calls;
-                        if (next->status == Result::Status::Success) { *handedOut = next->credentials.akid; }
                         return *next;
                     },
                     [](const Creds& credentials) { return credentials.akid; },
@@ -253,10 +252,15 @@ TEST_F(CredentialsCachingTest, RunsSepTestCases)
                 {
                     *next = Result::NonRecoverable("non-recoverable");
                 }
+                else if (response == "sameCredentials")
+                {
+                    // The source hands back the access key the service just rejected; the brain treats this
+                    // as a failed refresh and keeps the cached credentials.
+                    *next = Result::Success(Creds{cachedAkid}, *now + std::chrono::minutes(60));
+                }
             }
 
             const int callsBefore = *calls;
-            handedOut->clear();
             const auto outcome = cache.GetCredentials();
             const bool sourceContacted = *calls > callsBefore;
 
@@ -266,7 +270,10 @@ TEST_F(CredentialsCachingTest, RunsSepTestCases)
             if (outcome.IsSuccess())
             {
                 const Aws::String& akid = outcome.GetResult().akid;
-                actualResult = sourceContacted && akid == *handedOut ? "newCredentials" : "cachedCredentials";
+                // A refresh that returns the already-cached key (the rejected-key case) is a failed refresh,
+                // so the brain keeps the cached credentials; comparing against the previously cached key
+                // reports that correctly as cachedCredentials.
+                actualResult = akid == cachedAkid ? "cachedCredentials" : "newCredentials";
                 if (!sourceContacted && issued.count(akid))
                 {
                     const IssuedCredentials& creds = issued[akid];
@@ -354,5 +361,73 @@ TEST_F(CredentialsCachingTest, ConcurrentMandatoryCallersShareOneRefresh)
         ASSERT_TRUE(outcome.IsSuccess());
         EXPECT_EQ("NEW", outcome.GetResult().akid);
     }
+    EXPECT_EQ(2, source.calls.load());
+}
+
+TEST_F(CredentialsCachingTest, RecoverableWhileValidServesCachedThenRaisesWhenExpired)
+{
+    auto now = std::make_shared<DateTime>(DateTime::Now());
+    auto next = std::make_shared<Result>(Result::Recoverable("unscripted"));
+    Cache cache([next]() { return *next; },
+                [](const Creds& credentials) { return credentials.akid; },
+                StaticStability(),
+                [now]() { return *now; },
+                []() { return JITTER; });
+
+    // Seed valid 60-minute credentials.
+    *next = Result::Success(Creds{"SEED"}, *now + std::chrono::minutes(60));
+    ASSERT_TRUE(cache.GetCredentials().IsSuccess());
+
+    // Move into the mandatory window. The token-backed source cannot refresh, but the cached credentials are
+    // still valid, so the failure is recoverable and the cache keeps serving them under a backoff.
+    *now = *now + std::chrono::minutes(59) + std::chrono::seconds(30);
+    *next = Result::RecoverableWhileValid("sso token could not be refreshed");
+    const auto served = cache.GetCredentials();
+    ASSERT_TRUE(served.IsSuccess());
+    EXPECT_EQ("SEED", served.GetResult().akid);
+
+    // Once the cached credentials expire (and the backoff has elapsed), the same failure is non-recoverable
+    // and is raised to the caller.
+    *now = *now + std::chrono::minutes(2);
+    const auto raised = cache.GetCredentials();
+    EXPECT_FALSE(raised.IsSuccess());
+    EXPECT_EQ("sso token could not be refreshed", raised.GetError());
+}
+
+TEST_F(CredentialsCachingTest, InvalidateDuringInFlightRefreshIsRejected)
+{
+    BlockingSource source;
+    DateTime now = DateTime::Now();
+    Cache cache([&source]() { return source.Retrieve(); },
+                [](const Creds& credentials) { return credentials.akid; },
+                StaticStability(),
+                [&now]() { return now; },
+                []() { return JITTER; });
+
+    // Cache SEED credentials, advance into the mandatory window, and make the next refresh block while
+    // returning the same key the service is about to reject.
+    source.next = Result::Success(Creds{"SEED"}, now + std::chrono::minutes(60));
+    cache.GetCredentials();
+    now = now + std::chrono::minutes(59) + std::chrono::seconds(30);
+    source.next = Result::Success(Creds{"SEED"}, now + std::chrono::minutes(60));
+    source.blocking = true;
+
+    auto refresher = std::async(std::launch::async, [&cache]() { return cache.GetCredentials(); });
+    ASSERT_TRUE(source.WaitUntilEntered());
+
+    // Reject the in-flight key while the refresh is blocked. When the refresh returns that same key it is a
+    // failed refresh, so the cached credentials are kept rather than the rejected ones re-cached.
+    cache.Invalidate("SEED");
+    source.Release();
+
+    const auto refreshed = refresher.get();
+    ASSERT_TRUE(refreshed.IsSuccess());
+    EXPECT_EQ("SEED", refreshed.GetResult().akid);
+
+    // The failed refresh applied a backoff, so an immediate call keeps serving cached credentials without
+    // contacting the source again.
+    const auto outcome = cache.GetCredentials();
+    ASSERT_TRUE(outcome.IsSuccess());
+    EXPECT_EQ("SEED", outcome.GetResult().akid);
     EXPECT_EQ(2, source.calls.load());
 }

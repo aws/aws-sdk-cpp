@@ -10,8 +10,10 @@
 #include <aws/core/utils/Outcome.h>
 #include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSSet.h>
 #include <aws/core/utils/threading/ReaderWriterLock.h>
 #include <aws/crt/Optional.h>
+#include <algorithm>
 #include <chrono>
 #include <cstdint>
 #include <functional>
@@ -30,8 +32,9 @@ namespace Aws
         const std::chrono::minutes CREDENTIALS_SHORT_ADVISORY_WINDOW{5};
         const std::chrono::minutes CREDENTIALS_MEDIUM_ADVISORY_WINDOW{15};
         const std::chrono::minutes CREDENTIALS_LONG_ADVISORY_WINDOW{60};
-        const std::chrono::minutes CREDENTIALS_REFRESH_BACKOFF_MIN{5};
-        const std::chrono::minutes CREDENTIALS_REFRESH_BACKOFF_MAX{10};
+        const std::chrono::seconds CREDENTIALS_REFRESH_BACKOFF_FLOOR{60};
+        const std::chrono::seconds CREDENTIALS_REFRESH_BACKOFF_UPPER_FLOOR{90};
+        const std::chrono::seconds CREDENTIALS_REFRESH_BACKOFF_CEILING{600};
         const std::chrono::seconds CREDENTIALS_ERROR_CACHE_MIN{1};
         const std::chrono::seconds CREDENTIALS_ERROR_CACHE_MAX{5};
 
@@ -44,13 +47,22 @@ namespace Aws
             {
                 Success,
                 Recoverable,
-                NonRecoverable
+                NonRecoverable,
+                // RecoverableWhileValid is a token-backed source's failure (such as an SSO token that cannot be
+                // refreshed): recoverable while the cached credentials are still valid, non-recoverable once none
+                // remain. The caching layer decides which, since only it knows whether valid credentials are cached.
+                RecoverableWhileValid
             };
 
             static RefreshResult Success(CredentialsT credentials, Aws::Utils::DateTime expiration)
             {
                 return RefreshResult(Status::Success, std::move(credentials),
                                      Aws::Crt::Optional<Aws::Utils::DateTime>(expiration), {});
+            }
+            // Success for a source that returned no expiration; the credentials are treated as non-expiring.
+            static RefreshResult Success(CredentialsT credentials)
+            {
+                return RefreshResult(Status::Success, std::move(credentials), {}, {});
             }
             static RefreshResult Recoverable(Aws::String errorMessage = {})
             {
@@ -59,6 +71,10 @@ namespace Aws
             static RefreshResult NonRecoverable(Aws::String errorMessage)
             {
                 return RefreshResult(Status::NonRecoverable, CredentialsT{}, {}, std::move(errorMessage));
+            }
+            static RefreshResult RecoverableWhileValid(Aws::String errorMessage = {})
+            {
+                return RefreshResult(Status::RecoverableWhileValid, CredentialsT{}, {}, std::move(errorMessage));
             }
 
             Status status;
@@ -86,17 +102,25 @@ namespace Aws
 
             virtual ~RefreshFailureStrategy() = default;
 
-            // Backoff returns the range to back off within while serving cached credentials, or none to serve them only until they expire.
-            virtual Aws::Crt::Optional<BackoffRange> Backoff() const = 0;
+            // Backoff returns the range to back off within while serving cached credentials, or none to serve them
+            // only until they expire. remainingLifetime is how long the cached credentials have left.
+            virtual Aws::Crt::Optional<BackoffRange> Backoff(std::chrono::milliseconds remainingLifetime) const = 0;
         };
 
         // StaticStabilityStrategy keeps serving cached credentials, even expired, and backs off before the next refresh attempt.
         class AWS_CORE_LOCAL StaticStabilityStrategy : public RefreshFailureStrategy
         {
         public:
-            Aws::Crt::Optional<BackoffRange> Backoff() const override
+            // The backoff scales with the cached credentials' remaining lifetime, per the SEP:
+            // uniform(60s, max(90s, min(remaining / 2, 600s))). A non-positive remaining lifetime lands at
+            // the 60-90s band because max(90s, <=0) is 90s.
+            Aws::Crt::Optional<BackoffRange> Backoff(std::chrono::milliseconds remainingLifetime) const override
             {
-                return BackoffRange{CREDENTIALS_REFRESH_BACKOFF_MIN, CREDENTIALS_REFRESH_BACKOFF_MAX};
+                const auto floor = std::chrono::duration_cast<std::chrono::milliseconds>(CREDENTIALS_REFRESH_BACKOFF_FLOOR);
+                const auto upperFloor = std::chrono::duration_cast<std::chrono::milliseconds>(CREDENTIALS_REFRESH_BACKOFF_UPPER_FLOOR);
+                const auto ceiling = std::chrono::duration_cast<std::chrono::milliseconds>(CREDENTIALS_REFRESH_BACKOFF_CEILING);
+                const auto upper = (std::max)(upperFloor, (std::min)(remainingLifetime / 2, ceiling));
+                return BackoffRange{floor, upper};
             }
         };
 
@@ -150,7 +174,8 @@ namespace Aws
                 return WaitForRetrieve();
             }
 
-            // Invalidate expires the cached credentials if they match rejectedIdentifier, keeping them and the backoff.
+            // Invalidate records the rejected key so a refresh that returns it is a failed refresh, and if the
+            // cached credentials are the rejected ones, expires them and shortens a long active backoff.
             void Invalidate(const Aws::String& rejectedIdentifier)
             {
                 Aws::Utils::Threading::WriterLockGuard guard(m_stateLock);
@@ -162,7 +187,21 @@ namespace Aws
                 {
                     return;
                 }
+                m_invalidatedKeys.insert(rejectedIdentifier);
+                const int64_t nowMs = m_clock().Millis();
                 m_entry.expiration = m_clock();
+                // Shorten an active backoff with more than the 90s upper floor left into the 60-90s band.
+                if (m_entry.nextRefreshAllowedAtMs != 0 &&
+                    m_entry.nextRefreshAllowedAtMs - nowMs >
+                        std::chrono::milliseconds(CREDENTIALS_REFRESH_BACKOFF_UPPER_FLOOR).count())
+                {
+                    const Aws::Crt::Optional<RefreshFailureStrategy::BackoffRange> backoffRange =
+                        m_failureStrategy->Backoff(std::chrono::milliseconds(0));
+                    if (backoffRange)
+                    {
+                        m_entry.nextRefreshAllowedAtMs = nowMs + Jitter(backoffRange->min, backoffRange->max).count();
+                    }
+                }
             }
 
         private:
@@ -171,6 +210,7 @@ namespace Aws
             {
                 Aws::Crt::Optional<CredentialsT> credentials;
                 Aws::Utils::DateTime expiration;
+                bool hasExpiration{true};
                 std::chrono::milliseconds advisoryWindow{CREDENTIALS_MEDIUM_ADVISORY_WINDOW};
                 int64_t nextRefreshAllowedAtMs{0};
 
@@ -220,25 +260,53 @@ namespace Aws
                 const int64_t nowMs = m_clock().Millis();
 
                 Aws::Utils::Threading::WriterLockGuard guard(m_stateLock);
-                if (result.status == RefreshResult<CredentialsT>::Status::Success &&
-                    result.expiration.has_value() && result.expiration->Millis() > nowMs)
+                const bool hasCreds = m_entry.credentials.has_value();
+
+                if (result.status == RefreshResult<CredentialsT>::Status::Success)
                 {
-                    CacheEntry entry;
-                    entry.credentials = result.credentials;
-                    entry.expiration = result.expiration.value();
-                    entry.advisoryWindow = AdvisoryWindowFor(std::chrono::milliseconds(result.expiration->Millis() - nowMs));
-                    m_entry = std::move(entry);
-                    return Aws::Utils::Outcome<CredentialsT, Aws::String>(*m_entry.credentials);
+                    const bool rejected = m_invalidatedKeys.find(m_identifier(result.credentials)) != m_invalidatedKeys.end();
+                    const bool resultExpired = result.expiration.has_value() && result.expiration->Millis() <= nowMs;
+                    const bool lostExpiration = hasCreds && m_entry.hasExpiration && !result.expiration.has_value();
+
+                    // On a refresh, a rejected access key, already-expired credentials, or credentials that drop
+                    // an expiration the cached ones had, are a failed refresh. On the initial fetch there is
+                    // nothing to fall back on, so even expired credentials are cached and returned.
+                    const bool failedRefresh = rejected || (hasCreds && (resultExpired || lostExpiration));
+                    if (!failedRefresh)
+                    {
+                        m_invalidatedKeys.clear();
+                        CacheEntry entry;
+                        entry.credentials = result.credentials;
+                        entry.hasExpiration = result.expiration.has_value();
+                        entry.expiration = entry.hasExpiration
+                            ? result.expiration.value()
+                            : Aws::Utils::DateTime((std::chrono::time_point<std::chrono::system_clock>::max)());
+                        entry.advisoryWindow = AdvisoryWindowFor(std::chrono::milliseconds(entry.expiration.Millis() - nowMs));
+                        m_entry = std::move(entry);
+                        return Aws::Utils::Outcome<CredentialsT, Aws::String>(*m_entry.credentials);
+                    }
+                }
+                else if (result.status == RefreshResult<CredentialsT>::Status::NonRecoverable ||
+                         result.status == RefreshResult<CredentialsT>::Status::RecoverableWhileValid)
+                {
+                    // A RecoverableWhileValid failure is non-recoverable only once no valid cached credentials
+                    // remain; while they are still valid it falls through to the backoff path below, which keeps
+                    // serving them.
+                    const bool haveValidCreds = m_entry.credentials &&
+                        (!m_entry.hasExpiration || nowMs < m_entry.expiration.Millis());
+                    const bool treatNonRecoverable =
+                        result.status == RefreshResult<CredentialsT>::Status::NonRecoverable || !haveValidCreds;
+                    if (treatNonRecoverable)
+                    {
+                        m_entry.errorMessage = result.errorMessage;
+                        m_entry.errorExpiresAtMs = nowMs + Jitter(CREDENTIALS_ERROR_CACHE_MIN, CREDENTIALS_ERROR_CACHE_MAX).count();
+                        return Aws::Utils::Outcome<CredentialsT, Aws::String>(result.errorMessage);
+                    }
                 }
 
-                if (result.status == RefreshResult<CredentialsT>::Status::NonRecoverable)
-                {
-                    m_entry.errorMessage = result.errorMessage;
-                    m_entry.errorExpiresAtMs = nowMs + Jitter(CREDENTIALS_ERROR_CACHE_MIN, CREDENTIALS_ERROR_CACHE_MAX).count();
-                    return Aws::Utils::Outcome<CredentialsT, Aws::String>(result.errorMessage);
-                }
-
-                const Aws::Crt::Optional<RefreshFailureStrategy::BackoffRange> backoffRange = m_failureStrategy->Backoff();
+                const int64_t remainingMs = m_entry.credentials ? (m_entry.expiration.Millis() - nowMs) : 0;
+                const Aws::Crt::Optional<RefreshFailureStrategy::BackoffRange> backoffRange =
+                    m_failureStrategy->Backoff(std::chrono::milliseconds(remainingMs));
                 if (m_entry.credentials && backoffRange)
                 {
                     const std::chrono::milliseconds backoff = Jitter(backoffRange->min, backoffRange->max);
@@ -317,6 +385,9 @@ namespace Aws
             mutable Aws::Utils::Threading::ReaderWriterLock m_stateLock;
             std::mutex m_refreshLock;
             CacheEntry m_entry;
+            // Access key IDs a service rejected; a refresh that returns one is a failed refresh. Guarded by
+            // m_stateLock and cleared on a successful refresh.
+            Aws::Set<Aws::String> m_invalidatedKeys;
         };
     } // namespace Internal
 } // namespace Aws

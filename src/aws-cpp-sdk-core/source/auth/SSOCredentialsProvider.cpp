@@ -30,10 +30,22 @@ using Aws::Utils::Threading::ReaderLockGuard;
 
 static const char SSO_CREDENTIALS_PROVIDER_LOG_TAG[] = "SSOCredentialsProvider";
 
-AWSCredentials SSOCredentialsProvider::RetrieveForCache()
+Aws::Internal::CredentialRetrieveOutcome SSOCredentialsProvider::RetrieveForCache()
 {
     m_credentials = AWSCredentials();
+    m_lastFailure = Aws::Internal::CredentialRetrieveError();
+    m_hasFailure = false;
     Reload();
+    if (!m_credentials.IsEmpty())
+    {
+        return m_credentials;
+    }
+    // Reload failed: report the classified error (missing/expired token, portal rejection) so the caching
+    // layer can surface it, instead of collapsing every failure into empty credentials.
+    if (m_hasFailure)
+    {
+        return m_lastFailure;
+    }
     return m_credentials;
 }
 
@@ -75,7 +87,15 @@ void SSOCredentialsProvider::Invalidate(const Aws::String& accessKeyId)
 
 void SSOCredentialsProvider::Reload()
 {
+    // SetFailure records a classified refresh failure for RetrieveForCache to report.
+    auto SetFailure = [this](const char* code, const char* message, Aws::Internal::RefreshErrorKind kind) {
+        m_lastFailure.error = Aws::Client::AWSError<Aws::Client::CoreErrors>(
+            Aws::Client::CoreErrors::UNKNOWN, code, message, kind != Aws::Internal::RefreshErrorKind::NonRecoverable);
+        m_lastFailure.kind = kind;
+        m_hasFailure = true;
+    };
     auto profile = Aws::Config::GetCachedConfigProfile(m_profileToUse);
+    const bool tokenBacked = profile.IsSsoSessionSet();
     const auto accessToken = [&]() -> Aws::String {
         // If we have an SSO Session set, use the refreshed token.
         if (profile.IsSsoSessionSet()) {
@@ -96,10 +116,24 @@ void SSOCredentialsProvider::Reload()
     }();
     if (accessToken.empty()) {
         AWS_LOGSTREAM_TRACE(SSO_CREDENTIALS_PROVIDER_LOG_TAG, "Access token for SSO not available");
+        if (tokenBacked) {
+            // The token-backed source could not produce a usable token (it could not be refreshed). This is
+            // recoverable while cached role credentials are still valid, and non-recoverable once none remain.
+            SetFailure("SSOTokenRefreshFailed", "the SSO token could not be refreshed; run `aws sso login`",
+                       Aws::Internal::RefreshErrorKind::RecoverableWhileValid);
+        } else {
+            // A missing or malformed cached token file is non-recoverable: the customer must re-authenticate.
+            SetFailure("SSOTokenInvalid", "the cached SSO token is missing or malformed; run `aws sso login`",
+                       Aws::Internal::RefreshErrorKind::NonRecoverable);
+        }
         return;
     }
     if (m_expiresAt < Aws::Utils::DateTime::Now()) {
         AWS_LOGSTREAM_ERROR(SSO_CREDENTIALS_PROVIDER_LOG_TAG, "Cached Token expired at " << m_expiresAt.ToGmtString(DateFormat::ISO_8601));
+        // An expired token that could not be refreshed: recoverable while cached role credentials are still
+        // valid, non-recoverable once they have expired too.
+        SetFailure("SSOTokenExpired", "the cached SSO token has expired; run `aws sso login`",
+                   Aws::Internal::RefreshErrorKind::RecoverableWhileValid);
         return;
     }
     SSOCredentialsClient::SSOGetRoleCredentialsRequest request;
@@ -111,6 +145,19 @@ void SSOCredentialsProvider::Reload()
 
     AWS_LOGSTREAM_TRACE(SSO_CREDENTIALS_PROVIDER_LOG_TAG, "Requesting credentials with AWS_ACCESS_KEY: " << m_ssoAccountId);
     auto result = m_client->GetSSOCredentials(request);
+
+    if (!result.error.GetExceptionName().empty()) {
+        // The portal rejected the request. An UnauthorizedException means the token was rejected and is
+        // non-recoverable; other portal failures are transient and recoverable.
+        const auto kind = result.error.GetExceptionName() == "UnauthorizedException"
+            ? Aws::Internal::RefreshErrorKind::NonRecoverable
+            : Aws::Internal::RefreshErrorKind::Recoverable;
+        m_lastFailure.error = result.error;
+        m_lastFailure.kind = kind;
+        m_hasFailure = true;
+        return;
+    }
+
     AWS_LOGSTREAM_TRACE(SSO_CREDENTIALS_PROVIDER_LOG_TAG, "Successfully retrieved credentials with AWS_ACCESS_KEY: " << result.creds.GetAWSAccessKeyId());
 
     m_credentials = result.creds;

@@ -30,7 +30,7 @@ namespace
     class ServeUntilExpiryStrategy : public RefreshFailureStrategy
     {
     public:
-        Aws::Crt::Optional<BackoffRange> Backoff() const override
+        Aws::Crt::Optional<BackoffRange> Backoff(std::chrono::milliseconds) const override
         {
             return Aws::Crt::Optional<BackoffRange>();
         }
@@ -52,15 +52,36 @@ CredentialsCachingProvider::CredentialsCachingProvider(RetrieveFunction retrieve
     : m_retrieve(std::move(retrieve)),
       m_cachingState(Aws::MakeShared<Aws::Internal::CredentialsCachingStateImpl>(CREDENTIALS_CACHING_PROVIDER_LOG_TAG,
           [this]() -> Aws::Internal::RefreshResult<AWSCredentials> {
-              AWSCredentials credentials = m_retrieve();
+              Aws::Internal::CredentialRetrieveOutcome outcome = m_retrieve();
+              if (!outcome.IsSuccess())
+              {
+                  const Aws::Internal::CredentialRetrieveError& failure = outcome.GetError();
+                  const Aws::Client::AWSError<Aws::Client::CoreErrors>& error = failure.error;
+                  const Aws::String message = error.GetExceptionName().empty()
+                      ? error.GetMessage()
+                      : error.GetExceptionName() + ": " + error.GetMessage();
+                  if (failure.kind == Aws::Internal::RefreshErrorKind::NonRecoverable)
+                  {
+                      return Aws::Internal::RefreshResult<AWSCredentials>::NonRecoverable(message);
+                  }
+                  if (failure.kind == Aws::Internal::RefreshErrorKind::RecoverableWhileValid)
+                  {
+                      return Aws::Internal::RefreshResult<AWSCredentials>::RecoverableWhileValid(message);
+                  }
+                  return Aws::Internal::RefreshResult<AWSCredentials>::Recoverable(message);
+              }
+              const AWSCredentials credentials = outcome.GetResult();
               if (credentials.IsEmpty())
               {
                   return Aws::Internal::RefreshResult<AWSCredentials>::Recoverable("credential source returned no credentials");
               }
-              Aws::Utils::DateTime expiration = credentials.GetExpiration();
+              const Aws::Utils::DateTime expiration = credentials.GetExpiration();
               if (!expiration.WasParseSuccessful())
               {
-                  expiration = Aws::Utils::DateTime((std::chrono::time_point<std::chrono::system_clock>::max)());
+                  // No expiration on the response: signal "no expiration" so that on a refresh, dropping an
+                  // expiration the cached credentials had is treated as a failed refresh rather than as
+                  // non-expiring credentials that replace them.
+                  return Aws::Internal::RefreshResult<AWSCredentials>::Success(credentials);
               }
               return Aws::Internal::RefreshResult<AWSCredentials>::Success(credentials, expiration);
           },
