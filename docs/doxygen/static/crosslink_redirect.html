@@ -5,112 +5,50 @@
         <script type="text/javascript">
 
             // Filled in by generate_cross_link_data.py:
-            // {"uids": {uid: moduleDirectory}, "clients": {moduleDirectory: [namespace, clientClass]}}
-            // The names of a module are in crosslink/<moduleDirectory>.json:
-            // [[operations], {operation: requestClass}, {operation: resultClass}, {shape: className}]
-            // [operations] have the request class <operation>Request. The maps hold only what differs from
-            // <operation>Request, <operation>Result and a shape's own name; an empty class means there is
-            // none, so the link goes to the client page.
+            // {"uids": {uid: moduleDirectory}, "clients": {moduleDirectory: clientPage}}
+            // The names of a module are in crosslink/<moduleDirectory>.json: {name: page}, where page is the
+            // Doxygen page of the name's class in aws-cpp-sdk-<moduleDirectory>/html/, or "" if the name
+            // has no class of its own, which sends the link to the client page.
             var crosslinkData = ${CROSSLINK_DATA};
 
             var defaultUrl = "root/html/index.html";
-
-            function getQueryStringParameter(name, url) {
-
-                var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)");
-                name = name.replace(/[\[\]]/g, "\\$&");
-
-                results = regex.exec(url);
-                if (!results) return null;
-                if (!results[2]) return '';
-                try {
-                    return decodeURIComponent(results[2].replace(/\+/g, " "));
-                }
-                catch(err) {
-                    return null;
-                }
-            }
 
             function has(map, key) {
                 return Object.prototype.hasOwnProperty.call(map, key);
             }
 
-            // Doxygen file name of a class: Aws::S3::Model::PutObjectRequest ->
-            // class_aws_1_1_s3_1_1_model_1_1_put_object_request.html (':' -> "_1", '_' -> "__",
-            // upper case -> '_' + lower case)
-            function doxygenClassPage(qualifiedName) {
-                var escapedString = "class_";
-                for(var i = 0; i < qualifiedName.length; ++i) {
-                    var character = qualifiedName.charAt(i);
-                    if(character == ':') {
-                        escapedString += "_1";
-                    }
-                    else if(character == '_') {
-                        escapedString += "__";
-                    }
-                    else if(character != character.toLowerCase()) {
-                        escapedString += '_' + character.toLowerCase();
-                    }
-                    else {
-                        escapedString += character;
+            // Value of a query string parameter, or null if it's missing or not valid percent-encoding.
+            function getQueryStringParameter(name, url) {
+                var query = url.split("#")[0].split("?").slice(1).join("?");
+                var pairs = query.split("&");
+                for(var i = 0; i < pairs.length; ++i) {
+                    var separator = pairs[i].indexOf("=");
+                    var key = separator < 0 ? pairs[i] : pairs[i].substring(0, separator);
+                    if(key == name) {
+                        var value = separator < 0 ? "" : pairs[i].substring(separator + 1);
+                        try {
+                            return decodeURIComponent(value.split("+").join(" "));
+                        }
+                        catch(err) {
+                            return null;
+                        }
                     }
                 }
-                return escapedString.replace("class__", "class_") + ".html";
+                return null;
             }
 
-            // The page for a /goto/SdkForCpp/<uid>/<name> link. The name is an operation (from an
-            // action page) or a shape (from a data type page). names is the module's data file, or
-            // null if the name isn't needed or couldn't be loaded, which gives the client page.
-            function targetPage(uid, name, names) {
+            // The page for a /goto/SdkForCpp/<uid>/<name> link. pages is the module's data file, or
+            // null if the link has no name or the file couldn't be loaded; then it's the client page.
+            function targetPage(uid, name, pages) {
                 if(uid == null || !has(crosslinkData.uids, uid)) {
                     return defaultUrl;
                 }
                 var directory = crosslinkData.uids[uid];
-                var namespace = crosslinkData.clients[directory][0];
-                var clientClass = crosslinkData.clients[directory][1];
-
-                var className = "";
-                if(names != null && isClassName(name)) {
-                    var operations = names[0];
-                    var requests = names[1];
-                    var results = names[2];
-                    var shapes = names[3];
-
-                    var isOperation = function(operation) {
-                        return operations.indexOf(operation) >= 0 || has(requests, operation);
-                    };
-                    var requestClass = function(operation) {
-                        return has(requests, operation) ? requests[operation] : operation + "Request";
-                    };
-                    var resultClass = function(operation) {
-                        if(requestClass(operation) == "") {
-                            return "";
-                        }
-                        return has(results, operation) ? results[operation] : operation + "Result";
-                    };
-
-                    var alias = /^(\w+)(Input|Output)$/.exec(name);
-                    if(has(shapes, name)) {
-                        className = shapes[name];
-                    }
-                    else if(isOperation(name)) {
-                        className = requestClass(name);
-                    }
-                    else if(alias != null && isOperation(alias[1])) {
-                        className = alias[2] == "Input" ? requestClass(alias[1]) : resultClass(alias[1]);
-                    }
-                    else {
-                        className = name;
-                    }
+                var page = crosslinkData.clients[directory];
+                if(pages != null && name != null && has(pages, name) && pages[name] != "") {
+                    page = pages[name];
                 }
-
-                var qualifiedName = className == "" ? "Aws::" + namespace + "::" + clientClass
-                                                    : "Aws::" + namespace + "::Model::" + className;
-                return "aws-cpp-sdk-" + directory + "/html/" + doxygenClassPage(qualifiedName);
-            }
-
-            function isClassName(name) {
-                return name != null && /^\w+$/.test(name);
+                return "aws-cpp-sdk-" + directory + "/html/" + page;
             }
 
             var url = window.location.href;
@@ -123,28 +61,28 @@
             // Navigate once: to the target if the module's data file loads within the timeout, otherwise
             // to the client page.
             var navigated = false;
-            function go(names) {
+            function go(pages) {
                 if(!navigated) {
                     navigated = true;
-                    window.location.replace(targetPage(uid, name, names));
+                    window.location.replace(targetPage(uid, name, pages));
                 }
             }
 
-            if(uid != null && has(crosslinkData.uids, uid) && isClassName(name)) {
+            if(uid != null && has(crosslinkData.uids, uid) && name != null && name != "") {
                 var request = new XMLHttpRequest();
                 request.open("GET", "crosslink/" + crosslinkData.uids[uid] + ".json", true);
                 request.timeout = 5000;
                 request.onload = function() {
-                    var names = null;
+                    var pages = null;
                     if(request.status == 200) {
                         try {
-                            names = JSON.parse(request.responseText);
+                            pages = JSON.parse(request.responseText);
                         }
                         catch(err) {
-                            names = null;
+                            pages = null;
                         }
                     }
-                    go(names);
+                    go(pages);
                 };
                 request.onerror = request.ontimeout = request.onabort = function() {
                     go(null);
