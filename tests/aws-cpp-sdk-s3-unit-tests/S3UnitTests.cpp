@@ -1068,7 +1068,9 @@ TEST_F(S3UnitTest, ServiceSpecificBuiltInParametersReachTheEndpointProvider) {
 
 namespace {
 S3Client MakeS3ClientWithProvider(const std::shared_ptr<AWSCredentialsProvider>& provider) {
-  S3ClientConfiguration config;
+  ClientConfigurationInitValues initValues;
+  initValues.shouldDisableIMDS = true;
+  S3ClientConfiguration config{initValues};
   config.region = "us-east-1";
   config.retryStrategy = Aws::MakeShared<NoRetry>(ALLOCATION_TAG);
   return S3Client{provider, Aws::MakeShared<S3EndpointProvider>(ALLOCATION_TAG), config};

@@ -74,7 +74,9 @@ class SSOOIDCUnitTest : public testing::Test {
   }
 
   static std::shared_ptr<SSOOIDCClient> MakeClientWithoutCredentials() {
-    SSOOIDCClientConfiguration config;
+    Aws::Client::ClientConfigurationInitValues initValues;
+    initValues.shouldDisableIMDS = true;
+    SSOOIDCClientConfiguration config{initValues};
     config.region = "us-west-2";
     return Aws::MakeShared<SSOOIDCClient>(ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()),
                                           Aws::MakeShared<SSOOIDCEndpointProvider>(ALLOCATION_TAG), config);
