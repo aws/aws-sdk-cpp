@@ -82,9 +82,12 @@ class RequestCompressionInterceptorTest : public Aws::Testing::AwsCppSdkGTestSui
 };
 
 const Aws::String LARGE_BODY = R"({"data":"a body long enough to be compressed"})";
+#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 const Aws::String GZIP_MAGIC = "\x1f\x8b";
+#endif
 }  // namespace
 
+#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 // The protocol attached the body to the HTTP request; the request's own GetBody() is empty.
 TEST_F(RequestCompressionInterceptorTest, CompressesTheProtocolBodyOfASchemaSerdeRequest) {
   auto httpRequest = Run(CompressibleRequest("", true), LARGE_BODY);
@@ -95,6 +98,7 @@ TEST_F(RequestCompressionInterceptorTest, CompressesTheProtocolBodyOfASchemaSerd
   ASSERT_TRUE(httpRequest->HasHeader(Aws::Http::CONTENT_LENGTH_HEADER));
   EXPECT_EQ(Aws::Utils::StringUtils::to_string(sent.size()), httpRequest->GetHeaderValue(Aws::Http::CONTENT_LENGTH_HEADER));
 }
+#endif
 
 TEST_F(RequestCompressionInterceptorTest, LeavesASmallSchemaSerdeBodyUncompressed) {
   auto httpRequest = Run(CompressibleRequest("", true), "{}");
@@ -108,6 +112,7 @@ TEST_F(RequestCompressionInterceptorTest, LeavesASchemaSerdeBodyUncompressedWhen
   EXPECT_EQ(LARGE_BODY, Read(*httpRequest->GetContentBody()));
 }
 
+#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 // A legacy request's body is its own GetBody(), which the client also attached to the HTTP request.
 TEST_F(RequestCompressionInterceptorTest, CompressesALegacyRequestBody) {
   auto httpRequest = Run(CompressibleRequest(LARGE_BODY, false), LARGE_BODY);
@@ -115,3 +120,4 @@ TEST_F(RequestCompressionInterceptorTest, CompressesALegacyRequestBody) {
   EXPECT_EQ("gzip", httpRequest->GetHeaderValue(Aws::Http::CONTENT_ENCODING_HEADER));
   EXPECT_EQ(GZIP_MAGIC, Read(*httpRequest->GetContentBody()).substr(0, 2));
 }
+#endif
