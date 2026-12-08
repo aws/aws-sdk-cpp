@@ -35,7 +35,6 @@ Aws::Http::HeaderValueCollection PutWithContentEncodingRequest::GetRequestSpecif
   return headers;
 }
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 Aws::Client::CompressionAlgorithm PutWithContentEncodingRequest::GetSelectedCompressionAlgorithm(
     Aws::Client::RequestCompressionConfig config) const {
   if (config.useRequestCompression == Aws::Client::UseRequestCompression::DISABLE) {
@@ -52,4 +51,3 @@ Aws::Client::CompressionAlgorithm PutWithContentEncodingRequest::GetSelectedComp
     return Aws::Client::CompressionAlgorithm::GZIP;
   }
 }
-#endif

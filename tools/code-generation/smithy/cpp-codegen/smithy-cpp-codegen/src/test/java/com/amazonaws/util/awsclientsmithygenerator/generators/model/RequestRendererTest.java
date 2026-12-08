@@ -769,12 +769,10 @@ class RequestRendererTest {
     }
 
     @Test
-    void requestCompressionGzip_headerDeclaresGuardedVirtualOverride() {
-        // C2J emits GetSelectedCompressionAlgorithm as a virtual override gated by
-        // ENABLED_ZLIB_REQUEST_COMPRESSION; its types come from the base transitively (no extra include).
+    void requestCompressionGzip_headerDeclaresVirtualOverride() {
+        // C2J emits GetSelectedCompressionAlgorithm as a virtual override; its types come from the
+        // base transitively (no extra include).
         String h = renderCompressionRequest(false, "PutThingRequest.h");
-        assertTrue(h.contains("#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION"),
-            "Missing ENABLED_ZLIB_REQUEST_COMPRESSION guard: " + h);
         assertTrue(h.contains(
             "virtual Aws::Client::CompressionAlgorithm GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const override;"),
             "Missing GetSelectedCompressionAlgorithm decl: " + h);
@@ -787,7 +785,6 @@ class RequestRendererTest {
         // Non-streaming variant: DISABLE -> NONE, else compare the serialized body size to
         // config.requestMinCompressionSizeBytes to pick NONE or GZIP. Matches cloudwatch PutMetricDataRequest.cpp.
         String c = renderCompressionRequest(false, "PutThingRequest.cpp");
-        assertTrue(c.contains("#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION"), c);
         assertTrue(c.contains(
             "Aws::Client::CompressionAlgorithm PutThingRequest::GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const {"),
             c);
@@ -803,7 +800,6 @@ class RequestRendererTest {
         // Streaming variant (ModelClassRequiredCompressionStream.vm): the body isn't sized up front,
         // so DISABLE -> NONE, else GZIP unconditionally. No body-size check.
         String c = renderCompressionRequest(true, "PutThingRequest.cpp");
-        assertTrue(c.contains("#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION"), c);
         assertTrue(c.contains("PutThingRequest::GetSelectedCompressionAlgorithm"), c);
         assertTrue(c.contains("return Aws::Client::CompressionAlgorithm::GZIP;"), c);
         assertFalse(c.contains("requestMinCompressionSizeBytes"),
@@ -832,8 +828,8 @@ class RequestRendererTest {
 
     @Test
     void requestWithoutCompressionTrait_emitsNothingCompressionRelated() {
-        // Regression guard: operations without @requestCompression must not gain the override or
-        // its #ifdef. Reuses the query-member model which has no compression trait.
+        // Regression guard: operations without @requestCompression must not gain the override.
+        // Reuses the query-member model which has no compression trait.
         Model model = queryMemberModel();
         ServiceShape service = model.expectShape(ShapeId.from("com.example#Example"), ServiceShape.class);
         MockManifest manifest = new MockManifest();
@@ -850,7 +846,6 @@ class RequestRendererTest {
             .filter(p -> p.toString().endsWith("DoThingRequest.cpp")).findFirst().orElseThrow()).orElseThrow();
         assertFalse(h.contains("GetSelectedCompressionAlgorithm"), h);
         assertFalse(c.contains("GetSelectedCompressionAlgorithm"), c);
-        assertFalse(h.contains("ENABLED_ZLIB_REQUEST_COMPRESSION"), h);
     }
 
     @Test

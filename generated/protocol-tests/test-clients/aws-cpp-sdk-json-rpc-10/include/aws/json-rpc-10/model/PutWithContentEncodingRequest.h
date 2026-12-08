@@ -30,9 +30,7 @@ class PutWithContentEncodingRequest : public JSONRPC10Request {
 
   AWS_JSONRPC10_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
   virtual Aws::Client::CompressionAlgorithm GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const override;
-#endif
 
   ///@{
 

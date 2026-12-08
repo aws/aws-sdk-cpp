@@ -48,9 +48,6 @@ class CloudWatchTest : public Aws::Testing::AwsCppSdkGTestSuite {
 };
 
 TEST_F(CloudWatchTest, TestUserAgentCompressionTracking) {
-#ifndef ENABLED_ZLIB_REQUEST_COMPRESSION
-  GTEST_SKIP() << "ZLIB compression not available in this build";
-#endif
   // Setup mock response with proper CloudWatch XML
   std::shared_ptr<HttpRequest> requestTmp =
       CreateHttpRequest(Aws::Http::URI("dummy"), Aws::Http::HttpMethod::HTTP_POST, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
@@ -112,9 +109,6 @@ TEST_F(CloudWatchTest, TestUserAgentCompressionTracking) {
 // Header names are literals: this test delay-loads aws-cpp-sdk-core.dll on Windows, which cannot import
 // exported data such as Aws::Http::CONTENT_LENGTH_HEADER.
 TEST_F(CloudWatchTest, PutMetricDataSendsGzipBodyWithMatchingContentLength) {
-#ifndef ENABLED_ZLIB_REQUEST_COMPRESSION
-  GTEST_SKIP() << "ZLIB compression not available in this build";
-#endif
   std::shared_ptr<HttpRequest> requestTmp =
       CreateHttpRequest(Aws::Http::URI("dummy"), Aws::Http::HttpMethod::HTTP_POST, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
   auto successResponse = Aws::MakeShared<Standard::StandardHttpResponse>(LOG_TAG, requestTmp);

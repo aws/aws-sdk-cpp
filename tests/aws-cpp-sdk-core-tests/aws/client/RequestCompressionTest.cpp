@@ -10,12 +10,10 @@
 
 static const char AWS_REQUEST_COMPRESSION_TEST_ALLOCATION_TAG[] =
     "RequestCompressionTest";
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 class RequestCompressionZlibTest : public Aws::Testing::AwsCppSdkGTestSuite
 {
 };
 
-// Only run these tests when ZLIB support is available
 TEST_F(RequestCompressionZlibTest, TestStringGetsCompressed) {
     Aws::Client::RequestCompression r;
     auto testingStream = Aws::MakeShared<Aws::StringStream>(AWS_REQUEST_COMPRESSION_TEST_ALLOCATION_TAG);
@@ -79,24 +77,3 @@ TEST_F(RequestCompressionZlibTest, TestCompressedLargerThanBufferStreamUncompres
     ASSERT_EQ(testString.length(), uncompressedString.length());
     ASSERT_STREQ(testString.c_str(), uncompressedString.c_str());
 }
-
-#else
-// When no compression support is available run these tests instead
-class RequestCompressionZlibTest : public Aws::Testing::AwsCppSdkGTestSuite
-{
-};
-
-TEST_F(RequestCompressionZlibTest, TestStringFailsToGetsCompressedWithoutZlibSupport) {
-    Aws::Client::RequestCompression r;
-    const Aws::String testString =
-        R"zzz(This is a test string that should be compressed
-Since the algorithm used will prefix some headers, to actually see smaller
-compressed string than the uncompressed, it has to be somehow long.
-)zzz";
-    auto testingStream = Aws::MakeShared<Aws::StringStream>(AWS_REQUEST_COMPRESSION_TEST_ALLOCATION_TAG);
-    *testingStream << testString;
-
-    auto out = r.compress(testingStream, Aws::Client::CompressionAlgorithm::GZIP);
-    ASSERT_FALSE(out.IsSuccess());
-}
-#endif

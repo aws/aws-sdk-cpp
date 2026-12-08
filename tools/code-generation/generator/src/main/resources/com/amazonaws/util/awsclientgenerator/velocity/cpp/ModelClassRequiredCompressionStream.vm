@@ -1,7 +1,6 @@
 #if($shape.requestCompressionRequired)
 #if($shape.requestCompressionRequiredGzip)
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 Aws::Client::CompressionAlgorithm ${typeInfo.className}::GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const
 {
     if (config.useRequestCompression == Aws::Client::UseRequestCompression::DISABLE)
@@ -13,7 +12,6 @@ Aws::Client::CompressionAlgorithm ${typeInfo.className}::GetSelectedCompressionA
         return Aws::Client::CompressionAlgorithm::GZIP;
     }
 }
-#endif
 
 #end
 #end

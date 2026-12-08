@@ -146,14 +146,8 @@ namespace Model
 
 #end
 #if($operation.requestCompressionRequired)
-#if($operation.requestCompressionRequiredGzip)
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
-#end
     virtual Aws::Client::CompressionAlgorithm
     GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const override;
-#if($operation.requestCompressionRequiredGzip)
-#endif
-#end
 
 #end
 #if($shape.supportsPresigning)

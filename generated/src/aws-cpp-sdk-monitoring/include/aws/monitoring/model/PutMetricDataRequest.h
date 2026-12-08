@@ -33,9 +33,7 @@ class PutMetricDataRequest : public CloudWatchRequest {
 
   AWS_CLOUDWATCH_API Aws::Http::HeaderValueCollection GetRequestSpecificHeaders() const override;
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
   virtual Aws::Client::CompressionAlgorithm GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const override;
-#endif
 
   ///@{
   /**

@@ -199,7 +199,6 @@ target_link_libraries(aws-cpp-sdk-core
         PUBLIC AWS::aws-crt-cpp ${AWSSDK_PLATFORM_LIBS}
         PRIVATE ${core_private_libs})
 
-target_compile_definitions(aws-cpp-sdk-core PUBLIC ENABLED_ZLIB_REQUEST_COMPRESSION)
 target_link_libraries(aws-cpp-sdk-core PRIVATE ZLIB::ZLIB)
 
 if (BUILD_OPTEL)

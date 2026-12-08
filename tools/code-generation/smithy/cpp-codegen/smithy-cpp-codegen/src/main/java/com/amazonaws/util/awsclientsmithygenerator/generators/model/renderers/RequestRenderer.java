@@ -644,8 +644,8 @@ public final class RequestRenderer implements ShapeRenderer {
 
     /**
      * Declares {@code GetSelectedCompressionAlgorithm} for a {@code @requestCompression} operation.
-     * Overrides a base virtual (no extra include). Only gzip is supported (validated), so the decl
-     * is guarded by {@code ENABLED_ZLIB_REQUEST_COMPRESSION}. Matches C2J {@code RequestHeader.vm}.
+     * Overrides a base virtual (no extra include). Only gzip is supported (validated). Matches C2J
+     * {@code RequestHeader.vm}.
      */
     private void renderRequestCompressionDecl(CppWriter writer, OperationShape operation) {
         if (!operation.hasTrait(RequestCompressionTrait.class)) {
@@ -653,9 +653,7 @@ public final class RequestRenderer implements ShapeRenderer {
         }
         validateGzipEncoding(operation);
         writer.write("");
-        writer.write("#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION");
         writer.write("virtual Aws::Client::CompressionAlgorithm GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const override;");
-        writer.write("#endif");
     }
 
     /**
@@ -669,7 +667,6 @@ public final class RequestRenderer implements ShapeRenderer {
         if (!operation.hasTrait(RequestCompressionTrait.class)) {
             return;
         }
-        writer.write("#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION");
         writer.openBlock("Aws::Client::CompressionAlgorithm $L::GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const {", "}",
             className, () -> {
             writer.openBlock("if (config.useRequestCompression == Aws::Client::UseRequestCompression::DISABLE) {", "}", () ->
@@ -689,7 +686,6 @@ public final class RequestRenderer implements ShapeRenderer {
                     writer.write("return Aws::Client::CompressionAlgorithm::GZIP;"));
             }
         });
-        writer.write("#endif");
     }
 
     /**
