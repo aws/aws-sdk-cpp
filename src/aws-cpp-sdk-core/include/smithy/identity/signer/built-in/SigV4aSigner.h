@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <smithy/identity/signer/AwsSignerBase.h>
 #include <smithy/identity/identity/AwsCredentialIdentityBase.h>
 #include <aws/core/auth/AWSCredentials.h>
@@ -93,7 +94,7 @@ namespace smithy {
             if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
             {
                 return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
-                                    "No AWS credentials found. To send unsigned requests, use AnonymousAWSCredentialsProvider.", false);
+                                    Aws::Auth::MISSING_CREDENTIALS_MESSAGE, false);
             }
             return sign(httpRequest, identity, properties, signingRegion, signingServiceName, expirationTimeInSeconds, signatureType);
         }
@@ -216,7 +217,7 @@ namespace smithy {
             if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty())
             {
                 return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
-                                    "No AWS credentials found. To send unsigned requests, use AnonymousAWSCredentialsProvider.", false);
+                                    Aws::Auth::MISSING_CREDENTIALS_MESSAGE, false);
             }
 
             httpRequest->SetSigningAccessKey(legacyCreds.GetAWSAccessKeyId());

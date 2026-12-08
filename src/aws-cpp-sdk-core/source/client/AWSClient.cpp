@@ -253,7 +253,7 @@ Aws::String AWSClient::GetSigningFailureMessage(const Aws::Client::AWSAuthSigner
         const auto credentials = provider->GetAWSCredentials();
         if (!credentials.IsAnonymous() && (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty()))
         {
-            return Aws::Auth::GetMissingCredentialsMessage(provider.get());
+            return Aws::Auth::MISSING_CREDENTIALS_MESSAGE;
         }
     }
     return "SDK failed to sign the request";

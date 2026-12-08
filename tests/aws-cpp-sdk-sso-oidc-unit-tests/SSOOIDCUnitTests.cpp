@@ -5,6 +5,7 @@
 #include <aws/core/Aws.h>
 #include <aws/core/auth/AWSCredentials.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/http/HttpRequest.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/http/standard/StandardHttpRequest.h>
@@ -168,6 +169,6 @@ TEST_F(SSOOIDCUnitTest, SignedOperationFailsWithoutCredentials) {
                                                      .WithGrantType("authorization_code")
                                                      .WithCode("auth-code"));
   ASSERT_FALSE(outcome.IsSuccess());
-  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found"));
+  EXPECT_EQ(Aws::Auth::MISSING_CREDENTIALS_MESSAGE, outcome.GetError().GetMessage());
   EXPECT_TRUE(mockHttpClient_->GetAllRequestsMade().empty());
 }

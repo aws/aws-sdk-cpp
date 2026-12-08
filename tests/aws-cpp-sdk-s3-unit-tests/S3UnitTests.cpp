@@ -1,6 +1,7 @@
 #include <aws/core/Aws.h>
 #include <aws/core/auth/AWSCredentials.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/client/RetryStrategy.h>
 #include <aws/core/client/DefaultRetryStrategy.h>
 #include <aws/core/utils/DateTime.h>
@@ -1094,7 +1095,7 @@ TEST_F(S3UnitTest, ListBucketsWithoutCredentialsFailsInsteadOfParsingAnHtmlPage)
   const auto outcome = client.ListBuckets(ListBucketsRequest());
 
   ASSERT_FALSE(outcome.IsSuccess());
-  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find(Aws::Auth::MISSING_CREDENTIALS_MESSAGE));
   EXPECT_TRUE(_mockHttpClient->GetAllRequestsMade().empty());
   _mockHttpClient->Reset();
 }

@@ -71,9 +71,9 @@ namespace Aws
         };
 
         /**
-         * Error message for a request that can't be signed because the provider returned no credentials.
+         * Error message for a request that can't be signed because no credentials were found.
          */
-        AWS_CORE_API Aws::String GetMissingCredentialsMessage(const AWSCredentialsProvider* provider);
+        AWS_CORE_API extern const char MISSING_CREDENTIALS_MESSAGE[];
 
     } // namespace Auth
 } // namespace Aws

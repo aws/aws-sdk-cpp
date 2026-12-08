@@ -139,10 +139,4 @@ DefaultAWSCredentialsProviderChain::DefaultAWSCredentialsProviderChain(const Def
     }
 }
 
-Aws::String Aws::Auth::GetMissingCredentialsMessage(const AWSCredentialsProvider* provider)
-{
-    const Aws::String source = dynamic_cast<const DefaultAWSCredentialsProviderChain*>(provider)
-        ? "in the default credentials provider chain"
-        : "from the configured credentials provider";
-    return "No AWS credentials found " + source + ". To send unsigned requests, use AnonymousAWSCredentialsProvider.";
-}
+const char Aws::Auth::MISSING_CREDENTIALS_MESSAGE[] = "No AWS credentials found in the credentials provider chain. To send unsigned requests, use AnonymousAWSCredentialsProvider.";

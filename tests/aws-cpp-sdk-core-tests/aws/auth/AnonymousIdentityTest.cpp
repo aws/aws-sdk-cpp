@@ -23,7 +23,6 @@ using namespace Aws::Auth;
 
 namespace {
 const char ALLOCATION_TAG[] = "AnonymousIdentityTest";
-const char MISSING_CREDENTIALS_MESSAGE[] = "No AWS credentials found from the configured credentials provider";
 
 class EmptyCredentialsProviderChain : public AWSCredentialsProviderChain {};
 
@@ -88,15 +87,6 @@ TEST_F(AnonymousIdentityTest, ProviderResolverReturnsCredentials) {
   ASSERT_TRUE(outcome.IsSuccess());
   EXPECT_EQ("AKIDEXAMPLE", outcome.GetResult()->accessKeyId());
   EXPECT_FALSE(outcome.GetResult()->isAnonymous());
-}
-
-TEST_F(AnonymousIdentityTest, MissingCredentialsMessageNamesTheProvider) {
-  DefaultAWSCredentialsProviderChain defaultChain;
-  EXPECT_NE(Aws::String::npos, GetMissingCredentialsMessage(&defaultChain).find("in the default credentials provider chain"));
-  SimpleAWSCredentialsProvider simpleProvider(AWSCredentials{});
-  const auto message = GetMissingCredentialsMessage(&simpleProvider);
-  EXPECT_NE(Aws::String::npos, message.find("from the configured credentials provider"));
-  EXPECT_NE(Aws::String::npos, message.find("AnonymousAWSCredentialsProvider"));
 }
 
 TEST_F(AnonymousIdentityTest, NoAuthResolverReturnsAnonymousIdentity) {

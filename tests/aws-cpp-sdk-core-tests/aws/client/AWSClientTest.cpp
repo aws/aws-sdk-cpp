@@ -17,6 +17,7 @@
 #include <aws/testing/platform/PlatformTesting.h>
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/auth/ProfileCredentialsProvider.h>
 #include <aws/core/platform/Environment.h>
 
@@ -226,7 +227,7 @@ TEST_F(AWSClientTestSuite, TestMissingCredentialsFailBeforeSending)
     auto outcome = emptyCredentialsClient.MakeRequest(request);
     ASSERT_FALSE(outcome.IsSuccess());
     EXPECT_EQ(CoreErrors::CLIENT_SIGNING_FAILURE, outcome.GetError().GetErrorType());
-    EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+    EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find(Aws::Auth::MISSING_CREDENTIALS_MESSAGE));
     EXPECT_TRUE(mockHttpClient->GetAllRequestsMade().empty());
 }
 
