@@ -1,57 +1,74 @@
-"""Generates crosslink_redirect.html, the page behind the /goto/SdkForCpp/<uid>/<name> links
-in the AWS API references.
+"""Generates crosslink_redirect.html, the page behind the /goto/SdkForCpp/<uid>/<name> links in the
+AWS API references, and the data files it reads.
 
-For every model uid it records which module directory the service's docs are in, the
-service's C++ namespace and the names of its operations, so the page can compute the target
-page without guessing:
+<name> is an operation (from an action page) or a data type (from a data type page). For every
+service this script works out, at build time, which C++ class documents each name the links can
+carry and the file name of that class's Doxygen page, so the page only has to look the name up:
 
-  - an operation goes to its request class      (PutObject       -> Aws::S3::Model::PutObjectRequest)
-  - <Op>Input and <Op>Output go to the operation's request and result classes
-                                                (GetItemOutput   -> Aws::DynamoDB::Model::GetItemResult)
-  - a shape goes to its model class             (Bucket          -> Aws::S3::Model::Bucket,
-                                                 CopyObjectResult -> Aws::S3::Model::CopyObjectResultDetails)
-  - an operation or shape the C++ SDK doesn't generate goes to the service client class
-  - no name goes to the service client class    (Aws::S3::S3Client)
+  PutObject        (operation)         -> Aws::S3::Model::PutObjectRequest
+  PutObjectRequest (its input shape)   -> Aws::S3::Model::PutObjectRequest
+  GetItemOutput    (its output shape)  -> Aws::DynamoDB::Model::GetItemResult
+  Bucket           (data type)         -> Aws::S3::Model::Bucket
+  CopyObjectResult (renamed by the code generator) -> Aws::S3::Model::CopyObjectResultDetails
 
-The module directory comes from the code generator's own rule (ModelUtils), the operations and
-shapes from the newest model, and the namespace and class names from the generated code, so
-they match what Doxygen documents.
+A name with no C++ class (an operation or data type the SDK doesn't generate) and a name that isn't
+in the table go to the service's client class (Aws::S3::S3Client).
+
+Where the facts come from:
+  - module directory: the code generator's own rule (ModelUtils), from the newest model
+  - operations and shapes: that model
+  - namespace, client class and which classes exist: the generated code of the module
 """
 import argparse
 import codecs
+import datetime
 import glob
+import hashlib
 import json
 import os
-import re
 import sys
 
 SDK_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, os.path.join(SDK_ROOT, "tools", "scripts"))
-from codegen.model_utils import ModelUtils, SERVICE_MODEL_FILENAME_PATTERN  # noqa: E402
+from codegen.model_utils import ModelUtils  # noqa: E402
 
-# Request classes taken by the client's operation methods:
-#   virtual Model::PutObjectOutcome PutObject(const Model::PutObjectRequest& request) const;
-#   virtual void StartStreamTranscriptionAsync(Model::StartStreamTranscriptionRequest& request, ...  (event streams)
-# Long declarations are wrapped by clang-format, so allow whitespace and line breaks.
-REQUEST_CLASS_PATTERN = re.compile(r"virtual\s+(?:Model::\w+Outcome|void)\s+\w+\(\s*(?:const\s+)?Model::(\w+Request)&\s*request")
-# Result class of each operation, from <Service>ServiceClientModel.h:
-#   typedef Aws::Utils::Outcome<CopyObjectResult, S3Error> CopyObjectOutcome;
-#   typedef Aws::Utils::Outcome<Aws::NoResult, S3Error> DeleteBucketOutcome;
-RESULT_CLASS_PATTERN = re.compile(r"typedef\s+Aws::Utils::Outcome<\s*([\w:]+)\s*,\s*\w+\s*>\s*(\w+)Outcome;")
-NAMESPACE_PATTERN = re.compile(r"namespace Aws\s*\{\s*namespace (\w+)\s*\{")
-# class AWS_S3_API S3Client : public Aws::Client::AWSXMLClient,
-CLIENT_CLASS_PATTERN = re.compile(r"^class AWS_\w+_API (\w+Client)\b", re.MULTILINE)
-# Some clients put the API version in their class names, e.g. CloudFront's
-# CreateDistribution2020_05_31Request.
-API_VERSION_SUFFIX = r"(?:\d{4}_\d{2}_\d{2})?"
+MODEL_FILE_SUFFIX = ".normal.json"
+MODEL_DATE_LENGTH = len("2006-03-01")
 
-# Shapes the code generator renames to free their name for an operation's result class
-# (C2jModelToGeneratorModelTransformer.renameShape; that list is frozen).
+# The code generator names an operation's request and result classes <operation name> plus the
+# first of these suffixes that no other shape of the model already uses
+# (C2jModelToGeneratorModelTransformer.renameShape).
+REQUEST_SUFFIXES = ["Request", "SdkRequest", "CppSdkRequest"]
+RESULT_SUFFIXES = ["Result", "SdkResult", "CppSdkResult"]
+
+# Shapes the code generator renames to free their name for an operation's result class. Their
+# operation keeps the plain <operation>Result name. (renameShape; that list is frozen.)
 LEGACY_SHAPE_RENAMES = {
     "CopyObjectResult": "CopyObjectResultDetails",
     "GeneratedPolicyResult": "GeneratedPolicyResults",
     "SearchResult": "SearchResultDetails",
 }
+# A shape the code generator removes for the same reason (renameShape).
+LEGACY_SHAPE_REMOVED = "BatchUpdateScheduleResult"
+
+
+# --- Model files ---------------------------------------------------------------------------------
+
+def parse_model_filename(filename):
+    """"s3-2006-03-01.normal.json" -> ("s3", "2006-03-01"), or None for any other file."""
+    if not filename.endswith(MODEL_FILE_SUFFIX):
+        return None
+    stem = filename[:-len(MODEL_FILE_SUFFIX)]               # s3-2006-03-01
+    service = stem[:-(MODEL_DATE_LENGTH + 1)]                # s3
+    separator = stem[-(MODEL_DATE_LENGTH + 1)]               # -
+    date = stem[-MODEL_DATE_LENGTH:]                         # 2006-03-01
+    if not service or separator != "-":
+        return None
+    try:
+        datetime.datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        return None
+    return service, date
 
 
 def load_service_map(api_definitions_path):
@@ -64,127 +81,202 @@ def load_service_map(api_definitions_path):
         return json.load(f)
 
 
-def read_file(path):
-    with codecs.open(path, "rb", "utf-8") as f:
-        return f.read()
+# --- Generated code ------------------------------------------------------------------------------
 
+def read_generated_module(module_path):
+    """Return (namespace, client class, {model class names}) for one generated module, or None.
 
-def read_generated_client(module_path):
-    """Return what the generated code of one module declares, or None if it has no client:
-    (namespace, client class, {request classes}, {result prefix: result class}, {model classes})."""
+    The client header is include/aws/<dir>/<ClientClass>.h, the model classes are the headers in
+    include/aws/<dir>/model/, and the namespace is the one opened right after "namespace Aws {" in
+    the client header.
+    """
     for header in sorted(glob.glob(os.path.join(module_path, "include", "aws", "*", "*Client.h"))):
-        content = read_file(header)
-        namespace = NAMESPACE_PATTERN.search(content)
-        client_class = CLIENT_CLASS_PATTERN.search(content)
-        if namespace is None or client_class is None:
+        namespace = read_service_namespace(header)
+        if namespace is None:
             continue
-        include_dir = os.path.dirname(header)
-        results = {}
-        for client_model in glob.glob(os.path.join(include_dir, "*ServiceClientModel.h")):
-            for result_class, prefix in RESULT_CLASS_PATTERN.findall(read_file(client_model)):
-                results[prefix] = result_class
-        model_dir = os.path.join(include_dir, "model")
-        model_classes = set(f[:-2] for f in os.listdir(model_dir) if f.endswith(".h")) if os.path.isdir(model_dir) else set()
-        return (namespace.group(1), client_class.group(1), set(REQUEST_CLASS_PATTERN.findall(content)), results,
-                model_classes)
+        client_class = os.path.basename(header)[:-len(".h")]
+        model_dir = os.path.join(os.path.dirname(header), "model")
+        model_classes = set()
+        if os.path.isdir(model_dir):
+            model_classes = set(f[:-len(".h")] for f in os.listdir(model_dir) if f.endswith(".h"))
+        return namespace, client_class, model_classes
     return None
 
 
-def result_class_of(operation, operations, requests, results):
-    """The result class the page uses for an operation, or "" if there is none."""
-    if operation not in operations and requests.get(operation, "") == "":
-        return ""
-    return results.get(operation, operation + "Result")
+def read_service_namespace(header):
+    """The namespace opened right after "namespace Aws {": "namespace S3 {" -> "S3"."""
+    with codecs.open(header, "rb", "utf-8") as f:
+        lines = [line.strip() for line in f]
+    for line, next_line in zip(lines, lines[1:]):
+        if line == "namespace Aws {" and next_line.startswith("namespace ") and next_line.endswith("{"):
+            name = next_line[len("namespace "):-len("{")].strip()
+            if name.replace("_", "").isalnum():
+                return name
+    return None
 
 
-def module_entry(model, generated):
-    """[namespace, client class, [operations], {operation: request}, {operation: result}, {shape: class}]
+# --- Names a link can carry, and their classes ---------------------------------------------------
 
-    [operations] are the generated operations whose request class is <Op>Request. The maps hold only
-    what differs from the default (<Op>Request, <Op>Result, a shape's own name); an empty class
-    means there is none, so the link goes to the client page.
+def codegen_class_name(base_name, own_shape, suffixes, model_shapes):
+    """The name the code generator gives an operation's request or result class: the first
+    <base_name><suffix> that is the operation's own shape or that no other shape uses."""
+    for suffix in suffixes:
+        candidate = base_name + suffix
+        if candidate == own_shape or candidate not in model_shapes:
+            return candidate
+        if candidate in LEGACY_SHAPE_RENAMES or candidate == LEGACY_SHAPE_REMOVED:
+            return candidate  # the other shape is renamed or removed instead
+    return None
+
+
+def operation_classes(model, model_classes):
+    """{operation key: (request class, result class)}; "" where the SDK has no such class."""
+    shapes = model.get("shapes", {})
+    classes = {}
+    for key, operation in model.get("operations", {}).items():
+        # Class names come from the operation's "name", which can differ from its key: CloudFront's
+        # CreateDistribution is named CreateDistribution2020_05_31.
+        base_name = operation.get("name", key)
+        input_shape = operation.get("input", {}).get("shape")
+        output_shape = operation.get("output", {}).get("shape")
+
+        request = codegen_class_name(base_name, input_shape, REQUEST_SUFFIXES, shapes)
+        if request not in model_classes:
+            request = ""  # not generated: deprecated or removed from the C++ SDK
+        result = ""
+        if request and output_shape:
+            result = codegen_class_name(base_name, output_shape, RESULT_SUFFIXES, shapes)
+            if result not in model_classes:
+                result = ""  # e.g. event streams, whose results come through handlers
+        classes[key] = (request, result)
+    return classes
+
+
+def data_type_class(name, shape, model, model_classes, classes):
+    """The class of a data type (a structure that isn't an operation's input or output)."""
+    if name in LEGACY_SHAPE_RENAMES and LEGACY_SHAPE_RENAMES[name] in model_classes:
+        return LEGACY_SHAPE_RENAMES[name]
+    if name in model_classes:
+        return name
+    # Not generated, because no operation uses it. A dropped <operation>Result with the same members
+    # as the operation's output is documented by the operation's result class.
+    if name.endswith("Result"):
+        operation_key = name[:-len("Result")]
+        operation = model.get("operations", {}).get(operation_key, {})
+        output_shape = operation.get("output", {}).get("shape")
+        if output_shape and operation_key in classes:
+            output_members = set(model["shapes"].get(output_shape, {}).get("members", {}))
+            if output_members == set(shape.get("members", {})):
+                return classes[operation_key][1]
+    return ""
+
+
+def module_names(model, model_classes):
+    """{name a link can carry: model class name, or "" for the client page}.
+
+    When two kinds of names collide, the first group wins:
+      1. data types                    Bucket           -> Bucket
+      2. operations                    PutObject        -> PutObjectRequest
+      3. operation inputs and outputs  PutObjectRequest -> PutObjectRequest, GetItemOutput -> GetItemResult
+      4. <operation>Input and Output   PutObjectInput   -> PutObjectRequest (accepted by the old page)
     """
-    namespace, client_class, request_classes, result_classes, model_classes = generated
-    model_operations = model.get("operations", {})
-    model_shapes = model.get("shapes", {})
+    shapes = model.get("shapes", {})
+    operations = model.get("operations", {})
+    classes = operation_classes(model, model_classes)
 
-    operations = []
-    requests = {}
-    results = {}
-    for operation in sorted(model_operations):
-        pattern = re.compile(re.escape(operation) + API_VERSION_SUFFIX + "Request")
-        request = [c for c in request_classes if pattern.fullmatch(c)]
-        if len(request) != 1:
-            # Not generated: deprecated or removed from the C++ SDK.
-            requests[operation] = ""
-            continue
-        if request[0] == operation + "Request":
-            operations.append(operation)
+    io_shapes = {}
+    for key, operation in operations.items():
+        request, result = classes[key]
+        if operation.get("input"):
+            io_shapes.setdefault(operation["input"]["shape"], request)
+        if operation.get("output"):
+            io_shapes.setdefault(operation["output"]["shape"], result)
+
+    names = {}
+    for name, shape in shapes.items():
+        if shape.get("type") == "structure" and name not in io_shapes and name not in operations:
+            names[name] = data_type_class(name, shape, model, model_classes, classes)
+    for key, (request, _) in classes.items():
+        names.setdefault(key, request)
+    for name, cls in io_shapes.items():
+        names.setdefault(name, cls)
+    for key, (request, result) in classes.items():
+        names.setdefault(key + "Input", request)
+        names.setdefault(key + "Output", result)
+    return names
+
+
+# --- Doxygen page names --------------------------------------------------------------------------
+
+# Doxygen shortens file names of this length or more to their first 96 characters plus the MD5 of
+# the full name (convertNameToFile in Doxygen's util.cpp).
+DOXYGEN_MAX_FILE_NAME = 128
+DOXYGEN_MD5_LENGTH = 32
+
+
+def doxygen_class_page(qualified_name):
+    """File name of a class's Doxygen page, as Doxygen writes it with SHORT_NAMES = NO and
+    CASE_SENSE_NAMES = NO: Aws::S3::Model::PutObjectRequest ->
+    class_aws_1_1_s3_1_1_model_1_1_put_object_request.html"""
+    escaped = "class"
+    for character in qualified_name:
+        if character == ":":
+            escaped += "_1"
+        elif character == "_":
+            escaped += "__"
+        elif character != character.lower():
+            escaped += "_" + character.lower()
         else:
-            requests[operation] = request[0]
-        if model_operations[operation].get("output"):
-            result = result_classes.get(request[0][:-len("Request")], "")
-            result = "" if result.startswith("Aws::") else result  # Aws::NoResult
-            if result != operation + "Result":
-                results[operation] = result
+            escaped += character
+    if len(escaped) >= DOXYGEN_MAX_FILE_NAME:
+        digest = hashlib.md5(escaped.encode("utf-8")).hexdigest()
+        escaped = escaped[:DOXYGEN_MAX_FILE_NAME - DOXYGEN_MD5_LENGTH] + digest
+    return escaped + ".html"
 
-    shapes = {}
-    operation_shapes = set()
-    for operation in model_operations.values():
-        for io in ("input", "output"):
-            if operation.get(io):
-                operation_shapes.add(operation[io]["shape"])
-    for name, shape in model_shapes.items():
-        if shape.get("type") != "structure" or name in operation_shapes or name in model_operations:
-            continue
-        alias = re.match(r"(\w+)(?:Input|Output)$", name)
-        if LEGACY_SHAPE_RENAMES.get(name) in model_classes:
-            shapes[name] = LEGACY_SHAPE_RENAMES[name]
-        elif name not in model_classes:
-            # Dropped by the generator because no operation uses it. A dropped <Op>Result that has
-            # the same members as the operation's output is documented by the operation's result class.
-            result_of = re.match(r"(\w+)Result$", name)
-            operation = result_of.group(1) if result_of else None
-            output = model_operations.get(operation, {}).get("output") if operation else None
-            same = output and set(model_shapes.get(output["shape"], {}).get("members", {})) == \
-                set(shape.get("members", {}))
-            shapes[name] = result_class_of(operation, operations, requests, results) if same else ""
-        elif alias and alias.group(1) in model_operations:
-            # A data type named like an operation's <Op>Input/<Op>Output alias keeps its own page.
-            shapes[name] = name
-    return [namespace, client_class, operations, requests, results, shapes]
 
+def module_pages(namespace, names):
+    """{name: Doxygen page of its class, or "" for the client page}"""
+    return dict((name, doxygen_class_page("Aws::" + namespace + "::Model::" + cls) if cls else "")
+                for name, cls in names.items())
+
+
+# --- Putting it together -------------------------------------------------------------------------
 
 def generate_crosslink_data(api_definitions_path, generated_source_path):
+    """{"uids": {uid: module directory},
+        "modules": {module directory: {"client_page": page, "pages": {name: page or ""}}}}"""
     service_map = load_service_map(api_definitions_path)
     uids = {}
     latest_model = {}  # module directory -> (model date, model)
 
     for filename in sorted(os.listdir(api_definitions_path)):
-        match = SERVICE_MODEL_FILENAME_PATTERN.match(filename)
-        if not match:
+        parsed = parse_model_filename(filename)
+        if parsed is None:
             continue
+        service, date = parsed
         with codecs.open(os.path.join(api_definitions_path, filename), "rb", "utf-8") as f:
             model = json.load(f)
         uid = model["metadata"].get("uid")
         if not uid:
             continue
-        directory = ModelUtils._resolve_service_key(match.group("service"), filename, api_definitions_path,
-                                                    service_map)
+        directory = ModelUtils._resolve_service_key(service, filename, api_definitions_path, service_map)
         uids[uid] = directory
         # The client is generated from the newest model; older uids link to the same pages.
-        date = match.group("date")
         if directory not in latest_model or latest_model[directory][0] < date:
             latest_model[directory] = (date, model)
 
     modules = {}
     skipped = []
     for directory, (_, model) in sorted(latest_model.items()):
-        generated = read_generated_client(os.path.join(generated_source_path, "aws-cpp-sdk-" + directory))
+        generated = read_generated_module(os.path.join(generated_source_path, "aws-cpp-sdk-" + directory))
         if generated is None:
             skipped.append("aws-cpp-sdk-" + directory)
             continue
-        modules[directory] = module_entry(model, generated)
+        namespace, client_class, model_classes = generated
+        modules[directory] = {
+            "client_page": doxygen_class_page("Aws::" + namespace + "::" + client_class),
+            "pages": module_pages(namespace, module_names(model, model_classes)),
+        }
 
     if skipped:
         print("No generated client, links will go to the index page: " + ", ".join(skipped), file=sys.stderr)
@@ -198,14 +290,14 @@ def compact_json(value):
 def write_crosslink_files(api_definitions_path, generated_source_path, template_path, output_path, data_path):
     """Write the redirect page and one data file per module (<data_path>/<module directory>.json).
 
-    The page holds only what every link needs: uid -> module directory, and each module's
-    namespace and client class. It fetches the module's file for the names, which keeps the page
+    The page holds only what every link needs: uid -> module directory, and each module's client
+    page. It fetches the module's file, {name: page}, for links with a name, which keeps the page
     small; the data directory must be published as "crosslink/" next to the page.
     """
     data = generate_crosslink_data(api_definitions_path, generated_source_path)
     page_data = {
         "uids": data["uids"],
-        "clients": dict((d, module[:2]) for d, module in data["modules"].items()),
+        "clients": dict((d, m["client_page"]) for d, m in data["modules"].items()),
     }
     with codecs.open(template_path, "rb", "utf-8") as redirect_template:
         template = redirect_template.read()
@@ -221,7 +313,7 @@ def write_crosslink_files(api_definitions_path, generated_source_path, template_
         os.remove(stale)
     for directory, module in data["modules"].items():
         with codecs.open(os.path.join(data_path, directory + ".json"), "w", "utf-8") as module_output:
-            module_output.write(compact_json(module[2:]))
+            module_output.write(compact_json(module["pages"]))
 
 
 def main():
