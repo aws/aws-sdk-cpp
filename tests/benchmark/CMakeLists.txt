@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0.
 #
 
+aws_sdk_skip_unless_built(AWS::s3 AWS::s3-crt AWS::monitoring)
+
 add_executable(benchmark benchmark.cpp
         src/Configuration.cpp
         src/TestDelegator.cpp

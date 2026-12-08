@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0.
 #
 
+aws_sdk_skip_unless_built(AWS::s3 AWS::dynamodb)
+
 include(FetchContent)
 FetchContent_Declare(
         cxxopts

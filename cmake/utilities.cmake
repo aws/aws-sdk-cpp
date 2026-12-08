@@ -95,10 +95,33 @@ function(aws_sdk_library name)
 endfunction()
 
 #[[
-Defines a test executable and registers it with ctest under LABELS, which defaults to unit. SOURCES defaults to the
-.cpp files in the current directory. LINK lists the libraries the test needs besides testing-resources.
+Ends the calling CMakeLists.txt early, so the directory adds nothing, unless every AWS::<name> among the arguments is
+in the build. Other arguments are ignored, so a test's LINK list can be passed as is.
 ]]
-function(aws_sdk_test name)
+macro(aws_sdk_skip_unless_built)
+    foreach (_aws_sdk_required ${ARGN})
+        if (_aws_sdk_required MATCHES "^AWS::" AND NOT TARGET ${_aws_sdk_required})
+            message(VERBOSE "Skipping ${CMAKE_CURRENT_SOURCE_DIR}, which needs ${_aws_sdk_required}")
+            return()
+        endif ()
+    endforeach ()
+endmacro()
+
+#[[
+Defines a test executable and registers it with ctest under LABELS, which defaults to unit. SOURCES defaults to the
+.cpp files in the current directory. LINK lists the libraries the test needs besides testing-resources. When an SDK
+component in LINK isn't in the build, the rest of the calling CMakeLists.txt is skipped.
+]]
+macro(aws_sdk_test name)
+    cmake_parse_arguments(_AWS_SDK_TEST "" "" "LINK" ${ARGN})
+    aws_sdk_skip_unless_built(${_AWS_SDK_TEST_LINK})
+    _aws_sdk_add_test(${name} ${ARGN})
+endmacro()
+
+#[[
+Creates the test aws_sdk_test() describes.
+]]
+function(_aws_sdk_add_test name)
     cmake_parse_arguments(ARG "" "WORKING_DIRECTORY" "SOURCES;LINK;LABELS" ${ARGN})
     if (NOT ARG_SOURCES)
         file(GLOB ARG_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
