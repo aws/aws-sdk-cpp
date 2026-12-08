@@ -70,10 +70,10 @@ protected:
     std::shared_ptr<MockHttpClient> mockHttpClient;
     std::shared_ptr<MockHttpClientFactory> mockHttpClientFactory;
     Aws::UniquePtr<MockAWSClient> client;
+    ClientConfiguration config;
 
     virtual void SetUp()
     {
-        ClientConfiguration config;
         config.scheme = Scheme::HTTP;
         config.connectTimeoutMs = 30000;
         config.requestTimeoutMs = 30000;
@@ -218,18 +218,9 @@ TEST_F(AWSClientTestSuite, TestCreateHttpRequestWithIpV6KeepsEndpointWhenPortInU
     ASSERT_STREQ("http://[fd00:ec2::254]:8080/latest/meta-data/placement/availability-zone", parsedUri.c_str());
 }
 
-static ClientConfiguration MissingCredentialsTestConfig()
-{
-    ClientConfiguration config;
-    config.scheme = Scheme::HTTP;
-    config.retryStrategy = Aws::MakeShared<CountedRetryStrategy>(ALLOCATION_TAG);
-    return config;
-}
-
 TEST_F(AWSClientTestSuite, TestMissingCredentialsFailBeforeSending)
 {
-    MockAWSClient emptyCredentialsClient(MissingCredentialsTestConfig(),
-        Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
+    MockAWSClient emptyCredentialsClient(config, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
     QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
     AmazonWebServiceRequestMock request;
     auto outcome = emptyCredentialsClient.MakeRequest(request);
@@ -241,7 +232,7 @@ TEST_F(AWSClientTestSuite, TestMissingCredentialsFailBeforeSending)
 
 TEST_F(AWSClientTestSuite, TestAnonymousCredentialsSendUnsigned)
 {
-    MockAWSClient anonymousClient(MissingCredentialsTestConfig(), Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
+    MockAWSClient anonymousClient(config, Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
     QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
     AmazonWebServiceRequestMock request;
     auto outcome = anonymousClient.MakeRequest(request);

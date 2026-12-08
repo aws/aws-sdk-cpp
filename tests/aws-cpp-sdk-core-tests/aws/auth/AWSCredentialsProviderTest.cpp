@@ -1591,9 +1591,8 @@ TEST_F(EnvironmentModifyingTest, TestChainFallsToIMDSWhenOtherProvidersFail)
     // Without actual IMDS endpoint, will return empty or cached credentials
     EXPECT_TRUE(creds.IsEmpty() || !creds.GetAWSAccessKeyId().empty());
 }
-class AnonymousCredentialsTest : public Aws::Testing::AwsCppSdkGTestSuite
-{
-};
+
+class AnonymousCredentialsTest : public Aws::Testing::AwsCppSdkGTestSuite {};
 
 TEST_F(AnonymousCredentialsTest, AnonymousProviderReturnsAnonymousCredentials)
 {
@@ -1605,7 +1604,6 @@ TEST_F(AnonymousCredentialsTest, AnonymousProviderReturnsAnonymousCredentials)
 
 TEST_F(AnonymousCredentialsTest, EmptyCredentialsAreNotAnonymous)
 {
-    // Empty credentials without the marker mean no credentials were found.
     EXPECT_FALSE(AWSCredentials().IsAnonymous());
     EXPECT_FALSE(AWSCredentials("", "").IsAnonymous());
 }

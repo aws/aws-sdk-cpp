@@ -6,16 +6,16 @@
 #include <aws/core/auth/AWSCredentials.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
+#include <aws/core/auth/signer/AWSAuthV4Signer.h>
 #include <aws/core/http/standard/StandardHttpRequest.h>
 #include <aws/testing/AwsCppSdkGTestSuite.h>
-// The resolver headers below use DefaultAuthSchemeResolverParameters without including it.
+// Must come before the resolver headers, which use DefaultAuthSchemeResolverParameters without including it.
 #include <smithy/identity/auth/AuthSchemeResolverBase.h>
 #include <smithy/identity/identity/AwsCredentialIdentity.h>
 #include <smithy/identity/resolver/built-in/AwsCredentialsProviderIdentityResolver.h>
 #include <smithy/identity/resolver/built-in/DefaultAwsCredentialIdentityResolver.h>
 #include <smithy/identity/resolver/built-in/NoAuthIdentityResolver.h>
 #include <smithy/identity/resolver/built-in/SimpleAwsCredentialIdentityResolver.h>
-#include <aws/core/auth/signer/AWSAuthV4Signer.h>
 #include <smithy/identity/signer/built-in/SigV4Signer.h>
 #include <smithy/identity/signer/built-in/SigV4aSigner.h>
 
@@ -23,16 +23,24 @@ using namespace Aws::Auth;
 
 namespace {
 const char ALLOCATION_TAG[] = "AnonymousIdentityTest";
+const char MISSING_CREDENTIALS_MESSAGE[] = "No AWS credentials found from the configured credentials provider";
 
-// A chain with no providers stands in for a default chain that found nothing.
 class EmptyCredentialsProviderChain : public AWSCredentialsProviderChain {};
+
+std::shared_ptr<Aws::Http::HttpRequest> MakeTestRequest() {
+  return Aws::MakeShared<Aws::Http::Standard::StandardHttpRequest>(
+      ALLOCATION_TAG, Aws::Http::URI("https://a-public-bucket.s3.us-east-1.amazonaws.com/"), Aws::Http::HttpMethod::HTTP_GET);
+}
+
+std::shared_ptr<Aws::Client::AWSAuthV4Signer> MakeLegacySigner(const AWSCredentials& credentials) {
+  return Aws::MakeShared<Aws::Client::AWSAuthV4Signer>(ALLOCATION_TAG,
+      Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials), "s3", "us-east-1");
+}
 }  // namespace
 
-// The anonymous marker has to survive the trip from AWSCredentials into the smithy identity and back,
-// otherwise smithy-based clients would treat anonymous access as missing credentials.
 class AnonymousIdentityTest : public Aws::Testing::AwsCppSdkGTestSuite {};
 
-TEST_F(AnonymousIdentityTest, AnonymousIdentityWithKeysIsNotAnonymous) {
+TEST_F(AnonymousIdentityTest, OnlyAnonymousIdentityIsAnonymous) {
   EXPECT_TRUE(smithy::AwsCredentialIdentity::Anonymous().isAnonymous());
   EXPECT_FALSE(smithy::AwsCredentialIdentity().isAnonymous());
   EXPECT_FALSE(smithy::AwsCredentialIdentity("AKIDEXAMPLE", "secret", {}, {}, {}).isAnonymous());
@@ -57,14 +65,14 @@ TEST_F(AnonymousIdentityTest, ChainThatFoundNothingFails) {
   const auto outcome = resolver.getIdentity({}, {});
   ASSERT_FALSE(outcome.IsSuccess());
   EXPECT_EQ(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, outcome.GetError().GetErrorType());
-  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find(MISSING_CREDENTIALS_MESSAGE));
 }
 
 TEST_F(AnonymousIdentityTest, ProviderResolverFailsWithoutCredentials) {
   smithy::AwsCredentialsProviderIdentityResolver resolver(Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
   const auto outcome = resolver.getIdentity({}, {});
   ASSERT_FALSE(outcome.IsSuccess());
-  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("No AWS credentials found from the configured credentials provider"));
+  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find(MISSING_CREDENTIALS_MESSAGE));
 }
 
 TEST_F(AnonymousIdentityTest, ProviderResolverFailsWithPartialCredentials) {
@@ -98,29 +106,6 @@ TEST_F(AnonymousIdentityTest, NoAuthResolverReturnsAnonymousIdentity) {
   EXPECT_TRUE(outcome.GetResult()->isAnonymous());
 }
 
-TEST_F(AnonymousIdentityTest, SigV4SignerSendsAnonymousRequestsUnsigned) {
-  smithy::AwsSigV4Signer signer("s3", "us-east-1");
-  auto request = Aws::MakeShared<Aws::Http::Standard::StandardHttpRequest>(
-      ALLOCATION_TAG, Aws::Http::URI("https://a-public-bucket.s3.us-east-1.amazonaws.com/"), Aws::Http::HttpMethod::HTTP_GET);
-
-  const auto outcome = signer.sign(request, smithy::AwsCredentialIdentity::Anonymous(), {});
-  ASSERT_TRUE(outcome.IsSuccess());
-  EXPECT_FALSE(request->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
-}
-
-namespace {
-std::shared_ptr<Aws::Http::HttpRequest> MakeTestRequest() {
-  return Aws::MakeShared<Aws::Http::Standard::StandardHttpRequest>(
-      ALLOCATION_TAG, Aws::Http::URI("https://a-public-bucket.s3.us-east-1.amazonaws.com/"), Aws::Http::HttpMethod::HTTP_GET);
-}
-
-std::shared_ptr<Aws::Client::AWSAuthV4Signer> MakeLegacySigner(const AWSCredentials& credentials) {
-  return Aws::MakeShared<Aws::Client::AWSAuthV4Signer>(ALLOCATION_TAG,
-      Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials), "s3", "us-east-1");
-}
-}  // namespace
-
-// Signers send anonymous requests unsigned, fail when no credentials were found, and sign when keys are present.
 class SignerCredentialsTest : public Aws::Testing::AwsCppSdkGTestSuite {};
 
 TEST_F(SignerCredentialsTest, LegacySignerSendsAnonymousRequestsUnsigned) {
@@ -162,6 +147,13 @@ TEST_F(SignerCredentialsTest, LegacyPresignSignsWithCredentials) {
   auto request = MakeTestRequest();
   EXPECT_TRUE(MakeLegacySigner(AWSCredentials("AKIDEXAMPLE", "secret"))->PresignRequest(*request, 900));
   EXPECT_NE(Aws::String::npos, request->GetURIString().find("X-Amz-Signature"));
+}
+
+TEST_F(SignerCredentialsTest, SmithySigV4SignerSendsAnonymousRequestsUnsigned) {
+  smithy::AwsSigV4Signer signer("s3", "us-east-1");
+  auto request = MakeTestRequest();
+  EXPECT_TRUE(signer.sign(request, smithy::AwsCredentialIdentity::Anonymous(), {}).IsSuccess());
+  EXPECT_FALSE(request->HasHeader(Aws::Http::AUTHORIZATION_HEADER));
 }
 
 TEST_F(SignerCredentialsTest, SmithySigV4SignerFailsWithoutCredentials) {

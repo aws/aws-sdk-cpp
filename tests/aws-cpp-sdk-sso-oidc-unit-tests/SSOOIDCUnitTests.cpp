@@ -73,6 +73,13 @@ class SSOOIDCUnitTest : public testing::Test {
     mockHttpClient_->AddResponseToReturn(mockResponse);
   }
 
+  static std::shared_ptr<SSOOIDCClient> MakeClientWithoutCredentials() {
+    SSOOIDCClientConfiguration config;
+    config.region = "us-west-2";
+    return Aws::MakeShared<SSOOIDCClient>(ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()),
+                                          Aws::MakeShared<SSOOIDCEndpointProvider>(ALLOCATION_TAG), config);
+  }
+
   static SDKOptions options_;
   static std::shared_ptr<MockHttpClient> mockHttpClient_;
   static std::shared_ptr<MockHttpClientFactory> mockClientFactory_;
@@ -141,13 +148,10 @@ TEST_F(SSOOIDCUnitTest, CreateTokenWithIAMMustBeSigned) {
 }
 
 TEST_F(SSOOIDCUnitTest, UnsignedOperationWorksWithoutCredentials) {
-  SSOOIDCClientConfiguration config;
-  config.region = "us-west-2";
-  SSOOIDCClient client(Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()),
-                       Aws::MakeShared<SSOOIDCEndpointProvider>(ALLOCATION_TAG), config);
+  auto client = MakeClientWithoutCredentials();
   EnqueueOkResponse();
 
-  AWS_EXPECT_SUCCESS(client.CreateToken(CreateTokenRequest()
+  AWS_EXPECT_SUCCESS(client->CreateToken(CreateTokenRequest()
                                             .WithClientId("client-id")
                                             .WithClientSecret("client-secret")
                                             .WithGrantType("authorization_code")
@@ -157,12 +161,9 @@ TEST_F(SSOOIDCUnitTest, UnsignedOperationWorksWithoutCredentials) {
 }
 
 TEST_F(SSOOIDCUnitTest, SignedOperationFailsWithoutCredentials) {
-  SSOOIDCClientConfiguration config;
-  config.region = "us-west-2";
-  SSOOIDCClient client(Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()),
-                       Aws::MakeShared<SSOOIDCEndpointProvider>(ALLOCATION_TAG), config);
+  auto client = MakeClientWithoutCredentials();
 
-  const auto outcome = client.CreateTokenWithIAM(CreateTokenWithIAMRequest()
+  const auto outcome = client->CreateTokenWithIAM(CreateTokenWithIAMRequest()
                                                      .WithClientId("client-id")
                                                      .WithGrantType("authorization_code")
                                                      .WithCode("auth-code"));
