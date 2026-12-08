@@ -6,6 +6,8 @@ include(FetchContent)
 
 set(AWSSDK_CRT_VERSION "v0.44.4")
 set(AWSSDK_CRT_COMMIT "07b1d9a9c0ba16551f6184739fd19f2d0f2f986d")
+set(AWSSDK_ZLIB_VERSION "v1.4")
+set(AWSSDK_ZLIB_COMMIT "99623ef7097352da7993ba614161fd6a311e046e")
 set(AWSSDK_GTEST_VERSION "v1.15.2")
 set(AWSSDK_GTEST_COMMIT "b514bdc898e2951020cbdca1304b75f5950d1f59")
 
@@ -78,13 +80,45 @@ function(aws_sdk_find_or_fetch_gtest)
     endif ()
 endfunction()
 
-find_package(ZLIB)
-if (ZLIB_FOUND)
-    set(AWSSDK_HAS_ZLIB ON)
-else ()
-    set(AWSSDK_HAS_ZLIB OFF)
-    message(STATUS "zlib not found, so request compression is off")
-endif ()
+#[[
+Finds an installed zlib, or fetches the pinned release and builds it with the SDK. Either way, the SDK links ZLIB::ZLIB.
+Sets AWSSDK_ZLIB_FETCHED in the caller so the installed package config knows how to find zlib again.
+]]
+function(aws_sdk_find_or_fetch_zlib)
+    if (NOT DEFINED FETCHCONTENT_SOURCE_DIR_ZLIB)
+        if (CMAKE_REQUIRE_FIND_PACKAGE_ZLIB)
+            find_package(ZLIB REQUIRED)
+        else ()
+            find_package(ZLIB QUIET)
+        endif ()
+        if (ZLIB_FOUND)
+            message(STATUS "zlib: using ${ZLIB_VERSION_STRING} from ${ZLIB_LIBRARIES}")
+            set(AWSSDK_ZLIB_FETCHED OFF PARENT_SCOPE)
+            return()
+        endif ()
+    endif ()
+
+    message(STATUS "zlib: building ${AWSSDK_ZLIB_VERSION} with the SDK")
+    FetchContent_Declare(zlib
+            GIT_REPOSITORY https://github.com/madler/zlib.git
+            GIT_TAG ${AWSSDK_ZLIB_COMMIT})
+    set(ZLIB_BUILD_TESTING OFF)
+    if (BUILD_SHARED_LIBS)
+        set(ZLIB_BUILD_SHARED ON)
+        set(ZLIB_BUILD_STATIC OFF)
+    else ()
+        set(ZLIB_BUILD_SHARED OFF)
+        set(ZLIB_BUILD_STATIC ON)
+    endif ()
+    set(CMAKE_UNITY_BUILD OFF)
+    FetchContent_MakeAvailable(zlib)
+    if (NOT TARGET ZLIB::ZLIB)
+        add_library(ZLIB::ZLIB ALIAS zlibstatic)
+    endif ()
+    set(AWSSDK_ZLIB_FETCHED ON PARENT_SCOPE)
+endfunction()
+
+aws_sdk_find_or_fetch_zlib()
 
 if (BUILD_OPTEL)
     find_package(opentelemetry-cpp CONFIG REQUIRED)

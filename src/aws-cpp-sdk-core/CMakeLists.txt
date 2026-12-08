@@ -199,10 +199,8 @@ target_link_libraries(aws-cpp-sdk-core
         PUBLIC AWS::aws-crt-cpp ${AWSSDK_PLATFORM_LIBS}
         PRIVATE ${core_private_libs})
 
-if (AWSSDK_HAS_ZLIB)
-    target_compile_definitions(aws-cpp-sdk-core PUBLIC ENABLED_ZLIB_REQUEST_COMPRESSION)
-    target_link_libraries(aws-cpp-sdk-core PRIVATE ZLIB::ZLIB)
-endif ()
+target_compile_definitions(aws-cpp-sdk-core PUBLIC ENABLED_ZLIB_REQUEST_COMPRESSION)
+target_link_libraries(aws-cpp-sdk-core PRIVATE ZLIB::ZLIB)
 
 if (BUILD_OPTEL)
     target_include_directories(aws-cpp-sdk-core PRIVATE ${OPENTELEMETRY_CPP_INCLUDE_DIRS})
@@ -226,7 +224,11 @@ string(APPEND core_preamble
 if (NOT PLATFORM_WINDOWS)
     string(APPEND core_preamble "find_dependency(Threads)\n")
 endif ()
-if (AWSSDK_HAS_ZLIB)
+if (AWSSDK_ZLIB_FETCHED AND BUILD_SHARED_LIBS)
+    string(APPEND core_preamble "find_dependency(ZLIB CONFIG COMPONENTS shared)\n")
+elseif (AWSSDK_ZLIB_FETCHED)
+    string(APPEND core_preamble "find_dependency(ZLIB CONFIG COMPONENTS static)\n")
+else ()
     string(APPEND core_preamble "find_dependency(ZLIB)\n")
 endif ()
 if (TARGET CURL::libcurl)

@@ -88,7 +88,7 @@ These options were removed in 1.12. Passing one fails the configure step, and a 
 | `ENABLE_ADDRESS_SANITIZER` | `CMAKE_CXX_FLAGS=-fsanitize=address` |
 | `AWS_SDK_WARNINGS_ARE_ERRORS` | `CMAKE_CXX_FLAGS`, for example `-Werror` or `/WX` |
 | `REGENERATE_CLIENTS`, `REGENERATE_DEFAULTS`, `ENABLE_VIRTUAL_OPERATIONS`, `ADD_CUSTOM_CLIENTS` | `tools/scripts/run_code_generation.py` |
-| `ENABLE_ZLIB_REQUEST_COMPRESSION` | Nothing, request compression is on whenever zlib is found |
+| `ENABLE_ZLIB_REQUEST_COMPRESSION` | Nothing, request compression is always on |
 | `DISABLE_INTERNAL_IMDSV1_CALLS` | `ClientConfiguration::disableImdsV1` or `AWS_EC2_METADATA_V1_DISABLED` at runtime |
 | `AWS_USER_AGENT_CUSTOMIZATION` | `ClientConfiguration::appId` at runtime |
 | `AWS_APPSTORE_SAFE` | Nothing, the SDK no longer calls CommonCrypto |

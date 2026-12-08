@@ -31,7 +31,7 @@ set(_AWSSDK_REMOVED_OPTIONS
         "REGENERATE_DEFAULTS|tools/scripts/run_code_generation.py"
         "ENABLE_VIRTUAL_OPERATIONS|tools/scripts/run_code_generation.py"
         "ADD_CUSTOM_CLIENTS|tools/scripts/run_code_generation.py"
-        "ENABLE_ZLIB_REQUEST_COMPRESSION|nothing, request compression is on whenever zlib is found"
+        "ENABLE_ZLIB_REQUEST_COMPRESSION|nothing, request compression is always on"
         "DISABLE_INTERNAL_IMDSV1_CALLS|ClientConfiguration::disableImdsV1 or AWS_EC2_METADATA_V1_DISABLED at runtime"
         "AWS_USER_AGENT_CUSTOMIZATION|ClientConfiguration::appId at runtime"
         "AWS_APPSTORE_SAFE|nothing, the SDK no longer calls CommonCrypto"

@@ -85,12 +85,7 @@ Debian based Linux distributions example:
 RPM based Linux distributions example:
    `sudo [yum|dnf|zypper] install libcurl-devel`
 
-### **Zlib (Optional, for Request Compression)**
-
-Zlib is **optional**. When CMake finds it, the SDK can compress requests to the AWS services that support gzip. Without it, request compression is off. To install zlib:
-
-* **Debian/Ubuntu:** `sudo apt-get install zlib1g-dev`
-* **RPM-based systems:** `sudo yum install zlib-devel` or `sudo dnf install zlib-devel`
+The SDK compresses requests with zlib for the AWS services that support gzip. Like the CRT, it uses an installed zlib when CMake finds one and otherwise downloads it while configuring.
 
 ### Building for MacOS
 
