@@ -42,43 +42,26 @@ class TestEndpointProvider : public Aws::Endpoint::EndpointProviderBase<> {
 };
 
 // A result with one string member, shaped like a generated schema-serde result.
-class NameResult {
+// A result that is its own schema-serde shape, as generated results are.
+class NameResult : public smithy::schema::SerializableStruct {
  public:
-  NameResult() = default;
-  explicit NameResult(const RawResult& raw) : m_status(raw.GetResponseCode()) {}
+  NameResult() : m_schema(Schema::StructureBuilder("NameResult").PutMember("name", Schema::CreateString("name")).Build()) {}
+  explicit NameResult(const RawResult& raw) : NameResult() { m_status = raw.GetResponseCode(); }
   const Aws::String& GetName() const { return m_name; }
   Aws::Http::HttpResponseCode GetStatus() const { return m_status; }
 
-  Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeOutput() { return Aws::MakeUnique<Adapter>(SERVICE_NAME, *this); }
+  const Schema& GetSchema() const override { return *m_schema; }
+  void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
+  void From(const Schema& member, smithy::schema::ShapeDeserializer& deserializer) override {
+    if (const auto value = deserializer.ReadString(member)) {
+      m_name = *value;
+    }
+  }
 
  private:
-  class Adapter final : public smithy::schema::SerializableStruct {
-   public:
-    explicit Adapter(NameResult& result)
-        : m_result(result), m_schema(Schema::StructureBuilder("NameResult").PutMember("name", Schema::CreateString("name")).Build()) {}
-    const Schema& GetSchema() const override { return *m_schema; }
-    void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
-    void From(const Schema& member, smithy::schema::ShapeDeserializer& deserializer) override {
-      if (const auto value = deserializer.ReadString(member)) {
-        m_result.m_name = *value;
-      }
-    }
-
-   private:
-    NameResult& m_result;
-    std::shared_ptr<const Schema> m_schema;
-  };
-
+  std::shared_ptr<const Schema> m_schema;
   Aws::String m_name;
   Aws::Http::HttpResponseCode m_status = Aws::Http::HttpResponseCode::REQUEST_NOT_MADE;
-};
-
-// A result whose adapter is missing.
-class NoAdapterResult {
- public:
-  NoAdapterResult() = default;
-  explicit NoAdapterResult(const RawResult&) {}
-  Aws::UniquePtr<smithy::schema::SerializableStruct> GetSchemaSerdeOutput() { return nullptr; }
 };
 
 class TestClient
@@ -132,12 +115,6 @@ TEST_F(BuildOperationResultTest, OperationWithoutOutputChecksTheBody) {
 
 TEST_F(BuildOperationResultTest, FailsWithoutAProtocol) {
   auto outcome = TestClient(false).BuildOperationResult<NameResult>(Raw(R"({"name":"value"})"), OperationRequestContext{"Op", "1"});
-  ASSERT_FALSE(outcome.IsSuccess());
-  EXPECT_EQ(Aws::Client::CoreErrors::INTERNAL_FAILURE, outcome.GetError().GetErrorType());
-}
-
-TEST_F(BuildOperationResultTest, FailsWithoutAnAdapter) {
-  auto outcome = TestClient(true).BuildOperationResult<NoAdapterResult>(Raw("{}"), OperationRequestContext{"Op", "1"});
   ASSERT_FALSE(outcome.IsSuccess());
   EXPECT_EQ(Aws::Client::CoreErrors::INTERNAL_FAILURE, outcome.GetError().GetErrorType());
 }

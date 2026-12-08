@@ -232,17 +232,9 @@ AwsSmithyClientBase::BuildHttpRequest(const std::shared_ptr<AwsSmithyClientAsync
         }
         else
         {
-            // A schema-serde request: the client's protocol builds the HTTP request parts from its schema.
-            auto schemaSerdeInput = pRequest->GetSchemaSerdeInput();
-            if (m_clientProtocol && schemaSerdeInput) {
-                auto partsOutcome = m_clientProtocol->SerializeHttpRequest(pRequest->GetSchemaSerdeContext(), *schemaSerdeInput);
-                if (!partsOutcome.IsSuccess()) {
-                    AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG,
-                                        "schema-serde request serialization failed: " << partsOutcome.GetError().GetMessage());
-                    pRequestCtx->m_requestBuildError = partsOutcome.GetError();
-                    return nullptr;
-                }
-                const smithy::schema::HttpRequestParts& parts = partsOutcome.GetResult();
+            // A schema-serde request: the protocol built its HTTP parts once; place them on this attempt's endpoint.
+            if (pRequestCtx->m_httpRequestParts) {
+                const smithy::schema::HttpRequestParts& parts = *pRequestCtx->m_httpRequestParts;
                 // As in C2J, the host with its @endpoint prefix must be a valid host name.
                 if (!parts.hostPrefix.empty() && IsHostPrefixInjectionEnabled() &&
                     !Aws::Utils::IsValidHost(parts.hostPrefix + httpRequest->GetUri().GetAuthority())) {
@@ -352,9 +344,11 @@ void AwsSmithyClientBase::MakeRequestAsync(Aws::AmazonWebServiceRequest const* c
                                            EndpointUpdateCallback&& endpointCallback,
                                            ResponseHandlerFunc&& responseHandler,
                                            AuthResolvedCallback&& authCallback,
-                                           std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor) const
+                                           std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
+                                           std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const
 {
-    const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback), std::move(pExecutor));
+    const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback),
+                                                  std::move(pExecutor), std::move(httpRequestParts));
     if (!pRequestCtx)
     {
         return;
@@ -372,7 +366,8 @@ std::shared_ptr<AwsSmithyClientAsyncRequestContext> AwsSmithyClientBase::CreateR
                                                                                               EndpointUpdateCallback&& endpointCallback,
                                                                                               ResponseHandlerFunc&& responseHandler,
                                                                                               AuthResolvedCallback&& authCallback,
-                                                                                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor) const
+                                                                                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
+                                                                                              std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const
 {
     if (!pExecutor)
     {
@@ -397,6 +392,7 @@ std::shared_ptr<AwsSmithyClientAsyncRequestContext> AwsSmithyClientBase::CreateR
           } );
         return nullptr;
     }
+    pRequestCtx->m_httpRequestParts = std::move(httpRequestParts);
 
     pRequestCtx->m_method = method;
     ResponseHandlerFunc modifiedResponseHandler = [&](HttpResponseOutcome&& outcome){
@@ -845,7 +841,8 @@ AwsSmithyClientBase::MakeRequestSync(Aws::AmazonWebServiceRequest const * const 
                                      const char* requestName,
                                      Aws::Http::HttpMethod method,
                                      EndpointUpdateCallback&& endpointCallback,
-                                     AuthResolvedCallback&& authCallback = nullptr) const
+                                     AuthResolvedCallback&& authCallback,
+                                     std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const
 {
     std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = Aws::MakeShared<Aws::Utils::Threading::SameThreadExecutor>(AWS_SMITHY_CLIENT_LOG);
     assert(pExecutor);
@@ -858,7 +855,8 @@ AwsSmithyClientBase::MakeRequestSync(Aws::AmazonWebServiceRequest const * const 
 
     pExecutor->Submit([&]()
     {
-        if (const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback), pExecutor))
+        if (const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback),
+                                                          pExecutor, std::move(httpRequestParts)))
         {
             RunAttemptsBlocking(pRequestCtx);
         }
@@ -881,7 +879,8 @@ void AwsSmithyClientBase::EnableRequestProcessing()
 AwsSmithyClientBase::StreamOutcome AwsSmithyClientBase::MakeRequestWithUnparsedResponse(Aws::AmazonWebServiceRequest const * const request,
                                 const char* requestName,
                                 Aws::Http::HttpMethod method,
-                                EndpointUpdateCallback&& endpointCallback
+                                EndpointUpdateCallback&& endpointCallback,
+                                std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts
                                 ) const
 {
     if (const auto asyncOperationState = request ? Aws::Client::ProtocolAsyncOperationState<StreamOutcome>::Take(*request) : nullptr)
@@ -891,11 +890,11 @@ AwsSmithyClientBase::StreamOutcome AwsSmithyClientBase::MakeRequestWithUnparsedR
             {
                 asyncOperationState->Complete(ProcessUnparsedResponse(httpResponseOutcome));
             },
-            nullptr, m_clientConfig->executor);
+            nullptr, m_clientConfig->executor, std::move(httpRequestParts));
         return StreamOutcome(ClientError(CoreErrors::INTERNAL_FAILURE, "", "Request continues on the async request path", false));
     }
 
-    auto httpResponseOutcome = MakeRequestSync(request, requestName, method, std::move(endpointCallback));
+    auto httpResponseOutcome = MakeRequestSync(request, requestName, method, std::move(endpointCallback), nullptr, std::move(httpRequestParts));
     return ProcessUnparsedResponse(httpResponseOutcome);
 }
 
