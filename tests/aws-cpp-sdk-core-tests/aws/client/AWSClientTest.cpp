@@ -70,21 +70,21 @@ protected:
     std::shared_ptr<MockHttpClient> mockHttpClient;
     std::shared_ptr<MockHttpClientFactory> mockHttpClientFactory;
     Aws::UniquePtr<MockAWSClient> client;
-    ClientConfiguration config;
+    ClientConfiguration clientConfig;
 
     virtual void SetUp()
     {
-        config.scheme = Scheme::HTTP;
-        config.connectTimeoutMs = 30000;
-        config.requestTimeoutMs = 30000;
+        clientConfig.scheme = Scheme::HTTP;
+        clientConfig.connectTimeoutMs = 30000;
+        clientConfig.requestTimeoutMs = 30000;
         auto countedRetryStrategy = Aws::MakeShared<CountedRetryStrategy>(ALLOCATION_TAG);
-        config.retryStrategy = std::static_pointer_cast<DefaultRetryStrategy>(countedRetryStrategy);
+        clientConfig.retryStrategy = std::static_pointer_cast<DefaultRetryStrategy>(countedRetryStrategy);
 
         mockHttpClient = Aws::MakeShared<MockHttpClient>(ALLOCATION_TAG);
         mockHttpClientFactory = Aws::MakeShared<MockHttpClientFactory>(ALLOCATION_TAG);
         mockHttpClientFactory->SetClient(mockHttpClient);
         SetHttpClientFactory(mockHttpClientFactory);
-        client = Aws::MakeUnique<MockAWSClient>(ALLOCATION_TAG, config);
+        client = Aws::MakeUnique<MockAWSClient>(ALLOCATION_TAG, clientConfig);
     }
 
     void TearDown()
@@ -220,7 +220,7 @@ TEST_F(AWSClientTestSuite, TestCreateHttpRequestWithIpV6KeepsEndpointWhenPortInU
 
 TEST_F(AWSClientTestSuite, TestMissingCredentialsFailBeforeSending)
 {
-    MockAWSClient emptyCredentialsClient(config, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
+    MockAWSClient emptyCredentialsClient(clientConfig, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
     QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
     AmazonWebServiceRequestMock request;
     auto outcome = emptyCredentialsClient.MakeRequest(request);
@@ -232,7 +232,7 @@ TEST_F(AWSClientTestSuite, TestMissingCredentialsFailBeforeSending)
 
 TEST_F(AWSClientTestSuite, TestAnonymousCredentialsSendUnsigned)
 {
-    MockAWSClient anonymousClient(config, Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
+    MockAWSClient anonymousClient(clientConfig, Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
     QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
     AmazonWebServiceRequestMock request;
     auto outcome = anonymousClient.MakeRequest(request);

@@ -24,8 +24,6 @@
 #include <string.h>
 #include <climits>
 
-const char Aws::Auth::MISSING_CREDENTIALS_MESSAGE[] = "No AWS credentials found in the credentials provider chain. To send unsigned requests, use AnonymousAWSCredentialsProvider.";
-
 using namespace Aws::Utils;
 using namespace Aws::Utils::Logging;
 using namespace Aws::Auth;

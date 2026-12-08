@@ -17,7 +17,7 @@ namespace Aws
         /**
          * Error message for a request that can't be signed because no credentials were found.
          */
-        AWS_CORE_API extern const char MISSING_CREDENTIALS_MESSAGE[];
+        constexpr char MISSING_CREDENTIALS_MESSAGE[] = "No AWS credentials found in the credentials provider chain. To send unsigned requests, use AnonymousAWSCredentialsProvider.";
 
         /**
          * Context class for credential resolution that tracks features used during credential retrieval.
