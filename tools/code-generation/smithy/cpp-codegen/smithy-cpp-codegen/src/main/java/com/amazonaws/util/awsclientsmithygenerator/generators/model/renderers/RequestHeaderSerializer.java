@@ -124,6 +124,9 @@ public final class RequestHeaderSerializer {
             String dateFormat = format.equals("date-time") ? "ISO_8601" : "RFC822";
             return valueExpr + ".ToGmtString(Aws::Utils::DateFormat::" + dateFormat + ")";
         }
+        if (shape.isByteShape()) {
+            return "StringUtils::to_string(static_cast<int>(" + valueExpr + "))";
+        }
         if (CppTypeMapper.isPrimitive(shape)) {
             return "StringUtils::to_string(" + valueExpr + ")";
         }
@@ -134,6 +137,11 @@ public final class RequestHeaderSerializer {
                                          Model model) {
         if (target.isBooleanShape()) {
             writer.write("ss << std::boolalpha << $L;", field);
+            emplaceFromStream(writer, location);
+            return;
+        }
+        if (target.isByteShape()) {
+            writer.write("ss << static_cast<int>($L);", field);
             emplaceFromStream(writer, location);
             return;
         }

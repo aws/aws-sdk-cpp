@@ -7,6 +7,7 @@ package com.amazonaws.util.awsclientsmithygenerator.generators.model.renderers;
 import com.amazonaws.util.awsclientsmithygenerator.generators.CppWriter;
 import org.junit.jupiter.api.Test;
 import software.amazon.smithy.model.Model;
+import software.amazon.smithy.model.shapes.ByteShape;
 import software.amazon.smithy.model.shapes.EnumShape;
 import software.amazon.smithy.model.shapes.ListShape;
 import software.amazon.smithy.model.shapes.MapShape;
@@ -66,6 +67,18 @@ class RequestQuerySerializerTest {
             "ss << EncodingTypeMapper::GetNameForEncodingType(m_encodingType);"), out);
         assertTrue(out.contains("uri.AddQueryStringParameter(\"encoding-type\", ss.str());"), out);
         assertTrue(out.contains("ss.str(\"\");"), out);
+    }
+
+    @Test
+    void byteQuery_streamsAsInt() {
+        ByteShape by = ByteShape.builder().id("com.ex#By").build();
+        StructureShape req = StructureShape.builder().id("com.ex#R")
+            .addMember("Level", by.getId(), b -> b.addTrait(new HttpQueryTrait("level")))
+            .build();
+        Model m = Model.builder().addShapes(by, req).build();
+        String out = render(req, m);
+        assertTrue(out.contains("ss << static_cast<int>(m_level);"), out);
+        assertTrue(out.contains("uri.AddQueryStringParameter(\"level\", ss.str());"), out);
     }
 
     @Test

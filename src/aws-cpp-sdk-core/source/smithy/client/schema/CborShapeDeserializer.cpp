@@ -140,9 +140,21 @@ class CborShapeDeserializer::Impl final : public ShapeDeserializer {
 
   Aws::Crt::Optional<int8_t> ReadByte(const Schema& schema) override { return NarrowInteger<int8_t>(ReadLong(schema)); }
   Aws::Crt::Optional<int16_t> ReadShort(const Schema& schema) override { return NarrowInteger<int16_t>(ReadLong(schema)); }
-  Aws::Crt::Optional<Aws::Crt::BigInteger> ReadBigInteger(const Schema&) override { return m_decoder.PopNextBigIntegerVal(); }
+  Aws::Crt::Optional<Aws::Crt::BigInteger> ReadBigInteger(const Schema&) override {
+    auto val = m_decoder.PopNextBigIntegerVal();
+    if (!val.has_value()) {
+      SkipValue();
+    }
+    return val;
+  }
 
-  Aws::Crt::Optional<Aws::Crt::BigDecimal> ReadBigDecimal(const Schema&) override { return m_decoder.PopNextBigDecimalVal(); }
+  Aws::Crt::Optional<Aws::Crt::BigDecimal> ReadBigDecimal(const Schema&) override {
+    auto val = m_decoder.PopNextBigDecimalVal();
+    if (!val.has_value()) {
+      SkipValue();
+    }
+    return val;
+  }
 
   Aws::Crt::Optional<Aws::String> ReadString(const Schema&) override { return ReadText(); }
 

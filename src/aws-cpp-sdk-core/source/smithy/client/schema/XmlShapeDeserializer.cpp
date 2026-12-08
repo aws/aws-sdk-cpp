@@ -164,7 +164,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   Aws::Crt::Optional<int8_t> ReadByte(const Schema& schema) override { return NarrowInteger<int8_t>(ReadLong(schema)); }
   Aws::Crt::Optional<int16_t> ReadShort(const Schema& schema) override { return NarrowInteger<int16_t>(ReadLong(schema)); }
   Aws::Crt::Optional<Aws::Crt::BigInteger> ReadBigInteger(const Schema&) override {
-    const Aws::String text = CurrentText();
+    const Aws::String text = StringUtils::Trim(CurrentText().c_str());
     if (text.empty()) {
       return {};
     }
@@ -172,7 +172,7 @@ class XmlShapeDeserializer::Impl final : public ShapeDeserializer {
   }
 
   Aws::Crt::Optional<Aws::Crt::BigDecimal> ReadBigDecimal(const Schema&) override {
-    const Aws::String text = CurrentText();
+    const Aws::String text = StringUtils::Trim(CurrentText().c_str());
     if (text.empty()) {
       return {};
     }
