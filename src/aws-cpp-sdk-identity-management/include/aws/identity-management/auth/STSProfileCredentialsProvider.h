@@ -8,9 +8,11 @@
 
 #include <aws/identity-management/IdentityManagment_EXPORTS.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
 
 #include <functional>
 #include <chrono>
+#include <memory>
 
 namespace Aws
 {
@@ -59,22 +61,33 @@ namespace Aws
              */
             AWSCredentials GetAWSCredentials() override;
 
+            /**
+             * Invalidate marks the cached credentials for refresh if they match accessKeyId.
+             */
+            void Invalidate(const Aws::String& accessKeyId) override;
+
         protected:
             void RefreshIfExpired();
-            void Reload() override;
             /**
              * Assumes a role given its ARN. Communication with STS is done through the provided credentials.
              * Returns the assumed role credentials or empty credentials on error.
              */
             AWSCredentials GetCredentialsFromSTS(const AWSCredentials& credentials, const Aws::String& roleARN);
         private:
+            // RetrieveForCache resolves the profile credential chain (assuming roles as needed) for the caching
+            // layer: it returns the resolved credentials, or a recoverable error so the caching layer keeps
+            // serving the previously cached credentials under a backoff instead of dropping them.
+            Aws::Internal::CredentialRetrieveOutcome RetrieveForCache();
             AWSCredentials GetCredentialsFromSTSInternal(const Aws::String& roleArn, Aws::STS::STSClient* client);
 
             Aws::String m_profileName;
-            AWSCredentials m_credentials;
             const std::chrono::minutes m_duration;
-            const std::chrono::milliseconds m_reloadFrequency;
             std::function<Aws::STS::STSClient*(const AWSCredentials&)> m_stsClientFactory;
+            std::shared_ptr<AWSCredentialsProvider> m_cachingProvider;
+            // Error code from the most recent failed AssumeRole in RetrieveForCache, used to classify the
+            // failure as recoverable or non-recoverable. Only touched under the caching layer's serialized
+            // retrieve, so it needs no additional locking.
+            Aws::String m_stsErrorCode;
         };
     }
 }

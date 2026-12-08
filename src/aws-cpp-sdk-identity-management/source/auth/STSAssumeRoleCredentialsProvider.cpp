@@ -4,6 +4,7 @@
  */
 
 #include <aws/identity-management/auth/STSAssumeRoleCredentialsProvider.h>
+#include <aws/identity-management/auth/STSErrorClassification.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/sts/model/AssumeRoleRequest.h>
 #include <aws/sts/STSClient.h>
@@ -22,15 +23,22 @@ namespace Aws
         //60 seconds;
         static const int ACCOUNT_FOR_LATENCY = 60;
 
-        AWSCredentials STSAssumeRoleCredentialsProvider::RetrieveForCache()
+        Aws::Internal::CredentialRetrieveOutcome STSAssumeRoleCredentialsProvider::RetrieveForCache()
         {
             m_cachedCredentials = AWSCredentials();
             m_expiry = 0;
-            LoadCredentialsFromSTS();
+            auto failure = LoadCredentialsFromSTS();
             AWSCredentials credentials = m_cachedCredentials;
             if (!credentials.IsEmpty())
             {
                 credentials.SetExpiration(DateTime(m_expiry.load()));
+                return credentials;
+            }
+            // AssumeRole failed: pass its error, already tagged recoverable or not, to the caching layer so it
+            // can surface it, rather than collapsing every failure into empty credentials.
+            if (!failure.error.GetExceptionName().empty() || !failure.error.GetMessage().empty())
+            {
+                return failure;
             }
             return credentials;
         }
@@ -61,8 +69,9 @@ namespace Aws
             m_cachingProvider->Invalidate(accessKeyId);
         }
 
-        void STSAssumeRoleCredentialsProvider::LoadCredentialsFromSTS()
+        Aws::Internal::CredentialRetrieveError STSAssumeRoleCredentialsProvider::LoadCredentialsFromSTS()
         {
+            Aws::Internal::CredentialRetrieveError failure;
             //standard check lock check
             auto diffSeconds = static_cast<int>(DateTime::Now().SecondsWithMSPrecision() - DateTime(m_expiry.load()).SecondsWithMSPrecision());
             if (diffSeconds > 0 - ACCOUNT_FOR_LATENCY)
@@ -97,11 +106,21 @@ namespace Aws
                     }
                     else
                     {
-                        AWS_LOGSTREAM_ERROR(CLASS_TAG, "Credentials refresh failed with error " << assumeRoleOutcome.GetError().GetExceptionName()
-                                << " message: " << assumeRoleOutcome.GetError().GetMessage());
+                        const auto& stsError = assumeRoleOutcome.GetError();
+                        AWS_LOGSTREAM_ERROR(CLASS_TAG, "Credentials refresh failed with error " << stsError.GetExceptionName()
+                                << " message: " << stsError.GetMessage());
+                        // Preserve the error code and message, and tag whether it is non-recoverable, so the
+                        // caching layer can surface a fatal STS error (such as AccessDenied) to the caller
+                        // instead of silently serving cached credentials under a backoff.
+                        failure.error = Aws::Client::AWSError<Aws::Client::CoreErrors>(
+                            Aws::Client::CoreErrors::UNKNOWN, stsError.GetExceptionName(), stsError.GetMessage(), stsError.ShouldRetry());
+                        failure.kind = IsNonRecoverableStsError(stsError.GetExceptionName())
+                            ? Aws::Internal::RefreshErrorKind::NonRecoverable
+                            : Aws::Internal::RefreshErrorKind::Recoverable;
                     }
                 }
-            }            
+            }
+            return failure;
         }
     }
 }

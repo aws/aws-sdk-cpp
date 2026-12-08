@@ -4,6 +4,7 @@
  */
 
 #include <aws/identity-management/auth/STSProfileCredentialsProvider.h>
+#include <aws/identity-management/auth/STSErrorClassification.h>
 #include <aws/sts/model/AssumeRoleRequest.h>
 #include <aws/sts/STSClient.h>
 #include <aws/core/utils/logging/LogMacros.h>
@@ -30,33 +31,25 @@ STSProfileCredentialsProvider::STSProfileCredentialsProvider(const Aws::String& 
 STSProfileCredentialsProvider::STSProfileCredentialsProvider(const Aws::String& profileName, std::chrono::minutes duration, const std::function<Aws::STS::STSClient*(const AWSCredentials&)> &stsClientFactory)
       : m_profileName(profileName),
         m_duration(duration),
-        m_reloadFrequency(std::chrono::minutes(std::max(int64_t(5), static_cast<int64_t>(duration.count()))) - std::chrono::minutes(5)),
-        m_stsClientFactory(stsClientFactory)
+        m_stsClientFactory(stsClientFactory),
+        m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(CLASS_TAG, [this]() { return RetrieveForCache(); }))
 {
 }
 
 AWSCredentials STSProfileCredentialsProvider::GetAWSCredentials()
 {
-    RefreshIfExpired();
-    Utils::Threading::ReaderLockGuard guard(m_reloadLock);
-    return m_credentials;
+    return m_cachingProvider->GetAWSCredentials();
+}
+
+void STSProfileCredentialsProvider::Invalidate(const Aws::String& accessKeyId)
+{
+    m_cachingProvider->Invalidate(accessKeyId);
 }
 
 void STSProfileCredentialsProvider::RefreshIfExpired()
 {
-    Utils::Threading::ReaderLockGuard guard(m_reloadLock);
-    if (!IsTimeToRefresh(static_cast<long>(m_reloadFrequency.count())) && !m_credentials.IsEmpty() && !m_credentials.ExpiresSoon(m_reloadFrequency.count()))
-    {
-       return;
-    }
-
-    guard.UpgradeToWriterLock();
-    if (!IsTimeToRefresh(static_cast<long>(m_reloadFrequency.count())) && !m_credentials.IsEmpty() && !m_credentials.ExpiresSoon(m_reloadFrequency.count())) // double-checked lock to avoid refreshing twice
-    {
-        return;
-    }
-
-    Reload();
+    // The caching layer refreshes on demand; trigger a resolution and discard the result.
+    m_cachingProvider->GetAWSCredentials();
 }
 
 enum class ProfileState
@@ -162,8 +155,23 @@ static ProfileState CheckProfile(const Aws::Config::Profile& profile, bool topLe
 
 }
 
-void STSProfileCredentialsProvider::Reload()
+namespace
 {
+    // RecoverableFailure tags a chain-resolution failure recoverable, so the caching layer keeps serving the
+    // previously cached credentials under a backoff (static stability) instead of dropping them.
+    Aws::Internal::CredentialRetrieveError RecoverableFailure(const Aws::String& message)
+    {
+        Aws::Internal::CredentialRetrieveError failure;
+        failure.error = Aws::Client::AWSError<Aws::Client::CoreErrors>(
+            Aws::Client::CoreErrors::UNKNOWN, "STSProfileCredentialError", message, true);
+        failure.kind = Aws::Internal::RefreshErrorKind::Recoverable;
+        return failure;
+    }
+}
+
+Aws::Internal::CredentialRetrieveOutcome STSProfileCredentialsProvider::RetrieveForCache()
+{
+    m_stsErrorCode.clear();
     // make a copy of the profiles map to be able to set credentials on the individual profiles when assuming role
     auto loadedProfiles = Aws::Config::GetCachedConfigProfiles();
     auto profileIt = loadedProfiles.find(m_profileName);
@@ -171,35 +179,30 @@ void STSProfileCredentialsProvider::Reload()
     if(profileIt == loadedProfiles.end())
     {
         AWS_LOGSTREAM_ERROR(CLASS_TAG, "Profile " << m_profileName <<" was not found in the shared configuration file.");
-        m_credentials = {};
-        return;
+        return RecoverableFailure("profile " + m_profileName + " was not found in the shared configuration file");
     }
 
     ProfileState profileState = CheckProfile(profileIt->second, true/*topLevelProfile*/);
 
     if (profileState == ProfileState::Static)
     {
-        m_credentials = profileIt->second.GetCredentials();
-        AWSCredentialsProvider::Reload();
-        return;
+        return profileIt->second.GetCredentials();
     }
 
     if (profileState == ProfileState::Process)
     {
-        const auto& creds = GetCredentialsFromProcess(profileIt->second.GetCredentialProcess());
-        if (!creds.IsExpiredOrEmpty())
+        const auto creds = GetCredentialsFromProcess(profileIt->second.GetCredentialProcess());
+        if (creds.IsExpiredOrEmpty())
         {
-            m_credentials = creds;
-            AWSCredentialsProvider::Reload();
+            return RecoverableFailure("the credential process returned no usable credentials");
         }
-        return;
+        return creds;
     }
 
     if (profileState == ProfileState::Invalid)
     {
         AWS_LOGSTREAM_ERROR(CLASS_TAG, "Profile " << profileIt->second.GetName() << " is invalid. Check its configuration.");
-        m_credentials = {};
-        return;
+        return RecoverableFailure("profile " + profileIt->second.GetName() + " is invalid");
     }
 
     if (profileState == ProfileState::SourceProfile)
@@ -228,8 +231,7 @@ void STSProfileCredentialsProvider::Reload()
         if (currentProfileState == ProfileState::Invalid)
         {
             AWS_LOGSTREAM_ERROR(CLASS_TAG, "Profile " << profileIt->second.GetName() << " is invalid. Check its configuration.");
-            m_credentials = {};
-            return;
+            return RecoverableFailure("profile " + profileIt->second.GetName() + " is invalid");
         }
 
         // terminate the chain as soon as we hit a profile with either static credentials or credential process
@@ -249,8 +251,7 @@ void STSProfileCredentialsProvider::Reload()
         {
             // TODO: print the whole DAG for better debugging
             AWS_LOGSTREAM_ERROR(CLASS_TAG, "Profile " << currentProfileName << " has a circular reference. Aborting.");
-            m_credentials = {};
-            return;
+            return RecoverableFailure("profile " + currentProfileName + " has a circular reference");
         }
 
         visitedProfiles.emplace(currentProfileName);
@@ -260,8 +261,7 @@ void STSProfileCredentialsProvider::Reload()
         {
             // TODO: print the whole DAG for better debugging
             AWS_LOGSTREAM_ERROR(CLASS_TAG, "Profile " << currentProfileName << " has an invalid source profile " << currentProfile->second.GetSourceProfile());
-            m_credentials = {};
-            return;
+            return RecoverableFailure("profile " + currentProfileName + " has an invalid source profile " + currentProfile->second.GetSourceProfile());
         }
         currentProfile = it;
         sourceProfiles.push_back(currentProfile);
@@ -273,8 +273,7 @@ void STSProfileCredentialsProvider::Reload()
         if (CheckProfile(sourceProfiles.back()->second, false /*topLevelProfile*/) == ProfileState::Invalid)
         {
             AWS_LOGSTREAM_ERROR(CLASS_TAG, "Profile " << sourceProfiles.back()->second.GetName() << " is invalid. Check its configuration.");
-            m_credentials = {};
-            return;
+            return RecoverableFailure("profile " + sourceProfiles.back()->second.GetName() + " is invalid");
         }
     }
 
@@ -297,9 +296,23 @@ void STSProfileCredentialsProvider::Reload()
         const auto arn = sourceProfiles.back()->second.GetRoleArn();
         auto assumedCreds = GetCredentialsFromSTS(stsCreds, arn);
 
-        if (!assumedCreds.IsEmpty()) {
-          assumedCreds.AddUserAgentFeature(Aws::Client::UserAgentFeature::CREDENTIALS_PROFILE_SOURCE_PROFILE);
+        // A failed AssumeRole must not overwrite the cached credentials with empty ones. Classify it: a
+        // non-recoverable STS error (such as AccessDenied) surfaces immediately; a transient one keeps the
+        // cached credentials under a backoff (static stability).
+        if (assumedCreds.IsEmpty())
+        {
+            Aws::Internal::CredentialRetrieveError failure;
+            failure.error = Aws::Client::AWSError<Aws::Client::CoreErrors>(
+                Aws::Client::CoreErrors::UNKNOWN,
+                m_stsErrorCode.empty() ? Aws::String("STSAssumeRoleError") : m_stsErrorCode,
+                "failed to assume role " + arn,
+                !Aws::Auth::IsNonRecoverableStsError(m_stsErrorCode));
+            failure.kind = Aws::Auth::IsNonRecoverableStsError(m_stsErrorCode)
+                ? Aws::Internal::RefreshErrorKind::NonRecoverable
+                : Aws::Internal::RefreshErrorKind::Recoverable;
+            return failure;
         }
+        assumedCreds.AddUserAgentFeature(Aws::Client::UserAgentFeature::CREDENTIALS_PROFILE_SOURCE_PROFILE);
 
         sourceProfiles.back()->second.SetCredentials(assumedCreds);
     }
@@ -310,8 +323,7 @@ void STSProfileCredentialsProvider::Reload()
         assert(!profileIt->second.GetCredentials().IsEmpty());
     }
 
-    m_credentials = profileIt->second.GetCredentials();
-    AWSCredentialsProvider::Reload();
+    return profileIt->second.GetCredentials();
 }
 
 AWSCredentials STSProfileCredentialsProvider::GetCredentialsFromSTSInternal(const Aws::String& roleArn, Aws::STS::STSClient* client)
@@ -333,7 +345,8 @@ AWSCredentials STSProfileCredentialsProvider::GetCredentialsFromSTSInternal(cons
     }
     else
     {
-        AWS_LOGSTREAM_ERROR(CLASS_TAG, "Failed to assume role " << roleArn);
+        m_stsErrorCode = outcome.GetError().GetExceptionName();
+        AWS_LOGSTREAM_ERROR(CLASS_TAG, "Failed to assume role " << roleArn << ": " << outcome.GetError().GetExceptionName());
     }
     return {};
 }

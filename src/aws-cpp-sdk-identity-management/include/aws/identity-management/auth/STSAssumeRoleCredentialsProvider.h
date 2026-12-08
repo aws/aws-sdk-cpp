@@ -7,6 +7,7 @@
 
 #include <aws/identity-management/IdentityManagment_EXPORTS.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
 
 #include <memory>
 #include <mutex>
@@ -56,7 +57,7 @@ namespace Aws
             void Invalidate(const Aws::String& accessKeyId) override;
 
         private:
-            void LoadCredentialsFromSTS();
+            Aws::Internal::CredentialRetrieveError LoadCredentialsFromSTS();
 
             std::shared_ptr<Aws::STS::STSClient> m_stsClient;
             AWSCredentials m_cachedCredentials;
@@ -66,7 +67,7 @@ namespace Aws
             std::atomic<int64_t> m_expiry;
             std::mutex m_credsMutex;
             std::atomic<int> m_loadFrequency;
-            AWSCredentials RetrieveForCache();
+            Aws::Internal::CredentialRetrieveOutcome RetrieveForCache();
             std::shared_ptr<AWSCredentialsProvider> m_cachingProvider;
         };
     }
