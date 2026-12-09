@@ -43,6 +43,13 @@ struct AWS_CONTINUUM_API ContinuumClientConfiguration : public Aws::Client::Gene
    */
   bool useFIPS = false;
 
+  /**
+   * Enable host prefix injection.
+   * For services whose endpoint is injectable. e.g. servicediscovery, you can modify the http host's prefix so as to add "data-" prefix for
+   * DiscoverInstances request. Default to true, enabled. You can disable it for testing purpose.
+   */
+  bool enableHostPrefixInjection = true;
+
  private:
   void LoadContinuumSpecificConfig(const Aws::String& profileName);
 };

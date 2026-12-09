@@ -50,7 +50,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace AbuseSignal {
-using AbuseSignalClientConfiguration = Aws::Client::GenericClientConfiguration;
 using AbuseSignalEndpointProviderBase = Aws::AbuseSignal::Endpoint::AbuseSignalEndpointProviderBase;
 using AbuseSignalEndpointProvider = Aws::AbuseSignal::Endpoint::AbuseSignalEndpointProvider;
 

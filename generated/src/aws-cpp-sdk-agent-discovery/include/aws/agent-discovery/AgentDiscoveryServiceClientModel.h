@@ -48,7 +48,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace AgentDiscovery {
-using AgentDiscoveryClientConfiguration = Aws::Client::GenericClientConfiguration;
 using AgentDiscoveryEndpointProviderBase = Aws::AgentDiscovery::Endpoint::AgentDiscoveryEndpointProviderBase;
 using AgentDiscoveryEndpointProvider = Aws::AgentDiscovery::Endpoint::AgentDiscoveryEndpointProvider;
 

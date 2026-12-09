@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/sagemaker-inference-router-runtime/SageMakerInferenceRouterRuntimeClient.h>
+#include <aws/sagemaker-inference-router-runtime/SageMakerInferenceRouterRuntimeClientConfiguration.h>
 #include <aws/sagemaker-inference-router-runtime/SageMakerInferenceRouterRuntimeEndpointProvider.h>
 #include <aws/sagemaker-inference-router-runtime/SageMakerInferenceRouterRuntimeErrorMarshaller.h>
 #include <aws/sagemaker-inference-router-runtime/SageMakerInferenceRouterRuntimeErrors.h>

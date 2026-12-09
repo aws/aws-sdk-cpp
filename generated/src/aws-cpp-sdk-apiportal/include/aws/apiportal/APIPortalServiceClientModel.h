@@ -92,7 +92,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace APIPortal {
-using APIPortalClientConfiguration = Aws::Client::GenericClientConfiguration;
 using APIPortalEndpointProviderBase = Aws::APIPortal::Endpoint::APIPortalEndpointProviderBase;
 using APIPortalEndpointProvider = Aws::APIPortal::Endpoint::APIPortalEndpointProvider;
 

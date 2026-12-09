@@ -52,7 +52,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace ConnectScheduling {
-using ConnectSchedulingClientConfiguration = Aws::Client::GenericClientConfiguration;
 using ConnectSchedulingEndpointProviderBase = Aws::ConnectScheduling::Endpoint::ConnectSchedulingEndpointProviderBase;
 using ConnectSchedulingEndpointProvider = Aws::ConnectScheduling::Endpoint::ConnectSchedulingEndpointProvider;
 

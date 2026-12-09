@@ -7,6 +7,7 @@
 
 #include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/s3tables/S3Tables_EXPORTS.h>
+#include <smithy/client/features/ChecksumConfig.h>
 
 namespace Aws {
 namespace S3Tables {
@@ -48,6 +49,49 @@ struct AWS_S3TABLES_API S3TablesClientConfiguration : public Aws::Client::Generi
    * you select.
    */
   bool useDualStack = false;
+
+  /**
+   * Request checksum calculation and response checksum validation settings.
+   */
+  Aws::Client::ChecksumConfig checksumConfig;
+
+  /**
+   * When set to true, the SDK will NOT add "Expect: 100-Continue" header to any HTTP request,
+   * including streaming operations.
+   *
+   * By default (false), the SDK automatically adds "Expect: 100-Continue" only to streaming
+   * requests (operations with streaming input bodies). This allows the server to reject the
+   * request before the client sends a potentially large payload, saving bandwidth on failures.
+   * Non-streaming requests never receive the Expect header regardless of this setting.
+   *
+   * Set to true if you are going through a proxy or middleware that does not correctly
+   * handle the Expect: 100-Continue mechanism.
+   */
+  bool disableExpectHeader = false;
+
+  /**
+   * Control HTTP client chunking implementation mode.
+   * Default is set automatically: CLIENT_IMPLEMENTATION for custom clients, DEFAULT for AWS clients.
+   */
+  Aws::Client::HttpClientChunkedMode httpClientChunkedMode = Aws::Client::HttpClientChunkedMode::CLIENT_IMPLEMENTATION;
+
+  /**
+   * Buffer size in bytes that will be used to content encode
+   * bodies using aws-chunked. Changing this is useful when you
+   * want to minimize memory use while uploading. Size MUST
+   * be greater than 8KB otherwise the service may reject the request.
+   *
+   * Defaults to 64KiB.
+   *
+   * https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-streaming.html
+   */
+  size_t awsChunkedBufferSize;
+
+  /**
+   * Creates the interceptors this service's options need. Called once, when a client is created.
+   */
+  Aws::Vector<std::shared_ptr<smithy::interceptor::Interceptor>> CreateInterceptors(
+      const Aws::Client::CreateInterceptorsRequest& request) const override;
 
  private:
   void LoadS3TablesSpecificConfig(const Aws::String& profileName);

@@ -139,7 +139,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace Assurance {
-using AssuranceClientConfiguration = Aws::Client::GenericClientConfiguration;
 using AssuranceEndpointProviderBase = Aws::Assurance::Endpoint::AssuranceEndpointProviderBase;
 using AssuranceEndpointProvider = Aws::Assurance::Endpoint::AssuranceEndpointProvider;
 

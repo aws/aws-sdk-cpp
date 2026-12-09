@@ -95,7 +95,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace AppMonetization {
-using AppMonetizationClientConfiguration = Aws::Client::GenericClientConfiguration;
 using AppMonetizationEndpointProviderBase = Aws::AppMonetization::Endpoint::AppMonetizationEndpointProviderBase;
 using AppMonetizationEndpointProvider = Aws::AppMonetization::Endpoint::AppMonetizationEndpointProvider;
 

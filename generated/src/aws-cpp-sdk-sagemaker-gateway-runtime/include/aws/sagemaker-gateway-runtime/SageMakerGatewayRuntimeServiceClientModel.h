@@ -48,7 +48,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace SageMakerGatewayRuntime {
-using SageMakerGatewayRuntimeClientConfiguration = Aws::Client::GenericClientConfiguration;
 using SageMakerGatewayRuntimeEndpointProviderBase = Aws::SageMakerGatewayRuntime::Endpoint::SageMakerGatewayRuntimeEndpointProviderBase;
 using SageMakerGatewayRuntimeEndpointProvider = Aws::SageMakerGatewayRuntime::Endpoint::SageMakerGatewayRuntimeEndpointProvider;
 

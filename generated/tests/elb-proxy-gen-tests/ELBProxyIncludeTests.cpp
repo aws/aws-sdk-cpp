@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/elb-proxy/ELBProxyClient.h>
+#include <aws/elb-proxy/ELBProxyClientConfiguration.h>
 #include <aws/elb-proxy/ELBProxyClientPagination.h>
 #include <aws/elb-proxy/ELBProxyEndpointProvider.h>
 #include <aws/elb-proxy/ELBProxyErrorMarshaller.h>

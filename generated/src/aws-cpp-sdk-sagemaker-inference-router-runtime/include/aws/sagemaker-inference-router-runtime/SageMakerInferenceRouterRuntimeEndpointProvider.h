@@ -4,24 +4,34 @@
  */
 
 #pragma once
-#include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/core/endpoint/BDDEndpointProvider.h>
 #include <aws/core/endpoint/EndpointParameter.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
+#include <aws/sagemaker-inference-router-runtime/SageMakerInferenceRouterRuntimeClientConfiguration.h>
 #include <aws/sagemaker-inference-router-runtime/SageMakerInferenceRouterRuntime_EXPORTS.h>
 
 namespace Aws {
 namespace SageMakerInferenceRouterRuntime {
 namespace Endpoint {
+using SageMakerInferenceRouterRuntimeClientConfiguration =
+    Aws::SageMakerInferenceRouterRuntime::SageMakerInferenceRouterRuntimeClientConfiguration;
 using EndpointParameters = Aws::Endpoint::EndpointParameters;
 using Aws::Endpoint::BDDEndpointProvider;
 using Aws::Endpoint::EndpointProviderBase;
 
 using SageMakerInferenceRouterRuntimeClientContextParameters = Aws::Endpoint::ClientContextParameters;
 
-using SageMakerInferenceRouterRuntimeClientConfiguration = Aws::Client::GenericClientConfiguration;
-using SageMakerInferenceRouterRuntimeBuiltInParameters = Aws::Endpoint::BuiltInParameters;
+class AWS_SAGEMAKERINFERENCEROUTERRUNTIME_API SageMakerInferenceRouterRuntimeBuiltInParameters : public Aws::Endpoint::BuiltInParameters {
+ public:
+  virtual ~SageMakerInferenceRouterRuntimeBuiltInParameters() {};
+  using Aws::Endpoint::BuiltInParameters::SetFromClientConfiguration;
+  virtual void SetFromClientConfiguration(const SageMakerInferenceRouterRuntimeClientConfiguration& config);
+  virtual void SetFromClientConfiguration(const SageMakerInferenceRouterRuntimeClientConfiguration& config, const Aws::String& serviceName);
+
+ private:
+  void SetServiceSpecificParameters(const SageMakerInferenceRouterRuntimeClientConfiguration& config);
+};
 
 /**
  * The type for the SageMakerInferenceRouterRuntime Client Endpoint Provider.
@@ -36,6 +46,26 @@ using SageMakerInferenceRouterRuntimeDefaultEpProviderBase =
     BDDEndpointProvider<SageMakerInferenceRouterRuntimeClientConfiguration, SageMakerInferenceRouterRuntimeBuiltInParameters,
                         SageMakerInferenceRouterRuntimeClientContextParameters>;
 
+}  // namespace Endpoint
+}  // namespace SageMakerInferenceRouterRuntime
+
+namespace Endpoint {
+/**
+ * Export endpoint provider symbols for Windows DLL, otherwise declare as extern
+ */
+AWS_SAGEMAKERINFERENCEROUTERRUNTIME_EXTERN template class AWS_SAGEMAKERINFERENCEROUTERRUNTIME_API
+    Aws::Endpoint::EndpointProviderBase<SageMakerInferenceRouterRuntime::Endpoint::SageMakerInferenceRouterRuntimeClientConfiguration,
+                                        SageMakerInferenceRouterRuntime::Endpoint::SageMakerInferenceRouterRuntimeBuiltInParameters,
+                                        SageMakerInferenceRouterRuntime::Endpoint::SageMakerInferenceRouterRuntimeClientContextParameters>;
+
+AWS_SAGEMAKERINFERENCEROUTERRUNTIME_EXTERN template class AWS_SAGEMAKERINFERENCEROUTERRUNTIME_API
+    Aws::Endpoint::BDDEndpointProvider<SageMakerInferenceRouterRuntime::Endpoint::SageMakerInferenceRouterRuntimeClientConfiguration,
+                                       SageMakerInferenceRouterRuntime::Endpoint::SageMakerInferenceRouterRuntimeBuiltInParameters,
+                                       SageMakerInferenceRouterRuntime::Endpoint::SageMakerInferenceRouterRuntimeClientContextParameters>;
+}  // namespace Endpoint
+
+namespace SageMakerInferenceRouterRuntime {
+namespace Endpoint {
 /**
  * Default endpoint provider used for this service
  */

@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/appconfigcloudextension/AppConfigCloudExtensionClient.h>
+#include <aws/appconfigcloudextension/AppConfigCloudExtensionClientConfiguration.h>
 #include <aws/appconfigcloudextension/AppConfigCloudExtensionEndpointProvider.h>
 #include <aws/appconfigcloudextension/AppConfigCloudExtensionErrorMarshaller.h>
 #include <aws/appconfigcloudextension/AppConfigCloudExtensionErrors.h>
