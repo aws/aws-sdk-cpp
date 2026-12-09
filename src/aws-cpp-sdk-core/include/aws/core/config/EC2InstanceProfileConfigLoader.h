@@ -19,11 +19,6 @@ namespace Aws
         class EC2MetadataClient;
     }
 
-    namespace Auth {
-    class AWSCredentialsProvider;
-    class InstanceProfileCredentialsProvider;
-    }  // namespace Auth
-
     namespace Config
     {
         static const char* const INSTANCE_PROFILE_KEY = "InstanceProfile";
@@ -49,15 +44,7 @@ namespace Aws
         protected:
             virtual bool LoadInternal() override;
         private:
-         friend class Aws::Auth::InstanceProfileCredentialsProvider;
-
-         bool RetrieveCredentials();
-         Aws::Auth::AWSCredentials GetCredentials() const;
-         void Invalidate(const Aws::String& accessKeyId);
-
-         std::shared_ptr<Aws::Internal::EC2MetadataClient> m_ec2metadataClient;
-         Aws::Auth::AWSCredentials RetrieveForCache();
-         std::shared_ptr<Aws::Auth::AWSCredentialsProvider> m_cachingProvider;
+            std::shared_ptr<Aws::Internal::EC2MetadataClient> m_ec2metadataClient;
         };
     }
 }

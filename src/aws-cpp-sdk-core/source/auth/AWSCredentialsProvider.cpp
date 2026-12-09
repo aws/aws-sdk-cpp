@@ -236,56 +236,60 @@ void ProfileConfigFileAWSCredentialsProvider::RefreshIfExpired()
 static const char* INSTANCE_LOG_TAG = "InstanceProfileCredentialsProvider";
 
 InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(long refreshRateMs)
-    : m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG)) {
+    : m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG)),
+      m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(INSTANCE_LOG_TAG,
+                                                                                   [this]() { return RetrieveForCache(); })) {
   AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG, "Creating Instance with default EC2MetadataClient and refresh rate " << refreshRateMs);
 }
 
 InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(
     const std::shared_ptr<Aws::Config::EC2InstanceProfileConfigLoader>& loader, long refreshRateMs)
-    : m_ec2MetadataConfigLoader(loader) {
+    : m_ec2MetadataConfigLoader(loader),
+      m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(INSTANCE_LOG_TAG,
+                                                                                   [this]() { return RetrieveForCache(); })) {
   AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG, "Creating Instance with injected EC2MetadataClient and refresh rate " << refreshRateMs);
 }
 
 InstanceProfileCredentialsProvider::InstanceProfileCredentialsProvider(
     const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig, long refreshRateMs)
-    : m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG, credentialConfig)) {
+    : m_ec2MetadataConfigLoader(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(INSTANCE_LOG_TAG, credentialConfig)),
+      m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(INSTANCE_LOG_TAG,
+                                                                                   [this]() { return RetrieveForCache(); })) {
   AWS_UNREFERENCED_PARAM(refreshRateMs);
   AWS_LOGSTREAM_INFO(INSTANCE_LOG_TAG,
                      "Creating Instance with IMDS timeout: " << credentialConfig.imdsConfig.metadataServiceTimeout
                                                              << "s, attempts: " << credentialConfig.imdsConfig.metadataServiceNumAttempts);
 }
 
-AWSCredentials InstanceProfileCredentialsProvider::GetAWSCredentials()
-{
-    if (m_ec2MetadataConfigLoader)
-    {
-      AWSCredentials credentials = m_ec2MetadataConfigLoader->GetCredentials();
-      if (!credentials.IsEmpty()) {
-        credentials.AddUserAgentFeature(UserAgentFeature::CREDENTIALS_IMDS);
-      }
-      return credentials;
-    }
-    else
-    {
-        AWS_LOGSTREAM_ERROR(INSTANCE_LOG_TAG, "EC2 Metadata config loader is a nullptr");
-    }
-
+// RetrieveForCache fetches one fresh set of IMDS credentials for the caching provider. It returns empty
+// on failure, which the cache treats as a failed refresh (keeping the previous credentials under backoff).
+AWSCredentials InstanceProfileCredentialsProvider::RetrieveForCache() {
+  if (!m_ec2MetadataConfigLoader) {
+    AWS_LOGSTREAM_ERROR(INSTANCE_LOG_TAG, "EC2 Metadata config loader is a nullptr");
     return AWSCredentials();
+  }
+  if (!m_ec2MetadataConfigLoader->Load()) {
+    return AWSCredentials();
+  }
+  const Aws::Map<Aws::String, Aws::Config::Profile>& profiles = m_ec2MetadataConfigLoader->GetProfiles();
+  auto profileIter = profiles.find(Aws::Config::INSTANCE_PROFILE_KEY);
+  if (profileIter == profiles.end()) {
+    return AWSCredentials();
+  }
+  return profileIter->second.GetCredentials();
 }
 
-void InstanceProfileCredentialsProvider::Invalidate(const Aws::String& accessKeyId) {
-  if (m_ec2MetadataConfigLoader) {
-    m_ec2MetadataConfigLoader->Invalidate(accessKeyId);
+AWSCredentials InstanceProfileCredentialsProvider::GetAWSCredentials() {
+  AWSCredentials credentials = m_cachingProvider->GetAWSCredentials();
+  if (!credentials.IsEmpty()) {
+    credentials.AddUserAgentFeature(UserAgentFeature::CREDENTIALS_IMDS);
   }
+  return credentials;
 }
 
-void InstanceProfileCredentialsProvider::Reload()
-{
-  if (m_ec2MetadataConfigLoader) {
-    m_ec2MetadataConfigLoader->GetCredentials();
-  }
-  AWSCredentialsProvider::Reload();
-}
+void InstanceProfileCredentialsProvider::Invalidate(const Aws::String& accessKeyId) { m_cachingProvider->Invalidate(accessKeyId); }
+
+void InstanceProfileCredentialsProvider::Reload() { AWSCredentialsProvider::Reload(); }
 
 static const char PROCESS_LOG_TAG[] = "ProcessCredentialsProvider";
 ProcessCredentialsProvider::ProcessCredentialsProvider() :

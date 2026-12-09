@@ -7,7 +7,6 @@
 #include <aws/core/client/ClientConfiguration.h>
 #include <aws/core/config/AWSProfileConfigLoader.h>
 #include <aws/core/internal/AWSHttpResourceClient.h>
-#include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/core/utils/json/JsonSerializer.h>
 #include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/memory/stl/AWSList.h>
@@ -25,16 +24,7 @@ namespace Aws
 
         static const char* const EC2_INSTANCE_PROFILE_LOG_TAG = "Aws::Config::EC2InstanceProfileConfigLoader";
 
-        AWSCredentials EC2InstanceProfileConfigLoader::RetrieveForCache() {
-          if (!RetrieveCredentials()) {
-            return AWSCredentials();
-          }
-          return m_profiles[INSTANCE_PROFILE_KEY].GetCredentials();
-        }
-
-        EC2InstanceProfileConfigLoader::EC2InstanceProfileConfigLoader(const std::shared_ptr<Aws::Internal::EC2MetadataClient>& client)
-            : m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(EC2_INSTANCE_PROFILE_LOG_TAG,
-                                                                                           [this]() { return RetrieveForCache(); })) {
+        EC2InstanceProfileConfigLoader::EC2InstanceProfileConfigLoader(const std::shared_ptr<Aws::Internal::EC2MetadataClient>& client) {
           if (client == nullptr) {
             Aws::Internal::InitEC2MetadataClient();
             m_ec2metadataClient = Aws::Internal::GetEC2MetadataClient();
@@ -44,20 +34,16 @@ namespace Aws
         }
 
         EC2InstanceProfileConfigLoader::EC2InstanceProfileConfigLoader(
-            const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig)
-            : m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(EC2_INSTANCE_PROFILE_LOG_TAG,
-                                                                                           [this]() { return RetrieveForCache(); })) {
+            const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialConfig) {
           Aws::Internal::InitEC2MetadataClient(credentialConfig);
           m_ec2metadataClient = Aws::Internal::GetEC2MetadataClient();
         }
 
-        bool EC2InstanceProfileConfigLoader::LoadInternal() { return !GetCredentials().IsEmpty(); }
-
-        AWSCredentials EC2InstanceProfileConfigLoader::GetCredentials() const { return m_cachingProvider->GetAWSCredentials(); }
-
-        void EC2InstanceProfileConfigLoader::Invalidate(const Aws::String& accessKeyId) { m_cachingProvider->Invalidate(accessKeyId); }
-
-        bool EC2InstanceProfileConfigLoader::RetrieveCredentials() {
+        // LoadInternal fetches one set of credentials from IMDS and stores them. It does no caching or
+        // refresh timing of its own; the InstanceProfileCredentialsProvider's cache owns that. Returning
+        // false (IMDS failed, or returned already-expired credentials) is surfaced to that cache as a
+        // failed refresh, so it keeps serving the previously cached credentials under its backoff.
+        bool EC2InstanceProfileConfigLoader::LoadInternal() {
           if (!m_ec2metadataClient) {
             AWS_LOGSTREAM_FATAL(EC2_INSTANCE_PROFILE_LOG_TAG, "EC2MetadataClient is a nullptr!");
             return false;

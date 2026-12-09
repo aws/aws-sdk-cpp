@@ -240,7 +240,10 @@ namespace Aws
             void Reload() override;
 
         private:
-         std::shared_ptr<Aws::Config::EC2InstanceProfileConfigLoader> m_ec2MetadataConfigLoader;
+            AWSCredentials RetrieveForCache();
+
+            std::shared_ptr<Aws::Config::AWSProfileConfigLoader> m_ec2MetadataConfigLoader;
+            std::shared_ptr<AWSCredentialsProvider> m_cachingProvider;
         };
 
         /**
