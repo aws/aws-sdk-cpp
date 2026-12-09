@@ -30,7 +30,8 @@ class AWS_CORE_API CrtCredentialsProvider : public AWSCredentialsProvider {
  public:
   explicit CrtCredentialsProvider(const std::function<std::shared_ptr<Aws::Crt::Auth::ICredentialsProvider>()>& credentialsProviderFactory,
                                   std::chrono::milliseconds providerFuturesTimeoutMs, Aws::Client::UserAgentFeature userAgentFeature,
-                                  const Aws::String& providerName);
+                                  const Aws::String& providerName,
+                                  Aws::Internal::RefreshFailurePolicy failurePolicy = Aws::Internal::RefreshFailurePolicy::StaticStability);
   virtual ~CrtCredentialsProvider();
 
   /**
@@ -42,11 +43,6 @@ class AWS_CORE_API CrtCredentialsProvider : public AWSCredentialsProvider {
    * Invalidate marks the cached credentials for refresh if they match accessKeyId.
    */
   void Invalidate(const Aws::String& accessKeyId) override;
-
- protected:
-  CrtCredentialsProvider(const std::function<std::shared_ptr<Aws::Crt::Auth::ICredentialsProvider>()>& credentialsProviderFactory,
-                         std::chrono::milliseconds providerFuturesTimeoutMs, Aws::Client::UserAgentFeature userAgentFeature,
-                         const Aws::String& providerName, Aws::Internal::RefreshFailurePolicy failurePolicy);
 
  private:
   enum class STATE {

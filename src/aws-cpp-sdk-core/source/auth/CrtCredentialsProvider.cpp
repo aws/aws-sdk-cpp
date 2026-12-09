@@ -35,12 +35,6 @@ AWSCredentials CrtCredentialsProvider::RetrieveForCache() {
 
 CrtCredentialsProvider::CrtCredentialsProvider(
     const std::function<std::shared_ptr<Aws::Crt::Auth::ICredentialsProvider>()>& credentialsProviderFactory,
-    std::chrono::milliseconds providerFuturesTimeoutMs, Aws::Client::UserAgentFeature userAgentFeature, const Aws::String& providerName)
-    : CrtCredentialsProvider(credentialsProviderFactory, providerFuturesTimeoutMs, userAgentFeature, providerName,
-                             Aws::Internal::RefreshFailurePolicy::StaticStability) {}
-
-CrtCredentialsProvider::CrtCredentialsProvider(
-    const std::function<std::shared_ptr<Aws::Crt::Auth::ICredentialsProvider>()>& credentialsProviderFactory,
     std::chrono::milliseconds providerFuturesTimeoutMs, Aws::Client::UserAgentFeature userAgentFeature, const Aws::String& providerName,
     Aws::Internal::RefreshFailurePolicy failurePolicy)
     : m_credentialsProvider{credentialsProviderFactory()},
