@@ -10,6 +10,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/iotsitewise/IoTSiteWise_EXPORTS.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceConfiguration.h>
 #include <aws/iotsitewise/model/ComputeNode.h>
 #include <aws/iotsitewise/model/ResourceStatus.h>
 
@@ -149,6 +150,26 @@ class DescribePipelineResult {
 
   ///@{
   /**
+   * <p>The configured retention period for artifacts from failed executions. This
+   * field is omitted if the configuration was not set on the pipeline.</p>
+   */
+  inline const ArtifactsPersistenceConfiguration& GetArtifactsPersistenceConfiguration() const {
+    return m_artifactsPersistenceConfiguration;
+  }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  void SetArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    m_artifactsPersistenceConfigurationHasBeenSet = true;
+    m_artifactsPersistenceConfiguration = std::forward<ArtifactsPersistenceConfigurationT>(value);
+  }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  DescribePipelineResult& WithArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    SetArtifactsPersistenceConfiguration(std::forward<ArtifactsPersistenceConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The list of compute nodes that form the pipeline DAG.</p>
    */
   inline const Aws::Vector<ComputeNode>& GetComputations() const { return m_computations; }
@@ -250,6 +271,8 @@ class DescribePipelineResult {
 
   Aws::Map<Aws::String, Aws::String> m_environmentVariables;
 
+  ArtifactsPersistenceConfiguration m_artifactsPersistenceConfiguration;
+
   Aws::Vector<ComputeNode> m_computations;
 
   ResourceStatus m_status;
@@ -266,6 +289,7 @@ class DescribePipelineResult {
   bool m_pipelineArnHasBeenSet = false;
   bool m_versionHasBeenSet = false;
   bool m_environmentVariablesHasBeenSet = false;
+  bool m_artifactsPersistenceConfigurationHasBeenSet = false;
   bool m_computationsHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;

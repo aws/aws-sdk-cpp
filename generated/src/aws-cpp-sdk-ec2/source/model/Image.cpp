@@ -195,6 +195,17 @@ Image& Image::operator=(const XmlNode& xmlNode) {
       m_instanceTypeSpecification = instanceTypeSpecificationNode;
       m_instanceTypeSpecificationHasBeenSet = true;
     }
+    XmlNode ownerOrganizationPathsNode = resultNode.FirstChild("ownerOrganizationPathSet");
+    if (!ownerOrganizationPathsNode.IsNull()) {
+      XmlNode ownerOrganizationPathsMember = ownerOrganizationPathsNode.FirstChild("item");
+      m_ownerOrganizationPathsHasBeenSet = !ownerOrganizationPathsMember.IsNull();
+      while (!ownerOrganizationPathsMember.IsNull()) {
+        m_ownerOrganizationPaths.push_back(ownerOrganizationPathsMember);
+        ownerOrganizationPathsMember = ownerOrganizationPathsMember.NextNode("item");
+      }
+
+      m_ownerOrganizationPathsHasBeenSet = true;
+    }
     XmlNode imageIdNode = resultNode.FirstChild("imageId");
     if (!imageIdNode.IsNull()) {
       m_imageId = Aws::Utils::Xml::DecodeEscapedXmlText(imageIdNode.GetText());
@@ -416,6 +427,15 @@ void Image::OutputToStream(Aws::OStream& oStream, const char* location, unsigned
     m_instanceTypeSpecification.OutputToStream(oStream, instanceTypeSpecificationLocationAndMemberSs.str().c_str());
   }
 
+  if (m_ownerOrganizationPathsHasBeenSet) {
+    unsigned ownerOrganizationPathsIdx = 1;
+    for (auto& item : m_ownerOrganizationPaths) {
+      Aws::StringStream ownerOrganizationPathsSs;
+      ownerOrganizationPathsSs << location << index << locationValue << ".OwnerOrganizationPathSet." << ownerOrganizationPathsIdx++;
+      item.OutputToStream(oStream, ownerOrganizationPathsSs.str().c_str());
+    }
+  }
+
   if (m_imageIdHasBeenSet) {
     oStream << location << index << locationValue << ".ImageId=" << StringUtils::URLEncode(m_imageId.c_str()) << "&";
   }
@@ -585,6 +605,14 @@ void Image::OutputToStream(Aws::OStream& oStream, const char* location) const {
     Aws::String instanceTypeSpecificationLocationAndMember(location);
     instanceTypeSpecificationLocationAndMember += ".InstanceTypeSpecification";
     m_instanceTypeSpecification.OutputToStream(oStream, instanceTypeSpecificationLocationAndMember.c_str());
+  }
+  if (m_ownerOrganizationPathsHasBeenSet) {
+    unsigned ownerOrganizationPathsIdx = 1;
+    for (auto& item : m_ownerOrganizationPaths) {
+      Aws::StringStream ownerOrganizationPathsSs;
+      ownerOrganizationPathsSs << location << ".OwnerOrganizationPathSet." << ownerOrganizationPathsIdx++;
+      item.OutputToStream(oStream, ownerOrganizationPathsSs.str().c_str());
+    }
   }
   if (m_imageIdHasBeenSet) {
     oStream << location << ".ImageId=" << StringUtils::URLEncode(m_imageId.c_str()) << "&";

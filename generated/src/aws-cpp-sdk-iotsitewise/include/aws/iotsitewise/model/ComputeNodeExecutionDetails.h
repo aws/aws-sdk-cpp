@@ -111,6 +111,23 @@ class ComputeNodeExecutionDetails {
 
   ///@{
   /**
+   * <p>The attempt number for this compute node execution. The first attempt is 1,
+   * and the value increases each time the compute node is re-driven.</p>
+   */
+  inline int GetAttemptNumber() const { return m_attemptNumber; }
+  inline bool AttemptNumberHasBeenSet() const { return m_attemptNumberHasBeenSet; }
+  inline void SetAttemptNumber(int value) {
+    m_attemptNumberHasBeenSet = true;
+    m_attemptNumber = value;
+  }
+  inline ComputeNodeExecutionDetails& WithAttemptNumber(int value) {
+    SetAttemptNumber(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A list of compute node names that this node depends on.</p>
    */
   inline const Aws::Vector<Aws::String>& GetDependsOn() const { return m_dependsOn; }
@@ -249,6 +266,8 @@ class ComputeNodeExecutionDetails {
 
   Aws::String m_taskVersion;
 
+  int m_attemptNumber{0};
+
   Aws::Vector<Aws::String> m_dependsOn;
 
   ComputeNodeExecutionStatus m_status;
@@ -264,6 +283,7 @@ class ComputeNodeExecutionDetails {
   bool m_taskNameHasBeenSet = false;
   bool m_taskArnHasBeenSet = false;
   bool m_taskVersionHasBeenSet = false;
+  bool m_attemptNumberHasBeenSet = false;
   bool m_dependsOnHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_startTimeHasBeenSet = false;

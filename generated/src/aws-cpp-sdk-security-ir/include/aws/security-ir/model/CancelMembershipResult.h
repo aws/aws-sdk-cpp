@@ -29,8 +29,7 @@ class CancelMembershipResult {
 
   ///@{
   /**
-   * <p>The response element providing responses for requests to
-   * CancelMembershipRequest.</p>
+   * <p>The unique identifier of the membership that was canceled.</p>
    */
   inline const Aws::String& GetMembershipId() const { return m_membershipId; }
   template <typename MembershipIdT = Aws::String>

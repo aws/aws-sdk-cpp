@@ -38,6 +38,10 @@ GetFindingMetricsResult& GetFindingMetricsResult::operator=(const Aws::AmazonWeb
     m_findingsTriagedFalsePositive = jsonValue.GetInt64("findingsTriagedFalsePositive");
     m_findingsTriagedFalsePositiveHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("totalFindingsInvestigated")) {
+    m_totalFindingsInvestigated = jsonValue.GetInt64("totalFindingsInvestigated");
+    m_totalFindingsInvestigatedHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("findingsInvestigated")) {
     m_findingsInvestigated = jsonValue.GetInt64("findingsInvestigated");
     m_findingsInvestigatedHasBeenSet = true;
@@ -58,6 +62,10 @@ GetFindingMetricsResult& GetFindingMetricsResult::operator=(const Aws::AmazonWeb
     m_findingsTruePositive = jsonValue.GetInt64("findingsTruePositive");
     m_findingsTruePositiveHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("findingsTriagedInProgress")) {
+    m_findingsTriagedInProgress = jsonValue.GetInt64("findingsTriagedInProgress");
+    m_findingsTriagedInProgressHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("findingsInvestigatedInProgress")) {
     m_findingsInvestigatedInProgress = jsonValue.GetInt64("findingsInvestigatedInProgress");
     m_findingsInvestigatedInProgressHasBeenSet = true;
@@ -65,6 +73,10 @@ GetFindingMetricsResult& GetFindingMetricsResult::operator=(const Aws::AmazonWeb
   if (jsonValue.ValueExists("findingsEscalatedInProgress")) {
     m_findingsEscalatedInProgress = jsonValue.GetInt64("findingsEscalatedInProgress");
     m_findingsEscalatedInProgressHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("postureFindings")) {
+    m_postureFindings = jsonValue.GetInt64("postureFindings");
+    m_postureFindingsHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

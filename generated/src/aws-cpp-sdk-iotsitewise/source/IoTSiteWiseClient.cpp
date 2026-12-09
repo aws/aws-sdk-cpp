@@ -62,6 +62,7 @@
 #include <aws/iotsitewise/model/DeleteDashboardRequest.h>
 #include <aws/iotsitewise/model/DeleteDatasetRequest.h>
 #include <aws/iotsitewise/model/DeleteGatewayRequest.h>
+#include <aws/iotsitewise/model/DeletePipelineExecutionArtifactsRequest.h>
 #include <aws/iotsitewise/model/DeletePipelineRequest.h>
 #include <aws/iotsitewise/model/DeletePortalRequest.h>
 #include <aws/iotsitewise/model/DeleteProjectRequest.h>
@@ -150,6 +151,7 @@
 #include <aws/iotsitewise/model/PutDefaultEncryptionConfigurationRequest.h>
 #include <aws/iotsitewise/model/PutLoggingOptionsRequest.h>
 #include <aws/iotsitewise/model/PutStorageConfigurationRequest.h>
+#include <aws/iotsitewise/model/RedrivePipelineExecutionRequest.h>
 #include <aws/iotsitewise/model/StartPipelineExecutionRequest.h>
 #include <aws/iotsitewise/model/StartQueryRequest.h>
 #include <aws/iotsitewise/model/StartSearchRequest.h>
@@ -1045,6 +1047,40 @@ DeletePipelineOutcome IoTSiteWiseClient::DeletePipeline(const DeletePipelineRequ
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeletePipelineOutcome(result.GetResultWithOwnership()) : DeletePipelineOutcome(std::move(result.GetError()));
+}
+
+DeletePipelineExecutionArtifactsOutcome IoTSiteWiseClient::DeletePipelineExecutionArtifacts(
+    const DeletePipelineExecutionArtifactsRequest& request) const {
+  if (!request.WorkspaceNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: WorkspaceName, is not set");
+    return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceName]", false));
+  }
+  if (!request.PipelineNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: PipelineName, is not set");
+    return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineName]", false));
+  }
+  if (!request.PipelineExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: PipelineExecutionId, is not set");
+    return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workspaces/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkspaceName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/pipelines/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetPipelineName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/executions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetPipelineExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/artifacts");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeletePipelineExecutionArtifactsOutcome(result.GetResultWithOwnership())
+                            : DeletePipelineExecutionArtifactsOutcome(std::move(result.GetError()));
 }
 
 DeletePortalOutcome IoTSiteWiseClient::DeletePortal(const DeletePortalRequest& request) const {
@@ -2687,6 +2723,39 @@ PutStorageConfigurationOutcome IoTSiteWiseClient::PutStorageConfiguration(const 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PutStorageConfigurationOutcome(result.GetResultWithOwnership())
                             : PutStorageConfigurationOutcome(std::move(result.GetError()));
+}
+
+RedrivePipelineExecutionOutcome IoTSiteWiseClient::RedrivePipelineExecution(const RedrivePipelineExecutionRequest& request) const {
+  if (!request.WorkspaceNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: WorkspaceName, is not set");
+    return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceName]", false));
+  }
+  if (!request.PipelineNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: PipelineName, is not set");
+    return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineName]", false));
+  }
+  if (!request.PipelineExecutionIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: PipelineExecutionId, is not set");
+    return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineExecutionId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/workspaces/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWorkspaceName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/pipelines/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetPipelineName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/executions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetPipelineExecutionId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/redrive");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? RedrivePipelineExecutionOutcome(result.GetResultWithOwnership())
+                            : RedrivePipelineExecutionOutcome(std::move(result.GetError()));
 }
 
 StartPipelineExecutionOutcome IoTSiteWiseClient::StartPipelineExecution(const StartPipelineExecutionRequest& request) const {

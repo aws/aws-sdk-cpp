@@ -21,6 +21,11 @@ class JsonValue;
 }  // namespace Utils
 namespace SecurityIR {
 namespace Model {
+/**
+ * <p>The response from the SendFeedback operation.</p><p><h3>See Also:</h3>   <a
+ * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/SendFeedbackResponse">AWS
+ * API Reference</a></p>
+ */
 class SendFeedbackResult {
  public:
   AWS_SECURITYIR_API SendFeedbackResult() = default;

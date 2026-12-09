@@ -26,6 +26,14 @@ LayersListItem& LayersListItem::operator=(JsonView jsonValue) {
     m_layerArn = jsonValue.GetString("LayerArn");
     m_layerArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Description")) {
+    m_description = jsonValue.GetString("Description");
+    m_descriptionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("State")) {
+    m_state = LayerStateMapper::GetLayerStateForName(jsonValue.GetString("State"));
+    m_stateHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("LatestMatchingVersion")) {
     m_latestMatchingVersion = jsonValue.GetObject("LatestMatchingVersion");
     m_latestMatchingVersionHasBeenSet = true;
@@ -42,6 +50,14 @@ JsonValue LayersListItem::Jsonize() const {
 
   if (m_layerArnHasBeenSet) {
     payload.WithString("LayerArn", m_layerArn);
+  }
+
+  if (m_descriptionHasBeenSet) {
+    payload.WithString("Description", m_description);
+  }
+
+  if (m_stateHasBeenSet) {
+    payload.WithString("State", LayerStateMapper::GetNameForLayerState(m_state));
   }
 
   if (m_latestMatchingVersionHasBeenSet) {

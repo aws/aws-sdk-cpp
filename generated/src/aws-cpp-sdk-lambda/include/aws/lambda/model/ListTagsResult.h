@@ -30,7 +30,7 @@ class ListTagsResult {
 
   ///@{
   /**
-   * <p>The function's tags.</p>
+   * <p>The resource's tags.</p>
    */
   inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
   template <typename TagsT = Aws::Map<Aws::String, Aws::String>>

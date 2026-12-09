@@ -86,6 +86,10 @@ SubscriptionRequestSummary& SubscriptionRequestSummary::operator=(JsonView jsonV
     }
     m_metadataFormsSummaryHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("defaultSubscribedLocation")) {
+    m_defaultSubscribedLocation = jsonValue.GetObject("defaultSubscribedLocation");
+    m_defaultSubscribedLocationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -161,6 +165,10 @@ JsonValue SubscriptionRequestSummary::Jsonize() const {
       metadataFormsSummaryJsonList[metadataFormsSummaryIndex].AsObject(m_metadataFormsSummary[metadataFormsSummaryIndex].Jsonize());
     }
     payload.WithArray("metadataFormsSummary", std::move(metadataFormsSummaryJsonList));
+  }
+
+  if (m_defaultSubscribedLocationHasBeenSet) {
+    payload.WithObject("defaultSubscribedLocation", m_defaultSubscribedLocation.Jsonize());
   }
 
   return payload;

@@ -114,7 +114,9 @@ class AWS_SECURITYIR_API SecurityIRClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Cancels an existing membership.</p><p><h3>See Also:</h3>   <a
+   * <p>Cancels an existing membership.</p>  <p>When you cancel a membership,
+   * it will be closed immediately. You will lose access to all membership features
+   * and services right away.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CancelMembership">AWS
    * API Reference</a></p>
    */
@@ -326,8 +328,12 @@ class AWS_SECURITYIR_API SecurityIRClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Returns finding-lifecycle metrics for a membership over a date
-   * range.</p><p><h3>See Also:</h3>   <a
+   * <p>Returns finding-lifecycle metrics for a membership over a specified date
+   * range. This read-only operation provides aggregate counts that describe how
+   * security findings progressed through the finding lifecycle, from ingestion
+   * through triage, investigation, and escalation, including false-positive,
+   * true-positive, and in-progress counts. The metrics are scoped to a single
+   * membership and to a day-aligned UTC date range.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetFindingMetrics">AWS
    * API Reference</a></p>
    */
@@ -455,8 +461,9 @@ class AWS_SECURITYIR_API SecurityIRClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Investigation performed by an agent for a security incident...</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Lists all investigations associated with cases that the requester has access
+   * to. Investigations are performed by agents to analyze and respond to security
+   * incidents.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListInvestigations">AWS
    * API Reference</a></p>
    */
@@ -536,7 +543,9 @@ class AWS_SECURITYIR_API SecurityIRClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Send feedback based on response investigation action</p><p><h3>See Also:</h3>
+   * <p>Submits feedback about an investigation action or result. This operation
+   * allows users to provide usefulness ratings and comments to help improve the
+   * quality of investigation recommendations and actions.</p><p><h3>See Also:</h3>
    * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/SendFeedback">AWS
    * API Reference</a></p>
@@ -665,15 +674,17 @@ class AWS_SECURITYIR_API SecurityIRClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Updates the state transitions for a designated cases.</p> <p>
    * <b>Self-managed</b>: the following states are available for self-managed cases.
-   * </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Detection
-   * and Analysis → Containment, Eradication, and Recovery</p> </li> <li>
-   * <p>Detection and Analysis → Post-incident Activities</p> </li> <li>
-   * <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li>
-   * <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p>
-   * </li> <li> <p>Post-incident Activities → Containment, Eradication, and
-   * Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p>
-   * </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must
-   * use the <code>CloseCase</code> API to close. </p><p><h3>See Also:</h3>   <a
+   * </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted
+   * → Post-incident Activities</p> </li> <li> <p>Submitted → Containment,
+   * Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis →
+   * Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis
+   * → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and
+   * Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication,
+   * and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident
+   * Activities → Containment, Eradication, and Recovery</p> </li> <li>
+   * <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any →
+   * Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the
+   * <code>CloseCase</code> API to close. </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCaseStatus">AWS
    * API Reference</a></p>
    */
@@ -725,8 +736,10 @@ class AWS_SECURITYIR_API SecurityIRClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Updates the resolver type for a case.</p>  <p>This is a one-way
-   * action and cannot be reversed.</p> <p><h3>See Also:</h3>   <a
+   * <p>Updates the resolver type for a case.</p>  <p>This operation only
+   * supports changing a case from Self-managed to AWS-supported resolution. Once a
+   * case is changed to AWS-supported, it cannot be changed back to Self-managed.</p>
+   * <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateResolverType">AWS
    * API Reference</a></p>
    */

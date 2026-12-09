@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/datazone/DataZone_EXPORTS.h>
 #include <aws/datazone/model/SubscribedListing.h>
+#include <aws/datazone/model/SubscribedLocation.h>
 #include <aws/datazone/model/SubscribedPrincipal.h>
 #include <aws/datazone/model/SubscriptionStatus.h>
 
@@ -229,6 +230,24 @@ class SubscriptionSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The default location in which grants for this subscription are fulfilled.</p>
+   */
+  inline const SubscribedLocation& GetDefaultSubscribedLocation() const { return m_defaultSubscribedLocation; }
+  inline bool DefaultSubscribedLocationHasBeenSet() const { return m_defaultSubscribedLocationHasBeenSet; }
+  template <typename DefaultSubscribedLocationT = SubscribedLocation>
+  void SetDefaultSubscribedLocation(DefaultSubscribedLocationT&& value) {
+    m_defaultSubscribedLocationHasBeenSet = true;
+    m_defaultSubscribedLocation = std::forward<DefaultSubscribedLocationT>(value);
+  }
+  template <typename DefaultSubscribedLocationT = SubscribedLocation>
+  SubscriptionSummary& WithDefaultSubscribedLocation(DefaultSubscribedLocationT&& value) {
+    SetDefaultSubscribedLocation(std::forward<DefaultSubscribedLocationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
@@ -251,6 +270,8 @@ class SubscriptionSummary {
   Aws::String m_subscriptionRequestId;
 
   bool m_retainPermissions{false};
+
+  SubscribedLocation m_defaultSubscribedLocation;
   bool m_idHasBeenSet = false;
   bool m_createdByHasBeenSet = false;
   bool m_updatedByHasBeenSet = false;
@@ -262,6 +283,7 @@ class SubscriptionSummary {
   bool m_subscribedListingHasBeenSet = false;
   bool m_subscriptionRequestIdHasBeenSet = false;
   bool m_retainPermissionsHasBeenSet = false;
+  bool m_defaultSubscribedLocationHasBeenSet = false;
 };
 
 }  // namespace Model

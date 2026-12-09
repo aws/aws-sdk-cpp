@@ -83,7 +83,7 @@ class VirtualEdgeNetworkGatewayRouteRibEntry {
   /**
    * <p>The type of target for the route, which determines where the gateway forwards
    * matching traffic. Valid values:</p> <ul> <li> <p> <code>blackhole</code> – Drops
-   * matching traffic.</p> </li> <li> <p> <code>internet</code> �� Forwards matching
+   * matching traffic.</p> </li> <li> <p> <code>internet</code> – Forwards matching
    * traffic to the internet.</p> </li> <li> <p> <code>subnet</code> – Forwards
    * matching traffic to a secondary subnet.</p> </li> </ul>
    */

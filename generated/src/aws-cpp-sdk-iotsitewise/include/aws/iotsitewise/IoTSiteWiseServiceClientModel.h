@@ -58,6 +58,7 @@
 #include <aws/iotsitewise/model/DeleteComputationModelResult.h>
 #include <aws/iotsitewise/model/DeleteDashboardResult.h>
 #include <aws/iotsitewise/model/DeleteDatasetResult.h>
+#include <aws/iotsitewise/model/DeletePipelineExecutionArtifactsResult.h>
 #include <aws/iotsitewise/model/DeletePipelineResult.h>
 #include <aws/iotsitewise/model/DeletePortalResult.h>
 #include <aws/iotsitewise/model/DeleteProjectResult.h>
@@ -159,6 +160,7 @@
 #include <aws/iotsitewise/model/PutDefaultEncryptionConfigurationResult.h>
 #include <aws/iotsitewise/model/PutLoggingOptionsResult.h>
 #include <aws/iotsitewise/model/PutStorageConfigurationResult.h>
+#include <aws/iotsitewise/model/RedrivePipelineExecutionResult.h>
 #include <aws/iotsitewise/model/StartPipelineExecutionResult.h>
 #include <aws/iotsitewise/model/StartQueryResult.h>
 #include <aws/iotsitewise/model/StartSearchResult.h>
@@ -252,6 +254,7 @@ class DeleteDashboardRequest;
 class DeleteDatasetRequest;
 class DeleteGatewayRequest;
 class DeletePipelineRequest;
+class DeletePipelineExecutionArtifactsRequest;
 class DeletePortalRequest;
 class DeleteProjectRequest;
 class DeleteTaskRequest;
@@ -339,6 +342,7 @@ class PutAssetModelInterfaceRelationshipRequest;
 class PutDefaultEncryptionConfigurationRequest;
 class PutLoggingOptionsRequest;
 class PutStorageConfigurationRequest;
+class RedrivePipelineExecutionRequest;
 class StartPipelineExecutionRequest;
 class StartQueryRequest;
 class StartSearchRequest;
@@ -405,6 +409,7 @@ typedef Aws::Utils::Outcome<DeleteDashboardResult, IoTSiteWiseError> DeleteDashb
 typedef Aws::Utils::Outcome<DeleteDatasetResult, IoTSiteWiseError> DeleteDatasetOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, IoTSiteWiseError> DeleteGatewayOutcome;
 typedef Aws::Utils::Outcome<DeletePipelineResult, IoTSiteWiseError> DeletePipelineOutcome;
+typedef Aws::Utils::Outcome<DeletePipelineExecutionArtifactsResult, IoTSiteWiseError> DeletePipelineExecutionArtifactsOutcome;
 typedef Aws::Utils::Outcome<DeletePortalResult, IoTSiteWiseError> DeletePortalOutcome;
 typedef Aws::Utils::Outcome<DeleteProjectResult, IoTSiteWiseError> DeleteProjectOutcome;
 typedef Aws::Utils::Outcome<DeleteTaskResult, IoTSiteWiseError> DeleteTaskOutcome;
@@ -493,6 +498,7 @@ typedef Aws::Utils::Outcome<PutAssetModelInterfaceRelationshipResult, IoTSiteWis
 typedef Aws::Utils::Outcome<PutDefaultEncryptionConfigurationResult, IoTSiteWiseError> PutDefaultEncryptionConfigurationOutcome;
 typedef Aws::Utils::Outcome<PutLoggingOptionsResult, IoTSiteWiseError> PutLoggingOptionsOutcome;
 typedef Aws::Utils::Outcome<PutStorageConfigurationResult, IoTSiteWiseError> PutStorageConfigurationOutcome;
+typedef Aws::Utils::Outcome<RedrivePipelineExecutionResult, IoTSiteWiseError> RedrivePipelineExecutionOutcome;
 typedef Aws::Utils::Outcome<StartPipelineExecutionResult, IoTSiteWiseError> StartPipelineExecutionOutcome;
 typedef Aws::Utils::Outcome<StartQueryResult, IoTSiteWiseError> StartQueryOutcome;
 typedef Aws::Utils::Outcome<StartSearchResult, IoTSiteWiseError> StartSearchOutcome;
@@ -558,6 +564,7 @@ typedef std::future<DeleteDashboardOutcome> DeleteDashboardOutcomeCallable;
 typedef std::future<DeleteDatasetOutcome> DeleteDatasetOutcomeCallable;
 typedef std::future<DeleteGatewayOutcome> DeleteGatewayOutcomeCallable;
 typedef std::future<DeletePipelineOutcome> DeletePipelineOutcomeCallable;
+typedef std::future<DeletePipelineExecutionArtifactsOutcome> DeletePipelineExecutionArtifactsOutcomeCallable;
 typedef std::future<DeletePortalOutcome> DeletePortalOutcomeCallable;
 typedef std::future<DeleteProjectOutcome> DeleteProjectOutcomeCallable;
 typedef std::future<DeleteTaskOutcome> DeleteTaskOutcomeCallable;
@@ -645,6 +652,7 @@ typedef std::future<PutAssetModelInterfaceRelationshipOutcome> PutAssetModelInte
 typedef std::future<PutDefaultEncryptionConfigurationOutcome> PutDefaultEncryptionConfigurationOutcomeCallable;
 typedef std::future<PutLoggingOptionsOutcome> PutLoggingOptionsOutcomeCallable;
 typedef std::future<PutStorageConfigurationOutcome> PutStorageConfigurationOutcomeCallable;
+typedef std::future<RedrivePipelineExecutionOutcome> RedrivePipelineExecutionOutcomeCallable;
 typedef std::future<StartPipelineExecutionOutcome> StartPipelineExecutionOutcomeCallable;
 typedef std::future<StartQueryOutcome> StartQueryOutcomeCallable;
 typedef std::future<StartSearchOutcome> StartSearchOutcomeCallable;
@@ -807,6 +815,10 @@ typedef std::function<void(const IoTSiteWiseClient*, const Model::DeleteGatewayR
 typedef std::function<void(const IoTSiteWiseClient*, const Model::DeletePipelineRequest&, const Model::DeletePipelineOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeletePipelineResponseReceivedHandler;
+typedef std::function<void(const IoTSiteWiseClient*, const Model::DeletePipelineExecutionArtifactsRequest&,
+                           const Model::DeletePipelineExecutionArtifactsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeletePipelineExecutionArtifactsResponseReceivedHandler;
 typedef std::function<void(const IoTSiteWiseClient*, const Model::DeletePortalRequest&, const Model::DeletePortalOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeletePortalResponseReceivedHandler;
@@ -1084,6 +1096,9 @@ typedef std::function<void(const IoTSiteWiseClient*, const Model::PutLoggingOpti
 typedef std::function<void(const IoTSiteWiseClient*, const Model::PutStorageConfigurationRequest&,
                            const Model::PutStorageConfigurationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutStorageConfigurationResponseReceivedHandler;
+typedef std::function<void(const IoTSiteWiseClient*, const Model::RedrivePipelineExecutionRequest&,
+                           const Model::RedrivePipelineExecutionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    RedrivePipelineExecutionResponseReceivedHandler;
 typedef std::function<void(const IoTSiteWiseClient*, const Model::StartPipelineExecutionRequest&,
                            const Model::StartPipelineExecutionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     StartPipelineExecutionResponseReceivedHandler;

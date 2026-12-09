@@ -574,7 +574,8 @@ class AWS_HEALTHLAKE_API HealthLakeClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Restore a backup-enabled data store to a point in time. Creates a new data
-   * store from the backup.</p><p><h3>See Also:</h3>   <a
+   * store from the backup. This operation is in preview and is available only to
+   * allowlisted accounts.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/healthlake-2017-07-01/RestoreFHIRDatastore">AWS
    * API Reference</a></p>
    */

@@ -186,7 +186,16 @@ class DescribeInstanceStatusRequest : public EC2Request {
    * <code>not-applicable</code>).</p> </li> <li> <p>
    * <code>application-status.status</code> - The application status of the instance
    * (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
-   * <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> </ul>
+   * <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li>
+   * <p> <code>performance-status.status</code> - The performance status of the
+   * instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
+   * <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li>
+   * <p> <code>performance-status.impaired-since</code> - The date and time when the
+   * performance status became impaired (for example,
+   * <code>2014-09-15T17:15:20.000Z</code>).</p> </li> <li> <p>
+   * <code>performance-status.remediation</code> - The recommended action to
+   * remediate the impaired instance, if one is available (for example,
+   * <code>reboot</code>).</p> </li> </ul>
    */
   inline const Aws::Vector<Filter>& GetFilters() const { return m_filters; }
   inline bool FiltersHasBeenSet() const { return m_filtersHasBeenSet; }

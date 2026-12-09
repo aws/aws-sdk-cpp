@@ -20,8 +20,9 @@ namespace HealthLake {
 namespace Model {
 
 /**
- * <p>Configuration for continuous backup (point-in-time) restore.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>Configuration for continuous backup (point-in-time) restore. Restore is in
+ * preview and is available only to allowlisted accounts.</p><p><h3>See Also:</h3>
+ * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/healthlake-2017-07-01/ContinuousBackupRestoreConfiguration">AWS
  * API Reference</a></p>
  */

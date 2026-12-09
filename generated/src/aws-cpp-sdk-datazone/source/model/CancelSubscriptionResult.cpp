@@ -66,6 +66,10 @@ CancelSubscriptionResult& CancelSubscriptionResult::operator=(const Aws::AmazonW
     m_retainPermissions = jsonValue.GetBool("retainPermissions");
     m_retainPermissionsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("defaultSubscribedLocation")) {
+    m_defaultSubscribedLocation = jsonValue.GetObject("defaultSubscribedLocation");
+    m_defaultSubscribedLocationHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

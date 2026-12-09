@@ -11,6 +11,8 @@
 #include <aws/datazone/DataZone_EXPORTS.h>
 #include <aws/datazone/model/GrantedEntity.h>
 #include <aws/datazone/model/SubscribedAsset.h>
+#include <aws/datazone/model/SubscribedLocation.h>
+#include <aws/datazone/model/SubscribedPrincipal.h>
 #include <aws/datazone/model/SubscriptionGrantOverallStatus.h>
 
 #include <utility>
@@ -229,6 +231,40 @@ class UpdateSubscriptionGrantStatusResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The principal that has the subscription grant.</p>
+   */
+  inline const SubscribedPrincipal& GetSubscribedPrincipal() const { return m_subscribedPrincipal; }
+  template <typename SubscribedPrincipalT = SubscribedPrincipal>
+  void SetSubscribedPrincipal(SubscribedPrincipalT&& value) {
+    m_subscribedPrincipalHasBeenSet = true;
+    m_subscribedPrincipal = std::forward<SubscribedPrincipalT>(value);
+  }
+  template <typename SubscribedPrincipalT = SubscribedPrincipal>
+  UpdateSubscriptionGrantStatusResult& WithSubscribedPrincipal(SubscribedPrincipalT&& value) {
+    SetSubscribedPrincipal(std::forward<SubscribedPrincipalT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The location in which the subscription grant is fulfilled.</p>
+   */
+  inline const SubscribedLocation& GetSubscribedLocation() const { return m_subscribedLocation; }
+  template <typename SubscribedLocationT = SubscribedLocation>
+  void SetSubscribedLocation(SubscribedLocationT&& value) {
+    m_subscribedLocationHasBeenSet = true;
+    m_subscribedLocation = std::forward<SubscribedLocationT>(value);
+  }
+  template <typename SubscribedLocationT = SubscribedLocation>
+  UpdateSubscriptionGrantStatusResult& WithSubscribedLocation(SubscribedLocationT&& value) {
+    SetSubscribedLocation(std::forward<SubscribedLocationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -267,6 +303,10 @@ class UpdateSubscriptionGrantStatusResult {
 
   Aws::Vector<SubscribedAsset> m_assets;
 
+  SubscribedPrincipal m_subscribedPrincipal;
+
+  SubscribedLocation m_subscribedLocation;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_idHasBeenSet = false;
@@ -280,6 +320,8 @@ class UpdateSubscriptionGrantStatusResult {
   bool m_grantedEntityHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_assetsHasBeenSet = false;
+  bool m_subscribedPrincipalHasBeenSet = false;
+  bool m_subscribedLocationHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/lambda/Lambda_EXPORTS.h>
+#include <aws/lambda/model/LayerState.h>
 #include <aws/lambda/model/LayerVersionsListItem.h>
 
 #include <utility>
@@ -72,7 +73,45 @@ class LayersListItem {
 
   ///@{
   /**
-   * <p>The newest version of the layer.</p>
+   * <p>The description of the layer. Not returned for layer versions that have no
+   * parent layer.</p>
+   */
+  inline const Aws::String& GetDescription() const { return m_description; }
+  inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
+  template <typename DescriptionT = Aws::String>
+  void SetDescription(DescriptionT&& value) {
+    m_descriptionHasBeenSet = true;
+    m_description = std::forward<DescriptionT>(value);
+  }
+  template <typename DescriptionT = Aws::String>
+  LayersListItem& WithDescription(DescriptionT&& value) {
+    SetDescription(std::forward<DescriptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The current state of the layer. Possible values are <code>Pending</code>,
+   * <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not
+   * returned for layer versions that have no parent layer.</p>
+   */
+  inline LayerState GetState() const { return m_state; }
+  inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
+  inline void SetState(LayerState value) {
+    m_stateHasBeenSet = true;
+    m_state = value;
+  }
+  inline LayersListItem& WithState(LayerState value) {
+    SetState(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The newest version of the layer. Not returned when the layer has no versions
+   * or is in the <code>Deleting</code> state.</p>
    */
   inline const LayerVersionsListItem& GetLatestMatchingVersion() const { return m_latestMatchingVersion; }
   inline bool LatestMatchingVersionHasBeenSet() const { return m_latestMatchingVersionHasBeenSet; }
@@ -92,9 +131,15 @@ class LayersListItem {
 
   Aws::String m_layerArn;
 
+  Aws::String m_description;
+
+  LayerState m_state{LayerState::NOT_SET};
+
   LayerVersionsListItem m_latestMatchingVersion;
   bool m_layerNameHasBeenSet = false;
   bool m_layerArnHasBeenSet = false;
+  bool m_descriptionHasBeenSet = false;
+  bool m_stateHasBeenSet = false;
   bool m_latestMatchingVersionHasBeenSet = false;
 };
 

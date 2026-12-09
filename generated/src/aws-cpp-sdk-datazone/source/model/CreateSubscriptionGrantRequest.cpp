@@ -39,5 +39,13 @@ Aws::String CreateSubscriptionGrantRequest::SerializePayload() const {
     payload.WithString("clientToken", m_clientToken);
   }
 
+  if (m_subscribedPrincipalHasBeenSet) {
+    payload.WithObject("subscribedPrincipal", m_subscribedPrincipal.Jsonize());
+  }
+
+  if (m_subscribedLocationHasBeenSet) {
+    payload.WithObject("subscribedLocation", m_subscribedLocation.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

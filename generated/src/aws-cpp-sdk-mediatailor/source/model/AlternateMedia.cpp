@@ -49,6 +49,10 @@ AlternateMedia& AlternateMedia::operator=(JsonView jsonValue) {
     m_durationMillis = jsonValue.GetInt64("DurationMillis");
     m_durationMillisHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Scte35Markers")) {
+    m_scte35Markers = jsonValue.GetObject("Scte35Markers");
+    m_scte35MarkersHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -85,6 +89,10 @@ JsonValue AlternateMedia::Jsonize() const {
 
   if (m_durationMillisHasBeenSet) {
     payload.WithInt64("DurationMillis", m_durationMillis);
+  }
+
+  if (m_scte35MarkersHasBeenSet) {
+    payload.WithObject("Scte35Markers", m_scte35Markers.Jsonize());
   }
 
   return payload;

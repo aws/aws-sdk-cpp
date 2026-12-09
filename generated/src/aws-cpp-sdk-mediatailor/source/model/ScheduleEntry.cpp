@@ -68,6 +68,10 @@ ScheduleEntry& ScheduleEntry::operator=(JsonView jsonValue) {
     }
     m_audiencesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Scte35Markers")) {
+    m_scte35Markers = jsonValue.GetObject("Scte35Markers");
+    m_scte35MarkersHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -124,6 +128,10 @@ JsonValue ScheduleEntry::Jsonize() const {
       audiencesJsonList[audiencesIndex].AsString(m_audiences[audiencesIndex]);
     }
     payload.WithArray("Audiences", std::move(audiencesJsonList));
+  }
+
+  if (m_scte35MarkersHasBeenSet) {
+    payload.WithObject("Scte35Markers", m_scte35Markers.Jsonize());
   }
 
   return payload;

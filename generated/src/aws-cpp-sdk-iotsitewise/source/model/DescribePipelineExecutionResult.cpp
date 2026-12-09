@@ -62,6 +62,19 @@ DescribePipelineExecutionResult& DescribePipelineExecutionResult::operator=(cons
     m_executionPriority = jsonValue.GetInteger("executionPriority");
     m_executionPriorityHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("artifactsPersistenceConfiguration")) {
+    m_artifactsPersistenceConfiguration = jsonValue.GetObject("artifactsPersistenceConfiguration");
+    m_artifactsPersistenceConfigurationHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("artifactsPersistenceStatus")) {
+    m_artifactsPersistenceStatus =
+        ArtifactsPersistenceStatusMapper::GetArtifactsPersistenceStatusForName(jsonValue.GetString("artifactsPersistenceStatus"));
+    m_artifactsPersistenceStatusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("artifactsPersistenceExpiresAt")) {
+    m_artifactsPersistenceExpiresAt = jsonValue.GetDouble("artifactsPersistenceExpiresAt");
+    m_artifactsPersistenceExpiresAtHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("computeNodeExecutionDetails")) {
     Aws::Utils::Array<JsonView> computeNodeExecutionDetailsJsonList = jsonValue.GetArray("computeNodeExecutionDetails");
     for (unsigned computeNodeExecutionDetailsIndex = 0; computeNodeExecutionDetailsIndex < computeNodeExecutionDetailsJsonList.GetLength();

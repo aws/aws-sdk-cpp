@@ -29,6 +29,7 @@ static const int ENHANCED_CONTACT_MONITORING_HASH = HashingUtils::HashString("EN
 static const int ENHANCED_CHAT_MONITORING_HASH = HashingUtils::HashString("ENHANCED_CHAT_MONITORING");
 static const int MULTI_PARTY_CHAT_CONFERENCE_HASH = HashingUtils::HashString("MULTI_PARTY_CHAT_CONFERENCE");
 static const int MESSAGE_STREAMING_HASH = HashingUtils::HashString("MESSAGE_STREAMING");
+static const int LIVE_SCREEN_MONITORING_HASH = HashingUtils::HashString("LIVE_SCREEN_MONITORING");
 
 InstanceAttributeType GetInstanceAttributeTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -60,6 +61,8 @@ InstanceAttributeType GetInstanceAttributeTypeForName(const Aws::String& name) {
     return InstanceAttributeType::MULTI_PARTY_CHAT_CONFERENCE;
   } else if (hashCode == MESSAGE_STREAMING_HASH) {
     return InstanceAttributeType::MESSAGE_STREAMING;
+  } else if (hashCode == LIVE_SCREEN_MONITORING_HASH) {
+    return InstanceAttributeType::LIVE_SCREEN_MONITORING;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -102,6 +105,8 @@ Aws::String GetNameForInstanceAttributeType(InstanceAttributeType enumValue) {
       return "MULTI_PARTY_CHAT_CONFERENCE";
     case InstanceAttributeType::MESSAGE_STREAMING:
       return "MESSAGE_STREAMING";
+    case InstanceAttributeType::LIVE_SCREEN_MONITORING:
+      return "LIVE_SCREEN_MONITORING";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

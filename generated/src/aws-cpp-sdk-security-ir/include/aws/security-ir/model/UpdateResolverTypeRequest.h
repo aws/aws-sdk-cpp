@@ -50,6 +50,10 @@ class UpdateResolverTypeRequest : public SecurityIRRequest {
   ///@{
   /**
    * <p>Required element for UpdateResolverType to identify the new resolver.</p>
+   * <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code>
+   * (for Self-managed). Note that you can only transition from Self-managed to
+   * AWS-supported. Attempting to change an AWS-supported case to Self-managed will
+   * result in an error.</p>
    */
   inline ResolverType GetResolverType() const { return m_resolverType; }
   inline bool ResolverTypeHasBeenSet() const { return m_resolverTypeHasBeenSet; }

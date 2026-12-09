@@ -11,6 +11,8 @@
 #include <aws/datazone/DataZone_EXPORTS.h>
 #include <aws/datazone/model/AssetTargetNameMap.h>
 #include <aws/datazone/model/GrantedEntityInput.h>
+#include <aws/datazone/model/SubscribedLocation.h>
+#include <aws/datazone/model/SubscribedPrincipalInput.h>
 
 #include <utility>
 
@@ -148,6 +150,45 @@ class CreateSubscriptionGrantRequest : public DataZoneRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The principal to which the subscription grant is given.</p>
+   */
+  inline const SubscribedPrincipalInput& GetSubscribedPrincipal() const { return m_subscribedPrincipal; }
+  inline bool SubscribedPrincipalHasBeenSet() const { return m_subscribedPrincipalHasBeenSet; }
+  template <typename SubscribedPrincipalT = SubscribedPrincipalInput>
+  void SetSubscribedPrincipal(SubscribedPrincipalT&& value) {
+    m_subscribedPrincipalHasBeenSet = true;
+    m_subscribedPrincipal = std::forward<SubscribedPrincipalT>(value);
+  }
+  template <typename SubscribedPrincipalT = SubscribedPrincipalInput>
+  CreateSubscriptionGrantRequest& WithSubscribedPrincipal(SubscribedPrincipalT&& value) {
+    SetSubscribedPrincipal(std::forward<SubscribedPrincipalT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The location in which the subscription grant is fulfilled. If you don't
+   * specify a location, the grant is fulfilled in place, in the same account and
+   * Region as the published resource. If you specify a location, you must provide
+   * both the account ID and the Region.</p>
+   */
+  inline const SubscribedLocation& GetSubscribedLocation() const { return m_subscribedLocation; }
+  inline bool SubscribedLocationHasBeenSet() const { return m_subscribedLocationHasBeenSet; }
+  template <typename SubscribedLocationT = SubscribedLocation>
+  void SetSubscribedLocation(SubscribedLocationT&& value) {
+    m_subscribedLocationHasBeenSet = true;
+    m_subscribedLocation = std::forward<SubscribedLocationT>(value);
+  }
+  template <typename SubscribedLocationT = SubscribedLocation>
+  CreateSubscriptionGrantRequest& WithSubscribedLocation(SubscribedLocationT&& value) {
+    SetSubscribedLocation(std::forward<SubscribedLocationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_domainIdentifier;
 
@@ -160,12 +201,18 @@ class CreateSubscriptionGrantRequest : public DataZoneRequest {
   Aws::Vector<AssetTargetNameMap> m_assetTargetNames;
 
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
+  SubscribedPrincipalInput m_subscribedPrincipal;
+
+  SubscribedLocation m_subscribedLocation;
   bool m_domainIdentifierHasBeenSet = false;
   bool m_environmentIdentifierHasBeenSet = false;
   bool m_subscriptionTargetIdentifierHasBeenSet = false;
   bool m_grantedEntityHasBeenSet = false;
   bool m_assetTargetNamesHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
+  bool m_subscribedPrincipalHasBeenSet = false;
+  bool m_subscribedLocationHasBeenSet = false;
 };
 
 }  // namespace Model

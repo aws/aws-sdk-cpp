@@ -700,6 +700,44 @@ class AWS_CLOUDFORMATION_API CloudFormationClient : public Aws::Client::AWSXMLCl
   }
 
   /**
+   * <p>Deletes the type policy for a private resource type. The type must be in your
+   * current account and Region. After you delete the policy, other accounts can't
+   * use the type. Only the management account can call this action. The account must
+   * belong to an organization in Organizations.</p> <p>Deleting a type policy
+   * doesn't deregister or change the type. The type stays registered in your
+   * account. The type might have no type policy. In that case, the call still
+   * succeeds and changes nothing.</p> <p>Before you delete a type policy, check your
+   * member accounts. They might have stacks that use this type. After you delete the
+   * policy, those accounts can't use the type. Stack operations that rely on it
+   * might fail.</p> <p>CloudFormation records <code>DeleteTypePolicy</code> calls as
+   * events in CloudTrail. These events appear in the management account. We
+   * recommend that you watch them.</p> <p>For more about sharing resource types, see
+   * <a>PutTypePolicy</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteTypePolicyOutcome DeleteTypePolicy(const Model::DeleteTypePolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteTypePolicy that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteTypePolicyRequestT = Model::DeleteTypePolicyRequest>
+  Model::DeleteTypePolicyOutcomeCallable DeleteTypePolicyCallable(const DeleteTypePolicyRequestT& request) const {
+    return SubmitCallable(&CloudFormationClient::DeleteTypePolicy, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteTypePolicy that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteTypePolicyRequestT = Model::DeleteTypePolicyRequest>
+  void DeleteTypePolicyAsync(const DeleteTypePolicyRequestT& request, const DeleteTypePolicyResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudFormationClient::DeleteTypePolicy, request, handler, context);
+  }
+
+  /**
    * <p>Marks an extension or extension version as <code>DEPRECATED</code> in the
    * CloudFormation registry, removing it from active use. Deprecated extensions or
    * extension versions cannot be used in CloudFormation operations.</p> <p>To
@@ -1790,6 +1828,37 @@ class AWS_CLOUDFORMATION_API CloudFormationClient : public Aws::Client::AWSXMLCl
   }
 
   /**
+   * <p>Returns the type policy for a private resource type. The type must be in your
+   * current account and Region. A type policy says which accounts can use the type.
+   * Those accounts are in your organization. Only the management account can call
+   * this action. The account must belong to an organization in Organizations.</p>
+   * <p>The type might have no type policy yet. In that case, this action returns a
+   * <code>TypePolicyNotFoundException</code> error.</p> <p>For more about sharing
+   * resource types, see <a>PutTypePolicy</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetTypePolicyOutcome GetTypePolicy(const Model::GetTypePolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetTypePolicy that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetTypePolicyRequestT = Model::GetTypePolicyRequest>
+  Model::GetTypePolicyOutcomeCallable GetTypePolicyCallable(const GetTypePolicyRequestT& request) const {
+    return SubmitCallable(&CloudFormationClient::GetTypePolicy, request);
+  }
+
+  /**
+   * An Async wrapper for GetTypePolicy that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetTypePolicyRequestT = Model::GetTypePolicyRequest>
+  void GetTypePolicyAsync(const GetTypePolicyRequestT& request, const GetTypePolicyResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudFormationClient::GetTypePolicy, request, handler, context);
+  }
+
+  /**
    * <p>Import existing stacks into a new StackSets. Use the stack import operation
    * to import up to 10 stacks into a new StackSet in the same account as the source
    * stack or in a different administrator account and Region, by specifying the
@@ -2496,6 +2565,94 @@ class AWS_CLOUDFORMATION_API CloudFormationClient : public Aws::Client::AWSXMLCl
                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                         const PublishTypeRequestT& request = {}) const {
     return SubmitAsync(&CloudFormationClient::PublishType, request, handler, context);
+  }
+
+  /**
+   * <p>Creates or replaces the type policy for a private resource type. The type
+   * must be in your current account and Region. A type policy shares the type with
+   * other accounts. Those accounts are in your organization in Organizations.
+   * Allowed accounts can use the type in their templates. They refer to it by its
+   * type name. They don't need to register or activate it.</p> <p>You must call this
+   * action as the organization's management account. That account must own the type.
+   * To register the type, use <a>RegisterType</a>. You can share only private
+   * resource types (<code>RESOURCE</code>). You can't share modules or Hooks. You
+   * can't share a type with accounts outside the organization. A type policy works
+   * only in the Region where you create it.</p> <p>Each type has no more than one
+   * type policy. If a policy already exists, <code>PutTypePolicy</code> replaces
+   * it.</p> <p>A type policy uses the IAM JSON policy format. It can have 1 to 25
+   * statements. The document can be up to 8,192 characters. A type policy must meet
+   * the following requirements:</p> <ul> <li> <p> <code>Version</code> must be
+   * <code>2012-10-17</code>.</p> </li> <li> <p> <code>Effect</code> must be
+   * <code>Allow</code> or <code>Deny</code>. An explicit <code>Deny</code> beats any
+   * <code>Allow</code>.</p> </li> <li> <p> <code>Action</code> must be exactly
+   * <code>cloudformation:DescribeType</code>.</p> </li> <li> <p>
+   * <code>Resource</code> must be the unversioned ARN of the type. Use the ARN in
+   * the management account and current Region. For example:
+   * <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>.
+   * Don't add a version ID. Don't add a trailing wildcard such as
+   * <code>/ *</code>.</p> </li> <li> <p> <code>Principal</code> must be
+   * <code>"*"</code> or an <code>AWS</code> principal. An <code>AWS</code> principal
+   * lists 1 to 50 account IDs or account root ARNs. A <code>"*"</code> principal
+   * must also include a <code>Condition</code>. The condition must use
+   * <code>aws:PrincipalOrgID</code> or <code>aws:PrincipalOrgPaths</code>.</p> </li>
+   * <li> <p> <code>Condition</code> supports only a few operators and keys. Use
+   * <code>StringEquals</code> with <code>aws:PrincipalOrgID</code>. Or use
+   * <code>ForAnyValue:StringEquals</code> or <code>ForAnyValue:StringLike</code>
+   * with <code>aws:PrincipalOrgPaths</code>. Condition values must stay in your own
+   * organization. <code>ForAnyValue:StringEquals</code> matches an account's full
+   * path. To cover an organizational unit (OU), use
+   * <code>ForAnyValue:StringLike</code>. This also covers its child OUs. Use a path
+   * that ends in <code>/ *</code>.</p> </li> <li> <p> <code>NotAction</code>,
+   * <code>NotResource</code>, and <code>NotPrincipal</code> aren't supported.
+   * <code>Sid</code> values must be alphanumeric.</p> </li> </ul> <p>A shared type
+   * has these security notes:</p> <ul> <li> <p> <b>Credentials in member
+   * accounts</b> – The type's execution role isn't shared. The management account
+   * set that role. It did so when it registered the type. In a member account, the
+   * type's handlers need Amazon Web Services credentials. They get them from the
+   * stack operation's <code>RoleARN</code> parameter. The caller sets this service
+   * role. Without a <code>RoleARN</code>, the handlers get no credentials.
+   * CloudFormation doesn't pass the caller's credentials to them. The shared type
+   * might call Amazon Web Services services. Then the member account must set a
+   * <code>RoleARN</code>. That role must grant the permissions the type needs.</p>
+   * </li> <li> <p> <b>Handler logs</b> – The management account can set a logging
+   * configuration (<code>LoggingConfig</code>). It sets this when it registers the
+   * type. If it does, CloudFormation sends handler logs to the management account's
+   * log group. These logs come from stack operations in member accounts. They can
+   * include resource property values. They can also include error messages.</p>
+   * </li> <li> <p> <b>Name precedence</b> – Templates refer to types by name. A
+   * member account might have its own private type with the same name. A public or
+   * Amazon Web Services type might also share the name. In either case,
+   * CloudFormation uses that type instead of the shared type. To prevent this, deny
+   * <code>cloudformation:RegisterType</code> for those accounts. Use IAM policies or
+   * service control policies (SCPs).</p> </li> <li> <p> <b>Monitoring</b> –
+   * CloudFormation records <code>PutTypePolicy</code> and
+   * <code>DeleteTypePolicy</code> calls as events in CloudTrail. These events appear
+   * in the management account. Watch them. They track which accounts can use your
+   * types.</p> </li> </ul> <p>To view a type policy, use <a>GetTypePolicy</a>. To
+   * stop sharing a type, use <a>DeleteTypePolicy</a>.</p> <p>Type policies aren't
+   * supported in the Amazon Web Services GovCloud (US) Regions or the Amazon Web
+   * Services China Regions.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicy">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutTypePolicyOutcome PutTypePolicy(const Model::PutTypePolicyRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutTypePolicy that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename PutTypePolicyRequestT = Model::PutTypePolicyRequest>
+  Model::PutTypePolicyOutcomeCallable PutTypePolicyCallable(const PutTypePolicyRequestT& request) const {
+    return SubmitCallable(&CloudFormationClient::PutTypePolicy, request);
+  }
+
+  /**
+   * An Async wrapper for PutTypePolicy that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename PutTypePolicyRequestT = Model::PutTypePolicyRequest>
+  void PutTypePolicyAsync(const PutTypePolicyRequestT& request, const PutTypePolicyResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CloudFormationClient::PutTypePolicy, request, handler, context);
   }
 
   /**

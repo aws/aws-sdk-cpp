@@ -13,6 +13,7 @@
 #include <aws/datazone/model/AssetPermission.h>
 #include <aws/datazone/model/FormInput.h>
 #include <aws/datazone/model/SubscribedListingInput.h>
+#include <aws/datazone/model/SubscribedLocation.h>
 #include <aws/datazone/model/SubscribedPrincipalInput.h>
 
 #include <utility>
@@ -211,6 +212,26 @@ class CreateSubscriptionRequestRequest : public DataZoneRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The default location in which subscription grants for this subscription
+   * request are fulfilled. If you don't specify a location, grants are fulfilled in
+   * place, in the same account and Region as the published resource.</p>
+   */
+  inline const SubscribedLocation& GetDefaultSubscribedLocation() const { return m_defaultSubscribedLocation; }
+  inline bool DefaultSubscribedLocationHasBeenSet() const { return m_defaultSubscribedLocationHasBeenSet; }
+  template <typename DefaultSubscribedLocationT = SubscribedLocation>
+  void SetDefaultSubscribedLocation(DefaultSubscribedLocationT&& value) {
+    m_defaultSubscribedLocationHasBeenSet = true;
+    m_defaultSubscribedLocation = std::forward<DefaultSubscribedLocationT>(value);
+  }
+  template <typename DefaultSubscribedLocationT = SubscribedLocation>
+  CreateSubscriptionRequestRequest& WithDefaultSubscribedLocation(DefaultSubscribedLocationT&& value) {
+    SetDefaultSubscribedLocation(std::forward<DefaultSubscribedLocationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_domainIdentifier;
 
@@ -227,6 +248,8 @@ class CreateSubscriptionRequestRequest : public DataZoneRequest {
   Aws::Vector<AssetPermission> m_assetPermissions;
 
   Aws::Vector<AcceptedAssetScope> m_assetScopes;
+
+  SubscribedLocation m_defaultSubscribedLocation;
   bool m_domainIdentifierHasBeenSet = false;
   bool m_subscribedPrincipalsHasBeenSet = false;
   bool m_subscribedListingsHasBeenSet = false;
@@ -235,6 +258,7 @@ class CreateSubscriptionRequestRequest : public DataZoneRequest {
   bool m_metadataFormsHasBeenSet = false;
   bool m_assetPermissionsHasBeenSet = false;
   bool m_assetScopesHasBeenSet = false;
+  bool m_defaultSubscribedLocationHasBeenSet = false;
 };
 
 }  // namespace Model

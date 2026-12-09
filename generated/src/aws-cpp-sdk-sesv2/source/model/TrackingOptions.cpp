@@ -26,6 +26,10 @@ TrackingOptions& TrackingOptions::operator=(JsonView jsonValue) {
     m_httpsPolicy = HttpsPolicyMapper::GetHttpsPolicyForName(jsonValue.GetString("HttpsPolicy"));
     m_httpsPolicyHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("MessageThreading")) {
+    m_messageThreading = jsonValue.GetObject("MessageThreading");
+    m_messageThreadingHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue TrackingOptions::Jsonize() const {
 
   if (m_httpsPolicyHasBeenSet) {
     payload.WithString("HttpsPolicy", HttpsPolicyMapper::GetNameForHttpsPolicy(m_httpsPolicy));
+  }
+
+  if (m_messageThreadingHasBeenSet) {
+    payload.WithObject("MessageThreading", m_messageThreading.Jsonize());
   }
 
   return payload;

@@ -100,8 +100,9 @@ class CreateMembershipRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Optional element to enable the monitoring and investigation opt-in features
-   * for the service.</p>
+   * <p>A list of optional features to enable for the membership. These features
+   * provide additional capabilities beyond the standard membership
+   * functionality.</p>
    */
   inline const Aws::Vector<OptInFeature>& GetOptInFeatures() const { return m_optInFeatures; }
   inline bool OptInFeaturesHasBeenSet() const { return m_optInFeaturesHasBeenSet; }

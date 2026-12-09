@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/iotsitewise/IoTSiteWiseRequest.h>
 #include <aws/iotsitewise/IoTSiteWise_EXPORTS.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceConfiguration.h>
 #include <aws/iotsitewise/model/ExecutionEnvironmentVariables.h>
 #include <aws/iotsitewise/model/MountOverrides.h>
 
@@ -135,6 +136,31 @@ class StartPipelineExecutionRequest : public IoTSiteWiseRequest {
 
   ///@{
   /**
+   * <p>Overrides the pipeline's artifacts persistence configuration for this
+   * execution. When omitted, the execution uses the configuration defined on the
+   * pipeline.</p>
+   */
+  inline const ArtifactsPersistenceConfiguration& GetExecutionArtifactsPersistenceConfigurationOverrides() const {
+    return m_executionArtifactsPersistenceConfigurationOverrides;
+  }
+  inline bool ExecutionArtifactsPersistenceConfigurationOverridesHasBeenSet() const {
+    return m_executionArtifactsPersistenceConfigurationOverridesHasBeenSet;
+  }
+  template <typename ExecutionArtifactsPersistenceConfigurationOverridesT = ArtifactsPersistenceConfiguration>
+  void SetExecutionArtifactsPersistenceConfigurationOverrides(ExecutionArtifactsPersistenceConfigurationOverridesT&& value) {
+    m_executionArtifactsPersistenceConfigurationOverridesHasBeenSet = true;
+    m_executionArtifactsPersistenceConfigurationOverrides = std::forward<ExecutionArtifactsPersistenceConfigurationOverridesT>(value);
+  }
+  template <typename ExecutionArtifactsPersistenceConfigurationOverridesT = ArtifactsPersistenceConfiguration>
+  StartPipelineExecutionRequest& WithExecutionArtifactsPersistenceConfigurationOverrides(
+      ExecutionArtifactsPersistenceConfigurationOverridesT&& value) {
+    SetExecutionArtifactsPersistenceConfigurationOverrides(std::forward<ExecutionArtifactsPersistenceConfigurationOverridesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A unique, case-sensitive identifier that you provide to ensure the
    * idempotency of the request. If you retry a request that completed successfully
    * using the same client token, the server returns the cached result from the
@@ -164,12 +190,15 @@ class StartPipelineExecutionRequest : public IoTSiteWiseRequest {
 
   int m_executionPriority{0};
 
+  ArtifactsPersistenceConfiguration m_executionArtifactsPersistenceConfigurationOverrides;
+
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
   bool m_workspaceNameHasBeenSet = false;
   bool m_pipelineNameHasBeenSet = false;
   bool m_executionEnvironmentVariableOverridesHasBeenSet = false;
   bool m_executionMountOverridesHasBeenSet = false;
   bool m_executionPriorityHasBeenSet = false;
+  bool m_executionArtifactsPersistenceConfigurationOverridesHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
 };
 

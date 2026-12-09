@@ -219,6 +219,8 @@
 #include <aws/ec2/model/AvailabilityZoneState.h>
 #include <aws/ec2/model/AvailabilityZoneSubGeography.h>
 #include <aws/ec2/model/AvailableCapacity.h>
+#include <aws/ec2/model/AwsOrganizationsFeature.h>
+#include <aws/ec2/model/AwsOrganizationsFeatureStateValue.h>
 #include <aws/ec2/model/BandwidthWeightingType.h>
 #include <aws/ec2/model/BareMetal.h>
 #include <aws/ec2/model/BaselineEbsBandwidthMbps.h>
@@ -1514,6 +1516,10 @@
 #include <aws/ec2/model/DisableApplicationStatusCheckSuppressionResponse.h>
 #include <aws/ec2/model/DisableAwsNetworkPerformanceMetricSubscriptionRequest.h>
 #include <aws/ec2/model/DisableAwsNetworkPerformanceMetricSubscriptionResponse.h>
+#include <aws/ec2/model/DisableAwsOrganizationsFeatureRequest.h>
+#include <aws/ec2/model/DisableAwsOrganizationsFeatureResponse.h>
+#include <aws/ec2/model/DisableAwsOrganizationsManagementRequest.h>
+#include <aws/ec2/model/DisableAwsOrganizationsManagementResponse.h>
 #include <aws/ec2/model/DisableCapacityManagerRequest.h>
 #include <aws/ec2/model/DisableCapacityManagerResponse.h>
 #include <aws/ec2/model/DisableEbsEncryptionByDefaultRequest.h>
@@ -1649,6 +1655,10 @@
 #include <aws/ec2/model/EnableApplicationStatusCheckSuppressionResponse.h>
 #include <aws/ec2/model/EnableAwsNetworkPerformanceMetricSubscriptionRequest.h>
 #include <aws/ec2/model/EnableAwsNetworkPerformanceMetricSubscriptionResponse.h>
+#include <aws/ec2/model/EnableAwsOrganizationsFeatureRequest.h>
+#include <aws/ec2/model/EnableAwsOrganizationsFeatureResponse.h>
+#include <aws/ec2/model/EnableAwsOrganizationsManagementRequest.h>
+#include <aws/ec2/model/EnableAwsOrganizationsManagementResponse.h>
 #include <aws/ec2/model/EnableCapacityManagerRequest.h>
 #include <aws/ec2/model/EnableCapacityManagerResponse.h>
 #include <aws/ec2/model/EnableEbsEncryptionByDefaultRequest.h>
@@ -1815,6 +1825,8 @@
 #include <aws/ec2/model/GetAwsNetworkPerformanceDataPaginationTraits.h>
 #include <aws/ec2/model/GetAwsNetworkPerformanceDataRequest.h>
 #include <aws/ec2/model/GetAwsNetworkPerformanceDataResponse.h>
+#include <aws/ec2/model/GetAwsOrganizationsFeatureStateRequest.h>
+#include <aws/ec2/model/GetAwsOrganizationsFeatureStateResponse.h>
 #include <aws/ec2/model/GetCapacityManagerAttributesRequest.h>
 #include <aws/ec2/model/GetCapacityManagerAttributesResponse.h>
 #include <aws/ec2/model/GetCapacityManagerMetricDataPaginationTraits.h>
@@ -2695,6 +2707,7 @@
 #include <aws/ec2/model/OperatorResponse.h>
 #include <aws/ec2/model/OutpostLag.h>
 #include <aws/ec2/model/OutputFormat.h>
+#include <aws/ec2/model/OwnerOrganizationPath.h>
 #include <aws/ec2/model/PacketHeaderStatement.h>
 #include <aws/ec2/model/PacketHeaderStatementRequest.h>
 #include <aws/ec2/model/PartitionLoadFrequency.h>

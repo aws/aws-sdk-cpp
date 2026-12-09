@@ -34,6 +34,10 @@ ComputeNodeExecutionDetails& ComputeNodeExecutionDetails::operator=(JsonView jso
     m_taskVersion = jsonValue.GetString("taskVersion");
     m_taskVersionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("attemptNumber")) {
+    m_attemptNumber = jsonValue.GetInteger("attemptNumber");
+    m_attemptNumberHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("dependsOn")) {
     Aws::Utils::Array<JsonView> dependsOnJsonList = jsonValue.GetArray("dependsOn");
     for (unsigned dependsOnIndex = 0; dependsOnIndex < dependsOnJsonList.GetLength(); ++dependsOnIndex) {
@@ -88,6 +92,10 @@ JsonValue ComputeNodeExecutionDetails::Jsonize() const {
 
   if (m_taskVersionHasBeenSet) {
     payload.WithString("taskVersion", m_taskVersion);
+  }
+
+  if (m_attemptNumberHasBeenSet) {
+    payload.WithInteger("attemptNumber", m_attemptNumber);
   }
 
   if (m_dependsOnHasBeenSet) {

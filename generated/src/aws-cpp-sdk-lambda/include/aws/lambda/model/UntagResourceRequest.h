@@ -36,7 +36,9 @@ class UntagResourceRequest : public LambdaRequest {
 
   ///@{
   /**
-   * <p>The resource's Amazon Resource Name (ARN).</p>
+   * <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+   * removing tags from versions or aliases, for example function versions or
+   * function aliases.</p>
    */
   inline const Aws::String& GetResource() const { return m_resource; }
   inline bool ResourceHasBeenSet() const { return m_resourceHasBeenSet; }

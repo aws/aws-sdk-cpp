@@ -30,8 +30,7 @@ class CancelMembershipRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Required element used in combination with CancelMembershipRequest to identify
-   * the membership ID to cancel. </p>
+   * <p>The unique identifier of the membership to cancel.</p>
    */
   inline const Aws::String& GetMembershipId() const { return m_membershipId; }
   inline bool MembershipIdHasBeenSet() const { return m_membershipIdHasBeenSet; }

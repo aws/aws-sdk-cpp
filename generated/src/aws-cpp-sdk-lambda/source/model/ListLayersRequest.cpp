@@ -42,4 +42,12 @@ void ListLayersRequest::AddQueryStringParameters(URI& uri) const {
     uri.AddQueryStringParameter("MaxItems", ss.str());
     ss.str("");
   }
+
+  if (m_statesHasBeenSet) {
+    for (const auto& item : m_states) {
+      ss << LayerStateFilterMapper::GetNameForLayerStateFilter(item);
+      uri.AddQueryStringParameter("States", ss.str());
+      ss.str("");
+    }
+  }
 }

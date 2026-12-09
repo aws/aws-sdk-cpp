@@ -404,7 +404,9 @@ class UpdateCaseRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Update the case request with case metadata</p>
+   * <p>Metadata entries to update for the case. This allows you to modify custom
+   * key-value pairs associated with the case for organizational and tracking
+   * purposes.</p>
    */
   inline const Aws::Vector<CaseMetadataEntry>& GetCaseMetadata() const { return m_caseMetadata; }
   inline bool CaseMetadataHasBeenSet() const { return m_caseMetadataHasBeenSet; }

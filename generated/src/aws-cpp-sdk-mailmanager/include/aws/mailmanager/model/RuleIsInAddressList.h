@@ -36,7 +36,11 @@ class RuleIsInAddressList {
 
   ///@{
   /**
-   * <p>The email attribute that needs to be evaluated against the address list.</p>
+   * <p>The email attribute that needs to be evaluated against the address list.
+   * <code>RECIPIENT</code> checks each envelope recipient separately.
+   * <code>TO</code> and <code>CC</code> check the message headers, which are the
+   * same for every recipient, so the condition is true for all recipients if any
+   * header address is on the address list.</p>
    */
   inline RuleAddressListEmailAttribute GetAttribute() const { return m_attribute; }
   inline bool AttributeHasBeenSet() const { return m_attributeHasBeenSet; }

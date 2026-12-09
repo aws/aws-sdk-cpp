@@ -1804,7 +1804,10 @@ class AWS_EKS_API EKSClient : public Aws::Client::AWSJsonClient,
    * insights.</p> </li> <li> <p> <code>MISCONFIGURATION</code>: Amazon EKS
    * identifies misconfiguration in your EKS Hybrid Nodes setup that could impair
    * functionality of your cluster or workloads. These are called configuration
-   * insights.</p> </li> </ul><p><h3>See Also:</h3>   <a
+   * insights.</p> </li> <li> <p> <code>CA_ROTATION</code>: Amazon EKS identifies
+   * issues that could impact your ability to complete a cluster certificate
+   * authority (CA) rotation. These are called CA rotation insights.</p> </li>
+   * </ul><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/eks-2017-11-01/ListInsights">AWS
    * API Reference</a></p>
    */

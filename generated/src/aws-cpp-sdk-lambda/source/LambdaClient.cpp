@@ -30,6 +30,7 @@
 #include <aws/lambda/model/CreateEventSourceMappingRequest.h>
 #include <aws/lambda/model/CreateFunctionRequest.h>
 #include <aws/lambda/model/CreateFunctionUrlConfigRequest.h>
+#include <aws/lambda/model/CreateLayerRequest.h>
 #include <aws/lambda/model/DeleteAliasRequest.h>
 #include <aws/lambda/model/DeleteCapacityProviderRequest.h>
 #include <aws/lambda/model/DeleteCodeSigningConfigRequest.h>
@@ -40,6 +41,7 @@
 #include <aws/lambda/model/DeleteFunctionEventInvokeConfigRequest.h>
 #include <aws/lambda/model/DeleteFunctionRequest.h>
 #include <aws/lambda/model/DeleteFunctionUrlConfigRequest.h>
+#include <aws/lambda/model/DeleteLayerRequest.h>
 #include <aws/lambda/model/DeleteLayerVersionRequest.h>
 #include <aws/lambda/model/DeleteProvisionedConcurrencyConfigRequest.h>
 #include <aws/lambda/model/DeleteResourcePolicyRequest.h>
@@ -59,6 +61,7 @@
 #include <aws/lambda/model/GetFunctionRequest.h>
 #include <aws/lambda/model/GetFunctionScalingConfigRequest.h>
 #include <aws/lambda/model/GetFunctionUrlConfigRequest.h>
+#include <aws/lambda/model/GetLayerRequest.h>
 #include <aws/lambda/model/GetLayerVersionByArnRequest.h>
 #include <aws/lambda/model/GetLayerVersionPolicyRequest.h>
 #include <aws/lambda/model/GetLayerVersionRequest.h>
@@ -111,6 +114,7 @@
 #include <aws/lambda/model/UpdateFunctionConfigurationRequest.h>
 #include <aws/lambda/model/UpdateFunctionEventInvokeConfigRequest.h>
 #include <aws/lambda/model/UpdateFunctionUrlConfigRequest.h>
+#include <aws/lambda/model/UpdateLayerRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -413,6 +417,16 @@ CreateFunctionUrlConfigOutcome LambdaClient::CreateFunctionUrlConfig(const Creat
                             : CreateFunctionUrlConfigOutcome(std::move(result.GetError()));
 }
 
+CreateLayerOutcome LambdaClient::CreateLayer(const CreateLayerRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2018-10-31/layers");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateLayerOutcome(result.GetResultWithOwnership()) : CreateLayerOutcome(std::move(result.GetError()));
+}
+
 DeleteAliasOutcome LambdaClient::DeleteAlias(const DeleteAliasRequest& request) const {
   if (!request.FunctionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAlias", "Required field: FunctionName, is not set");
@@ -602,6 +616,23 @@ DeleteFunctionUrlConfigOutcome LambdaClient::DeleteFunctionUrlConfig(const Delet
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteFunctionUrlConfigOutcome(result.GetResultWithOwnership())
                             : DeleteFunctionUrlConfigOutcome(std::move(result.GetError()));
+}
+
+DeleteLayerOutcome LambdaClient::DeleteLayer(const DeleteLayerRequest& request) const {
+  if (!request.LayerNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteLayer", "Required field: LayerName, is not set");
+    return DeleteLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                  "Missing required field [LayerName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2018-10-31/layers/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetLayerName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteLayerOutcome(result.GetResultWithOwnership()) : DeleteLayerOutcome(std::move(result.GetError()));
 }
 
 DeleteLayerVersionOutcome LambdaClient::DeleteLayerVersion(const DeleteLayerVersionRequest& request) const {
@@ -975,6 +1006,23 @@ GetFunctionUrlConfigOutcome LambdaClient::GetFunctionUrlConfig(const GetFunction
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetFunctionUrlConfigOutcome(result.GetResultWithOwnership())
                             : GetFunctionUrlConfigOutcome(std::move(result.GetError()));
+}
+
+GetLayerOutcome LambdaClient::GetLayer(const GetLayerRequest& request) const {
+  if (!request.LayerNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetLayer", "Required field: LayerName, is not set");
+    return GetLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                               "Missing required field [LayerName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2018-10-31/layers/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetLayerName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetLayerOutcome(result.GetResultWithOwnership()) : GetLayerOutcome(std::move(result.GetError()));
 }
 
 GetLayerVersionOutcome LambdaClient::GetLayerVersion(const GetLayerVersionRequest& request) const {
@@ -2030,4 +2078,21 @@ UpdateFunctionUrlConfigOutcome LambdaClient::UpdateFunctionUrlConfig(const Updat
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? UpdateFunctionUrlConfigOutcome(result.GetResultWithOwnership())
                             : UpdateFunctionUrlConfigOutcome(std::move(result.GetError()));
+}
+
+UpdateLayerOutcome LambdaClient::UpdateLayer(const UpdateLayerRequest& request) const {
+  if (!request.LayerNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateLayer", "Required field: LayerName, is not set");
+    return UpdateLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                  "Missing required field [LayerName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2018-10-31/layers/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetLayerName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? UpdateLayerOutcome(result.GetResultWithOwnership()) : UpdateLayerOutcome(std::move(result.GetError()));
 }

@@ -66,7 +66,8 @@ class UpdateResolverTypeResult {
   ///@{
   /**
    * <p>Response element for UpdateResolver identifying the current resolver of the
-   * case.</p>
+   * case.</p> <p>This value will be <code>AWS</code> after a successful transition
+   * from Self-managed to AWS-supported.</p>
    */
   inline ResolverType GetResolverType() const { return m_resolverType; }
   inline void SetResolverType(ResolverType value) {

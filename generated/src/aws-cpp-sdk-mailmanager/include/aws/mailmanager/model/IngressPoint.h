@@ -119,6 +119,44 @@ class IngressPoint {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The identifier of the rule set resource associated with the ingress
+   * endpoint.</p>
+   */
+  inline const Aws::String& GetRuleSetId() const { return m_ruleSetId; }
+  inline bool RuleSetIdHasBeenSet() const { return m_ruleSetIdHasBeenSet; }
+  template <typename RuleSetIdT = Aws::String>
+  void SetRuleSetId(RuleSetIdT&& value) {
+    m_ruleSetIdHasBeenSet = true;
+    m_ruleSetId = std::forward<RuleSetIdT>(value);
+  }
+  template <typename RuleSetIdT = Aws::String>
+  IngressPoint& WithRuleSetId(RuleSetIdT&& value) {
+    SetRuleSetId(std::forward<RuleSetIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The identifier of the traffic policy resource associated with the ingress
+   * endpoint.</p>
+   */
+  inline const Aws::String& GetTrafficPolicyId() const { return m_trafficPolicyId; }
+  inline bool TrafficPolicyIdHasBeenSet() const { return m_trafficPolicyIdHasBeenSet; }
+  template <typename TrafficPolicyIdT = Aws::String>
+  void SetTrafficPolicyId(TrafficPolicyIdT&& value) {
+    m_trafficPolicyIdHasBeenSet = true;
+    m_trafficPolicyId = std::forward<TrafficPolicyIdT>(value);
+  }
+  template <typename TrafficPolicyIdT = Aws::String>
+  IngressPoint& WithTrafficPolicyId(TrafficPolicyIdT&& value) {
+    SetTrafficPolicyId(std::forward<TrafficPolicyIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_ingressPointName;
 
@@ -129,11 +167,17 @@ class IngressPoint {
   IngressPointType m_type{IngressPointType::NOT_SET};
 
   Aws::String m_aRecord;
+
+  Aws::String m_ruleSetId;
+
+  Aws::String m_trafficPolicyId;
   bool m_ingressPointNameHasBeenSet = false;
   bool m_ingressPointIdHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_aRecordHasBeenSet = false;
+  bool m_ruleSetIdHasBeenSet = false;
+  bool m_trafficPolicyIdHasBeenSet = false;
 };
 
 }  // namespace Model

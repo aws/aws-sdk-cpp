@@ -38,6 +38,7 @@
 #include <aws/cloudformation/model/DeleteChangeSetResult.h>
 #include <aws/cloudformation/model/DeleteStackInstancesResult.h>
 #include <aws/cloudformation/model/DeleteStackSetResult.h>
+#include <aws/cloudformation/model/DeleteTypePolicyResult.h>
 #include <aws/cloudformation/model/DeregisterTypeRequest.h>
 #include <aws/cloudformation/model/DeregisterTypeResult.h>
 #include <aws/cloudformation/model/DescribeAccountLimitsRequest.h>
@@ -81,6 +82,7 @@
 #include <aws/cloudformation/model/GetTemplateResult.h>
 #include <aws/cloudformation/model/GetTemplateSummaryRequest.h>
 #include <aws/cloudformation/model/GetTemplateSummaryResult.h>
+#include <aws/cloudformation/model/GetTypePolicyResult.h>
 #include <aws/cloudformation/model/ImportStacksToStackSetResult.h>
 #include <aws/cloudformation/model/ListChangeSetsResult.h>
 #include <aws/cloudformation/model/ListExportsRequest.h>
@@ -115,6 +117,7 @@
 #include <aws/cloudformation/model/ListTypesResult.h>
 #include <aws/cloudformation/model/PublishTypeRequest.h>
 #include <aws/cloudformation/model/PublishTypeResult.h>
+#include <aws/cloudformation/model/PutTypePolicyResult.h>
 #include <aws/cloudformation/model/RecordHandlerProgressResult.h>
 #include <aws/cloudformation/model/RegisterPublisherRequest.h>
 #include <aws/cloudformation/model/RegisterPublisherResult.h>
@@ -187,6 +190,7 @@ class DeleteGeneratedTemplateRequest;
 class DeleteStackRequest;
 class DeleteStackInstancesRequest;
 class DeleteStackSetRequest;
+class DeleteTypePolicyRequest;
 class DeregisterTypeRequest;
 class DescribeAccountLimitsRequest;
 class DescribeChangeSetRequest;
@@ -219,6 +223,7 @@ class GetHookResultRequest;
 class GetStackPolicyRequest;
 class GetTemplateRequest;
 class GetTemplateSummaryRequest;
+class GetTypePolicyRequest;
 class ImportStacksToStackSetRequest;
 class ListChangeSetsRequest;
 class ListExportsRequest;
@@ -242,6 +247,7 @@ class ListTypeRegistrationsRequest;
 class ListTypeVersionsRequest;
 class ListTypesRequest;
 class PublishTypeRequest;
+class PutTypePolicyRequest;
 class RecordHandlerProgressRequest;
 class RegisterPublisherRequest;
 class RegisterTypeRequest;
@@ -282,6 +288,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, CloudFormationError> DeleteGeneratedT
 typedef Aws::Utils::Outcome<Aws::NoResult, CloudFormationError> DeleteStackOutcome;
 typedef Aws::Utils::Outcome<DeleteStackInstancesResult, CloudFormationError> DeleteStackInstancesOutcome;
 typedef Aws::Utils::Outcome<DeleteStackSetResult, CloudFormationError> DeleteStackSetOutcome;
+typedef Aws::Utils::Outcome<DeleteTypePolicyResult, CloudFormationError> DeleteTypePolicyOutcome;
 typedef Aws::Utils::Outcome<DeregisterTypeResult, CloudFormationError> DeregisterTypeOutcome;
 typedef Aws::Utils::Outcome<DescribeAccountLimitsResult, CloudFormationError> DescribeAccountLimitsOutcome;
 typedef Aws::Utils::Outcome<DescribeChangeSetResult, CloudFormationError> DescribeChangeSetOutcome;
@@ -314,6 +321,7 @@ typedef Aws::Utils::Outcome<GetHookResultResult, CloudFormationError> GetHookRes
 typedef Aws::Utils::Outcome<GetStackPolicyResult, CloudFormationError> GetStackPolicyOutcome;
 typedef Aws::Utils::Outcome<GetTemplateResult, CloudFormationError> GetTemplateOutcome;
 typedef Aws::Utils::Outcome<GetTemplateSummaryResult, CloudFormationError> GetTemplateSummaryOutcome;
+typedef Aws::Utils::Outcome<GetTypePolicyResult, CloudFormationError> GetTypePolicyOutcome;
 typedef Aws::Utils::Outcome<ImportStacksToStackSetResult, CloudFormationError> ImportStacksToStackSetOutcome;
 typedef Aws::Utils::Outcome<ListChangeSetsResult, CloudFormationError> ListChangeSetsOutcome;
 typedef Aws::Utils::Outcome<ListExportsResult, CloudFormationError> ListExportsOutcome;
@@ -337,6 +345,7 @@ typedef Aws::Utils::Outcome<ListTypeRegistrationsResult, CloudFormationError> Li
 typedef Aws::Utils::Outcome<ListTypeVersionsResult, CloudFormationError> ListTypeVersionsOutcome;
 typedef Aws::Utils::Outcome<ListTypesResult, CloudFormationError> ListTypesOutcome;
 typedef Aws::Utils::Outcome<PublishTypeResult, CloudFormationError> PublishTypeOutcome;
+typedef Aws::Utils::Outcome<PutTypePolicyResult, CloudFormationError> PutTypePolicyOutcome;
 typedef Aws::Utils::Outcome<RecordHandlerProgressResult, CloudFormationError> RecordHandlerProgressOutcome;
 typedef Aws::Utils::Outcome<RegisterPublisherResult, CloudFormationError> RegisterPublisherOutcome;
 typedef Aws::Utils::Outcome<RegisterTypeResult, CloudFormationError> RegisterTypeOutcome;
@@ -377,6 +386,7 @@ typedef std::future<DeleteGeneratedTemplateOutcome> DeleteGeneratedTemplateOutco
 typedef std::future<DeleteStackOutcome> DeleteStackOutcomeCallable;
 typedef std::future<DeleteStackInstancesOutcome> DeleteStackInstancesOutcomeCallable;
 typedef std::future<DeleteStackSetOutcome> DeleteStackSetOutcomeCallable;
+typedef std::future<DeleteTypePolicyOutcome> DeleteTypePolicyOutcomeCallable;
 typedef std::future<DeregisterTypeOutcome> DeregisterTypeOutcomeCallable;
 typedef std::future<DescribeAccountLimitsOutcome> DescribeAccountLimitsOutcomeCallable;
 typedef std::future<DescribeChangeSetOutcome> DescribeChangeSetOutcomeCallable;
@@ -409,6 +419,7 @@ typedef std::future<GetHookResultOutcome> GetHookResultOutcomeCallable;
 typedef std::future<GetStackPolicyOutcome> GetStackPolicyOutcomeCallable;
 typedef std::future<GetTemplateOutcome> GetTemplateOutcomeCallable;
 typedef std::future<GetTemplateSummaryOutcome> GetTemplateSummaryOutcomeCallable;
+typedef std::future<GetTypePolicyOutcome> GetTypePolicyOutcomeCallable;
 typedef std::future<ImportStacksToStackSetOutcome> ImportStacksToStackSetOutcomeCallable;
 typedef std::future<ListChangeSetsOutcome> ListChangeSetsOutcomeCallable;
 typedef std::future<ListExportsOutcome> ListExportsOutcomeCallable;
@@ -432,6 +443,7 @@ typedef std::future<ListTypeRegistrationsOutcome> ListTypeRegistrationsOutcomeCa
 typedef std::future<ListTypeVersionsOutcome> ListTypeVersionsOutcomeCallable;
 typedef std::future<ListTypesOutcome> ListTypesOutcomeCallable;
 typedef std::future<PublishTypeOutcome> PublishTypeOutcomeCallable;
+typedef std::future<PutTypePolicyOutcome> PutTypePolicyOutcomeCallable;
 typedef std::future<RecordHandlerProgressOutcome> RecordHandlerProgressOutcomeCallable;
 typedef std::future<RegisterPublisherOutcome> RegisterPublisherOutcomeCallable;
 typedef std::future<RegisterTypeOutcome> RegisterTypeOutcomeCallable;
@@ -513,6 +525,9 @@ typedef std::function<void(const CloudFormationClient*, const Model::DeleteStack
 typedef std::function<void(const CloudFormationClient*, const Model::DeleteStackSetRequest&, const Model::DeleteStackSetOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteStackSetResponseReceivedHandler;
+typedef std::function<void(const CloudFormationClient*, const Model::DeleteTypePolicyRequest&, const Model::DeleteTypePolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteTypePolicyResponseReceivedHandler;
 typedef std::function<void(const CloudFormationClient*, const Model::DeregisterTypeRequest&, const Model::DeregisterTypeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeregisterTypeResponseReceivedHandler;
@@ -610,6 +625,9 @@ typedef std::function<void(const CloudFormationClient*, const Model::GetTemplate
 typedef std::function<void(const CloudFormationClient*, const Model::GetTemplateSummaryRequest&, const Model::GetTemplateSummaryOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetTemplateSummaryResponseReceivedHandler;
+typedef std::function<void(const CloudFormationClient*, const Model::GetTypePolicyRequest&, const Model::GetTypePolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetTypePolicyResponseReceivedHandler;
 typedef std::function<void(const CloudFormationClient*, const Model::ImportStacksToStackSetRequest&,
                            const Model::ImportStacksToStackSetOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ImportStacksToStackSetResponseReceivedHandler;
@@ -683,6 +701,9 @@ typedef std::function<void(const CloudFormationClient*, const Model::ListTypesRe
 typedef std::function<void(const CloudFormationClient*, const Model::PublishTypeRequest&, const Model::PublishTypeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PublishTypeResponseReceivedHandler;
+typedef std::function<void(const CloudFormationClient*, const Model::PutTypePolicyRequest&, const Model::PutTypePolicyOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutTypePolicyResponseReceivedHandler;
 typedef std::function<void(const CloudFormationClient*, const Model::RecordHandlerProgressRequest&,
                            const Model::RecordHandlerProgressOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RecordHandlerProgressResponseReceivedHandler;

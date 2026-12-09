@@ -294,7 +294,8 @@ class DatastoreProperties {
 
   ///@{
   /**
-   * <p>The backup status information for the data store.</p>
+   * <p>The backup status information for the data store. Backup is in preview and is
+   * available only to allowlisted accounts.</p>
    */
   inline const DatastoreBackupStatus& GetBackupStatusInfo() const { return m_backupStatusInfo; }
   inline bool BackupStatusInfoHasBeenSet() const { return m_backupStatusInfoHasBeenSet; }

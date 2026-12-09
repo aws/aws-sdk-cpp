@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/mailmanager/MailManager_EXPORTS.h>
+#include <aws/mailmanager/model/ArchiveMessageThread.h>
 #include <aws/mailmanager/model/Envelope.h>
 #include <aws/mailmanager/model/Metadata.h>
 
@@ -87,6 +88,24 @@ class GetArchiveMessageResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The conversation of the message in this archive. This member is absent when
+   * the message has no conversation.</p>
+   */
+  inline const ArchiveMessageThread& GetThread() const { return m_thread; }
+  template <typename ThreadT = ArchiveMessageThread>
+  void SetThread(ThreadT&& value) {
+    m_threadHasBeenSet = true;
+    m_thread = std::forward<ThreadT>(value);
+  }
+  template <typename ThreadT = ArchiveMessageThread>
+  GetArchiveMessageResult& WithThread(ThreadT&& value) {
+    SetThread(std::forward<ThreadT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -109,11 +128,14 @@ class GetArchiveMessageResult {
 
   Envelope m_envelope;
 
+  ArchiveMessageThread m_thread;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_messageDownloadLinkHasBeenSet = false;
   bool m_metadataHasBeenSet = false;
   bool m_envelopeHasBeenSet = false;
+  bool m_threadHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

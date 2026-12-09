@@ -10,6 +10,8 @@
 #include <aws/datazone/DataZone_EXPORTS.h>
 #include <aws/datazone/model/GrantedEntity.h>
 #include <aws/datazone/model/SubscribedAsset.h>
+#include <aws/datazone/model/SubscribedLocation.h>
+#include <aws/datazone/model/SubscribedPrincipal.h>
 #include <aws/datazone/model/SubscriptionGrantOverallStatus.h>
 
 #include <utility>
@@ -238,6 +240,42 @@ class SubscriptionGrantSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The principal that has the subscription grant.</p>
+   */
+  inline const SubscribedPrincipal& GetSubscribedPrincipal() const { return m_subscribedPrincipal; }
+  inline bool SubscribedPrincipalHasBeenSet() const { return m_subscribedPrincipalHasBeenSet; }
+  template <typename SubscribedPrincipalT = SubscribedPrincipal>
+  void SetSubscribedPrincipal(SubscribedPrincipalT&& value) {
+    m_subscribedPrincipalHasBeenSet = true;
+    m_subscribedPrincipal = std::forward<SubscribedPrincipalT>(value);
+  }
+  template <typename SubscribedPrincipalT = SubscribedPrincipal>
+  SubscriptionGrantSummary& WithSubscribedPrincipal(SubscribedPrincipalT&& value) {
+    SetSubscribedPrincipal(std::forward<SubscribedPrincipalT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The location in which the subscription grant is fulfilled.</p>
+   */
+  inline const SubscribedLocation& GetSubscribedLocation() const { return m_subscribedLocation; }
+  inline bool SubscribedLocationHasBeenSet() const { return m_subscribedLocationHasBeenSet; }
+  template <typename SubscribedLocationT = SubscribedLocation>
+  void SetSubscribedLocation(SubscribedLocationT&& value) {
+    m_subscribedLocationHasBeenSet = true;
+    m_subscribedLocation = std::forward<SubscribedLocationT>(value);
+  }
+  template <typename SubscribedLocationT = SubscribedLocation>
+  SubscriptionGrantSummary& WithSubscribedLocation(SubscribedLocationT&& value) {
+    SetSubscribedLocation(std::forward<SubscribedLocationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
@@ -260,6 +298,10 @@ class SubscriptionGrantSummary {
   SubscriptionGrantOverallStatus m_status{SubscriptionGrantOverallStatus::NOT_SET};
 
   Aws::Vector<SubscribedAsset> m_assets;
+
+  SubscribedPrincipal m_subscribedPrincipal;
+
+  SubscribedLocation m_subscribedLocation;
   bool m_idHasBeenSet = false;
   bool m_createdByHasBeenSet = false;
   bool m_updatedByHasBeenSet = false;
@@ -271,6 +313,8 @@ class SubscriptionGrantSummary {
   bool m_grantedEntityHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_assetsHasBeenSet = false;
+  bool m_subscribedPrincipalHasBeenSet = false;
+  bool m_subscribedLocationHasBeenSet = false;
 };
 
 }  // namespace Model

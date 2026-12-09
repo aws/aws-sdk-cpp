@@ -522,6 +522,41 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates an <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+   * layer</a> resource. You can add a description and tags to the layer. You can use
+   * tags with attribute-based access control (ABAC) to control access to the layer
+   * and its versions. For more information, see <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define
+   * permissions based on attributes with ABAC authorization</a>. To add a version to
+   * the layer, use <a>PublishLayerVersion</a>.</p> <p>The layer's <code>State</code>
+   * is <code>Pending</code> until the layer is ready. Use <a>GetLayer</a> to check
+   * when the <code>State</code> is <code>Active</code>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayer">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateLayerOutcome CreateLayer(const Model::CreateLayerRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateLayer that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename CreateLayerRequestT = Model::CreateLayerRequest>
+  Model::CreateLayerOutcomeCallable CreateLayerCallable(const CreateLayerRequestT& request) const {
+    return SubmitCallable(&LambdaClient::CreateLayer, request);
+  }
+
+  /**
+   * An Async wrapper for CreateLayer that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename CreateLayerRequestT = Model::CreateLayerRequest>
+  void CreateLayerAsync(const CreateLayerRequestT& request, const CreateLayerResponseReceivedHandler& handler,
+                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::CreateLayer, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a Lambda Event Function <a
    * href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.</p><p><h3>See
    * Also:</h3>   <a
@@ -822,6 +857,38 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
                                     const DeleteFunctionUrlConfigResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&LambdaClient::DeleteFunctionUrlConfig, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+   * layer</a> resource and all of its versions. Lambda also deletes the permissions
+   * of each version and the tags of the layer.</p> <p>The layer enters the
+   * <code>Deleting</code> state and might not be deleted immediately. You can't
+   * recover a deleted layer. If the layer name has versions but no layer resource,
+   * <code>DeleteLayer</code> returns
+   * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayer">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteLayerOutcome DeleteLayer(const Model::DeleteLayerRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteLayer that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename DeleteLayerRequestT = Model::DeleteLayerRequest>
+  Model::DeleteLayerOutcomeCallable DeleteLayerCallable(const DeleteLayerRequestT& request) const {
+    return SubmitCallable(&LambdaClient::DeleteLayer, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteLayer that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename DeleteLayerRequestT = Model::DeleteLayerRequest>
+  void DeleteLayerAsync(const DeleteLayerRequestT& request, const DeleteLayerResponseReceivedHandler& handler,
+                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::DeleteLayer, request, handler, context);
   }
 
   /**
@@ -1383,6 +1450,38 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
   void GetFunctionUrlConfigAsync(const GetFunctionUrlConfigRequestT& request, const GetFunctionUrlConfigResponseReceivedHandler& handler,
                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&LambdaClient::GetFunctionUrlConfig, request, handler, context);
+  }
+
+  /**
+   * <p>Gets information about an <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+   * layer</a> resource, including its state and description. To get information
+   * about a version of the layer, use <a>GetLayerVersion</a>.</p> <p>If the layer
+   * name has versions but no layer resource, GetLayer returns
+   * <code>ResourceNotFoundException</code>. To get information about those versions,
+   * use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayer">AWS API
+   * Reference</a></p>
+   */
+  virtual Model::GetLayerOutcome GetLayer(const Model::GetLayerRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetLayer that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetLayerRequestT = Model::GetLayerRequest>
+  Model::GetLayerOutcomeCallable GetLayerCallable(const GetLayerRequestT& request) const {
+    return SubmitCallable(&LambdaClient::GetLayer, request);
+  }
+
+  /**
+   * An Async wrapper for GetLayer that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetLayerRequestT = Model::GetLayerRequest>
+  void GetLayerAsync(const GetLayerRequestT& request, const GetLayerResponseReceivedHandler& handler,
+                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::GetLayer, request, handler, context);
   }
 
   /**
@@ -2099,11 +2198,13 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Returns a function, event source mapping, or code signing configuration's <a
-   * href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>. You
-   * can also view function tags with <a>GetFunction</a>.</p><p><h3>See Also:</h3>
-   * <a href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListTags">AWS
-   * API Reference</a></p>
+   * <p>Returns the <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> of a
+   * function, event source mapping, code signing configuration, capacity provider,
+   * network connector, customer-managed runtime, or layer. You can also view
+   * function tags with <a>GetFunction</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListTags">AWS API
+   * Reference</a></p>
    */
   virtual Model::ListTagsOutcome ListTags(const Model::ListTagsRequest& request) const;
 
@@ -2770,8 +2871,9 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Adds <a
    * href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> to a
-   * function, event source mapping, or code signing configuration.</p><p><h3>See
-   * Also:</h3>   <a
+   * function, event source mapping, code signing configuration, capacity provider,
+   * network connector, customer-managed runtime, or layer.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/TagResource">AWS
    * API Reference</a></p>
    */
@@ -2798,8 +2900,9 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Removes <a
    * href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> from a
-   * function, event source mapping, or code signing configuration.</p><p><h3>See
-   * Also:</h3>   <a
+   * function, event source mapping, code signing configuration, capacity provider,
+   * network connector, customer-managed runtime, or layer.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UntagResource">AWS
    * API Reference</a></p>
    */
@@ -3130,6 +3233,37 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
                                     const UpdateFunctionUrlConfigResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&LambdaClient::UpdateFunctionUrlConfig, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the description of an <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+   * layer</a> resource. The layer must be in the <code>Active</code> state. To
+   * change the layer's tags, use <a>TagResource</a>.</p> <p>The layer's
+   * <code>LastUpdateStatus</code> is <code>InProgress</code> until the update
+   * finishes. Use <a>GetLayer</a> to check when the <code>LastUpdateStatus</code> is
+   * <code>Successful</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayer">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateLayerOutcome UpdateLayer(const Model::UpdateLayerRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateLayer that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename UpdateLayerRequestT = Model::UpdateLayerRequest>
+  Model::UpdateLayerOutcomeCallable UpdateLayerCallable(const UpdateLayerRequestT& request) const {
+    return SubmitCallable(&LambdaClient::UpdateLayer, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateLayer that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename UpdateLayerRequestT = Model::UpdateLayerRequest>
+  void UpdateLayerAsync(const UpdateLayerRequestT& request, const UpdateLayerResponseReceivedHandler& handler,
+                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::UpdateLayer, request, handler, context);
   }
 
   virtual void OverrideEndpoint(const Aws::String& endpoint);

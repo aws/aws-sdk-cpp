@@ -71,6 +71,14 @@ UpdateSubscriptionGrantStatusResult& UpdateSubscriptionGrantStatusResult::operat
     }
     m_assetsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("subscribedPrincipal")) {
+    m_subscribedPrincipal = jsonValue.GetObject("subscribedPrincipal");
+    m_subscribedPrincipalHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("subscribedLocation")) {
+    m_subscribedLocation = jsonValue.GetObject("subscribedLocation");
+    m_subscribedLocationHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

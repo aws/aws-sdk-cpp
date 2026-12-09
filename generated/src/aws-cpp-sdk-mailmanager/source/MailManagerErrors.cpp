@@ -5,14 +5,24 @@
 
 #include <aws/core/client/AWSError.h>
 #include <aws/core/utils/HashingUtils.h>
+#include <aws/core/utils/cbor/CborValue.h>
 #include <aws/mailmanager/MailManagerErrors.h>
+#include <aws/mailmanager/model/ValidationException.h>
 
 using namespace Aws::Client;
 using namespace Aws::Utils;
 using namespace Aws::MailManager;
+using namespace Aws::MailManager::Model;
 
 namespace Aws {
 namespace MailManager {
+template <>
+AWS_MAILMANAGER_API ValidationException MailManagerError::GetModeledError() {
+  assert(this->GetErrorType() == MailManagerErrors::VALIDATION);
+  Aws::Utils::Cbor::CborValue payload(this->GetCborPayload());
+  return ValidationException(payload.GetDecoder());
+}
+
 namespace MailManagerErrorMapper {
 
 static const int CONFLICT_HASH = HashingUtils::HashString("ConflictException");

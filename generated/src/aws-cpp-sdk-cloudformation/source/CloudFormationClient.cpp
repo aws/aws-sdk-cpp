@@ -24,6 +24,7 @@
 #include <aws/cloudformation/model/DeleteStackInstancesRequest.h>
 #include <aws/cloudformation/model/DeleteStackRequest.h>
 #include <aws/cloudformation/model/DeleteStackSetRequest.h>
+#include <aws/cloudformation/model/DeleteTypePolicyRequest.h>
 #include <aws/cloudformation/model/DeregisterTypeRequest.h>
 #include <aws/cloudformation/model/DescribeAccountLimitsRequest.h>
 #include <aws/cloudformation/model/DescribeChangeSetHooksRequest.h>
@@ -56,6 +57,7 @@
 #include <aws/cloudformation/model/GetStackPolicyRequest.h>
 #include <aws/cloudformation/model/GetTemplateRequest.h>
 #include <aws/cloudformation/model/GetTemplateSummaryRequest.h>
+#include <aws/cloudformation/model/GetTypePolicyRequest.h>
 #include <aws/cloudformation/model/ImportStacksToStackSetRequest.h>
 #include <aws/cloudformation/model/ListChangeSetsRequest.h>
 #include <aws/cloudformation/model/ListExportsRequest.h>
@@ -79,6 +81,7 @@
 #include <aws/cloudformation/model/ListTypeVersionsRequest.h>
 #include <aws/cloudformation/model/ListTypesRequest.h>
 #include <aws/cloudformation/model/PublishTypeRequest.h>
+#include <aws/cloudformation/model/PutTypePolicyRequest.h>
 #include <aws/cloudformation/model/RecordHandlerProgressRequest.h>
 #include <aws/cloudformation/model/RegisterPublisherRequest.h>
 #include <aws/cloudformation/model/RegisterTypeRequest.h>
@@ -390,6 +393,12 @@ DeleteStackSetOutcome CloudFormationClient::DeleteStackSet(const DeleteStackSetR
   return result.IsSuccess() ? DeleteStackSetOutcome(result.GetResultWithOwnership()) : DeleteStackSetOutcome(std::move(result.GetError()));
 }
 
+DeleteTypePolicyOutcome CloudFormationClient::DeleteTypePolicy(const DeleteTypePolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteTypePolicyOutcome(result.GetResultWithOwnership())
+                            : DeleteTypePolicyOutcome(std::move(result.GetError()));
+}
+
 DeregisterTypeOutcome CloudFormationClient::DeregisterType(const DeregisterTypeRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeregisterTypeOutcome(result.GetResultWithOwnership()) : DeregisterTypeOutcome(std::move(result.GetError()));
@@ -578,6 +587,11 @@ GetTemplateSummaryOutcome CloudFormationClient::GetTemplateSummary(const GetTemp
                             : GetTemplateSummaryOutcome(std::move(result.GetError()));
 }
 
+GetTypePolicyOutcome CloudFormationClient::GetTypePolicy(const GetTypePolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetTypePolicyOutcome(result.GetResultWithOwnership()) : GetTypePolicyOutcome(std::move(result.GetError()));
+}
+
 ImportStacksToStackSetOutcome CloudFormationClient::ImportStacksToStackSet(const ImportStacksToStackSetRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ImportStacksToStackSetOutcome(result.GetResultWithOwnership())
@@ -711,6 +725,11 @@ ListTypesOutcome CloudFormationClient::ListTypes(const ListTypesRequest& request
 PublishTypeOutcome CloudFormationClient::PublishType(const PublishTypeRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PublishTypeOutcome(result.GetResultWithOwnership()) : PublishTypeOutcome(std::move(result.GetError()));
+}
+
+PutTypePolicyOutcome CloudFormationClient::PutTypePolicy(const PutTypePolicyRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutTypePolicyOutcome(result.GetResultWithOwnership()) : PutTypePolicyOutcome(std::move(result.GetError()));
 }
 
 RecordHandlerProgressOutcome CloudFormationClient::RecordHandlerProgress(const RecordHandlerProgressRequest& request) const {

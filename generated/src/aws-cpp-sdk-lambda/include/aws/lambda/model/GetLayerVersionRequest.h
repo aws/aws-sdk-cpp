@@ -30,7 +30,8 @@ class GetLayerVersionRequest : public LambdaRequest {
 
   ///@{
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the
+   * layer name, it is limited to 140 characters in length.</p>
    */
   inline const Aws::String& GetLayerName() const { return m_layerName; }
   inline bool LayerNameHasBeenSet() const { return m_layerNameHasBeenSet; }

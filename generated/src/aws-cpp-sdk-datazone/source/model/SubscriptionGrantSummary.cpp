@@ -65,6 +65,14 @@ SubscriptionGrantSummary& SubscriptionGrantSummary::operator=(JsonView jsonValue
     }
     m_assetsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("subscribedPrincipal")) {
+    m_subscribedPrincipal = jsonValue.GetObject("subscribedPrincipal");
+    m_subscribedPrincipalHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("subscribedLocation")) {
+    m_subscribedLocation = jsonValue.GetObject("subscribedLocation");
+    m_subscribedLocationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -117,6 +125,14 @@ JsonValue SubscriptionGrantSummary::Jsonize() const {
       assetsJsonList[assetsIndex].AsObject(m_assets[assetsIndex].Jsonize());
     }
     payload.WithArray("assets", std::move(assetsJsonList));
+  }
+
+  if (m_subscribedPrincipalHasBeenSet) {
+    payload.WithObject("subscribedPrincipal", m_subscribedPrincipal.Jsonize());
+  }
+
+  if (m_subscribedLocationHasBeenSet) {
+    payload.WithObject("subscribedLocation", m_subscribedLocation.Jsonize());
   }
 
   return payload;

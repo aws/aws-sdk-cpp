@@ -49,6 +49,10 @@ DescribePipelineResult& DescribePipelineResult::operator=(const Aws::AmazonWebSe
     }
     m_environmentVariablesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("artifactsPersistenceConfiguration")) {
+    m_artifactsPersistenceConfiguration = jsonValue.GetObject("artifactsPersistenceConfiguration");
+    m_artifactsPersistenceConfigurationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("computations")) {
     Aws::Utils::Array<JsonView> computationsJsonList = jsonValue.GetArray("computations");
     for (unsigned computationsIndex = 0; computationsIndex < computationsJsonList.GetLength(); ++computationsIndex) {

@@ -17,6 +17,9 @@ Aws::String ListRuleSetsRequest::SerializePayload() const {
 
   // Calculate map size
   size_t mapSize = 0;
+  if (m_filterHasBeenSet) {
+    mapSize++;
+  }
   if (m_nextTokenHasBeenSet) {
     mapSize++;
   }
@@ -25,6 +28,15 @@ Aws::String ListRuleSetsRequest::SerializePayload() const {
   }
 
   encoder.WriteMapStart(mapSize);
+
+  if (m_filterHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("Filter"));
+    encoder.WriteMapStart(m_filter.size());
+    for (const auto& item_0 : m_filter) {
+      encoder.WriteText(Aws::Crt::ByteCursorFromCString(RuleSetFilterKeyMapper::GetNameForRuleSetFilterKey(item_0.first).c_str()));
+      encoder.WriteText(Aws::Crt::ByteCursorFromCString(item_0.second.c_str()));
+    }
+  }
 
   if (m_nextTokenHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("NextToken"));

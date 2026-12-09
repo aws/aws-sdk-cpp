@@ -18,6 +18,7 @@
 #include <aws/ec2/model/ImageWatermark.h>
 #include <aws/ec2/model/ImdsSupportValues.h>
 #include <aws/ec2/model/InstanceTypeSpecification.h>
+#include <aws/ec2/model/OwnerOrganizationPath.h>
 #include <aws/ec2/model/PlatformValues.h>
 #include <aws/ec2/model/ProductCode.h>
 #include <aws/ec2/model/ScanResults.h>
@@ -632,6 +633,39 @@ class Image {
 
   ///@{
   /**
+   * <p>The organization path of the account that owns the AMI, as it was when the
+   * AMI was created, in the format of the <code>aws:PrincipalOrgPaths</code>
+   * condition key. When present, the list contains one path. Amazon EC2 records the
+   * path when the owning account creates the AMI, if the account's organization has
+   * image organization path stamping enabled in that Amazon Web Services Region. The
+   * path doesn't change if the account later moves to another organizational unit or
+   * organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
+   * <p>For more information, see <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization
+   * path on AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   */
+  inline const Aws::Vector<OwnerOrganizationPath>& GetOwnerOrganizationPaths() const { return m_ownerOrganizationPaths; }
+  inline bool OwnerOrganizationPathsHasBeenSet() const { return m_ownerOrganizationPathsHasBeenSet; }
+  template <typename OwnerOrganizationPathsT = Aws::Vector<OwnerOrganizationPath>>
+  void SetOwnerOrganizationPaths(OwnerOrganizationPathsT&& value) {
+    m_ownerOrganizationPathsHasBeenSet = true;
+    m_ownerOrganizationPaths = std::forward<OwnerOrganizationPathsT>(value);
+  }
+  template <typename OwnerOrganizationPathsT = Aws::Vector<OwnerOrganizationPath>>
+  Image& WithOwnerOrganizationPaths(OwnerOrganizationPathsT&& value) {
+    SetOwnerOrganizationPaths(std::forward<OwnerOrganizationPathsT>(value));
+    return *this;
+  }
+  template <typename OwnerOrganizationPathsT = OwnerOrganizationPath>
+  Image& AddOwnerOrganizationPaths(OwnerOrganizationPathsT&& value) {
+    m_ownerOrganizationPathsHasBeenSet = true;
+    m_ownerOrganizationPaths.emplace_back(std::forward<OwnerOrganizationPathsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ID of the AMI.</p>
    */
   inline const Aws::String& GetImageId() const { return m_imageId; }
@@ -906,6 +940,8 @@ class Image {
 
   InstanceTypeSpecification m_instanceTypeSpecification;
 
+  Aws::Vector<OwnerOrganizationPath> m_ownerOrganizationPaths;
+
   Aws::String m_imageId;
 
   Aws::String m_imageLocation;
@@ -958,6 +994,7 @@ class Image {
   bool m_imageWatermarksHasBeenSet = false;
   bool m_scanResultsHasBeenSet = false;
   bool m_instanceTypeSpecificationHasBeenSet = false;
+  bool m_ownerOrganizationPathsHasBeenSet = false;
   bool m_imageIdHasBeenSet = false;
   bool m_imageLocationHasBeenSet = false;
   bool m_stateHasBeenSet = false;

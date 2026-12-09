@@ -62,6 +62,10 @@ SubscriptionSummary& SubscriptionSummary::operator=(JsonView jsonValue) {
     m_retainPermissions = jsonValue.GetBool("retainPermissions");
     m_retainPermissionsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("defaultSubscribedLocation")) {
+    m_defaultSubscribedLocation = jsonValue.GetObject("defaultSubscribedLocation");
+    m_defaultSubscribedLocationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -110,6 +114,10 @@ JsonValue SubscriptionSummary::Jsonize() const {
 
   if (m_retainPermissionsHasBeenSet) {
     payload.WithBool("retainPermissions", m_retainPermissions);
+  }
+
+  if (m_defaultSubscribedLocationHasBeenSet) {
+    payload.WithObject("defaultSubscribedLocation", m_defaultSubscribedLocation.Jsonize());
   }
 
   return payload;

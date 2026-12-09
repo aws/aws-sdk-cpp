@@ -20,8 +20,13 @@
 #include <aws/ec2/EC2Client.h>
 #include <aws/ec2/EC2EndpointProvider.h>
 #include <aws/ec2/EC2ErrorMarshaller.h>
+#include <aws/ec2/model/FailoverVolumesRequest.h>
+#include <aws/ec2/model/GetActiveVpnTunnelStatusRequest.h>
+#include <aws/ec2/model/GetAllowedImagesSettingsRequest.h>
+#include <aws/ec2/model/GetAssociatedEnclaveCertificateIamRolesRequest.h>
 #include <aws/ec2/model/GetAssociatedIpv6PoolCidrsRequest.h>
 #include <aws/ec2/model/GetAwsNetworkPerformanceDataRequest.h>
+#include <aws/ec2/model/GetAwsOrganizationsFeatureStateRequest.h>
 #include <aws/ec2/model/GetCapacityManagerAttributesRequest.h>
 #include <aws/ec2/model/GetCapacityManagerMetricDataRequest.h>
 #include <aws/ec2/model/GetCapacityManagerMetricDimensionsRequest.h>
@@ -115,11 +120,6 @@
 #include <aws/ec2/model/ModifyAvailabilityZoneGroupRequest.h>
 #include <aws/ec2/model/ModifyCapacityReservationFleetRequest.h>
 #include <aws/ec2/model/ModifyCapacityReservationRequest.h>
-#include <aws/ec2/model/ModifyClientVpnEndpointAuthorizationPolicyRequest.h>
-#include <aws/ec2/model/ModifyClientVpnEndpointRequest.h>
-#include <aws/ec2/model/ModifyDefaultCreditSpecificationRequest.h>
-#include <aws/ec2/model/ModifyEbsDefaultKmsKeyIdRequest.h>
-#include <aws/ec2/model/ModifyFleetRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -132,6 +132,31 @@ using namespace Aws::Utils::Xml;
 using namespace smithy::components::tracing;
 using ResolveEndpointOutcome = Aws::Endpoint::ResolveEndpointOutcome;
 
+FailoverVolumesOutcome EC2Client::FailoverVolumes(const FailoverVolumesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? FailoverVolumesOutcome(result.GetResultWithOwnership())
+                            : FailoverVolumesOutcome(std::move(result.GetError()));
+}
+
+GetActiveVpnTunnelStatusOutcome EC2Client::GetActiveVpnTunnelStatus(const GetActiveVpnTunnelStatusRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetActiveVpnTunnelStatusOutcome(result.GetResultWithOwnership())
+                            : GetActiveVpnTunnelStatusOutcome(std::move(result.GetError()));
+}
+
+GetAllowedImagesSettingsOutcome EC2Client::GetAllowedImagesSettings(const GetAllowedImagesSettingsRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetAllowedImagesSettingsOutcome(result.GetResultWithOwnership())
+                            : GetAllowedImagesSettingsOutcome(std::move(result.GetError()));
+}
+
+GetAssociatedEnclaveCertificateIamRolesOutcome EC2Client::GetAssociatedEnclaveCertificateIamRoles(
+    const GetAssociatedEnclaveCertificateIamRolesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetAssociatedEnclaveCertificateIamRolesOutcome(result.GetResultWithOwnership())
+                            : GetAssociatedEnclaveCertificateIamRolesOutcome(std::move(result.GetError()));
+}
+
 GetAssociatedIpv6PoolCidrsOutcome EC2Client::GetAssociatedIpv6PoolCidrs(const GetAssociatedIpv6PoolCidrsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetAssociatedIpv6PoolCidrsOutcome(result.GetResultWithOwnership())
@@ -142,6 +167,13 @@ GetAwsNetworkPerformanceDataOutcome EC2Client::GetAwsNetworkPerformanceData(cons
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetAwsNetworkPerformanceDataOutcome(result.GetResultWithOwnership())
                             : GetAwsNetworkPerformanceDataOutcome(std::move(result.GetError()));
+}
+
+GetAwsOrganizationsFeatureStateOutcome EC2Client::GetAwsOrganizationsFeatureState(
+    const GetAwsOrganizationsFeatureStateRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetAwsOrganizationsFeatureStateOutcome(result.GetResultWithOwnership())
+                            : GetAwsOrganizationsFeatureStateOutcome(std::move(result.GetError()));
 }
 
 GetCapacityManagerAttributesOutcome EC2Client::GetCapacityManagerAttributes(const GetCapacityManagerAttributesRequest& request) const {
@@ -738,35 +770,4 @@ ModifyCapacityReservationFleetOutcome EC2Client::ModifyCapacityReservationFleet(
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ModifyCapacityReservationFleetOutcome(result.GetResultWithOwnership())
                             : ModifyCapacityReservationFleetOutcome(std::move(result.GetError()));
-}
-
-ModifyClientVpnEndpointOutcome EC2Client::ModifyClientVpnEndpoint(const ModifyClientVpnEndpointRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ModifyClientVpnEndpointOutcome(result.GetResultWithOwnership())
-                            : ModifyClientVpnEndpointOutcome(std::move(result.GetError()));
-}
-
-ModifyClientVpnEndpointAuthorizationPolicyOutcome EC2Client::ModifyClientVpnEndpointAuthorizationPolicy(
-    const ModifyClientVpnEndpointAuthorizationPolicyRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ModifyClientVpnEndpointAuthorizationPolicyOutcome(result.GetResultWithOwnership())
-                            : ModifyClientVpnEndpointAuthorizationPolicyOutcome(std::move(result.GetError()));
-}
-
-ModifyDefaultCreditSpecificationOutcome EC2Client::ModifyDefaultCreditSpecification(
-    const ModifyDefaultCreditSpecificationRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ModifyDefaultCreditSpecificationOutcome(result.GetResultWithOwnership())
-                            : ModifyDefaultCreditSpecificationOutcome(std::move(result.GetError()));
-}
-
-ModifyEbsDefaultKmsKeyIdOutcome EC2Client::ModifyEbsDefaultKmsKeyId(const ModifyEbsDefaultKmsKeyIdRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ModifyEbsDefaultKmsKeyIdOutcome(result.GetResultWithOwnership())
-                            : ModifyEbsDefaultKmsKeyIdOutcome(std::move(result.GetError()));
-}
-
-ModifyFleetOutcome EC2Client::ModifyFleet(const ModifyFleetRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? ModifyFleetOutcome(result.GetResultWithOwnership()) : ModifyFleetOutcome(std::move(result.GetError()));
 }

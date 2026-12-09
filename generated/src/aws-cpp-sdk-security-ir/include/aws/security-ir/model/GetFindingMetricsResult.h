@@ -98,6 +98,25 @@ class GetFindingMetricsResult {
 
   ///@{
   /**
+   * <p>The total number of findings attached to an investigation during the
+   * requested date range, before deduplicating to origin findings. This is the wide
+   * end of the investigation flow; <code>findingsInvestigated</code> is the
+   * deduplicated (origin-finding) subset. Optional (additive): older producers
+   * deployed before the Clio service change will omit it.</p>
+   */
+  inline long long GetTotalFindingsInvestigated() const { return m_totalFindingsInvestigated; }
+  inline void SetTotalFindingsInvestigated(long long value) {
+    m_totalFindingsInvestigatedHasBeenSet = true;
+    m_totalFindingsInvestigated = value;
+  }
+  inline GetFindingMetricsResult& WithTotalFindingsInvestigated(long long value) {
+    SetTotalFindingsInvestigated(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The number of findings investigated during the requested date range.</p>
    */
   inline long long GetFindingsInvestigated() const { return m_findingsInvestigated; }
@@ -176,6 +195,25 @@ class GetFindingMetricsResult {
 
   ///@{
   /**
+   * <p>The number of findings whose triage was in progress during the requested date
+   * range. These are findings that have been triaged but do not yet have a triage
+   * outcome: they have not been sent to investigation, classified as posture, or
+   * closed as a triage false positive. Optional (additive): older producers deployed
+   * before the Clio service change will omit it.</p>
+   */
+  inline long long GetFindingsTriagedInProgress() const { return m_findingsTriagedInProgress; }
+  inline void SetFindingsTriagedInProgress(long long value) {
+    m_findingsTriagedInProgressHasBeenSet = true;
+    m_findingsTriagedInProgress = value;
+  }
+  inline GetFindingMetricsResult& WithFindingsTriagedInProgress(long long value) {
+    SetFindingsTriagedInProgress(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The number of findings whose investigation was in progress during the
    * requested date range.</p>
    */
@@ -207,6 +245,25 @@ class GetFindingMetricsResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The number of findings triaged as posture or low-fidelity during the
+   * requested date range. These are findings that were triaged out as
+   * posture/low-fidelity (triage result &quot;Other&quot;) rather than progressing
+   * to an investigation. Optional (additive): older producers deployed before the
+   * Clio service change will omit it.</p>
+   */
+  inline long long GetPostureFindings() const { return m_postureFindings; }
+  inline void SetPostureFindings(long long value) {
+    m_postureFindingsHasBeenSet = true;
+    m_postureFindings = value;
+  }
+  inline GetFindingMetricsResult& WithPostureFindings(long long value) {
+    SetPostureFindings(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -231,6 +288,8 @@ class GetFindingMetricsResult {
 
   long long m_findingsTriagedFalsePositive{0};
 
+  long long m_totalFindingsInvestigated{0};
+
   long long m_findingsInvestigated{0};
 
   long long m_findingsInvestigatedFalsePositive{0};
@@ -241,9 +300,13 @@ class GetFindingMetricsResult {
 
   long long m_findingsTruePositive{0};
 
+  long long m_findingsTriagedInProgress{0};
+
   long long m_findingsInvestigatedInProgress{0};
 
   long long m_findingsEscalatedInProgress{0};
+
+  long long m_postureFindings{0};
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
@@ -251,13 +314,16 @@ class GetFindingMetricsResult {
   bool m_findingsIngestedGuardDutyHasBeenSet = false;
   bool m_findingsTriagedHasBeenSet = false;
   bool m_findingsTriagedFalsePositiveHasBeenSet = false;
+  bool m_totalFindingsInvestigatedHasBeenSet = false;
   bool m_findingsInvestigatedHasBeenSet = false;
   bool m_findingsInvestigatedFalsePositiveHasBeenSet = false;
   bool m_findingsEscalatedHasBeenSet = false;
   bool m_findingsEscalatedFalsePositiveHasBeenSet = false;
   bool m_findingsTruePositiveHasBeenSet = false;
+  bool m_findingsTriagedInProgressHasBeenSet = false;
   bool m_findingsInvestigatedInProgressHasBeenSet = false;
   bool m_findingsEscalatedInProgressHasBeenSet = false;
+  bool m_postureFindingsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -22,9 +22,8 @@ namespace SecurityIR {
 namespace Model {
 
 /**
- * <p>Represents user feedback for an investigation result. This structure captures
- * the user's evaluation of the investigation's quality, usefulness, and any
- * additional comments.</p><p><h3>See Also:</h3>   <a
+ * <p>Contains user feedback about an investigation action, including ratings and
+ * comments to help improve investigation quality.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/InvestigationFeedback">AWS
  * API Reference</a></p>
  */
@@ -37,9 +36,7 @@ class InvestigationFeedback {
 
   ///@{
   /**
-   * <p>User assessment of the investigation result's quality and helpfulness. This
-   * rating indicates how valuable the investigation findings were in addressing the
-   * case.</p>
+   * <p>A rating indicating how useful the investigation action was to the user.</p>
    */
   inline UsefulnessRating GetUsefulness() const { return m_usefulness; }
   inline bool UsefulnessHasBeenSet() const { return m_usefulnessHasBeenSet; }
@@ -55,9 +52,8 @@ class InvestigationFeedback {
 
   ///@{
   /**
-   * <p>Optional user comments providing additional context about the investigation
-   * feedback. This allows users to explain their rating or provide suggestions for
-   * improvement.</p>
+   * <p>Optional text feedback providing additional details about the usefulness
+   * rating or suggestions for improvement.</p>
    */
   inline const Aws::String& GetComment() const { return m_comment; }
   inline bool CommentHasBeenSet() const { return m_commentHasBeenSet; }
@@ -75,8 +71,7 @@ class InvestigationFeedback {
 
   ///@{
   /**
-   * <p>ISO 8601 timestamp when the feedback was submitted. This records when the
-   * user provided their assessment of the investigation results.</p>
+   * <p>The timestamp when the feedback was submitted.</p>
    */
   inline const Aws::Utils::DateTime& GetSubmittedAt() const { return m_submittedAt; }
   inline bool SubmittedAtHasBeenSet() const { return m_submittedAtHasBeenSet; }

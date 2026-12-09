@@ -9,6 +9,8 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/iotsitewise/IoTSiteWise_EXPORTS.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceConfiguration.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceStatus.h>
 #include <aws/iotsitewise/model/ComputeNodeExecutionDetails.h>
 #include <aws/iotsitewise/model/ExecutionEnvironmentVariables.h>
 #include <aws/iotsitewise/model/MountOverrides.h>
@@ -211,6 +213,64 @@ class DescribePipelineExecutionResult {
 
   ///@{
   /**
+   * <p>The effective artifacts persistence configuration captured when this
+   * execution was started. This value is unaffected by subsequent updates to the
+   * pipeline.</p>
+   */
+  inline const ArtifactsPersistenceConfiguration& GetArtifactsPersistenceConfiguration() const {
+    return m_artifactsPersistenceConfiguration;
+  }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  void SetArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    m_artifactsPersistenceConfigurationHasBeenSet = true;
+    m_artifactsPersistenceConfiguration = std::forward<ArtifactsPersistenceConfigurationT>(value);
+  }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  DescribePipelineExecutionResult& WithArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    SetArtifactsPersistenceConfiguration(std::forward<ArtifactsPersistenceConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The current status of the pipeline execution's retained artifacts. Use this
+   * value to monitor deletion after calling DeletePipelineExecutionArtifacts. This
+   * field is absent for executions that do not participate in retained-artifact
+   * lifecycle management.</p>
+   */
+  inline ArtifactsPersistenceStatus GetArtifactsPersistenceStatus() const { return m_artifactsPersistenceStatus; }
+  inline void SetArtifactsPersistenceStatus(ArtifactsPersistenceStatus value) {
+    m_artifactsPersistenceStatusHasBeenSet = true;
+    m_artifactsPersistenceStatus = value;
+  }
+  inline DescribePipelineExecutionResult& WithArtifactsPersistenceStatus(ArtifactsPersistenceStatus value) {
+    SetArtifactsPersistenceStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The timestamp when the pipeline execution's retained artifacts expire. This
+   * field is present after an expiration time has been assigned to the
+   * execution.</p>
+   */
+  inline const Aws::Utils::DateTime& GetArtifactsPersistenceExpiresAt() const { return m_artifactsPersistenceExpiresAt; }
+  template <typename ArtifactsPersistenceExpiresAtT = Aws::Utils::DateTime>
+  void SetArtifactsPersistenceExpiresAt(ArtifactsPersistenceExpiresAtT&& value) {
+    m_artifactsPersistenceExpiresAtHasBeenSet = true;
+    m_artifactsPersistenceExpiresAt = std::forward<ArtifactsPersistenceExpiresAtT>(value);
+  }
+  template <typename ArtifactsPersistenceExpiresAtT = Aws::Utils::DateTime>
+  DescribePipelineExecutionResult& WithArtifactsPersistenceExpiresAt(ArtifactsPersistenceExpiresAtT&& value) {
+    SetArtifactsPersistenceExpiresAt(std::forward<ArtifactsPersistenceExpiresAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A list of compute node execution details within this pipeline execution.</p>
    */
   inline const Aws::Vector<ComputeNodeExecutionDetails>& GetComputeNodeExecutionDetails() const { return m_computeNodeExecutionDetails; }
@@ -286,6 +346,12 @@ class DescribePipelineExecutionResult {
 
   int m_executionPriority{0};
 
+  ArtifactsPersistenceConfiguration m_artifactsPersistenceConfiguration;
+
+  ArtifactsPersistenceStatus m_artifactsPersistenceStatus{ArtifactsPersistenceStatus::NOT_SET};
+
+  Aws::Utils::DateTime m_artifactsPersistenceExpiresAt{};
+
   Aws::Vector<ComputeNodeExecutionDetails> m_computeNodeExecutionDetails;
 
   Aws::String m_nextToken;
@@ -302,6 +368,9 @@ class DescribePipelineExecutionResult {
   bool m_requestEnvironmentVariablesHasBeenSet = false;
   bool m_requestMountOverridesHasBeenSet = false;
   bool m_executionPriorityHasBeenSet = false;
+  bool m_artifactsPersistenceConfigurationHasBeenSet = false;
+  bool m_artifactsPersistenceStatusHasBeenSet = false;
+  bool m_artifactsPersistenceExpiresAtHasBeenSet = false;
   bool m_computeNodeExecutionDetailsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;

@@ -13,6 +13,7 @@
 #include <aws/mediatailor/model/AdBreak.h>
 #include <aws/mediatailor/model/AudienceMedia.h>
 #include <aws/mediatailor/model/ClipRange.h>
+#include <aws/mediatailor/model/Scte35Markers.h>
 
 #include <utility>
 
@@ -249,6 +250,23 @@ class UpdateProgramResult {
 
   ///@{
   /**
+   * <p>The SCTE-35 marker configuration for the program, if configured.</p>
+   */
+  inline const Scte35Markers& GetScte35Markers() const { return m_scte35Markers; }
+  template <typename Scte35MarkersT = Scte35Markers>
+  void SetScte35Markers(Scte35MarkersT&& value) {
+    m_scte35MarkersHasBeenSet = true;
+    m_scte35Markers = std::forward<Scte35MarkersT>(value);
+  }
+  template <typename Scte35MarkersT = Scte35Markers>
+  UpdateProgramResult& WithScte35Markers(Scte35MarkersT&& value) {
+    SetScte35Markers(std::forward<Scte35MarkersT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The tags assigned to the program. Tags are key-value pairs that you can
    * associate with Amazon resources to help with organization, access control, and
    * cost tracking. For more information, see <a
@@ -315,6 +333,8 @@ class UpdateProgramResult {
 
   Aws::Vector<AudienceMedia> m_audienceMedia;
 
+  Scte35Markers m_scte35Markers;
+
   Aws::Map<Aws::String, Aws::String> m_tags;
 
   Aws::String m_requestId;
@@ -331,6 +351,7 @@ class UpdateProgramResult {
   bool m_durationMillisHasBeenSet = false;
   bool m_scheduledStartTimeHasBeenSet = false;
   bool m_audienceMediaHasBeenSet = false;
+  bool m_scte35MarkersHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

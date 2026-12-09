@@ -36,7 +36,8 @@ class GetFindingMetricsRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>The membership ID to retrieve metrics for.</p>
+   * <p>The unique identifier of the membership to retrieve finding-lifecycle metrics
+   * for.</p>
    */
   inline const Aws::String& GetMembershipId() const { return m_membershipId; }
   inline bool MembershipIdHasBeenSet() const { return m_membershipIdHasBeenSet; }
@@ -54,7 +55,8 @@ class GetFindingMetricsRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>The start of the day-aligned UTC window, inclusive.</p>
+   * <p>The start of the date range to retrieve metrics for. This value is the
+   * beginning of a day-aligned UTC window and is inclusive.</p>
    */
   inline const Aws::Utils::DateTime& GetStartDate() const { return m_startDate; }
   inline bool StartDateHasBeenSet() const { return m_startDateHasBeenSet; }
@@ -72,7 +74,8 @@ class GetFindingMetricsRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>The end of the day-aligned UTC window, inclusive.</p>
+   * <p>The end of the date range to retrieve metrics for. This value is the end of a
+   * day-aligned UTC window and is inclusive.</p>
    */
   inline const Aws::Utils::DateTime& GetEndDate() const { return m_endDate; }
   inline bool EndDateHasBeenSet() const { return m_endDateHasBeenSet; }

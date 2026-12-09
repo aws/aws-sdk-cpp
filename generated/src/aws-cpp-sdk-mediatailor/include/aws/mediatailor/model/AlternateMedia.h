@@ -9,6 +9,7 @@
 #include <aws/mediatailor/MediaTailor_EXPORTS.h>
 #include <aws/mediatailor/model/AdBreak.h>
 #include <aws/mediatailor/model/ClipRange.h>
+#include <aws/mediatailor/model/Scte35Markers.h>
 
 #include <utility>
 
@@ -161,6 +162,25 @@ class AlternateMedia {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The SCTE-35 marker configuration for this alternate media item. Configured
+   * independently of the parent program's markers.</p>
+   */
+  inline const Scte35Markers& GetScte35Markers() const { return m_scte35Markers; }
+  inline bool Scte35MarkersHasBeenSet() const { return m_scte35MarkersHasBeenSet; }
+  template <typename Scte35MarkersT = Scte35Markers>
+  void SetScte35Markers(Scte35MarkersT&& value) {
+    m_scte35MarkersHasBeenSet = true;
+    m_scte35Markers = std::forward<Scte35MarkersT>(value);
+  }
+  template <typename Scte35MarkersT = Scte35Markers>
+  AlternateMedia& WithScte35Markers(Scte35MarkersT&& value) {
+    SetScte35Markers(std::forward<Scte35MarkersT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_sourceLocationName;
 
@@ -175,6 +195,8 @@ class AlternateMedia {
   Aws::Vector<AdBreak> m_adBreaks;
 
   long long m_durationMillis{0};
+
+  Scte35Markers m_scte35Markers;
   bool m_sourceLocationNameHasBeenSet = false;
   bool m_liveSourceNameHasBeenSet = false;
   bool m_vodSourceNameHasBeenSet = false;
@@ -182,6 +204,7 @@ class AlternateMedia {
   bool m_scheduledStartTimeMillisHasBeenSet = false;
   bool m_adBreaksHasBeenSet = false;
   bool m_durationMillisHasBeenSet = false;
+  bool m_scte35MarkersHasBeenSet = false;
 };
 
 }  // namespace Model

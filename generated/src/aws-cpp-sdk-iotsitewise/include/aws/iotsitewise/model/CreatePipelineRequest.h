@@ -10,6 +10,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/iotsitewise/IoTSiteWiseRequest.h>
 #include <aws/iotsitewise/IoTSiteWise_EXPORTS.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceConfiguration.h>
 #include <aws/iotsitewise/model/ComputeNode.h>
 
 #include <utility>
@@ -117,6 +118,27 @@ class CreatePipelineRequest : public IoTSiteWiseRequest {
 
   ///@{
   /**
+   * <p>Configures how long artifacts from failed executions of this pipeline are
+   * retained. If omitted, failed execution artifacts are not retained.</p>
+   */
+  inline const ArtifactsPersistenceConfiguration& GetArtifactsPersistenceConfiguration() const {
+    return m_artifactsPersistenceConfiguration;
+  }
+  inline bool ArtifactsPersistenceConfigurationHasBeenSet() const { return m_artifactsPersistenceConfigurationHasBeenSet; }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  void SetArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    m_artifactsPersistenceConfigurationHasBeenSet = true;
+    m_artifactsPersistenceConfiguration = std::forward<ArtifactsPersistenceConfigurationT>(value);
+  }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  CreatePipelineRequest& WithArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    SetArtifactsPersistenceConfiguration(std::forward<ArtifactsPersistenceConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The list of compute nodes that form the pipeline DAG. Each compute node
    * references a task and can declare dependencies on other nodes.</p>
    */
@@ -196,6 +218,8 @@ class CreatePipelineRequest : public IoTSiteWiseRequest {
 
   Aws::Map<Aws::String, Aws::String> m_environmentVariables;
 
+  ArtifactsPersistenceConfiguration m_artifactsPersistenceConfiguration;
+
   Aws::Vector<ComputeNode> m_computations;
 
   Aws::Map<Aws::String, Aws::String> m_tags;
@@ -205,6 +229,7 @@ class CreatePipelineRequest : public IoTSiteWiseRequest {
   bool m_pipelineNameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_environmentVariablesHasBeenSet = false;
+  bool m_artifactsPersistenceConfigurationHasBeenSet = false;
   bool m_computationsHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;

@@ -178,6 +178,7 @@
 #include <aws/mediatailor/model/PrefetchRetrieval.h>
 #include <aws/mediatailor/model/PrefetchSchedule.h>
 #include <aws/mediatailor/model/PrefetchScheduleType.h>
+#include <aws/mediatailor/model/ProgramStartEndMarkers.h>
 #include <aws/mediatailor/model/PutChannelPolicyRequest.h>
 #include <aws/mediatailor/model/PutChannelPolicyResult.h>
 #include <aws/mediatailor/model/PutFunctionRequest.h>
@@ -195,6 +196,7 @@
 #include <aws/mediatailor/model/ScheduleConfiguration.h>
 #include <aws/mediatailor/model/ScheduleEntry.h>
 #include <aws/mediatailor/model/ScheduleEntryType.h>
+#include <aws/mediatailor/model/Scte35Markers.h>
 #include <aws/mediatailor/model/SecretsManagerAccessTokenConfiguration.h>
 #include <aws/mediatailor/model/SegmentDeliveryConfiguration.h>
 #include <aws/mediatailor/model/SegmentationDescriptor.h>

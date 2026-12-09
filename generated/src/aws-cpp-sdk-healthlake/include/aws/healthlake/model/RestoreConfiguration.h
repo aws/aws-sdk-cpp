@@ -20,8 +20,9 @@ namespace HealthLake {
 namespace Model {
 
 /**
- * <p>Specifies the type and parameters for the restore operation.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>Specifies the type and parameters for the restore operation. Restore is in
+ * preview and is available only to allowlisted accounts.</p><p><h3>See Also:</h3>
+ * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/healthlake-2017-07-01/RestoreConfiguration">AWS
  * API Reference</a></p>
  */

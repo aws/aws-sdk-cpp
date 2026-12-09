@@ -10,7 +10,7 @@
 namespace Aws {
 namespace ElementalInference {
 namespace Model {
-enum class DataSourceSport { NOT_SET, basketball, american_football };
+enum class DataSourceSport { NOT_SET, basketball, american_football, ice_hockey, soccer };
 
 namespace DataSourceSportMapper {
 AWS_ELEMENTALINFERENCE_API DataSourceSport GetDataSourceSportForName(const Aws::String& name);

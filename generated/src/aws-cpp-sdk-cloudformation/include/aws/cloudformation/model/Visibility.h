@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CloudFormation {
 namespace Model {
-enum class Visibility { NOT_SET, PUBLIC_, PRIVATE_ };
+enum class Visibility { NOT_SET, PUBLIC_, PRIVATE_, ORG };
 
 namespace VisibilityMapper {
 AWS_CLOUDFORMATION_API Visibility GetVisibilityForName(const Aws::String& name);

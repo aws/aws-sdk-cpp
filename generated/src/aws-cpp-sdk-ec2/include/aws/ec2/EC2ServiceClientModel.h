@@ -731,6 +731,9 @@
 #include <aws/ec2/model/DisableApplicationStatusCheckSuppressionResponse.h>
 #include <aws/ec2/model/DisableAwsNetworkPerformanceMetricSubscriptionRequest.h>
 #include <aws/ec2/model/DisableAwsNetworkPerformanceMetricSubscriptionResponse.h>
+#include <aws/ec2/model/DisableAwsOrganizationsFeatureResponse.h>
+#include <aws/ec2/model/DisableAwsOrganizationsManagementRequest.h>
+#include <aws/ec2/model/DisableAwsOrganizationsManagementResponse.h>
 #include <aws/ec2/model/DisableCapacityManagerRequest.h>
 #include <aws/ec2/model/DisableCapacityManagerResponse.h>
 #include <aws/ec2/model/DisableEbsEncryptionByDefaultRequest.h>
@@ -780,6 +783,9 @@
 #include <aws/ec2/model/EnableApplicationStatusCheckSuppressionResponse.h>
 #include <aws/ec2/model/EnableAwsNetworkPerformanceMetricSubscriptionRequest.h>
 #include <aws/ec2/model/EnableAwsNetworkPerformanceMetricSubscriptionResponse.h>
+#include <aws/ec2/model/EnableAwsOrganizationsFeatureResponse.h>
+#include <aws/ec2/model/EnableAwsOrganizationsManagementRequest.h>
+#include <aws/ec2/model/EnableAwsOrganizationsManagementResponse.h>
 #include <aws/ec2/model/EnableCapacityManagerRequest.h>
 #include <aws/ec2/model/EnableCapacityManagerResponse.h>
 #include <aws/ec2/model/EnableEbsEncryptionByDefaultRequest.h>
@@ -818,6 +824,7 @@
 #include <aws/ec2/model/GetAssociatedIpv6PoolCidrsResponse.h>
 #include <aws/ec2/model/GetAwsNetworkPerformanceDataRequest.h>
 #include <aws/ec2/model/GetAwsNetworkPerformanceDataResponse.h>
+#include <aws/ec2/model/GetAwsOrganizationsFeatureStateResponse.h>
 #include <aws/ec2/model/GetCapacityManagerAttributesRequest.h>
 #include <aws/ec2/model/GetCapacityManagerAttributesResponse.h>
 #include <aws/ec2/model/GetCapacityManagerMetricDataResponse.h>
@@ -1646,6 +1653,8 @@ class DisableAddressTransferRequest;
 class DisableAllowedImagesSettingsRequest;
 class DisableApplicationStatusCheckSuppressionRequest;
 class DisableAwsNetworkPerformanceMetricSubscriptionRequest;
+class DisableAwsOrganizationsFeatureRequest;
+class DisableAwsOrganizationsManagementRequest;
 class DisableCapacityManagerRequest;
 class DisableEbsEncryptionByDefaultRequest;
 class DisableFastLaunchRequest;
@@ -1689,6 +1698,8 @@ class EnableAddressTransferRequest;
 class EnableAllowedImagesSettingsRequest;
 class EnableApplicationStatusCheckSuppressionRequest;
 class EnableAwsNetworkPerformanceMetricSubscriptionRequest;
+class EnableAwsOrganizationsFeatureRequest;
+class EnableAwsOrganizationsManagementRequest;
 class EnableCapacityManagerRequest;
 class EnableEbsEncryptionByDefaultRequest;
 class EnableFastLaunchRequest;
@@ -1721,6 +1732,7 @@ class GetAllowedImagesSettingsRequest;
 class GetAssociatedEnclaveCertificateIamRolesRequest;
 class GetAssociatedIpv6PoolCidrsRequest;
 class GetAwsNetworkPerformanceDataRequest;
+class GetAwsOrganizationsFeatureStateRequest;
 class GetCapacityManagerAttributesRequest;
 class GetCapacityManagerMetricDataRequest;
 class GetCapacityManagerMetricDimensionsRequest;
@@ -2547,6 +2559,8 @@ typedef Aws::Utils::Outcome<DisableAllowedImagesSettingsResponse, EC2Error> Disa
 typedef Aws::Utils::Outcome<DisableApplicationStatusCheckSuppressionResponse, EC2Error> DisableApplicationStatusCheckSuppressionOutcome;
 typedef Aws::Utils::Outcome<DisableAwsNetworkPerformanceMetricSubscriptionResponse, EC2Error>
     DisableAwsNetworkPerformanceMetricSubscriptionOutcome;
+typedef Aws::Utils::Outcome<DisableAwsOrganizationsFeatureResponse, EC2Error> DisableAwsOrganizationsFeatureOutcome;
+typedef Aws::Utils::Outcome<DisableAwsOrganizationsManagementResponse, EC2Error> DisableAwsOrganizationsManagementOutcome;
 typedef Aws::Utils::Outcome<DisableCapacityManagerResponse, EC2Error> DisableCapacityManagerOutcome;
 typedef Aws::Utils::Outcome<DisableEbsEncryptionByDefaultResponse, EC2Error> DisableEbsEncryptionByDefaultOutcome;
 typedef Aws::Utils::Outcome<DisableFastLaunchResponse, EC2Error> DisableFastLaunchOutcome;
@@ -2593,6 +2607,8 @@ typedef Aws::Utils::Outcome<EnableAllowedImagesSettingsResponse, EC2Error> Enabl
 typedef Aws::Utils::Outcome<EnableApplicationStatusCheckSuppressionResponse, EC2Error> EnableApplicationStatusCheckSuppressionOutcome;
 typedef Aws::Utils::Outcome<EnableAwsNetworkPerformanceMetricSubscriptionResponse, EC2Error>
     EnableAwsNetworkPerformanceMetricSubscriptionOutcome;
+typedef Aws::Utils::Outcome<EnableAwsOrganizationsFeatureResponse, EC2Error> EnableAwsOrganizationsFeatureOutcome;
+typedef Aws::Utils::Outcome<EnableAwsOrganizationsManagementResponse, EC2Error> EnableAwsOrganizationsManagementOutcome;
 typedef Aws::Utils::Outcome<EnableCapacityManagerResponse, EC2Error> EnableCapacityManagerOutcome;
 typedef Aws::Utils::Outcome<EnableEbsEncryptionByDefaultResponse, EC2Error> EnableEbsEncryptionByDefaultOutcome;
 typedef Aws::Utils::Outcome<EnableFastLaunchResponse, EC2Error> EnableFastLaunchOutcome;
@@ -2628,6 +2644,7 @@ typedef Aws::Utils::Outcome<GetAllowedImagesSettingsResponse, EC2Error> GetAllow
 typedef Aws::Utils::Outcome<GetAssociatedEnclaveCertificateIamRolesResponse, EC2Error> GetAssociatedEnclaveCertificateIamRolesOutcome;
 typedef Aws::Utils::Outcome<GetAssociatedIpv6PoolCidrsResponse, EC2Error> GetAssociatedIpv6PoolCidrsOutcome;
 typedef Aws::Utils::Outcome<GetAwsNetworkPerformanceDataResponse, EC2Error> GetAwsNetworkPerformanceDataOutcome;
+typedef Aws::Utils::Outcome<GetAwsOrganizationsFeatureStateResponse, EC2Error> GetAwsOrganizationsFeatureStateOutcome;
 typedef Aws::Utils::Outcome<GetCapacityManagerAttributesResponse, EC2Error> GetCapacityManagerAttributesOutcome;
 typedef Aws::Utils::Outcome<GetCapacityManagerMetricDataResponse, EC2Error> GetCapacityManagerMetricDataOutcome;
 typedef Aws::Utils::Outcome<GetCapacityManagerMetricDimensionsResponse, EC2Error> GetCapacityManagerMetricDimensionsOutcome;
@@ -3451,6 +3468,8 @@ typedef std::future<DisableAddressTransferOutcome> DisableAddressTransferOutcome
 typedef std::future<DisableAllowedImagesSettingsOutcome> DisableAllowedImagesSettingsOutcomeCallable;
 typedef std::future<DisableApplicationStatusCheckSuppressionOutcome> DisableApplicationStatusCheckSuppressionOutcomeCallable;
 typedef std::future<DisableAwsNetworkPerformanceMetricSubscriptionOutcome> DisableAwsNetworkPerformanceMetricSubscriptionOutcomeCallable;
+typedef std::future<DisableAwsOrganizationsFeatureOutcome> DisableAwsOrganizationsFeatureOutcomeCallable;
+typedef std::future<DisableAwsOrganizationsManagementOutcome> DisableAwsOrganizationsManagementOutcomeCallable;
 typedef std::future<DisableCapacityManagerOutcome> DisableCapacityManagerOutcomeCallable;
 typedef std::future<DisableEbsEncryptionByDefaultOutcome> DisableEbsEncryptionByDefaultOutcomeCallable;
 typedef std::future<DisableFastLaunchOutcome> DisableFastLaunchOutcomeCallable;
@@ -3494,6 +3513,8 @@ typedef std::future<EnableAddressTransferOutcome> EnableAddressTransferOutcomeCa
 typedef std::future<EnableAllowedImagesSettingsOutcome> EnableAllowedImagesSettingsOutcomeCallable;
 typedef std::future<EnableApplicationStatusCheckSuppressionOutcome> EnableApplicationStatusCheckSuppressionOutcomeCallable;
 typedef std::future<EnableAwsNetworkPerformanceMetricSubscriptionOutcome> EnableAwsNetworkPerformanceMetricSubscriptionOutcomeCallable;
+typedef std::future<EnableAwsOrganizationsFeatureOutcome> EnableAwsOrganizationsFeatureOutcomeCallable;
+typedef std::future<EnableAwsOrganizationsManagementOutcome> EnableAwsOrganizationsManagementOutcomeCallable;
 typedef std::future<EnableCapacityManagerOutcome> EnableCapacityManagerOutcomeCallable;
 typedef std::future<EnableEbsEncryptionByDefaultOutcome> EnableEbsEncryptionByDefaultOutcomeCallable;
 typedef std::future<EnableFastLaunchOutcome> EnableFastLaunchOutcomeCallable;
@@ -3526,6 +3547,7 @@ typedef std::future<GetAllowedImagesSettingsOutcome> GetAllowedImagesSettingsOut
 typedef std::future<GetAssociatedEnclaveCertificateIamRolesOutcome> GetAssociatedEnclaveCertificateIamRolesOutcomeCallable;
 typedef std::future<GetAssociatedIpv6PoolCidrsOutcome> GetAssociatedIpv6PoolCidrsOutcomeCallable;
 typedef std::future<GetAwsNetworkPerformanceDataOutcome> GetAwsNetworkPerformanceDataOutcomeCallable;
+typedef std::future<GetAwsOrganizationsFeatureStateOutcome> GetAwsOrganizationsFeatureStateOutcomeCallable;
 typedef std::future<GetCapacityManagerAttributesOutcome> GetCapacityManagerAttributesOutcomeCallable;
 typedef std::future<GetCapacityManagerMetricDataOutcome> GetCapacityManagerMetricDataOutcomeCallable;
 typedef std::future<GetCapacityManagerMetricDimensionsOutcome> GetCapacityManagerMetricDimensionsOutcomeCallable;
@@ -5621,6 +5643,14 @@ typedef std::function<void(const EC2Client*, const Model::DisableAwsNetworkPerfo
                            const Model::DisableAwsNetworkPerformanceMetricSubscriptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DisableAwsNetworkPerformanceMetricSubscriptionResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DisableAwsOrganizationsFeatureRequest&,
+                           const Model::DisableAwsOrganizationsFeatureOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisableAwsOrganizationsFeatureResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::DisableAwsOrganizationsManagementRequest&,
+                           const Model::DisableAwsOrganizationsManagementOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisableAwsOrganizationsManagementResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::DisableCapacityManagerRequest&, const Model::DisableCapacityManagerOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DisableCapacityManagerResponseReceivedHandler;
@@ -5774,6 +5804,14 @@ typedef std::function<void(const EC2Client*, const Model::EnableAwsNetworkPerfor
                            const Model::EnableAwsNetworkPerformanceMetricSubscriptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     EnableAwsNetworkPerformanceMetricSubscriptionResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::EnableAwsOrganizationsFeatureRequest&,
+                           const Model::EnableAwsOrganizationsFeatureOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    EnableAwsOrganizationsFeatureResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::EnableAwsOrganizationsManagementRequest&,
+                           const Model::EnableAwsOrganizationsManagementOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    EnableAwsOrganizationsManagementResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::EnableCapacityManagerRequest&, const Model::EnableCapacityManagerOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     EnableCapacityManagerResponseReceivedHandler;
@@ -5886,6 +5924,10 @@ typedef std::function<void(const EC2Client*, const Model::GetAwsNetworkPerforman
                            const Model::GetAwsNetworkPerformanceDataOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetAwsNetworkPerformanceDataResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::GetAwsOrganizationsFeatureStateRequest&,
+                           const Model::GetAwsOrganizationsFeatureStateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetAwsOrganizationsFeatureStateResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::GetCapacityManagerAttributesRequest&,
                            const Model::GetCapacityManagerAttributesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

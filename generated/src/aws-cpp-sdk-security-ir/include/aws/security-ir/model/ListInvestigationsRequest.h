@@ -35,7 +35,9 @@ class ListInvestigationsRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Investigation performed by an agent for a security incident request</p>
+   * <p>An optional string that, if supplied, must be copied from the output of a
+   * previous call to ListInvestigations. When provided in this manner, the API
+   * fetches the next page of results.</p>
    */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }
@@ -53,8 +55,7 @@ class ListInvestigationsRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Investigation performed by an agent for a security incident request,
-   * returning max results</p>
+   * <p>Optional element for ListInvestigations to limit the number of responses.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
@@ -70,7 +71,8 @@ class ListInvestigationsRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Investigation performed by an agent for a security incident per caseID</p>
+   * <p>Required element that specifies the unique identifier of the case for which
+   * to list investigations.</p>
    */
   inline const Aws::String& GetCaseId() const { return m_caseId; }
   inline bool CaseIdHasBeenSet() const { return m_caseIdHasBeenSet; }

@@ -98,7 +98,7 @@ class DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest : public EC2Request 
    * route (<code>create-virtual-edge-network-gateway-route</code> |
    * <code>route-server-peer-endpoint-1</code> |
    * <code>route-server-peer-endpoint-2</code>).</p> </li> <li> <p>
-   * <code>prepend-count</code> �� The number of AS path prepends for the route.</p>
+   * <code>prepend-count</code> – The number of AS path prepends for the route.</p>
    * </li> <li> <p> <code>route-preference</code> – The preference used to choose
    * between routes to the same destination, where a lower value wins.</p> </li> <li>
    * <p> <code>status</code> – The status of the route (<code>active</code> |

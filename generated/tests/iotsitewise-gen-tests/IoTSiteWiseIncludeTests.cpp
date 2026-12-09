@@ -28,6 +28,8 @@
 #include <aws/iotsitewise/model/Annotation.h>
 #include <aws/iotsitewise/model/ApplicationStatus.h>
 #include <aws/iotsitewise/model/ApplicationSummary.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceConfiguration.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceStatus.h>
 #include <aws/iotsitewise/model/AssetBindingValueFilter.h>
 #include <aws/iotsitewise/model/AssetCompositeModel.h>
 #include <aws/iotsitewise/model/AssetCompositeModelPathSegment.h>
@@ -232,6 +234,8 @@
 #include <aws/iotsitewise/model/DeleteDatasetRequest.h>
 #include <aws/iotsitewise/model/DeleteDatasetResult.h>
 #include <aws/iotsitewise/model/DeleteGatewayRequest.h>
+#include <aws/iotsitewise/model/DeletePipelineExecutionArtifactsRequest.h>
+#include <aws/iotsitewise/model/DeletePipelineExecutionArtifactsResult.h>
 #include <aws/iotsitewise/model/DeletePipelineRequest.h>
 #include <aws/iotsitewise/model/DeletePipelineResult.h>
 #include <aws/iotsitewise/model/DeletePortalRequest.h>
@@ -562,6 +566,8 @@
 #include <aws/iotsitewise/model/QueryStatus.h>
 #include <aws/iotsitewise/model/QuerySummary.h>
 #include <aws/iotsitewise/model/RawValueType.h>
+#include <aws/iotsitewise/model/RedrivePipelineExecutionRequest.h>
+#include <aws/iotsitewise/model/RedrivePipelineExecutionResult.h>
 #include <aws/iotsitewise/model/Reference.h>
 #include <aws/iotsitewise/model/ResolveTo.h>
 #include <aws/iotsitewise/model/ResolveToResourceType.h>

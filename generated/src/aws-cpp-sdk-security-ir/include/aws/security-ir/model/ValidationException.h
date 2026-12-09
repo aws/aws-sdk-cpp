@@ -23,7 +23,9 @@ namespace SecurityIR {
 namespace Model {
 
 /**
- * <p/><p><h3>See Also:</h3>   <a
+ * <p>Returned when the request contains invalid parameters.</p> <p>For
+ * UpdateResolverType, this error may occur when attempting an unsupported resolver
+ * type transition.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ValidationException">AWS
  * API Reference</a></p>
  */

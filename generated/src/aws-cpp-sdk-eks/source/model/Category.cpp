@@ -18,6 +18,7 @@ namespace CategoryMapper {
 static const int UPGRADE_READINESS_HASH = HashingUtils::HashString("UPGRADE_READINESS");
 static const int MISCONFIGURATION_HASH = HashingUtils::HashString("MISCONFIGURATION");
 static const int ROLLBACK_READINESS_HASH = HashingUtils::HashString("ROLLBACK_READINESS");
+static const int CA_ROTATION_HASH = HashingUtils::HashString("CA_ROTATION");
 
 Category GetCategoryForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ Category GetCategoryForName(const Aws::String& name) {
     return Category::MISCONFIGURATION;
   } else if (hashCode == ROLLBACK_READINESS_HASH) {
     return Category::ROLLBACK_READINESS;
+  } else if (hashCode == CA_ROTATION_HASH) {
+    return Category::CA_ROTATION;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForCategory(Category enumValue) {
       return "MISCONFIGURATION";
     case Category::ROLLBACK_READINESS:
       return "ROLLBACK_READINESS";
+    case Category::CA_ROTATION:
+      return "CA_ROTATION";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

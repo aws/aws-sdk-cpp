@@ -25,6 +25,7 @@ static const int RESOURCE_SCAN_NOT_FOUND_HASH = HashingUtils::HashString("Resour
 static const int INSUFFICIENT_CAPABILITIES_HASH = HashingUtils::HashString("InsufficientCapabilitiesException");
 static const int RESOURCE_SCAN_IN_PROGRESS_HASH = HashingUtils::HashString("ResourceScanInProgress");
 static const int CONCURRENT_RESOURCES_LIMIT_EXCEEDED_HASH = HashingUtils::HashString("ConcurrentResourcesLimitExceeded");
+static const int TYPE_POLICY_NOT_FOUND_HASH = HashingUtils::HashString("TypePolicyNotFoundException");
 static const int INVALID_OPERATION_HASH = HashingUtils::HashString("InvalidOperationException");
 static const int TOKEN_ALREADY_EXISTS_HASH = HashingUtils::HashString("TokenAlreadyExistsException");
 static const int STACK_SET_NOT_EMPTY_HASH = HashingUtils::HashString("StackSetNotEmptyException");
@@ -69,6 +70,8 @@ AWSError<CoreErrors> GetErrorForName(const char* errorName) {
   } else if (hashCode == CONCURRENT_RESOURCES_LIMIT_EXCEEDED_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(CloudFormationErrors::CONCURRENT_RESOURCES_LIMIT_EXCEEDED),
                                 RetryableType::NOT_RETRYABLE);
+  } else if (hashCode == TYPE_POLICY_NOT_FOUND_HASH) {
+    return AWSError<CoreErrors>(static_cast<CoreErrors>(CloudFormationErrors::TYPE_POLICY_NOT_FOUND), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == INVALID_OPERATION_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(CloudFormationErrors::INVALID_OPERATION), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == TOKEN_ALREADY_EXISTS_HASH) {

@@ -145,15 +145,8 @@ class UpdateMembershipRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>The <code>undoMembershipCancellation</code> parameter is a boolean flag that
-   * indicates whether to reverse a previously requested membership cancellation.
-   * When set to true, this will revoke the cancellation request and maintain the
-   * membership status. </p> <p>This parameter is optional and can be used in
-   * scenarios where you need to restore a membership that was marked for
-   * cancellation but hasn't been fully terminated yet. </p> <ul> <li> <p>If set to
-   * <code>true</code>, the cancellation request will be revoked </p> </li> <li>
-   * <p>If set to <code>false</code> the service will throw a ValidationException.
-   * </p> </li> </ul>
+   * <p>When set to true, reverses a previous membership cancellation and restores
+   * the membership to active status.</p>
    */
   inline bool GetUndoMembershipCancellation() const { return m_undoMembershipCancellation; }
   inline bool UndoMembershipCancellationHasBeenSet() const { return m_undoMembershipCancellationHasBeenSet; }

@@ -290,11 +290,14 @@ class DescribeImagesRequest : public EC2Request {
    * request parameter instead of this filter.</p> </li> <li> <p>
    * <code>owner-id</code> - The Amazon Web Services account ID of the owner. We
    * recommend that you use the <b>Owner</b> request parameter instead of this
-   * filter.</p> </li> <li> <p> <code>platform</code> - The platform. The only
-   * supported value is <code>windows</code>.</p> </li> <li> <p>
-   * <code>product-code</code> - The product code.</p> </li> <li> <p>
-   * <code>product-code.type</code> - The type of the product code
-   * (<code>marketplace</code>).</p> </li> <li> <p>
+   * filter.</p> </li> <li> <p> <code>owner-organization-path</code> - The
+   * organization path of the owning account, in the format of the
+   * <code>aws:PrincipalOrgPaths</code> condition key (for example,
+   * <code>o-123/r-xxx/ou-def/ou-abc/</code>).</p> </li> <li> <p>
+   * <code>platform</code> - The platform. The only supported value is
+   * <code>windows</code>.</p> </li> <li> <p> <code>product-code</code> - The product
+   * code.</p> </li> <li> <p> <code>product-code.type</code> - The type of the
+   * product code (<code>marketplace</code>).</p> </li> <li> <p>
    * <code>public-ssm-parameter-name</code> - The name of a public Systems Manager
    * parameter associated with the AMI. The parameter must be in a trusted Amazon Web
    * Services namespace under <code>aws/service/</code>. Returns all AMIs that have

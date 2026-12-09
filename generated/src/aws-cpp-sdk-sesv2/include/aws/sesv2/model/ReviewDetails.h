@@ -38,11 +38,11 @@ class ReviewDetails {
    * <p>The status of the latest review of your account. The status can be one of the
    * following:</p> <ul> <li> <p> <code>PENDING</code> – We have received your appeal
    * and are in the process of reviewing it.</p> </li> <li> <p> <code>GRANTED</code>
-   * – Your appeal has been reviewed and your production access has been granted.</p>
-   * </li> <li> <p> <code>DENIED</code> – Your appeal has been reviewed and your
-   * production access has been denied.</p> </li> <li> <p> <code>FAILED</code> – An
-   * internal error occurred and we didn't receive your appeal. You can submit your
-   * appeal again.</p> </li> </ul>
+   * ��� Your appeal has been reviewed and your production access has been
+   * granted.</p> </li> <li> <p> <code>DENIED</code> – Your appeal has been reviewed
+   * and your production access has been denied.</p> </li> <li> <p>
+   * <code>FAILED</code> – An internal error occurred and we didn't receive your
+   * appeal. You can submit your appeal again.</p> </li> </ul>
    */
   inline ReviewStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }

@@ -72,7 +72,8 @@ enum class CloudFormationErrors {
   STALE_REQUEST,
   TOKEN_ALREADY_EXISTS,
   TYPE_CONFIGURATION_NOT_FOUND,
-  TYPE_NOT_FOUND
+  TYPE_NOT_FOUND,
+  TYPE_POLICY_NOT_FOUND
 };
 
 class AWS_CLOUDFORMATION_API CloudFormationError : public Aws::Client::AWSError<CloudFormationErrors> {

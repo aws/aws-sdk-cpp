@@ -31,8 +31,8 @@ class ListInvestigationsResult {
 
   ///@{
   /**
-   * <p>Investigation performed by an agent for a security incident for next
-   * Token</p>
+   * <p>An optional string that, if supplied on subsequent calls to
+   * ListInvestigations, allows the API to fetch the next page of results.</p>
    */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   template <typename NextTokenT = Aws::String>
@@ -49,8 +49,9 @@ class ListInvestigationsResult {
 
   ///@{
   /**
-   * <p>Investigation performed by an agent for a security incid…Unique identifier
-   * for the specific investigation&gt;</p>
+   * <p>A list of investigation actions associated with the returned investigations.
+   * Each action represents a specific step or activity performed during the
+   * investigation process.</p>
    */
   inline const Aws::Vector<InvestigationAction>& GetInvestigationActions() const { return m_investigationActions; }
   template <typename InvestigationActionsT = Aws::Vector<InvestigationAction>>

@@ -11,6 +11,7 @@
 #include <aws/datazone/DataZone_EXPORTS.h>
 #include <aws/datazone/model/FormOutput.h>
 #include <aws/datazone/model/SubscribedListing.h>
+#include <aws/datazone/model/SubscribedLocation.h>
 #include <aws/datazone/model/SubscribedPrincipal.h>
 #include <aws/datazone/model/SubscriptionRequestStatus.h>
 
@@ -291,6 +292,24 @@ class UpdateSubscriptionRequestResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The default location in which subscription grants for this subscription
+   * request are fulfilled.</p>
+   */
+  inline const SubscribedLocation& GetDefaultSubscribedLocation() const { return m_defaultSubscribedLocation; }
+  template <typename DefaultSubscribedLocationT = SubscribedLocation>
+  void SetDefaultSubscribedLocation(DefaultSubscribedLocationT&& value) {
+    m_defaultSubscribedLocationHasBeenSet = true;
+    m_defaultSubscribedLocation = std::forward<DefaultSubscribedLocationT>(value);
+  }
+  template <typename DefaultSubscribedLocationT = SubscribedLocation>
+  UpdateSubscriptionRequestResult& WithDefaultSubscribedLocation(DefaultSubscribedLocationT&& value) {
+    SetDefaultSubscribedLocation(std::forward<DefaultSubscribedLocationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -335,6 +354,8 @@ class UpdateSubscriptionRequestResult {
 
   Aws::Vector<FormOutput> m_metadataForms;
 
+  SubscribedLocation m_defaultSubscribedLocation;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_idHasBeenSet = false;
@@ -351,6 +372,7 @@ class UpdateSubscriptionRequestResult {
   bool m_decisionCommentHasBeenSet = false;
   bool m_existingSubscriptionIdHasBeenSet = false;
   bool m_metadataFormsHasBeenSet = false;
+  bool m_defaultSubscribedLocationHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

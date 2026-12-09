@@ -183,8 +183,7 @@ class EbsInstanceBlockDevice {
 
   ///@{
   /**
-   * <p>The Multi-Availability Zone configuration of the volume. Returned only for
-   * Multi-Availability Zone volumes.</p>
+   * <p>Reserved for future use.</p>
    */
   inline const MultiAvailabilityZoneVolumeConfiguration& GetMultiAvailabilityZoneConfiguration() const {
     return m_multiAvailabilityZoneConfiguration;

@@ -47,6 +47,8 @@
 #include <aws/ec2/model/DisableAllowedImagesSettingsRequest.h>
 #include <aws/ec2/model/DisableApplicationStatusCheckSuppressionRequest.h>
 #include <aws/ec2/model/DisableAwsNetworkPerformanceMetricSubscriptionRequest.h>
+#include <aws/ec2/model/DisableAwsOrganizationsFeatureRequest.h>
+#include <aws/ec2/model/DisableAwsOrganizationsManagementRequest.h>
 #include <aws/ec2/model/DisableCapacityManagerRequest.h>
 #include <aws/ec2/model/DisableEbsEncryptionByDefaultRequest.h>
 #include <aws/ec2/model/DisableFastLaunchRequest.h>
@@ -90,6 +92,8 @@
 #include <aws/ec2/model/EnableAllowedImagesSettingsRequest.h>
 #include <aws/ec2/model/EnableApplicationStatusCheckSuppressionRequest.h>
 #include <aws/ec2/model/EnableAwsNetworkPerformanceMetricSubscriptionRequest.h>
+#include <aws/ec2/model/EnableAwsOrganizationsFeatureRequest.h>
+#include <aws/ec2/model/EnableAwsOrganizationsManagementRequest.h>
 #include <aws/ec2/model/EnableCapacityManagerRequest.h>
 #include <aws/ec2/model/EnableEbsEncryptionByDefaultRequest.h>
 #include <aws/ec2/model/EnableFastLaunchRequest.h>
@@ -116,10 +120,6 @@
 #include <aws/ec2/model/ExportImageRequest.h>
 #include <aws/ec2/model/ExportTransitGatewayRoutesRequest.h>
 #include <aws/ec2/model/ExportVerifiedAccessInstanceClientConfigurationRequest.h>
-#include <aws/ec2/model/FailoverVolumesRequest.h>
-#include <aws/ec2/model/GetActiveVpnTunnelStatusRequest.h>
-#include <aws/ec2/model/GetAllowedImagesSettingsRequest.h>
-#include <aws/ec2/model/GetAssociatedEnclaveCertificateIamRolesRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -300,6 +300,20 @@ DisableAwsNetworkPerformanceMetricSubscriptionOutcome EC2Client::DisableAwsNetwo
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DisableAwsNetworkPerformanceMetricSubscriptionOutcome(result.GetResultWithOwnership())
                             : DisableAwsNetworkPerformanceMetricSubscriptionOutcome(std::move(result.GetError()));
+}
+
+DisableAwsOrganizationsFeatureOutcome EC2Client::DisableAwsOrganizationsFeature(
+    const DisableAwsOrganizationsFeatureRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisableAwsOrganizationsFeatureOutcome(result.GetResultWithOwnership())
+                            : DisableAwsOrganizationsFeatureOutcome(std::move(result.GetError()));
+}
+
+DisableAwsOrganizationsManagementOutcome EC2Client::DisableAwsOrganizationsManagement(
+    const DisableAwsOrganizationsManagementRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DisableAwsOrganizationsManagementOutcome(result.GetResultWithOwnership())
+                            : DisableAwsOrganizationsManagementOutcome(std::move(result.GetError()));
 }
 
 DisableCapacityManagerOutcome EC2Client::DisableCapacityManager(const DisableCapacityManagerRequest& request) const {
@@ -578,6 +592,19 @@ EnableAwsNetworkPerformanceMetricSubscriptionOutcome EC2Client::EnableAwsNetwork
                             : EnableAwsNetworkPerformanceMetricSubscriptionOutcome(std::move(result.GetError()));
 }
 
+EnableAwsOrganizationsFeatureOutcome EC2Client::EnableAwsOrganizationsFeature(const EnableAwsOrganizationsFeatureRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? EnableAwsOrganizationsFeatureOutcome(result.GetResultWithOwnership())
+                            : EnableAwsOrganizationsFeatureOutcome(std::move(result.GetError()));
+}
+
+EnableAwsOrganizationsManagementOutcome EC2Client::EnableAwsOrganizationsManagement(
+    const EnableAwsOrganizationsManagementRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? EnableAwsOrganizationsManagementOutcome(result.GetResultWithOwnership())
+                            : EnableAwsOrganizationsManagementOutcome(std::move(result.GetError()));
+}
+
 EnableCapacityManagerOutcome EC2Client::EnableCapacityManager(const EnableCapacityManagerRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? EnableCapacityManagerOutcome(result.GetResultWithOwnership())
@@ -740,29 +767,4 @@ ExportVerifiedAccessInstanceClientConfigurationOutcome EC2Client::ExportVerified
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ExportVerifiedAccessInstanceClientConfigurationOutcome(result.GetResultWithOwnership())
                             : ExportVerifiedAccessInstanceClientConfigurationOutcome(std::move(result.GetError()));
-}
-
-FailoverVolumesOutcome EC2Client::FailoverVolumes(const FailoverVolumesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? FailoverVolumesOutcome(result.GetResultWithOwnership())
-                            : FailoverVolumesOutcome(std::move(result.GetError()));
-}
-
-GetActiveVpnTunnelStatusOutcome EC2Client::GetActiveVpnTunnelStatus(const GetActiveVpnTunnelStatusRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetActiveVpnTunnelStatusOutcome(result.GetResultWithOwnership())
-                            : GetActiveVpnTunnelStatusOutcome(std::move(result.GetError()));
-}
-
-GetAllowedImagesSettingsOutcome EC2Client::GetAllowedImagesSettings(const GetAllowedImagesSettingsRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetAllowedImagesSettingsOutcome(result.GetResultWithOwnership())
-                            : GetAllowedImagesSettingsOutcome(std::move(result.GetError()));
-}
-
-GetAssociatedEnclaveCertificateIamRolesOutcome EC2Client::GetAssociatedEnclaveCertificateIamRoles(
-    const GetAssociatedEnclaveCertificateIamRolesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? GetAssociatedEnclaveCertificateIamRolesOutcome(result.GetResultWithOwnership())
-                            : GetAssociatedEnclaveCertificateIamRolesOutcome(std::move(result.GetError()));
 }

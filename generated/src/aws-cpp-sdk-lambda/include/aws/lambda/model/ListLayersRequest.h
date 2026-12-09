@@ -5,9 +5,11 @@
 
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/lambda/LambdaRequest.h>
 #include <aws/lambda/Lambda_EXPORTS.h>
 #include <aws/lambda/model/Architecture.h>
+#include <aws/lambda/model/LayerStateFilter.h>
 #include <aws/lambda/model/Runtime.h>
 
 #include <utility>
@@ -108,6 +110,32 @@ class ListLayersRequest : public LambdaRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Filters the list by layer state. Use <code>None</code> to list only layers
+   * that have versions but no layer resource. If you don't specify a state, the list
+   * includes every layer, including layers that have versions but no layer
+   * resource.</p>
+   */
+  inline const Aws::Vector<LayerStateFilter>& GetStates() const { return m_states; }
+  inline bool StatesHasBeenSet() const { return m_statesHasBeenSet; }
+  template <typename StatesT = Aws::Vector<LayerStateFilter>>
+  void SetStates(StatesT&& value) {
+    m_statesHasBeenSet = true;
+    m_states = std::forward<StatesT>(value);
+  }
+  template <typename StatesT = Aws::Vector<LayerStateFilter>>
+  ListLayersRequest& WithStates(StatesT&& value) {
+    SetStates(std::forward<StatesT>(value));
+    return *this;
+  }
+  inline ListLayersRequest& AddStates(LayerStateFilter value) {
+    m_statesHasBeenSet = true;
+    m_states.push_back(value);
+    return *this;
+  }
+  ///@}
  private:
   Architecture m_compatibleArchitecture{Architecture::NOT_SET};
 
@@ -116,10 +144,13 @@ class ListLayersRequest : public LambdaRequest {
   Aws::String m_marker;
 
   int m_maxItems{0};
+
+  Aws::Vector<LayerStateFilter> m_states;
   bool m_compatibleArchitectureHasBeenSet = false;
   bool m_compatibleRuntimeHasBeenSet = false;
   bool m_markerHasBeenSet = false;
   bool m_maxItemsHasBeenSet = false;
+  bool m_statesHasBeenSet = false;
 };
 
 }  // namespace Model

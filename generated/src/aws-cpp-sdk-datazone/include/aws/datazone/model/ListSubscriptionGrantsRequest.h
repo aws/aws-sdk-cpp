@@ -198,6 +198,26 @@ class ListSubscriptionGrantsRequest : public DataZoneRequest {
 
   ///@{
   /**
+   * <p>The identifier of the user who submitted the originating subscription
+   * request. Use this parameter to list subscription grants that the caller
+   * submitted, either for themselves or on behalf of a group.</p>
+   */
+  inline const Aws::String& GetRequesterId() const { return m_requesterId; }
+  inline bool RequesterIdHasBeenSet() const { return m_requesterIdHasBeenSet; }
+  template <typename RequesterIdT = Aws::String>
+  void SetRequesterId(RequesterIdT&& value) {
+    m_requesterIdHasBeenSet = true;
+    m_requesterId = std::forward<RequesterIdT>(value);
+  }
+  template <typename RequesterIdT = Aws::String>
+  ListSubscriptionGrantsRequest& WithRequesterId(RequesterIdT&& value) {
+    SetRequesterId(std::forward<RequesterIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Specifies the sort order of this action.</p>
    */
   inline SortOrder GetSortOrder() const { return m_sortOrder; }
@@ -275,6 +295,8 @@ class ListSubscriptionGrantsRequest : public DataZoneRequest {
 
   Aws::String m_owningGroupId;
 
+  Aws::String m_requesterId;
+
   SortOrder m_sortOrder{SortOrder::NOT_SET};
 
   int m_maxResults{0};
@@ -289,6 +311,7 @@ class ListSubscriptionGrantsRequest : public DataZoneRequest {
   bool m_owningIamPrincipalArnHasBeenSet = false;
   bool m_owningUserIdHasBeenSet = false;
   bool m_owningGroupIdHasBeenSet = false;
+  bool m_requesterIdHasBeenSet = false;
   bool m_sortOrderHasBeenSet = false;
   bool m_maxResultsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;

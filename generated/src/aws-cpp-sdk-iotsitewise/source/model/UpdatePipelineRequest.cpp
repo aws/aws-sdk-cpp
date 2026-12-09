@@ -27,6 +27,10 @@ Aws::String UpdatePipelineRequest::SerializePayload() const {
     payload.WithObject("environmentVariables", std::move(environmentVariablesJsonMap));
   }
 
+  if (m_artifactsPersistenceConfigurationHasBeenSet) {
+    payload.WithObject("artifactsPersistenceConfiguration", m_artifactsPersistenceConfiguration.Jsonize());
+  }
+
   if (m_computationsHasBeenSet) {
     Aws::Utils::Array<JsonValue> computationsJsonList(m_computations.size());
     for (unsigned computationsIndex = 0; computationsIndex < computationsJsonList.GetLength(); ++computationsIndex) {

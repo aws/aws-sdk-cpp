@@ -239,6 +239,56 @@ class Row {
 
   ///@{
   /**
+   * <p>The email addresses in the Reply-To header. The list has at most 100
+   * entries.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetReplyTo() const { return m_replyTo; }
+  inline bool ReplyToHasBeenSet() const { return m_replyToHasBeenSet; }
+  template <typename ReplyToT = Aws::Vector<Aws::String>>
+  void SetReplyTo(ReplyToT&& value) {
+    m_replyToHasBeenSet = true;
+    m_replyTo = std::forward<ReplyToT>(value);
+  }
+  template <typename ReplyToT = Aws::Vector<Aws::String>>
+  Row& WithReplyTo(ReplyToT&& value) {
+    SetReplyTo(std::forward<ReplyToT>(value));
+    return *this;
+  }
+  template <typename ReplyToT = Aws::String>
+  Row& AddReplyTo(ReplyToT&& value) {
+    m_replyToHasBeenSet = true;
+    m_replyTo.emplace_back(std::forward<ReplyToT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The message IDs in the References header. The list has at most 100
+   * entries.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetReferences() const { return m_references; }
+  inline bool ReferencesHasBeenSet() const { return m_referencesHasBeenSet; }
+  template <typename ReferencesT = Aws::Vector<Aws::String>>
+  void SetReferences(ReferencesT&& value) {
+    m_referencesHasBeenSet = true;
+    m_references = std::forward<ReferencesT>(value);
+  }
+  template <typename ReferencesT = Aws::Vector<Aws::String>>
+  Row& WithReferences(ReferencesT&& value) {
+    SetReferences(std::forward<ReferencesT>(value));
+    return *this;
+  }
+  template <typename ReferencesT = Aws::String>
+  Row& AddReferences(ReferencesT&& value) {
+    m_referencesHasBeenSet = true;
+    m_references.emplace_back(std::forward<ReferencesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The user agent that sent the email.</p>
    */
   inline const Aws::String& GetXMailer() const { return m_xMailer; }
@@ -407,6 +457,10 @@ class Row {
 
   Aws::String m_inReplyTo;
 
+  Aws::Vector<Aws::String> m_replyTo;
+
+  Aws::Vector<Aws::String> m_references;
+
   Aws::String m_xMailer;
 
   Aws::String m_xOriginalMailer;
@@ -433,6 +487,8 @@ class Row {
   bool m_hasAttachmentsHasBeenSet = false;
   bool m_receivedHeadersHasBeenSet = false;
   bool m_inReplyToHasBeenSet = false;
+  bool m_replyToHasBeenSet = false;
+  bool m_referencesHasBeenSet = false;
   bool m_xMailerHasBeenSet = false;
   bool m_xOriginalMailerHasBeenSet = false;
   bool m_xPriorityHasBeenSet = false;

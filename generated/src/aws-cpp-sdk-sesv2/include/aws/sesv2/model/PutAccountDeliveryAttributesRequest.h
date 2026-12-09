@@ -40,7 +40,7 @@ class PutAccountDeliveryAttributesRequest : public SESV2Request {
    * – Amazon SES delivers from your sending Region first and, when it improves your
    * deliverability, also uses Amazon SES shared IP addresses with established
    * sending history in other Amazon Web Services Regions within the same Amazon Web
-   * Services partition.</p> </li> <li> <p> <code>REGIONAL</code> – Amazon SES
+   * Services partition.</p> </li> <li> <p> <code>REGIONAL</code> ��� Amazon SES
    * delivers your email only from shared IP addresses in your sending Region.</p>
    * </li> </ul>
    */

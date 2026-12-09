@@ -296,6 +296,7 @@
 #include <aws/sesv2/model/MessageInsightsFilters.h>
 #include <aws/sesv2/model/MessageSecurityOptions.h>
 #include <aws/sesv2/model/MessageTag.h>
+#include <aws/sesv2/model/MessageThreading.h>
 #include <aws/sesv2/model/Metric.h>
 #include <aws/sesv2/model/MetricAggregation.h>
 #include <aws/sesv2/model/MetricDataError.h>

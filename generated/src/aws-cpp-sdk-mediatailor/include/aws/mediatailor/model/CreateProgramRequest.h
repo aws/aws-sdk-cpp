@@ -12,6 +12,7 @@
 #include <aws/mediatailor/model/AdBreak.h>
 #include <aws/mediatailor/model/AudienceMedia.h>
 #include <aws/mediatailor/model/ScheduleConfiguration.h>
+#include <aws/mediatailor/model/Scte35Markers.h>
 
 #include <utility>
 
@@ -191,6 +192,28 @@ class CreateProgramRequest : public MediaTailorRequest {
 
   ///@{
   /**
+   * <p>The SCTE-35 marker configuration for the program. To emit program start and
+   * end boundary markers in the output manifests, specify
+   * <code>ProgramStartEndMarkers</code>. To disable markers, omit
+   * <code>Scte35Markers</code> or include it without
+   * <code>ProgramStartEndMarkers</code>.</p>
+   */
+  inline const Scte35Markers& GetScte35Markers() const { return m_scte35Markers; }
+  inline bool Scte35MarkersHasBeenSet() const { return m_scte35MarkersHasBeenSet; }
+  template <typename Scte35MarkersT = Scte35Markers>
+  void SetScte35Markers(Scte35MarkersT&& value) {
+    m_scte35MarkersHasBeenSet = true;
+    m_scte35Markers = std::forward<Scte35MarkersT>(value);
+  }
+  template <typename Scte35MarkersT = Scte35Markers>
+  CreateProgramRequest& WithScte35Markers(Scte35MarkersT&& value) {
+    SetScte35Markers(std::forward<Scte35MarkersT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The tags to assign to the program. Tags are key-value pairs that you can
    * associate with Amazon resources to help with organization, access control, and
    * cost tracking. For more information, see <a
@@ -233,6 +256,8 @@ class CreateProgramRequest : public MediaTailorRequest {
 
   Aws::Vector<AudienceMedia> m_audienceMedia;
 
+  Scte35Markers m_scte35Markers;
+
   Aws::Map<Aws::String, Aws::String> m_tags;
   bool m_adBreaksHasBeenSet = false;
   bool m_channelNameHasBeenSet = false;
@@ -242,6 +267,7 @@ class CreateProgramRequest : public MediaTailorRequest {
   bool m_sourceLocationNameHasBeenSet = false;
   bool m_vodSourceNameHasBeenSet = false;
   bool m_audienceMediaHasBeenSet = false;
+  bool m_scte35MarkersHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
 };
 

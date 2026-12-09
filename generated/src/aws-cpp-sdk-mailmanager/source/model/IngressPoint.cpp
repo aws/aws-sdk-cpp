@@ -136,6 +136,66 @@ IngressPoint& IngressPoint::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
                   }
                 }
                 m_aRecordHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "RuleSetId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_ruleSetId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_ruleSetId = ss.str();
+                  }
+                }
+                m_ruleSetIdHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "TrafficPolicyId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_trafficPolicyId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_trafficPolicyId = ss.str();
+                  }
+                }
+                m_trafficPolicyIdHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -269,6 +329,66 @@ IngressPoint& IngressPoint::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
                 }
               }
               m_aRecordHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "RuleSetId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_ruleSetId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_ruleSetId = ss.str();
+                }
+              }
+              m_ruleSetIdHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "TrafficPolicyId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_trafficPolicyId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_trafficPolicyId = ss.str();
+                }
+              }
+              m_trafficPolicyIdHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -300,6 +420,12 @@ void IngressPoint::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_aRecordHasBeenSet) {
     mapSize++;
   }
+  if (m_ruleSetIdHasBeenSet) {
+    mapSize++;
+  }
+  if (m_trafficPolicyIdHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -326,6 +452,16 @@ void IngressPoint::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_aRecordHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ARecord"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_aRecord.c_str()));
+  }
+
+  if (m_ruleSetIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("RuleSetId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_ruleSetId.c_str()));
+  }
+
+  if (m_trafficPolicyIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("TrafficPolicyId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_trafficPolicyId.c_str()));
   }
 }
 

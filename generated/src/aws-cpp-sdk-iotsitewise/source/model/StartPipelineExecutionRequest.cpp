@@ -27,6 +27,11 @@ Aws::String StartPipelineExecutionRequest::SerializePayload() const {
     payload.WithInteger("executionPriority", m_executionPriority);
   }
 
+  if (m_executionArtifactsPersistenceConfigurationOverridesHasBeenSet) {
+    payload.WithObject("executionArtifactsPersistenceConfigurationOverrides",
+                       m_executionArtifactsPersistenceConfigurationOverrides.Jsonize());
+  }
+
   if (m_clientTokenHasBeenSet) {
     payload.WithString("clientToken", m_clientToken);
   }

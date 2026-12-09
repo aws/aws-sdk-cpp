@@ -30,8 +30,8 @@ class ListTagsRequest : public LambdaRequest {
 
   ///@{
   /**
-   * <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support
-   * adding tags to function aliases or versions.</p>
+   * <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags
+   * on versions or aliases, for example function versions or function aliases.</p>
    */
   inline const Aws::String& GetResource() const { return m_resource; }
   inline bool ResourceHasBeenSet() const { return m_resourceHasBeenSet; }

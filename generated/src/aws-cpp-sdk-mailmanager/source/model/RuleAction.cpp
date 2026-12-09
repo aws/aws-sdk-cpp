@@ -88,6 +88,11 @@ RuleAction& RuleAction::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDeco
               else if (initialKeyStr == "InvokeLambda") {
                 m_invokeLambda = InvokeLambdaAction(decoder);
                 m_invokeLambdaHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "Reply") {
+                m_reply = ReplyAction(decoder);
+                m_replyHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -173,6 +178,11 @@ RuleAction& RuleAction::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDeco
             else if (initialKeyStr == "InvokeLambda") {
               m_invokeLambda = InvokeLambdaAction(decoder);
               m_invokeLambdaHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "Reply") {
+              m_reply = ReplyAction(decoder);
+              m_replyHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -223,6 +233,9 @@ void RuleAction::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_invokeLambdaHasBeenSet) {
+    mapSize++;
+  }
+  if (m_replyHasBeenSet) {
     mapSize++;
   }
 
@@ -286,6 +299,11 @@ void RuleAction::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_invokeLambdaHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("InvokeLambda"));
     m_invokeLambda.CborEncode(encoder);
+  }
+
+  if (m_replyHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("Reply"));
+    m_reply.CborEncode(encoder);
   }
 }
 

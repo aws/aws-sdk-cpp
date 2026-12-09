@@ -78,6 +78,8 @@
 #include <aws/cloudformation/model/DeleteStackRequest.h>
 #include <aws/cloudformation/model/DeleteStackSetRequest.h>
 #include <aws/cloudformation/model/DeleteStackSetResult.h>
+#include <aws/cloudformation/model/DeleteTypePolicyRequest.h>
+#include <aws/cloudformation/model/DeleteTypePolicyResult.h>
 #include <aws/cloudformation/model/DeletionMode.h>
 #include <aws/cloudformation/model/DeploymentConfig.h>
 #include <aws/cloudformation/model/DeploymentConfigMode.h>
@@ -165,6 +167,8 @@
 #include <aws/cloudformation/model/GetTemplateResult.h>
 #include <aws/cloudformation/model/GetTemplateSummaryRequest.h>
 #include <aws/cloudformation/model/GetTemplateSummaryResult.h>
+#include <aws/cloudformation/model/GetTypePolicyRequest.h>
+#include <aws/cloudformation/model/GetTypePolicyResult.h>
 #include <aws/cloudformation/model/HandlerErrorCode.h>
 #include <aws/cloudformation/model/HookCategory.h>
 #include <aws/cloudformation/model/HookFailureMode.h>
@@ -263,6 +267,8 @@
 #include <aws/cloudformation/model/PublishTypeRequest.h>
 #include <aws/cloudformation/model/PublishTypeResult.h>
 #include <aws/cloudformation/model/PublisherStatus.h>
+#include <aws/cloudformation/model/PutTypePolicyRequest.h>
+#include <aws/cloudformation/model/PutTypePolicyResult.h>
 #include <aws/cloudformation/model/RecordHandlerProgressRequest.h>
 #include <aws/cloudformation/model/RecordHandlerProgressResult.h>
 #include <aws/cloudformation/model/RegionConcurrencyType.h>

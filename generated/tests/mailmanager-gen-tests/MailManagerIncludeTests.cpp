@@ -24,6 +24,8 @@
 #include <aws/mailmanager/model/AddonSubscription.h>
 #include <aws/mailmanager/model/AddressFilter.h>
 #include <aws/mailmanager/model/AddressList.h>
+#include <aws/mailmanager/model/AgentCoreHarnessReplyEngine.h>
+#include <aws/mailmanager/model/AgentCoreRuntimeReplyEngine.h>
 #include <aws/mailmanager/model/Analysis.h>
 #include <aws/mailmanager/model/Archive.h>
 #include <aws/mailmanager/model/ArchiveAction.h>
@@ -33,12 +35,16 @@
 #include <aws/mailmanager/model/ArchiveBooleanToEvaluate.h>
 #include <aws/mailmanager/model/ArchiveFilterCondition.h>
 #include <aws/mailmanager/model/ArchiveFilters.h>
+#include <aws/mailmanager/model/ArchiveMessageThread.h>
 #include <aws/mailmanager/model/ArchiveRetention.h>
 #include <aws/mailmanager/model/ArchiveState.h>
 #include <aws/mailmanager/model/ArchiveStringEmailAttribute.h>
 #include <aws/mailmanager/model/ArchiveStringExpression.h>
 #include <aws/mailmanager/model/ArchiveStringOperator.h>
 #include <aws/mailmanager/model/ArchiveStringToEvaluate.h>
+#include <aws/mailmanager/model/ArchiveThreadLinkState.h>
+#include <aws/mailmanager/model/ArchiveThreadMessage.h>
+#include <aws/mailmanager/model/ArchiveThreadStatus.h>
 #include <aws/mailmanager/model/BounceAction.h>
 #include <aws/mailmanager/model/CreateAddonInstanceRequest.h>
 #include <aws/mailmanager/model/CreateAddonInstanceResult.h>
@@ -150,6 +156,7 @@
 #include <aws/mailmanager/model/InvokeLambdaAction.h>
 #include <aws/mailmanager/model/IpType.h>
 #include <aws/mailmanager/model/LambdaInvocationType.h>
+#include <aws/mailmanager/model/LambdaReplyEngine.h>
 #include <aws/mailmanager/model/ListAddonInstancesPaginationTraits.h>
 #include <aws/mailmanager/model/ListAddonInstancesRequest.h>
 #include <aws/mailmanager/model/ListAddonInstancesResult.h>
@@ -203,6 +210,8 @@
 #include <aws/mailmanager/model/RelayAction.h>
 #include <aws/mailmanager/model/RelayAuthentication.h>
 #include <aws/mailmanager/model/ReplaceRecipientAction.h>
+#include <aws/mailmanager/model/ReplyAction.h>
+#include <aws/mailmanager/model/ReplyEngine.h>
 #include <aws/mailmanager/model/RetentionPeriod.h>
 #include <aws/mailmanager/model/Row.h>
 #include <aws/mailmanager/model/Rule.h>
@@ -227,6 +236,7 @@
 #include <aws/mailmanager/model/RuleNumberOperator.h>
 #include <aws/mailmanager/model/RuleNumberToEvaluate.h>
 #include <aws/mailmanager/model/RuleSet.h>
+#include <aws/mailmanager/model/RuleSetFilterKey.h>
 #include <aws/mailmanager/model/RuleStringEmailAttribute.h>
 #include <aws/mailmanager/model/RuleStringExpression.h>
 #include <aws/mailmanager/model/RuleStringOperator.h>
@@ -278,6 +288,8 @@
 #include <aws/mailmanager/model/UpdateRuleSetResult.h>
 #include <aws/mailmanager/model/UpdateTrafficPolicyRequest.h>
 #include <aws/mailmanager/model/UpdateTrafficPolicyResult.h>
+#include <aws/mailmanager/model/ValidationException.h>
+#include <aws/mailmanager/model/ValidationExceptionReason.h>
 
 using MailManagerIncludeTest = ::testing::Test;
 

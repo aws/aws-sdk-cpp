@@ -87,6 +87,8 @@
 #include <aws/lambda/model/CreateFunctionResult.h>
 #include <aws/lambda/model/CreateFunctionUrlConfigRequest.h>
 #include <aws/lambda/model/CreateFunctionUrlConfigResult.h>
+#include <aws/lambda/model/CreateLayerRequest.h>
+#include <aws/lambda/model/CreateLayerResult.h>
 #include <aws/lambda/model/DeadLetterConfig.h>
 #include <aws/lambda/model/DeleteAliasRequest.h>
 #include <aws/lambda/model/DeleteCapacityProviderRequest.h>
@@ -103,6 +105,8 @@
 #include <aws/lambda/model/DeleteFunctionRequest.h>
 #include <aws/lambda/model/DeleteFunctionResult.h>
 #include <aws/lambda/model/DeleteFunctionUrlConfigRequest.h>
+#include <aws/lambda/model/DeleteLayerRequest.h>
+#include <aws/lambda/model/DeleteLayerResult.h>
 #include <aws/lambda/model/DeleteLayerVersionRequest.h>
 #include <aws/lambda/model/DeleteProvisionedConcurrencyConfigRequest.h>
 #include <aws/lambda/model/DeleteResourcePolicyRequest.h>
@@ -202,6 +206,8 @@
 #include <aws/lambda/model/GetFunctionScalingConfigResult.h>
 #include <aws/lambda/model/GetFunctionUrlConfigRequest.h>
 #include <aws/lambda/model/GetFunctionUrlConfigResult.h>
+#include <aws/lambda/model/GetLayerRequest.h>
+#include <aws/lambda/model/GetLayerResult.h>
 #include <aws/lambda/model/GetLayerVersionByArnRequest.h>
 #include <aws/lambda/model/GetLayerVersionByArnResult.h>
 #include <aws/lambda/model/GetLayerVersionPolicyRequest.h>
@@ -252,6 +258,10 @@
 #include <aws/lambda/model/LastUpdateStatus.h>
 #include <aws/lambda/model/LastUpdateStatusReasonCode.h>
 #include <aws/lambda/model/Layer.h>
+#include <aws/lambda/model/LayerLastUpdateStatusReasonCode.h>
+#include <aws/lambda/model/LayerState.h>
+#include <aws/lambda/model/LayerStateFilter.h>
+#include <aws/lambda/model/LayerStateReasonCode.h>
 #include <aws/lambda/model/LayerVersionContentInput.h>
 #include <aws/lambda/model/LayerVersionContentOutput.h>
 #include <aws/lambda/model/LayerVersionsListItem.h>
@@ -432,6 +442,8 @@
 #include <aws/lambda/model/UpdateFunctionEventInvokeConfigResult.h>
 #include <aws/lambda/model/UpdateFunctionUrlConfigRequest.h>
 #include <aws/lambda/model/UpdateFunctionUrlConfigResult.h>
+#include <aws/lambda/model/UpdateLayerRequest.h>
+#include <aws/lambda/model/UpdateLayerResult.h>
 #include <aws/lambda/model/UpdateRuntimeOn.h>
 #include <aws/lambda/model/VpcConfig.h>
 #include <aws/lambda/model/VpcConfigResponse.h>

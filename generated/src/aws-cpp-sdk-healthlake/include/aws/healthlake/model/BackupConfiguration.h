@@ -21,7 +21,8 @@ namespace HealthLake {
 namespace Model {
 
 /**
- * <p>The backup configuration for the data store.</p><p><h3>See Also:</h3>   <a
+ * <p>The backup configuration for the data store. Backup is in preview and is
+ * available only to allowlisted accounts.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/healthlake-2017-07-01/BackupConfiguration">AWS
  * API Reference</a></p>
  */

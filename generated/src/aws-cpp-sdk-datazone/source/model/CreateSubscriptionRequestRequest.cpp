@@ -65,5 +65,9 @@ Aws::String CreateSubscriptionRequestRequest::SerializePayload() const {
     payload.WithArray("assetScopes", std::move(assetScopesJsonList));
   }
 
+  if (m_defaultSubscribedLocationHasBeenSet) {
+    payload.WithObject("defaultSubscribedLocation", m_defaultSubscribedLocation.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

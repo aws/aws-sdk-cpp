@@ -47,6 +47,10 @@ Aws::String CreateProgramRequest::SerializePayload() const {
     payload.WithArray("AudienceMedia", std::move(audienceMediaJsonList));
   }
 
+  if (m_scte35MarkersHasBeenSet) {
+    payload.WithObject("Scte35Markers", m_scte35Markers.Jsonize());
+  }
+
   if (m_tagsHasBeenSet) {
     JsonValue tagsJsonMap;
     for (auto& tagsItem : m_tags) {

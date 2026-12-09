@@ -17,6 +17,7 @@ namespace VisibilityMapper {
 
 static const int PUBLIC__HASH = HashingUtils::HashString("PUBLIC");
 static const int PRIVATE__HASH = HashingUtils::HashString("PRIVATE");
+static const int ORG_HASH = HashingUtils::HashString("ORG");
 
 Visibility GetVisibilityForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ Visibility GetVisibilityForName(const Aws::String& name) {
     return Visibility::PUBLIC_;
   } else if (hashCode == PRIVATE__HASH) {
     return Visibility::PRIVATE_;
+  } else if (hashCode == ORG_HASH) {
+    return Visibility::ORG;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForVisibility(Visibility enumValue) {
       return "PUBLIC";
     case Visibility::PRIVATE_:
       return "PRIVATE";
+    case Visibility::ORG:
+      return "ORG";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

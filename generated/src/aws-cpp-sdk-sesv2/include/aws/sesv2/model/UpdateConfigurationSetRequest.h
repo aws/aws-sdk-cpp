@@ -8,6 +8,7 @@
 #include <aws/sesv2/SESV2Request.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
 #include <aws/sesv2/model/MessageSecurityOptions.h>
+#include <aws/sesv2/model/TrackingOptions.h>
 
 #include <utility>
 
@@ -69,12 +70,38 @@ class UpdateConfigurationSetRequest : public SESV2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The tracking options to update for the configuration set. Use the
+   * <code>MessageThreading</code> member to change the message threading options.
+   * You can specify only the message threading members that you want to change.
+   * Amazon SES API v2 does not change the members that you omit.</p> <p>To change
+   * the custom tracking domain, use
+   * <code>PutConfigurationSetTrackingOptions</code>.</p>
+   */
+  inline const TrackingOptions& GetTrackingOptions() const { return m_trackingOptions; }
+  inline bool TrackingOptionsHasBeenSet() const { return m_trackingOptionsHasBeenSet; }
+  template <typename TrackingOptionsT = TrackingOptions>
+  void SetTrackingOptions(TrackingOptionsT&& value) {
+    m_trackingOptionsHasBeenSet = true;
+    m_trackingOptions = std::forward<TrackingOptionsT>(value);
+  }
+  template <typename TrackingOptionsT = TrackingOptions>
+  UpdateConfigurationSetRequest& WithTrackingOptions(TrackingOptionsT&& value) {
+    SetTrackingOptions(std::forward<TrackingOptionsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_configurationSetName;
 
   MessageSecurityOptions m_messageSecurityOptions;
+
+  TrackingOptions m_trackingOptions;
   bool m_configurationSetNameHasBeenSet = false;
   bool m_messageSecurityOptionsHasBeenSet = false;
+  bool m_trackingOptionsHasBeenSet = false;
 };
 
 }  // namespace Model

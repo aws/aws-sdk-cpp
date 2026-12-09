@@ -145,7 +145,8 @@ class UpdateFHIRDatastoreRequest : public HealthLakeRequest {
 
   ///@{
   /**
-   * <p>The backup configuration for the data store.</p>
+   * <p>The backup configuration for the data store. Backup is in preview and is
+   * available only to allowlisted accounts.</p>
    */
   inline const BackupConfiguration& GetBackupConfiguration() const { return m_backupConfiguration; }
   inline bool BackupConfigurationHasBeenSet() const { return m_backupConfigurationHasBeenSet; }

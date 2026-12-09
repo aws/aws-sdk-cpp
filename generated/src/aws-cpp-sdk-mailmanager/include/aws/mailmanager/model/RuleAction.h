@@ -15,6 +15,7 @@
 #include <aws/mailmanager/model/InvokeLambdaAction.h>
 #include <aws/mailmanager/model/RelayAction.h>
 #include <aws/mailmanager/model/ReplaceRecipientAction.h>
+#include <aws/mailmanager/model/ReplyAction.h>
 #include <aws/mailmanager/model/S3Action.h>
 #include <aws/mailmanager/model/SendAction.h>
 #include <aws/mailmanager/model/SnsAction.h>
@@ -263,6 +264,26 @@ class RuleAction {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>This action sends a reply to the sender of the email. An engine that you
+   * specify generates the reply. The engine is an Amazon Web Services Lambda
+   * function or an Amazon Bedrock AgentCore Runtime.</p>
+   */
+  inline const ReplyAction& GetReply() const { return m_reply; }
+  inline bool ReplyHasBeenSet() const { return m_replyHasBeenSet; }
+  template <typename ReplyT = ReplyAction>
+  void SetReply(ReplyT&& value) {
+    m_replyHasBeenSet = true;
+    m_reply = std::forward<ReplyT>(value);
+  }
+  template <typename ReplyT = ReplyAction>
+  RuleAction& WithReply(ReplyT&& value) {
+    SetReply(std::forward<ReplyT>(value));
+    return *this;
+  }
+  ///@}
  private:
   DropAction m_drop;
 
@@ -287,6 +308,8 @@ class RuleAction {
   BounceAction m_bounce;
 
   InvokeLambdaAction m_invokeLambda;
+
+  ReplyAction m_reply;
   bool m_dropHasBeenSet = false;
   bool m_relayHasBeenSet = false;
   bool m_archiveHasBeenSet = false;
@@ -299,6 +322,7 @@ class RuleAction {
   bool m_publishToSnsHasBeenSet = false;
   bool m_bounceHasBeenSet = false;
   bool m_invokeLambdaHasBeenSet = false;
+  bool m_replyHasBeenSet = false;
 };
 
 }  // namespace Model

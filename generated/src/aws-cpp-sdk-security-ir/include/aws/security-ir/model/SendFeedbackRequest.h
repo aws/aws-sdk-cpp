@@ -31,7 +31,8 @@ class SendFeedbackRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Send feedback based on request caseID</p>
+   * <p>Required element that specifies the unique identifier of the case for which
+   * to submit feedback.</p>
    */
   inline const Aws::String& GetCaseId() const { return m_caseId; }
   inline bool CaseIdHasBeenSet() const { return m_caseIdHasBeenSet; }
@@ -49,7 +50,8 @@ class SendFeedbackRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Send feedback based on request result ID</p>
+   * <p>The unique identifier of the investigation result or action for which
+   * feedback is being provided.</p>
    */
   inline const Aws::String& GetResultId() const { return m_resultId; }
   inline bool ResultIdHasBeenSet() const { return m_resultIdHasBeenSet; }
@@ -67,7 +69,8 @@ class SendFeedbackRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Required enum value indicating user assessment of result q.....</p>
+   * <p>A rating indicating how useful the investigation result or action was. This
+   * helps improve future recommendations and investigation quality.</p>
    */
   inline UsefulnessRating GetUsefulness() const { return m_usefulness; }
   inline bool UsefulnessHasBeenSet() const { return m_usefulnessHasBeenSet; }
@@ -83,7 +86,9 @@ class SendFeedbackRequest : public SecurityIRRequest {
 
   ///@{
   /**
-   * <p>Send feedback based on request comments</p>
+   * <p>Optional text feedback providing additional context or details about the
+   * usefulness rating. This can include specific suggestions for improvement or
+   * explanations of the rating.</p>
    */
   inline const Aws::String& GetComment() const { return m_comment; }
   inline bool CommentHasBeenSet() const { return m_commentHasBeenSet; }

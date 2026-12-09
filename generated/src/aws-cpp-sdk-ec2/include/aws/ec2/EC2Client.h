@@ -12788,9 +12788,15 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
    * </li> <li> <p> <b>Application status checks</b> - Amazon EC2 reports
    * application-level health status for instances, indicating whether applications
    * running on the instance are functioning properly.</p> </li> <li> <p>
-   * <b>Scheduled events</b> - Amazon EC2 can schedule events (such as reboot, stop,
-   * or terminate) for your instances related to hardware issues, software updates,
-   * or system maintenance. For more information, see <a
+   * <b>Performance status checks</b> - Amazon EC2 monitors for hardware issues that
+   * affect the performance of accelerated computing instances without making the
+   * instance unreachable. Performance status checks run only on supported
+   * accelerated instance types. For more information, see <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html">Status
+   * checks for your instances</a> in the <i>Amazon EC2 User Guide</i>.</p> </li>
+   * <li> <p> <b>Scheduled events</b> - Amazon EC2 can schedule events (such as
+   * reboot, stop, or terminate) for your instances related to hardware issues,
+   * software updates, or system maintenance. For more information, see <a
    * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html">Scheduled
    * events for your instances</a> in the <i>Amazon EC2 User Guide</i>.</p> </li>
    * <li> <p> <b>Instance state</b> - You can manage your instances from the moment
@@ -17663,6 +17669,85 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Disables the specified feature of the Amazon EC2 integration with Amazon Web
+   * Services Organizations for your organization in the specified Amazon Web
+   * Services Region. Call this operation from the management account or the
+   * delegated administrator for Amazon EC2.</p> <p>Disabling image organization path
+   * stamping stops Amazon EC2 from recording the organization path on new AMIs. AMIs
+   * that already have an organization path keep it.</p> <p>For more information, see
+   * <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+   * image organization path stamping</a> in the <i>Amazon EC2 User
+   * Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsFeature">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisableAwsOrganizationsFeatureOutcome DisableAwsOrganizationsFeature(
+      const Model::DisableAwsOrganizationsFeatureRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisableAwsOrganizationsFeature that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DisableAwsOrganizationsFeatureRequestT = Model::DisableAwsOrganizationsFeatureRequest>
+  Model::DisableAwsOrganizationsFeatureOutcomeCallable DisableAwsOrganizationsFeatureCallable(
+      const DisableAwsOrganizationsFeatureRequestT& request) const {
+    return SubmitCallable(&EC2Client::DisableAwsOrganizationsFeature, request);
+  }
+
+  /**
+   * An Async wrapper for DisableAwsOrganizationsFeature that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DisableAwsOrganizationsFeatureRequestT = Model::DisableAwsOrganizationsFeatureRequest>
+  void DisableAwsOrganizationsFeatureAsync(const DisableAwsOrganizationsFeatureRequestT& request,
+                                           const DisableAwsOrganizationsFeatureResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::DisableAwsOrganizationsFeature, request, handler, context);
+  }
+
+  /**
+   * <p>Disables the Amazon EC2 integration with Amazon Web Services Organizations
+   * for your organization in the specified Amazon Web Services Region. Call this
+   * operation from the management account. You must first disable every feature of
+   * the integration with <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html">DisableAwsOrganizationsFeature</a>.
+   * While any feature is enabled, this operation returns
+   * <code>OperationNotPermitted</code>.</p> <p>After you turn off the integration,
+   * Amazon EC2 no longer reads your organization's structure in that Region. AMIs
+   * that already have an organization path keep it.</p> <p>For more information, see
+   * <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable">Turn
+   * off the integration</a> in the <i>Amazon EC2 User Guide</i>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsManagement">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisableAwsOrganizationsManagementOutcome DisableAwsOrganizationsManagement(
+      const Model::DisableAwsOrganizationsManagementRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DisableAwsOrganizationsManagement that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DisableAwsOrganizationsManagementRequestT = Model::DisableAwsOrganizationsManagementRequest>
+  Model::DisableAwsOrganizationsManagementOutcomeCallable DisableAwsOrganizationsManagementCallable(
+      const DisableAwsOrganizationsManagementRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::DisableAwsOrganizationsManagement, request);
+  }
+
+  /**
+   * An Async wrapper for DisableAwsOrganizationsManagement that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DisableAwsOrganizationsManagementRequestT = Model::DisableAwsOrganizationsManagementRequest>
+  void DisableAwsOrganizationsManagementAsync(const DisableAwsOrganizationsManagementResponseReceivedHandler& handler,
+                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                              const DisableAwsOrganizationsManagementRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::DisableAwsOrganizationsManagement, request, handler, context);
+  }
+
+  /**
    * <p> Disables EC2 Capacity Manager for your account. This stops data ingestion
    * and removes access to capacity analytics and optimization recommendations.
    * Previously collected data is retained but no new data will be processed.
@@ -19103,6 +19188,88 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Enables the specified feature of the Amazon EC2 integration with Amazon Web
+   * Services Organizations for your organization in the specified Amazon Web
+   * Services Region. Feature enablement is per Region, so enable the feature in each
+   * Region where you want it to apply. Call this operation from the management
+   * account or the delegated administrator for Amazon EC2. You must first turn on
+   * the integration with <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html">EnableAwsOrganizationsManagement</a>.</p>
+   * <p>After you enable image organization path stamping, you can see the
+   * organization path of the owning account on AMIs that accounts in your
+   * organization create in that Region.</p> <p>For more information, see <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+   * image organization path stamping</a> in the <i>Amazon EC2 User
+   * Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsFeature">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::EnableAwsOrganizationsFeatureOutcome EnableAwsOrganizationsFeature(
+      const Model::EnableAwsOrganizationsFeatureRequest& request) const;
+
+  /**
+   * A Callable wrapper for EnableAwsOrganizationsFeature that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename EnableAwsOrganizationsFeatureRequestT = Model::EnableAwsOrganizationsFeatureRequest>
+  Model::EnableAwsOrganizationsFeatureOutcomeCallable EnableAwsOrganizationsFeatureCallable(
+      const EnableAwsOrganizationsFeatureRequestT& request) const {
+    return SubmitCallable(&EC2Client::EnableAwsOrganizationsFeature, request);
+  }
+
+  /**
+   * An Async wrapper for EnableAwsOrganizationsFeature that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename EnableAwsOrganizationsFeatureRequestT = Model::EnableAwsOrganizationsFeatureRequest>
+  void EnableAwsOrganizationsFeatureAsync(const EnableAwsOrganizationsFeatureRequestT& request,
+                                          const EnableAwsOrganizationsFeatureResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::EnableAwsOrganizationsFeature, request, handler, context);
+  }
+
+  /**
+   * <p>Enables the Amazon EC2 integration with Amazon Web Services Organizations for
+   * your organization in the specified Amazon Web Services Region. Call this
+   * operation from the management account, after you enable trusted access for the
+   * service principal <code>organizations.ec2.amazonaws.com</code> in Amazon Web
+   * Services Organizations.</p> <p>This operation creates the service-linked role
+   * <code>AWSServiceRoleForEC2Organizations</code> in the management account if it
+   * doesn't exist yet. No feature is enabled by default. To enable image
+   * organization path stamping in the same call, pass
+   * <code>image-organization-path-stamping</code> in the <code>Features</code>
+   * parameter.</p> <p>For more information, see <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html">Set
+   * up the Amazon EC2 integration with Amazon Web Services Organizations</a> in the
+   * <i>Amazon EC2 User Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsManagement">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::EnableAwsOrganizationsManagementOutcome EnableAwsOrganizationsManagement(
+      const Model::EnableAwsOrganizationsManagementRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for EnableAwsOrganizationsManagement that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename EnableAwsOrganizationsManagementRequestT = Model::EnableAwsOrganizationsManagementRequest>
+  Model::EnableAwsOrganizationsManagementOutcomeCallable EnableAwsOrganizationsManagementCallable(
+      const EnableAwsOrganizationsManagementRequestT& request = {}) const {
+    return SubmitCallable(&EC2Client::EnableAwsOrganizationsManagement, request);
+  }
+
+  /**
+   * An Async wrapper for EnableAwsOrganizationsManagement that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename EnableAwsOrganizationsManagementRequestT = Model::EnableAwsOrganizationsManagementRequest>
+  void EnableAwsOrganizationsManagementAsync(const EnableAwsOrganizationsManagementResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                             const EnableAwsOrganizationsManagementRequestT& request = {}) const {
+    return SubmitAsync(&EC2Client::EnableAwsOrganizationsManagement, request, handler, context);
+  }
+
+  /**
    * <p> Enables EC2 Capacity Manager for your account. This starts data ingestion
    * for your EC2 capacity usage across On-Demand, Spot, and Capacity Reservations.
    * Initial data processing may take several hours to complete. </p><p><h3>See
@@ -20184,6 +20351,41 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                          const GetAwsNetworkPerformanceDataRequestT& request = {}) const {
     return SubmitAsync(&EC2Client::GetAwsNetworkPerformanceData, request, handler, context);
+  }
+
+  /**
+   * <p>Gets the state of the specified feature of the Amazon EC2 integration with
+   * Amazon Web Services Organizations for your organization in the specified Amazon
+   * Web Services Region. Call this operation from the management account or the
+   * delegated administrator for Amazon EC2.</p> <p>For more information, see <a
+   * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+   * image organization path stamping</a> in the <i>Amazon EC2 User
+   * Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/GetAwsOrganizationsFeatureState">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetAwsOrganizationsFeatureStateOutcome GetAwsOrganizationsFeatureState(
+      const Model::GetAwsOrganizationsFeatureStateRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetAwsOrganizationsFeatureState that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetAwsOrganizationsFeatureStateRequestT = Model::GetAwsOrganizationsFeatureStateRequest>
+  Model::GetAwsOrganizationsFeatureStateOutcomeCallable GetAwsOrganizationsFeatureStateCallable(
+      const GetAwsOrganizationsFeatureStateRequestT& request) const {
+    return SubmitCallable(&EC2Client::GetAwsOrganizationsFeatureState, request);
+  }
+
+  /**
+   * An Async wrapper for GetAwsOrganizationsFeatureState that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename GetAwsOrganizationsFeatureStateRequestT = Model::GetAwsOrganizationsFeatureStateRequest>
+  void GetAwsOrganizationsFeatureStateAsync(const GetAwsOrganizationsFeatureStateRequestT& request,
+                                            const GetAwsOrganizationsFeatureStateResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::GetAwsOrganizationsFeatureState, request, handler, context);
   }
 
   /**
@@ -26279,8 +26481,8 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
    * is registered to you and that you created an RPKI ROA to authorize Amazon ASNs
    * 16509 and 14618 to advertise the address range. For the Amazon Web Services
    * GovCloud (US) Regions, authorize only ASN 8987. For the Amazon Web Services
-   * European Sovereign Cloud, authorize ASNs 16509 and 214101. For more information,
-   * see <a
+   * European Sovereign Cloud, authorize only ASN 214101. For more information, see
+   * <a
    * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html">Bring
    * your own IP addresses (BYOIP)</a> in the <i>Amazon EC2 User Guide</i>.</p>
    * <p>Provisioning an address range is an asynchronous operation, so the call

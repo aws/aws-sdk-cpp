@@ -20,7 +20,10 @@ namespace SecurityIR {
 namespace Model {
 
 /**
- * <p/><p><h3>See Also:</h3>   <a
+ * <p>Returned when there is a conflict with the current state of the resource.</p>
+ * <p>For UpdateResolverType, this error may occur when attempting to change an
+ * AWS-supported case to Self-managed, which is not supported.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ConflictException">AWS
  * API Reference</a></p>
  */

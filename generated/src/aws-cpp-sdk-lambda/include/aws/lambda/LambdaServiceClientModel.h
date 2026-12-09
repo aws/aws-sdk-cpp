@@ -29,11 +29,13 @@
 #include <aws/lambda/model/CreateEventSourceMappingResult.h>
 #include <aws/lambda/model/CreateFunctionResult.h>
 #include <aws/lambda/model/CreateFunctionUrlConfigResult.h>
+#include <aws/lambda/model/CreateLayerResult.h>
 #include <aws/lambda/model/DeleteCapacityProviderResult.h>
 #include <aws/lambda/model/DeleteCodeSigningConfigResult.h>
 #include <aws/lambda/model/DeleteDurableExecutionResult.h>
 #include <aws/lambda/model/DeleteEventSourceMappingResult.h>
 #include <aws/lambda/model/DeleteFunctionResult.h>
+#include <aws/lambda/model/DeleteLayerResult.h>
 #include <aws/lambda/model/GetAccountSettingsRequest.h>
 #include <aws/lambda/model/GetAccountSettingsResult.h>
 #include <aws/lambda/model/GetAliasResult.h>
@@ -51,6 +53,7 @@
 #include <aws/lambda/model/GetFunctionResult.h>
 #include <aws/lambda/model/GetFunctionScalingConfigResult.h>
 #include <aws/lambda/model/GetFunctionUrlConfigResult.h>
+#include <aws/lambda/model/GetLayerResult.h>
 #include <aws/lambda/model/GetLayerVersionByArnResult.h>
 #include <aws/lambda/model/GetLayerVersionPolicyResult.h>
 #include <aws/lambda/model/GetLayerVersionResult.h>
@@ -103,6 +106,7 @@
 #include <aws/lambda/model/UpdateFunctionConfigurationResult.h>
 #include <aws/lambda/model/UpdateFunctionEventInvokeConfigResult.h>
 #include <aws/lambda/model/UpdateFunctionUrlConfigResult.h>
+#include <aws/lambda/model/UpdateLayerResult.h>
 /* End of service model headers required in LambdaClient header */
 
 namespace Aws {
@@ -145,6 +149,7 @@ class CreateCodeSigningConfigRequest;
 class CreateEventSourceMappingRequest;
 class CreateFunctionRequest;
 class CreateFunctionUrlConfigRequest;
+class CreateLayerRequest;
 class DeleteAliasRequest;
 class DeleteCapacityProviderRequest;
 class DeleteCodeSigningConfigRequest;
@@ -155,6 +160,7 @@ class DeleteFunctionCodeSigningConfigRequest;
 class DeleteFunctionConcurrencyRequest;
 class DeleteFunctionEventInvokeConfigRequest;
 class DeleteFunctionUrlConfigRequest;
+class DeleteLayerRequest;
 class DeleteLayerVersionRequest;
 class DeleteProvisionedConcurrencyConfigRequest;
 class DeleteResourcePolicyRequest;
@@ -174,6 +180,7 @@ class GetFunctionEventInvokeConfigRequest;
 class GetFunctionRecursionConfigRequest;
 class GetFunctionScalingConfigRequest;
 class GetFunctionUrlConfigRequest;
+class GetLayerRequest;
 class GetLayerVersionRequest;
 class GetLayerVersionByArnRequest;
 class GetLayerVersionPolicyRequest;
@@ -226,6 +233,7 @@ class UpdateFunctionCodeRequest;
 class UpdateFunctionConfigurationRequest;
 class UpdateFunctionEventInvokeConfigRequest;
 class UpdateFunctionUrlConfigRequest;
+class UpdateLayerRequest;
 /* End of service model forward declarations required in LambdaClient header */
 
 /* Service model Outcome class definitions */
@@ -238,6 +246,7 @@ typedef Aws::Utils::Outcome<CreateCodeSigningConfigResult, LambdaError> CreateCo
 typedef Aws::Utils::Outcome<CreateEventSourceMappingResult, LambdaError> CreateEventSourceMappingOutcome;
 typedef Aws::Utils::Outcome<CreateFunctionResult, LambdaError> CreateFunctionOutcome;
 typedef Aws::Utils::Outcome<CreateFunctionUrlConfigResult, LambdaError> CreateFunctionUrlConfigOutcome;
+typedef Aws::Utils::Outcome<CreateLayerResult, LambdaError> CreateLayerOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteAliasOutcome;
 typedef Aws::Utils::Outcome<DeleteCapacityProviderResult, LambdaError> DeleteCapacityProviderOutcome;
 typedef Aws::Utils::Outcome<DeleteCodeSigningConfigResult, LambdaError> DeleteCodeSigningConfigOutcome;
@@ -248,6 +257,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteFunctionCodeSignin
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteFunctionConcurrencyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteFunctionEventInvokeConfigOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteFunctionUrlConfigOutcome;
+typedef Aws::Utils::Outcome<DeleteLayerResult, LambdaError> DeleteLayerOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteLayerVersionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteProvisionedConcurrencyConfigOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> DeleteResourcePolicyOutcome;
@@ -267,6 +277,7 @@ typedef Aws::Utils::Outcome<GetFunctionEventInvokeConfigResult, LambdaError> Get
 typedef Aws::Utils::Outcome<GetFunctionRecursionConfigResult, LambdaError> GetFunctionRecursionConfigOutcome;
 typedef Aws::Utils::Outcome<GetFunctionScalingConfigResult, LambdaError> GetFunctionScalingConfigOutcome;
 typedef Aws::Utils::Outcome<GetFunctionUrlConfigResult, LambdaError> GetFunctionUrlConfigOutcome;
+typedef Aws::Utils::Outcome<GetLayerResult, LambdaError> GetLayerOutcome;
 typedef Aws::Utils::Outcome<GetLayerVersionResult, LambdaError> GetLayerVersionOutcome;
 typedef Aws::Utils::Outcome<GetLayerVersionByArnResult, LambdaError> GetLayerVersionByArnOutcome;
 typedef Aws::Utils::Outcome<GetLayerVersionPolicyResult, LambdaError> GetLayerVersionPolicyOutcome;
@@ -319,6 +330,7 @@ typedef Aws::Utils::Outcome<UpdateFunctionCodeResult, LambdaError> UpdateFunctio
 typedef Aws::Utils::Outcome<UpdateFunctionConfigurationResult, LambdaError> UpdateFunctionConfigurationOutcome;
 typedef Aws::Utils::Outcome<UpdateFunctionEventInvokeConfigResult, LambdaError> UpdateFunctionEventInvokeConfigOutcome;
 typedef Aws::Utils::Outcome<UpdateFunctionUrlConfigResult, LambdaError> UpdateFunctionUrlConfigOutcome;
+typedef Aws::Utils::Outcome<UpdateLayerResult, LambdaError> UpdateLayerOutcome;
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
@@ -331,6 +343,7 @@ typedef std::future<CreateCodeSigningConfigOutcome> CreateCodeSigningConfigOutco
 typedef std::future<CreateEventSourceMappingOutcome> CreateEventSourceMappingOutcomeCallable;
 typedef std::future<CreateFunctionOutcome> CreateFunctionOutcomeCallable;
 typedef std::future<CreateFunctionUrlConfigOutcome> CreateFunctionUrlConfigOutcomeCallable;
+typedef std::future<CreateLayerOutcome> CreateLayerOutcomeCallable;
 typedef std::future<DeleteAliasOutcome> DeleteAliasOutcomeCallable;
 typedef std::future<DeleteCapacityProviderOutcome> DeleteCapacityProviderOutcomeCallable;
 typedef std::future<DeleteCodeSigningConfigOutcome> DeleteCodeSigningConfigOutcomeCallable;
@@ -341,6 +354,7 @@ typedef std::future<DeleteFunctionCodeSigningConfigOutcome> DeleteFunctionCodeSi
 typedef std::future<DeleteFunctionConcurrencyOutcome> DeleteFunctionConcurrencyOutcomeCallable;
 typedef std::future<DeleteFunctionEventInvokeConfigOutcome> DeleteFunctionEventInvokeConfigOutcomeCallable;
 typedef std::future<DeleteFunctionUrlConfigOutcome> DeleteFunctionUrlConfigOutcomeCallable;
+typedef std::future<DeleteLayerOutcome> DeleteLayerOutcomeCallable;
 typedef std::future<DeleteLayerVersionOutcome> DeleteLayerVersionOutcomeCallable;
 typedef std::future<DeleteProvisionedConcurrencyConfigOutcome> DeleteProvisionedConcurrencyConfigOutcomeCallable;
 typedef std::future<DeleteResourcePolicyOutcome> DeleteResourcePolicyOutcomeCallable;
@@ -360,6 +374,7 @@ typedef std::future<GetFunctionEventInvokeConfigOutcome> GetFunctionEventInvokeC
 typedef std::future<GetFunctionRecursionConfigOutcome> GetFunctionRecursionConfigOutcomeCallable;
 typedef std::future<GetFunctionScalingConfigOutcome> GetFunctionScalingConfigOutcomeCallable;
 typedef std::future<GetFunctionUrlConfigOutcome> GetFunctionUrlConfigOutcomeCallable;
+typedef std::future<GetLayerOutcome> GetLayerOutcomeCallable;
 typedef std::future<GetLayerVersionOutcome> GetLayerVersionOutcomeCallable;
 typedef std::future<GetLayerVersionByArnOutcome> GetLayerVersionByArnOutcomeCallable;
 typedef std::future<GetLayerVersionPolicyOutcome> GetLayerVersionPolicyOutcomeCallable;
@@ -412,6 +427,7 @@ typedef std::future<UpdateFunctionCodeOutcome> UpdateFunctionCodeOutcomeCallable
 typedef std::future<UpdateFunctionConfigurationOutcome> UpdateFunctionConfigurationOutcomeCallable;
 typedef std::future<UpdateFunctionEventInvokeConfigOutcome> UpdateFunctionEventInvokeConfigOutcomeCallable;
 typedef std::future<UpdateFunctionUrlConfigOutcome> UpdateFunctionUrlConfigOutcomeCallable;
+typedef std::future<UpdateLayerOutcome> UpdateLayerOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
 
@@ -445,6 +461,9 @@ typedef std::function<void(const LambdaClient*, const Model::CreateFunctionReque
 typedef std::function<void(const LambdaClient*, const Model::CreateFunctionUrlConfigRequest&, const Model::CreateFunctionUrlConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateFunctionUrlConfigResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::CreateLayerRequest&, const Model::CreateLayerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateLayerResponseReceivedHandler;
 typedef std::function<void(const LambdaClient*, const Model::DeleteAliasRequest&, const Model::DeleteAliasOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteAliasResponseReceivedHandler;
@@ -477,6 +496,9 @@ typedef std::function<void(const LambdaClient*, const Model::DeleteFunctionEvent
 typedef std::function<void(const LambdaClient*, const Model::DeleteFunctionUrlConfigRequest&, const Model::DeleteFunctionUrlConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteFunctionUrlConfigResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::DeleteLayerRequest&, const Model::DeleteLayerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteLayerResponseReceivedHandler;
 typedef std::function<void(const LambdaClient*, const Model::DeleteLayerVersionRequest&, const Model::DeleteLayerVersionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteLayerVersionResponseReceivedHandler;
@@ -537,6 +559,9 @@ typedef std::function<void(const LambdaClient*, const Model::GetFunctionScalingC
 typedef std::function<void(const LambdaClient*, const Model::GetFunctionUrlConfigRequest&, const Model::GetFunctionUrlConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetFunctionUrlConfigResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::GetLayerRequest&, const Model::GetLayerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetLayerResponseReceivedHandler;
 typedef std::function<void(const LambdaClient*, const Model::GetLayerVersionRequest&, const Model::GetLayerVersionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetLayerVersionResponseReceivedHandler;
@@ -707,6 +732,9 @@ typedef std::function<void(const LambdaClient*, const Model::UpdateFunctionEvent
 typedef std::function<void(const LambdaClient*, const Model::UpdateFunctionUrlConfigRequest&, const Model::UpdateFunctionUrlConfigOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateFunctionUrlConfigResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::UpdateLayerRequest&, const Model::UpdateLayerOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateLayerResponseReceivedHandler;
 /* End of service model async handlers definitions */
 }  // namespace Lambda
 }  // namespace Aws

@@ -67,6 +67,12 @@ void ListSubscriptionGrantsRequest::AddQueryStringParameters(URI& uri) const {
     ss.str("");
   }
 
+  if (m_requesterIdHasBeenSet) {
+    ss << m_requesterId;
+    uri.AddQueryStringParameter("requesterId", ss.str());
+    ss.str("");
+  }
+
   if (m_sortOrderHasBeenSet) {
     ss << SortOrderMapper::GetNameForSortOrder(m_sortOrder);
     uri.AddQueryStringParameter("sortOrder", ss.str());

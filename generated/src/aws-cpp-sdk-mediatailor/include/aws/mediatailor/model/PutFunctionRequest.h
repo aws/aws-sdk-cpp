@@ -74,10 +74,10 @@ class PutFunctionRequest : public MediaTailorRequest {
    * endpoint, parses the response as VAST, and makes the parsed ads available to
    * output expressions.</p> </li> <li> <p> <code>SEQUENTIAL_EXECUTOR</code> – Runs a
    * sequence of child functions in order, passing data between steps through
-   * temporary data.</p> </li> <li> <p> <code>CONCURRENT_EXECUTOR</code> – Runs a set
-   * of child functions in parallel, up to a maximum concurrency, and combines their
-   * output when all functions complete.</p> </li> </ul> <p>For more information, see
-   * <a
+   * temporary data.</p> </li> <li> <p> <code>CONCURRENT_EXECUTOR</code> �� Runs a
+   * set of child functions in parallel, up to a maximum concurrency, and combines
+   * their output when all functions complete.</p> </li> </ul> <p>For more
+   * information, see <a
    * href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html">Function
    * types and composition</a> in the <i>MediaTailor User Guide</i>.</p>
    */

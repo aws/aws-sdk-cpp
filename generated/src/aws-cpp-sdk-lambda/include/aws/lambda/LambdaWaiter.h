@@ -11,7 +11,10 @@
 #include <aws/lambda/model/GetFunctionConfigurationResult.h>
 #include <aws/lambda/model/GetFunctionRequest.h>
 #include <aws/lambda/model/GetFunctionResult.h>
+#include <aws/lambda/model/GetLayerRequest.h>
+#include <aws/lambda/model/GetLayerResult.h>
 #include <aws/lambda/model/LastUpdateStatus.h>
+#include <aws/lambda/model/LayerState.h>
 #include <aws/lambda/model/State.h>
 
 #include <algorithm>
@@ -194,6 +197,68 @@ class LambdaWaiter {
 
     auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->GetFunctionConfiguration(req); };
     Aws::Utils::Waiter<RequestT, OutcomeT> waiter(5, 312, std::move(acceptors), operation, "WaitUntilPublishedVersionActive");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::GetLayerOutcome> WaitUntilLayerActive(const Model::GetLayerRequest& request) {
+    using OutcomeT = Model::GetLayerOutcome;
+    using RequestT = Model::GetLayerRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "LayerActiveWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("Active"),
+        [](const Model::GetLayerOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return Model::LayerStateMapper::GetNameForLayerState(result.GetState()) == expected.get<Aws::String>();
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "LayerActiveWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("Failed"),
+        [](const Model::GetLayerOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return Model::LayerStateMapper::GetNameForLayerState(result.GetState()) == expected.get<Aws::String>();
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "LayerActiveWaiter", Aws::Utils::WaiterState::RETRY, Aws::String("Pending"),
+        [](const Model::GetLayerOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return Model::LayerStateMapper::GetNameForLayerState(result.GetState()) == expected.get<Aws::String>();
+        }));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->GetLayer(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(1, 300, std::move(acceptors), operation, "WaitUntilLayerActive");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::GetLayerOutcome> WaitUntilLayerUpdated(const Model::GetLayerRequest& request) {
+    using OutcomeT = Model::GetLayerOutcome;
+    using RequestT = Model::GetLayerRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "LayerUpdatedWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("Successful"),
+        [](const Model::GetLayerOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return Model::LastUpdateStatusMapper::GetNameForLastUpdateStatus(result.GetLastUpdateStatus()) == expected.get<Aws::String>();
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "LayerUpdatedWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("Failed"),
+        [](const Model::GetLayerOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return Model::LastUpdateStatusMapper::GetNameForLastUpdateStatus(result.GetLastUpdateStatus()) == expected.get<Aws::String>();
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "LayerUpdatedWaiter", Aws::Utils::WaiterState::RETRY, Aws::String("InProgress"),
+        [](const Model::GetLayerOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return Model::LastUpdateStatusMapper::GetNameForLastUpdateStatus(result.GetLastUpdateStatus()) == expected.get<Aws::String>();
+        }));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->GetLayer(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(1, 300, std::move(acceptors), operation, "WaitUntilLayerUpdated");
     return waiter.Wait(request);
   }
 };

@@ -807,6 +807,7 @@
 #include <aws/datazone/model/SubscribedListing.h>
 #include <aws/datazone/model/SubscribedListingInput.h>
 #include <aws/datazone/model/SubscribedListingItem.h>
+#include <aws/datazone/model/SubscribedLocation.h>
 #include <aws/datazone/model/SubscribedPrincipal.h>
 #include <aws/datazone/model/SubscribedPrincipalInput.h>
 #include <aws/datazone/model/SubscribedProductListing.h>

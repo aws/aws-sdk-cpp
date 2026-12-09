@@ -78,6 +78,11 @@ GetArchiveMessageResult& GetArchiveMessageResult::operator=(const Aws::AmazonWeb
                 m_envelopeHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "Thread") {
+                m_thread = ArchiveMessageThread(decoder);
+                m_threadHasBeenSet = true;
+              }
+
               else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -143,6 +148,11 @@ GetArchiveMessageResult& GetArchiveMessageResult::operator=(const Aws::AmazonWeb
             else if (initialKeyStr == "Envelope") {
               m_envelope = Envelope(decoder);
               m_envelopeHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "Thread") {
+              m_thread = ArchiveMessageThread(decoder);
+              m_threadHasBeenSet = true;
             }
 
             else {

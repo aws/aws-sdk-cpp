@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/iotsitewise/IoTSiteWiseRequest.h>
 #include <aws/iotsitewise/IoTSiteWise_EXPORTS.h>
+#include <aws/iotsitewise/model/ArtifactsPersistenceConfiguration.h>
 #include <aws/iotsitewise/model/ComputeNode.h>
 
 #include <utility>
@@ -114,6 +115,27 @@ class UpdatePipelineRequest : public IoTSiteWiseRequest {
 
   ///@{
   /**
+   * <p>Updated configuration for retaining artifacts from failed executions. If
+   * omitted, the existing configuration is preserved.</p>
+   */
+  inline const ArtifactsPersistenceConfiguration& GetArtifactsPersistenceConfiguration() const {
+    return m_artifactsPersistenceConfiguration;
+  }
+  inline bool ArtifactsPersistenceConfigurationHasBeenSet() const { return m_artifactsPersistenceConfigurationHasBeenSet; }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  void SetArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    m_artifactsPersistenceConfigurationHasBeenSet = true;
+    m_artifactsPersistenceConfiguration = std::forward<ArtifactsPersistenceConfigurationT>(value);
+  }
+  template <typename ArtifactsPersistenceConfigurationT = ArtifactsPersistenceConfiguration>
+  UpdatePipelineRequest& WithArtifactsPersistenceConfiguration(ArtifactsPersistenceConfigurationT&& value) {
+    SetArtifactsPersistenceConfiguration(std::forward<ArtifactsPersistenceConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Updated list of compute nodes forming the pipeline DAG.</p>
    */
   inline const Aws::Vector<ComputeNode>& GetComputations() const { return m_computations; }
@@ -144,11 +166,14 @@ class UpdatePipelineRequest : public IoTSiteWiseRequest {
 
   Aws::Map<Aws::String, Aws::String> m_environmentVariables;
 
+  ArtifactsPersistenceConfiguration m_artifactsPersistenceConfiguration;
+
   Aws::Vector<ComputeNode> m_computations;
   bool m_workspaceNameHasBeenSet = false;
   bool m_pipelineNameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_environmentVariablesHasBeenSet = false;
+  bool m_artifactsPersistenceConfigurationHasBeenSet = false;
   bool m_computationsHasBeenSet = false;
 };
 

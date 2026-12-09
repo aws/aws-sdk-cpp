@@ -17,6 +17,8 @@ namespace DataSourceSportMapper {
 
 static const int basketball_HASH = HashingUtils::HashString("basketball");
 static const int american_football_HASH = HashingUtils::HashString("american-football");
+static const int ice_hockey_HASH = HashingUtils::HashString("ice-hockey");
+static const int soccer_HASH = HashingUtils::HashString("soccer");
 
 DataSourceSport GetDataSourceSportForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +26,10 @@ DataSourceSport GetDataSourceSportForName(const Aws::String& name) {
     return DataSourceSport::basketball;
   } else if (hashCode == american_football_HASH) {
     return DataSourceSport::american_football;
+  } else if (hashCode == ice_hockey_HASH) {
+    return DataSourceSport::ice_hockey;
+  } else if (hashCode == soccer_HASH) {
+    return DataSourceSport::soccer;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +48,10 @@ Aws::String GetNameForDataSourceSport(DataSourceSport enumValue) {
       return "basketball";
     case DataSourceSport::american_football:
       return "american-football";
+    case DataSourceSport::ice_hockey:
+      return "ice-hockey";
+    case DataSourceSport::soccer:
+      return "soccer";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

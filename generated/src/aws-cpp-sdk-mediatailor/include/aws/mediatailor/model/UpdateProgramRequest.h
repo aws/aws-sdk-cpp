@@ -10,6 +10,7 @@
 #include <aws/mediatailor/MediaTailor_EXPORTS.h>
 #include <aws/mediatailor/model/AdBreak.h>
 #include <aws/mediatailor/model/AudienceMedia.h>
+#include <aws/mediatailor/model/Scte35Markers.h>
 #include <aws/mediatailor/model/UpdateProgramScheduleConfiguration.h>
 
 #include <utility>
@@ -133,6 +134,27 @@ class UpdateProgramRequest : public MediaTailorRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The SCTE-35 marker configuration for the program. To emit program start and
+   * end boundary markers in the output manifests, specify
+   * <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes
+   * any existing marker configuration from the program.</p>
+   */
+  inline const Scte35Markers& GetScte35Markers() const { return m_scte35Markers; }
+  inline bool Scte35MarkersHasBeenSet() const { return m_scte35MarkersHasBeenSet; }
+  template <typename Scte35MarkersT = Scte35Markers>
+  void SetScte35Markers(Scte35MarkersT&& value) {
+    m_scte35MarkersHasBeenSet = true;
+    m_scte35Markers = std::forward<Scte35MarkersT>(value);
+  }
+  template <typename Scte35MarkersT = Scte35Markers>
+  UpdateProgramRequest& WithScte35Markers(Scte35MarkersT&& value) {
+    SetScte35Markers(std::forward<Scte35MarkersT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<AdBreak> m_adBreaks;
 
@@ -143,11 +165,14 @@ class UpdateProgramRequest : public MediaTailorRequest {
   UpdateProgramScheduleConfiguration m_scheduleConfiguration;
 
   Aws::Vector<AudienceMedia> m_audienceMedia;
+
+  Scte35Markers m_scte35Markers;
   bool m_adBreaksHasBeenSet = false;
   bool m_channelNameHasBeenSet = false;
   bool m_programNameHasBeenSet = false;
   bool m_scheduleConfigurationHasBeenSet = false;
   bool m_audienceMediaHasBeenSet = false;
+  bool m_scte35MarkersHasBeenSet = false;
 };
 
 }  // namespace Model
