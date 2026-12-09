@@ -22,7 +22,7 @@ file(GLOB sources "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DI
 aws_sdk_test($projectName
     SOURCES ${sources}
     LINK AWS::${serviceModel.metadata.projectName} AWS::protocol-mock${extraLink}
-    LABELS unit protocol)
+    LABELS protocol)
 #if($useTinyXml2)
 target_compile_definitions($projectName PRIVATE AWS_PROTOCOL_TEST_USE_TINYXML2)
 #end

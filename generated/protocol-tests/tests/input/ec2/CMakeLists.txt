@@ -2,4 +2,4 @@ file(GLOB sources "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DI
 aws_sdk_test(protocol-ec2-input-tests
     SOURCES ${sources}
     LINK AWS::ec2-protocol AWS::protocol-mock
-    LABELS unit protocol)
+    LABELS protocol)
