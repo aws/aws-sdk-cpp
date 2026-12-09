@@ -29,6 +29,6 @@ namespace smithy {
     }
 
     inline bool AwsCredentialIdentity::isAnonymous() const {
-        return m_anonymous && m_accessKeyId.empty() && m_secretAccessKey.empty();
+        return m_anonymous;
     }
 }

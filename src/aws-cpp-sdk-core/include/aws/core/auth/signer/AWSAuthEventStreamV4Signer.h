@@ -53,8 +53,6 @@ namespace Aws
 
             const char* GetName() const override { return Aws::Auth::EVENTSTREAM_SIGV4_SIGNER; }
 
-            std::shared_ptr<Auth::AWSCredentialsProvider> GetCredentialsProvider() const override { return m_credentialsProvider; }
-
             bool SignEventMessage(Aws::Utils::Event::Message&, Aws::String& priorSignature) const override;
 
             bool SignEventMessageWithCreds(Aws::Utils::Event::Message& message, Aws::String& priorSignature, const Aws::Auth::AWSCredentials& credentials) const;

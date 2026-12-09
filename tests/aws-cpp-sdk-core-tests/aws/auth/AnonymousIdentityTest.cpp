@@ -39,12 +39,6 @@ std::shared_ptr<Aws::Client::AWSAuthV4Signer> MakeLegacySigner(const AWSCredenti
 
 class AnonymousIdentityTest : public Aws::Testing::AwsCppSdkGTestSuite {};
 
-TEST_F(AnonymousIdentityTest, OnlyAnonymousIdentityIsAnonymous) {
-  EXPECT_TRUE(smithy::AwsCredentialIdentity::Anonymous().isAnonymous());
-  EXPECT_FALSE(smithy::AwsCredentialIdentity().isAnonymous());
-  EXPECT_FALSE(smithy::AwsCredentialIdentity("AKIDEXAMPLE", "secret", {}, {}, {}).isAnonymous());
-}
-
 TEST_F(AnonymousIdentityTest, ProviderResolverKeepsTheAnonymousMarker) {
   smithy::AwsCredentialsProviderIdentityResolver resolver(Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
   const auto outcome = resolver.getIdentity({}, {});

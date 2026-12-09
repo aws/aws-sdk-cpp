@@ -372,7 +372,6 @@ namespace Aws
             std::shared_ptr<smithy::components::tracing::TelemetryProvider> m_telemetryProvider;
             std::shared_ptr<Aws::Auth::AWSAuthSignerProvider> m_signerProvider;
         private:
-            Aws::String GetSigningFailureMessage(const Aws::Client::AWSAuthSigner& signer) const;
             /**
              * Try to adjust signer's clock
              * return true if signer's clock is adjusted, false otherwise.

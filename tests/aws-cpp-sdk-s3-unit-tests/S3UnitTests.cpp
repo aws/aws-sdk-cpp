@@ -1096,7 +1096,6 @@ TEST_F(S3UnitTest, ListBucketsWithoutCredentialsFailsInsteadOfParsingAnHtmlPage)
   const auto outcome = client.ListBuckets(ListBucketsRequest());
 
   ASSERT_FALSE(outcome.IsSuccess());
-  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find(Aws::Auth::MISSING_CREDENTIALS_MESSAGE));
   EXPECT_TRUE(_mockHttpClient->GetAllRequestsMade().empty());
   _mockHttpClient->Reset();
 }

@@ -174,10 +174,9 @@ namespace Aws
             inline bool IsEmpty() const { return m_accessKeyId.empty() && m_secretKey.empty(); }
 
             /**
-             * True for credentials created by Anonymous() that still hold no keys.
-             * Signers send these requests unsigned; empty credentials that are not anonymous fail signing.
+             * True for credentials created by Anonymous(). Signers send these requests unsigned.
              */
-            inline bool IsAnonymous() const { return m_anonymous && IsEmpty(); }
+            inline bool IsAnonymous() const { return m_anonymous; }
 
             inline bool IsExpired() const { return m_expiration <= Aws::Utils::DateTime::Now(); }
 

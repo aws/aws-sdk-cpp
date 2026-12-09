@@ -19,11 +19,6 @@ namespace Aws
         class HttpRequest;
     } // namespace Http
 
-    namespace Auth
-    {
-        class AWSCredentialsProvider;
-    } // namespace Auth
-
     namespace Utils
     {
         namespace Event
@@ -126,11 +121,6 @@ namespace Aws
              * Return the signer's name
              */
             virtual const char* GetName() const = 0;
-
-            /**
-             * The provider this signer gets credentials from, or nullptr if it doesn't use one.
-             */
-            virtual std::shared_ptr<Aws::Auth::AWSCredentialsProvider> GetCredentialsProvider() const { return nullptr; }
 
             /**
              * This handles detection of clock skew between clients and the server and adjusts the clock so that the next request will not

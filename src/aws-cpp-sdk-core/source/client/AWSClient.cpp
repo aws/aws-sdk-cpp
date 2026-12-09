@@ -16,7 +16,6 @@
 #include <aws/core/client/RetryStrategy.h>
 #include <aws/core/internal/RetryErrorClassification.h>
 #include <aws/core/internal/RetryStrategyImpl.h>
-#include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/client/RequestCompression.h>
 #include <aws/core/http/HttpClient.h>
 #include <aws/core/http/HttpClientFactory.h>
@@ -243,20 +242,6 @@ void AWSClient::AppendToUserAgent(const Aws::String& valueToAppend)
 void AWSClient::SetUserAgentExecutor(const Aws::Utils::Threading::Executor& executor) {
   assert(m_userAgentInterceptor);
   m_userAgentInterceptor->SetExecutor(executor);
-}
-
-Aws::String AWSClient::GetSigningFailureMessage(const Aws::Client::AWSAuthSigner& signer) const
-{
-    const auto provider = signer.GetCredentialsProvider();
-    if (provider)
-    {
-        const auto credentials = provider->GetAWSCredentials();
-        if (!credentials.IsAnonymous() && (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty()))
-        {
-            return Aws::Auth::MISSING_CREDENTIALS_MESSAGE;
-        }
-    }
-    return "SDK failed to sign the request";
 }
 
 Aws::Client::AWSAuthSigner* AWSClient::GetSignerByName(const char* name) const
@@ -668,7 +653,7 @@ HttpResponseOutcome AWSClient::AttemptOneRequest(const std::shared_ptr<Aws::Http
     if (!signedRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_CLIENT_LOG_TAG, "Request signing failed. Returning error.");
-        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(*signer), false/*retryable*/));
+        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", "SDK failed to sign the request", false/*retryable*/));
     }
 
     if (request.GetRequestSignedHandler())
@@ -735,7 +720,7 @@ HttpResponseOutcome AWSClient::AttemptOneRequest(const std::shared_ptr<Aws::Http
     if (!signedRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_CLIENT_LOG_TAG, "Request signing failed. Returning error.");
-        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(*signer), false/*retryable*/));
+        return HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", "SDK failed to sign the request", false/*retryable*/));
     }
 
     AWS_LOGSTREAM_DEBUG(AWS_CLIENT_LOG_TAG, "Request Successfully signed");
@@ -876,7 +861,7 @@ std::shared_ptr<Aws::Http::HttpRequest> AWSClient::StartOneAttemptAsync(const st
     if (!signedRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_CLIENT_LOG_TAG, "Request signing failed. Returning error.");
-        context->outcome = HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", GetSigningFailureMessage(*signer), false/*retryable*/));
+        context->outcome = HttpResponseOutcome(AWSError<CoreErrors>(CoreErrors::CLIENT_SIGNING_FAILURE, "", "SDK failed to sign the request", false/*retryable*/));
         return nullptr;
     }
 

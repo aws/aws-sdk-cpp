@@ -170,6 +170,5 @@ TEST_F(SSOOIDCUnitTest, SignedOperationFailsWithoutCredentials) {
                                                      .WithGrantType("authorization_code")
                                                      .WithCode("auth-code"));
   ASSERT_FALSE(outcome.IsSuccess());
-  EXPECT_EQ(Aws::Auth::MISSING_CREDENTIALS_MESSAGE, outcome.GetError().GetMessage());
   EXPECT_TRUE(mockHttpClient_->GetAllRequestsMade().empty());
 }
