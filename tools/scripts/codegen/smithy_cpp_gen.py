@@ -8,16 +8,20 @@ Wrapper for Smithy pagination generator
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import List
 
 SMITHY_GENERATOR_LOCATION = "tools/code-generation/smithy/cpp-codegen"
 SMITHY_TO_C2J_MAP_FILE = "tools/code-generation/smithy/cpp-codegen/smithy2c2j_service_map.json"
 SMITHY_API_DESCRIPTIONS_DIR = "tools/code-generation/smithy/api-descriptions"
-BDD_BYTECODER_FILE = "crt/aws-crt-cpp/crt/aws-c-sdkutils/compiler/bdd-bytecoder.py"
+CRT_PIN_FILE = "cmake/dependencies.cmake"
+CRT_REPOSITORY = "https://github.com/awslabs/aws-crt-cpp.git"
+BDD_BYTECODER_IN_CRT = "crt/aws-c-sdkutils/compiler/bdd-bytecoder.py"
 ENDPOINT_BDD_TRAIT = "smithy.rules#endpointBdd"
 
 
@@ -40,6 +44,26 @@ def bdd_endpoint_services():
     return services
 
 
+def pinned_crt_commit():
+    """The aws-crt-cpp commit the SDK build pins in cmake/dependencies.cmake."""
+    match = re.search(r'set\(AWSSDK_CRT_COMMIT "([0-9a-f]+)"\)', Path(CRT_PIN_FILE).read_text())
+    if not match:
+        raise RuntimeError(f"Could not find AWSSDK_CRT_COMMIT in {CRT_PIN_FILE}")
+    return match.group(1)
+
+
+def fetch_pinned_crt(target_dir):
+    """Fetches aws-crt-cpp at the pinned commit into target_dir, with only its aws-c-sdkutils submodule."""
+    for command in (["git", "init", "--quiet", target_dir],
+                    ["git", "-C", target_dir, "remote", "add", "origin", CRT_REPOSITORY],
+                    ["git", "-C", target_dir, "fetch", "--quiet", "--depth", "1", "origin", pinned_crt_commit()],
+                    ["git", "-C", target_dir, "checkout", "--quiet", "FETCH_HEAD"],
+                    ["git", "-C", target_dir, "submodule", "update", "--quiet", "--init", "--depth", "1",
+                     "crt/aws-c-sdkutils"]):
+        subprocess.run(command, check=True)
+    return target_dir
+
+
 def _has_bdd_service_shape(model_path):
     """True if any service shape in the Smithy model carries the endpointBdd trait."""
     shapes = json.loads(model_path.read_text()).get("shapes", {}).values()
@@ -54,11 +78,12 @@ class SmithyCppGen(object):
 
     def __init__(self, debug: bool, use_smithy_models: bool = False,
                  smithy_model_services: set = None, use_smithy_bdd_endpoints: bool = False,
-                 **kwargs):
+                 crt_source_dir: str = None, **kwargs):
         self.debug = debug
         self.use_smithy_models = use_smithy_models
         self.smithy_model_services = smithy_model_services or set()
         self.use_smithy_bdd_endpoints = use_smithy_bdd_endpoints
+        self.crt_source_dir = crt_source_dir
         with open(os.path.abspath(SMITHY_TO_C2J_MAP_FILE), 'r') as file:
             self.smithy_c2j_data = json.load(file)
             self.c2j_smithy_data = {value: key for key, value in self.smithy_c2j_data.items()}
@@ -97,11 +122,24 @@ class SmithyCppGen(object):
         ]
         if self.use_smithy_models:
             smithy_codegen_command.append("-PgenerateModels=true")
-        if self.use_smithy_bdd_endpoints:
-            smithy_codegen_command.append("-PgenerateEndpointRules=true")
-            smithy_codegen_command.append("-PbddBytecoderPath=" + os.path.abspath(BDD_BYTECODER_FILE))
-            smithy_codegen_command.append("-PpythonExecutable=" + sys.executable)
-        
+        with tempfile.TemporaryDirectory(prefix="aws-crt-cpp-") as scratch_dir:
+            if self.use_smithy_bdd_endpoints:
+                smithy_codegen_command.append("-PgenerateEndpointRules=true")
+                smithy_codegen_command.append("-PbddBytecoderPath=" + self._bdd_bytecoder(scratch_dir))
+                smithy_codegen_command.append("-PpythonExecutable=" + sys.executable)
+            return self._run_codegen(smithy_codegen_command, smithy_services)
+
+    def _bdd_bytecoder(self, scratch_dir: str):
+        """Path to the CRT's bdd-bytecoder.py, from crt_source_dir when set, otherwise from the pinned CRT
+        fetched into scratch_dir."""
+        crt_dir = self.crt_source_dir or fetch_pinned_crt(scratch_dir)
+        bytecoder = os.path.join(os.path.abspath(crt_dir), BDD_BYTECODER_IN_CRT)
+        if not os.path.isfile(bytecoder):
+            raise RuntimeError(f"bdd-bytecoder.py not found at {bytecoder}")
+        return bytecoder
+
+    def _run_codegen(self, smithy_codegen_command: List[str], smithy_services: List[str]):
+        """Runs the Smithy generator's Gradle build and reports whether it succeeded."""
         try:
             if self.debug:
                 print(f"RUNNING: {' '.join(smithy_codegen_command)}\nFROM: {SMITHY_GENERATOR_LOCATION}")

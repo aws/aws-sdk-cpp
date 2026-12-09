@@ -28,9 +28,9 @@ import java.util.stream.Collectors;
  * only the blob contents change from ruleset JSON to binary BDD bytecode.
  *
  * <p>The BDD is read from the {@code smithy.rules#endpointBdd} trait on the service shape and compiled by
- * shelling out to the in-tree {@code bdd-bytecoder.py}. The interpreter and compiler paths are supplied via
+ * shelling out to the CRT's {@code bdd-bytecoder.py}. The interpreter and compiler paths are supplied via
  * the {@code pythonExecutable} and {@code bddBytecoderPath} plugin settings (threaded in from
- * {@code smithy_cpp_gen.py}) because gradle's working directory cannot reach the compiler under {@code crt/}.
+ * {@code smithy_cpp_gen.py}, which fetches the CRT release the SDK pins).
  */
 public class EndpointRulesCodegenPlugin implements SmithyBuildPlugin {
 

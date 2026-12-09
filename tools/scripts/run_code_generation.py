@@ -39,6 +39,9 @@ def parse_arguments() -> dict:
     parser.add_argument("--path_to_api_definitions", action="store")
     parser.add_argument("--path_to_endpoint_rules", action="store")
     parser.add_argument("--path_to_generator", action="store")
+    parser.add_argument("--path_to_crt", action="store",
+                        help="aws-crt-cpp source tree to take bdd-bytecoder.py from. "
+                             "By default codegen fetches the CRT release the build pins.")
     parser.add_argument("--prepare_tools", help="Just build the generator", action="store_true")
 
     parser.add_argument("--list_all", help="Lists all available SDKs for generation.", action="store_true")
@@ -137,6 +140,7 @@ def parse_arguments() -> dict:
         arg_map[cli_argument] = models_location
 
     arg_map["path_to_generator"] = args.get("path_to_generator", None)
+    arg_map["path_to_crt"] = args.get("path_to_crt", None)
     arg_map["prepare_tools"] = args["prepare_tools"] or False
     arg_map["list_all"] = args["list_all"] or False
 
@@ -217,7 +221,8 @@ def main():
         smithy_cpp_gen = SmithyCppGen(args["debug"],
                                       use_smithy_models=bool(smithy_model_services),
                                       smithy_model_services=smithy_model_services,
-                                      use_smithy_bdd_endpoints=args.get("use_smithy_bdd_endpoints", False))
+                                      use_smithy_bdd_endpoints=args.get("use_smithy_bdd_endpoints", False),
+                                      crt_source_dir=args.get("path_to_crt"))
         if smithy_cpp_gen.generate(clients_to_build) != 0:
             print("ERROR: Failed to generate Smithy code!")
             return -1
