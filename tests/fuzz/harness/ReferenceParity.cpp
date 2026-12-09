@@ -735,10 +735,11 @@ class XmlReferenceDocuments final {
   ReferenceReading Read(const Schema& root, const Aws::String& resultWrapper) const {
     ReferenceReading reading;
     int elements = 0;
-    for (const tinyxml2::XMLNode* node = m_decoded.FirstChild(); node != nullptr; node = node->NextSibling()) {
+    // Raw text, as the codec reads it: tinyxml2 decodes &#; to U+0000, ending its text. The codec also rejects empty CDATA here.
+    for (const tinyxml2::XMLNode* node = m_raw.FirstChild(); node != nullptr; node = node->NextSibling()) {
       elements += node->ToElement() != nullptr ? 1 : 0;
-      const Aws::String text = node->ToText() != nullptr ? node->Value() : "";
-      if (text.find_first_not_of(" \t\r\n") != Aws::String::npos) {
+      const tinyxml2::XMLText* text = node->ToText();
+      if (text != nullptr && (text->CData() || Aws::String(text->Value()).find_first_not_of(" \t\r\n") != Aws::String::npos)) {
         Note(reading.mustReject, "text outside the root element");
       }
     }

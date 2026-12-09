@@ -178,6 +178,16 @@ TEST(ReferenceParity, LegacyLeniencyOutsideTheRootIsModeled) {
   EXPECT_EQ(XmlReferenceMismatch("<e><?\?></e>"), "");
 }
 
+TEST(ReferenceParity, XmlTextOutsideTheRootIsJudgedBeforeDecoding) {
+  // tinyxml2 decodes these references to U+0000 or whitespace, but the codec rejects any text or CDATA outside the root.
+  for (const char* payload : {"&#;<a/>", "&#0;<a/>", "&#32;<a/>", "&#x9;<a/>", "<![CDATA[]]><a/>", "<a/><![CDATA[ ]]>"}) {
+    EXPECT_NE(Xml("StringValue", payload).mustReject, "") << payload;
+  }
+  EXPECT_EQ(Xml("StringValue", " \r\n<a/>\t").mustReject, "");
+  EXPECT_EQ(XmlReferenceMismatch("&#;<:/>"), "");
+  EXPECT_EQ(AwsQueryResponseReferenceMismatch("&#;<:/>"), "");
+}
+
 TEST(ReferenceParity, XmlScalarsAreReadAsLegacyClientsReadThem) {
   ExpectReads(Xml("IntegerValue", "<IntegerValue><value>\n 42\t</value></IntegerValue>"), "IntegerValue", With(0, FuzzValue::Integer(42)));
   ExpectReads(Xml("BooleanValue", "<BooleanValue><value> TRUE </value></BooleanValue>"), "BooleanValue", With(0, FuzzValue::Boolean(true)));
