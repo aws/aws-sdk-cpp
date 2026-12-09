@@ -8,6 +8,7 @@ import software.amazon.smithy.aws.traits.ServiceTrait;
 import software.amazon.smithy.aws.traits.auth.SigV4ATrait;
 import software.amazon.smithy.aws.traits.auth.SigV4Trait;
 import software.amazon.smithy.model.Model;
+import software.amazon.smithy.model.knowledge.TopDownIndex;
 import software.amazon.smithy.model.node.Node;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ServiceShape;
@@ -80,24 +81,24 @@ public class SmokeTestsParser implements Runnable{
 
         // Iterate over all Service shapes in the model which has at least one operation that has smoke test
         // create a reverse map of operations to service shapes 
+        TopDownIndex topDownIndex = TopDownIndex.of(model);
         model.getServiceShapes().stream()
         .filter(serviceShape -> {
                 return serviceFilter.isEmpty() || serviceFilter.contains(toKebabCase(getServiceName(serviceShape)));
             }
         )
         .filter(serviceShape -> 
-            serviceShape.getAllOperations().stream()
-                .anyMatch(operationShapeId ->  model.getShape(operationShapeId).isPresent() && 
-                                               model.getShape(operationShapeId).get().getTrait(SmokeTestsTrait.class).isPresent())
+            topDownIndex.getContainedOperations(serviceShape).stream()
+                .anyMatch(operationShape -> operationShape.hasTrait(SmokeTestsTrait.class))
         )
         .forEach(serviceShape -> {
             String serviceName = serviceShape.getId().getName();
 
             // Iterate over operations with the SmokeTestsTrait
-            serviceShape.getAllOperations().stream()
+            topDownIndex.getContainedOperations(serviceShape)
                 .forEach(operation -> {
                     // Populate the maps with only those services with smoke test operations
-                    this.operationToServiceMap.put(operation, serviceName);
+                    this.operationToServiceMap.put(operation.getId(), serviceName);
                     this.serviceShapeMap.put(serviceName, serviceShape);
                 });
         });
