@@ -84,3 +84,5 @@ AWSCredentials CredentialsCachingProvider::GetAWSCredentials() {
 }
 
 void CredentialsCachingProvider::Invalidate(const Aws::String& accessKeyId) { m_cachingState->Invalidate(accessKeyId); }
+
+void CredentialsCachingProvider::Reset() { m_cachingState->Reset(); }

@@ -385,3 +385,36 @@ TEST_F(CredentialsCachingTest, InvalidateDuringInFlightRefreshIsRejected) {
   EXPECT_EQ("SEED", outcome.GetResult().akid);
   EXPECT_EQ(2, source.calls.load());
 }
+
+TEST_F(CredentialsCachingTest, ResetDropsCachedCredentialsAndBackoffForIdentityChange) {
+  auto now = std::make_shared<DateTime>(DateTime::Now());
+  auto next = std::make_shared<Result>(Result::Success(Creds{"A"}, *now + std::chrono::minutes(60)));
+  auto calls = std::make_shared<int>(0);
+  Cache cache(
+      [next, calls]() {
+        ++*calls;
+        return *next;
+      },
+      [](const Creds& credentials) { return credentials.akid; }, StaticStability(), [now]() { return *now; }, []() { return JITTER; });
+
+  // Cache identity A's credentials.
+  ASSERT_EQ("A", cache.GetCredentials().GetResult().akid);
+  ASSERT_EQ(1, *calls);
+
+  // Move into the advisory window and fail the refresh. This puts the cache into backoff while still
+  // serving A, the static-stability fallback a logins change must not inherit.
+  *now = *now + std::chrono::minutes(58);
+  *next = Result::Recoverable("refresh failed");
+  ASSERT_EQ("A", cache.GetCredentials().GetResult().akid);
+  const int callsAfterFailedRefresh = *calls;
+
+  // The identity changes. Reset drops A and the backoff entirely.
+  *next = Result::Success(Creds{"B"}, *now + std::chrono::minutes(60));
+  cache.Reset();
+
+  // The next call fetches B immediately despite the active backoff, and never serves A.
+  const auto afterReset = cache.GetCredentials();
+  ASSERT_TRUE(afterReset.IsSuccess());
+  EXPECT_EQ("B", afterReset.GetResult().akid);
+  EXPECT_EQ(callsAfterFailedRefresh + 1, *calls) << "Reset did not force an immediate fetch of the new identity";
+}

@@ -108,15 +108,12 @@ bool CognitoCachingCredentialsProvider::IsTimeExpired(double expiry)
 
 void CognitoCachingCredentialsProvider::OnLoginsUpdated(const PersistentCognitoIdentityProvider&)
 {
-    AWS_LOGSTREAM_INFO(LOG_TAG, "Logins Updated in the identity repository, resetting the expiry to force a refresh on the next run.");
+    AWS_LOGSTREAM_INFO(LOG_TAG, "Logins updated in the identity repository, resetting the credentials cache so the next run fetches the new identity.");
+    // A logins change is a different identity, not a rejected key: drop the cached credentials and the
+    // backoff entirely so nothing from the previous identity can be served as a fallback. The generation
+    // counter covers a fetch with the old logins that finishes after this reset.
     ++m_loginsGeneration;
-    m_expiry.store(DateTime().SecondsWithMSPrecision());
-    Aws::String accessKeyId;
-    {
-      std::lock_guard<std::mutex> locker(m_credsMutex);
-      accessKeyId = m_cachedCredentials.GetAWSAccessKeyId();
-    }
-    m_cachingProvider->Invalidate(accessKeyId);
+    m_cachingProvider->Reset();
 }
 
 

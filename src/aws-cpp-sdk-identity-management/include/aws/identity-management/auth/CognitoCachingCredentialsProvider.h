@@ -7,6 +7,7 @@
 
 #include <aws/cognito-identity/CognitoIdentityClient.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/identity-management/IdentityManagment_EXPORTS.h>
 #include <aws/core/utils/DateTime.h>
 #include <mutex>
@@ -55,7 +56,7 @@ namespace Aws
             std::mutex m_credsMutex;
             std::atomic<uint64_t> m_loginsGeneration{0};
             AWSCredentials RetrieveForCache();
-            std::shared_ptr<AWSCredentialsProvider> m_cachingProvider;
+            std::shared_ptr<Aws::Internal::CredentialsCachingProvider> m_cachingProvider;
         };
 
         /**

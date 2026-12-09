@@ -82,6 +82,13 @@ class AWS_CORE_API CredentialsCachingProvider final : public Aws::Auth::AWSCrede
    */
   void Invalidate(const Aws::String& accessKeyId) override;
 
+  /**
+   * Reset drops the cached credentials, any backoff, and the rejected keys, so the next call fetches
+   * fresh. Use this when the identity changes (for example a Cognito logins update), rather than
+   * Invalidate, which keeps the credentials as a static-stability fallback.
+   */
+  void Reset();
+
  private:
   RetrieveFunction m_retrieve;
   std::shared_ptr<CredentialsCachingStateImpl> m_cachingState;

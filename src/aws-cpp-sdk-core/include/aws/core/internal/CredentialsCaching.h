@@ -175,6 +175,15 @@ class AWS_CORE_LOCAL CredentialsCachingState {
     }
   }
 
+  // Reset drops the cached credentials, any active backoff, and the rejected-key set, so the next
+  // GetCredentials fetches fresh. Used when the identity changes (not when a key is rejected): there
+  // is nothing from the old identity left to serve as a static-stability fallback.
+  void Reset() {
+    Aws::Utils::Threading::WriterLockGuard guard(m_stateLock);
+    m_entry = CacheEntry();
+    m_invalidatedKeys.clear();
+  }
+
  private:
   // CacheEntry holds the cached credentials, their refresh timing, and any cached non-recoverable error.
   struct CacheEntry {
