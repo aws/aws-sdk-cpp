@@ -2,5 +2,5 @@
   "type": "feature",
   "category": "aws-cpp-sdk-core",
   "contributor": "sbaluja",
-  "description": "Add fuzz tests for the schema-based serializers and deserializers (ENABLE_SCHEMA_FUZZ_TESTS, run by tools/scripts/run_fuzz.sh) and fix the codec bugs they found."
+  "description": "Add fuzz tests for the schema-based serializers and deserializers (ENABLE_SCHEMA_FUZZ_TESTS, run by tests/fuzz/run_fuzz.sh) and fix the codec bugs they found."
 }

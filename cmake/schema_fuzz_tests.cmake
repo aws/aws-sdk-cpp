@@ -8,7 +8,7 @@ option(SCHEMA_FUZZ_UNIT_SANITIZERS "Build the non-fuzzing (unit mode) schema fuz
 # Must run before the CRT and core are defined so fuzzing mode instruments them.
 macro(setup_schema_fuzz_tests)
     if (NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
-        message(FATAL_ERROR "ENABLE_SCHEMA_FUZZ_TESTS requires Linux (use tools/scripts/run_fuzz.sh)")
+        message(FATAL_ERROR "ENABLE_SCHEMA_FUZZ_TESTS requires Linux (use tests/fuzz/run_fuzz.sh)")
     endif ()
     if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
         message(FATAL_ERROR "ENABLE_SCHEMA_FUZZ_TESTS requires Clang; got ${CMAKE_CXX_COMPILER_ID}")
