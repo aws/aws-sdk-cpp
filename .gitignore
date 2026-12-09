@@ -69,11 +69,7 @@ _build_*
 *.out
 *.app
 
-# Android Junk
-curl
-external
-openssl
-zlib
+# AWS credentials
 credentials
 
 # codegen
