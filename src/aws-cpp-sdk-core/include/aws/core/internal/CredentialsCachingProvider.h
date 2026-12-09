@@ -45,19 +45,19 @@ struct CredentialRetrieveError {
 using CredentialRetrieveOutcome = Aws::Utils::Outcome<Aws::Auth::AWSCredentials, CredentialRetrieveError>;
 
 // IsCredentialsRejectedError returns whether a target service rejected the credentials that signed the
-// request, which triggers invalidation. The codes are ExpiredToken / ExpiredTokenException (plus
-// InvalidToken), unless the operation MODELS the error: a few operations model ExpiredTokenException for
+// request, which triggers invalidation. The codes are ExpiredToken and ExpiredTokenException, unless the
+// operation MODELS the error: a few operations model ExpiredTokenException for
 // a non-credentials failure (such as an expired token in the request input), which a refresh cannot fix.
 // The error marshaller resolves a service-modeled error to a service-specific type
 // (>= SERVICE_EXTENSION_START_RANGE), while an unmodeled credential rejection stays a core type
-// (ExpiredToken/InvalidToken) or UNKNOWN. Skipping the service-modeled range also covers the case where
+// (ExpiredToken) or UNKNOWN. Skipping the service-modeled range also covers the case where
 // we cannot tell per operation: treat the error as modeled when the service models it for any operation.
 inline bool IsCredentialsRejectedError(const Aws::Client::AWSError<Aws::Client::CoreErrors>& error) {
   if (static_cast<int>(error.GetErrorType()) >= static_cast<int>(Aws::Client::CoreErrors::SERVICE_EXTENSION_START_RANGE)) {
     return false;
   }
   const Aws::String& errorCode = error.GetExceptionName();
-  return errorCode == "ExpiredToken" || errorCode == "ExpiredTokenException" || errorCode == "InvalidToken";
+  return errorCode == "ExpiredToken" || errorCode == "ExpiredTokenException";
 }
 
 /**

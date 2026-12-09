@@ -40,9 +40,10 @@ class CredentialsCachingProviderTest : public Aws::Testing::AwsCppSdkGTestSuite 
 TEST_F(CredentialsCachingProviderTest, IsCredentialsRejectedErrorMatchesUnmodeledTokenCodes) {
   // Unmodeled credential-rejection codes trigger invalidation.
   EXPECT_TRUE(IsCredentialsRejectedError(AWSError<CoreErrors>(CoreErrors::EXPIRED_TOKEN, "ExpiredToken", "", true)));
-  EXPECT_TRUE(IsCredentialsRejectedError(AWSError<CoreErrors>(CoreErrors::INVALID_TOKEN, "InvalidToken", "", true)));
-  // ExpiredTokenException from a service that does not model it marshals to UNKNOWN (unmodeled) and rejects.
-  EXPECT_TRUE(IsCredentialsRejectedError(AWSError<CoreErrors>(CoreErrors::UNKNOWN, "ExpiredTokenException", "", false)));
+  // InvalidToken usually means a malformed session token, which a refresh cannot fix, so it is not a rejection.
+  EXPECT_FALSE(IsCredentialsRejectedError(AWSError<CoreErrors>(CoreErrors::UNKNOWN, "InvalidToken", "", false)));
+  // ExpiredTokenException from a service that does not model it marshals to the core EXPIRED_TOKEN (unmodeled, retryable) and rejects.
+  EXPECT_TRUE(IsCredentialsRejectedError(AWSError<CoreErrors>(CoreErrors::EXPIRED_TOKEN, "ExpiredTokenException", "", true)));
 
   // AccessDenied is an authorization error (valid credentials, missing permission), not a rejection.
   EXPECT_FALSE(IsCredentialsRejectedError(AWSError<CoreErrors>(CoreErrors::ACCESS_DENIED, "AccessDenied", "", false)));
