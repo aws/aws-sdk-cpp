@@ -94,4 +94,5 @@ These options were removed in 1.12. Passing one fails the configure step, and a 
 | `AWS_APPSTORE_SAFE` | Nothing, the SDK no longer calls CommonCrypto |
 | `AWS_SDK_ADDITIONAL_LIBRARIES` | `target_link_libraries` in your own project |
 | `CPP_STANDARD` | `CMAKE_CXX_STANDARD` |
-| `BUILD_BENCHMARKS`, `BUILD_PERFORMANCE_TESTS`, `BUILD_OPTEL_OTLP_BENCHMARKS`, `ENABLE_SMOKE_TESTS`, `ENABLE_PROTOCOL_TESTS`, `ENABLE_HTTP_CLIENT_TESTING`, `AWS_ENABLE_CORE_INTEGRATION_TEST`, `DISABLE_DNS_REQUIRED_TESTS`, `AWS_TEST_REGION` | `BUILD_TESTING` builds every test, and `ctest -L <label>` picks which ones run |
+| `BUILD_BENCHMARKS`, `BUILD_PERFORMANCE_TESTS`, `BUILD_OPTEL_OTLP_BENCHMARKS`, `ENABLE_SMOKE_TESTS`, `ENABLE_PROTOCOL_TESTS`, `AWS_ENABLE_CORE_INTEGRATION_TEST`, `DISABLE_DNS_REQUIRED_TESTS`, `AWS_TEST_REGION` | `BUILD_TESTING` builds every test, and `ctest -L <label>` picks which ones run |
+| `ENABLE_HTTP_CLIENT_TESTING` | Nothing, its tests were deleted |
