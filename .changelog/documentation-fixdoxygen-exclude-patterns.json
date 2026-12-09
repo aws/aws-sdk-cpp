@@ -1,0 +1,6 @@
+{
+  "type": "documentation",
+  "category": "docs",
+  "contributor": "Madrigal",
+  "description": "Publish API reference pages for model classes whose names contain \"test\", \"testing\", \"scripts\" or \"android\" (e.g. ListTestSetsRequest, JavaScriptSourceMaps, AndroidApp), which the Doxygen exclude patterns dropped."
+}
