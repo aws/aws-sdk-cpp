@@ -1,0 +1,6 @@
+{
+  "type": "feature",
+  "category": "smithy-cpp-codegen",
+  "contributor": "sbaluja",
+  "description": "Support JMESPath filter projections at the root of waiter path matchers, such as `Items[?Status != 'DELETED'].Status` with `allStringEquals` or `anyStringEquals`."
+}

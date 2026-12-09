@@ -6,6 +6,7 @@ package com.amazonaws.util.awsclientsmithygenerator.generators.waiters.jmespath;
 
 import software.amazon.smithy.jmespath.JmespathExpression;
 import software.amazon.smithy.jmespath.ast.FieldExpression;
+import software.amazon.smithy.jmespath.ast.FilterProjectionExpression;
 import software.amazon.smithy.jmespath.ast.FlattenExpression;
 import software.amazon.smithy.jmespath.ast.ProjectionExpression;
 import software.amazon.smithy.jmespath.ast.Subexpression;
@@ -69,6 +70,8 @@ public class CollectionElementTypeResolver {
     private static Optional<Shape> findFirstListElement(JmespathExpression expr, Shape current, Model model) {
         if (expr instanceof ProjectionExpression) {
             return findFirstListInPath(((ProjectionExpression) expr).getLeft(), current, model);
+        } else if (expr instanceof FilterProjectionExpression) {
+            return findFirstListInPath(((FilterProjectionExpression) expr).getLeft(), current, model);
         } else if (expr instanceof FlattenExpression) {
             return findFirstListElement(((FlattenExpression) expr).getExpression(), current, model);
         } else if (expr instanceof Subexpression) {
