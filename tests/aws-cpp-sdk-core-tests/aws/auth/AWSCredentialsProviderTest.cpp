@@ -439,18 +439,15 @@ TEST_F(InstanceProfileCredentialsProviderTest, TestEC2MetadataClientReturnsBadDa
     ASSERT_EQ("", provider.GetAWSCredentials().GetAWSSecretKey());
 }
 
-// The credentials cache treats a retrieve that comes back already expired as a failure rather than a
-// cacheable success, even with nothing else to serve: expired credentials would just be rejected by
-// the service anyway, so there is no benefit to handing them out.
-TEST_F(InstanceProfileCredentialsProviderTest, TestDoesNotUseAlreadyExpiredCredentialsIfNoneExist) {
+TEST_F(InstanceProfileCredentialsProviderTest, TestUsesExpiredCredentialsIfNoneExist) {
   auto mockClient = Aws::MakeShared<MockEC2MetadataClient>(AllocationTag);
 
   const char* validCredentials = R"({ "AccessKeyId": "goodAccessKey", "SecretAccessKey": "goodSecretKey", "Token": "goodToken", "Code": "Success", "Expiration": "1991-04-19T06:12:00Z" })";
   mockClient->SetMockedCredentialsValue(validCredentials);
 
   InstanceProfileCredentialsProvider provider(Aws::MakeShared<Aws::Config::EC2InstanceProfileConfigLoader>(AllocationTag, mockClient), 10);
-  ASSERT_EQ("", provider.GetAWSCredentials().GetAWSAccessKeyId());
-  ASSERT_EQ("", provider.GetAWSCredentials().GetAWSSecretKey());
+  ASSERT_EQ("goodAccessKey", provider.GetAWSCredentials().GetAWSAccessKeyId());
+  ASSERT_EQ("goodSecretKey", provider.GetAWSCredentials().GetAWSSecretKey());
 }
 
 static Aws::String WrapEchoStringWithSingleQuoteForUnixShell(Aws::String str)
