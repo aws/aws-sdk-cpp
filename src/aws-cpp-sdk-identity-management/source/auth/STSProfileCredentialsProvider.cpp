@@ -18,6 +18,28 @@ using namespace Aws::Auth;
 
 constexpr char CLASS_TAG[] = "STSProfileCredentialsProvider";
 
+namespace {
+// FailurePolicyForProfile mirrors ProfileCredentialsProvider: a profile that resolves straight to a
+// credential_process is outside this SEP's refresh lifecycle, so its credentials are served only until
+// they expire rather than kept under the static-stability backoff. A profile that assumes a role (even
+// from a process source) ends in STS credentials, which keep static stability. It reads the same cached
+// profiles RetrieveForCache resolves from.
+Aws::Internal::RefreshFailurePolicy FailurePolicyForProfile(const Aws::String& profileName) {
+  const auto profiles = Aws::Config::GetCachedConfigProfiles();
+  const auto profileIt = profiles.find(profileName);
+  if (profileIt == profiles.end()) {
+    return Aws::Internal::RefreshFailurePolicy::StaticStability;
+  }
+  const Aws::Config::Profile& profile = profileIt->second;
+  const bool hasProcess = !profile.GetCredentialProcess().empty();
+  const bool hasRoleArn = !profile.GetRoleArn().empty();
+  const bool hasStaticKeys =
+      !profile.GetCredentials().GetAWSAccessKeyId().empty() || !profile.GetCredentials().GetAWSSecretKey().empty();
+  const bool usesProcess = hasProcess && !hasRoleArn && !hasStaticKeys;
+  return usesProcess ? Aws::Internal::RefreshFailurePolicy::ServeUntilExpiry : Aws::Internal::RefreshFailurePolicy::StaticStability;
+}
+}  // namespace
+
 STSProfileCredentialsProvider::STSProfileCredentialsProvider()
     : STSProfileCredentialsProvider(GetConfigProfileName(), std::chrono::minutes(60)/*duration*/, nullptr/*stsClientFactory*/)
 {
@@ -34,7 +56,8 @@ STSProfileCredentialsProvider::STSProfileCredentialsProvider(
     : m_profileName(profileName),
       m_duration(duration),
       m_stsClientFactory(stsClientFactory),
-      m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(CLASS_TAG, [this]() { return RetrieveForCache(); })) {}
+      m_cachingProvider(Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(
+          CLASS_TAG, [this]() { return RetrieveForCache(); }, FailurePolicyForProfile(profileName))) {}
 
 AWSCredentials STSProfileCredentialsProvider::GetAWSCredentials() { return m_cachingProvider->GetAWSCredentials(); }
 
