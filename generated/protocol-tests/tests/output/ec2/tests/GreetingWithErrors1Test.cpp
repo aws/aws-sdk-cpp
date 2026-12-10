@@ -28,4 +28,5 @@ AWS_PROTOCOL_TEST(GreetingWithErrors1, Ec2ComplexError) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(ComplexError)", outcome.GetError().GetExceptionName());
 }
