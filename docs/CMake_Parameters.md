@@ -52,11 +52,11 @@ These exist only when `USE_CRT_HTTP_CLIENT` is OFF.
 
 ## The CRT
 
-The SDK uses an installed aws-crt-cpp when CMake finds one. Otherwise it downloads the CRT release it pins, with git, and builds it with the SDK. A CRT the SDK builds takes its own options too, such as `USE_OPENSSL`.
+The SDK uses an installed aws-crt-cpp when CMake finds the release it pins. Otherwise it downloads that release, with git, and builds it with the SDK. A CRT the SDK builds takes its own options too, such as `USE_OPENSSL`.
 
 | Variable | What it does |
 | --- | --- |
-| `CMAKE_REQUIRE_FIND_PACKAGE_aws-crt-cpp=ON` | Fails the configure step when no installed CRT is found, instead of downloading it. |
+| `CMAKE_REQUIRE_FIND_PACKAGE_aws-crt-cpp=ON` | Fails the configure step when no installed CRT of the pinned release is found, instead of downloading it. |
 | `CMAKE_DISABLE_FIND_PACKAGE_aws-crt-cpp=ON` | Downloads and builds the CRT even when one is installed. |
 | `FETCHCONTENT_SOURCE_DIR_AWS-CRT-CPP=<dir>` | Builds the CRT from a copy in `<dir>`, with no search and no download. |
 

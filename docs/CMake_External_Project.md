@@ -40,6 +40,6 @@ ExternalProject_Add(libawscpp-download
 )
 ```
 
-The SDK uses an installed CRT when CMake finds one, and otherwise downloads and builds it with the SDK. See [the CRT](./CMake_Parameters.md#the-crt) for the variables that control this.
+The SDK uses an installed CRT when CMake finds the version it pins, and otherwise downloads and builds that version with the SDK. See [the CRT](./CMake_Parameters.md#the-crt) for the variables that control this.
 
 The SDK's CMake file expects a semilcolon separated list of components for `BUILD_ONLY` CMake argument, however, since `ExternalProject_Add` processes list arguments differently, you'll need to use `LIST_SEPARATOR` to indicate how the elements of the list are split, or which character will replace the semicolon. (For more information, refer to this [`issue`](https://github.com/aws/aws-sdk-cpp/issues/826))
