@@ -21,7 +21,6 @@ Where the facts come from:
 """
 import argparse
 import codecs
-import datetime
 import glob
 import hashlib
 import json
@@ -30,10 +29,7 @@ import sys
 
 SDK_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, os.path.join(SDK_ROOT, "tools", "scripts"))
-from codegen.model_utils import ModelUtils  # noqa: E402
-
-MODEL_FILE_SUFFIX = ".normal.json"
-MODEL_DATE_LENGTH = len("2006-03-01")
+from codegen.model_utils import ModelUtils, SERVICE_MODEL_FILENAME_PATTERN  # noqa: E402
 
 # The code generator names an operation's request and result classes <operation name> plus the
 # first of these suffixes that no other shape of the model already uses
@@ -55,35 +51,6 @@ LEGACY_SHAPE_REMOVED = "BatchUpdateScheduleResult"
 # Result to end in Response, e.g. DescribeInstancesResult -> DescribeInstancesResponse
 # (Ec2CppClientGenerator.legacyPatchEc2Model).
 EC2_PROTOCOL = "ec2"
-
-
-# --- Model files ---------------------------------------------------------------------------------
-
-def parse_model_filename(filename):
-    """"s3-2006-03-01.normal.json" -> ("s3", "2006-03-01"), or None for any other file."""
-    if not filename.endswith(MODEL_FILE_SUFFIX):
-        return None
-    stem = filename[:-len(MODEL_FILE_SUFFIX)]               # s3-2006-03-01
-    service = stem[:-(MODEL_DATE_LENGTH + 1)]                # s3
-    separator = stem[-(MODEL_DATE_LENGTH + 1)]               # -
-    date = stem[-MODEL_DATE_LENGTH:]                         # 2006-03-01
-    if not service or separator != "-":
-        return None
-    try:
-        datetime.datetime.strptime(date, "%Y-%m-%d")
-    except ValueError:
-        return None
-    return service, date
-
-
-def load_service_map(api_definitions_path):
-    """Same frozen serviceId -> folder overrides ModelUtils uses when generating the clients."""
-    service_map_path = os.path.normpath(
-        os.path.join(api_definitions_path, "..", "smithy", "cpp-codegen", "smithy2c2j_service_map.json"))
-    if not os.path.exists(service_map_path):
-        return {}
-    with open(service_map_path, "r") as f:
-        return json.load(f)
 
 
 # --- Generated code ------------------------------------------------------------------------------
@@ -264,56 +231,63 @@ def module_pages(namespace, names):
 def generate_crosslink_data(api_definitions_path, generated_source_path):
     """{"uids": {uid: module directory},
         "modules": {module directory: {"client_page": page, "pages": {name: page or ""}}}}"""
-    service_map = load_service_map(api_definitions_path)
+    service_map = ModelUtils.load_service_map(api_definitions_path)
     uids = {}
     latest_model = {}  # module directory -> (model date, model)
 
     for filename in sorted(os.listdir(api_definitions_path)):
-        parsed = parse_model_filename(filename)
-        if parsed is None:
+        match = SERVICE_MODEL_FILENAME_PATTERN.match(filename)
+        if match is None:
             continue
-        service, date = parsed
+        date = match.group("date")
         with codecs.open(os.path.join(api_definitions_path, filename), "rb", "utf-8") as f:
             model = json.load(f)
         uid = model["metadata"].get("uid")
         if not uid:
             continue
-        directory = ModelUtils._resolve_service_key(service, filename, api_definitions_path, service_map)
+        directory = ModelUtils.resolve_service_key(match.group("service"), filename, api_definitions_path,
+                                                   service_map)
         uids[uid] = directory
         # The client is generated from the newest model; older uids link to the same pages.
         if directory not in latest_model or latest_model[directory][0] < date:
             latest_model[directory] = (date, model)
 
     modules = {}
-    skipped = []
+    missing = []
     for directory, (_, model) in sorted(latest_model.items()):
         generated = read_generated_module(os.path.join(generated_source_path, "aws-cpp-sdk-" + directory))
         if generated is None:
-            skipped.append("aws-cpp-sdk-" + directory)
-            continue
-        namespace, client_class, model_classes = generated
-        modules[directory] = {
-            "client_page": doxygen_class_page("Aws::" + namespace + "::" + client_class),
-            "pages": module_pages(namespace, module_names(model, model_classes)),
-        }
+            missing.append("aws-cpp-sdk-" + directory)
+        else:
+            namespace, client_class, model_classes = generated
+            modules[directory] = {
+                "client_page": doxygen_class_page("Aws::" + namespace + "::" + client_class),
+                "pages": module_pages(namespace, module_names(model, model_classes)),
+            }
 
-    if skipped:
-        print("No generated client, links will go to the index page: " + ", ".join(skipped), file=sys.stderr)
-    return {"uids": dict((uid, d) for uid, d in uids.items() if d in modules), "modules": modules}
+    if missing:
+        raise RuntimeError("No generated client for crosslink modules: " + ", ".join(missing))
+    return {"uids": uids, "modules": modules}
+
+
+def find_missing_client_pages(data, docs_path):
+    """Client pages, which every link of a uid can fall back to, that Doxygen didn't write."""
+    pages = [os.path.join(docs_path, "aws-cpp-sdk-" + directory, "html", module["client_page"])
+             for directory, module in data["modules"].items()]
+    return sorted(page for page in pages if not os.path.isfile(page))
 
 
 def compact_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
-def write_crosslink_files(api_definitions_path, generated_source_path, template_path, output_path, data_path):
+def write_crosslink_files(data, template_path, output_path, data_path):
     """Write the redirect page and one data file per module (<data_path>/<module directory>.json).
 
     The page holds only what every link needs: uid -> module directory, and each module's client
     page. It fetches the module's file, {name: page}, for links with a name, which keeps the page
     small; the data directory must be published as "crosslink/" next to the page.
     """
-    data = generate_crosslink_data(api_definitions_path, generated_source_path)
     page_data = {
         "uids": data["uids"],
         "clients": dict((d, m["client_page"]) for d, m in data["modules"].items()),
@@ -347,10 +321,16 @@ def main():
                         help="Where to write crosslink_redirect.html")
     parser.add_argument("--dataOutputPath", action="store", required=True,
                         help="Directory for the per-module data files, published as crosslink/ next to the page")
+    parser.add_argument("--docsPath", action="store",
+                        help="Generated docs root; fail if a module's client page is missing from it")
     args = parser.parse_args()
 
-    write_crosslink_files(args.apiDefinitionsPath, args.generatedSourcePath, args.templatePath, args.outputPath,
-                          args.dataOutputPath)
+    data = generate_crosslink_data(args.apiDefinitionsPath, args.generatedSourcePath)
+    if args.docsPath:
+        missing_pages = find_missing_client_pages(data, args.docsPath)
+        if missing_pages:
+            sys.exit("Crosslink client pages missing from the generated docs:\n" + "\n".join(missing_pages))
+    write_crosslink_files(data, args.templatePath, args.outputPath, args.dataOutputPath)
 
 
 if __name__ == "__main__":
