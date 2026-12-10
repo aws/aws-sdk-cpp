@@ -62,6 +62,8 @@ The SDK uses an installed aws-crt-cpp when CMake finds the release it pins or a 
 
 For a build with no git or no network, run `./prefetch_crt_dependency.sh <dir>` on a machine that has a network connection. It downloads the CRT and the libraries it builds as zip files into `<dir>`, then prints the flags to pass to CMake.
 
+Every library the SDK downloads can come from a local copy instead, with `FETCHCONTENT_SOURCE_DIR_<NAME>=<dir>`. The names are `AWS-CRT-CPP` and `ZLIB`, plus `GOOGLETEST`, `TINYXML2` and `CXXOPTS` for the tests. The simplest offline build uses the prefetched CRT and a system zlib, with `-DBUILD_TESTING=OFF`.
+
 ## Removed Options
 
 These options were removed in 1.12. Passing one fails the configure step, and a build directory configured by 1.11 needs a fresh CMake cache.
