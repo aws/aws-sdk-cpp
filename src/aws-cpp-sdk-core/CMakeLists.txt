@@ -218,7 +218,7 @@ endif ()
 string(APPEND core_preamble
         "set(_awssdk_shared_libs \"\${BUILD_SHARED_LIBS}\")\n"
         "set(BUILD_SHARED_LIBS ${core_crt_shared})\n"
-        "find_dependency(aws-crt-cpp)\n"
+        "find_dependency(aws-crt-cpp ${AWSSDK_CRT_PACKAGE_VERSION})\n"
         "set(BUILD_SHARED_LIBS \"\${_awssdk_shared_libs}\")\n")
 if (NOT PLATFORM_WINDOWS)
     string(APPEND core_preamble "find_dependency(Threads)\n")
