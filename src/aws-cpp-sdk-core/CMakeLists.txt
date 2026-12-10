@@ -216,10 +216,19 @@ else ()
     set(core_crt_shared OFF)
 endif ()
 string(APPEND core_preamble
-        "set(_awssdk_shared_libs \"\${BUILD_SHARED_LIBS}\")\n"
-        "set(BUILD_SHARED_LIBS ${core_crt_shared})\n"
-        "find_dependency(aws-crt-cpp ${AWSSDK_CRT_PACKAGE_VERSION})\n"
-        "set(BUILD_SHARED_LIBS \"\${_awssdk_shared_libs}\")\n")
+        "function(_awssdk_find_crt)\n"
+        "    set(BUILD_SHARED_LIBS ${core_crt_shared})\n"
+        "    find_package(aws-crt-cpp ${AWSSDK_CRT_PACKAGE_VERSION} CONFIG QUIET)\n"
+        "    set(_awssdk_crt_found \"\${aws-crt-cpp_FOUND}\" PARENT_SCOPE)\n"
+        "endfunction()\n"
+        "_awssdk_find_crt()\n"
+        "if (NOT _awssdk_crt_found)\n"
+        "    unset(_awssdk_crt_found)\n"
+        "    set(AWSSDK_NOT_FOUND_MESSAGE \"AWSSDK needs aws-crt-cpp ${AWSSDK_CRT_PACKAGE_VERSION}, which was not found.\")\n"
+        "    set(AWSSDK_FOUND FALSE)\n"
+        "    return()\n"
+        "endif ()\n"
+        "unset(_awssdk_crt_found)\n")
 if (NOT PLATFORM_WINDOWS)
     string(APPEND core_preamble "find_dependency(Threads)\n")
 endif ()
