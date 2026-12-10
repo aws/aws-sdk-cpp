@@ -538,16 +538,24 @@ TEST_F(AWSErrorMarshallerTest, TestErrorsWithPrefixParse)
     ASSERT_FALSE(error.ShouldRetry());
 }
 
-TEST_F(AWSErrorMarshallerTest, TestUnmodeledErrorWithCoralPrefixStripsName) {
+TEST_F(AWSErrorMarshallerTest, TestCoralPrefixStrippedFromErrorName) {
   JsonErrorMarshaller awsErrorMarshaller;
   Aws::String message = "Test Message";
   Aws::String requestId = "Request Id";
-  // An unmodeled error keeps its wire name, but the coral prefix must be stripped so callers can match the
-  // bare error code (for example the credential-rejection check that triggers invalidation).
+
+  // A recognized credential-rejection error carrying a coral prefix: the prefix is stripped so the bare
+  // name matches (the credential-rejection check that triggers invalidation), and it resolves to the core
+  // EXPIRED_TOKEN type.
   AWSError<CoreErrors> error =
       awsErrorMarshaller.Marshall(*BuildHttpResponse("com.amazon.coral.service#ExpiredTokenException", message, requestId));
-  ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
+  ASSERT_EQ(CoreErrors::EXPIRED_TOKEN, error.GetErrorType());
   ASSERT_EQ("ExpiredTokenException", error.GetExceptionName());
+
+  // A genuinely unmodeled error carrying a coral prefix: it stays UNKNOWN, but the prefix is still stripped
+  // so the recorded name is the bare error code.
+  error = awsErrorMarshaller.Marshall(*BuildHttpResponse("com.amazon.coral.service#SomeUnmodeledException", message, requestId));
+  ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
+  ASSERT_EQ("SomeUnmodeledException", error.GetExceptionName());
 }
 
 TEST_F(AWSErrorMarshallerTest, TestErrorsWithoutPrefixParse)
