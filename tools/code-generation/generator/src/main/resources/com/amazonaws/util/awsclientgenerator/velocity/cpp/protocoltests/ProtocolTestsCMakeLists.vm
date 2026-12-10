@@ -13,6 +13,7 @@ FetchContent_Declare(
     GIT_TAG 11.0.0
 )
 FetchContent_MakeAvailable(tinyxml2)
+set_property(DIRECTORY "${tinyxml2_SOURCE_DIR}" PROPERTY EXCLUDE_FROM_ALL ON)
 # Third-party header: expose it as a system include so the SDK's -Werror warnings don't apply to it.
 get_target_property(TINYXML2_INCLUDE_DIRS tinyxml2 INTERFACE_INCLUDE_DIRECTORIES)
 set_target_properties(tinyxml2 PROPERTIES INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${TINYXML2_INCLUDE_DIRS}")
