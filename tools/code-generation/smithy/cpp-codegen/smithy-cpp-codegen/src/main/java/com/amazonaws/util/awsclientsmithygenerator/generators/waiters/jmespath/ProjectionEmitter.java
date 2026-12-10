@@ -98,12 +98,18 @@ public class ProjectionEmitter extends UnsupportedExpressionVisitor<String> {
         if (expression.getRight() instanceof CurrentExpression || expression.getRight().accept(new ProjectionCounter()) > 0) {
             throw new UnsupportedOperationException("Filter projections must project a single member to compare");
         }
+        if (expression.getLeft().accept(new ProjectionCounter()) > 0) {
+            throw new UnsupportedOperationException("Filter projections cannot filter the result of another projection");
+        }
         String collection = "result" + expression.getLeft().accept(new CollectionGetterEmitter());
-        String elementType = CollectionElementTypeResolver.resolve(expression, model, operation, smithyServiceName);
         Shape elementShape = model == null || operation == null
                 ? null
                 : CollectionElementTypeResolver.resolveElementShape(
                         expression, model.expectShape(operation.getOutputShape()), model).orElse(null);
+        if (elementShape == null || !elementShape.isStructureShape()) {
+            throw new UnsupportedOperationException("Filter projections must filter a modeled list of structures");
+        }
+        String elementType = CollectionElementTypeResolver.shapeToTypeName(elementShape, smithyServiceName);
         String itemName = itemVar(depth);
         String predicate = expression.getComparison().accept(
                 new FilterPredicateEmitter(itemName, model, elementShape, smithyServiceName));
