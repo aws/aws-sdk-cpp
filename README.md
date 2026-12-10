@@ -54,7 +54,7 @@ These minimums follow the SDK's [toolchain policy](./docs/Toolchain_Policy.md).
 
    **_NOTE:_** BUILD_ONLY is an optional flag used to list only the services you are using. Building the whole SDK can take a long time. Tests build by default, and `-DBUILD_TESTING=OFF` skips them. `ctest -L unit` runs the tests that need nothing else. The `integration` and `smoke` labels call AWS with your credentials and create real resources in your account. Also, check out the list of [CMake parameters](./docs/CMake_Parameters.md)
 
-The SDK uses an installed CRT when CMake finds the version it pins, and otherwise downloads that version with git while configuring. For a build with no git or no network, [`prefetch_crt_dependency.sh`](./docs/CMake_Parameters.md#the-crt) downloads it ahead of time.
+The SDK uses an installed CRT when CMake finds the version it pins or a newer one, and otherwise downloads the pinned version with git while configuring. For a build with no git or no network, [`prefetch_crt_dependency.sh`](./docs/CMake_Parameters.md#the-crt) downloads it ahead of time.
 
 #### Using the SDK in your CMake project:
 Find the installed SDK and link a target for each client you use. If CMake doesn't find the SDK, add its install prefix to `CMAKE_PREFIX_PATH`.
