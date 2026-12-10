@@ -136,7 +136,7 @@ class ThingResult : public smithy::schema::SerializableStruct {
   ThingResult() = default;
   // Not explicit, like generated results: the async path converts the raw result to the outcome.
   ThingResult(const smithy::client::RawServiceResult&) {}  // NOLINT(google-explicit-constructor)
-  const Schema& GetSchema() const override { return *SchemaFor(); }
+  const Schema& GetSchema() const override { return *m_schema; }
   void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
   void From(const Schema& member, smithy::schema::ShapeDeserializer& deserializer) override {
     if (const auto value = deserializer.ReadString(member)) {
@@ -146,11 +146,9 @@ class ThingResult : public smithy::schema::SerializableStruct {
   const Aws::String& GetName() const { return m_name; }
 
  private:
-  static const std::shared_ptr<const Schema>& SchemaFor() {
-    static const auto schema = Schema::StructureBuilder("ThingResult").PutMember("name", Schema::CreateString("name")).Build();
-    return schema;
-  }
   Aws::String m_name;
+  std::shared_ptr<const Schema> m_schema =
+      Schema::StructureBuilder("ThingResult").PutMember("name", Schema::CreateString("name")).Build();
 };
 
 using ThingOutcome = Aws::Utils::Outcome<ThingResult, AWSError<CoreErrors>>;
