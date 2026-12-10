@@ -30,6 +30,8 @@
 #include <aws/s3vectors/model/DeleteVectorsResult.h>
 #include <aws/s3vectors/model/GetIndexRequest.h>
 #include <aws/s3vectors/model/GetIndexResult.h>
+#include <aws/s3vectors/model/GetVectorBucketLoggingRequest.h>
+#include <aws/s3vectors/model/GetVectorBucketLoggingResult.h>
 #include <aws/s3vectors/model/GetVectorBucketPolicyRequest.h>
 #include <aws/s3vectors/model/GetVectorBucketPolicyResult.h>
 #include <aws/s3vectors/model/GetVectorBucketRequest.h>
@@ -43,6 +45,7 @@
 #include <aws/s3vectors/model/ListVectorsRequest.h>
 #include <aws/s3vectors/model/ListVectorsResult.h>
 #include <aws/s3vectors/model/PutVectorBucketDefaultIndexModeResult.h>
+#include <aws/s3vectors/model/PutVectorBucketLoggingResult.h>
 #include <aws/s3vectors/model/PutVectorBucketPolicyResult.h>
 #include <aws/s3vectors/model/PutVectorsResult.h>
 #include <aws/s3vectors/model/QueryVectorsResult.h>
@@ -92,6 +95,7 @@ class DeleteVectorBucketPolicyRequest;
 class DeleteVectorsRequest;
 class GetIndexRequest;
 class GetVectorBucketRequest;
+class GetVectorBucketLoggingRequest;
 class GetVectorBucketPolicyRequest;
 class GetVectorsRequest;
 class ListIndexesRequest;
@@ -99,6 +103,7 @@ class ListTagsForResourceRequest;
 class ListVectorBucketsRequest;
 class ListVectorsRequest;
 class PutVectorBucketDefaultIndexModeRequest;
+class PutVectorBucketLoggingRequest;
 class PutVectorBucketPolicyRequest;
 class PutVectorsRequest;
 class QueryVectorsRequest;
@@ -117,6 +122,7 @@ typedef Aws::Utils::Outcome<DeleteVectorBucketPolicyResult, S3VectorsError> Dele
 typedef Aws::Utils::Outcome<DeleteVectorsResult, S3VectorsError> DeleteVectorsOutcome;
 typedef Aws::Utils::Outcome<GetIndexResult, S3VectorsError> GetIndexOutcome;
 typedef Aws::Utils::Outcome<GetVectorBucketResult, S3VectorsError> GetVectorBucketOutcome;
+typedef Aws::Utils::Outcome<GetVectorBucketLoggingResult, S3VectorsError> GetVectorBucketLoggingOutcome;
 typedef Aws::Utils::Outcome<GetVectorBucketPolicyResult, S3VectorsError> GetVectorBucketPolicyOutcome;
 typedef Aws::Utils::Outcome<GetVectorsResult, S3VectorsError> GetVectorsOutcome;
 typedef Aws::Utils::Outcome<ListIndexesResult, S3VectorsError> ListIndexesOutcome;
@@ -124,6 +130,7 @@ typedef Aws::Utils::Outcome<ListTagsForResourceResult, S3VectorsError> ListTagsF
 typedef Aws::Utils::Outcome<ListVectorBucketsResult, S3VectorsError> ListVectorBucketsOutcome;
 typedef Aws::Utils::Outcome<ListVectorsResult, S3VectorsError> ListVectorsOutcome;
 typedef Aws::Utils::Outcome<PutVectorBucketDefaultIndexModeResult, S3VectorsError> PutVectorBucketDefaultIndexModeOutcome;
+typedef Aws::Utils::Outcome<PutVectorBucketLoggingResult, S3VectorsError> PutVectorBucketLoggingOutcome;
 typedef Aws::Utils::Outcome<PutVectorBucketPolicyResult, S3VectorsError> PutVectorBucketPolicyOutcome;
 typedef Aws::Utils::Outcome<PutVectorsResult, S3VectorsError> PutVectorsOutcome;
 typedef Aws::Utils::Outcome<QueryVectorsResult, S3VectorsError> QueryVectorsOutcome;
@@ -142,6 +149,7 @@ typedef std::future<DeleteVectorBucketPolicyOutcome> DeleteVectorBucketPolicyOut
 typedef std::future<DeleteVectorsOutcome> DeleteVectorsOutcomeCallable;
 typedef std::future<GetIndexOutcome> GetIndexOutcomeCallable;
 typedef std::future<GetVectorBucketOutcome> GetVectorBucketOutcomeCallable;
+typedef std::future<GetVectorBucketLoggingOutcome> GetVectorBucketLoggingOutcomeCallable;
 typedef std::future<GetVectorBucketPolicyOutcome> GetVectorBucketPolicyOutcomeCallable;
 typedef std::future<GetVectorsOutcome> GetVectorsOutcomeCallable;
 typedef std::future<ListIndexesOutcome> ListIndexesOutcomeCallable;
@@ -149,6 +157,7 @@ typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallab
 typedef std::future<ListVectorBucketsOutcome> ListVectorBucketsOutcomeCallable;
 typedef std::future<ListVectorsOutcome> ListVectorsOutcomeCallable;
 typedef std::future<PutVectorBucketDefaultIndexModeOutcome> PutVectorBucketDefaultIndexModeOutcomeCallable;
+typedef std::future<PutVectorBucketLoggingOutcome> PutVectorBucketLoggingOutcomeCallable;
 typedef std::future<PutVectorBucketPolicyOutcome> PutVectorBucketPolicyOutcomeCallable;
 typedef std::future<PutVectorsOutcome> PutVectorsOutcomeCallable;
 typedef std::future<QueryVectorsOutcome> QueryVectorsOutcomeCallable;
@@ -186,6 +195,9 @@ typedef std::function<void(const S3VectorsClient*, const Model::GetIndexRequest&
 typedef std::function<void(const S3VectorsClient*, const Model::GetVectorBucketRequest&, const Model::GetVectorBucketOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetVectorBucketResponseReceivedHandler;
+typedef std::function<void(const S3VectorsClient*, const Model::GetVectorBucketLoggingRequest&, const Model::GetVectorBucketLoggingOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetVectorBucketLoggingResponseReceivedHandler;
 typedef std::function<void(const S3VectorsClient*, const Model::GetVectorBucketPolicyRequest&, const Model::GetVectorBucketPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetVectorBucketPolicyResponseReceivedHandler;
@@ -208,6 +220,9 @@ typedef std::function<void(const S3VectorsClient*, const Model::PutVectorBucketD
                            const Model::PutVectorBucketDefaultIndexModeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutVectorBucketDefaultIndexModeResponseReceivedHandler;
+typedef std::function<void(const S3VectorsClient*, const Model::PutVectorBucketLoggingRequest&, const Model::PutVectorBucketLoggingOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutVectorBucketLoggingResponseReceivedHandler;
 typedef std::function<void(const S3VectorsClient*, const Model::PutVectorBucketPolicyRequest&, const Model::PutVectorBucketPolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutVectorBucketPolicyResponseReceivedHandler;

@@ -18,14 +18,6 @@ namespace Model {
 AccessControlEntry::AccessControlEntry(JsonView jsonValue) { *this = jsonValue; }
 
 AccessControlEntry& AccessControlEntry::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("AccessRights")) {
-    m_accessRights = jsonValue.GetObject("AccessRights");
-    m_accessRightsHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("CreatedAt")) {
-    m_createdAt = jsonValue.GetDouble("CreatedAt");
-    m_createdAtHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("GroupDisplayName")) {
     m_groupDisplayName = jsonValue.GetString("GroupDisplayName");
     m_groupDisplayNameHasBeenSet = true;
@@ -34,9 +26,17 @@ AccessControlEntry& AccessControlEntry::operator=(JsonView jsonValue) {
     m_groupSecurityIdentifier = jsonValue.GetString("GroupSecurityIdentifier");
     m_groupSecurityIdentifierHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AccessRights")) {
+    m_accessRights = jsonValue.GetObject("AccessRights");
+    m_accessRightsHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("TemplateArn")) {
     m_templateArn = jsonValue.GetString("TemplateArn");
     m_templateArnHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreatedAt")) {
+    m_createdAt = jsonValue.GetDouble("CreatedAt");
+    m_createdAtHasBeenSet = true;
   }
   if (jsonValue.ValueExists("UpdatedAt")) {
     m_updatedAt = jsonValue.GetDouble("UpdatedAt");
@@ -48,14 +48,6 @@ AccessControlEntry& AccessControlEntry::operator=(JsonView jsonValue) {
 JsonValue AccessControlEntry::Jsonize() const {
   JsonValue payload;
 
-  if (m_accessRightsHasBeenSet) {
-    payload.WithObject("AccessRights", m_accessRights.Jsonize());
-  }
-
-  if (m_createdAtHasBeenSet) {
-    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
-  }
-
   if (m_groupDisplayNameHasBeenSet) {
     payload.WithString("GroupDisplayName", m_groupDisplayName);
   }
@@ -64,8 +56,16 @@ JsonValue AccessControlEntry::Jsonize() const {
     payload.WithString("GroupSecurityIdentifier", m_groupSecurityIdentifier);
   }
 
+  if (m_accessRightsHasBeenSet) {
+    payload.WithObject("AccessRights", m_accessRights.Jsonize());
+  }
+
   if (m_templateArnHasBeenSet) {
     payload.WithString("TemplateArn", m_templateArn);
+  }
+
+  if (m_createdAtHasBeenSet) {
+    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
   }
 
   if (m_updatedAtHasBeenSet) {

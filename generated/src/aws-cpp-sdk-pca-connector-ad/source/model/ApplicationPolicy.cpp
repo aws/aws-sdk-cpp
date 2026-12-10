@@ -18,13 +18,13 @@ namespace Model {
 ApplicationPolicy::ApplicationPolicy(JsonView jsonValue) { *this = jsonValue; }
 
 ApplicationPolicy& ApplicationPolicy::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("PolicyObjectIdentifier")) {
-    m_policyObjectIdentifier = jsonValue.GetString("PolicyObjectIdentifier");
-    m_policyObjectIdentifierHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("PolicyType")) {
     m_policyType = ApplicationPolicyTypeMapper::GetApplicationPolicyTypeForName(jsonValue.GetString("PolicyType"));
     m_policyTypeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("PolicyObjectIdentifier")) {
+    m_policyObjectIdentifier = jsonValue.GetString("PolicyObjectIdentifier");
+    m_policyObjectIdentifierHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ ApplicationPolicy& ApplicationPolicy::operator=(JsonView jsonValue) {
 JsonValue ApplicationPolicy::Jsonize() const {
   JsonValue payload;
 
-  if (m_policyObjectIdentifierHasBeenSet) {
-    payload.WithString("PolicyObjectIdentifier", m_policyObjectIdentifier);
-  }
-
   if (m_policyTypeHasBeenSet) {
     payload.WithString("PolicyType", ApplicationPolicyTypeMapper::GetNameForApplicationPolicyType(m_policyType));
+  }
+
+  if (m_policyObjectIdentifierHasBeenSet) {
+    payload.WithString("PolicyObjectIdentifier", m_policyObjectIdentifier);
   }
 
   return payload;

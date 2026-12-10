@@ -37,6 +37,8 @@
 #include <aws/s3vectors/model/GetIndexRequest.h>
 #include <aws/s3vectors/model/GetIndexResult.h>
 #include <aws/s3vectors/model/GetOutputVector.h>
+#include <aws/s3vectors/model/GetVectorBucketLoggingRequest.h>
+#include <aws/s3vectors/model/GetVectorBucketLoggingResult.h>
 #include <aws/s3vectors/model/GetVectorBucketPolicyRequest.h>
 #include <aws/s3vectors/model/GetVectorBucketPolicyResult.h>
 #include <aws/s3vectors/model/GetVectorBucketRequest.h>
@@ -59,12 +61,17 @@
 #include <aws/s3vectors/model/ListVectorsPaginationTraits.h>
 #include <aws/s3vectors/model/ListVectorsRequest.h>
 #include <aws/s3vectors/model/ListVectorsResult.h>
+#include <aws/s3vectors/model/LoggingEnabled.h>
 #include <aws/s3vectors/model/MetadataConfiguration.h>
 #include <aws/s3vectors/model/MetadataConfigurationAdd.h>
 #include <aws/s3vectors/model/MetadataConfigurationDelete.h>
+#include <aws/s3vectors/model/PartitionDateSource.h>
+#include <aws/s3vectors/model/PartitionedPrefix.h>
 #include <aws/s3vectors/model/PutInputVector.h>
 #include <aws/s3vectors/model/PutVectorBucketDefaultIndexModeRequest.h>
 #include <aws/s3vectors/model/PutVectorBucketDefaultIndexModeResult.h>
+#include <aws/s3vectors/model/PutVectorBucketLoggingRequest.h>
+#include <aws/s3vectors/model/PutVectorBucketLoggingResult.h>
 #include <aws/s3vectors/model/PutVectorBucketPolicyRequest.h>
 #include <aws/s3vectors/model/PutVectorBucketPolicyResult.h>
 #include <aws/s3vectors/model/PutVectorsRequest.h>
@@ -78,6 +85,7 @@
 #include <aws/s3vectors/model/SseType.h>
 #include <aws/s3vectors/model/TagResourceRequest.h>
 #include <aws/s3vectors/model/TagResourceResult.h>
+#include <aws/s3vectors/model/TargetObjectKeyFormat.h>
 #include <aws/s3vectors/model/TextSearchConfiguration.h>
 #include <aws/s3vectors/model/TextSearchConfigurationKey.h>
 #include <aws/s3vectors/model/UntagResourceRequest.h>
@@ -89,6 +97,7 @@
 #include <aws/s3vectors/model/ValidationException.h>
 #include <aws/s3vectors/model/ValidationExceptionField.h>
 #include <aws/s3vectors/model/VectorBucket.h>
+#include <aws/s3vectors/model/VectorBucketLoggingStatus.h>
 #include <aws/s3vectors/model/VectorBucketSummary.h>
 #include <aws/s3vectors/model/VectorData.h>
 

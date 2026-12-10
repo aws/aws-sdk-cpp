@@ -18,13 +18,13 @@ namespace Model {
 CertificateValidity::CertificateValidity(JsonView jsonValue) { *this = jsonValue; }
 
 CertificateValidity& CertificateValidity::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("RenewalPeriod")) {
-    m_renewalPeriod = jsonValue.GetObject("RenewalPeriod");
-    m_renewalPeriodHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("ValidityPeriod")) {
     m_validityPeriod = jsonValue.GetObject("ValidityPeriod");
     m_validityPeriodHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("RenewalPeriod")) {
+    m_renewalPeriod = jsonValue.GetObject("RenewalPeriod");
+    m_renewalPeriodHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ CertificateValidity& CertificateValidity::operator=(JsonView jsonValue) {
 JsonValue CertificateValidity::Jsonize() const {
   JsonValue payload;
 
-  if (m_renewalPeriodHasBeenSet) {
-    payload.WithObject("RenewalPeriod", m_renewalPeriod.Jsonize());
-  }
-
   if (m_validityPeriodHasBeenSet) {
     payload.WithObject("ValidityPeriod", m_validityPeriod.Jsonize());
+  }
+
+  if (m_renewalPeriodHasBeenSet) {
+    payload.WithObject("RenewalPeriod", m_renewalPeriod.Jsonize());
   }
 
   return payload;

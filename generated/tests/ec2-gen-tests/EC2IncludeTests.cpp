@@ -3404,6 +3404,8 @@
 #include <aws/ec2/model/VolumeFailoverInfo.h>
 #include <aws/ec2/model/VolumeModification.h>
 #include <aws/ec2/model/VolumeModificationState.h>
+#include <aws/ec2/model/VolumePlacement.h>
+#include <aws/ec2/model/VolumePlacementResponse.h>
 #include <aws/ec2/model/VolumeRecycleBinInfo.h>
 #include <aws/ec2/model/VolumeState.h>
 #include <aws/ec2/model/VolumeStatusAction.h>

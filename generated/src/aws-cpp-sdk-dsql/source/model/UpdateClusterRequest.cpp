@@ -31,6 +31,10 @@ Aws::String UpdateClusterRequest::SerializePayload() const {
     payload.WithObject("multiRegionProperties", m_multiRegionProperties.Jsonize());
   }
 
+  if (m_recoveryPeriodInDaysHasBeenSet) {
+    payload.WithInteger("recoveryPeriodInDays", m_recoveryPeriodInDays);
+  }
+
   if (m_metricGroupsHasBeenSet) {
     Aws::Utils::Array<JsonValue> metricGroupsJsonList(m_metricGroups.size());
     for (unsigned metricGroupsIndex = 0; metricGroupsIndex < metricGroupsJsonList.GetLength(); ++metricGroupsIndex) {

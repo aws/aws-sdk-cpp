@@ -41,22 +41,6 @@ class ValidityPeriod {
 
   ///@{
   /**
-   * <p>The numeric value for the validity period.</p>
-   */
-  inline long long GetPeriod() const { return m_period; }
-  inline bool PeriodHasBeenSet() const { return m_periodHasBeenSet; }
-  inline void SetPeriod(long long value) {
-    m_periodHasBeenSet = true;
-    m_period = value;
-  }
-  inline ValidityPeriod& WithPeriod(long long value) {
-    SetPeriod(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The unit of time. You can select hours, days, weeks, months, and years.</p>
    */
   inline ValidityPeriodType GetPeriodType() const { return m_periodType; }
@@ -70,12 +54,28 @@ class ValidityPeriod {
     return *this;
   }
   ///@}
- private:
-  long long m_period{0};
 
+  ///@{
+  /**
+   * <p>The numeric value for the validity period.</p>
+   */
+  inline long long GetPeriod() const { return m_period; }
+  inline bool PeriodHasBeenSet() const { return m_periodHasBeenSet; }
+  inline void SetPeriod(long long value) {
+    m_periodHasBeenSet = true;
+    m_period = value;
+  }
+  inline ValidityPeriod& WithPeriod(long long value) {
+    SetPeriod(value);
+    return *this;
+  }
+  ///@}
+ private:
   ValidityPeriodType m_periodType{ValidityPeriodType::NOT_SET};
-  bool m_periodHasBeenSet = false;
+
+  long long m_period{0};
   bool m_periodTypeHasBeenSet = false;
+  bool m_periodHasBeenSet = false;
 };
 
 }  // namespace Model

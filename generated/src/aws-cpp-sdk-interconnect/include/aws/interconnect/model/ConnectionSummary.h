@@ -23,7 +23,7 @@ namespace Interconnect {
 namespace Model {
 
 /**
- * <p>Summarized view of a Connection object.</p><p><h3>See Also:</h3>   <a
+ * <p>Summarized view of a <a>Connection</a> object.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ConnectionSummary">AWS
  * API Reference</a></p>
  */
@@ -108,7 +108,7 @@ class ConnectionSummary {
 
   ///@{
   /**
-   * <p>The Attach Point to which the connection should be associated.</p>
+   * <p>The Attach Point to which the <a>Connection</a> should be associated.</p>
    */
   inline const AttachPoint& GetAttachPoint() const { return m_attachPoint; }
   inline bool AttachPointHasBeenSet() const { return m_attachPointHasBeenSet; }
@@ -202,13 +202,13 @@ class ConnectionSummary {
    * <ul> <li> <p> <code>requested</code>: The initial state of a connection. The
    * state will remain here until the Connection is accepted on the Partner
    * portal.</p> </li> <li> <p> <code>pending</code>: The connection has been
-   * accepted and is being provisioned between AWS and the Partner.</p> </li> <li>
-   * <p> <code>available</code>: The connection has been fully provisioned between
-   * AWS and the Partner.</p> </li> <li> <p> <code>deleting</code>: The connection is
-   * being deleted.</p> </li> <li> <p> <code>deleted</code>: The connection has been
-   * deleted.</p> </li> <li> <p> <code>failed</code>: The connection has failed to be
-   * created.</p> </li> <li> <p> <code>updating</code>: The connection is being
-   * updated.</p> </li> </ul>
+   * accepted and is being provisioned between Amazon Web Services and the
+   * Partner.</p> </li> <li> <p> <code>available</code>: The connection has been
+   * fully provisioned between Amazon Web Services and the Partner.</p> </li> <li>
+   * <p> <code>deleting</code>: The connection is being deleted.</p> </li> <li> <p>
+   * <code>deleted</code>: The connection has been deleted.</p> </li> <li> <p>
+   * <code>failed</code>: The connection has failed to be created.</p> </li> <li> <p>
+   * <code>updating</code>: The connection is being updated.</p> </li> </ul>
    */
   inline ConnectionState GetState() const { return m_state; }
   inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
@@ -224,8 +224,8 @@ class ConnectionSummary {
 
   ///@{
   /**
-   * <p>An identifier used by both AWS and the remote partner to identify the
-   * specific connection.</p>
+   * <p>An identifier used by both Amazon Web Services and the remote partner to
+   * identify the specific <a>Connection</a>.</p>
    */
   inline const Aws::String& GetSharedId() const { return m_sharedId; }
   inline bool SharedIdHasBeenSet() const { return m_sharedIdHasBeenSet; }
@@ -243,7 +243,7 @@ class ConnectionSummary {
 
   ///@{
   /**
-   * <p>The billing tier this connection is currently assigned.</p>
+   * <p>The billing tier this <a>Connection</a> is currently assigned.</p>
    */
   inline int64_t GetBillingTier() const { return m_billingTier; }
   inline bool BillingTierHasBeenSet() const { return m_billingTierHasBeenSet; }

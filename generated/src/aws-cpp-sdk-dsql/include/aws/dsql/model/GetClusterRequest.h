@@ -11,6 +11,9 @@
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace DSQL {
 namespace Model {
 
@@ -27,6 +30,8 @@ class GetClusterRequest : public DSQLRequest {
   inline virtual const char* GetServiceRequestName() const override { return "GetCluster"; }
 
   AWS_DSQL_API Aws::String SerializePayload() const override;
+
+  AWS_DSQL_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**
@@ -45,9 +50,31 @@ class GetClusterRequest : public DSQLRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether to return a deleted cluster that you can still recover. If
+   * <code>true</code>, a deleted cluster is returned with the status
+   * <code>DELETED</code> until its recovery window closes. If you omit this
+   * parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+   */
+  inline bool GetIncludeDeleted() const { return m_includeDeleted; }
+  inline bool IncludeDeletedHasBeenSet() const { return m_includeDeletedHasBeenSet; }
+  inline void SetIncludeDeleted(bool value) {
+    m_includeDeletedHasBeenSet = true;
+    m_includeDeleted = value;
+  }
+  inline GetClusterRequest& WithIncludeDeleted(bool value) {
+    SetIncludeDeleted(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_identifier;
+
+  bool m_includeDeleted{false};
   bool m_identifierHasBeenSet = false;
+  bool m_includeDeletedHasBeenSet = false;
 };
 
 }  // namespace Model

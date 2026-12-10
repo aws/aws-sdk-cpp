@@ -18,13 +18,13 @@ namespace Model {
 ExtensionsV3::ExtensionsV3(JsonView jsonValue) { *this = jsonValue; }
 
 ExtensionsV3& ExtensionsV3::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("ApplicationPolicies")) {
-    m_applicationPolicies = jsonValue.GetObject("ApplicationPolicies");
-    m_applicationPoliciesHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("KeyUsage")) {
     m_keyUsage = jsonValue.GetObject("KeyUsage");
     m_keyUsageHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ApplicationPolicies")) {
+    m_applicationPolicies = jsonValue.GetObject("ApplicationPolicies");
+    m_applicationPoliciesHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ ExtensionsV3& ExtensionsV3::operator=(JsonView jsonValue) {
 JsonValue ExtensionsV3::Jsonize() const {
   JsonValue payload;
 
-  if (m_applicationPoliciesHasBeenSet) {
-    payload.WithObject("ApplicationPolicies", m_applicationPolicies.Jsonize());
-  }
-
   if (m_keyUsageHasBeenSet) {
     payload.WithObject("KeyUsage", m_keyUsage.Jsonize());
+  }
+
+  if (m_applicationPoliciesHasBeenSet) {
+    payload.WithObject("ApplicationPolicies", m_applicationPolicies.Jsonize());
   }
 
   return payload;

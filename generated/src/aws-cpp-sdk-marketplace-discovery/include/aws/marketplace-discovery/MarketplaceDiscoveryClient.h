@@ -256,7 +256,13 @@ class AWS_MARKETPLACEDISCOVERY_API MarketplaceDiscoveryClient
   /**
    * <p>Retrieves the requested attributes for a listing, including case studies and
    * trust center information. The operation returns results in pages. Use
-   * <code>nextToken</code> to retrieve the next page.</p><p><h3>See Also:</h3>   <a
+   * <code>nextToken</code> to retrieve the next page.</p>  <p> <b>Do not
+   * depend on the order of attribute types in the response.</b> The order does not
+   * follow the order of the values in <code>attributeTypes</code>. The service does
+   * not guarantee any order between attribute types, and the order can change
+   * without notice. You should identify each entry by the attribute type it contains
+   * instead of relying on its position in the list.</p> <p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ListListingAttributes">AWS
    * API Reference</a></p>
    */

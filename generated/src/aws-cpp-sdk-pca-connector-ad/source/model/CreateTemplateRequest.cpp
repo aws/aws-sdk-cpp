@@ -15,20 +15,20 @@ using namespace Aws::Utils;
 Aws::String CreateTemplateRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_clientTokenHasBeenSet) {
-    payload.WithString("ClientToken", m_clientToken);
-  }
-
   if (m_connectorArnHasBeenSet) {
     payload.WithString("ConnectorArn", m_connectorArn);
+  }
+
+  if (m_nameHasBeenSet) {
+    payload.WithString("Name", m_name);
   }
 
   if (m_definitionHasBeenSet) {
     payload.WithObject("Definition", m_definition.Jsonize());
   }
 
-  if (m_nameHasBeenSet) {
-    payload.WithString("Name", m_name);
+  if (m_clientTokenHasBeenSet) {
+    payload.WithString("ClientToken", m_clientToken);
   }
 
   if (m_tagsHasBeenSet) {

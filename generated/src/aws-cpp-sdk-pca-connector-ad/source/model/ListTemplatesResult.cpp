@@ -22,16 +22,16 @@ ListTemplatesResult::ListTemplatesResult(const Aws::AmazonWebServiceResult<JsonV
 ListTemplatesResult& ListTemplatesResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("NextToken")) {
-    m_nextToken = jsonValue.GetString("NextToken");
-    m_nextTokenHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("Templates")) {
     Aws::Utils::Array<JsonView> templatesJsonList = jsonValue.GetArray("Templates");
     for (unsigned templatesIndex = 0; templatesIndex < templatesJsonList.GetLength(); ++templatesIndex) {
       m_templates.push_back(templatesJsonList[templatesIndex].AsObject());
     }
     m_templatesHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("NextToken")) {
+    m_nextToken = jsonValue.GetString("NextToken");
+    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

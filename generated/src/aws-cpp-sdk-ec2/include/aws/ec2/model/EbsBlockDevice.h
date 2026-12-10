@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/MultiAvailabilityZoneVolumeConfiguration.h>
+#include <aws/ec2/model/VolumePlacement.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -398,6 +399,24 @@ class EbsBlockDevice {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Reserved for future use.</p>
+   */
+  inline const VolumePlacement& GetVolumePlacement() const { return m_volumePlacement; }
+  inline bool VolumePlacementHasBeenSet() const { return m_volumePlacementHasBeenSet; }
+  template <typename VolumePlacementT = VolumePlacement>
+  void SetVolumePlacement(VolumePlacementT&& value) {
+    m_volumePlacementHasBeenSet = true;
+    m_volumePlacement = std::forward<VolumePlacementT>(value);
+  }
+  template <typename VolumePlacementT = VolumePlacement>
+  EbsBlockDevice& WithVolumePlacement(VolumePlacementT&& value) {
+    SetVolumePlacement(std::forward<VolumePlacementT>(value));
+    return *this;
+  }
+  ///@}
  private:
   bool m_deleteOnTermination{false};
 
@@ -426,6 +445,8 @@ class EbsBlockDevice {
   Aws::String m_availabilityZoneId;
 
   int m_ebsCardIndex{0};
+
+  VolumePlacement m_volumePlacement;
   bool m_deleteOnTerminationHasBeenSet = false;
   bool m_iopsHasBeenSet = false;
   bool m_snapshotIdHasBeenSet = false;
@@ -440,6 +461,7 @@ class EbsBlockDevice {
   bool m_volumeInitializationRateHasBeenSet = false;
   bool m_availabilityZoneIdHasBeenSet = false;
   bool m_ebsCardIndexHasBeenSet = false;
+  bool m_volumePlacementHasBeenSet = false;
 };
 
 }  // namespace Model

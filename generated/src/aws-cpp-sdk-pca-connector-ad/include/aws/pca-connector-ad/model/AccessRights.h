@@ -34,6 +34,23 @@ class AccessRights {
 
   ///@{
   /**
+   * <p>Allow or deny an Active Directory group from enrolling certificates issued
+   * against a template.</p>
+   */
+  inline AccessRight GetEnroll() const { return m_enroll; }
+  inline bool EnrollHasBeenSet() const { return m_enrollHasBeenSet; }
+  inline void SetEnroll(AccessRight value) {
+    m_enrollHasBeenSet = true;
+    m_enroll = value;
+  }
+  inline AccessRights& WithEnroll(AccessRight value) {
+    SetEnroll(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Allow or deny an Active Directory group from autoenrolling certificates
    * issued against a template. The Active Directory group must be allowed to enroll
    * to allow autoenrollment</p>
@@ -49,29 +66,12 @@ class AccessRights {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>Allow or deny an Active Directory group from enrolling certificates issued
-   * against a template.</p>
-   */
-  inline AccessRight GetEnroll() const { return m_enroll; }
-  inline bool EnrollHasBeenSet() const { return m_enrollHasBeenSet; }
-  inline void SetEnroll(AccessRight value) {
-    m_enrollHasBeenSet = true;
-    m_enroll = value;
-  }
-  inline AccessRights& WithEnroll(AccessRight value) {
-    SetEnroll(value);
-    return *this;
-  }
-  ///@}
  private:
-  AccessRight m_autoEnroll{AccessRight::NOT_SET};
-
   AccessRight m_enroll{AccessRight::NOT_SET};
-  bool m_autoEnrollHasBeenSet = false;
+
+  AccessRight m_autoEnroll{AccessRight::NOT_SET};
   bool m_enrollHasBeenSet = false;
+  bool m_autoEnrollHasBeenSet = false;
 };
 
 }  // namespace Model

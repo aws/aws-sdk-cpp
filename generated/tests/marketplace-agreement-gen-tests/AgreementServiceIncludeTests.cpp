@@ -77,6 +77,8 @@
 #include <aws/marketplace-agreement/model/BuyerAgreementApprovalPlanGroup.h>
 #include <aws/marketplace-agreement/model/BuyerAgreementApprovalPlanInput.h>
 #include <aws/marketplace-agreement/model/BuyerAgreementApprovalPlanLevel.h>
+#include <aws/marketplace-agreement/model/BuyerAgreementApprovalPolicyRule.h>
+#include <aws/marketplace-agreement/model/BuyerAgreementApprovalPolicySource.h>
 #include <aws/marketplace-agreement/model/BuyerAgreementApprovalRejectionInput.h>
 #include <aws/marketplace-agreement/model/ByolPricingTerm.h>
 #include <aws/marketplace-agreement/model/CallerIdentity.h>

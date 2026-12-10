@@ -200,6 +200,36 @@ GetAgreementPaymentRequestResult& GetAgreementPaymentRequestResult::operator=(
                 m_descriptionHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "invoiceDescription") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_invoiceDescription = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_invoiceDescription = ss.str();
+                  }
+                }
+                m_invoiceDescriptionHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "chargeId") {
                 auto peekType = decoder->PeekType();
                 if (peekType.has_value()) {
@@ -288,6 +318,36 @@ GetAgreementPaymentRequestResult& GetAgreementPaymentRequestResult::operator=(
                   }
                 }
                 m_currencyCodeHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "invoiceId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_invoiceId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_invoiceId = ss.str();
+                  }
+                }
+                m_invoiceIdHasBeenSet = true;
               }
 
               else if (initialKeyStr == "createdAt") {
@@ -522,6 +582,36 @@ GetAgreementPaymentRequestResult& GetAgreementPaymentRequestResult::operator=(
               m_descriptionHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "invoiceDescription") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_invoiceDescription = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_invoiceDescription = ss.str();
+                }
+              }
+              m_invoiceDescriptionHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "chargeId") {
               auto peekType = decoder->PeekType();
               if (peekType.has_value()) {
@@ -610,6 +700,36 @@ GetAgreementPaymentRequestResult& GetAgreementPaymentRequestResult::operator=(
                 }
               }
               m_currencyCodeHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "invoiceId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_invoiceId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_invoiceId = ss.str();
+                }
+              }
+              m_invoiceIdHasBeenSet = true;
             }
 
             else if (initialKeyStr == "createdAt") {

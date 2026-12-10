@@ -32,7 +32,8 @@ class ListTagsForResourceRequest : public InterconnectRequest {
 
   ///@{
   /**
-   * <p>The resource ARN for which to list tags. </p>
+   * <p>The resource ARN for which to list tags.</p> <p>Currently this must be an ARN
+   * for a <a>Connection</a> resource.</p>
    */
   inline const Aws::String& GetArn() const { return m_arn; }
   inline bool ArnHasBeenSet() const { return m_arnHasBeenSet; }

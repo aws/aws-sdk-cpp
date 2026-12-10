@@ -26,9 +26,8 @@ class JsonValue;
 namespace EndUserMessaging {
 namespace Model {
 /**
- * <p>Information about an async job tracked by the service. GetJob returns the
- * full <code>Job</code>, which may grow detail-only fields that are not part of
- * the <code>JobSummary</code> list view.</p><p><h3>See Also:</h3>   <a
+ * <p>Describes an asynchronous job that the service tracks. GetJob returns all of
+ * the details of a job.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/Job">AWS
  * API Reference</a></p>
  */

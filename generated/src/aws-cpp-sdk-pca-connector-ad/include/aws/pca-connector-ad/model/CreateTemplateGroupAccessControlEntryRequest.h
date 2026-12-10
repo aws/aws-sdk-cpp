@@ -32,6 +32,63 @@ class CreateTemplateGroupAccessControlEntryRequest : public PcaConnectorAdReques
 
   ///@{
   /**
+   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.</p>
+   */
+  inline const Aws::String& GetTemplateArn() const { return m_templateArn; }
+  inline bool TemplateArnHasBeenSet() const { return m_templateArnHasBeenSet; }
+  template <typename TemplateArnT = Aws::String>
+  void SetTemplateArn(TemplateArnT&& value) {
+    m_templateArnHasBeenSet = true;
+    m_templateArn = std::forward<TemplateArnT>(value);
+  }
+  template <typename TemplateArnT = Aws::String>
+  CreateTemplateGroupAccessControlEntryRequest& WithTemplateArn(TemplateArnT&& value) {
+    SetTemplateArn(std::forward<TemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID
+   * starts with "S-".</p>
+   */
+  inline const Aws::String& GetGroupSecurityIdentifier() const { return m_groupSecurityIdentifier; }
+  inline bool GroupSecurityIdentifierHasBeenSet() const { return m_groupSecurityIdentifierHasBeenSet; }
+  template <typename GroupSecurityIdentifierT = Aws::String>
+  void SetGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
+    m_groupSecurityIdentifierHasBeenSet = true;
+    m_groupSecurityIdentifier = std::forward<GroupSecurityIdentifierT>(value);
+  }
+  template <typename GroupSecurityIdentifierT = Aws::String>
+  CreateTemplateGroupAccessControlEntryRequest& WithGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
+    SetGroupSecurityIdentifier(std::forward<GroupSecurityIdentifierT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Name of the Active Directory group. This name does not need to match the
+   * group name in Active Directory.</p>
+   */
+  inline const Aws::String& GetGroupDisplayName() const { return m_groupDisplayName; }
+  inline bool GroupDisplayNameHasBeenSet() const { return m_groupDisplayNameHasBeenSet; }
+  template <typename GroupDisplayNameT = Aws::String>
+  void SetGroupDisplayName(GroupDisplayNameT&& value) {
+    m_groupDisplayNameHasBeenSet = true;
+    m_groupDisplayName = std::forward<GroupDisplayNameT>(value);
+  }
+  template <typename GroupDisplayNameT = Aws::String>
+  CreateTemplateGroupAccessControlEntryRequest& WithGroupDisplayName(GroupDisplayNameT&& value) {
+    SetGroupDisplayName(std::forward<GroupDisplayNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p> Allow or deny permissions for an Active Directory group to enroll or
    * autoenroll certificates for a template.</p>
    */
@@ -66,78 +123,21 @@ class CreateTemplateGroupAccessControlEntryRequest : public PcaConnectorAdReques
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>Name of the Active Directory group. This name does not need to match the
-   * group name in Active Directory.</p>
-   */
-  inline const Aws::String& GetGroupDisplayName() const { return m_groupDisplayName; }
-  inline bool GroupDisplayNameHasBeenSet() const { return m_groupDisplayNameHasBeenSet; }
-  template <typename GroupDisplayNameT = Aws::String>
-  void SetGroupDisplayName(GroupDisplayNameT&& value) {
-    m_groupDisplayNameHasBeenSet = true;
-    m_groupDisplayName = std::forward<GroupDisplayNameT>(value);
-  }
-  template <typename GroupDisplayNameT = Aws::String>
-  CreateTemplateGroupAccessControlEntryRequest& WithGroupDisplayName(GroupDisplayNameT&& value) {
-    SetGroupDisplayName(std::forward<GroupDisplayNameT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID
-   * starts with "S-".</p>
-   */
-  inline const Aws::String& GetGroupSecurityIdentifier() const { return m_groupSecurityIdentifier; }
-  inline bool GroupSecurityIdentifierHasBeenSet() const { return m_groupSecurityIdentifierHasBeenSet; }
-  template <typename GroupSecurityIdentifierT = Aws::String>
-  void SetGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
-    m_groupSecurityIdentifierHasBeenSet = true;
-    m_groupSecurityIdentifier = std::forward<GroupSecurityIdentifierT>(value);
-  }
-  template <typename GroupSecurityIdentifierT = Aws::String>
-  CreateTemplateGroupAccessControlEntryRequest& WithGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
-    SetGroupSecurityIdentifier(std::forward<GroupSecurityIdentifierT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.</p>
-   */
-  inline const Aws::String& GetTemplateArn() const { return m_templateArn; }
-  inline bool TemplateArnHasBeenSet() const { return m_templateArnHasBeenSet; }
-  template <typename TemplateArnT = Aws::String>
-  void SetTemplateArn(TemplateArnT&& value) {
-    m_templateArnHasBeenSet = true;
-    m_templateArn = std::forward<TemplateArnT>(value);
-  }
-  template <typename TemplateArnT = Aws::String>
-  CreateTemplateGroupAccessControlEntryRequest& WithTemplateArn(TemplateArnT&& value) {
-    SetTemplateArn(std::forward<TemplateArnT>(value));
-    return *this;
-  }
-  ///@}
  private:
-  AccessRights m_accessRights;
-
-  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
-
-  Aws::String m_groupDisplayName;
+  Aws::String m_templateArn;
 
   Aws::String m_groupSecurityIdentifier;
 
-  Aws::String m_templateArn;
+  Aws::String m_groupDisplayName;
+
+  AccessRights m_accessRights;
+
+  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+  bool m_templateArnHasBeenSet = false;
+  bool m_groupSecurityIdentifierHasBeenSet = false;
+  bool m_groupDisplayNameHasBeenSet = false;
   bool m_accessRightsHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
-  bool m_groupDisplayNameHasBeenSet = false;
-  bool m_groupSecurityIdentifierHasBeenSet = false;
-  bool m_templateArnHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -35,6 +35,9 @@ Aws::String SendAgreementPaymentRequestRequest::SerializePayload() const {
   if (m_descriptionHasBeenSet) {
     mapSize++;
   }
+  if (m_invoiceDescriptionHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -66,6 +69,11 @@ Aws::String SendAgreementPaymentRequestRequest::SerializePayload() const {
   if (m_descriptionHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("description"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_description.c_str()));
+  }
+
+  if (m_invoiceDescriptionHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("invoiceDescription"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_invoiceDescription.c_str()));
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

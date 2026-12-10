@@ -69,12 +69,34 @@ class ListClustersRequest : public DSQLRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether to include deleted clusters that you can still recover. If
+   * <code>true</code>, the list includes deleted clusters whose recovery window
+   * hasn't closed. If you omit this parameter or specify <code>false</code>, deleted
+   * clusters aren't listed.</p>
+   */
+  inline bool GetIncludeDeleted() const { return m_includeDeleted; }
+  inline bool IncludeDeletedHasBeenSet() const { return m_includeDeletedHasBeenSet; }
+  inline void SetIncludeDeleted(bool value) {
+    m_includeDeletedHasBeenSet = true;
+    m_includeDeleted = value;
+  }
+  inline ListClustersRequest& WithIncludeDeleted(bool value) {
+    SetIncludeDeleted(value);
+    return *this;
+  }
+  ///@}
  private:
   int m_maxResults{0};
 
   Aws::String m_nextToken;
+
+  bool m_includeDeleted{false};
   bool m_maxResultsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_includeDeletedHasBeenSet = false;
 };
 
 }  // namespace Model

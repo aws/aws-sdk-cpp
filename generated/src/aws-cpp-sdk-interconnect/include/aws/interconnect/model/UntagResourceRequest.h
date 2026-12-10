@@ -34,6 +34,7 @@ class UntagResourceRequest : public InterconnectRequest {
   ///@{
   /**
    * <p>The ARN of the resource from which the specified tags should be removed.</p>
+   * <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
    */
   inline const Aws::String& GetArn() const { return m_arn; }
   inline bool ArnHasBeenSet() const { return m_arnHasBeenSet; }

@@ -116,6 +116,23 @@ class SendAgreementPaymentRequestResult {
 
   ///@{
   /**
+   * <p>The description included on the invoice for the payment request.</p>
+   */
+  inline const Aws::String& GetInvoiceDescription() const { return m_invoiceDescription; }
+  template <typename InvoiceDescriptionT = Aws::String>
+  void SetInvoiceDescription(InvoiceDescriptionT&& value) {
+    m_invoiceDescriptionHasBeenSet = true;
+    m_invoiceDescription = std::forward<InvoiceDescriptionT>(value);
+  }
+  template <typename InvoiceDescriptionT = Aws::String>
+  SendAgreementPaymentRequestResult& WithInvoiceDescription(InvoiceDescriptionT&& value) {
+    SetInvoiceDescription(std::forward<InvoiceDescriptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The amount being charged to the buyer.</p>
    */
   inline const Aws::String& GetChargeAmount() const { return m_chargeAmount; }
@@ -192,6 +209,8 @@ class SendAgreementPaymentRequestResult {
 
   Aws::String m_description;
 
+  Aws::String m_invoiceDescription;
+
   Aws::String m_chargeAmount;
 
   Aws::String m_currencyCode;
@@ -205,6 +224,7 @@ class SendAgreementPaymentRequestResult {
   bool m_statusHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_invoiceDescriptionHasBeenSet = false;
   bool m_chargeAmountHasBeenSet = false;
   bool m_currencyCodeHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;

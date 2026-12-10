@@ -16,6 +16,7 @@
 #include <aws/ec2/model/Tag.h>
 #include <aws/ec2/model/TrimOnAttach.h>
 #include <aws/ec2/model/VolumeAttachment.h>
+#include <aws/ec2/model/VolumePlacementResponse.h>
 #include <aws/ec2/model/VolumeState.h>
 #include <aws/ec2/model/VolumeType.h>
 
@@ -245,6 +246,23 @@ class CreateVolumeResponse {
   }
   inline CreateVolumeResponse& WithVolumeInitializationRate(int value) {
     SetVolumeInitializationRate(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Reserved for future use.</p>
+   */
+  inline const VolumePlacementResponse& GetVolumePlacement() const { return m_volumePlacement; }
+  template <typename VolumePlacementT = VolumePlacementResponse>
+  void SetVolumePlacement(VolumePlacementT&& value) {
+    m_volumePlacementHasBeenSet = true;
+    m_volumePlacement = std::forward<VolumePlacementT>(value);
+  }
+  template <typename VolumePlacementT = VolumePlacementResponse>
+  CreateVolumeResponse& WithVolumePlacement(VolumePlacementT&& value) {
+    SetVolumePlacement(std::forward<VolumePlacementT>(value));
     return *this;
   }
   ///@}
@@ -525,6 +543,8 @@ class CreateVolumeResponse {
 
   int m_volumeInitializationRate{0};
 
+  VolumePlacementResponse m_volumePlacement;
+
   Aws::String m_volumeArn;
 
   Aws::String m_ownerId;
@@ -565,6 +585,7 @@ class CreateVolumeResponse {
   bool m_sseTypeHasBeenSet = false;
   bool m_operatorHasBeenSet = false;
   bool m_volumeInitializationRateHasBeenSet = false;
+  bool m_volumePlacementHasBeenSet = false;
   bool m_volumeArnHasBeenSet = false;
   bool m_ownerIdHasBeenSet = false;
   bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;

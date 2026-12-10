@@ -328,6 +328,40 @@ class AWS_S3VECTORS_API S3VectorsClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Gets the server access logging configuration for a vector bucket. To specify
+   * the bucket, use either the vector bucket name or the vector bucket Amazon
+   * Resource Name (ARN). For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+   * access logging for vector buckets</a> in the <i>Amazon Simple Storage Service
+   * User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
+   * <code>s3vectors:GetVectorBucketLogging</code> permission to use this
+   * operation.</p> </dd> </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/GetVectorBucketLogging">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetVectorBucketLoggingOutcome GetVectorBucketLogging(const Model::GetVectorBucketLoggingRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetVectorBucketLogging that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetVectorBucketLoggingRequestT = Model::GetVectorBucketLoggingRequest>
+  Model::GetVectorBucketLoggingOutcomeCallable GetVectorBucketLoggingCallable(const GetVectorBucketLoggingRequestT& request = {}) const {
+    return SubmitCallable(&S3VectorsClient::GetVectorBucketLogging, request);
+  }
+
+  /**
+   * An Async wrapper for GetVectorBucketLogging that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetVectorBucketLoggingRequestT = Model::GetVectorBucketLoggingRequest>
+  void GetVectorBucketLoggingAsync(const GetVectorBucketLoggingResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                   const GetVectorBucketLoggingRequestT& request = {}) const {
+    return SubmitAsync(&S3VectorsClient::GetVectorBucketLogging, request, handler, context);
+  }
+
+  /**
    * <p>Gets details about a vector bucket policy. To specify the bucket, you must
    * use either the vector bucket name or the vector bucket Amazon Resource Name
    * (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
@@ -557,6 +591,61 @@ class AWS_S3VECTORS_API S3VectorsClient : public Aws::Client::AWSJsonClient,
                                             const PutVectorBucketDefaultIndexModeResponseReceivedHandler& handler,
                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&S3VectorsClient::PutVectorBucketDefaultIndexMode, request, handler, context);
+  }
+
+  /**
+   * <p>Sets, updates, or removes the server access logging configuration for a
+   * vector bucket. When logging is enabled, Amazon S3 delivers a record of the
+   * requests made to the vector bucket and its vector indexes to the target general
+   * purpose bucket that you specify. To disable logging, call this operation with an
+   * empty <code>vectorBucketLoggingStatus</code>. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+   * access logging for vector buckets</a> in the <i>Amazon Simple Storage Service
+   * User Guide</i>.</p> <p>To specify the vector bucket, use either the vector
+   * bucket name or the vector bucket Amazon Resource Name (ARN).</p> <p>When you
+   * enable or update logging, <code>PutVectorBucketLogging</code> checks that the
+   * target bucket is in the same Amazon Web Services Region and owned by the same
+   * Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or
+   * DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check
+   * fails, the request returns a <code>ValidationException</code> that identifies
+   * the failed requirement.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the
+   * <code>s3vectors:PutVectorBucketLogging</code> permission to use this
+   * operation.</p> <p>To enable or update logging, you also need the
+   * <code>s3:ListBucket</code>, <code>s3:GetBucketLocation</code>,
+   * <code>s3:GetEncryptionConfiguration</code>, and
+   * <code>s3:GetBucketObjectLockConfiguration</code> permissions on the target
+   * bucket. S3 Vectors uses your permissions to check the target bucket
+   * requirements.</p> <p>To deliver logs, the target bucket must have a bucket
+   * policy that grants <code>s3:PutObject</code> to the logging service principal
+   * (<code>logging.s3.amazonaws.com</code>). If you enable logging with the Amazon
+   * Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you must
+   * add this bucket policy. For more information, see <a
+   * href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+   * access logging for vector buckets</a> in the <i>Amazon Simple Storage Service
+   * User Guide</i>.</p> </dd> </dl><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketLogging">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutVectorBucketLoggingOutcome PutVectorBucketLogging(const Model::PutVectorBucketLoggingRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutVectorBucketLogging that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutVectorBucketLoggingRequestT = Model::PutVectorBucketLoggingRequest>
+  Model::PutVectorBucketLoggingOutcomeCallable PutVectorBucketLoggingCallable(const PutVectorBucketLoggingRequestT& request) const {
+    return SubmitCallable(&S3VectorsClient::PutVectorBucketLogging, request);
+  }
+
+  /**
+   * An Async wrapper for PutVectorBucketLogging that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename PutVectorBucketLoggingRequestT = Model::PutVectorBucketLoggingRequest>
+  void PutVectorBucketLoggingAsync(const PutVectorBucketLoggingRequestT& request,
+                                   const PutVectorBucketLoggingResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&S3VectorsClient::PutVectorBucketLogging, request, handler, context);
   }
 
   /**

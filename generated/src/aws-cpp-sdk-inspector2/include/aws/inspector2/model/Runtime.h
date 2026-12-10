@@ -43,7 +43,8 @@ enum class Runtime {
   PYTHON_3_14,
   RUBY_3_3,
   DOTNET_8,
-  NODEJS_20_X
+  NODEJS_20_X,
+  NODEJS_26_X
 };
 
 namespace RuntimeMapper {

@@ -6,12 +6,14 @@
 #pragma once
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/marketplace-discovery/MarketplaceDiscovery_EXPORTS.h>
 #include <aws/marketplace-discovery/model/OfferAssociatedEntity.h>
 #include <aws/marketplace-discovery/model/PricingModel.h>
 #include <aws/marketplace-discovery/model/PurchaseOptionBadge.h>
+#include <aws/marketplace-discovery/model/SellerComplianceDocument.h>
 #include <aws/marketplace-discovery/model/SellerInformation.h>
 
 #include <utility>
@@ -215,6 +217,23 @@ class GetOfferResult {
 
   ///@{
   /**
+   * <p>The identifier of the existing agreement that this offer would amend.</p>
+   */
+  inline const Aws::String& GetAmendmentAgreementId() const { return m_amendmentAgreementId; }
+  template <typename AmendmentAgreementIdT = Aws::String>
+  void SetAmendmentAgreementId(AmendmentAgreementIdT&& value) {
+    m_amendmentAgreementIdHasBeenSet = true;
+    m_amendmentAgreementId = std::forward<AmendmentAgreementIdT>(value);
+  }
+  template <typename AmendmentAgreementIdT = Aws::String>
+  GetOfferResult& WithAmendmentAgreementId(AmendmentAgreementIdT&& value) {
+    SetAmendmentAgreementId(std::forward<AmendmentAgreementIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The pricing model that determines how you are charged, such as usage-based,
    * contract, Bring Your Own License (BYOL), or free.</p>
    */
@@ -256,6 +275,33 @@ class GetOfferResult {
   ///@}
 
   ///@{
+  /**
+   * <p>Compliance documents provided by the seller.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>>& GetSellerComplianceDocuments() const {
+    return m_sellerComplianceDocuments;
+  }
+  template <typename SellerComplianceDocumentsT = Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>>>
+  void SetSellerComplianceDocuments(SellerComplianceDocumentsT&& value) {
+    m_sellerComplianceDocumentsHasBeenSet = true;
+    m_sellerComplianceDocuments = std::forward<SellerComplianceDocumentsT>(value);
+  }
+  template <typename SellerComplianceDocumentsT = Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>>>
+  GetOfferResult& WithSellerComplianceDocuments(SellerComplianceDocumentsT&& value) {
+    SetSellerComplianceDocuments(std::forward<SellerComplianceDocumentsT>(value));
+    return *this;
+  }
+  template <typename SellerComplianceDocumentsKeyT = Aws::String,
+            typename SellerComplianceDocumentsValueT = Aws::Vector<SellerComplianceDocument>>
+  GetOfferResult& AddSellerComplianceDocuments(SellerComplianceDocumentsKeyT&& key, SellerComplianceDocumentsValueT&& value) {
+    m_sellerComplianceDocumentsHasBeenSet = true;
+    m_sellerComplianceDocuments.emplace(std::forward<SellerComplianceDocumentsKeyT>(key),
+                                        std::forward<SellerComplianceDocumentsValueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -292,9 +338,13 @@ class GetOfferResult {
 
   Aws::String m_replacementAgreementId;
 
+  Aws::String m_amendmentAgreementId;
+
   PricingModel m_pricingModel;
 
   Aws::Vector<PurchaseOptionBadge> m_badges;
+
+  Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>> m_sellerComplianceDocuments;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
@@ -308,8 +358,10 @@ class GetOfferResult {
   bool m_associatedEntitiesHasBeenSet = false;
   bool m_agreementProposalIdHasBeenSet = false;
   bool m_replacementAgreementIdHasBeenSet = false;
+  bool m_amendmentAgreementIdHasBeenSet = false;
   bool m_pricingModelHasBeenSet = false;
   bool m_badgesHasBeenSet = false;
+  bool m_sellerComplianceDocumentsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

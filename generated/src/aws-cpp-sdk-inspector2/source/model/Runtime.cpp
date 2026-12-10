@@ -47,6 +47,7 @@ static const int PYTHON_3_14_HASH = HashingUtils::HashString("PYTHON_3_14");
 static const int RUBY_3_3_HASH = HashingUtils::HashString("RUBY_3_3");
 static const int DOTNET_8_HASH = HashingUtils::HashString("DOTNET_8");
 static const int NODEJS_20_X_HASH = HashingUtils::HashString("NODEJS_20_X");
+static const int NODEJS_26_X_HASH = HashingUtils::HashString("NODEJS_26_X");
 
 Runtime GetRuntimeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -114,6 +115,8 @@ Runtime GetRuntimeForName(const Aws::String& name) {
     return Runtime::DOTNET_8;
   } else if (hashCode == NODEJS_20_X_HASH) {
     return Runtime::NODEJS_20_X;
+  } else if (hashCode == NODEJS_26_X_HASH) {
+    return Runtime::NODEJS_26_X;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -192,6 +195,8 @@ Aws::String GetNameForRuntime(Runtime enumValue) {
       return "DOTNET_8";
     case Runtime::NODEJS_20_X:
       return "NODEJS_20_X";
+    case Runtime::NODEJS_26_X:
+      return "NODEJS_26_X";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

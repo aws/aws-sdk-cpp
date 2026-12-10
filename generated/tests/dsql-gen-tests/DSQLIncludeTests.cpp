@@ -17,7 +17,11 @@
 #include <aws/dsql/DSQLWaiter.h>
 #include <aws/dsql/DSQL_EXPORTS.h>
 #include <aws/dsql/internal/DSQLEndpointRules.h>
+#include <aws/dsql/model/ClusterSource.h>
+#include <aws/dsql/model/ClusterSourceDetails.h>
 #include <aws/dsql/model/ClusterStatus.h>
+#include <aws/dsql/model/ClusterStatusReason.h>
+#include <aws/dsql/model/ClusterStatusReasonCode.h>
 #include <aws/dsql/model/ClusterSummary.h>
 #include <aws/dsql/model/ConflictException.h>
 #include <aws/dsql/model/CreateClusterRequest.h>
@@ -55,8 +59,12 @@
 #include <aws/dsql/model/MetricGroupRequest.h>
 #include <aws/dsql/model/MetricGroupResponse.h>
 #include <aws/dsql/model/MultiRegionProperties.h>
+#include <aws/dsql/model/PointInTimeSource.h>
+#include <aws/dsql/model/PointInTimeSourceDetails.h>
+#include <aws/dsql/model/PointInTimeTarget.h>
 #include <aws/dsql/model/PutClusterPolicyRequest.h>
 #include <aws/dsql/model/PutClusterPolicyResult.h>
+#include <aws/dsql/model/RecoveryDetails.h>
 #include <aws/dsql/model/ResourceNotFoundException.h>
 #include <aws/dsql/model/ServiceQuotaExceededException.h>
 #include <aws/dsql/model/StatusReason.h>
@@ -68,6 +76,7 @@
 #include <aws/dsql/model/TagResourceRequest.h>
 #include <aws/dsql/model/TargetDefinition.h>
 #include <aws/dsql/model/ThrottlingException.h>
+#include <aws/dsql/model/Timespec.h>
 #include <aws/dsql/model/UntagResourceRequest.h>
 #include <aws/dsql/model/UpdateClusterRequest.h>
 #include <aws/dsql/model/UpdateClusterResult.h>

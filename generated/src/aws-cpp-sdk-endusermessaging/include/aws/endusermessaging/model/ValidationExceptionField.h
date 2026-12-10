@@ -20,8 +20,8 @@ namespace EndUserMessaging {
 namespace Model {
 
 /**
- * <p>Describes one specific validation failure for an input member.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>Describes a field in the request that failed to satisfy the modeled
+ * constraints of the service.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ValidationExceptionField">AWS
  * API Reference</a></p>
  */

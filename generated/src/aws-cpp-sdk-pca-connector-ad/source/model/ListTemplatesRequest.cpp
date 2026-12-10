@@ -19,12 +19,6 @@ Aws::String ListTemplatesRequest::SerializePayload() const { return {}; }
 
 void ListTemplatesRequest::AddQueryStringParameters(URI& uri) const {
   Aws::StringStream ss;
-  if (m_connectorArnHasBeenSet) {
-    ss << m_connectorArn;
-    uri.AddQueryStringParameter("ConnectorArn", ss.str());
-    ss.str("");
-  }
-
   if (m_maxResultsHasBeenSet) {
     ss << m_maxResults;
     uri.AddQueryStringParameter("MaxResults", ss.str());
@@ -34,6 +28,12 @@ void ListTemplatesRequest::AddQueryStringParameters(URI& uri) const {
   if (m_nextTokenHasBeenSet) {
     ss << m_nextToken;
     uri.AddQueryStringParameter("NextToken", ss.str());
+    ss.str("");
+  }
+
+  if (m_connectorArnHasBeenSet) {
+    ss << m_connectorArn;
+    uri.AddQueryStringParameter("ConnectorArn", ss.str());
     ss.str("");
   }
 }

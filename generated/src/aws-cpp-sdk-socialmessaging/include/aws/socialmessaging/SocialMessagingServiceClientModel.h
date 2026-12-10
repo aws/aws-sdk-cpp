@@ -29,6 +29,7 @@
 #include <aws/socialmessaging/model/DeleteWhatsAppFlowResult.h>
 #include <aws/socialmessaging/model/DeleteWhatsAppMessageMediaResult.h>
 #include <aws/socialmessaging/model/DeleteWhatsAppMessageTemplateResult.h>
+#include <aws/socialmessaging/model/DeleteWhatsAppUsernameResult.h>
 #include <aws/socialmessaging/model/DeprecateWhatsAppFlowResult.h>
 #include <aws/socialmessaging/model/DisassociateWhatsAppBusinessAccountResult.h>
 #include <aws/socialmessaging/model/GetLinkedWhatsAppBusinessAccountPhoneNumberResult.h>
@@ -46,6 +47,7 @@
 #include <aws/socialmessaging/model/ListWhatsAppFlowsResult.h>
 #include <aws/socialmessaging/model/ListWhatsAppMessageTemplatesResult.h>
 #include <aws/socialmessaging/model/ListWhatsAppTemplateLibraryResult.h>
+#include <aws/socialmessaging/model/ListWhatsAppUsernameSuggestionsResult.h>
 #include <aws/socialmessaging/model/PostWhatsAppMessageMediaResult.h>
 #include <aws/socialmessaging/model/PublishWhatsAppFlowResult.h>
 #include <aws/socialmessaging/model/PutWhatsAppBusinessAccountEventDestinationsResult.h>
@@ -59,6 +61,7 @@
 #include <aws/socialmessaging/model/UpdateWhatsAppFlowAssetsResult.h>
 #include <aws/socialmessaging/model/UpdateWhatsAppFlowResult.h>
 #include <aws/socialmessaging/model/UpdateWhatsAppMessageTemplateResult.h>
+#include <aws/socialmessaging/model/UpdateWhatsAppUsernameResult.h>
 /* End of service model headers required in SocialMessagingClient header */
 
 namespace Aws {
@@ -101,6 +104,7 @@ class CreateWhatsAppMessageTemplateMediaRequest;
 class DeleteWhatsAppFlowRequest;
 class DeleteWhatsAppMessageMediaRequest;
 class DeleteWhatsAppMessageTemplateRequest;
+class DeleteWhatsAppUsernameRequest;
 class DeprecateWhatsAppFlowRequest;
 class DisassociateWhatsAppBusinessAccountRequest;
 class GetLinkedWhatsAppBusinessAccountRequest;
@@ -117,6 +121,7 @@ class ListWhatsAppFlowAssetsRequest;
 class ListWhatsAppFlowsRequest;
 class ListWhatsAppMessageTemplatesRequest;
 class ListWhatsAppTemplateLibraryRequest;
+class ListWhatsAppUsernameSuggestionsRequest;
 class PostWhatsAppMessageMediaRequest;
 class PublishWhatsAppFlowRequest;
 class PutWhatsAppBusinessAccountEventDestinationsRequest;
@@ -130,6 +135,7 @@ class UpdateLinkedWhatsAppBusinessAccountPhoneNumberRequest;
 class UpdateWhatsAppFlowRequest;
 class UpdateWhatsAppFlowAssetsRequest;
 class UpdateWhatsAppMessageTemplateRequest;
+class UpdateWhatsAppUsernameRequest;
 /* End of service model forward declarations required in SocialMessagingClient header */
 
 /* Service model Outcome class definitions */
@@ -143,6 +149,7 @@ typedef Aws::Utils::Outcome<CreateWhatsAppMessageTemplateMediaResult, SocialMess
 typedef Aws::Utils::Outcome<DeleteWhatsAppFlowResult, SocialMessagingError> DeleteWhatsAppFlowOutcome;
 typedef Aws::Utils::Outcome<DeleteWhatsAppMessageMediaResult, SocialMessagingError> DeleteWhatsAppMessageMediaOutcome;
 typedef Aws::Utils::Outcome<DeleteWhatsAppMessageTemplateResult, SocialMessagingError> DeleteWhatsAppMessageTemplateOutcome;
+typedef Aws::Utils::Outcome<DeleteWhatsAppUsernameResult, SocialMessagingError> DeleteWhatsAppUsernameOutcome;
 typedef Aws::Utils::Outcome<DeprecateWhatsAppFlowResult, SocialMessagingError> DeprecateWhatsAppFlowOutcome;
 typedef Aws::Utils::Outcome<DisassociateWhatsAppBusinessAccountResult, SocialMessagingError> DisassociateWhatsAppBusinessAccountOutcome;
 typedef Aws::Utils::Outcome<GetLinkedWhatsAppBusinessAccountResult, SocialMessagingError> GetLinkedWhatsAppBusinessAccountOutcome;
@@ -160,6 +167,7 @@ typedef Aws::Utils::Outcome<ListWhatsAppFlowAssetsResult, SocialMessagingError> 
 typedef Aws::Utils::Outcome<ListWhatsAppFlowsResult, SocialMessagingError> ListWhatsAppFlowsOutcome;
 typedef Aws::Utils::Outcome<ListWhatsAppMessageTemplatesResult, SocialMessagingError> ListWhatsAppMessageTemplatesOutcome;
 typedef Aws::Utils::Outcome<ListWhatsAppTemplateLibraryResult, SocialMessagingError> ListWhatsAppTemplateLibraryOutcome;
+typedef Aws::Utils::Outcome<ListWhatsAppUsernameSuggestionsResult, SocialMessagingError> ListWhatsAppUsernameSuggestionsOutcome;
 typedef Aws::Utils::Outcome<PostWhatsAppMessageMediaResult, SocialMessagingError> PostWhatsAppMessageMediaOutcome;
 typedef Aws::Utils::Outcome<PublishWhatsAppFlowResult, SocialMessagingError> PublishWhatsAppFlowOutcome;
 typedef Aws::Utils::Outcome<PutWhatsAppBusinessAccountEventDestinationsResult, SocialMessagingError>
@@ -175,6 +183,7 @@ typedef Aws::Utils::Outcome<UpdateLinkedWhatsAppBusinessAccountPhoneNumberResult
 typedef Aws::Utils::Outcome<UpdateWhatsAppFlowResult, SocialMessagingError> UpdateWhatsAppFlowOutcome;
 typedef Aws::Utils::Outcome<UpdateWhatsAppFlowAssetsResult, SocialMessagingError> UpdateWhatsAppFlowAssetsOutcome;
 typedef Aws::Utils::Outcome<UpdateWhatsAppMessageTemplateResult, SocialMessagingError> UpdateWhatsAppMessageTemplateOutcome;
+typedef Aws::Utils::Outcome<UpdateWhatsAppUsernameResult, SocialMessagingError> UpdateWhatsAppUsernameOutcome;
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
@@ -187,6 +196,7 @@ typedef std::future<CreateWhatsAppMessageTemplateMediaOutcome> CreateWhatsAppMes
 typedef std::future<DeleteWhatsAppFlowOutcome> DeleteWhatsAppFlowOutcomeCallable;
 typedef std::future<DeleteWhatsAppMessageMediaOutcome> DeleteWhatsAppMessageMediaOutcomeCallable;
 typedef std::future<DeleteWhatsAppMessageTemplateOutcome> DeleteWhatsAppMessageTemplateOutcomeCallable;
+typedef std::future<DeleteWhatsAppUsernameOutcome> DeleteWhatsAppUsernameOutcomeCallable;
 typedef std::future<DeprecateWhatsAppFlowOutcome> DeprecateWhatsAppFlowOutcomeCallable;
 typedef std::future<DisassociateWhatsAppBusinessAccountOutcome> DisassociateWhatsAppBusinessAccountOutcomeCallable;
 typedef std::future<GetLinkedWhatsAppBusinessAccountOutcome> GetLinkedWhatsAppBusinessAccountOutcomeCallable;
@@ -203,6 +213,7 @@ typedef std::future<ListWhatsAppFlowAssetsOutcome> ListWhatsAppFlowAssetsOutcome
 typedef std::future<ListWhatsAppFlowsOutcome> ListWhatsAppFlowsOutcomeCallable;
 typedef std::future<ListWhatsAppMessageTemplatesOutcome> ListWhatsAppMessageTemplatesOutcomeCallable;
 typedef std::future<ListWhatsAppTemplateLibraryOutcome> ListWhatsAppTemplateLibraryOutcomeCallable;
+typedef std::future<ListWhatsAppUsernameSuggestionsOutcome> ListWhatsAppUsernameSuggestionsOutcomeCallable;
 typedef std::future<PostWhatsAppMessageMediaOutcome> PostWhatsAppMessageMediaOutcomeCallable;
 typedef std::future<PublishWhatsAppFlowOutcome> PublishWhatsAppFlowOutcomeCallable;
 typedef std::future<PutWhatsAppBusinessAccountEventDestinationsOutcome> PutWhatsAppBusinessAccountEventDestinationsOutcomeCallable;
@@ -216,6 +227,7 @@ typedef std::future<UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutcome> Updat
 typedef std::future<UpdateWhatsAppFlowOutcome> UpdateWhatsAppFlowOutcomeCallable;
 typedef std::future<UpdateWhatsAppFlowAssetsOutcome> UpdateWhatsAppFlowAssetsOutcomeCallable;
 typedef std::future<UpdateWhatsAppMessageTemplateOutcome> UpdateWhatsAppMessageTemplateOutcomeCallable;
+typedef std::future<UpdateWhatsAppUsernameOutcome> UpdateWhatsAppUsernameOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
 
@@ -254,6 +266,9 @@ typedef std::function<void(const SocialMessagingClient*, const Model::DeleteWhat
                            const Model::DeleteWhatsAppMessageTemplateOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteWhatsAppMessageTemplateResponseReceivedHandler;
+typedef std::function<void(const SocialMessagingClient*, const Model::DeleteWhatsAppUsernameRequest&,
+                           const Model::DeleteWhatsAppUsernameOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteWhatsAppUsernameResponseReceivedHandler;
 typedef std::function<void(const SocialMessagingClient*, const Model::DeprecateWhatsAppFlowRequest&,
                            const Model::DeprecateWhatsAppFlowOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeprecateWhatsAppFlowResponseReceivedHandler;
@@ -308,6 +323,10 @@ typedef std::function<void(const SocialMessagingClient*, const Model::ListWhatsA
 typedef std::function<void(const SocialMessagingClient*, const Model::ListWhatsAppTemplateLibraryRequest&,
                            const Model::ListWhatsAppTemplateLibraryOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListWhatsAppTemplateLibraryResponseReceivedHandler;
+typedef std::function<void(const SocialMessagingClient*, const Model::ListWhatsAppUsernameSuggestionsRequest&,
+                           const Model::ListWhatsAppUsernameSuggestionsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListWhatsAppUsernameSuggestionsResponseReceivedHandler;
 typedef std::function<void(const SocialMessagingClient*, const Model::PostWhatsAppMessageMediaRequest&,
                            const Model::PostWhatsAppMessageMediaOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PostWhatsAppMessageMediaResponseReceivedHandler;
@@ -351,6 +370,9 @@ typedef std::function<void(const SocialMessagingClient*, const Model::UpdateWhat
                            const Model::UpdateWhatsAppMessageTemplateOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateWhatsAppMessageTemplateResponseReceivedHandler;
+typedef std::function<void(const SocialMessagingClient*, const Model::UpdateWhatsAppUsernameRequest&,
+                           const Model::UpdateWhatsAppUsernameOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateWhatsAppUsernameResponseReceivedHandler;
 /* End of service model async handlers definitions */
 }  // namespace SocialMessaging
 }  // namespace Aws

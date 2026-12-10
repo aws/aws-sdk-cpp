@@ -94,6 +94,10 @@ Aws::String CreateTargetGroupRequest::SerializePayload() const {
     ss << "TargetControlPort=" << m_targetControlPort << "&";
   }
 
+  if (m_quicCidEncryptionEnabledHasBeenSet) {
+    ss << "QuicCidEncryptionEnabled=" << std::boolalpha << m_quicCidEncryptionEnabled << "&";
+  }
+
   ss << "Version=2015-12-01";
   return ss.str();
 }

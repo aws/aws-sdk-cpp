@@ -30,4 +30,10 @@ void ListClustersRequest::AddQueryStringParameters(URI& uri) const {
     uri.AddQueryStringParameter("next-token", ss.str());
     ss.str("");
   }
+
+  if (m_includeDeletedHasBeenSet) {
+    ss << m_includeDeleted;
+    uri.AddQueryStringParameter("include-deleted", ss.str());
+    ss.str("");
+  }
 }

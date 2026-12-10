@@ -35,8 +35,9 @@ class MultiRegionProperties {
 
   ///@{
   /**
-   * <p>The Region that serves as the witness region for a multi-Region cluster. The
-   * witness Region helps maintain cluster consistency and quorum.</p>
+   * <p>The Amazon Web Services Region that serves as the witness region for a
+   * multi-Region cluster. The witness Region helps maintain cluster consistency and
+   * quorum.</p>
    */
   inline const Aws::String& GetWitnessRegion() const { return m_witnessRegion; }
   inline bool WitnessRegionHasBeenSet() const { return m_witnessRegionHasBeenSet; }
@@ -55,7 +56,8 @@ class MultiRegionProperties {
   ///@{
   /**
    * <p>The set of peered clusters that form the multi-Region cluster configuration.
-   * Each peered cluster represents a database instance in a different Region.</p>
+   * Each peered cluster represents a database instance in a different Amazon Web
+   * Services Region.</p>
    */
   inline const Aws::Vector<Aws::String>& GetClusters() const { return m_clusters; }
   inline bool ClustersHasBeenSet() const { return m_clustersHasBeenSet; }

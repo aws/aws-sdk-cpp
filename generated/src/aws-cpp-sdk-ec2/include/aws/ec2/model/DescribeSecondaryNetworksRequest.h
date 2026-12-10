@@ -70,7 +70,7 @@ class DescribeSecondaryNetworksRequest : public EC2Request {
    * – The ID of the Amazon Web Services account that owns the secondary network.</p>
    * </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary
    * network.</p> </li> <li> <p> <code>secondary-network-arn</code> – The ARN of the
-   * secondary network.</p> </li> <li> <p> <code>state</code> – The state of the
+   * secondary network.</p> </li> <li> <p> <code>state</code> ��� The state of the
    * secondary network (<code>create-in-progress</code> |
    * <code>create-complete</code> | <code>create-failed</code> |
    * <code>delete-in-progress</code> | <code>delete-complete</code> |

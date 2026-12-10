@@ -148,6 +148,25 @@ class SendAgreementPaymentRequestRequest : public AgreementServiceRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>An optional description to include on the invoice generated for the payment
+   * request.</p>
+   */
+  inline const Aws::String& GetInvoiceDescription() const { return m_invoiceDescription; }
+  inline bool InvoiceDescriptionHasBeenSet() const { return m_invoiceDescriptionHasBeenSet; }
+  template <typename InvoiceDescriptionT = Aws::String>
+  void SetInvoiceDescription(InvoiceDescriptionT&& value) {
+    m_invoiceDescriptionHasBeenSet = true;
+    m_invoiceDescription = std::forward<InvoiceDescriptionT>(value);
+  }
+  template <typename InvoiceDescriptionT = Aws::String>
+  SendAgreementPaymentRequestRequest& WithInvoiceDescription(InvoiceDescriptionT&& value) {
+    SetInvoiceDescription(std::forward<InvoiceDescriptionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
@@ -160,12 +179,15 @@ class SendAgreementPaymentRequestRequest : public AgreementServiceRequest {
   Aws::String m_chargeAmount;
 
   Aws::String m_description;
+
+  Aws::String m_invoiceDescription;
   bool m_clientTokenHasBeenSet = true;
   bool m_agreementIdHasBeenSet = false;
   bool m_termIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_chargeAmountHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_invoiceDescriptionHasBeenSet = false;
 };
 
 }  // namespace Model

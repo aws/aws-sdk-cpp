@@ -35,25 +35,6 @@ class ListServicePrincipalNamesRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html">CreateDirectoryRegistration</a>.</p>
-   */
-  inline const Aws::String& GetDirectoryRegistrationArn() const { return m_directoryRegistrationArn; }
-  inline bool DirectoryRegistrationArnHasBeenSet() const { return m_directoryRegistrationArnHasBeenSet; }
-  template <typename DirectoryRegistrationArnT = Aws::String>
-  void SetDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
-    m_directoryRegistrationArnHasBeenSet = true;
-    m_directoryRegistrationArn = std::forward<DirectoryRegistrationArnT>(value);
-  }
-  template <typename DirectoryRegistrationArnT = Aws::String>
-  ListServicePrincipalNamesRequest& WithDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
-    SetDirectoryRegistrationArn(std::forward<DirectoryRegistrationArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Use this parameter when paginating results to specify the maximum number of
    * items to return in the response on each page. If additional items exist beyond
    * the number you specify, the <code>NextToken</code> element is sent in the
@@ -91,15 +72,34 @@ class ListServicePrincipalNamesRequest : public PcaConnectorAdRequest {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_directoryRegistrationArn;
 
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html">CreateDirectoryRegistration</a>.</p>
+   */
+  inline const Aws::String& GetDirectoryRegistrationArn() const { return m_directoryRegistrationArn; }
+  inline bool DirectoryRegistrationArnHasBeenSet() const { return m_directoryRegistrationArnHasBeenSet; }
+  template <typename DirectoryRegistrationArnT = Aws::String>
+  void SetDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
+    m_directoryRegistrationArnHasBeenSet = true;
+    m_directoryRegistrationArn = std::forward<DirectoryRegistrationArnT>(value);
+  }
+  template <typename DirectoryRegistrationArnT = Aws::String>
+  ListServicePrincipalNamesRequest& WithDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
+    SetDirectoryRegistrationArn(std::forward<DirectoryRegistrationArnT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   int m_maxResults{0};
 
   Aws::String m_nextToken;
-  bool m_directoryRegistrationArnHasBeenSet = false;
+
+  Aws::String m_directoryRegistrationArn;
   bool m_maxResultsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_directoryRegistrationArnHasBeenSet = false;
 };
 
 }  // namespace Model

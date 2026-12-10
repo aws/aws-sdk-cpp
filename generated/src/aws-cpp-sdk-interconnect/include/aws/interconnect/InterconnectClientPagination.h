@@ -9,6 +9,7 @@
 #include <aws/interconnect/model/ListAttachPointsPaginationTraits.h>
 #include <aws/interconnect/model/ListConnectionsPaginationTraits.h>
 #include <aws/interconnect/model/ListEnvironmentsPaginationTraits.h>
+#include <aws/interconnect/model/ListPartnerAvailabilitySearchesPaginationTraits.h>
 
 namespace Aws {
 namespace Interconnect {
@@ -19,6 +20,9 @@ using ListConnectionsPaginator = Aws::Utils::Pagination::Paginator<InterconnectC
                                                                    Pagination::ListConnectionsPaginationTraits<InterconnectClient>>;
 using ListEnvironmentsPaginator = Aws::Utils::Pagination::Paginator<InterconnectClient, Model::ListEnvironmentsRequest,
                                                                     Pagination::ListEnvironmentsPaginationTraits<InterconnectClient>>;
+using ListPartnerAvailabilitySearchesPaginator =
+    Aws::Utils::Pagination::Paginator<InterconnectClient, Model::ListPartnerAvailabilitySearchesRequest,
+                                      Pagination::ListPartnerAvailabilitySearchesPaginationTraits<InterconnectClient>>;
 
 }  // namespace Interconnect
 }  // namespace Aws

@@ -7,13 +7,17 @@
 #include <aws/marketplace-discovery/MarketplaceDiscovery_EXPORTS.h>
 #include <aws/marketplace-discovery/model/AmazonMachineImageFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/ApiFulfillmentOption.h>
+#include <aws/marketplace-discovery/model/AwsVpcSseConnectFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/CloudFormationFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/ContainerFulfillmentOption.h>
+#include <aws/marketplace-discovery/model/DataAsAServiceFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/DataExchangeFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/Ec2ImageBuilderComponentFulfillmentOption.h>
+#include <aws/marketplace-discovery/model/EcrPublicFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/EksAddOnFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/HelmFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/ProfessionalServicesFulfillmentOption.h>
+#include <aws/marketplace-discovery/model/RtbModuleFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/SaasFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/SageMakerAlgorithmFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/SageMakerModelFulfillmentOption.h>
@@ -269,6 +273,83 @@ class FulfillmentOption {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>An AWS RTB Fabric Module fulfillment option for a module that you attach to
+   * your AWS RTB Fabric links.</p>
+   */
+  inline const RtbModuleFulfillmentOption& GetRtbModuleFulfillmentOption() const { return m_rtbModuleFulfillmentOption; }
+  inline bool RtbModuleFulfillmentOptionHasBeenSet() const { return m_rtbModuleFulfillmentOptionHasBeenSet; }
+  template <typename RtbModuleFulfillmentOptionT = RtbModuleFulfillmentOption>
+  void SetRtbModuleFulfillmentOption(RtbModuleFulfillmentOptionT&& value) {
+    m_rtbModuleFulfillmentOptionHasBeenSet = true;
+    m_rtbModuleFulfillmentOption = std::forward<RtbModuleFulfillmentOptionT>(value);
+  }
+  template <typename RtbModuleFulfillmentOptionT = RtbModuleFulfillmentOption>
+  FulfillmentOption& WithRtbModuleFulfillmentOption(RtbModuleFulfillmentOptionT&& value) {
+    SetRtbModuleFulfillmentOption(std::forward<RtbModuleFulfillmentOptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>An Amazon ECR Public fulfillment option for container images that you pull
+   * from Amazon ECR Public.</p>
+   */
+  inline const EcrPublicFulfillmentOption& GetEcrPublicFulfillmentOption() const { return m_ecrPublicFulfillmentOption; }
+  inline bool EcrPublicFulfillmentOptionHasBeenSet() const { return m_ecrPublicFulfillmentOptionHasBeenSet; }
+  template <typename EcrPublicFulfillmentOptionT = EcrPublicFulfillmentOption>
+  void SetEcrPublicFulfillmentOption(EcrPublicFulfillmentOptionT&& value) {
+    m_ecrPublicFulfillmentOptionHasBeenSet = true;
+    m_ecrPublicFulfillmentOption = std::forward<EcrPublicFulfillmentOptionT>(value);
+  }
+  template <typename EcrPublicFulfillmentOptionT = EcrPublicFulfillmentOption>
+  FulfillmentOption& WithEcrPublicFulfillmentOption(EcrPublicFulfillmentOptionT&& value) {
+    SetEcrPublicFulfillmentOption(std::forward<EcrPublicFulfillmentOptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A Data as a Service fulfillment option for data that the seller delivers to
+   * you as a service.</p>
+   */
+  inline const DataAsAServiceFulfillmentOption& GetDataAsAServiceFulfillmentOption() const { return m_dataAsAServiceFulfillmentOption; }
+  inline bool DataAsAServiceFulfillmentOptionHasBeenSet() const { return m_dataAsAServiceFulfillmentOptionHasBeenSet; }
+  template <typename DataAsAServiceFulfillmentOptionT = DataAsAServiceFulfillmentOption>
+  void SetDataAsAServiceFulfillmentOption(DataAsAServiceFulfillmentOptionT&& value) {
+    m_dataAsAServiceFulfillmentOptionHasBeenSet = true;
+    m_dataAsAServiceFulfillmentOption = std::forward<DataAsAServiceFulfillmentOptionT>(value);
+  }
+  template <typename DataAsAServiceFulfillmentOptionT = DataAsAServiceFulfillmentOption>
+  FulfillmentOption& WithDataAsAServiceFulfillmentOption(DataAsAServiceFulfillmentOptionT&& value) {
+    SetDataAsAServiceFulfillmentOption(std::forward<DataAsAServiceFulfillmentOptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>An AWS VPC SSE Connect fulfillment option.</p>
+   */
+  inline const AwsVpcSseConnectFulfillmentOption& GetAwsVpcSseConnectFulfillmentOption() const {
+    return m_awsVpcSseConnectFulfillmentOption;
+  }
+  inline bool AwsVpcSseConnectFulfillmentOptionHasBeenSet() const { return m_awsVpcSseConnectFulfillmentOptionHasBeenSet; }
+  template <typename AwsVpcSseConnectFulfillmentOptionT = AwsVpcSseConnectFulfillmentOption>
+  void SetAwsVpcSseConnectFulfillmentOption(AwsVpcSseConnectFulfillmentOptionT&& value) {
+    m_awsVpcSseConnectFulfillmentOptionHasBeenSet = true;
+    m_awsVpcSseConnectFulfillmentOption = std::forward<AwsVpcSseConnectFulfillmentOptionT>(value);
+  }
+  template <typename AwsVpcSseConnectFulfillmentOptionT = AwsVpcSseConnectFulfillmentOption>
+  FulfillmentOption& WithAwsVpcSseConnectFulfillmentOption(AwsVpcSseConnectFulfillmentOptionT&& value) {
+    SetAwsVpcSseConnectFulfillmentOption(std::forward<AwsVpcSseConnectFulfillmentOptionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   AmazonMachineImageFulfillmentOption m_amazonMachineImageFulfillmentOption;
 
@@ -293,6 +374,14 @@ class FulfillmentOption {
   SageMakerAlgorithmFulfillmentOption m_sageMakerAlgorithmFulfillmentOption;
 
   SageMakerModelFulfillmentOption m_sageMakerModelFulfillmentOption;
+
+  RtbModuleFulfillmentOption m_rtbModuleFulfillmentOption;
+
+  EcrPublicFulfillmentOption m_ecrPublicFulfillmentOption;
+
+  DataAsAServiceFulfillmentOption m_dataAsAServiceFulfillmentOption;
+
+  AwsVpcSseConnectFulfillmentOption m_awsVpcSseConnectFulfillmentOption;
   bool m_amazonMachineImageFulfillmentOptionHasBeenSet = false;
   bool m_apiFulfillmentOptionHasBeenSet = false;
   bool m_cloudFormationFulfillmentOptionHasBeenSet = false;
@@ -305,6 +394,10 @@ class FulfillmentOption {
   bool m_saasFulfillmentOptionHasBeenSet = false;
   bool m_sageMakerAlgorithmFulfillmentOptionHasBeenSet = false;
   bool m_sageMakerModelFulfillmentOptionHasBeenSet = false;
+  bool m_rtbModuleFulfillmentOptionHasBeenSet = false;
+  bool m_ecrPublicFulfillmentOptionHasBeenSet = false;
+  bool m_dataAsAServiceFulfillmentOptionHasBeenSet = false;
+  bool m_awsVpcSseConnectFulfillmentOptionHasBeenSet = false;
 };
 
 }  // namespace Model

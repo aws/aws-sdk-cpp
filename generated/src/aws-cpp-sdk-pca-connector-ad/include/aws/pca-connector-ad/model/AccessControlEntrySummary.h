@@ -37,43 +37,6 @@ class AccessControlEntrySummary {
 
   ///@{
   /**
-   * <p>Allow or deny an Active Directory group from enrolling and autoenrolling
-   * certificates issued against a template.</p>
-   */
-  inline const AccessRights& GetAccessRights() const { return m_accessRights; }
-  inline bool AccessRightsHasBeenSet() const { return m_accessRightsHasBeenSet; }
-  template <typename AccessRightsT = AccessRights>
-  void SetAccessRights(AccessRightsT&& value) {
-    m_accessRightsHasBeenSet = true;
-    m_accessRights = std::forward<AccessRightsT>(value);
-  }
-  template <typename AccessRightsT = AccessRights>
-  AccessControlEntrySummary& WithAccessRights(AccessRightsT&& value) {
-    SetAccessRights(std::forward<AccessRightsT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The date and time that the Access Control Entry was created.</p>
-   */
-  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
-  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  void SetCreatedAt(CreatedAtT&& value) {
-    m_createdAtHasBeenSet = true;
-    m_createdAt = std::forward<CreatedAtT>(value);
-  }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  AccessControlEntrySummary& WithCreatedAt(CreatedAtT&& value) {
-    SetCreatedAt(std::forward<CreatedAtT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Name of the Active Directory group. This name does not need to match the
    * group name in Active Directory.</p>
    */
@@ -112,6 +75,25 @@ class AccessControlEntrySummary {
 
   ///@{
   /**
+   * <p>Allow or deny an Active Directory group from enrolling and autoenrolling
+   * certificates issued against a template.</p>
+   */
+  inline const AccessRights& GetAccessRights() const { return m_accessRights; }
+  inline bool AccessRightsHasBeenSet() const { return m_accessRightsHasBeenSet; }
+  template <typename AccessRightsT = AccessRights>
+  void SetAccessRights(AccessRightsT&& value) {
+    m_accessRightsHasBeenSet = true;
+    m_accessRights = std::forward<AccessRightsT>(value);
+  }
+  template <typename AccessRightsT = AccessRights>
+  AccessControlEntrySummary& WithAccessRights(AccessRightsT&& value) {
+    SetAccessRights(std::forward<AccessRightsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The Amazon Resource Name (ARN) that was returned when you called <a
    * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.
    * </p>
@@ -126,6 +108,24 @@ class AccessControlEntrySummary {
   template <typename TemplateArnT = Aws::String>
   AccessControlEntrySummary& WithTemplateArn(TemplateArnT&& value) {
     SetTemplateArn(std::forward<TemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The date and time that the Access Control Entry was created.</p>
+   */
+  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
+  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  void SetCreatedAt(CreatedAtT&& value) {
+    m_createdAtHasBeenSet = true;
+    m_createdAt = std::forward<CreatedAtT>(value);
+  }
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  AccessControlEntrySummary& WithCreatedAt(CreatedAtT&& value) {
+    SetCreatedAt(std::forward<CreatedAtT>(value));
     return *this;
   }
   ///@}
@@ -148,22 +148,22 @@ class AccessControlEntrySummary {
   }
   ///@}
  private:
-  AccessRights m_accessRights;
-
-  Aws::Utils::DateTime m_createdAt{};
-
   Aws::String m_groupDisplayName;
 
   Aws::String m_groupSecurityIdentifier;
 
+  AccessRights m_accessRights;
+
   Aws::String m_templateArn;
 
+  Aws::Utils::DateTime m_createdAt{};
+
   Aws::Utils::DateTime m_updatedAt{};
-  bool m_accessRightsHasBeenSet = false;
-  bool m_createdAtHasBeenSet = false;
   bool m_groupDisplayNameHasBeenSet = false;
   bool m_groupSecurityIdentifierHasBeenSet = false;
+  bool m_accessRightsHasBeenSet = false;
   bool m_templateArnHasBeenSet = false;
+  bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
 };
 

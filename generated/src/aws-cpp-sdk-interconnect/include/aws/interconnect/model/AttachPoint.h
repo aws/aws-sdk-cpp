@@ -20,8 +20,9 @@ namespace Interconnect {
 namespace Model {
 
 /**
- * <p>Identifies an attach point to use with a Connection.</p><p><h3>See Also:</h3>
- * <a
+ * <p>A generalization of an Amazon Web Services network location to which a
+ * <a>Connection</a> can be attached.</p> <p>Currently, the only supported type of
+ * AttachPoint is a DirectConnect Gateway.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/AttachPoint">AWS
  * API Reference</a></p>
  */

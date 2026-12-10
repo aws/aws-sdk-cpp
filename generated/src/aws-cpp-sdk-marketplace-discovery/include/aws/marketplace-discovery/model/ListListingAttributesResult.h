@@ -55,7 +55,8 @@ class ListListingAttributesResult {
 
   ///@{
   /**
-   * <p>The requested attributes. Each entry contains one attribute type.</p>
+   * <p>The requested attributes. Each entry contains one attribute type.</p> <p>The
+   * order of attribute types in this list is not guaranteed.</p>
    */
   inline const Aws::Vector<ListingAttributeResults>& GetListingAttributes() const { return m_listingAttributes; }
   template <typename ListingAttributesT = Aws::Vector<ListingAttributeResults>>

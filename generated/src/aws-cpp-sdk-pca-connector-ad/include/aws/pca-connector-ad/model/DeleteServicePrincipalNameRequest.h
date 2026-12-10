@@ -30,25 +30,6 @@ class DeleteServicePrincipalNameRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p> The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html">CreateConnector</a>.</p>
-   */
-  inline const Aws::String& GetConnectorArn() const { return m_connectorArn; }
-  inline bool ConnectorArnHasBeenSet() const { return m_connectorArnHasBeenSet; }
-  template <typename ConnectorArnT = Aws::String>
-  void SetConnectorArn(ConnectorArnT&& value) {
-    m_connectorArnHasBeenSet = true;
-    m_connectorArn = std::forward<ConnectorArnT>(value);
-  }
-  template <typename ConnectorArnT = Aws::String>
-  DeleteServicePrincipalNameRequest& WithConnectorArn(ConnectorArnT&& value) {
-    SetConnectorArn(std::forward<ConnectorArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The Amazon Resource Name (ARN) that was returned when you called <a
    * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html">CreateDirectoryRegistration</a>.</p>
    */
@@ -65,12 +46,31 @@ class DeleteServicePrincipalNameRequest : public PcaConnectorAdRequest {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_connectorArn;
 
+  ///@{
+  /**
+   * <p> The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html">CreateConnector</a>.</p>
+   */
+  inline const Aws::String& GetConnectorArn() const { return m_connectorArn; }
+  inline bool ConnectorArnHasBeenSet() const { return m_connectorArnHasBeenSet; }
+  template <typename ConnectorArnT = Aws::String>
+  void SetConnectorArn(ConnectorArnT&& value) {
+    m_connectorArnHasBeenSet = true;
+    m_connectorArn = std::forward<ConnectorArnT>(value);
+  }
+  template <typename ConnectorArnT = Aws::String>
+  DeleteServicePrincipalNameRequest& WithConnectorArn(ConnectorArnT&& value) {
+    SetConnectorArn(std::forward<ConnectorArnT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_directoryRegistrationArn;
-  bool m_connectorArnHasBeenSet = false;
+
+  Aws::String m_connectorArn;
   bool m_directoryRegistrationArnHasBeenSet = false;
+  bool m_connectorArnHasBeenSet = false;
 };
 
 }  // namespace Model

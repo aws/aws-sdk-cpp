@@ -19,11 +19,17 @@ namespace DSQL {
  * <p>This is an interface reference for Amazon Aurora DSQL. It contains
  * documentation for one of the programming or command line interfaces you can use
  * to manage Amazon Aurora DSQL.</p> <p>Amazon Aurora DSQL is a serverless,
- * distributed SQL database suitable for workloads of any size. is available in
- * both single-Region and multi-Region configurations, so your clusters and
- * databases are always available even if an Availability Zone or an Amazon Web
- * Services Region are unavailable. lets you focus on using your data to acquire
- * new insights for your business and customers.</p>
+ * distributed SQL database suitable for workloads of any size. Aurora DSQL is
+ * available in both single-Region and multi-Region configurations, so your
+ * clusters and databases are always available even if an Availability Zone or an
+ * Amazon Web Services Region are unavailable. Aurora DSQL lets you focus on using
+ * your data to acquire new insights for your business and customers.</p> <p>To
+ * investigate cluster cost and performance, such as database load, top SQL
+ * statements, and wait events, use Amazon CloudWatch Database Insights. For more
+ * information, see <a
+ * href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/dsql-db-insights.html">Monitoring
+ * Aurora DSQL clusters with Aurora DSQL Database Insights</a> in the <i>Aurora
+ * DSQL User Guide</i>.</p>
  */
 class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
                                 public Aws::Client::ClientWithAsyncTemplateMethods<DSQLClient>,
@@ -102,7 +108,19 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
    * clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster:
    * <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </li> <li> <p>Each
    * peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd>
-   * <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying
+   * <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission,
+   * you can set the cluster's recovery period. You need this permission in the
+   * following cases:</p> <ul> <li> <p>You create an empty cluster and specify
+   * <code>recoveryPeriodInDays</code>.</p> </li> <li> <p>You create a cluster from a
+   * source and the new cluster's recovery period isn't 0 (the default). The new
+   * cluster's recovery period is the value that you specify. If you don't specify
+   * <code>recoveryPeriodInDays</code>, the new cluster copies the source cluster's
+   * recovery period.</p> </li> </ul> <p>Resources:
+   * <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </dd>
+   * <dt>dsql:CreateClusterFromSource</dt> <dd> <p>With this permission, you can
+   * create a cluster from a source cluster's data. You need this permission when you
+   * specify <code>source</code>.</p> <p>Resources: exact ARN of the source
+   * cluster</p> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying
    * <code>multiRegionProperties.witnessRegion</code>, permission to set a witness
    * Region. This permission is checked both in the cluster Region and in the witness
    * Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/ *</code>
@@ -135,18 +153,18 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates a new change data capture (CDC) stream for a cluster. The stream
-   * captures database changes and delivers them to the specified target
+   * <p>Creates a new change data capture (CDC) stream for an Aurora DSQL cluster.
+   * The stream captures database changes and delivers them to the specified target
    * destination.</p> <p> <b>Required permissions</b> </p> <dl>
    * <dt>dsql:CreateStream</dt> <dd> <p>Permission to create a new stream.</p>
    * <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/cluster-id</code>
    * </p> </dd> <dt>iam:PassRole</dt> <dd> <p>Permission to pass the IAM role
-   * specified in the target definition to the service.</p> <p>Resources: ARN of the
-   * IAM role specified in <code>targetDefinition.kinesis.roleArn</code> </p> </dd>
-   * <dt>kms:Decrypt</dt> <dd> <p>Required when the cluster uses a customer managed
-   * KMS key (CMK). Permission to decrypt data using the cluster's CMK.</p>
-   * <p>Resources: ARN of the KMS key used by the cluster</p> </dd> </dl><p><h3>See
-   * Also:</h3>   <a
+   * specified in the target definition to the Aurora DSQL service.</p> <p>Resources:
+   * ARN of the IAM role specified in <code>targetDefinition.kinesis.roleArn</code>
+   * </p> </dd> <dt>kms:Decrypt</dt> <dd> <p>Required when the cluster uses a
+   * customer managed KMS key (CMK). Permission to decrypt data using the cluster's
+   * CMK.</p> <p>Resources: ARN of the KMS key used by the cluster</p> </dd>
+   * </dl><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/CreateStream">AWS
    * API Reference</a></p>
    */
@@ -513,12 +531,22 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>The <i>UpdateCluster</i> API allows you to modify both single-Region and
    * multi-Region cluster configurations. With the <i>multiRegionProperties</i>
-   * parameter, you can add or modify witness Region support and manage peer
-   * relationships with clusters in other Regions.</p>  <p>Note that updating
-   * multi-Region clusters requires additional IAM permissions beyond those needed
-   * for standard cluster updates, as detailed in the Permissions section.</p>
-   *  <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt>
-   * <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources:
+   * parameter, you can set the witness Region and peer clusters of a multi-Region
+   * cluster.</p>  <p> <i>UpdateCluster</i> accepts
+   * <i>multiRegionProperties</i> when a multi-Region cluster is in the
+   * <code>PENDING_SETUP</code> state. After peering completes, <i>UpdateCluster</i>
+   * rejects any request that includes <i>multiRegionProperties</i>. To use a
+   * different witness Region or peer clusters, create a new multi-Region
+   * cluster.</p> <p>Note that updating multi-Region clusters requires additional IAM
+   * permissions beyond those needed for standard cluster updates, as detailed in the
+   * Permissions section.</p>  <p> <b>Required permissions</b> </p> <dl>
+   * <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p>
+   * <p>Resources:
+   * <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+   * </code> </p> </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt>
+   * <dd> <p>With this permission, you can set the cluster's recovery period. You
+   * need this permission when you specify <code>recoveryPeriodInDays</code>.</p>
+   * <p>Resources:
    * <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
    * </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd>
    * <p>Permission to configure multi-Region properties for a cluster.</p>

@@ -142,6 +142,23 @@ class GetAgreementPaymentRequestResult {
 
   ///@{
   /**
+   * <p>The description included on the invoice for the payment request.</p>
+   */
+  inline const Aws::String& GetInvoiceDescription() const { return m_invoiceDescription; }
+  template <typename InvoiceDescriptionT = Aws::String>
+  void SetInvoiceDescription(InvoiceDescriptionT&& value) {
+    m_invoiceDescriptionHasBeenSet = true;
+    m_invoiceDescription = std::forward<InvoiceDescriptionT>(value);
+  }
+  template <typename InvoiceDescriptionT = Aws::String>
+  GetAgreementPaymentRequestResult& WithInvoiceDescription(InvoiceDescriptionT&& value) {
+    SetInvoiceDescription(std::forward<InvoiceDescriptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The unique identifier of the charge created after the payment request is
    * approved. This field is only present for approved payment requests and follows
    * the pattern <code>ch-[a-zA-Z0-9]+</code>.</p>
@@ -189,6 +206,23 @@ class GetAgreementPaymentRequestResult {
   template <typename CurrencyCodeT = Aws::String>
   GetAgreementPaymentRequestResult& WithCurrencyCode(CurrencyCodeT&& value) {
     SetCurrencyCode(std::forward<CurrencyCodeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The unique identifier of the invoice generated for the payment request.</p>
+   */
+  inline const Aws::String& GetInvoiceId() const { return m_invoiceId; }
+  template <typename InvoiceIdT = Aws::String>
+  void SetInvoiceId(InvoiceIdT&& value) {
+    m_invoiceIdHasBeenSet = true;
+    m_invoiceId = std::forward<InvoiceIdT>(value);
+  }
+  template <typename InvoiceIdT = Aws::String>
+  GetAgreementPaymentRequestResult& WithInvoiceId(InvoiceIdT&& value) {
+    SetInvoiceId(std::forward<InvoiceIdT>(value));
     return *this;
   }
   ///@}
@@ -256,11 +290,15 @@ class GetAgreementPaymentRequestResult {
 
   Aws::String m_description;
 
+  Aws::String m_invoiceDescription;
+
   Aws::String m_chargeId;
 
   Aws::String m_chargeAmount;
 
   Aws::String m_currencyCode;
+
+  Aws::String m_invoiceId;
 
   Aws::Utils::DateTime m_createdAt{};
 
@@ -274,9 +312,11 @@ class GetAgreementPaymentRequestResult {
   bool m_statusMessageHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_invoiceDescriptionHasBeenSet = false;
   bool m_chargeIdHasBeenSet = false;
   bool m_chargeAmountHasBeenSet = false;
   bool m_currencyCodeHasBeenSet = false;
+  bool m_invoiceIdHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;

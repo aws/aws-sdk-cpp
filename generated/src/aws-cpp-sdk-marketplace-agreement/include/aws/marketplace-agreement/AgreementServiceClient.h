@@ -623,9 +623,10 @@ class AWS_AGREEMENTSERVICE_API AgreementServiceClient : public Aws::Client::AWSR
   }
 
   /**
-   * <p>Retrieves the approval plans that apply to an agreement request. Only the
-   * acceptor of the agreement request can call this operation. Each approval plan
-   * lists its approval levels and the approvers at each level. Pass the
+   * <p>Retrieves the approval plans that apply to an agreement request. The
+   * acceptor, or the management account or a delegated administrator of the
+   * acceptor's AWS organization, can call this operation. Each approval plan lists
+   * its approval levels and the approvers at each level. Pass the
    * <code>planReference</code> of an approval plan to
    * <code>StartAgreementApprovals</code> to start an agreement approval for
    * it.</p><p><h3>See Also:</h3>   <a

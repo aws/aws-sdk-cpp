@@ -10,6 +10,7 @@
 #include <aws/interconnect/InterconnectPaginationBase.h>
 #include <aws/interconnect/model/ListConnectionsPaginationTraits.h>
 #include <aws/interconnect/model/ListEnvironmentsPaginationTraits.h>
+#include <aws/interconnect/model/ListPartnerAvailabilitySearchesPaginationTraits.h>
 #include <aws/interconnect/model/ListAttachPointsPaginationTraits.h>
 
 #include <aws/testing/AwsCppSdkGTestSuite.h>

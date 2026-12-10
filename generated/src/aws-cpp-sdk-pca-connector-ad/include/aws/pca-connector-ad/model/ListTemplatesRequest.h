@@ -35,25 +35,6 @@ class ListTemplatesRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html">CreateConnector</a>.</p>
-   */
-  inline const Aws::String& GetConnectorArn() const { return m_connectorArn; }
-  inline bool ConnectorArnHasBeenSet() const { return m_connectorArnHasBeenSet; }
-  template <typename ConnectorArnT = Aws::String>
-  void SetConnectorArn(ConnectorArnT&& value) {
-    m_connectorArnHasBeenSet = true;
-    m_connectorArn = std::forward<ConnectorArnT>(value);
-  }
-  template <typename ConnectorArnT = Aws::String>
-  ListTemplatesRequest& WithConnectorArn(ConnectorArnT&& value) {
-    SetConnectorArn(std::forward<ConnectorArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Use this parameter when paginating results to specify the maximum number of
    * items to return in the response on each page. If additional items exist beyond
    * the number you specify, the <code>NextToken</code> element is sent in the
@@ -91,15 +72,34 @@ class ListTemplatesRequest : public PcaConnectorAdRequest {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_connectorArn;
 
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html">CreateConnector</a>.</p>
+   */
+  inline const Aws::String& GetConnectorArn() const { return m_connectorArn; }
+  inline bool ConnectorArnHasBeenSet() const { return m_connectorArnHasBeenSet; }
+  template <typename ConnectorArnT = Aws::String>
+  void SetConnectorArn(ConnectorArnT&& value) {
+    m_connectorArnHasBeenSet = true;
+    m_connectorArn = std::forward<ConnectorArnT>(value);
+  }
+  template <typename ConnectorArnT = Aws::String>
+  ListTemplatesRequest& WithConnectorArn(ConnectorArnT&& value) {
+    SetConnectorArn(std::forward<ConnectorArnT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   int m_maxResults{0};
 
   Aws::String m_nextToken;
-  bool m_connectorArnHasBeenSet = false;
+
+  Aws::String m_connectorArn;
   bool m_maxResultsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_connectorArnHasBeenSet = false;
 };
 
 }  // namespace Model

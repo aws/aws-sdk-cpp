@@ -153,6 +153,45 @@ VariablePaymentTerm& VariablePaymentTerm::operator=(const std::shared_ptr<Aws::C
               else if (initialKeyStr == "configuration") {
                 m_configuration = VariablePaymentTermConfiguration(decoder);
                 m_configurationHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "paymentRequestApprovalStrategies") {
+                auto peekType_0 = decoder->PeekType();
+                if (peekType_0.has_value() &&
+                    (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                  if (peekType_0.value() == CborType::ArrayStart) {
+                    auto listSize_0 = decoder->PopNextArrayStart();
+                    if (listSize_0.has_value()) {
+                      for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                        auto val = decoder->PopNextTextVal();
+                        if (val.has_value()) {
+                          m_paymentRequestApprovalStrategies.push_back(
+                              PaymentRequestApprovalStrategyMapper::GetPaymentRequestApprovalStrategyForName(
+                                  Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len)));
+                        }
+                      }
+                    }
+                  } else  // IndefArrayStart
+                  {
+                    decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType_0 = decoder->PeekType();
+                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                        if (nextType_0.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        m_paymentRequestApprovalStrategies.push_back(
+                            PaymentRequestApprovalStrategyMapper::GetPaymentRequestApprovalStrategyForName(
+                                Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len)));
+                      }
+                    }
+                  }
+                }
+                m_paymentRequestApprovalStrategiesHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -303,6 +342,45 @@ VariablePaymentTerm& VariablePaymentTerm::operator=(const std::shared_ptr<Aws::C
             else if (initialKeyStr == "configuration") {
               m_configuration = VariablePaymentTermConfiguration(decoder);
               m_configurationHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "paymentRequestApprovalStrategies") {
+              auto peekType_0 = decoder->PeekType();
+              if (peekType_0.has_value() &&
+                  (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                if (peekType_0.value() == CborType::ArrayStart) {
+                  auto listSize_0 = decoder->PopNextArrayStart();
+                  if (listSize_0.has_value()) {
+                    for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        m_paymentRequestApprovalStrategies.push_back(
+                            PaymentRequestApprovalStrategyMapper::GetPaymentRequestApprovalStrategyForName(
+                                Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len)));
+                      }
+                    }
+                  }
+                } else  // IndefArrayStart
+                {
+                  decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType_0 = decoder->PeekType();
+                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                      if (nextType_0.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_paymentRequestApprovalStrategies.push_back(
+                          PaymentRequestApprovalStrategyMapper::GetPaymentRequestApprovalStrategyForName(
+                              Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len)));
+                    }
+                  }
+                }
+              }
+              m_paymentRequestApprovalStrategiesHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -334,6 +412,9 @@ void VariablePaymentTerm::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const
   if (m_configurationHasBeenSet) {
     mapSize++;
   }
+  if (m_paymentRequestApprovalStrategiesHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -360,6 +441,15 @@ void VariablePaymentTerm::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const
   if (m_configurationHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("configuration"));
     m_configuration.CborEncode(encoder);
+  }
+
+  if (m_paymentRequestApprovalStrategiesHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("paymentRequestApprovalStrategies"));
+    encoder.WriteArrayStart(m_paymentRequestApprovalStrategies.size());
+    for (const auto& item_0 : m_paymentRequestApprovalStrategies) {
+      encoder.WriteText(
+          Aws::Crt::ByteCursorFromCString(PaymentRequestApprovalStrategyMapper::GetNameForPaymentRequestApprovalStrategy(item_0).c_str()));
+    }
   }
 }
 

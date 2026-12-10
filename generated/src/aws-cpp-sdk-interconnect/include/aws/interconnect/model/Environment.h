@@ -24,11 +24,12 @@ namespace Interconnect {
 namespace Model {
 
 /**
- * <p>Defines the logical topology that an AWS Interconnect Connection is created
- * upon.</p> <p>Specifically, an Environment defines the partner The remote Cloud
- * Service Provider of this resource. or The remote Last Mile Provider of this
- * resource. and the region or location specification to which an AWS Interconnect
- * Connection can be made.</p><p><h3>See Also:</h3>   <a
+ * <p>Defines the logical topology that an Amazon Web Services Interconnect
+ * <a>Connection</a> is created upon.</p> <p>Specifically, an Environment defines
+ * the partner The remote Cloud Service Provider of this resource. or The remote
+ * Last Mile Provider of this resource. and the region or location specification to
+ * which an Amazon Web Services Interconnect Connection can be made.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/Environment">AWS
  * API Reference</a></p>
  */

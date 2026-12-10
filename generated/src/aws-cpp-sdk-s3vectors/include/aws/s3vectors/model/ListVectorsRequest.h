@@ -86,7 +86,7 @@ class ListVectorsRequest : public S3VectorsRequest {
   /**
    * <p>The maximum number of vectors to return on a page.</p> <p>If you don't
    * specify <code>maxResults</code>, the <code>ListVectors</code> operation uses a
-   * default value of 500.</p> <p>If the processed dataset size exceeds 1 MB before
+   * default value of 500.</p> <p>If the processed dataset size exceeds 60 MB before
    * reaching the <code>maxResults</code> value, the operation stops and returns the
    * vectors that are retrieved up to that point, along with a <code>nextToken</code>
    * that you can use in a subsequent request to retrieve the next set of

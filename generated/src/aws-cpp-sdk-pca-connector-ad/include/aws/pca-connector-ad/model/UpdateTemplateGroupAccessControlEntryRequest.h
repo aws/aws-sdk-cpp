@@ -31,38 +31,19 @@ class UpdateTemplateGroupAccessControlEntryRequest : public PcaConnectorAdReques
 
   ///@{
   /**
-   * <p>Allow or deny permissions for an Active Directory group to enroll or
-   * autoenroll certificates for a template.</p>
+   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.</p>
    */
-  inline const AccessRights& GetAccessRights() const { return m_accessRights; }
-  inline bool AccessRightsHasBeenSet() const { return m_accessRightsHasBeenSet; }
-  template <typename AccessRightsT = AccessRights>
-  void SetAccessRights(AccessRightsT&& value) {
-    m_accessRightsHasBeenSet = true;
-    m_accessRights = std::forward<AccessRightsT>(value);
+  inline const Aws::String& GetTemplateArn() const { return m_templateArn; }
+  inline bool TemplateArnHasBeenSet() const { return m_templateArnHasBeenSet; }
+  template <typename TemplateArnT = Aws::String>
+  void SetTemplateArn(TemplateArnT&& value) {
+    m_templateArnHasBeenSet = true;
+    m_templateArn = std::forward<TemplateArnT>(value);
   }
-  template <typename AccessRightsT = AccessRights>
-  UpdateTemplateGroupAccessControlEntryRequest& WithAccessRights(AccessRightsT&& value) {
-    SetAccessRights(std::forward<AccessRightsT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Name of the Active Directory group. This name does not need to match the
-   * group name in Active Directory.</p>
-   */
-  inline const Aws::String& GetGroupDisplayName() const { return m_groupDisplayName; }
-  inline bool GroupDisplayNameHasBeenSet() const { return m_groupDisplayNameHasBeenSet; }
-  template <typename GroupDisplayNameT = Aws::String>
-  void SetGroupDisplayName(GroupDisplayNameT&& value) {
-    m_groupDisplayNameHasBeenSet = true;
-    m_groupDisplayName = std::forward<GroupDisplayNameT>(value);
-  }
-  template <typename GroupDisplayNameT = Aws::String>
-  UpdateTemplateGroupAccessControlEntryRequest& WithGroupDisplayName(GroupDisplayNameT&& value) {
-    SetGroupDisplayName(std::forward<GroupDisplayNameT>(value));
+  template <typename TemplateArnT = Aws::String>
+  UpdateTemplateGroupAccessControlEntryRequest& WithTemplateArn(TemplateArnT&& value) {
+    SetTemplateArn(std::forward<TemplateArnT>(value));
     return *this;
   }
   ///@}
@@ -88,34 +69,53 @@ class UpdateTemplateGroupAccessControlEntryRequest : public PcaConnectorAdReques
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.</p>
+   * <p>Name of the Active Directory group. This name does not need to match the
+   * group name in Active Directory.</p>
    */
-  inline const Aws::String& GetTemplateArn() const { return m_templateArn; }
-  inline bool TemplateArnHasBeenSet() const { return m_templateArnHasBeenSet; }
-  template <typename TemplateArnT = Aws::String>
-  void SetTemplateArn(TemplateArnT&& value) {
-    m_templateArnHasBeenSet = true;
-    m_templateArn = std::forward<TemplateArnT>(value);
+  inline const Aws::String& GetGroupDisplayName() const { return m_groupDisplayName; }
+  inline bool GroupDisplayNameHasBeenSet() const { return m_groupDisplayNameHasBeenSet; }
+  template <typename GroupDisplayNameT = Aws::String>
+  void SetGroupDisplayName(GroupDisplayNameT&& value) {
+    m_groupDisplayNameHasBeenSet = true;
+    m_groupDisplayName = std::forward<GroupDisplayNameT>(value);
   }
-  template <typename TemplateArnT = Aws::String>
-  UpdateTemplateGroupAccessControlEntryRequest& WithTemplateArn(TemplateArnT&& value) {
-    SetTemplateArn(std::forward<TemplateArnT>(value));
+  template <typename GroupDisplayNameT = Aws::String>
+  UpdateTemplateGroupAccessControlEntryRequest& WithGroupDisplayName(GroupDisplayNameT&& value) {
+    SetGroupDisplayName(std::forward<GroupDisplayNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Allow or deny permissions for an Active Directory group to enroll or
+   * autoenroll certificates for a template.</p>
+   */
+  inline const AccessRights& GetAccessRights() const { return m_accessRights; }
+  inline bool AccessRightsHasBeenSet() const { return m_accessRightsHasBeenSet; }
+  template <typename AccessRightsT = AccessRights>
+  void SetAccessRights(AccessRightsT&& value) {
+    m_accessRightsHasBeenSet = true;
+    m_accessRights = std::forward<AccessRightsT>(value);
+  }
+  template <typename AccessRightsT = AccessRights>
+  UpdateTemplateGroupAccessControlEntryRequest& WithAccessRights(AccessRightsT&& value) {
+    SetAccessRights(std::forward<AccessRightsT>(value));
     return *this;
   }
   ///@}
  private:
-  AccessRights m_accessRights;
-
-  Aws::String m_groupDisplayName;
+  Aws::String m_templateArn;
 
   Aws::String m_groupSecurityIdentifier;
 
-  Aws::String m_templateArn;
-  bool m_accessRightsHasBeenSet = false;
-  bool m_groupDisplayNameHasBeenSet = false;
-  bool m_groupSecurityIdentifierHasBeenSet = false;
+  Aws::String m_groupDisplayName;
+
+  AccessRights m_accessRights;
   bool m_templateArnHasBeenSet = false;
+  bool m_groupSecurityIdentifierHasBeenSet = false;
+  bool m_groupDisplayNameHasBeenSet = false;
+  bool m_accessRightsHasBeenSet = false;
 };
 
 }  // namespace Model

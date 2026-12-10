@@ -20,8 +20,8 @@ namespace Interconnect {
 namespace Model {
 
 /**
- * <p>Describes the respective AWS Interconnect Partner organization.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>Describes the respective Amazon Web Services Interconnect Partner
+ * organization.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/Provider">AWS
  * API Reference</a></p>
  */

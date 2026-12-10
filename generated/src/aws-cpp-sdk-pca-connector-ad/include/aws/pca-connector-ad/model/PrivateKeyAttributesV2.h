@@ -35,24 +35,16 @@ class PrivateKeyAttributesV2 {
 
   ///@{
   /**
-   * <p>Defines the cryptographic providers used to generate the private key.</p>
+   * <p>Set the minimum key length of the private key.</p>
    */
-  inline const Aws::Vector<Aws::String>& GetCryptoProviders() const { return m_cryptoProviders; }
-  inline bool CryptoProvidersHasBeenSet() const { return m_cryptoProvidersHasBeenSet; }
-  template <typename CryptoProvidersT = Aws::Vector<Aws::String>>
-  void SetCryptoProviders(CryptoProvidersT&& value) {
-    m_cryptoProvidersHasBeenSet = true;
-    m_cryptoProviders = std::forward<CryptoProvidersT>(value);
+  inline int GetMinimalKeyLength() const { return m_minimalKeyLength; }
+  inline bool MinimalKeyLengthHasBeenSet() const { return m_minimalKeyLengthHasBeenSet; }
+  inline void SetMinimalKeyLength(int value) {
+    m_minimalKeyLengthHasBeenSet = true;
+    m_minimalKeyLength = value;
   }
-  template <typename CryptoProvidersT = Aws::Vector<Aws::String>>
-  PrivateKeyAttributesV2& WithCryptoProviders(CryptoProvidersT&& value) {
-    SetCryptoProviders(std::forward<CryptoProvidersT>(value));
-    return *this;
-  }
-  template <typename CryptoProvidersT = Aws::String>
-  PrivateKeyAttributesV2& AddCryptoProviders(CryptoProvidersT&& value) {
-    m_cryptoProvidersHasBeenSet = true;
-    m_cryptoProviders.emplace_back(std::forward<CryptoProvidersT>(value));
+  inline PrivateKeyAttributesV2& WithMinimalKeyLength(int value) {
+    SetMinimalKeyLength(value);
     return *this;
   }
   ///@}
@@ -76,28 +68,36 @@ class PrivateKeyAttributesV2 {
 
   ///@{
   /**
-   * <p>Set the minimum key length of the private key.</p>
+   * <p>Defines the cryptographic providers used to generate the private key.</p>
    */
-  inline int GetMinimalKeyLength() const { return m_minimalKeyLength; }
-  inline bool MinimalKeyLengthHasBeenSet() const { return m_minimalKeyLengthHasBeenSet; }
-  inline void SetMinimalKeyLength(int value) {
-    m_minimalKeyLengthHasBeenSet = true;
-    m_minimalKeyLength = value;
+  inline const Aws::Vector<Aws::String>& GetCryptoProviders() const { return m_cryptoProviders; }
+  inline bool CryptoProvidersHasBeenSet() const { return m_cryptoProvidersHasBeenSet; }
+  template <typename CryptoProvidersT = Aws::Vector<Aws::String>>
+  void SetCryptoProviders(CryptoProvidersT&& value) {
+    m_cryptoProvidersHasBeenSet = true;
+    m_cryptoProviders = std::forward<CryptoProvidersT>(value);
   }
-  inline PrivateKeyAttributesV2& WithMinimalKeyLength(int value) {
-    SetMinimalKeyLength(value);
+  template <typename CryptoProvidersT = Aws::Vector<Aws::String>>
+  PrivateKeyAttributesV2& WithCryptoProviders(CryptoProvidersT&& value) {
+    SetCryptoProviders(std::forward<CryptoProvidersT>(value));
+    return *this;
+  }
+  template <typename CryptoProvidersT = Aws::String>
+  PrivateKeyAttributesV2& AddCryptoProviders(CryptoProvidersT&& value) {
+    m_cryptoProvidersHasBeenSet = true;
+    m_cryptoProviders.emplace_back(std::forward<CryptoProvidersT>(value));
     return *this;
   }
   ///@}
  private:
-  Aws::Vector<Aws::String> m_cryptoProviders;
+  int m_minimalKeyLength{0};
 
   KeySpec m_keySpec{KeySpec::NOT_SET};
 
-  int m_minimalKeyLength{0};
-  bool m_cryptoProvidersHasBeenSet = false;
-  bool m_keySpecHasBeenSet = false;
+  Aws::Vector<Aws::String> m_cryptoProviders;
   bool m_minimalKeyLengthHasBeenSet = false;
+  bool m_keySpecHasBeenSet = false;
+  bool m_cryptoProvidersHasBeenSet = false;
 };
 
 }  // namespace Model

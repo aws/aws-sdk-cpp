@@ -18,25 +18,25 @@ namespace Model {
 KeyUsageFlags::KeyUsageFlags(JsonView jsonValue) { *this = jsonValue; }
 
 KeyUsageFlags& KeyUsageFlags::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("DataEncipherment")) {
-    m_dataEncipherment = jsonValue.GetBool("DataEncipherment");
-    m_dataEnciphermentHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("DigitalSignature")) {
     m_digitalSignature = jsonValue.GetBool("DigitalSignature");
     m_digitalSignatureHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("KeyAgreement")) {
-    m_keyAgreement = jsonValue.GetBool("KeyAgreement");
-    m_keyAgreementHasBeenSet = true;
+  if (jsonValue.ValueExists("NonRepudiation")) {
+    m_nonRepudiation = jsonValue.GetBool("NonRepudiation");
+    m_nonRepudiationHasBeenSet = true;
   }
   if (jsonValue.ValueExists("KeyEncipherment")) {
     m_keyEncipherment = jsonValue.GetBool("KeyEncipherment");
     m_keyEnciphermentHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("NonRepudiation")) {
-    m_nonRepudiation = jsonValue.GetBool("NonRepudiation");
-    m_nonRepudiationHasBeenSet = true;
+  if (jsonValue.ValueExists("DataEncipherment")) {
+    m_dataEncipherment = jsonValue.GetBool("DataEncipherment");
+    m_dataEnciphermentHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("KeyAgreement")) {
+    m_keyAgreement = jsonValue.GetBool("KeyAgreement");
+    m_keyAgreementHasBeenSet = true;
   }
   return *this;
 }
@@ -44,24 +44,24 @@ KeyUsageFlags& KeyUsageFlags::operator=(JsonView jsonValue) {
 JsonValue KeyUsageFlags::Jsonize() const {
   JsonValue payload;
 
-  if (m_dataEnciphermentHasBeenSet) {
-    payload.WithBool("DataEncipherment", m_dataEncipherment);
-  }
-
   if (m_digitalSignatureHasBeenSet) {
     payload.WithBool("DigitalSignature", m_digitalSignature);
   }
 
-  if (m_keyAgreementHasBeenSet) {
-    payload.WithBool("KeyAgreement", m_keyAgreement);
+  if (m_nonRepudiationHasBeenSet) {
+    payload.WithBool("NonRepudiation", m_nonRepudiation);
   }
 
   if (m_keyEnciphermentHasBeenSet) {
     payload.WithBool("KeyEncipherment", m_keyEncipherment);
   }
 
-  if (m_nonRepudiationHasBeenSet) {
-    payload.WithBool("NonRepudiation", m_nonRepudiation);
+  if (m_dataEnciphermentHasBeenSet) {
+    payload.WithBool("DataEncipherment", m_dataEncipherment);
+  }
+
+  if (m_keyAgreementHasBeenSet) {
+    payload.WithBool("KeyAgreement", m_keyAgreement);
   }
 
   return payload;

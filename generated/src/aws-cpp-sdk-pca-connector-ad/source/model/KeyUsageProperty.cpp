@@ -18,13 +18,13 @@ namespace Model {
 KeyUsageProperty::KeyUsageProperty(JsonView jsonValue) { *this = jsonValue; }
 
 KeyUsageProperty& KeyUsageProperty::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("PropertyFlags")) {
-    m_propertyFlags = jsonValue.GetObject("PropertyFlags");
-    m_propertyFlagsHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("PropertyType")) {
     m_propertyType = KeyUsagePropertyTypeMapper::GetKeyUsagePropertyTypeForName(jsonValue.GetString("PropertyType"));
     m_propertyTypeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("PropertyFlags")) {
+    m_propertyFlags = jsonValue.GetObject("PropertyFlags");
+    m_propertyFlagsHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ KeyUsageProperty& KeyUsageProperty::operator=(JsonView jsonValue) {
 JsonValue KeyUsageProperty::Jsonize() const {
   JsonValue payload;
 
-  if (m_propertyFlagsHasBeenSet) {
-    payload.WithObject("PropertyFlags", m_propertyFlags.Jsonize());
-  }
-
   if (m_propertyTypeHasBeenSet) {
     payload.WithString("PropertyType", KeyUsagePropertyTypeMapper::GetNameForKeyUsagePropertyType(m_propertyType));
+  }
+
+  if (m_propertyFlagsHasBeenSet) {
+    payload.WithObject("PropertyFlags", m_propertyFlags.Jsonize());
   }
 
   return payload;

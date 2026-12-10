@@ -94,24 +94,6 @@ class ConnectorSummary {
 
   ///@{
   /**
-   * <p>The date and time that the connector was created.</p>
-   */
-  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
-  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  void SetCreatedAt(CreatedAtT&& value) {
-    m_createdAtHasBeenSet = true;
-    m_createdAt = std::forward<CreatedAtT>(value);
-  }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  ConnectorSummary& WithCreatedAt(CreatedAtT&& value) {
-    SetCreatedAt(std::forward<CreatedAtT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The identifier of the Active Directory.</p>
    */
   inline const Aws::String& GetDirectoryId() const { return m_directoryId; }
@@ -124,6 +106,24 @@ class ConnectorSummary {
   template <typename DirectoryIdT = Aws::String>
   ConnectorSummary& WithDirectoryId(DirectoryIdT&& value) {
     SetDirectoryId(std::forward<DirectoryIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Information of the VPC and security group(s) used with the connector.</p>
+   */
+  inline const VpcInformation& GetVpcInformation() const { return m_vpcInformation; }
+  inline bool VpcInformationHasBeenSet() const { return m_vpcInformationHasBeenSet; }
+  template <typename VpcInformationT = VpcInformation>
+  void SetVpcInformation(VpcInformationT&& value) {
+    m_vpcInformationHasBeenSet = true;
+    m_vpcInformation = std::forward<VpcInformationT>(value);
+  }
+  template <typename VpcInformationT = VpcInformation>
+  ConnectorSummary& WithVpcInformation(VpcInformationT&& value) {
+    SetVpcInformation(std::forward<VpcInformationT>(value));
     return *this;
   }
   ///@}
@@ -164,6 +164,24 @@ class ConnectorSummary {
 
   ///@{
   /**
+   * <p>The date and time that the connector was created.</p>
+   */
+  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
+  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  void SetCreatedAt(CreatedAtT&& value) {
+    m_createdAtHasBeenSet = true;
+    m_createdAt = std::forward<CreatedAtT>(value);
+  }
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  ConnectorSummary& WithCreatedAt(CreatedAtT&& value) {
+    SetCreatedAt(std::forward<CreatedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The date and time that the connector was updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
@@ -179,24 +197,6 @@ class ConnectorSummary {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>Information of the VPC and security group(s) used with the connector.</p>
-   */
-  inline const VpcInformation& GetVpcInformation() const { return m_vpcInformation; }
-  inline bool VpcInformationHasBeenSet() const { return m_vpcInformationHasBeenSet; }
-  template <typename VpcInformationT = VpcInformation>
-  void SetVpcInformation(VpcInformationT&& value) {
-    m_vpcInformationHasBeenSet = true;
-    m_vpcInformation = std::forward<VpcInformationT>(value);
-  }
-  template <typename VpcInformationT = VpcInformation>
-  ConnectorSummary& WithVpcInformation(VpcInformationT&& value) {
-    SetVpcInformation(std::forward<VpcInformationT>(value));
-    return *this;
-  }
-  ///@}
  private:
   Aws::String m_arn;
 
@@ -204,26 +204,26 @@ class ConnectorSummary {
 
   Aws::String m_certificateEnrollmentPolicyServerEndpoint;
 
-  Aws::Utils::DateTime m_createdAt{};
-
   Aws::String m_directoryId;
+
+  VpcInformation m_vpcInformation;
 
   ConnectorStatus m_status{ConnectorStatus::NOT_SET};
 
   ConnectorStatusReason m_statusReason{ConnectorStatusReason::NOT_SET};
 
-  Aws::Utils::DateTime m_updatedAt{};
+  Aws::Utils::DateTime m_createdAt{};
 
-  VpcInformation m_vpcInformation;
+  Aws::Utils::DateTime m_updatedAt{};
   bool m_arnHasBeenSet = false;
   bool m_certificateAuthorityArnHasBeenSet = false;
   bool m_certificateEnrollmentPolicyServerEndpointHasBeenSet = false;
-  bool m_createdAtHasBeenSet = false;
   bool m_directoryIdHasBeenSet = false;
+  bool m_vpcInformationHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_statusReasonHasBeenSet = false;
+  bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
-  bool m_vpcInformationHasBeenSet = false;
 };
 
 }  // namespace Model

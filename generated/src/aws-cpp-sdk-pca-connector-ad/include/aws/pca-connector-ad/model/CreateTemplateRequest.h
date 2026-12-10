@@ -33,24 +33,6 @@ class CreateTemplateRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>Idempotency token.</p>
-   */
-  inline const Aws::String& GetClientToken() const { return m_clientToken; }
-  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
-  template <typename ClientTokenT = Aws::String>
-  void SetClientToken(ClientTokenT&& value) {
-    m_clientTokenHasBeenSet = true;
-    m_clientToken = std::forward<ClientTokenT>(value);
-  }
-  template <typename ClientTokenT = Aws::String>
-  CreateTemplateRequest& WithClientToken(ClientTokenT&& value) {
-    SetClientToken(std::forward<ClientTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The Amazon Resource Name (ARN) that was returned when you called <a
    * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html">CreateConnector</a>.</p>
    */
@@ -64,6 +46,24 @@ class CreateTemplateRequest : public PcaConnectorAdRequest {
   template <typename ConnectorArnT = Aws::String>
   CreateTemplateRequest& WithConnectorArn(ConnectorArnT&& value) {
     SetConnectorArn(std::forward<ConnectorArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Name of the template. The template name must be unique.</p>
+   */
+  inline const Aws::String& GetName() const { return m_name; }
+  inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
+  template <typename NameT = Aws::String>
+  void SetName(NameT&& value) {
+    m_nameHasBeenSet = true;
+    m_name = std::forward<NameT>(value);
+  }
+  template <typename NameT = Aws::String>
+  CreateTemplateRequest& WithName(NameT&& value) {
+    SetName(std::forward<NameT>(value));
     return *this;
   }
   ///@}
@@ -91,18 +91,18 @@ class CreateTemplateRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>Name of the template. The template name must be unique.</p>
+   * <p>Idempotency token.</p>
    */
-  inline const Aws::String& GetName() const { return m_name; }
-  inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
-  template <typename NameT = Aws::String>
-  void SetName(NameT&& value) {
-    m_nameHasBeenSet = true;
-    m_name = std::forward<NameT>(value);
+  inline const Aws::String& GetClientToken() const { return m_clientToken; }
+  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
+  template <typename ClientTokenT = Aws::String>
+  void SetClientToken(ClientTokenT&& value) {
+    m_clientTokenHasBeenSet = true;
+    m_clientToken = std::forward<ClientTokenT>(value);
   }
-  template <typename NameT = Aws::String>
-  CreateTemplateRequest& WithName(NameT&& value) {
-    SetName(std::forward<NameT>(value));
+  template <typename ClientTokenT = Aws::String>
+  CreateTemplateRequest& WithClientToken(ClientTokenT&& value) {
+    SetClientToken(std::forward<ClientTokenT>(value));
     return *this;
   }
   ///@}
@@ -131,19 +131,19 @@ class CreateTemplateRequest : public PcaConnectorAdRequest {
   }
   ///@}
  private:
-  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
-
   Aws::String m_connectorArn;
-
-  TemplateDefinition m_definition;
 
   Aws::String m_name;
 
+  TemplateDefinition m_definition;
+
+  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
   Aws::Map<Aws::String, Aws::String> m_tags;
-  bool m_clientTokenHasBeenSet = true;
   bool m_connectorArnHasBeenSet = false;
-  bool m_definitionHasBeenSet = false;
   bool m_nameHasBeenSet = false;
+  bool m_definitionHasBeenSet = false;
+  bool m_clientTokenHasBeenSet = true;
   bool m_tagsHasBeenSet = false;
 };
 

@@ -26,10 +26,13 @@
 #include <aws/interconnect/model/DescribeConnectionProposalRequest.h>
 #include <aws/interconnect/model/GetConnectionRequest.h>
 #include <aws/interconnect/model/GetEnvironmentRequest.h>
+#include <aws/interconnect/model/GetPartnerAvailabilitySearchRequest.h>
 #include <aws/interconnect/model/ListAttachPointsRequest.h>
 #include <aws/interconnect/model/ListConnectionsRequest.h>
 #include <aws/interconnect/model/ListEnvironmentsRequest.h>
+#include <aws/interconnect/model/ListPartnerAvailabilitySearchesRequest.h>
 #include <aws/interconnect/model/ListTagsForResourceRequest.h>
+#include <aws/interconnect/model/StartPartnerAvailabilitySearchRequest.h>
 #include <aws/interconnect/model/TagResourceRequest.h>
 #include <aws/interconnect/model/UntagResourceRequest.h>
 #include <aws/interconnect/model/UpdateConnectionRequest.h>
@@ -223,6 +226,13 @@ GetEnvironmentOutcome InterconnectClient::GetEnvironment(const GetEnvironmentReq
   return result.IsSuccess() ? GetEnvironmentOutcome(result.GetResultWithOwnership()) : GetEnvironmentOutcome(std::move(result.GetError()));
 }
 
+GetPartnerAvailabilitySearchOutcome InterconnectClient::GetPartnerAvailabilitySearch(
+    const GetPartnerAvailabilitySearchRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetPartnerAvailabilitySearchOutcome(result.GetResultWithOwnership())
+                            : GetPartnerAvailabilitySearchOutcome(std::move(result.GetError()));
+}
+
 ListAttachPointsOutcome InterconnectClient::ListAttachPoints(const ListAttachPointsRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListAttachPointsOutcome(result.GetResultWithOwnership())
@@ -241,10 +251,24 @@ ListEnvironmentsOutcome InterconnectClient::ListEnvironments(const ListEnvironme
                             : ListEnvironmentsOutcome(std::move(result.GetError()));
 }
 
+ListPartnerAvailabilitySearchesOutcome InterconnectClient::ListPartnerAvailabilitySearches(
+    const ListPartnerAvailabilitySearchesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListPartnerAvailabilitySearchesOutcome(result.GetResultWithOwnership())
+                            : ListPartnerAvailabilitySearchesOutcome(std::move(result.GetError()));
+}
+
 ListTagsForResourceOutcome InterconnectClient::ListTagsForResource(const ListTagsForResourceRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ListTagsForResourceOutcome(result.GetResultWithOwnership())
                             : ListTagsForResourceOutcome(std::move(result.GetError()));
+}
+
+StartPartnerAvailabilitySearchOutcome InterconnectClient::StartPartnerAvailabilitySearch(
+    const StartPartnerAvailabilitySearchRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartPartnerAvailabilitySearchOutcome(result.GetResultWithOwnership())
+                            : StartPartnerAvailabilitySearchOutcome(std::move(result.GetError()));
 }
 
 TagResourceOutcome InterconnectClient::TagResource(const TagResourceRequest& request) const {

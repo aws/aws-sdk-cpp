@@ -132,6 +132,24 @@ class UpdateClusterRequest : public DSQLRequest {
 
   ///@{
   /**
+   * <p>The number of days that you can recover the cluster to an earlier point in
+   * time. To opt the cluster out of point-in-time recovery, specify 0. If you omit
+   * this parameter, the recovery period doesn't change.</p>
+   */
+  inline int GetRecoveryPeriodInDays() const { return m_recoveryPeriodInDays; }
+  inline bool RecoveryPeriodInDaysHasBeenSet() const { return m_recoveryPeriodInDaysHasBeenSet; }
+  inline void SetRecoveryPeriodInDays(int value) {
+    m_recoveryPeriodInDaysHasBeenSet = true;
+    m_recoveryPeriodInDays = value;
+  }
+  inline UpdateClusterRequest& WithRecoveryPeriodInDays(int value) {
+    SetRecoveryPeriodInDays(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The complete set of metric groups to enable for advanced monitoring on the
    * cluster. This list replaces the current set, so any metric group that you don't
    * include is disabled. To disable all metric groups, specify an empty list
@@ -169,12 +187,15 @@ class UpdateClusterRequest : public DSQLRequest {
 
   MultiRegionProperties m_multiRegionProperties;
 
+  int m_recoveryPeriodInDays{0};
+
   Aws::Vector<MetricGroupRequest> m_metricGroups;
   bool m_identifierHasBeenSet = false;
   bool m_deletionProtectionEnabledHasBeenSet = false;
   bool m_kmsEncryptionKeyHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
   bool m_multiRegionPropertiesHasBeenSet = false;
+  bool m_recoveryPeriodInDaysHasBeenSet = false;
   bool m_metricGroupsHasBeenSet = false;
 };
 

@@ -22,10 +22,6 @@ ListServicePrincipalNamesResult::ListServicePrincipalNamesResult(const Aws::Amaz
 ListServicePrincipalNamesResult& ListServicePrincipalNamesResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
-  if (jsonValue.ValueExists("NextToken")) {
-    m_nextToken = jsonValue.GetString("NextToken");
-    m_nextTokenHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("ServicePrincipalNames")) {
     Aws::Utils::Array<JsonView> servicePrincipalNamesJsonList = jsonValue.GetArray("ServicePrincipalNames");
     for (unsigned servicePrincipalNamesIndex = 0; servicePrincipalNamesIndex < servicePrincipalNamesJsonList.GetLength();
@@ -33,6 +29,10 @@ ListServicePrincipalNamesResult& ListServicePrincipalNamesResult::operator=(cons
       m_servicePrincipalNames.push_back(servicePrincipalNamesJsonList[servicePrincipalNamesIndex].AsObject());
     }
     m_servicePrincipalNamesHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("NextToken")) {
+    m_nextToken = jsonValue.GetString("NextToken");
+    m_nextTokenHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

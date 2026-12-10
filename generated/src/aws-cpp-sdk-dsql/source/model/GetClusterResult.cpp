@@ -42,6 +42,10 @@ GetClusterResult& GetClusterResult::operator=(const Aws::AmazonWebServiceResult<
     m_deletionProtectionEnabled = jsonValue.GetBool("deletionProtectionEnabled");
     m_deletionProtectionEnabledHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("deletionTime")) {
+    m_deletionTime = jsonValue.GetDouble("deletionTime");
+    m_deletionTimeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("multiRegionProperties")) {
     m_multiRegionProperties = jsonValue.GetObject("multiRegionProperties");
     m_multiRegionPropertiesHasBeenSet = true;
@@ -60,6 +64,22 @@ GetClusterResult& GetClusterResult::operator=(const Aws::AmazonWebServiceResult<
   if (jsonValue.ValueExists("endpoint")) {
     m_endpoint = jsonValue.GetString("endpoint");
     m_endpointHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("recoveryDetails")) {
+    m_recoveryDetails = jsonValue.GetObject("recoveryDetails");
+    m_recoveryDetailsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("source")) {
+    m_source = jsonValue.GetObject("source");
+    m_sourceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("creationProgressPercent")) {
+    m_creationProgressPercent = jsonValue.GetInteger("creationProgressPercent");
+    m_creationProgressPercentHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("statusReason")) {
+    m_statusReason = jsonValue.GetObject("statusReason");
+    m_statusReasonHasBeenSet = true;
   }
   if (jsonValue.ValueExists("metricGroups")) {
     Aws::Utils::Array<JsonView> metricGroupsJsonList = jsonValue.GetArray("metricGroups");

@@ -66,6 +66,10 @@ GetOfferResult& GetOfferResult::operator=(const Aws::AmazonWebServiceResult<Json
     m_replacementAgreementId = jsonValue.GetString("replacementAgreementId");
     m_replacementAgreementIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("amendmentAgreementId")) {
+    m_amendmentAgreementId = jsonValue.GetString("amendmentAgreementId");
+    m_amendmentAgreementIdHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("pricingModel")) {
     m_pricingModel = jsonValue.GetObject("pricingModel");
     m_pricingModelHasBeenSet = true;
@@ -76,6 +80,20 @@ GetOfferResult& GetOfferResult::operator=(const Aws::AmazonWebServiceResult<Json
       m_badges.push_back(badgesJsonList[badgesIndex].AsObject());
     }
     m_badgesHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("sellerComplianceDocuments")) {
+    Aws::Map<Aws::String, JsonView> sellerComplianceDocumentsJsonMap = jsonValue.GetObject("sellerComplianceDocuments").GetAllObjects();
+    for (auto& sellerComplianceDocumentsItem : sellerComplianceDocumentsJsonMap) {
+      Aws::Utils::Array<JsonView> sellerComplianceDocumentList2JsonList = sellerComplianceDocumentsItem.second.AsArray();
+      Aws::Vector<SellerComplianceDocument> sellerComplianceDocumentList2List;
+      sellerComplianceDocumentList2List.reserve((size_t)sellerComplianceDocumentList2JsonList.GetLength());
+      for (unsigned sellerComplianceDocumentList2Index = 0;
+           sellerComplianceDocumentList2Index < sellerComplianceDocumentList2JsonList.GetLength(); ++sellerComplianceDocumentList2Index) {
+        sellerComplianceDocumentList2List.push_back(sellerComplianceDocumentList2JsonList[sellerComplianceDocumentList2Index].AsObject());
+      }
+      m_sellerComplianceDocuments[sellerComplianceDocumentsItem.first] = std::move(sellerComplianceDocumentList2List);
+    }
+    m_sellerComplianceDocumentsHasBeenSet = true;
   }
 
   const auto& headers = result.GetHeaderValueCollection();

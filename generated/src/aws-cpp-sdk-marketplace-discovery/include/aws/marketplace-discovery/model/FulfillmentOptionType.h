@@ -23,7 +23,11 @@ enum class FulfillmentOptionType {
   PROFESSIONAL_SERVICES,
   SAAS,
   SAGEMAKER_ALGORITHM,
-  SAGEMAKER_MODEL
+  SAGEMAKER_MODEL,
+  RTB_MODULE,
+  ECR_PUBLIC,
+  DATA_AS_A_SERVICE,
+  AWS_VPC_SSE_CONNECT
 };
 
 namespace FulfillmentOptionTypeMapper {

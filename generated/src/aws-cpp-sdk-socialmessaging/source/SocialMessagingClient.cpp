@@ -29,6 +29,7 @@
 #include <aws/socialmessaging/model/DeleteWhatsAppFlowRequest.h>
 #include <aws/socialmessaging/model/DeleteWhatsAppMessageMediaRequest.h>
 #include <aws/socialmessaging/model/DeleteWhatsAppMessageTemplateRequest.h>
+#include <aws/socialmessaging/model/DeleteWhatsAppUsernameRequest.h>
 #include <aws/socialmessaging/model/DeprecateWhatsAppFlowRequest.h>
 #include <aws/socialmessaging/model/DisassociateWhatsAppBusinessAccountRequest.h>
 #include <aws/socialmessaging/model/GetLinkedWhatsAppBusinessAccountPhoneNumberRequest.h>
@@ -45,6 +46,7 @@
 #include <aws/socialmessaging/model/ListWhatsAppFlowsRequest.h>
 #include <aws/socialmessaging/model/ListWhatsAppMessageTemplatesRequest.h>
 #include <aws/socialmessaging/model/ListWhatsAppTemplateLibraryRequest.h>
+#include <aws/socialmessaging/model/ListWhatsAppUsernameSuggestionsRequest.h>
 #include <aws/socialmessaging/model/PostWhatsAppMessageMediaRequest.h>
 #include <aws/socialmessaging/model/PublishWhatsAppFlowRequest.h>
 #include <aws/socialmessaging/model/PutWhatsAppBusinessAccountEventDestinationsRequest.h>
@@ -58,6 +60,7 @@
 #include <aws/socialmessaging/model/UpdateWhatsAppFlowAssetsRequest.h>
 #include <aws/socialmessaging/model/UpdateWhatsAppFlowRequest.h>
 #include <aws/socialmessaging/model/UpdateWhatsAppMessageTemplateRequest.h>
+#include <aws/socialmessaging/model/UpdateWhatsAppUsernameRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -355,6 +358,23 @@ DeleteWhatsAppMessageTemplateOutcome SocialMessagingClient::DeleteWhatsAppMessag
                             : DeleteWhatsAppMessageTemplateOutcome(std::move(result.GetError()));
 }
 
+DeleteWhatsAppUsernameOutcome SocialMessagingClient::DeleteWhatsAppUsername(const DeleteWhatsAppUsernameRequest& request) const {
+  if (!request.OriginationPhoneNumberIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteWhatsAppUsername", "Required field: OriginationPhoneNumberId, is not set");
+    return DeleteWhatsAppUsernameOutcome(Aws::Client::AWSError<SocialMessagingErrors>(
+        SocialMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginationPhoneNumberId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/whatsapp/username");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteWhatsAppUsernameOutcome(result.GetResultWithOwnership())
+                            : DeleteWhatsAppUsernameOutcome(std::move(result.GetError()));
+}
+
 DeprecateWhatsAppFlowOutcome SocialMessagingClient::DeprecateWhatsAppFlow(const DeprecateWhatsAppFlowRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -626,6 +646,24 @@ ListWhatsAppTemplateLibraryOutcome SocialMessagingClient::ListWhatsAppTemplateLi
                             : ListWhatsAppTemplateLibraryOutcome(std::move(result.GetError()));
 }
 
+ListWhatsAppUsernameSuggestionsOutcome SocialMessagingClient::ListWhatsAppUsernameSuggestions(
+    const ListWhatsAppUsernameSuggestionsRequest& request) const {
+  if (!request.OriginationPhoneNumberIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListWhatsAppUsernameSuggestions", "Required field: OriginationPhoneNumberId, is not set");
+    return ListWhatsAppUsernameSuggestionsOutcome(Aws::Client::AWSError<SocialMessagingErrors>(
+        SocialMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginationPhoneNumberId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/whatsapp/username/suggestions");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListWhatsAppUsernameSuggestionsOutcome(result.GetResultWithOwnership())
+                            : ListWhatsAppUsernameSuggestionsOutcome(std::move(result.GetError()));
+}
+
 PostWhatsAppMessageMediaOutcome SocialMessagingClient::PostWhatsAppMessageMedia(const PostWhatsAppMessageMediaRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -776,4 +814,15 @@ UpdateWhatsAppMessageTemplateOutcome SocialMessagingClient::UpdateWhatsAppMessag
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateWhatsAppMessageTemplateOutcome(result.GetResultWithOwnership())
                             : UpdateWhatsAppMessageTemplateOutcome(std::move(result.GetError()));
+}
+
+UpdateWhatsAppUsernameOutcome SocialMessagingClient::UpdateWhatsAppUsername(const UpdateWhatsAppUsernameRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/whatsapp/username");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateWhatsAppUsernameOutcome(result.GetResultWithOwnership())
+                            : UpdateWhatsAppUsernameOutcome(std::move(result.GetError()));
 }

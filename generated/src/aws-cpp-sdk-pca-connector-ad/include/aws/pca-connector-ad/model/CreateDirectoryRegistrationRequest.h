@@ -32,24 +32,6 @@ class CreateDirectoryRegistrationRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>Idempotency token.</p>
-   */
-  inline const Aws::String& GetClientToken() const { return m_clientToken; }
-  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
-  template <typename ClientTokenT = Aws::String>
-  void SetClientToken(ClientTokenT&& value) {
-    m_clientTokenHasBeenSet = true;
-    m_clientToken = std::forward<ClientTokenT>(value);
-  }
-  template <typename ClientTokenT = Aws::String>
-  CreateDirectoryRegistrationRequest& WithClientToken(ClientTokenT&& value) {
-    SetClientToken(std::forward<ClientTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p> The identifier of the Active Directory.</p>
    */
   inline const Aws::String& GetDirectoryId() const { return m_directoryId; }
@@ -62,6 +44,24 @@ class CreateDirectoryRegistrationRequest : public PcaConnectorAdRequest {
   template <typename DirectoryIdT = Aws::String>
   CreateDirectoryRegistrationRequest& WithDirectoryId(DirectoryIdT&& value) {
     SetDirectoryId(std::forward<DirectoryIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Idempotency token.</p>
+   */
+  inline const Aws::String& GetClientToken() const { return m_clientToken; }
+  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
+  template <typename ClientTokenT = Aws::String>
+  void SetClientToken(ClientTokenT&& value) {
+    m_clientTokenHasBeenSet = true;
+    m_clientToken = std::forward<ClientTokenT>(value);
+  }
+  template <typename ClientTokenT = Aws::String>
+  CreateDirectoryRegistrationRequest& WithClientToken(ClientTokenT&& value) {
+    SetClientToken(std::forward<ClientTokenT>(value));
     return *this;
   }
   ///@}
@@ -91,13 +91,13 @@ class CreateDirectoryRegistrationRequest : public PcaConnectorAdRequest {
   }
   ///@}
  private:
-  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
-
   Aws::String m_directoryId;
 
+  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
   Aws::Map<Aws::String, Aws::String> m_tags;
-  bool m_clientTokenHasBeenSet = true;
   bool m_directoryIdHasBeenSet = false;
+  bool m_clientTokenHasBeenSet = true;
   bool m_tagsHasBeenSet = false;
 };
 

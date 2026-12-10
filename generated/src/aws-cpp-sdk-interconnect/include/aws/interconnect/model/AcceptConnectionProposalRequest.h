@@ -35,7 +35,7 @@ class AcceptConnectionProposalRequest : public InterconnectRequest {
 
   ///@{
   /**
-   * <p>The Attach Point to which the connection should be associated.</p>
+   * <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
    */
   inline const AttachPoint& GetAttachPoint() const { return m_attachPoint; }
   inline bool AttachPointHasBeenSet() const { return m_attachPointHasBeenSet; }

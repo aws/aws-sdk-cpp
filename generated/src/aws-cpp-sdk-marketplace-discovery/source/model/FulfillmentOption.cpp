@@ -66,6 +66,22 @@ FulfillmentOption& FulfillmentOption::operator=(JsonView jsonValue) {
     m_sageMakerModelFulfillmentOption = jsonValue.GetObject("sageMakerModelFulfillmentOption");
     m_sageMakerModelFulfillmentOptionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("rtbModuleFulfillmentOption")) {
+    m_rtbModuleFulfillmentOption = jsonValue.GetObject("rtbModuleFulfillmentOption");
+    m_rtbModuleFulfillmentOptionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ecrPublicFulfillmentOption")) {
+    m_ecrPublicFulfillmentOption = jsonValue.GetObject("ecrPublicFulfillmentOption");
+    m_ecrPublicFulfillmentOptionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("dataAsAServiceFulfillmentOption")) {
+    m_dataAsAServiceFulfillmentOption = jsonValue.GetObject("dataAsAServiceFulfillmentOption");
+    m_dataAsAServiceFulfillmentOptionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("awsVpcSseConnectFulfillmentOption")) {
+    m_awsVpcSseConnectFulfillmentOption = jsonValue.GetObject("awsVpcSseConnectFulfillmentOption");
+    m_awsVpcSseConnectFulfillmentOptionHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -118,6 +134,22 @@ JsonValue FulfillmentOption::Jsonize() const {
 
   if (m_sageMakerModelFulfillmentOptionHasBeenSet) {
     payload.WithObject("sageMakerModelFulfillmentOption", m_sageMakerModelFulfillmentOption.Jsonize());
+  }
+
+  if (m_rtbModuleFulfillmentOptionHasBeenSet) {
+    payload.WithObject("rtbModuleFulfillmentOption", m_rtbModuleFulfillmentOption.Jsonize());
+  }
+
+  if (m_ecrPublicFulfillmentOptionHasBeenSet) {
+    payload.WithObject("ecrPublicFulfillmentOption", m_ecrPublicFulfillmentOption.Jsonize());
+  }
+
+  if (m_dataAsAServiceFulfillmentOptionHasBeenSet) {
+    payload.WithObject("dataAsAServiceFulfillmentOption", m_dataAsAServiceFulfillmentOption.Jsonize());
+  }
+
+  if (m_awsVpcSseConnectFulfillmentOptionHasBeenSet) {
+    payload.WithObject("awsVpcSseConnectFulfillmentOption", m_awsVpcSseConnectFulfillmentOption.Jsonize());
   }
 
   return payload;

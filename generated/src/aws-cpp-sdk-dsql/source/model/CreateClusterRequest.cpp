@@ -43,6 +43,14 @@ Aws::String CreateClusterRequest::SerializePayload() const {
     payload.WithString("policy", m_policy);
   }
 
+  if (m_recoveryPeriodInDaysHasBeenSet) {
+    payload.WithInteger("recoveryPeriodInDays", m_recoveryPeriodInDays);
+  }
+
+  if (m_sourceHasBeenSet) {
+    payload.WithObject("source", m_source.Jsonize());
+  }
+
   if (m_metricGroupsHasBeenSet) {
     Aws::Utils::Array<JsonValue> metricGroupsJsonList(m_metricGroups.size());
     for (unsigned metricGroupsIndex = 0; metricGroupsIndex < metricGroupsJsonList.GetLength(); ++metricGroupsIndex) {

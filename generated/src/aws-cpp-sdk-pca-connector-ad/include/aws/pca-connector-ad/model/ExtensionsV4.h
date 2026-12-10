@@ -34,25 +34,6 @@ class ExtensionsV4 {
 
   ///@{
   /**
-   * <p>Application policies specify what the certificate is used for and its
-   * purpose.</p>
-   */
-  inline const ApplicationPolicies& GetApplicationPolicies() const { return m_applicationPolicies; }
-  inline bool ApplicationPoliciesHasBeenSet() const { return m_applicationPoliciesHasBeenSet; }
-  template <typename ApplicationPoliciesT = ApplicationPolicies>
-  void SetApplicationPolicies(ApplicationPoliciesT&& value) {
-    m_applicationPoliciesHasBeenSet = true;
-    m_applicationPolicies = std::forward<ApplicationPoliciesT>(value);
-  }
-  template <typename ApplicationPoliciesT = ApplicationPolicies>
-  ExtensionsV4& WithApplicationPolicies(ApplicationPoliciesT&& value) {
-    SetApplicationPolicies(std::forward<ApplicationPoliciesT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The key usage extension defines the purpose (e.g., encipherment, signature)
    * of the key contained in the certificate.</p>
    */
@@ -69,12 +50,31 @@ class ExtensionsV4 {
     return *this;
   }
   ///@}
- private:
-  ApplicationPolicies m_applicationPolicies;
 
+  ///@{
+  /**
+   * <p>Application policies specify what the certificate is used for and its
+   * purpose.</p>
+   */
+  inline const ApplicationPolicies& GetApplicationPolicies() const { return m_applicationPolicies; }
+  inline bool ApplicationPoliciesHasBeenSet() const { return m_applicationPoliciesHasBeenSet; }
+  template <typename ApplicationPoliciesT = ApplicationPolicies>
+  void SetApplicationPolicies(ApplicationPoliciesT&& value) {
+    m_applicationPoliciesHasBeenSet = true;
+    m_applicationPolicies = std::forward<ApplicationPoliciesT>(value);
+  }
+  template <typename ApplicationPoliciesT = ApplicationPolicies>
+  ExtensionsV4& WithApplicationPolicies(ApplicationPoliciesT&& value) {
+    SetApplicationPolicies(std::forward<ApplicationPoliciesT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   KeyUsage m_keyUsage;
-  bool m_applicationPoliciesHasBeenSet = false;
+
+  ApplicationPolicies m_applicationPolicies;
   bool m_keyUsageHasBeenSet = false;
+  bool m_applicationPoliciesHasBeenSet = false;
 };
 
 }  // namespace Model

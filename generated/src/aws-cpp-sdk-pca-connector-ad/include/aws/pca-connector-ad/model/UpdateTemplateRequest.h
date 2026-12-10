@@ -31,6 +31,25 @@ class UpdateTemplateRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
+   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.</p>
+   */
+  inline const Aws::String& GetTemplateArn() const { return m_templateArn; }
+  inline bool TemplateArnHasBeenSet() const { return m_templateArnHasBeenSet; }
+  template <typename TemplateArnT = Aws::String>
+  void SetTemplateArn(TemplateArnT&& value) {
+    m_templateArnHasBeenSet = true;
+    m_templateArn = std::forward<TemplateArnT>(value);
+  }
+  template <typename TemplateArnT = Aws::String>
+  UpdateTemplateRequest& WithTemplateArn(TemplateArnT&& value) {
+    SetTemplateArn(std::forward<TemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Template configuration to define the information included in certificates.
    * Define certificate validity and renewal periods, certificate request handling
    * and enrollment options, key usage extensions, application policies, and
@@ -67,34 +86,15 @@ class UpdateTemplateRequest : public PcaConnectorAdRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.</p>
-   */
-  inline const Aws::String& GetTemplateArn() const { return m_templateArn; }
-  inline bool TemplateArnHasBeenSet() const { return m_templateArnHasBeenSet; }
-  template <typename TemplateArnT = Aws::String>
-  void SetTemplateArn(TemplateArnT&& value) {
-    m_templateArnHasBeenSet = true;
-    m_templateArn = std::forward<TemplateArnT>(value);
-  }
-  template <typename TemplateArnT = Aws::String>
-  UpdateTemplateRequest& WithTemplateArn(TemplateArnT&& value) {
-    SetTemplateArn(std::forward<TemplateArnT>(value));
-    return *this;
-  }
-  ///@}
  private:
+  Aws::String m_templateArn;
+
   TemplateDefinition m_definition;
 
   bool m_reenrollAllCertificateHolders{false};
-
-  Aws::String m_templateArn;
+  bool m_templateArnHasBeenSet = false;
   bool m_definitionHasBeenSet = false;
   bool m_reenrollAllCertificateHoldersHasBeenSet = false;
-  bool m_templateArnHasBeenSet = false;
 };
 
 }  // namespace Model

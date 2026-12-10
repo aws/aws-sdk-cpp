@@ -54,15 +54,16 @@ class SearchFilter {
   ///@{
   /**
    * <p>The values to filter by. Term filters accept multiple values, and a result
-   * matches if it has any of them. Range filters accept a single value. The
-   * supported values for each <code>filterType</code> are as follows:</p> <dl>
-   * <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in
-   * those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more
-   * certification identifiers, such as <code>ISO_27001</code> or
-   * <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p>
-   * </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value
-   * <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on
-   * AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or
+   * matches if it has any of them. Range filters accept a single value. For filter
+   * types that have a facet type of the same name, use <code>SearchFacets</code> to
+   * retrieve the available values. The supported values for each
+   * <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One
+   * or more category identifiers. Matches listings in those categories.</p> </dd>
+   * <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as
+   * <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold
+   * those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single
+   * value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed
+   * on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or
    * more fulfillment option types, such as <code>SAAS</code>,
    * <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings
    * that you can deploy or access in those ways.</p> </dd>
@@ -90,9 +91,7 @@ class SearchFilter {
    * specialization category identifiers. Matches listings that earned a category
    * under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value
    * <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p>
-   * </dd> </dl> <p>Use <code>SearchFacets</code> to retrieve the values available
-   * for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>,
-   * <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>
+   * </dd> </dl>
    */
   inline const Aws::Vector<Aws::String>& GetFilterValues() const { return m_filterValues; }
   inline bool FilterValuesHasBeenSet() const { return m_filterValuesHasBeenSet; }

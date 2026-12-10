@@ -20,7 +20,8 @@ namespace Omics {
 namespace Model {
 
 /**
- * <p>The URI for the run log.</p><p><h3>See Also:</h3>   <a
+ * <p>The log stream Amazon Resource Names (ARNs) for the run.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/omics-2022-11-28/RunLogLocation">AWS
  * API Reference</a></p>
  */
@@ -66,12 +67,39 @@ class RunLogLocation {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The log stream ARN for the run manifest. This value is usually available
+   * within seconds after <code>GetRun</code> returns <code>COMPLETED</code>,
+   * <code>FAILED</code>, or <code>CANCELLED</code>, and almost always within 2
+   * minutes. If you need the value, call <code>GetRun</code> again with backoff and
+   * a time limit, such as 5 minutes. A run might end without a value, for example,
+   * when its log level is <code>OFF</code>. Runs that ended before this field was
+   * available have no value.</p>
+   */
+  inline const Aws::String& GetManifestLogStream() const { return m_manifestLogStream; }
+  inline bool ManifestLogStreamHasBeenSet() const { return m_manifestLogStreamHasBeenSet; }
+  template <typename ManifestLogStreamT = Aws::String>
+  void SetManifestLogStream(ManifestLogStreamT&& value) {
+    m_manifestLogStreamHasBeenSet = true;
+    m_manifestLogStream = std::forward<ManifestLogStreamT>(value);
+  }
+  template <typename ManifestLogStreamT = Aws::String>
+  RunLogLocation& WithManifestLogStream(ManifestLogStreamT&& value) {
+    SetManifestLogStream(std::forward<ManifestLogStreamT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_engineLogStream;
 
   Aws::String m_runLogStream;
+
+  Aws::String m_manifestLogStream;
   bool m_engineLogStreamHasBeenSet = false;
   bool m_runLogStreamHasBeenSet = false;
+  bool m_manifestLogStreamHasBeenSet = false;
 };
 
 }  // namespace Model

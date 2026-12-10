@@ -24,6 +24,7 @@
 #include <aws/marketplace-discovery/model/AmazonMachineImageSecurityGroup.h>
 #include <aws/marketplace-discovery/model/ApiFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/AwsSupportedService.h>
+#include <aws/marketplace-discovery/model/AwsVpcSseConnectFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/BillingPeriodType.h>
 #include <aws/marketplace-discovery/model/ByolPricingTerm.h>
 #include <aws/marketplace-discovery/model/CaseStudiesSummary.h>
@@ -38,12 +39,14 @@
 #include <aws/marketplace-discovery/model/ContainerFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/ContainerOperatingSystem.h>
 #include <aws/marketplace-discovery/model/DataArtifact.h>
+#include <aws/marketplace-discovery/model/DataAsAServiceFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/DataExchangeFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/DeployedOnAwsStatus.h>
 #include <aws/marketplace-discovery/model/DimensionLabel.h>
 #include <aws/marketplace-discovery/model/DimensionLabelType.h>
 #include <aws/marketplace-discovery/model/DocumentItem.h>
 #include <aws/marketplace-discovery/model/Ec2ImageBuilderComponentFulfillmentOption.h>
+#include <aws/marketplace-discovery/model/EcrPublicFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/EksAddOnFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/EksAddOnOperatingSystem.h>
 #include <aws/marketplace-discovery/model/EngagementDates.h>
@@ -126,6 +129,7 @@
 #include <aws/marketplace-discovery/model/ReviewSourceId.h>
 #include <aws/marketplace-discovery/model/ReviewSourceSummary.h>
 #include <aws/marketplace-discovery/model/ReviewSummary.h>
+#include <aws/marketplace-discovery/model/RtbModuleFulfillmentOption.h>
 #include <aws/marketplace-discovery/model/SaasCloudFormationDeploymentTemplate.h>
 #include <aws/marketplace-discovery/model/SaasDeploymentTemplate.h>
 #include <aws/marketplace-discovery/model/SaasFulfillmentOption.h>
@@ -148,6 +152,8 @@
 #include <aws/marketplace-discovery/model/SearchListingsSortOrder.h>
 #include <aws/marketplace-discovery/model/Selector.h>
 #include <aws/marketplace-discovery/model/SelectorType.h>
+#include <aws/marketplace-discovery/model/SellerComplianceDocument.h>
+#include <aws/marketplace-discovery/model/SellerComplianceDocumentType.h>
 #include <aws/marketplace-discovery/model/SellerEngagement.h>
 #include <aws/marketplace-discovery/model/SellerEngagementContentType.h>
 #include <aws/marketplace-discovery/model/SellerEngagementType.h>
@@ -182,6 +188,7 @@
 #include <aws/marketplace-discovery/model/ValidationException.h>
 #include <aws/marketplace-discovery/model/ValidationExceptionReason.h>
 #include <aws/marketplace-discovery/model/ValidityTerm.h>
+#include <aws/marketplace-discovery/model/VariablePaymentRequestApprovalStrategy.h>
 #include <aws/marketplace-discovery/model/VariablePaymentTerm.h>
 
 using MarketplaceDiscoveryIncludeTest = ::testing::Test;

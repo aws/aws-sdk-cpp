@@ -30,11 +30,14 @@
 #include <aws/opensearch/model/AttachDataSourceRequest.h>
 #include <aws/opensearch/model/AuthorizeVpcEndpointAccessRequest.h>
 #include <aws/opensearch/model/CancelDomainConfigChangeRequest.h>
+#include <aws/opensearch/model/CancelIngestionJobRequest.h>
 #include <aws/opensearch/model/CancelServiceSoftwareUpdateRequest.h>
 #include <aws/opensearch/model/CompareDomainConfigurationRequest.h>
 #include <aws/opensearch/model/CreateApplicationRequest.h>
 #include <aws/opensearch/model/CreateDomainRequest.h>
 #include <aws/opensearch/model/CreateIndexRequest.h>
+#include <aws/opensearch/model/CreateIngestionJobRequest.h>
+#include <aws/opensearch/model/CreateIngestionStreamRequest.h>
 #include <aws/opensearch/model/CreateOutboundConnectionRequest.h>
 #include <aws/opensearch/model/CreatePackageRequest.h>
 #include <aws/opensearch/model/CreateVpcEndpointRequest.h>
@@ -44,6 +47,7 @@
 #include <aws/opensearch/model/DeleteDomainRequest.h>
 #include <aws/opensearch/model/DeleteInboundConnectionRequest.h>
 #include <aws/opensearch/model/DeleteIndexRequest.h>
+#include <aws/opensearch/model/DeleteIngestionStreamRequest.h>
 #include <aws/opensearch/model/DeleteOutboundConnectionRequest.h>
 #include <aws/opensearch/model/DeletePackageRequest.h>
 #include <aws/opensearch/model/DeleteVpcEndpointRequest.h>
@@ -78,6 +82,8 @@
 #include <aws/opensearch/model/GetDirectQueryDataSourceRequest.h>
 #include <aws/opensearch/model/GetDomainMaintenanceStatusRequest.h>
 #include <aws/opensearch/model/GetIndexRequest.h>
+#include <aws/opensearch/model/GetIngestionJobRequest.h>
+#include <aws/opensearch/model/GetIngestionStreamRequest.h>
 #include <aws/opensearch/model/GetMigrationRequest.h>
 #include <aws/opensearch/model/GetPackageVersionHistoryRequest.h>
 #include <aws/opensearch/model/GetUpgradeHistoryRequest.h>
@@ -90,6 +96,8 @@
 #include <aws/opensearch/model/ListDomainMaintenancesRequest.h>
 #include <aws/opensearch/model/ListDomainNamesRequest.h>
 #include <aws/opensearch/model/ListDomainsForPackageRequest.h>
+#include <aws/opensearch/model/ListIngestionJobsRequest.h>
+#include <aws/opensearch/model/ListIngestionStreamsRequest.h>
 #include <aws/opensearch/model/ListInsightsRequest.h>
 #include <aws/opensearch/model/ListInstanceTypeDetailsRequest.h>
 #include <aws/opensearch/model/ListMigrationsRequest.h>
@@ -453,6 +461,32 @@ CancelDomainConfigChangeOutcome OpenSearchServiceClient::CancelDomainConfigChang
                             : CancelDomainConfigChangeOutcome(std::move(result.GetError()));
 }
 
+CancelIngestionJobOutcome OpenSearchServiceClient::CancelIngestionJob(const CancelIngestionJobRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CancelIngestionJob", "Required field: DomainName, is not set");
+    return CancelIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IngestionJobIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CancelIngestionJob", "Required field: IngestionJobId, is not set");
+    return CancelIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionJobId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionJob/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetIngestionJobId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/cancel");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CancelIngestionJobOutcome(result.GetResultWithOwnership())
+                            : CancelIngestionJobOutcome(std::move(result.GetError()));
+}
+
 CancelServiceSoftwareUpdateOutcome OpenSearchServiceClient::CancelServiceSoftwareUpdate(
     const CancelServiceSoftwareUpdateRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -514,6 +548,44 @@ CreateIndexOutcome OpenSearchServiceClient::CreateIndex(const CreateIndexRequest
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateIndexOutcome(result.GetResultWithOwnership()) : CreateIndexOutcome(std::move(result.GetError()));
+}
+
+CreateIngestionJobOutcome OpenSearchServiceClient::CreateIngestionJob(const CreateIngestionJobRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestionJob", "Required field: DomainName, is not set");
+    return CreateIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionJob");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateIngestionJobOutcome(result.GetResultWithOwnership())
+                            : CreateIngestionJobOutcome(std::move(result.GetError()));
+}
+
+CreateIngestionStreamOutcome OpenSearchServiceClient::CreateIngestionStream(const CreateIngestionStreamRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestionStream", "Required field: DomainName, is not set");
+    return CreateIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionStream");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateIngestionStreamOutcome(result.GetResultWithOwnership())
+                            : CreateIngestionStreamOutcome(std::move(result.GetError()));
 }
 
 CreateOutboundConnectionOutcome OpenSearchServiceClient::CreateOutboundConnection(const CreateOutboundConnectionRequest& request) const {
@@ -667,6 +739,31 @@ DeleteIndexOutcome OpenSearchServiceClient::DeleteIndex(const DeleteIndexRequest
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteIndexOutcome(result.GetResultWithOwnership()) : DeleteIndexOutcome(std::move(result.GetError()));
+}
+
+DeleteIngestionStreamOutcome OpenSearchServiceClient::DeleteIngestionStream(const DeleteIngestionStreamRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestionStream", "Required field: DomainName, is not set");
+    return DeleteIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IngestionStreamIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestionStream", "Required field: IngestionStreamId, is not set");
+    return DeleteIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionStreamId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionStream/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetIngestionStreamId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteIngestionStreamOutcome(result.GetResultWithOwnership())
+                            : DeleteIngestionStreamOutcome(std::move(result.GetError()));
 }
 
 DeleteOutboundConnectionOutcome OpenSearchServiceClient::DeleteOutboundConnection(const DeleteOutboundConnectionRequest& request) const {
@@ -1263,6 +1360,56 @@ GetIndexOutcome OpenSearchServiceClient::GetIndex(const GetIndexRequest& request
   return result.IsSuccess() ? GetIndexOutcome(result.GetResultWithOwnership()) : GetIndexOutcome(std::move(result.GetError()));
 }
 
+GetIngestionJobOutcome OpenSearchServiceClient::GetIngestionJob(const GetIngestionJobRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: DomainName, is not set");
+    return GetIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IngestionJobIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: IngestionJobId, is not set");
+    return GetIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionJobId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionJob/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetIngestionJobId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetIngestionJobOutcome(result.GetResultWithOwnership())
+                            : GetIngestionJobOutcome(std::move(result.GetError()));
+}
+
+GetIngestionStreamOutcome OpenSearchServiceClient::GetIngestionStream(const GetIngestionStreamRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionStream", "Required field: DomainName, is not set");
+    return GetIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (!request.IngestionStreamIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionStream", "Required field: IngestionStreamId, is not set");
+    return GetIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionStreamId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionStream/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetIngestionStreamId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetIngestionStreamOutcome(result.GetResultWithOwnership())
+                            : GetIngestionStreamOutcome(std::move(result.GetError()));
+}
+
 GetMigrationOutcome OpenSearchServiceClient::GetMigration(const GetMigrationRequest& request) const {
   if (!request.MigrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMigration", "Required field: MigrationId, is not set");
@@ -1456,6 +1603,44 @@ ListDomainsForPackageOutcome OpenSearchServiceClient::ListDomainsForPackage(cons
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListDomainsForPackageOutcome(result.GetResultWithOwnership())
                             : ListDomainsForPackageOutcome(std::move(result.GetError()));
+}
+
+ListIngestionJobsOutcome OpenSearchServiceClient::ListIngestionJobs(const ListIngestionJobsRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionJobs", "Required field: DomainName, is not set");
+    return ListIngestionJobsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionJobs");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListIngestionJobsOutcome(result.GetResultWithOwnership())
+                            : ListIngestionJobsOutcome(std::move(result.GetError()));
+}
+
+ListIngestionStreamsOutcome OpenSearchServiceClient::ListIngestionStreams(const ListIngestionStreamsRequest& request) const {
+  if (!request.DomainNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionStreams", "Required field: DomainName, is not set");
+    return ListIngestionStreamsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2021-01-01/opensearch/domain/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDomainName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/ingestionStreams");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListIngestionStreamsOutcome(result.GetResultWithOwnership())
+                            : ListIngestionStreamsOutcome(std::move(result.GetError()));
 }
 
 ListInsightsOutcome OpenSearchServiceClient::ListInsights(const ListInsightsRequest& request) const {

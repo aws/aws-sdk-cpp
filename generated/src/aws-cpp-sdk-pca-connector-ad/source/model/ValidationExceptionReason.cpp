@@ -16,8 +16,8 @@ namespace Model {
 namespace ValidationExceptionReasonMapper {
 
 static const int FIELD_VALIDATION_FAILED_HASH = HashingUtils::HashString("FIELD_VALIDATION_FAILED");
-static const int INVALID_CA_SUBJECT_HASH = HashingUtils::HashString("INVALID_CA_SUBJECT");
 static const int INVALID_PERMISSION_HASH = HashingUtils::HashString("INVALID_PERMISSION");
+static const int INVALID_CA_SUBJECT_HASH = HashingUtils::HashString("INVALID_CA_SUBJECT");
 static const int INVALID_STATE_HASH = HashingUtils::HashString("INVALID_STATE");
 static const int MISMATCHED_CONNECTOR_HASH = HashingUtils::HashString("MISMATCHED_CONNECTOR");
 static const int MISMATCHED_VPC_HASH = HashingUtils::HashString("MISMATCHED_VPC");
@@ -29,10 +29,10 @@ ValidationExceptionReason GetValidationExceptionReasonForName(const Aws::String&
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == FIELD_VALIDATION_FAILED_HASH) {
     return ValidationExceptionReason::FIELD_VALIDATION_FAILED;
-  } else if (hashCode == INVALID_CA_SUBJECT_HASH) {
-    return ValidationExceptionReason::INVALID_CA_SUBJECT;
   } else if (hashCode == INVALID_PERMISSION_HASH) {
     return ValidationExceptionReason::INVALID_PERMISSION;
+  } else if (hashCode == INVALID_CA_SUBJECT_HASH) {
+    return ValidationExceptionReason::INVALID_CA_SUBJECT;
   } else if (hashCode == INVALID_STATE_HASH) {
     return ValidationExceptionReason::INVALID_STATE;
   } else if (hashCode == MISMATCHED_CONNECTOR_HASH) {
@@ -61,10 +61,10 @@ Aws::String GetNameForValidationExceptionReason(ValidationExceptionReason enumVa
       return {};
     case ValidationExceptionReason::FIELD_VALIDATION_FAILED:
       return "FIELD_VALIDATION_FAILED";
-    case ValidationExceptionReason::INVALID_CA_SUBJECT:
-      return "INVALID_CA_SUBJECT";
     case ValidationExceptionReason::INVALID_PERMISSION:
       return "INVALID_PERMISSION";
+    case ValidationExceptionReason::INVALID_CA_SUBJECT:
+      return "INVALID_CA_SUBJECT";
     case ValidationExceptionReason::INVALID_STATE:
       return "INVALID_STATE";
     case ValidationExceptionReason::MISMATCHED_CONNECTOR:

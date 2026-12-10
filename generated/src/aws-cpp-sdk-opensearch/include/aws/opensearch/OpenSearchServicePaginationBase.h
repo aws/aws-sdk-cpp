@@ -18,6 +18,8 @@
 #include <aws/opensearch/model/ListApplicationsPaginationTraits.h>
 #include <aws/opensearch/model/ListDomainMaintenancesPaginationTraits.h>
 #include <aws/opensearch/model/ListDomainsForPackagePaginationTraits.h>
+#include <aws/opensearch/model/ListIngestionJobsPaginationTraits.h>
+#include <aws/opensearch/model/ListIngestionStreamsPaginationTraits.h>
 #include <aws/opensearch/model/ListInstanceTypeDetailsPaginationTraits.h>
 #include <aws/opensearch/model/ListPackagesForDomainPaginationTraits.h>
 #include <aws/opensearch/model/ListScheduledActionsPaginationTraits.h>
@@ -160,6 +162,30 @@ class OpenSearchServicePaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDomainsForPackageRequest,
                                              Pagination::ListDomainsForPackagePaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListIngestionJobs operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIngestionJobsRequest,
+                                    Pagination::ListIngestionJobsPaginationTraits<DerivedClient>>
+  ListIngestionJobsPaginator(const Model::ListIngestionJobsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIngestionJobsRequest,
+                                             Pagination::ListIngestionJobsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListIngestionStreams operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIngestionStreamsRequest,
+                                    Pagination::ListIngestionStreamsPaginationTraits<DerivedClient>>
+  ListIngestionStreamsPaginator(const Model::ListIngestionStreamsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListIngestionStreamsRequest,
+                                             Pagination::ListIngestionStreamsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

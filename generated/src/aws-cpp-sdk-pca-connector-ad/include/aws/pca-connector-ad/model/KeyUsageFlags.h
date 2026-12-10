@@ -31,24 +31,6 @@ class KeyUsageFlags {
 
   ///@{
   /**
-   * <p>DataEncipherment is asserted when the subject public key is used for directly
-   * enciphering raw user data without the use of an intermediate symmetric
-   * cipher.</p>
-   */
-  inline bool GetDataEncipherment() const { return m_dataEncipherment; }
-  inline bool DataEnciphermentHasBeenSet() const { return m_dataEnciphermentHasBeenSet; }
-  inline void SetDataEncipherment(bool value) {
-    m_dataEnciphermentHasBeenSet = true;
-    m_dataEncipherment = value;
-  }
-  inline KeyUsageFlags& WithDataEncipherment(bool value) {
-    SetDataEncipherment(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The digitalSignature is asserted when the subject public key is used for
    * verifying digital signatures.</p>
    */
@@ -66,17 +48,17 @@ class KeyUsageFlags {
 
   ///@{
   /**
-   * <p>KeyAgreement is asserted when the subject public key is used for key
-   * agreement.</p>
+   * <p>NonRepudiation is asserted when the subject public key is used to verify
+   * digital signatures.</p>
    */
-  inline bool GetKeyAgreement() const { return m_keyAgreement; }
-  inline bool KeyAgreementHasBeenSet() const { return m_keyAgreementHasBeenSet; }
-  inline void SetKeyAgreement(bool value) {
-    m_keyAgreementHasBeenSet = true;
-    m_keyAgreement = value;
+  inline bool GetNonRepudiation() const { return m_nonRepudiation; }
+  inline bool NonRepudiationHasBeenSet() const { return m_nonRepudiationHasBeenSet; }
+  inline void SetNonRepudiation(bool value) {
+    m_nonRepudiationHasBeenSet = true;
+    m_nonRepudiation = value;
   }
-  inline KeyUsageFlags& WithKeyAgreement(bool value) {
-    SetKeyAgreement(value);
+  inline KeyUsageFlags& WithNonRepudiation(bool value) {
+    SetNonRepudiation(value);
     return *this;
   }
   ///@}
@@ -100,35 +82,53 @@ class KeyUsageFlags {
 
   ///@{
   /**
-   * <p>NonRepudiation is asserted when the subject public key is used to verify
-   * digital signatures.</p>
+   * <p>DataEncipherment is asserted when the subject public key is used for directly
+   * enciphering raw user data without the use of an intermediate symmetric
+   * cipher.</p>
    */
-  inline bool GetNonRepudiation() const { return m_nonRepudiation; }
-  inline bool NonRepudiationHasBeenSet() const { return m_nonRepudiationHasBeenSet; }
-  inline void SetNonRepudiation(bool value) {
-    m_nonRepudiationHasBeenSet = true;
-    m_nonRepudiation = value;
+  inline bool GetDataEncipherment() const { return m_dataEncipherment; }
+  inline bool DataEnciphermentHasBeenSet() const { return m_dataEnciphermentHasBeenSet; }
+  inline void SetDataEncipherment(bool value) {
+    m_dataEnciphermentHasBeenSet = true;
+    m_dataEncipherment = value;
   }
-  inline KeyUsageFlags& WithNonRepudiation(bool value) {
-    SetNonRepudiation(value);
+  inline KeyUsageFlags& WithDataEncipherment(bool value) {
+    SetDataEncipherment(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>KeyAgreement is asserted when the subject public key is used for key
+   * agreement.</p>
+   */
+  inline bool GetKeyAgreement() const { return m_keyAgreement; }
+  inline bool KeyAgreementHasBeenSet() const { return m_keyAgreementHasBeenSet; }
+  inline void SetKeyAgreement(bool value) {
+    m_keyAgreementHasBeenSet = true;
+    m_keyAgreement = value;
+  }
+  inline KeyUsageFlags& WithKeyAgreement(bool value) {
+    SetKeyAgreement(value);
     return *this;
   }
   ///@}
  private:
-  bool m_dataEncipherment{false};
-
   bool m_digitalSignature{false};
 
-  bool m_keyAgreement{false};
+  bool m_nonRepudiation{false};
 
   bool m_keyEncipherment{false};
 
-  bool m_nonRepudiation{false};
-  bool m_dataEnciphermentHasBeenSet = false;
+  bool m_dataEncipherment{false};
+
+  bool m_keyAgreement{false};
   bool m_digitalSignatureHasBeenSet = false;
-  bool m_keyAgreementHasBeenSet = false;
-  bool m_keyEnciphermentHasBeenSet = false;
   bool m_nonRepudiationHasBeenSet = false;
+  bool m_keyEnciphermentHasBeenSet = false;
+  bool m_dataEnciphermentHasBeenSet = false;
+  bool m_keyAgreementHasBeenSet = false;
 };
 
 }  // namespace Model

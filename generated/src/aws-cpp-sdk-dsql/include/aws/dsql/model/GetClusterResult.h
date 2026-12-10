@@ -10,10 +10,13 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/dsql/DSQL_EXPORTS.h>
+#include <aws/dsql/model/ClusterSourceDetails.h>
 #include <aws/dsql/model/ClusterStatus.h>
+#include <aws/dsql/model/ClusterStatusReason.h>
 #include <aws/dsql/model/EncryptionDetails.h>
 #include <aws/dsql/model/MetricGroupResponse.h>
 #include <aws/dsql/model/MultiRegionProperties.h>
+#include <aws/dsql/model/RecoveryDetails.h>
 
 #include <utility>
 
@@ -122,6 +125,24 @@ class GetClusterResult {
 
   ///@{
   /**
+   * <p>The time when you deleted the cluster. Present only when the status is
+   * <code>DELETED</code>.</p>
+   */
+  inline const Aws::Utils::DateTime& GetDeletionTime() const { return m_deletionTime; }
+  template <typename DeletionTimeT = Aws::Utils::DateTime>
+  void SetDeletionTime(DeletionTimeT&& value) {
+    m_deletionTimeHasBeenSet = true;
+    m_deletionTime = std::forward<DeletionTimeT>(value);
+  }
+  template <typename DeletionTimeT = Aws::Utils::DateTime>
+  GetClusterResult& WithDeletionTime(DeletionTimeT&& value) {
+    SetDeletionTime(std::forward<DeletionTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Returns the current multi-Region cluster configuration, including witness
    * region and linked cluster information.</p>
    */
@@ -195,6 +216,76 @@ class GetClusterResult {
 
   ///@{
   /**
+   * <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+   */
+  inline const RecoveryDetails& GetRecoveryDetails() const { return m_recoveryDetails; }
+  template <typename RecoveryDetailsT = RecoveryDetails>
+  void SetRecoveryDetails(RecoveryDetailsT&& value) {
+    m_recoveryDetailsHasBeenSet = true;
+    m_recoveryDetails = std::forward<RecoveryDetailsT>(value);
+  }
+  template <typename RecoveryDetailsT = RecoveryDetails>
+  GetClusterResult& WithRecoveryDetails(RecoveryDetailsT&& value) {
+    SetRecoveryDetails(std::forward<RecoveryDetailsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The source cluster that you created the cluster from. Absent if you created
+   * an empty cluster.</p>
+   */
+  inline const ClusterSourceDetails& GetSource() const { return m_source; }
+  template <typename SourceT = ClusterSourceDetails>
+  void SetSource(SourceT&& value) {
+    m_sourceHasBeenSet = true;
+    m_source = std::forward<SourceT>(value);
+  }
+  template <typename SourceT = ClusterSourceDetails>
+  GetClusterResult& WithSource(SourceT&& value) {
+    SetSource(std::forward<SourceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The percentage of the cluster's data restored so far when you create the
+   * cluster from a source. Present only while a cluster that you create from a
+   * source is <code>CREATING</code>.</p>
+   */
+  inline int GetCreationProgressPercent() const { return m_creationProgressPercent; }
+  inline void SetCreationProgressPercent(int value) {
+    m_creationProgressPercentHasBeenSet = true;
+    m_creationProgressPercent = value;
+  }
+  inline GetClusterResult& WithCreationProgressPercent(int value) {
+    SetCreationProgressPercent(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The reason that the cluster is in its current status. Present only when the
+   * status is <code>FAILED</code>.</p>
+   */
+  inline const ClusterStatusReason& GetStatusReason() const { return m_statusReason; }
+  template <typename StatusReasonT = ClusterStatusReason>
+  void SetStatusReason(StatusReasonT&& value) {
+    m_statusReasonHasBeenSet = true;
+    m_statusReason = std::forward<StatusReasonT>(value);
+  }
+  template <typename StatusReasonT = ClusterStatusReason>
+  GetClusterResult& WithStatusReason(StatusReasonT&& value) {
+    SetStatusReason(std::forward<StatusReasonT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The metric groups that you enabled for advanced monitoring on the cluster. If
    * you haven't enabled any metric groups, the list is empty.</p>
    */
@@ -244,6 +335,8 @@ class GetClusterResult {
 
   bool m_deletionProtectionEnabled{false};
 
+  Aws::Utils::DateTime m_deletionTime{};
+
   MultiRegionProperties m_multiRegionProperties;
 
   Aws::Map<Aws::String, Aws::String> m_tags;
@@ -251,6 +344,14 @@ class GetClusterResult {
   EncryptionDetails m_encryptionDetails;
 
   Aws::String m_endpoint;
+
+  RecoveryDetails m_recoveryDetails;
+
+  ClusterSourceDetails m_source;
+
+  int m_creationProgressPercent{0};
+
+  ClusterStatusReason m_statusReason;
 
   Aws::Vector<MetricGroupResponse> m_metricGroups;
 
@@ -261,10 +362,15 @@ class GetClusterResult {
   bool m_statusHasBeenSet = false;
   bool m_creationTimeHasBeenSet = false;
   bool m_deletionProtectionEnabledHasBeenSet = false;
+  bool m_deletionTimeHasBeenSet = false;
   bool m_multiRegionPropertiesHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_encryptionDetailsHasBeenSet = false;
   bool m_endpointHasBeenSet = false;
+  bool m_recoveryDetailsHasBeenSet = false;
+  bool m_sourceHasBeenSet = false;
+  bool m_creationProgressPercentHasBeenSet = false;
+  bool m_statusReasonHasBeenSet = false;
   bool m_metricGroupsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
