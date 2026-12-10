@@ -18,7 +18,7 @@ PREFIX_DIR="$1"
 mkdir "${PREFIX_DIR}/al2-build"
 mkdir "${PREFIX_DIR}/al2-install"
 cd "${PREFIX_DIR}/al2-build"
-cmake -GNinja ../aws-sdk-cpp -DCMAKE_INSTALL_PREFIX="${PREFIX_DIR}/al2-install" -DBUILD_SHARED_LIBS=ON -DCMAKE_CXX_FLAGS=-Werror
+cmake -GNinja ../aws-sdk-cpp -DCMAKE_INSTALL_PREFIX="${PREFIX_DIR}/al2-install" -DCMAKE_CXX_FLAGS=-Werror
 cmake --build . --parallel $(grep -c ^processor /proc/cpuinfo)
 ctest -L unit --output-on-failure
 cmake --build . --target install
