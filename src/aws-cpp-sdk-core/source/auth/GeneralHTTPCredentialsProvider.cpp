@@ -25,6 +25,15 @@ const char GeneralHTTPCredentialsProvider::AWS_ECS_CONTAINER_HOST[]      = "169.
 const char GeneralHTTPCredentialsProvider::AWS_EKS_CONTAINER_HOST[]      = "169.254.170.23";
 const char GeneralHTTPCredentialsProvider::AWS_EKS_CONTAINER_HOST_IPV6[] = "fd00:ec2::23";
 
+namespace {
+// Shared with the host resolver callback, which can run after the caller stopped waiting.
+struct HostResolveState {
+  std::mutex mutex;
+  std::condition_variable condition;
+  bool resolved{false};
+  bool shouldAllow{false};
+};
+}  // namespace
 
 bool IsAllowedIp(const Aws::String& authority)
 {
@@ -101,41 +110,36 @@ bool GeneralHTTPCredentialsProvider::ShouldCreateGeneralHTTPProvider(const Aws::
         Aws::Crt::Io::HostResolver* pHostResolver = Aws::Crt::ApiHandle::GetOrCreateStaticDefaultHostResolver();
         if (pHostResolver)
         {
-          bool shouldAllow = false;
-          bool hostResolved = false;
-          std::mutex hostResolverMutex;
-          std::condition_variable hostResolverCV;
-          auto onHostResolved = [&shouldAllow, &hostResolved, &hostResolverCV, &hostResolverMutex](Aws::Crt::Io::HostResolver &resolver, const Aws::Crt::Vector<Aws::Crt::Io::HostAddress> &addresses, int errorCode)
+          auto state = Aws::MakeShared<HostResolveState>(GEN_HTTP_LOG_TAG);
+          auto onHostResolved = [state](Aws::Crt::Io::HostResolver &resolver, const Aws::Crt::Vector<Aws::Crt::Io::HostAddress> &addresses, int errorCode)
             {
               AWS_UNREFERENCED_PARAM(resolver);
+              bool shouldAllow = false;
               if (AWS_ERROR_SUCCESS == errorCode)
               {
+                shouldAllow = !addresses.empty();
                 for(const auto& address : addresses)
                 {
                   if (!IsAllowedIp(Aws::String((const char*) address.address->bytes, address.address->len)))
                   {
-                    return;
+                    shouldAllow = false;
+                    break;
                   }
                 }
-                std::unique_lock<std::mutex> lock(hostResolverMutex);
-                shouldAllow = !addresses.empty();
-                hostResolved = true;
-                hostResolverCV.notify_one();
               }
-              else
-              {
-                std::unique_lock<std::mutex> lock(hostResolverMutex);
-                hostResolverCV.notify_one();
-              }
+              std::unique_lock<std::mutex> lock(state->mutex);
+              state->shouldAllow = shouldAllow;
+              state->resolved = true;
+              state->condition.notify_one();
             };
-          pHostResolver->ResolveHost(authority.c_str(), onHostResolved);
-          std::unique_lock<std::mutex> lock(hostResolverMutex);
-          if (!hostResolved) {
-            hostResolverCV.wait_for(lock, std::chrono::milliseconds(1000));
-          }
-          if (shouldAllow)
+          if (pHostResolver->ResolveHost(authority.c_str(), onHostResolved))
           {
-            return true;
+            std::unique_lock<std::mutex> lock(state->mutex);
+            state->condition.wait_for(lock, std::chrono::milliseconds(1000), [&state]() { return state->resolved; });
+            if (state->shouldAllow)
+            {
+              return true;
+            }
           }
         }
 
