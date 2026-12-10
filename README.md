@@ -113,6 +113,8 @@ To build for Android, use the CMake toolchain file that comes with the Android N
     -DBUILD_ONLY="s3"
    ```
 
+A shared build, with `-DBUILD_SHARED_LIBS=ON`, also needs `-DANDROID_STL=c++_shared`, because the NDK requires the shared C++ library when an app loads more than one shared library that uses it.
+
 ### Building aws-sdk-cpp - Using vcpkg
 
 You can download and install aws-sdk-cpp using the [vcpkg](https://github.com/Microsoft/vcpkg) dependency manager:
