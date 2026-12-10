@@ -90,7 +90,7 @@ public:
         ss << Aws::Auth::GetConfigProfileFilename() + "_blah" << std::this_thread::get_id();
         m_configFilename = ss.str();
 
-        SaveEnvironmentVariable("AWS_CONFIG");
+        SaveEnvironmentVariable("AWS_CONFIG_FILE");
         Aws::Environment::SetEnv("AWS_CONFIG_FILE", m_configFilename.c_str(), 1);
     }
 
