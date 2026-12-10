@@ -18,10 +18,8 @@ else ()
     set(AWSSDK_IS_TOP_LEVEL OFF)
 endif ()
 
-list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
-
 if (AWSSDK_IS_TOP_LEVEL)
-    include(removed_options)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/removed_options.cmake")
 endif ()
 
 set(BUILD_ONLY "${BUILD_ONLY}" CACHE STRING "Semicolon-separated list of the clients to build, for example s3;dynamodb. Empty builds every client.")
@@ -87,19 +85,19 @@ else ()
 endif ()
 
 if (ENABLE_SCHEMA_FUZZ_TESTS)
-    include(schema_fuzz_tests)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/schema_fuzz_tests.cmake")
     setup_schema_fuzz_tests()
 endif ()
 
-include(compiler_settings)
-include(dependencies)
-include(utilities)
-include(sdks)
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/compiler_settings.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/utilities.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/sdks.cmake")
 
 add_sdks()
 
 if (AWSSDK_BUILD_TESTS)
-    include(tests)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/tests.cmake")
     add_sdk_tests()
 endif ()
 
@@ -107,7 +105,7 @@ if (ENABLE_SCHEMA_FUZZ_TESTS)
     add_schema_fuzz_tests()
 endif ()
 
-include(packaging)
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/packaging.cmake")
 
 if (AWSSDK_IS_TOP_LEVEL AND NOT TARGET uninstall)
     add_custom_target(uninstall "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/make_uninstall.cmake")

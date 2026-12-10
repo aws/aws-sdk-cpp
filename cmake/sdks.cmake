@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0.
 #
 
-include(sdksCommon)
+include("${CMAKE_CURRENT_LIST_DIR}/sdksCommon.cmake")
 
 set(NON_GENERATED_CLIENT_LIST access-management text-to-speech core queues s3-encryption identity-management transfer s3-transfer)
 
