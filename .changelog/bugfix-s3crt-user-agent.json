@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-s3-crt",
+  "contributor": "sbiscigl",
+  "description": "Fix `S3CrtClient` to send the SDK user agent on `GetObject`, `PutObject` and `CopyObject` requests made through aws-c-s3."
+}

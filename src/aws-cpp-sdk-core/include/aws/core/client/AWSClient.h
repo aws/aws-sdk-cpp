@@ -327,6 +327,14 @@ namespace Aws
             }
 
             /**
+             * Gets the user agent interceptor for subclasses that send requests without running the interceptor chain.
+             */
+            const std::shared_ptr<smithy::client::UserAgentInterceptor>& GetUserAgentInterceptor() const
+            {
+                return m_userAgentInterceptor;
+            }
+
+            /**
              * Gets the corresponding signer from the signers map by name.
              */
             Aws::Client::AWSAuthSigner* GetSignerByName(const char* name) const;
