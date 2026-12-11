@@ -22,6 +22,7 @@ namespace smithy
         class RequestPayloadCompression
         {
         public:
+            // Compresses the body attached to httpRequest, whatever built it.
             static void AddCompressedContentBodyToRequest(const Aws::AmazonWebServiceRequest* pRequest,
                                                           const std::shared_ptr<Aws::Http::HttpRequest>& httpRequest,
                                                           const Aws::Client::CompressionAlgorithm& compressionAlgorithm,
@@ -30,7 +31,8 @@ namespace smithy
                 if (Aws::Client::CompressionAlgorithm::NONE != compressionAlgorithm)
                 {
                     Aws::Client::RequestCompression rc;
-                    auto compressOutcome = rc.compress(pRequest->GetBody(), compressionAlgorithm);
+                    const std::shared_ptr<Aws::IOStream> body = httpRequest->GetContentBody();
+                    auto compressOutcome = rc.compress(body, compressionAlgorithm);
 
                     if (compressOutcome.IsSuccess())
                     {
@@ -49,8 +51,14 @@ namespace smithy
                     {
                         AWS_LOGSTREAM_ERROR(AWS_CLIENT_REQUEST_COMPRESSION_LOG_TAG,
                                             "Failed to compress request, submitting uncompressed");
+                        // compress() read the body; send it from the start.
+                        if (body)
+                        {
+                            body->clear();
+                            body->seekg(0, std::ios_base::beg);
+                        }
                         Utils::AddContentBodyToRequest(httpRequest,
-                                                       pRequest->GetBody(),
+                                                       body,
                                                        httpClient,
                                                        pRequest->ShouldComputeContentMd5(),
                                                        pRequest->IsStreaming() && pRequest->IsChunked() && httpClient->

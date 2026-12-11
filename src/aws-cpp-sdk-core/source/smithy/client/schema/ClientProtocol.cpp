@@ -8,6 +8,7 @@
 #include <smithy/client/schema/SerializableStruct.h>
 #include <smithy/client/schema/XmlShapeDeserializer.h>
 #include <smithy/client/schema/internal/DeserializerState.h>
+#include <cstring>
 
 using namespace smithy::schema;
 
@@ -49,6 +50,36 @@ DeserializerOutcome ClientProtocol::DeserializeResponse(const OperationRequestCo
   return ToOutcome(*deserializer);
 }
 
+HttpRequestOutcome ClientProtocol::SerializeHttpRequest(const OperationRequestContext& operation, const SerializableStruct& input) const {
+  auto payload = SerializeRequest(operation, input.GetSchema(), input);
+  if (!payload.IsSuccess()) {
+    return payload.GetError();
+  }
+  HttpRequestParts parts;
+  if (!payload.GetResult().empty()) {
+    parts.body = payload.GetResultWithOwnership();
+    parts.contentType = GetContentType();
+  }
+  return parts;
+}
+
+DeserializerOutcome ClientProtocol::DeserializeHttpResponse(const OperationRequestContext& operation, int,
+                                                            const Aws::Http::HeaderValueCollection&, Aws::Crt::ByteCursor body,
+                                                            SerializableStruct& output) const {
+  return DeserializeResponse(operation, body, output);
+}
+
+HttpRequestOutcome HttpBindingProtocol::SerializeHttpRequest(const OperationRequestContext& operation,
+                                                             const SerializableStruct& input) const {
+  return SerializeHttpBindings(operation, input, *this, AllowsEmptyStructPayload());
+}
+
+DeserializerOutcome HttpBindingProtocol::DeserializeHttpResponse(const OperationRequestContext&, int statusCode,
+                                                                 const Aws::Http::HeaderValueCollection& headers,
+                                                                 Aws::Crt::ByteCursor body, SerializableStruct& output) const {
+  return DeserializeHttpBindings(statusCode, headers, body, output, *this);
+}
+
 Aws::String RestJsonProtocol::GetProtocolId() const { return "aws.protocols#restJson1"; }
 Aws::String RestJsonProtocol::GetContentType() const { return "application/json"; }
 ClientProtocol::SerializerOutcome RestJsonProtocol::SerializeInput(const Schema& schema, const SerializableStruct& input) const {
@@ -79,6 +110,10 @@ Aws::UniquePtr<ShapeDeserializer> AwsJson11Protocol::CreateOutputDeserializer(Aw
 Aws::String RpcV2CborProtocol::GetProtocolId() const { return "smithy.protocols#rpcv2Cbor"; }
 Aws::String RpcV2CborProtocol::GetContentType() const { return "application/cbor"; }
 ClientProtocol::SerializerOutcome RpcV2CborProtocol::SerializeInput(const Schema& schema, const SerializableStruct& input) const {
+  // An operation without input sends no body and no Content-Type; an empty input still sends an empty map.
+  if (schema.GetId() && std::strcmp(schema.GetId(), "smithy.api#Unit") == 0) {
+    return ClientProtocol::SerializerOutcome(Aws::String());
+  }
   return m_codec.Serialize(schema, input);
 }
 Aws::UniquePtr<ShapeDeserializer> RpcV2CborProtocol::CreateOutputDeserializer(Aws::Crt::ByteCursor data) const {

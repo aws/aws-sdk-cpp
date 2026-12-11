@@ -4,11 +4,20 @@
  */
 
 #include <smithy/client/AwsSmithyClientBase.h>
+
+#include <cctype>
+#include <cstdlib>
 #include <smithy/client/AwsSmithyClientAsyncRequestContext.h>
 #include <smithy/client/common/AwsSmithyClientUtils.h>
 #include <smithy/client/features/RecursionDetection.h>
+#include <smithy/client/schema/ClientProtocol.h>
+#include <smithy/client/schema/HttpBinding.h>
+#include <smithy/client/schema/Schema.h>
+#include <smithy/client/schema/SerializableStruct.h>
 #include <smithy/identity/signer/built-in/SignerProperties.h>
 #include <smithy/tracing/TracingUtils.h>
+
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 
 #include <aws/core/client/AWSErrorMarshaller.h>
 #include <aws/core/client/AsyncOperationState.h>
@@ -131,6 +140,60 @@ void AwsSmithyClientBase::baseMoveAssign(AwsSmithyClientBase&& other) {
   m_isLegacyRetryStrategy = other.m_isLegacyRetryStrategy;
 }
 
+namespace {
+// Decodes only %XX escapes; unlike form decoding, '+' stays literal (it is a valid path character).
+Aws::String PercentDecode(const Aws::String& value)
+{
+    Aws::String out;
+    out.reserve(value.size());
+    for (size_t i = 0; i < value.size(); ++i) {
+        if (value[i] == '%' && i + 2 < value.size() && isxdigit(static_cast<unsigned char>(value[i + 1])) &&
+            isxdigit(static_cast<unsigned char>(value[i + 2]))) {
+            const char hex[3] = {value[i + 1], value[i + 2], '\0'};
+            out += static_cast<char>(std::strtol(hex, nullptr, 16));
+            i += 2;
+        } else {
+            out += value[i];
+        }
+    }
+    return out;
+}
+}  // namespace
+
+void AwsSmithyClientBase::ApplyHttpRequestParts(const smithy::schema::HttpRequestParts& parts, Aws::Http::HttpRequest& httpRequest) const
+{
+    Aws::Http::URI& requestUri = httpRequest.GetUri();
+    if (!parts.path.empty()) {
+        // parts.path is already RFC 3986 encoded; URI re-encodes per segment when rendered, so hand it the
+        // decoded segments with RFC 3986 encoding on (round-trips to the same bytes).
+        requestUri.SetRfc3986Encoded(true);
+        for (const auto& segment : Aws::Utils::StringUtils::Split(parts.path, '/')) {
+            requestUri.AddPathSegment(PercentDecode(segment));
+        }
+        if (parts.path.size() > 1 && parts.path.back() == '/') {
+            requestUri.AddPathSegments("/");
+        }
+    }
+    if (!parts.query.empty()) {
+        const Aws::String existing = requestUri.GetQueryString();
+        requestUri.SetQueryString(existing.empty() || existing == "?" ? parts.query : existing + "&" + parts.query);
+    }
+    if (!parts.hostPrefix.empty() && IsHostPrefixInjectionEnabled()) {
+        requestUri.SetAuthority(parts.hostPrefix + requestUri.GetAuthority());
+    }
+    bool modeledContentType = false;
+    for (const auto& header : parts.headers) {
+        httpRequest.SetHeaderValue(header.first, header.second);
+        modeledContentType = modeledContentType || Aws::Utils::StringUtils::ToLower(header.first.c_str()) == Aws::Http::CONTENT_TYPE_HEADER;
+    }
+    if (!parts.contentType.empty()) {
+        httpRequest.SetHeaderValue(Aws::Http::CONTENT_TYPE_HEADER, parts.contentType);
+    } else if (!parts.body && !modeledContentType) {
+        // A body-less message carries no Content-Type (the service base request defaults one).
+        httpRequest.DeleteHeader(Aws::Http::CONTENT_TYPE_HEADER);
+    }
+}
+
 std::shared_ptr<Aws::Http::HttpRequest>
 AwsSmithyClientBase::BuildHttpRequest(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx,
                                       const Aws::Http::URI& uri,
@@ -169,8 +232,29 @@ AwsSmithyClientBase::BuildHttpRequest(const std::shared_ptr<AwsSmithyClientAsync
         }
         else
         {
-            Utils::AddContentBodyToRequest(httpRequest, pRequest->GetBody(), m_httpClient,
-                                           pRequest->ShouldComputeContentMd5(), pRequest->IsStreaming() && pRequest->IsChunked());
+            // A schema-serde request: the protocol built its HTTP parts once; place them on this attempt's endpoint.
+            if (pRequestCtx->m_httpRequestParts) {
+                const smithy::schema::HttpRequestParts& parts = *pRequestCtx->m_httpRequestParts;
+                // As in C2J, the host with its @endpoint prefix must be a valid host name.
+                if (!parts.hostPrefix.empty() && IsHostPrefixInjectionEnabled() &&
+                    !Aws::Utils::IsValidHost(parts.hostPrefix + httpRequest->GetUri().GetAuthority())) {
+                    AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG, "Invalid DNS host: " << parts.hostPrefix << httpRequest->GetUri().GetAuthority());
+                    pRequestCtx->m_requestBuildError =
+                        ClientError(CoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER", "Host is invalid", false/*retryable*/);
+                    return nullptr;
+                }
+                ApplyHttpRequestParts(parts, *httpRequest);
+                std::shared_ptr<Aws::IOStream> body;
+                if (parts.body) {
+                    body = Aws::MakeShared<Aws::StringStream>(AWS_SMITHY_CLIENT_LOG);
+                    *body << *parts.body;
+                }
+                Utils::AddContentBodyToRequest(httpRequest, body, m_httpClient,
+                                               pRequest->ShouldComputeContentMd5(), pRequest->IsStreaming() && pRequest->IsChunked());
+            } else {
+                Utils::AddContentBodyToRequest(httpRequest, pRequest->GetBody(), m_httpClient,
+                                               pRequest->ShouldComputeContentMd5(), pRequest->IsStreaming() && pRequest->IsChunked());
+            }
         }
 
         // Pass along handlers for processing data sent/received in bytes
@@ -260,9 +344,11 @@ void AwsSmithyClientBase::MakeRequestAsync(Aws::AmazonWebServiceRequest const* c
                                            EndpointUpdateCallback&& endpointCallback,
                                            ResponseHandlerFunc&& responseHandler,
                                            AuthResolvedCallback&& authCallback,
-                                           std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor) const
+                                           std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
+                                           std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const
 {
-    const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback), std::move(pExecutor));
+    const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback),
+                                                  std::move(pExecutor), std::move(httpRequestParts));
     if (!pRequestCtx)
     {
         return;
@@ -280,7 +366,8 @@ std::shared_ptr<AwsSmithyClientAsyncRequestContext> AwsSmithyClientBase::CreateR
                                                                                               EndpointUpdateCallback&& endpointCallback,
                                                                                               ResponseHandlerFunc&& responseHandler,
                                                                                               AuthResolvedCallback&& authCallback,
-                                                                                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor) const
+                                                                                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
+                                                                                              std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const
 {
     if (!pExecutor)
     {
@@ -305,6 +392,7 @@ std::shared_ptr<AwsSmithyClientAsyncRequestContext> AwsSmithyClientBase::CreateR
           } );
         return nullptr;
     }
+    pRequestCtx->m_httpRequestParts = std::move(httpRequestParts);
 
     pRequestCtx->m_method = method;
     ResponseHandlerFunc modifiedResponseHandler = [&](HttpResponseOutcome&& outcome){
@@ -435,6 +523,7 @@ std::shared_ptr<Aws::Http::HttpRequest> AwsSmithyClientBase::AttemptOneRequestAs
     //This is extracted here so that on retry with correct region, signer region override is honored
     UpdateAuthSchemeFromEndpoint(pRequestCtx->m_endpoint, pRequestCtx->m_authSchemeOption);
 
+    pRequestCtx->m_requestBuildError.reset();
     TracingUtils::MakeCallWithTiming(
       [&]() -> void {
           pRequestCtx->m_httpRequest = BuildHttpRequest(pRequestCtx, pRequestCtx->m_endpoint.GetURI(), pRequestCtx->m_method);
@@ -447,7 +536,9 @@ std::shared_ptr<Aws::Http::HttpRequest> AwsSmithyClientBase::AttemptOneRequestAs
     if (!pRequestCtx->m_httpRequest)
     {
         AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG, "Failed to BuildHttpRequest");
-        pRequestCtx->m_outcome = HttpResponseOutcome(ClientError(CoreErrors::VALIDATION, "", "Unable to create HttpRequest object", false/*retryable*/));
+        pRequestCtx->m_outcome = pRequestCtx->m_requestBuildError
+            ? HttpResponseOutcome(*pRequestCtx->m_requestBuildError)
+            : HttpResponseOutcome(ClientError(CoreErrors::VALIDATION, "", "Unable to create HttpRequest object", false/*retryable*/));
         return nullptr;
     }
 
@@ -750,7 +841,8 @@ AwsSmithyClientBase::MakeRequestSync(Aws::AmazonWebServiceRequest const * const 
                                      const char* requestName,
                                      Aws::Http::HttpMethod method,
                                      EndpointUpdateCallback&& endpointCallback,
-                                     AuthResolvedCallback&& authCallback = nullptr) const
+                                     AuthResolvedCallback&& authCallback,
+                                     std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const
 {
     std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = Aws::MakeShared<Aws::Utils::Threading::SameThreadExecutor>(AWS_SMITHY_CLIENT_LOG);
     assert(pExecutor);
@@ -763,7 +855,8 @@ AwsSmithyClientBase::MakeRequestSync(Aws::AmazonWebServiceRequest const * const 
 
     pExecutor->Submit([&]()
     {
-        if (const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback), pExecutor))
+        if (const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback),
+                                                          pExecutor, std::move(httpRequestParts)))
         {
             RunAttemptsBlocking(pRequestCtx);
         }
@@ -786,7 +879,8 @@ void AwsSmithyClientBase::EnableRequestProcessing()
 AwsSmithyClientBase::StreamOutcome AwsSmithyClientBase::MakeRequestWithUnparsedResponse(Aws::AmazonWebServiceRequest const * const request,
                                 const char* requestName,
                                 Aws::Http::HttpMethod method,
-                                EndpointUpdateCallback&& endpointCallback
+                                EndpointUpdateCallback&& endpointCallback,
+                                std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts
                                 ) const
 {
     if (const auto asyncOperationState = request ? Aws::Client::ProtocolAsyncOperationState<StreamOutcome>::Take(*request) : nullptr)
@@ -796,11 +890,11 @@ AwsSmithyClientBase::StreamOutcome AwsSmithyClientBase::MakeRequestWithUnparsedR
             {
                 asyncOperationState->Complete(ProcessUnparsedResponse(httpResponseOutcome));
             },
-            nullptr, m_clientConfig->executor);
+            nullptr, m_clientConfig->executor, std::move(httpRequestParts));
         return StreamOutcome(ClientError(CoreErrors::INTERNAL_FAILURE, "", "Request continues on the async request path", false));
     }
 
-    auto httpResponseOutcome = MakeRequestSync(request, requestName, method, std::move(endpointCallback));
+    auto httpResponseOutcome = MakeRequestSync(request, requestName, method, std::move(endpointCallback), nullptr, std::move(httpRequestParts));
     return ProcessUnparsedResponse(httpResponseOutcome);
 }
 

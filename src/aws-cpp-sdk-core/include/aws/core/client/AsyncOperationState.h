@@ -152,6 +152,13 @@ namespace Aws
                 Deliver(outcome.IsSuccess() ? OutcomeT(outcome.GetResultWithOwnership()) : OutcomeT(std::move(outcome.GetError())));
             }
 
+            // Completes with an outcome the caller already built from the response, for example through the client's protocol.
+            void CompleteWithOutcome(OutcomeT&& outcome)
+            {
+                this->EndTelemetryBeforeConversion();
+                Deliver(std::move(outcome));
+            }
+
             void Deliver(OutcomeT&& outcome)
             {
                 this->EndOperation();
