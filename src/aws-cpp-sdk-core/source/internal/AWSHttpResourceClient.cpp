@@ -710,15 +710,28 @@ namespace Aws
             httpRequest->AddQueryStringParameter("account_id", request.m_ssoAccountId);
             httpRequest->AddQueryStringParameter("role_name", request.m_ssoRoleName);
 
-            Aws::String credentialsStr = GetResourceWithAWSWebServiceResult(httpRequest).GetPayload();
+            const AmazonWebServiceResult<Aws::String> credentialsResult = GetResourceWithAWSWebServiceResult(httpRequest);
+            const Aws::String& credentialsStr = credentialsResult.GetPayload();
 
             Json::JsonValue credentialsDoc(credentialsStr);
             AWS_LOGSTREAM_TRACE(SSO_RESOURCE_CLIENT_LOG_TAG, "Raw creds returned: " << credentialsStr);
             Aws::Auth::AWSCredentials creds;
+            if (credentialsResult.GetResponseCode() != Aws::Http::HttpResponseCode::OK) {
+              // The portal rejected the request. A 401 is an UnauthorizedException (the SSO token was
+              // rejected), which the provider treats as non-recoverable; other failures stay recoverable.
+              const bool unauthorized = credentialsResult.GetResponseCode() == Aws::Http::HttpResponseCode::UNAUTHORIZED;
+              AWS_LOGSTREAM_ERROR(SSO_RESOURCE_CLIENT_LOG_TAG,
+                                  "GetRoleCredentials failed with HTTP code " << static_cast<int>(credentialsResult.GetResponseCode()));
+              SSOCredentialsClient::SSOGetRoleCredentialsResult failure;
+              failure.error = AWSError<CoreErrors>(unauthorized ? CoreErrors::ACCESS_DENIED : CoreErrors::SERVICE_UNAVAILABLE,
+                                                   unauthorized ? "UnauthorizedException" : "SSOGetRoleCredentialsError",
+                                                   "GetRoleCredentials failed", !unauthorized);
+              return failure;
+            }
             if (!credentialsDoc.WasParseSuccessful())
             {
                 AWS_LOGSTREAM_ERROR(SSO_RESOURCE_CLIENT_LOG_TAG, "Failed to load credential from running. Error: " << credentialsStr);
-                return SSOGetRoleCredentialsResult{creds};
+                return SSOGetRoleCredentialsResult{creds, AWSError<CoreErrors>()};
             }
             Utils::Json::JsonView credentialsView(credentialsDoc);
             auto roleCredentials = credentialsView.GetObject("roleCredentials");

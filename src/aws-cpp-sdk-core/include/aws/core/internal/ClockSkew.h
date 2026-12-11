@@ -111,7 +111,7 @@ namespace Aws
             std::chrono::milliseconds skew{0};
         };
 
-        class AWS_CORE_LOCAL ClientSkew
+        class AWS_CORE_API ClientSkew
         {
         public:
             explicit ClientSkew(std::chrono::milliseconds initial) : m_skew(initial) {}

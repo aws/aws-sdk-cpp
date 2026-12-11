@@ -73,7 +73,12 @@ namespace Aws
              */
             virtual AWSCredentials GetAWSCredentials() = 0;
 
-        protected:
+            /**
+             * Invalidate tells a caching provider that a service rejected the credentials with this access key ID.
+             */
+            virtual void Invalidate(const Aws::String& /*rejectedAccessKeyId*/) {}
+
+           protected:
             /**
              * The default implementation keeps up with the cache times and lets you know if it's time to refresh your internal caching
              *  to aid your implementation of GetAWSCredentials.
@@ -226,15 +231,19 @@ namespace Aws
             */
             AWSCredentials GetAWSCredentials() override;
 
-        protected:
+            /**
+             * Invalidate marks the cached credentials for refresh if they match accessKeyId.
+             */
+            void Invalidate(const Aws::String& accessKeyId) override;
+
+           protected:
             void Reload() override;
 
         private:
-            bool ExpiresSoon() const;
-            void RefreshIfExpired();
+            AWSCredentials RetrieveForCache();
 
             std::shared_ptr<Aws::Config::AWSProfileConfigLoader> m_ec2MetadataConfigLoader;
-            long m_loadFrequencyMs;
+            std::shared_ptr<AWSCredentialsProvider> m_cachingProvider;
         };
 
         /**

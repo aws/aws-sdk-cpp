@@ -9,6 +9,7 @@
 
 #include <aws/crt/Variant.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
+#include <aws/core/utils/memory/stl/AWSArray.h>
 
 namespace smithy {
 

@@ -7,6 +7,7 @@
 
 #include <aws/cognito-identity/CognitoIdentityClient.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/identity-management/IdentityManagment_EXPORTS.h>
 #include <aws/core/utils/DateTime.h>
 #include <mutex>
@@ -26,7 +27,12 @@ namespace Aws
         public:
             AWSCredentials GetAWSCredentials() override;
 
-        protected:
+            /**
+             * Invalidate marks the cached credentials for refresh if they match accessKeyId.
+             */
+            void Invalidate(const Aws::String& accessKeyId) override;
+
+           protected:
             /**
              * PersistentCognitoIdentityProvider is responsible for storing and retrieving cognito identity information
              * from memory or file system.
@@ -43,10 +49,14 @@ namespace Aws
 
         private:
             void OnLoginsUpdated(const PersistentCognitoIdentityProvider&);
+            AWSCredentials RetrieveCredentials();
 
             AWSCredentials m_cachedCredentials;
             std::atomic<double> m_expiry;
             std::mutex m_credsMutex;
+            std::atomic<uint64_t> m_loginsGeneration{0};
+            AWSCredentials RetrieveForCache();
+            std::shared_ptr<Aws::Internal::CredentialsCachingProvider> m_cachingProvider;
         };
 
         /**
