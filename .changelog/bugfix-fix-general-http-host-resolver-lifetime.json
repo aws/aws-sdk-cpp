@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "groeneai",
+  "description": "Fix use of stack memory after scope in `GeneralHTTPCredentialsProvider` when the host of `AWS_CONTAINER_CREDENTIALS_FULL_URI` resolves after the 1 second wait."
+}
