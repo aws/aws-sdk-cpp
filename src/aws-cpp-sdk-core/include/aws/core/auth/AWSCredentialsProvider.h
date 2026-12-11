@@ -86,16 +86,16 @@ namespace Aws
         };
 
         /**
-         * Simply a provider that always returns empty credentials. This is useful for a client that needs to make unsigned
-         * calls.
+         * Requests anonymous access: returns AWSCredentials::Anonymous(), so requests are sent unsigned.
+         * Give a client this provider to call operations that allow anonymous access, such as reading a public S3 bucket.
          */
         class AWS_CORE_API AnonymousAWSCredentialsProvider : public AWSCredentialsProvider
         {
         public:
             /**
-             * Returns empty credentials object.
+             * Returns anonymous credentials.
              */
-            inline AWSCredentials GetAWSCredentials() override { return AWSCredentials(); }
+            inline AWSCredentials GetAWSCredentials() override { return AWSCredentials::Anonymous(); }
         };
 
         /**

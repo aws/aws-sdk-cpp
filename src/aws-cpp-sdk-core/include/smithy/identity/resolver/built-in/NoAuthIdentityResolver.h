@@ -22,8 +22,7 @@ namespace smithy {
             AWS_UNREFERENCED_PARAM(identityProperties);
             AWS_UNREFERENCED_PARAM(additionalParameters);
 
-            auto smithyCreds = Aws::MakeUnique<AwsCredentialIdentity>("NoAuthIdentityResolver");
-            // Return empty identity for no-auth scenarios
+            auto smithyCreds = Aws::MakeUnique<AwsCredentialIdentity>("NoAuthIdentityResolver", AwsCredentialIdentity::Anonymous());
             return {std::move(smithyCreds)};
         }
     };

@@ -197,10 +197,14 @@ bool AWSAuthV4Signer::SignRequestWithCreds(Aws::Http::HttpRequest& request, cons
     Aws::String signingRegion = region ? region : m_region;
     Aws::String signingServiceName = serviceName ? serviceName : m_serviceName;
 
-    //don't sign anonymous requests
-    if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+    if (credentials.IsAnonymous())
     {
         return true;
+    }
+    if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+    {
+        AWS_LOGSTREAM_ERROR(v4LogTag, MISSING_CREDENTIALS_MESSAGE);
+        return false;
     }
 
     request.SetSigningAccessKey(credentials.GetAWSAccessKeyId());
@@ -346,10 +350,14 @@ bool AWSAuthV4Signer::PresignRequest(Aws::Http::HttpRequest& request, const Aws:
     Aws::String signingRegion = region ? region : m_region;
     Aws::String signingServiceName = serviceName ? serviceName : m_serviceName;
 
-    //don't sign anonymous requests
-    if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+    if (credentials.IsAnonymous())
     {
         return true;
+    }
+    if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+    {
+        AWS_LOGSTREAM_ERROR(v4LogTag, MISSING_CREDENTIALS_MESSAGE);
+        return false;
     }
 
     if (m_signingAlgorithm == AWSSigningAlgorithm::ASYMMETRIC_SIGV4)

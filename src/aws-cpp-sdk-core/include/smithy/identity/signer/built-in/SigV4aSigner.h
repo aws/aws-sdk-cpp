@@ -68,22 +68,16 @@ namespace smithy {
             Aws::String signingServiceName = !serviceName.empty() ? serviceName : m_serviceName;
             Aws::Crt::Auth::SignatureType signatureType = Aws::Crt::Auth::SignatureType::HttpRequestViaQueryParams;
 
-            const auto credentials = [&identity]() -> Aws::Auth::AWSCredentials {
-                if(identity.sessionToken().has_value() && identity.expiration().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
-                }
-                if(identity.sessionToken().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
-                }
-                return {identity.accessKeyId(), identity.secretAccessKey()};
-            }();
+            const auto credentials = toLegacyCredentials(identity);
 
-            //don't sign anonymous requests
-            if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+            if (credentials.IsAnonymous())
             {
                 return  SigningFutureOutcome(std::move(httpRequest)) ;
+            }
+            if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+            {
+                return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
+                                    Aws::Auth::MISSING_CREDENTIALS_MESSAGE, false);
             }
             return sign(httpRequest, identity, properties, signingRegion, signingServiceName, expirationTimeInSeconds, signatureType);
         }
@@ -166,17 +160,7 @@ namespace smithy {
         {
             assert(httpRequest);
 
-            const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
-              if(identity.sessionToken().has_value() && identity.expiration().has_value())
-              {
-                return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
-              }
-              if(identity.sessionToken().has_value())
-              {
-                return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
-              }
-              return {identity.accessKeyId(), identity.secretAccessKey()};
-            }();
+            const auto legacyCreds = toLegacyCredentials(identity);
 
             auto signPayloadIt = properties.find("SignPayload");
             bool signPayload = signPayloadIt == properties.end() ? true : signPayloadIt->second.get<Aws::String>() == "true";
@@ -193,10 +177,14 @@ namespace smithy {
 
             auto &request = *httpRequest;
 
-            //don't sign anonymous requests
-            if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty())
+            if (legacyCreds.IsAnonymous())
             {
                 return SigningFutureOutcome(std::move(httpRequest));
+            }
+            if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty())
+            {
+                return SigningError(Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "",
+                                    Aws::Auth::MISSING_CREDENTIALS_MESSAGE, false);
             }
 
             httpRequest->SetSigningAccessKey(legacyCreds.GetAWSAccessKeyId());

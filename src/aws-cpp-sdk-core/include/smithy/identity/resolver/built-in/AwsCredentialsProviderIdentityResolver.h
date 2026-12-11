@@ -34,6 +34,13 @@ namespace smithy
             AWS_UNREFERENCED_PARAM(additionalParameters);
 
             const auto fetchedCreds = m_credentialsProvider->GetAWSCredentials();
+            if (fetchedCreds.IsAnonymous()) {
+                return {Aws::MakeUnique<AwsCredentialIdentity>("AwsCredentialsProviderIdentityResolver", AwsCredentialIdentity::Anonymous())};
+            }
+            if (fetchedCreds.GetAWSAccessKeyId().empty() || fetchedCreds.GetAWSSecretKey().empty()) {
+                return ResolveIdentityFutureOutcome(Aws::Client::AWSError<Aws::Client::CoreErrors>(
+                    Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "", Aws::Auth::MISSING_CREDENTIALS_MESSAGE, false));
+            }
 
             auto smithyCreds = Aws::MakeUnique<AwsCredentialIdentity>("AwsCredentialsProviderIdentityResolver",
               fetchedCreds.GetAWSAccessKeyId(),

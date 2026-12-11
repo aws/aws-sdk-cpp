@@ -15,6 +15,11 @@ namespace Aws
     namespace Auth
     {
         /**
+         * Error message for a request that can't be signed because no credentials were found.
+         */
+        constexpr char MISSING_CREDENTIALS_MESSAGE[] = "No AWS credentials found in the credentials provider chain. To send unsigned requests, use AnonymousAWSCredentialsProvider.";
+
+        /**
          * Context class for credential resolution that tracks features used during credential retrieval.
          */
         class AWS_CORE_API CredentialsResolutionContext
@@ -100,6 +105,18 @@ namespace Aws
                   m_accountId(accountId) {}
 
             /**
+             * Creates credentials that request anonymous access: requests signed with them are sent unsigned.
+             * AnonymousAWSCredentialsProvider returns these. Empty credentials that were not created here mean
+             * no credentials were found, and signing fails.
+             */
+            static AWSCredentials Anonymous()
+            {
+                AWSCredentials credentials;
+                credentials.m_anonymous = true;
+                return credentials;
+            }
+
+            /**
              * Copy constructor.
              */
             AWSCredentials(const AWSCredentials& other) = default;
@@ -141,8 +158,8 @@ namespace Aws
                     && m_secretKey    == other.m_secretKey
                     && m_sessionToken == other.m_sessionToken
                     && m_expiration   == other.m_expiration
-                    && m_accountId    == other.m_accountId;
-
+                    && m_accountId    == other.m_accountId
+                    && m_anonymous    == other.m_anonymous;
             }
 
             bool operator != (const AWSCredentials& other) const
@@ -155,6 +172,11 @@ namespace Aws
              * Expiration date does not affect the result of this function.
              */
             inline bool IsEmpty() const { return m_accessKeyId.empty() && m_secretKey.empty(); }
+
+            /**
+             * True for credentials created by Anonymous(). Signers send these requests unsigned.
+             */
+            inline bool IsAnonymous() const { return m_anonymous; }
 
             inline bool IsExpired() const { return m_expiration <= Aws::Utils::DateTime::Now(); }
 
@@ -298,6 +320,7 @@ namespace Aws
             Aws::String m_sessionToken;
             Aws::Utils::DateTime m_expiration;
             Aws::String m_accountId;
+            bool m_anonymous = false;
             CredentialsResolutionContext m_context;
         };
     }

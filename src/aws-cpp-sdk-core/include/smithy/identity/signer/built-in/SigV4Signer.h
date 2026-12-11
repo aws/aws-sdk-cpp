@@ -43,17 +43,7 @@ namespace smithy {
 
         SigningFutureOutcome sign(std::shared_ptr<HttpRequest> httpRequest, const AwsCredentialIdentityBase& identity, SigningProperties properties) override
         {
-            const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
-                if(identity.sessionToken().has_value() && identity.expiration().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
-                }
-                if(identity.sessionToken().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
-                }
-                return {identity.accessKeyId(), identity.secretAccessKey()};
-            }();
+            const auto legacyCreds = toLegacyCredentials(identity);
 
             auto signPayloadIt = properties.find("SignPayload");
             bool signPayload = signPayloadIt == properties.end() ? true : signPayloadIt->second.get<Aws::String>() == "true";
@@ -77,17 +67,7 @@ namespace smithy {
         SigningFutureOutcome presign(std::shared_ptr<HttpRequest> httpRequest, const AwsCredentialIdentityBase& identity, SigningProperties properties, const Aws::String& region, const Aws::String& serviceName, long long expirationTimeInSeconds) override
         {
             AWS_UNREFERENCED_PARAM(properties);
-            const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
-                if(identity.sessionToken().has_value() && identity.expiration().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
-                }
-                if(identity.sessionToken().has_value())
-                {
-                    return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
-                }
-                return {identity.accessKeyId(), identity.secretAccessKey()};
-            }();
+            const auto legacyCreds = toLegacyCredentials(identity);
             auto result = legacySigner.PresignRequest(*httpRequest, legacyCreds, region.empty() ? nullptr : region.c_str(), serviceName.empty() ? nullptr : serviceName.c_str(), expirationTimeInSeconds);
 
             return (result ? SigningFutureOutcome(std::move(httpRequest)) :
@@ -97,17 +77,7 @@ namespace smithy {
 
         SigningEventOutcome signMessage(Aws::Utils::Event::Message& msg, Aws::String& seed, const AwsCredentialIdentityBase& identity, SigningProperties properties) override {
           AWS_UNREFERENCED_PARAM(properties);
-          const auto legacyCreds = [&identity]() -> Aws::Auth::AWSCredentials {
-            if(identity.sessionToken().has_value() && identity.expiration().has_value())
-            {
-              return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken(), *identity.expiration()};
-            }
-            if(identity.sessionToken().has_value())
-            {
-              return {identity.accessKeyId(), identity.secretAccessKey(), *identity.sessionToken()};
-            }
-            return {identity.accessKeyId(), identity.secretAccessKey()};
-          }();
+          const auto legacyCreds = toLegacyCredentials(identity);
 
           if (legacyEventStreamingSigner.SignEventMessageWithCreds(msg, seed, legacyCreds)) {
             return SigningEventOutcome(msg);

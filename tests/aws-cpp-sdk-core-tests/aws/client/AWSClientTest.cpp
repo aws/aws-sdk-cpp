@@ -70,21 +70,21 @@ protected:
     std::shared_ptr<MockHttpClient> mockHttpClient;
     std::shared_ptr<MockHttpClientFactory> mockHttpClientFactory;
     Aws::UniquePtr<MockAWSClient> client;
+    ClientConfiguration clientConfig;
 
     virtual void SetUp()
     {
-        ClientConfiguration config;
-        config.scheme = Scheme::HTTP;
-        config.connectTimeoutMs = 30000;
-        config.requestTimeoutMs = 30000;
+        clientConfig.scheme = Scheme::HTTP;
+        clientConfig.connectTimeoutMs = 30000;
+        clientConfig.requestTimeoutMs = 30000;
         auto countedRetryStrategy = Aws::MakeShared<CountedRetryStrategy>(ALLOCATION_TAG);
-        config.retryStrategy = std::static_pointer_cast<DefaultRetryStrategy>(countedRetryStrategy);
+        clientConfig.retryStrategy = std::static_pointer_cast<DefaultRetryStrategy>(countedRetryStrategy);
 
         mockHttpClient = Aws::MakeShared<MockHttpClient>(ALLOCATION_TAG);
         mockHttpClientFactory = Aws::MakeShared<MockHttpClientFactory>(ALLOCATION_TAG);
         mockHttpClientFactory->SetClient(mockHttpClient);
         SetHttpClientFactory(mockHttpClientFactory);
-        client = Aws::MakeUnique<MockAWSClient>(ALLOCATION_TAG, config);
+        client = Aws::MakeUnique<MockAWSClient>(ALLOCATION_TAG, clientConfig);
     }
 
     void TearDown()
@@ -216,6 +216,28 @@ TEST_F(AWSClientTestSuite, TestCreateHttpRequestWithIpV6KeepsEndpointWhenPortInU
     std::shared_ptr<HttpRequest> azRequest = CreateHttpRequest(requestUri, HttpMethod::HTTP_GET, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
     Aws::String parsedUri = azRequest->GetURIString();
     ASSERT_STREQ("http://[fd00:ec2::254]:8080/latest/meta-data/placement/availability-zone", parsedUri.c_str());
+}
+
+TEST_F(AWSClientTestSuite, TestMissingCredentialsFailBeforeSending)
+{
+    MockAWSClient emptyCredentialsClient(clientConfig, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()));
+    QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
+    AmazonWebServiceRequestMock request;
+    auto outcome = emptyCredentialsClient.MakeRequest(request);
+    ASSERT_FALSE(outcome.IsSuccess());
+    EXPECT_EQ(CoreErrors::CLIENT_SIGNING_FAILURE, outcome.GetError().GetErrorType());
+    EXPECT_TRUE(mockHttpClient->GetAllRequestsMade().empty());
+}
+
+TEST_F(AWSClientTestSuite, TestAnonymousCredentialsSendUnsigned)
+{
+    MockAWSClient anonymousClient(clientConfig, Aws::MakeShared<AnonymousAWSCredentialsProvider>(ALLOCATION_TAG));
+    QueueMockResponse(HttpResponseCode::OK, HeaderValueCollection());
+    AmazonWebServiceRequestMock request;
+    auto outcome = anonymousClient.MakeRequest(request);
+    AWS_ASSERT_SUCCESS(outcome);
+    ASSERT_EQ(1u, mockHttpClient->GetAllRequestsMade().size());
+    EXPECT_FALSE(mockHttpClient->GetMostRecentHttpRequest().HasHeader(Aws::Http::AUTHORIZATION_HEADER));
 }
 
 TEST_F(AWSClientTestSuite, TestValidateInvalidURI)

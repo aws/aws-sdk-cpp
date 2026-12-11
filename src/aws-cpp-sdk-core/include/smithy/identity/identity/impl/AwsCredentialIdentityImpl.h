@@ -27,4 +27,8 @@ namespace smithy {
     inline Aws::Crt::Optional<Aws::String> AwsCredentialIdentity::accountId() const {
         return m_accountId;
     }
+
+    inline bool AwsCredentialIdentity::isAnonymous() const {
+        return m_anonymous;
+    }
 }

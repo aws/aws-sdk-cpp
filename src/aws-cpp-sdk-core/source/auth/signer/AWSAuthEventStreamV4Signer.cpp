@@ -65,10 +65,14 @@ bool AWSAuthEventStreamV4Signer::SignRequest(Aws::Http::HttpRequest& request, co
 
 bool AWSAuthEventStreamV4Signer::SignRequestWithCreds(Http::HttpRequest& request, const Auth::AWSCredentials& credentials, const char* region, const char* serviceName, bool) const
 {
-    //don't sign anonymous requests
-    if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+    if (credentials.IsAnonymous())
     {
         return true;
+    }
+    if (credentials.GetAWSAccessKeyId().empty() || credentials.GetAWSSecretKey().empty())
+    {
+        AWS_LOGSTREAM_ERROR(v4StreamingLogTag, MISSING_CREDENTIALS_MESSAGE);
+        return false;
     }
 
     if (!credentials.GetSessionToken().empty())

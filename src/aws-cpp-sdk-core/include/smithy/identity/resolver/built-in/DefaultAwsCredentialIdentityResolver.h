@@ -44,6 +44,13 @@ class DefaultAwsCredentialIdentityResolver : public AwsCredentialIdentityResolve
     AWS_UNREFERENCED_PARAM(additionalParameters);
 
     auto legacyCreds = legacyChain_sp->GetAWSCredentials();
+    if (legacyCreds.IsAnonymous()) {
+      return ResolveIdentityFutureOutcome(Aws::MakeUnique<AwsCredentialIdentity>("DefaultAwsCredentialIdentityResolver", AwsCredentialIdentity::Anonymous()));
+    }
+    if (legacyCreds.GetAWSAccessKeyId().empty() || legacyCreds.GetAWSSecretKey().empty()) {
+      return ResolveIdentityFutureOutcome(Aws::Client::AWSError<Aws::Client::CoreErrors>(
+          Aws::Client::CoreErrors::CLIENT_SIGNING_FAILURE, "", Aws::Auth::MISSING_CREDENTIALS_MESSAGE, false));
+    }
 
     auto smithyCreds = Aws::MakeUnique<AwsCredentialIdentity>(
         "DefaultAwsCredentialIdentityResolver", legacyCreds.GetAWSAccessKeyId(), legacyCreds.GetAWSSecretKey(),

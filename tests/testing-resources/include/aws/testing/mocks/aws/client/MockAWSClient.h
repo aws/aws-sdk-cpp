@@ -124,6 +124,15 @@ public:
 
     MockAWSClient(const Aws::Client::ClientConfiguration& config) : MockAWSClient(config, 
                                                                             Aws::MakeShared<MockAWSErrorMarshaller>("MockAWSClient")){}
+
+    MockAWSClient(const Aws::Client::ClientConfiguration& config,
+                  const std::shared_ptr<Aws::Auth::AWSCredentialsProvider>& credentialsProvider
+    ) : AWSClient(  config,
+                    Aws::MakeShared<Aws::Client::AWSAuthV4Signer>("MockAWSClient", credentialsProvider, "service",
+                    config.region.empty() ? Aws::Region::US_EAST_1 : config.region),
+                    Aws::MakeShared<MockAWSErrorMarshaller>("MockAWSClient")
+                ),
+                m_countedRetryStrategy(std::static_pointer_cast<CountedRetryStrategy>(config.retryStrategy)) { }
     
 
     Aws::Client::HttpResponseOutcome MakeRequest(const Aws::AmazonWebServiceRequest& request)

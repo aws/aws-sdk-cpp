@@ -4,6 +4,7 @@
  */
 #include <aws/core/Aws.h>
 #include <aws/core/auth/AWSCredentials.h>
+#include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/http/HttpRequest.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/http/standard/StandardHttpRequest.h>
@@ -72,6 +73,15 @@ class SSOOIDCUnitTest : public testing::Test {
     mockHttpClient_->AddResponseToReturn(mockResponse);
   }
 
+  static std::shared_ptr<SSOOIDCClient> MakeClientWithoutCredentials() {
+    Aws::Client::ClientConfigurationInitValues initValues;
+    initValues.shouldDisableIMDS = true;
+    SSOOIDCClientConfiguration config{initValues};
+    config.region = "us-west-2";
+    return Aws::MakeShared<SSOOIDCClient>(ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, AWSCredentials()),
+                                          Aws::MakeShared<SSOOIDCEndpointProvider>(ALLOCATION_TAG), config);
+  }
+
   static SDKOptions options_;
   static std::shared_ptr<MockHttpClient> mockHttpClient_;
   static std::shared_ptr<MockHttpClientFactory> mockClientFactory_;
@@ -137,4 +147,28 @@ TEST_F(SSOOIDCUnitTest, CreateTokenWithIAMMustBeSigned) {
   ASSERT_TRUE(seenRequest.HasAuthorization()) << "CreateTokenWithIAM must be SigV4-signed";
   EXPECT_NE(Aws::String::npos, seenRequest.GetAuthorization().find("AWS4-HMAC-SHA256"));
   EXPECT_TRUE(seenRequest.HasHeader("X-Amz-Security-Token"));
+}
+
+TEST_F(SSOOIDCUnitTest, UnsignedOperationWorksWithoutCredentials) {
+  auto client = MakeClientWithoutCredentials();
+  EnqueueOkResponse();
+
+  AWS_EXPECT_SUCCESS(client->CreateToken(CreateTokenRequest()
+                                            .WithClientId("client-id")
+                                            .WithClientSecret("client-secret")
+                                            .WithGrantType("authorization_code")
+                                            .WithCode("auth-code")));
+  ASSERT_EQ(1u, mockHttpClient_->GetAllRequestsMade().size());
+  EXPECT_FALSE(mockHttpClient_->GetMostRecentHttpRequest().HasAuthorization());
+}
+
+TEST_F(SSOOIDCUnitTest, SignedOperationFailsWithoutCredentials) {
+  auto client = MakeClientWithoutCredentials();
+
+  const auto outcome = client->CreateTokenWithIAM(CreateTokenWithIAMRequest()
+                                                     .WithClientId("client-id")
+                                                     .WithGrantType("authorization_code")
+                                                     .WithCode("auth-code"));
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_TRUE(mockHttpClient_->GetAllRequestsMade().empty());
 }
