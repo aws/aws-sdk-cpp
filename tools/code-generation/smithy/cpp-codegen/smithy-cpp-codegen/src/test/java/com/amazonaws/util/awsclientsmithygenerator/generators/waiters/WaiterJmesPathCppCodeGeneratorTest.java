@@ -503,6 +503,47 @@ class WaiterJmesPathCppCodeGeneratorTest {
                 PathComparator.BOOLEAN_EQUALS, OUTCOME, model, op, "testService");
             assertContains(result.getCode(), "(const Model::Item& item)");
         }
+
+        private static final String FILTER_PATH =
+            "Capacity.Locations[?Status != 'DELETING' && Status != 'DELETED'].Status";
+        private static final String FILTER_STATUS =
+            "Model::LocationStatusMapper::GetNameForLocationStatus(item.GetStatus())";
+        private static final String FILTER_PREDICATE =
+            "((" + FILTER_STATUS + " != \"DELETING\") && (" + FILTER_STATUS + " != \"DELETED\"))";
+
+        @Test
+        void filterProjection_allStringEquals_requiresAtLeastOneFilteredMatch() {
+            Model model = buildFilterProjectionModel();
+            var result = WaiterJmesPathCppCodeGenerator.generate(
+                FILTER_PATH, PathComparator.ALL_STRING_EQUALS, OUTCOME, model, getOp(model, "GetCapacity"), "testService");
+
+            String code = result.getCode();
+            assertContains(code, "return std::any_of(result.GetCapacity().GetLocations().begin(), "
+                + "result.GetCapacity().GetLocations().end(),");
+            assertContains(code, "return " + FILTER_PREDICATE + ";");
+            assertContains(code, "}) &&");
+            assertContains(code, "std::all_of(result.GetCapacity().GetLocations().begin(), "
+                + "result.GetCapacity().GetLocations().end(),");
+            assertContains(code, "(const Model::Location& item)");
+            assertContains(code, "if (!" + FILTER_PREDICATE + ") return true;");
+            assertContains(code, "return " + FILTER_STATUS + " == expected.get<Aws::String>();");
+            assertEquals(Set.of("LocationStatus"), result.getEnumIncludes());
+        }
+
+        @Test
+        void filterProjection_anyStringEquals_skipsFilteredOutItems() {
+            Model model = buildFilterProjectionModel();
+            var result = WaiterJmesPathCppCodeGenerator.generate(
+                FILTER_PATH, PathComparator.ANY_STRING_EQUALS, OUTCOME, model, getOp(model, "GetCapacity"), "testService");
+
+            String code = result.getCode();
+            assertContains(code, "return std::any_of(result.GetCapacity().GetLocations().begin(), "
+                + "result.GetCapacity().GetLocations().end(),");
+            assertContains(code, "if (!" + FILTER_PREDICATE + ") return false;");
+            assertContains(code, "return " + FILTER_STATUS + " == expected.get<Aws::String>();");
+            assertFalse(code.contains("std::all_of"));
+            assertFalse(code.contains("}) &&"));
+        }
     }
 
     // ── Brace-balancing tests ────────────────────────────────────────────
@@ -518,9 +559,16 @@ class WaiterJmesPathCppCodeGeneratorTest {
         void comparison() { assertBalanced("length(Images[]) > `0`", PathComparator.BOOLEAN_EQUALS); }
         @Test
         void directField() { assertBalanced("Status", PathComparator.STRING_EQUALS); }
+        @Test
+        void filterProjection() {
+            assertBalanced(genWithFilterModel("Capacity.Locations[?Status != 'DELETED'].Status", PathComparator.ALL_STRING_EQUALS));
+        }
 
         private void assertBalanced(String jmesPath, PathComparator comparator) {
-            String code = gen(jmesPath, comparator);
+            assertBalanced(gen(jmesPath, comparator));
+        }
+
+        private void assertBalanced(String code) {
             int braces = 0, parens = 0;
             for (char c : code.toCharArray()) {
                 if (c == '{') braces++;
@@ -816,9 +864,87 @@ class WaiterJmesPathCppCodeGeneratorTest {
                 WaiterJmesPathCppCodeGenerator.generate(
                     "sort(Items[]) > `0`", PathComparator.BOOLEAN_EQUALS, OUTCOME, null, null, "testService"));
         }
+
+        @ParameterizedTest(name = "{0}")
+        @CsvSource({
+            "Items[?Status != 'DELETED']",
+            "Items[?Status != 'DELETED'].Children[].Status",
+            "Items[?Status != 'DELETED'].Children[*].Status",
+            "Outer[].Items[?Status != 'DELETED'].Status",
+        })
+        void unsupportedFilterProjectionShape_throws(String jmesPath) {
+            UnsupportedOperationException e = assertThrows(UnsupportedOperationException.class, () ->
+                WaiterJmesPathCppCodeGenerator.generate(
+                    jmesPath, PathComparator.ALL_STRING_EQUALS, OUTCOME, null, null, "testService"));
+            assertTrue(e.getMessage().contains("FilterProjection") || e.getMessage().contains("Filter projections"),
+                e.getMessage());
+        }
+
+        @Test
+        void filterProjection_withoutModel_throws() {
+            UnsupportedOperationException e = assertThrows(UnsupportedOperationException.class, () ->
+                gen("Items[?Status != 'DELETED'].Status", PathComparator.ALL_STRING_EQUALS));
+            assertTrue(e.getMessage().contains("list of structures"), e.getMessage());
+        }
+
+        @Test
+        void filterProjection_overNonListMember_throws() {
+            UnsupportedOperationException e = assertThrows(UnsupportedOperationException.class, () ->
+                genWithFilterModel("Capacity[?Status != 'DELETED'].Status", PathComparator.ALL_STRING_EQUALS));
+            assertTrue(e.getMessage().contains("list of structures"), e.getMessage());
+        }
+
+        @Test
+        void filterProjection_overProjectedCollection_throws() {
+            UnsupportedOperationException e = assertThrows(UnsupportedOperationException.class, () ->
+                genWithFilterModel("(Capacity.Locations[])[?Status != 'DELETED'].Status", PathComparator.ALL_STRING_EQUALS));
+            assertTrue(e.getMessage().contains("another projection"), e.getMessage());
+        }
     }
 
     // ── Helpers ──────────────────────────────────────────────────────────
+
+    private static Model buildFilterProjectionModel() {
+        EnumShape enumShape = EnumShape.builder()
+            .id("test.ns#LocationStatus")
+            .addMember("ACTIVE", "ACTIVE")
+            .addMember("DELETING", "DELETING")
+            .addMember("DELETED", "DELETED")
+            .build();
+        StructureShape locationShape = StructureShape.builder()
+            .id("test.ns#Location")
+            .addMember("Status", enumShape.getId())
+            .build();
+        ListShape locationList = ListShape.builder()
+            .id("test.ns#LocationList")
+            .member(locationShape.getId())
+            .build();
+        StructureShape capacityShape = StructureShape.builder()
+            .id("test.ns#Capacity")
+            .addMember("Locations", locationList.getId())
+            .build();
+        StructureShape outputShape = StructureShape.builder()
+            .id("test.ns#GetCapacityOutput")
+            .addMember("Capacity", capacityShape.getId())
+            .build();
+        StructureShape inputShape = StructureShape.builder()
+            .id("test.ns#GetCapacityInput")
+            .build();
+        OperationShape opShape = OperationShape.builder()
+            .id("test.ns#GetCapacity")
+            .input(inputShape.getId())
+            .output(outputShape.getId())
+            .build();
+        return Model.builder()
+            .addShapes(enumShape, locationShape, locationList, capacityShape, outputShape, inputShape, opShape)
+            .build();
+    }
+
+    private static String genWithFilterModel(String jmesPath, PathComparator comparator) {
+        Model model = buildFilterProjectionModel();
+        OperationShape op = model.expectShape(ShapeId.from("test.ns#GetCapacity"), OperationShape.class);
+        return WaiterJmesPathCppCodeGenerator.generate(jmesPath, comparator, "Model::TestOutcome", model, op, "testService").getCode();
+    }
 
     private void assertContains(String haystack, String needle) {
         assertTrue(haystack.contains(needle),
