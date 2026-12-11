@@ -1451,3 +1451,328 @@ TEST_F(AWSErrorMarshallerTest, ProtocolClientUnmodeledTooManyRequestsIsRetryable
     Aws::Http::CleanupHttp();
     Aws::Http::InitHttp();
 }
+
+// restJson1 / awsJson1_x error type resolution: X-Amzn-ErrorType header, then the "__type" or "code" body field;
+// strip any ":uri" suffix and "namespace#" prefix.
+// https://smithy.io/2.0/aws/protocols/aws-restjson1-protocol.html#operation-error-serialization
+static Aws::UniquePtr<Aws::Http::HttpResponse> BuildRawJsonErrorResponse(const Aws::String& body, const Aws::String& errorTypeHeader = "") {
+  using namespace Aws::Http;
+  using namespace Aws::Http::Standard;
+  auto fakeRequest = Aws::MakeShared<StandardHttpRequest>(ERROR_MARSHALLER_TEST_ALLOC_TAG, "/some/uri", HttpMethod::HTTP_GET);
+  auto ss = Aws::New<Aws::StringStream>(ERROR_MARSHALLER_TEST_ALLOC_TAG);
+  fakeRequest->SetResponseStreamFactory([=] { return ss; });
+  *ss << body;
+  Aws::UniquePtr<HttpResponse> response = Aws::MakeUnique<StandardHttpResponse>(ERROR_MARSHALLER_TEST_ALLOC_TAG, fakeRequest);
+  response->SetResponseCode(HttpResponseCode::BAD_REQUEST);
+  if (!errorTypeHeader.empty()) {
+    response->AddHeader(ERROR_TYPE_HEADER, errorTypeHeader);
+  }
+  return response;
+}
+
+TEST_F(AWSErrorMarshallerTest, TestRestJsonErrorTypeResolution) {
+  JsonErrorMarshaller marshaller;
+  const Aws::String uri = ":http://internal.amazon.com/coral/com.amazon.coral.validate/";
+  const Aws::String ns = "aws.protocoltests.restjson#";
+  const Aws::String name = "IncompleteSignatureException";
+
+  struct Case {
+    const char* label;
+    Aws::String header;
+    Aws::String body;
+  };
+  const Case cases[] = {
+      {"header", name, R"({"message":"m"})"},
+      {"header with uri", name + uri, R"({"message":"m"})"},
+      {"header with namespace and uri", ns + name + uri, R"({"message":"m"})"},
+      {"header with other ns and uri", "aws.different.namespace#" + name + uri, R"({"message":"m"})"},
+      {"code", "", R"({"message":"m","code":")" + name + R"("})"},
+      {"code with namespace", "", R"({"message":"m","code":")" + ns + name + R"("})"},
+      {"code with namespace and uri", "", R"({"message":"m","code":")" + ns + name + uri + R"("})"},
+      {"__type", "", R"({"message":"m","__type":")" + name + R"("})"},
+      {"__type with namespace and uri", "", R"({"message":"m","__type":")" + ns + name + uri + R"("})"},
+      {"header wins over __type", name, R"({"message":"m","__type":"AccessDeniedException"})"},
+  };
+  for (const auto& c : cases) {
+    AWSError<CoreErrors> error = marshaller.Marshall(*BuildRawJsonErrorResponse(c.body, c.header));
+    EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType()) << c.label;
+    EXPECT_EQ(name, error.GetExceptionName()) << c.label;
+    EXPECT_EQ("m", error.GetMessage()) << c.label;
+  }
+
+  // A non-string "code" member (e.g. a modeled numeric field) must not hide the HTTP-status fallback.
+  AWSError<CoreErrors> error = marshaller.Marshall(*BuildRawJsonErrorResponse(R"({"message":"m","code":42})"));
+  EXPECT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
+  EXPECT_EQ("m", error.GetMessage());
+}
+
+TEST_F(AWSErrorMarshallerTest, TestJsonBodylessErrorUsesErrorTypeHeader) {
+  JsonErrorMarshaller marshaller;
+  const Aws::String uri = ":http://internal.amazon.com/coral/com.amazon.coral.validate/";
+
+  std::shared_ptr<Aws::Http::HttpResponse> named(BuildRawJsonErrorResponse("", "IncompleteSignatureException" + uri));
+  named->SetResponseCode(Aws::Http::HttpResponseCode::INTERNAL_SERVER_ERROR);
+  auto error = marshaller.BuildAWSError(named);
+  EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+  EXPECT_EQ("IncompleteSignatureException", error.GetExceptionName());
+
+  // Unknown names and missing headers keep the HTTP-status based guess (and its retry behavior).
+  std::shared_ptr<Aws::Http::HttpResponse> unknown(BuildRawJsonErrorResponse("", "SomethingUnmodeled"));
+  unknown->SetResponseCode(Aws::Http::HttpResponseCode::INTERNAL_SERVER_ERROR);
+  error = marshaller.BuildAWSError(unknown);
+  EXPECT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldRetry());
+
+  std::shared_ptr<Aws::Http::HttpResponse> noHeader(BuildRawJsonErrorResponse(""));
+  noHeader->SetResponseCode(Aws::Http::HttpResponseCode::NOT_FOUND);
+  error = marshaller.BuildAWSError(noHeader);
+  EXPECT_EQ(CoreErrors::RESOURCE_NOT_FOUND, error.GetErrorType());
+}
+
+namespace {
+// Mimics a generated query-compatible service mapper, which is keyed on the awsQueryError code.
+template <typename Base>
+class CustomCodeMarshaller : public Base {
+ public:
+  AWSError<CoreErrors> FindErrorByName(const char* errorName) const override {
+    if (Aws::String(errorName) == "Customized") {
+      return AWSError<CoreErrors>(CoreErrors::VALIDATION, RetryableType::NOT_RETRYABLE);
+    }
+    return Base::FindErrorByName(errorName);
+  }
+};
+}  // namespace
+
+TEST_F(AWSErrorMarshallerTest, TestJsonQueryCompatibleResolvesByQueryErrorCode) {
+  CustomCodeMarshaller<JsonErrorMarshallerQueryCompatible> marshaller;
+  auto response = BuildRawJsonErrorResponse(R"({"__type":"aws.protocoltests.json10#CustomCodeError","message":"Hi"})");
+  response->AddHeader(QUERY_ERROR_HEADER, "Customized;Sender");
+  AWSError<CoreErrors> error = marshaller.Marshall(*response);
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_EQ("Customized", error.GetExceptionName());
+  EXPECT_EQ("Hi", error.GetMessage());
+}
+
+TEST_F(AWSErrorMarshallerTest, TestRpcV2QueryCompatibleResolvesByQueryErrorCode) {
+  CustomCodeMarshaller<RpcV2ErrorMarshallerQueryCompatible> marshaller;
+  AWSError<CoreErrors> error = marshaller.Marshall(
+      *BuildHttpCborResponse("aws.protocoltests.rpcv2cbor#CustomCodeError", "Hi", "Request Id", LowerCaseMessage, "Customized;Sender"));
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_EQ("Customized", error.GetExceptionName());
+  EXPECT_EQ("Hi", error.GetMessage());
+  EXPECT_EQ(ErrorPayloadType::CBOR, MockedAWSError(std::move(error)).GetErrorPayloadType());
+}
+
+// Paths that used to fall back to the HTTP status (bodyless + X-Amzn-ErrorType, "code" body member) must keep that
+// status-based retry behavior now that they resolve a modeled error, even if the modeled error is not retryable.
+TEST_F(AWSErrorMarshallerTest, TestNamedErrorsKeepStatusBasedRetry) {
+  JsonErrorMarshaller marshaller;
+  const Aws::String modeledNotRetryable = "IncompleteSignatureException";
+
+  std::shared_ptr<Aws::Http::HttpResponse> bodyless500(BuildRawJsonErrorResponse("", modeledNotRetryable));
+  bodyless500->SetResponseCode(Aws::Http::HttpResponseCode::INTERNAL_SERVER_ERROR);
+  auto error = marshaller.BuildAWSError(bodyless500);
+  EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldRetry());
+
+  auto code503 = BuildRawJsonErrorResponse(R"({"code":"IncompleteSignatureException","message":"m"})");
+  code503->SetResponseCode(Aws::Http::HttpResponseCode::SERVICE_UNAVAILABLE);
+  error = marshaller.Marshall(*code503);
+  EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldRetry());
+
+  auto code429 = BuildRawJsonErrorResponse(R"({"code":"IncompleteSignatureException","message":"m"})");
+  code429->SetResponseCode(Aws::Http::HttpResponseCode::TOO_MANY_REQUESTS);
+  error = marshaller.Marshall(*code429);
+  EXPECT_TRUE(error.ShouldThrottle());
+
+  // A 4xx that is not retryable by status stays as modeled.
+  error = marshaller.Marshall(*BuildRawJsonErrorResponse(R"({"code":"IncompleteSignatureException","message":"m"})"));
+  EXPECT_FALSE(error.ShouldRetry());
+}
+
+// A bodyless error naming an unmodeled type keeps the status-based type and retry behavior, and still reports the name.
+TEST_F(AWSErrorMarshallerTest, TestBodylessUnmodeledErrorKeepsName) {
+  JsonErrorMarshaller marshaller;
+  std::shared_ptr<Aws::Http::HttpResponse> notFound(
+      BuildRawJsonErrorResponse("", "aws.example#SomethingUnmodeled:http://internal.amazon.com/coral/"));
+  notFound->SetResponseCode(Aws::Http::HttpResponseCode::NOT_FOUND);
+  auto error = marshaller.BuildAWSError(notFound);
+  EXPECT_EQ(CoreErrors::RESOURCE_NOT_FOUND, error.GetErrorType());
+  EXPECT_EQ("SomethingUnmodeled", error.GetExceptionName());
+  EXPECT_FALSE(error.ShouldRetry());
+
+  std::shared_ptr<Aws::Http::HttpResponse> serverError(BuildRawJsonErrorResponse("", "SomethingUnmodeled"));
+  serverError->SetResponseCode(Aws::Http::HttpResponseCode::SERVICE_UNAVAILABLE);
+  error = marshaller.BuildAWSError(serverError);
+  EXPECT_EQ("SomethingUnmodeled", error.GetExceptionName());
+  EXPECT_TRUE(error.ShouldRetry());
+}
+
+// A 429 on these paths is throttling, even when the modeled error is already retryable (InternalFailure is).
+TEST_F(AWSErrorMarshallerTest, TestNamedErrorsOn429AreThrottling) {
+  JsonErrorMarshaller marshaller;
+  auto code429 = BuildRawJsonErrorResponse(R"({"code":"InternalFailure","message":"m"})");
+  code429->SetResponseCode(Aws::Http::HttpResponseCode::TOO_MANY_REQUESTS);
+  auto error = marshaller.Marshall(*code429);
+  EXPECT_EQ(CoreErrors::INTERNAL_FAILURE, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldThrottle());
+
+  std::shared_ptr<Aws::Http::HttpResponse> bodyless429(BuildRawJsonErrorResponse("", "InternalFailure"));
+  bodyless429->SetResponseCode(Aws::Http::HttpResponseCode::TOO_MANY_REQUESTS);
+  error = marshaller.BuildAWSError(bodyless429);
+  EXPECT_EQ(CoreErrors::INTERNAL_FAILURE, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldThrottle());
+}
+
+namespace {
+// The shape name and the query code both resolve, to different errors: the query code wins.
+template <typename Base>
+class ConflictingCodeMarshaller : public CustomCodeMarshaller<Base> {
+ public:
+  AWSError<CoreErrors> FindErrorByName(const char* errorName) const override {
+    if (Aws::String(errorName) == "CustomCodeError") {
+      return AWSError<CoreErrors>(CoreErrors::ACCESS_DENIED, RetryableType::NOT_RETRYABLE);
+    }
+    return CustomCodeMarshaller<Base>::FindErrorByName(errorName);
+  }
+};
+}  // namespace
+
+TEST_F(AWSErrorMarshallerTest, TestQueryCompatibleKnownCodeTakesPrecedenceOverType) {
+  ConflictingCodeMarshaller<JsonErrorMarshallerQueryCompatible> json;
+  auto response = BuildRawJsonErrorResponse(R"({"__type":"aws.protocoltests.json10#CustomCodeError","message":"Hi"})");
+  response->AddHeader(QUERY_ERROR_HEADER, "Customized;Sender");
+  AWSError<CoreErrors> error = json.Marshall(*response);
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_EQ("Customized", error.GetExceptionName());
+  EXPECT_EQ("Hi", error.GetMessage());
+
+  ConflictingCodeMarshaller<RpcV2ErrorMarshallerQueryCompatible> cbor;
+  error = cbor.Marshall(
+      *BuildHttpCborResponse("aws.protocoltests.rpcv2cbor#CustomCodeError", "Hi", "Request Id", LowerCaseMessage, "Customized;Sender"));
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_EQ("Customized", error.GetExceptionName());
+  EXPECT_EQ("Hi", error.GetMessage());
+
+  // An unknown query code leaves the shape-name result alone.
+  auto unknownCode = BuildRawJsonErrorResponse(R"({"__type":"aws.protocoltests.json10#CustomCodeError","message":"Hi"})");
+  unknownCode->AddHeader(QUERY_ERROR_HEADER, "AWS.Some.UnmappedCode;Sender");
+  error = json.Marshall(*unknownCode);
+  EXPECT_EQ(CoreErrors::ACCESS_DENIED, error.GetErrorType());
+  EXPECT_EQ("AWS.Some.UnmappedCode", error.GetExceptionName());
+  EXPECT_EQ("Hi", error.GetMessage());
+}
+
+// Without x-amzn-query-error, the query-compatible marshallers take the name from __type; it must still be stripped of
+// both "namespace#" and ":uri".
+TEST_F(AWSErrorMarshallerTest, TestQueryCompatibleTypeWithoutHeaderStripsUri) {
+  const Aws::String type = "aws.protocoltests#IncompleteSignatureException:http://internal.amazon.com/coral/";
+  JsonErrorMarshallerQueryCompatible json;
+  AWSError<CoreErrors> error = json.Marshall(*BuildRawJsonErrorResponse(R"({"__type":")" + type + R"(","message":"Hi"})"));
+  EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+  EXPECT_EQ("IncompleteSignatureException", error.GetExceptionName());
+
+  RpcV2ErrorMarshallerQueryCompatible cbor;
+  error = cbor.Marshall(*BuildHttpCborResponse(type, "Hi", "Request Id"));
+  EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+  EXPECT_EQ("IncompleteSignatureException", error.GetExceptionName());
+}
+
+// Per the spec, strip the ":" suffix before the "#" prefix, so a '#' inside the URI part is not mistaken for the
+// namespace separator.
+// https://smithy.io/2.0/aws/protocols/aws-restjson1-protocol.html#operation-error-serialization
+TEST_F(AWSErrorMarshallerTest, TestErrorTypeWithHashInUri) {
+  JsonErrorMarshaller marshaller;
+  AWSError<CoreErrors> error = marshaller.Marshall(
+      *BuildRawJsonErrorResponse(R"({"message":"m"})", "IncompleteSignatureException:http://internal.amazon.com/coral/#fragment"));
+  EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+  EXPECT_EQ("IncompleteSignatureException", error.GetExceptionName());
+
+  error = marshaller.Marshall(*BuildRawJsonErrorResponse(
+      R"({"message":"m","__type":"aws.protocoltests#IncompleteSignatureException:http://internal.amazon.com/coral/#fragment"})"));
+  EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+  EXPECT_EQ("IncompleteSignatureException", error.GetExceptionName());
+}
+
+// Status-based retry behavior on the "code" path must survive the query-compatible resolution that runs afterwards.
+TEST_F(AWSErrorMarshallerTest, TestQueryCompatibleCodeKeepsStatusBasedRetry) {
+  CustomCodeMarshaller<JsonErrorMarshallerQueryCompatible> marshaller;
+  auto unavailable = BuildRawJsonErrorResponse(R"({"code":"IncompleteSignatureException","message":"m"})");
+  unavailable->AddHeader(QUERY_ERROR_HEADER, "Customized;Sender");
+  unavailable->SetResponseCode(Aws::Http::HttpResponseCode::SERVICE_UNAVAILABLE);
+  AWSError<CoreErrors> error = marshaller.Marshall(*unavailable);
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_EQ("Customized", error.GetExceptionName());
+  EXPECT_TRUE(error.ShouldRetry());
+
+  auto throttled = BuildRawJsonErrorResponse(R"({"code":"IncompleteSignatureException","message":"m"})");
+  throttled->AddHeader(QUERY_ERROR_HEADER, "Customized;Sender");
+  throttled->SetResponseCode(Aws::Http::HttpResponseCode::TOO_MANY_REQUESTS);
+  error = marshaller.Marshall(*throttled);
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldThrottle());
+}
+
+// Through a real (legacy AWSJsonClient / AWSProtocolClient) client: a bodyless error names its type in X-Amzn-ErrorType.
+TEST_F(AWSErrorMarshallerTest, ProtocolClientBodylessErrorUsesErrorTypeHeader) {
+  Aws::Environment::EnvironmentRAII env{{{"AWS_EC2_METADATA_DISABLED", "true"}, {"AWS_REGION", "us-east-1"}}};
+  auto mockHttpClient = Aws::MakeShared<MockHttpClient>(ERROR_MARSHALLER_TEST_ALLOC_TAG);
+  auto mockHttpClientFactory = Aws::MakeShared<MockHttpClientFactory>(ERROR_MARSHALLER_TEST_ALLOC_TAG);
+  mockHttpClientFactory->SetClient(mockHttpClient);
+  Aws::Http::SetHttpClientFactory(mockHttpClientFactory);
+  {
+    ClientConfiguration configuration;
+    configuration.retryStrategy = Aws::MakeShared<StandardRetryStrategy>(ERROR_MARSHALLER_TEST_ALLOC_TAG, 1);
+    JsonClientUnderTest client(configuration);
+    const Aws::Http::URI uri("http://www.uri.com");
+    AmazonWebServiceRequestMock request;
+
+    // modeled name on a 500: modeled type and name, still retryable by status
+    auto modeled = Aws::MakeShared<Aws::Http::Standard::StandardHttpResponse>(
+        ERROR_MARSHALLER_TEST_ALLOC_TAG,
+        Aws::Http::CreateHttpRequest(uri, Aws::Http::HttpMethod::HTTP_POST, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod));
+    modeled->SetResponseCode(Aws::Http::HttpResponseCode::INTERNAL_SERVER_ERROR);
+    modeled->AddHeader(ERROR_TYPE_HEADER, "aws.protocoltests#IncompleteSignatureException:http://internal.amazon.com/coral/");
+    mockHttpClient->AddResponseToReturn(modeled);
+    auto outcome = client.MakeRequest(uri, request, Aws::Http::HttpMethod::HTTP_POST, Aws::Auth::NULL_SIGNER);
+    ASSERT_FALSE(outcome.IsSuccess());
+    EXPECT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, outcome.GetError().GetErrorType());
+    EXPECT_EQ("IncompleteSignatureException", outcome.GetError().GetExceptionName());
+    EXPECT_TRUE(outcome.GetError().ShouldRetry());
+
+    // unmodeled name on a 404: status-based type, but the name is reported
+    auto unmodeled = Aws::MakeShared<Aws::Http::Standard::StandardHttpResponse>(
+        ERROR_MARSHALLER_TEST_ALLOC_TAG,
+        Aws::Http::CreateHttpRequest(uri, Aws::Http::HttpMethod::HTTP_POST, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod));
+    unmodeled->SetResponseCode(Aws::Http::HttpResponseCode::NOT_FOUND);
+    unmodeled->AddHeader(ERROR_TYPE_HEADER, "SomethingUnmodeled");
+    mockHttpClient->AddResponseToReturn(unmodeled);
+    auto unmodeledOutcome = client.MakeRequest(uri, request, Aws::Http::HttpMethod::HTTP_POST, Aws::Auth::NULL_SIGNER);
+    ASSERT_FALSE(unmodeledOutcome.IsSuccess());
+    EXPECT_EQ(CoreErrors::RESOURCE_NOT_FOUND, unmodeledOutcome.GetError().GetErrorType());
+    EXPECT_EQ("SomethingUnmodeled", unmodeledOutcome.GetError().GetExceptionName());
+  }
+  Aws::Http::CleanupHttp();
+  Aws::Http::InitHttp();
+}
+
+// A query-compatible 429 that resolves only through x-amzn-query-error stays throttling: without the query code it
+// was UNKNOWN and classified as unmodeled throttling, and resolving the code must not drop that.
+TEST_F(AWSErrorMarshallerTest, TestQueryCompatibleCodeOn429StaysThrottling) {
+  CustomCodeMarshaller<JsonErrorMarshallerQueryCompatible> json;
+  auto response = BuildRawJsonErrorResponse(R"({"__type":"aws.protocoltests.json10#CustomCodeError","message":"Hi"})");
+  response->AddHeader(QUERY_ERROR_HEADER, "Customized;Sender");
+  response->SetResponseCode(Aws::Http::HttpResponseCode::TOO_MANY_REQUESTS);
+  AWSError<CoreErrors> error = json.Marshall(*response);
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldThrottle());
+
+  CustomCodeMarshaller<RpcV2ErrorMarshallerQueryCompatible> cbor;
+  auto cborResponse =
+      BuildHttpCborResponse("aws.protocoltests.rpcv2cbor#CustomCodeError", "Hi", "Request Id", LowerCaseMessage, "Customized;Sender");
+  cborResponse->SetResponseCode(Aws::Http::HttpResponseCode::TOO_MANY_REQUESTS);
+  error = cbor.Marshall(*cborResponse);
+  EXPECT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+  EXPECT_TRUE(error.ShouldThrottle());
+}

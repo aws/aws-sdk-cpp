@@ -24,6 +24,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors0, RpcV2CborComplexError) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(ComplexError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors0, RpcV2CborEmptyComplexError) {
@@ -39,4 +40,5 @@ AWS_PROTOCOL_TEST(GreetingWithErrors0, RpcV2CborEmptyComplexError) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(ComplexError)", outcome.GetError().GetExceptionName());
 }

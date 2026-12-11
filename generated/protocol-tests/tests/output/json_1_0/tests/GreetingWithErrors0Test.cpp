@@ -26,6 +26,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors0, AwsJson10ComplexError) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(ComplexError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors0, AwsJson10EmptyComplexError) {
@@ -41,4 +42,5 @@ AWS_PROTOCOL_TEST(GreetingWithErrors0, AwsJson10EmptyComplexError) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(ComplexError)", outcome.GetError().GetExceptionName());
 }

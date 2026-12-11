@@ -28,6 +28,7 @@ AWS_CORE_API extern const char ERROR_TYPE_HEADER[]      = "x-amzn-ErrorType";
 AWS_CORE_API extern const char REQUEST_ID_HEADER[]      = "x-amzn-RequestId";
 AWS_CORE_API extern const char QUERY_ERROR_HEADER[]     = "x-amzn-query-error";
 AWS_CORE_API extern const char TYPE[]                   = "__type";
+static const char CODE[] = "code";
 
 static CoreErrors GuessBodylessErrorType(const Aws::Http::HttpResponseCode responseCode)
 {
@@ -43,6 +44,48 @@ static CoreErrors GuessBodylessErrorType(const Aws::Http::HttpResponseCode respo
     }
 }
 
+// Error type values may be "Name", "namespace#Name", "Name:uri" or "namespace#Name:uri". As the spec says, take the
+// part before the first ':', then the part after the first '#'.
+// https://smithy.io/2.0/aws/protocols/aws-restjson1-protocol.html#operation-error-serialization
+// (the same rules apply to awsJson1_0 and awsJson1_1)
+static Aws::String FormalExceptionName(const Aws::String& exceptionName) {
+  Aws::String name = exceptionName.substr(0, exceptionName.find_first_of(':'));
+  auto locationOfPound = name.find_first_of('#');
+  if (locationOfPound != Aws::String::npos) {
+    name = name.substr(locationOfPound + 1);
+  }
+  return name;
+}
+
+// The bodyless and "code" paths used to fall back to the HTTP status. Now that they resolve a modeled error, keep the
+// status-based retry behavior so a retryable status (5xx, 429) is still retried.
+static void KeepStatusBasedRetry(AWSError<CoreErrors>& error, Aws::Http::HttpResponseCode responseCode) {
+  if (responseCode == HttpResponseCode::TOO_MANY_REQUESTS) {
+    error.SetRetryableType(RetryableType::RETRYABLE_THROTTLING);
+  } else if (!error.ShouldRetry() && IsRetryableHttpResponseCode(responseCode)) {
+    error.SetRetryableType(RetryableType::RETRYABLE);
+  }
+}
+
+// Query-compatible services send their awsQueryError code in x-amzn-query-error ("Code;Fault"), and the generated
+// mappers key those modeled errors on that code, so a known code decides the error before the __type shape name.
+// https://smithy.io/2.0/aws/protocols/aws-query-protocol.html#aws-protocols-awsquerycompatible-trait
+// Keep the original message, dropping the "Unable to parse ExceptionName" prefix that AWSErrorMarshaller::Marshall
+// added when the shape name was unknown.
+static void ResolveByQueryErrorCode(AWSError<CoreErrors>& error, const AWSError<CoreErrors>& byCode) {
+  if (byCode.GetErrorType() == CoreErrors::UNKNOWN) {
+    return;
+  }
+  Aws::String message = error.GetMessage();
+  const Aws::String prefix = "Unable to parse ExceptionName: " + error.GetExceptionName() + " Message: ";
+  if (error.GetErrorType() == CoreErrors::UNKNOWN && message.compare(0, prefix.size(), prefix) == 0) {
+    message = message.substr(prefix.size());
+  }
+  AWSError<CoreErrors> resolved = byCode;
+  resolved.SetMessage(message);
+  error = std::move(resolved);
+}
+
 JsonValue JsonErrorMarshaller::GetJsonPayloadHttpResponse(const Http::HttpResponse& httpResponse) {
   Aws::StringStream memoryStream;
   std::copy(std::istreambuf_iterator<char>(httpResponse.GetResponseBody()), std::istreambuf_iterator<char>(),
@@ -56,6 +99,7 @@ AWSError<CoreErrors> JsonErrorMarshaller::Marshall(const Aws::Http::HttpResponse
   auto exceptionPayload = GetJsonPayloadHttpResponse(httpResponse);
   auto payloadView = JsonView(exceptionPayload);
   AWSError<CoreErrors> error;
+  bool resolvedFromCode = false;
   if (exceptionPayload.WasParseSuccessful()) {
     AWS_LOGSTREAM_TRACE(AWS_ERROR_MARSHALLER_LOG_TAG, "Error response is " << payloadView.WriteReadable());
 
@@ -67,6 +111,10 @@ AWSError<CoreErrors> JsonErrorMarshaller::Marshall(const Aws::Http::HttpResponse
       error = Marshall(httpResponse.GetHeader(ERROR_TYPE_HEADER), message);
     } else if (payloadView.ValueExists(TYPE)) {
       error = Marshall(payloadView.GetString(TYPE), message);
+    } else if (payloadView.KeyExists(CODE) && payloadView.GetObject(CODE).IsString() && !payloadView.GetString(CODE).empty()) {
+      // restJson1 / awsJson1_x also allow the error type in a "code" body member.
+      error = Marshall(payloadView.GetString(CODE), message);
+      resolvedFromCode = true;
     } else {
       error = FindErrorByHttpResponseCode(httpResponse.GetResponseCode());
       error.SetMessage(message);
@@ -80,6 +128,10 @@ AWSError<CoreErrors> JsonErrorMarshaller::Marshall(const Aws::Http::HttpResponse
   }
 
   MarshallError(error, httpResponse);
+  if (resolvedFromCode) {
+    // after MarshallError, which may replace the error with the query-compatible one
+    KeepStatusBasedRetry(error, httpResponse.GetResponseCode());
+  }
 
   error.SetRequestId(httpResponse.HasHeader(REQUEST_ID_HEADER) ? httpResponse.GetHeader(REQUEST_ID_HEADER) : "");
   error.SetJsonPayload(std::move(exceptionPayload));
@@ -93,11 +145,27 @@ AWSError<CoreErrors> JsonErrorMarshaller::BuildAWSError(const std::shared_ptr<Ht
     error = AWSError<CoreErrors>(httpResponse->GetClientErrorType(), "", httpResponse->GetClientErrorMessage(), retryable);
   } else if (!httpResponse->GetResponseBody() || httpResponse->GetResponseBody().tellp() < 1) {
     auto responseCode = httpResponse->GetResponseCode();
-    auto errorCode = GuessBodylessErrorType(responseCode);
+    // A bodyless JSON error can still name its type in X-Amzn-ErrorType (e.g. restJson1 HEAD or 5xx responses).
+    AWSError<CoreErrors> named;
+    bool hasNamedError = false;
+    if (httpResponse->HasHeader(ERROR_TYPE_HEADER)) {
+      named = Marshall(httpResponse->GetHeader(ERROR_TYPE_HEADER), "");
+      hasNamedError = named.GetErrorType() != CoreErrors::UNKNOWN;
+    }
+    if (hasNamedError) {
+      error = std::move(named);
+      KeepStatusBasedRetry(error, responseCode);
+    } else {
+      auto errorCode = GuessBodylessErrorType(responseCode);
 
-    Aws::StringStream ss;
-    ss << "No response body.";
-    error = AWSError<CoreErrors>(errorCode, "", ss.str(), IsRetryableHttpResponseCode(responseCode));
+      Aws::StringStream ss;
+      ss << "No response body.";
+      error = AWSError<CoreErrors>(errorCode, "", ss.str(), IsRetryableHttpResponseCode(responseCode));
+      if (httpResponse->HasHeader(ERROR_TYPE_HEADER)) {
+        // unmodeled, but the name is known: report it
+        error.SetExceptionName(FormalExceptionName(httpResponse->GetHeader(ERROR_TYPE_HEADER)));
+      }
+    }
   } else {
     assert(httpResponse->GetResponseCode() != HttpResponseCode::OK);
     error = Marshall(*httpResponse);
@@ -217,22 +285,7 @@ AWSError<CoreErrors> AWSErrorMarshaller::Marshall(const Aws::String& exceptionNa
         return AWSError<CoreErrors>(CoreErrors::UNKNOWN, "", message, false);
     }
 
-    auto locationOfPound = exceptionName.find_first_of('#');
-    auto locationOfColon = exceptionName.find_first_of(':');
-    Aws::String formalExceptionName;
-
-    if (locationOfPound != Aws::String::npos)
-    {
-        formalExceptionName = exceptionName.substr(locationOfPound + 1);
-    }
-    else if (locationOfColon != Aws::String::npos)
-    {
-        formalExceptionName = exceptionName.substr(0, locationOfColon);
-    }
-    else
-    {
-        formalExceptionName = exceptionName;
-    }
+    const Aws::String formalExceptionName = FormalExceptionName(exceptionName);
 
     AWSError<CoreErrors> error = FindErrorByName(formalExceptionName.c_str());
     if (error.GetErrorType() != CoreErrors::UNKNOWN)
@@ -290,6 +343,12 @@ void JsonErrorMarshallerQueryCompatible::MarshallError(AWSError<CoreErrors>& err
         errorCode = errorCodeString;
       }
 
+      const bool wasUnknown = error.GetErrorType() == CoreErrors::UNKNOWN;
+      ResolveByQueryErrorCode(error, FindErrorByName(errorCode.c_str()));
+      if (wasUnknown && httpResponse.GetResponseCode() == HttpResponseCode::TOO_MANY_REQUESTS) {
+        // unresolved, a 429 was classified as unmodeled throttling; resolving the query code must not drop that
+        error.SetRetryableType(RetryableType::RETRYABLE_THROTTLING);
+      }
       error.SetExceptionName(errorCode);
     }
     // check for exception name from payload field 'type'
@@ -298,7 +357,7 @@ void JsonErrorMarshallerQueryCompatible::MarshallError(AWSError<CoreErrors>& err
       const auto& typeStr = payloadView.GetString(TYPE);
       auto locationOfPound = typeStr.find_first_of('#');
       if (locationOfPound != Aws::String::npos) {
-        error.SetExceptionName(typeStr.substr(locationOfPound + 1));
+        error.SetExceptionName(FormalExceptionName(typeStr));
       }
     }
   }
@@ -332,6 +391,12 @@ void RpcV2ErrorMarshallerQueryCompatible::MarshallError(AWSError<CoreErrors>& er
         errorCode = errorCodeString;
       }
 
+      const bool wasUnknown = error.GetErrorType() == CoreErrors::UNKNOWN;
+      ResolveByQueryErrorCode(error, FindErrorByName(errorCode.c_str()));
+      if (wasUnknown && httpResponse.GetResponseCode() == HttpResponseCode::TOO_MANY_REQUESTS) {
+        // unresolved, a 429 was classified as unmodeled throttling; resolving the query code must not drop that
+        error.SetRetryableType(RetryableType::RETRYABLE_THROTTLING);
+      }
       error.SetExceptionName(errorCode);
     }
     // check for exception name from payload field 'type'
@@ -401,7 +466,7 @@ void RpcV2ErrorMarshallerQueryCompatible::MarshallError(AWSError<CoreErrors>& er
         }
         auto locationOfPound = errorType.find_first_of('#');
         if (locationOfPound != Aws::String::npos) {
-          error.SetExceptionName(errorType.substr(locationOfPound + 1));
+          error.SetExceptionName(FormalExceptionName(errorType));
         }
       }
     }
@@ -497,14 +562,15 @@ AWSError<CoreErrors> RpcV2ErrorMarshaller::Marshall(const Aws::Http::HttpRespons
       error = FindErrorByHttpResponseCode(httpResponse.GetResponseCode());
       error.SetMessage(message);
     }
+    // Before the payload is attached, so a query-compatible MarshallError may replace the error.
+    MarshallError(error, httpResponse);
     error.SetCborPayload(std::move(body));
   } else {
     bool isRetryable = IsRetryableHttpResponseCode(httpResponse.GetResponseCode());
     AWS_LOGSTREAM_ERROR(AWS_ERROR_MARSHALLER_LOG_TAG, "Failed to parse CBOR error payload: " << httpResponse.GetResponseCode());
     error = AWSError<CoreErrors>(CoreErrors::UNKNOWN, "", "Failed to parse CBOR error payload", isRetryable);
+    MarshallError(error, httpResponse);
   }
-
-  MarshallError(error, httpResponse);
 
   error.SetRequestId(httpResponse.HasHeader(REQUEST_ID_HEADER) ? httpResponse.GetHeader(REQUEST_ID_HEADER) : "");
   return error;

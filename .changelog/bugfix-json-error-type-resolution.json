@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "Madrigal",
+  "description": "Resolve JSON error types from the \"code\" body field and from bodyless responses with X-Amzn-ErrorType, strip both the namespace prefix and the URI suffix from error names, and resolve query-compatible errors by their x-amzn-query-error code, so these errors no longer come back as UNKNOWN."
+}

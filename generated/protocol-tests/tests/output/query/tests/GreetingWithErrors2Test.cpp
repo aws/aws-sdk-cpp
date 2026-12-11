@@ -27,4 +27,6 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, QueryCustomizedError) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(Customized)", outcome.GetError().GetExceptionName());
+  EXPECT_EQ(R"(Hi)", outcome.GetError().GetMessage());
 }
