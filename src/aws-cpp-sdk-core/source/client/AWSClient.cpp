@@ -1297,7 +1297,16 @@ void AWSClient::AddContentLengthToRequest(
     }
     AWS_LOGSTREAM_TRACE(AWS_CLIENT_LOG_TAG, "Found body, but content-length has not been set, attempting to compute content-length");
     body->seekg(0, body->end);
-    auto streamSize = body->tellg();
+    const auto streamSize = body->tellg();
+    if (streamSize == std::streampos(-1))
+    {
+      // The body is not seekable, so its length can not be determined. The failed seek has set
+      // failure bits on the stream; clear them so that the payload can still be read, and leave
+      // content-length unset instead of sending a bogus "-1".
+      body->clear();
+      AWS_LOGSTREAM_TRACE(AWS_CLIENT_LOG_TAG, "Unable to compute content-length: the request body stream is not seekable.");
+      return;
+    }
     body->seekg(0, body->beg);
     Aws::StringStream ss;
     ss << streamSize;
