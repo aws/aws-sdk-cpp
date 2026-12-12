@@ -284,6 +284,63 @@ TEST_F(AWSErrorMarshallerTest, TestCombinationsOfJsonErrorPayload)
     ASSERT_FALSE(error.ShouldRetry());
 }
 
+TEST_F(AWSErrorMarshallerTest, TestErrorTypeWithPrefixAndSuffixParse)
+{
+    JsonErrorMarshaller awsErrorMarshaller;
+    Aws::String message = "Test Message";
+    Aws::String requestId = "Request Id";
+    // Coral style error type: namespace prefix, shape name, URI suffix.
+    Aws::String coralException = "com.amazonaws.coral.validate#ValidationException:http://internal.amazon.com/coral/validate";
+
+    // Error type from the "__type" field of the body.
+    AWSError<CoreErrors> error = awsErrorMarshaller.Marshall(*BuildHttpResponse(coralException, message, requestId));
+    ASSERT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+    ASSERT_EQ("ValidationException", error.GetExceptionName());
+    ASSERT_EQ(message, error.GetMessage());
+    ASSERT_EQ(requestId, error.GetRequestId());
+    ASSERT_FALSE(error.ShouldRetry());
+
+    // Error type from the x-amzn-ErrorType header.
+    error = awsErrorMarshaller.Marshall(*BuildHttpResponse(coralException, message, requestId, Header | LowerCaseMessage));
+    ASSERT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+    ASSERT_EQ("ValidationException", error.GetExceptionName());
+    ASSERT_EQ(message, error.GetMessage());
+    ASSERT_EQ(requestId, error.GetRequestId());
+    ASSERT_FALSE(error.ShouldRetry());
+
+    // Suffix only.
+    error = awsErrorMarshaller.Marshall(
+        *BuildHttpResponse("IncompleteSignatureException:http://internal.amazon.com/coral/validate", message, requestId));
+    ASSERT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+    ASSERT_EQ("IncompleteSignatureException", error.GetExceptionName());
+    ASSERT_EQ(message, error.GetMessage());
+
+    // A ':' inside the prefix must not be mistaken for the suffix.
+    error = awsErrorMarshaller.Marshall(
+        *BuildHttpResponse("http://internal.amazon.com/coral/com.amazonaws#IncompleteSignatureException", message, requestId));
+    ASSERT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+    ASSERT_EQ("IncompleteSignatureException", error.GetExceptionName());
+    ASSERT_EQ(message, error.GetMessage());
+
+    // An unknown shape is still reported with the original, unsanitized error type.
+    Aws::String unknownException = "blahblahblah#IDon'tExist:http://internal.amazon.com/coral/validate";
+    error = awsErrorMarshaller.Marshall(*BuildHttpResponse(unknownException, "JunkMessage", requestId));
+    ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
+    ASSERT_EQ(unknownException, error.GetExceptionName());
+    ASSERT_EQ("Unable to parse ExceptionName: " + unknownException + " Message: JunkMessage", error.GetMessage());
+    ASSERT_EQ(requestId, error.GetRequestId());
+    ASSERT_FALSE(error.ShouldRetry());
+
+    // rpcv2Cbor error payloads are sanitized the same way.
+    RpcV2ErrorMarshaller rpcV2ErrorMarshaller;
+    error = rpcV2ErrorMarshaller.Marshall(*BuildHttpCborResponse(coralException, message, requestId));
+    ASSERT_EQ(CoreErrors::VALIDATION, error.GetErrorType());
+    ASSERT_EQ("ValidationException", error.GetExceptionName());
+    ASSERT_EQ(message, error.GetMessage());
+    ASSERT_EQ(requestId, error.GetRequestId());
+    ASSERT_FALSE(error.ShouldRetry());
+}
+
 TEST_F(AWSErrorMarshallerTest, TestErrorsWithPrefixParse)
 {
     JsonErrorMarshaller awsErrorMarshaller;
