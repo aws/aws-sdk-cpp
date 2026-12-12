@@ -47,6 +47,15 @@ TEST_F(ARNTest, TestHappyPath)
     ASSERT_EQ("", arn3.GetRegion());
     ASSERT_EQ("123456789120", arn3.GetAccountId());
     ASSERT_EQ("whatever:is:put?/here, will be considered:as+_0@@ resource", arn3.GetResource());
+
+    // The resource is everything after the fifth ':', so a resource that starts with ':' is not empty.
+    ARN arn4("arn:aws:sns:us-east-1:123456789012::topic");
+    ASSERT_TRUE(arn4);
+    ASSERT_EQ("aws", arn4.GetPartition());
+    ASSERT_EQ("sns", arn4.GetService());
+    ASSERT_EQ("us-east-1", arn4.GetRegion());
+    ASSERT_EQ("123456789012", arn4.GetAccountId());
+    ASSERT_EQ(":topic", arn4.GetResource());
 }
 
 TEST_F(ARNTest, TestInvalidARN)
@@ -58,4 +67,16 @@ TEST_F(ARNTest, TestInvalidARN)
     ASSERT_FALSE(ARN("arn:aws:us-east-1:12345679120"));
     ASSERT_FALSE(ARN("arn:aws:s3:us-east-1:12345679120"));
     ASSERT_FALSE(ARN("Haaaaaaaahahahah:::::"));
+
+    // Empty partition
+    ASSERT_FALSE(ARN("arn::sns:us-east-1:123456789012:topic"));
+
+    // Empty service
+    ASSERT_FALSE(ARN("arn:aws::us-east-1:123456789012:topic"));
+
+    // Empty resource
+    ASSERT_FALSE(ARN("arn:aws:sns:us-east-1:123456789012:"));
+
+    // All the mandatory components are empty
+    ASSERT_FALSE(ARN("arn:::::"));
 }
