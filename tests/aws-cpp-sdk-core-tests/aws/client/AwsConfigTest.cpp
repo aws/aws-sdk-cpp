@@ -33,6 +33,7 @@ protected:
     SaveEnvironmentVariable("DISABLE_REQUEST_COMPRESSION");
     SaveEnvironmentVariable("AWS_USE_DUALSTACK_ENDPOINT");
     SaveEnvironmentVariable("AWS_USE_FIPS_ENDPOINT");
+    SaveEnvironmentVariable("AWS_AUTH_SCHEME_PREFERENCE");
 
     Aws::StringStream ss;
     ss << Aws::Auth::GetConfigProfileFilename() + "_blah" << std::this_thread::get_id();
@@ -46,6 +47,7 @@ protected:
     Aws::Environment::UnSetEnv("DISABLE_REQUEST_COMPRESSION");
     Aws::Environment::UnSetEnv("AWS_USE_DUALSTACK_ENDPOINT");
     Aws::Environment::UnSetEnv("AWS_USE_FIPS_ENDPOINT");
+    Aws::Environment::UnSetEnv("AWS_AUTH_SCHEME_PREFERENCE");
 
     auto profileDirectory = Aws::Auth::ProfileCredentialsProvider::GetProfileDirectory();
     Aws::FileSystem::CreateDirectoryIfNotExists(profileDirectory.c_str());
@@ -336,4 +338,69 @@ TEST_F(AWSConfigTestSuite, TestDefaultProfileLoadingWithCLRFStyleLineEndings) {
 
     // Cleanup
     Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+TEST_F(AWSConfigTestSuite, TestNoEnvNoConfigLeavesAuthPreferencesEmpty) {
+  // create an empty config file
+  Aws::OFStream configFileNew(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+  configFileNew.flush();
+  configFileNew.close();
+  Aws::Config::ReloadCachedConfigFile();
+
+  Aws::Client::ClientConfiguration config;
+
+  EXPECT_TRUE(config.authPreferences.empty());
+
+  // cleanup
+  Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+TEST_F(AWSConfigTestSuite, TestProfileSetsAuthPreferences) {
+  Aws::OFStream configFileNew(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+  configFileNew << "[profile Dijkstra]" << std::endl;  // profile keyword is mandatory per specification
+  configFileNew << "auth_scheme_preference = sigv4a, sigv4" << std::endl;
+  configFileNew.flush();
+  configFileNew.close();
+  Aws::Config::ReloadCachedConfigFile();
+
+  Aws::Client::ClientConfiguration config("Dijkstra");
+
+  ASSERT_EQ(2u, config.authPreferences.size());
+  EXPECT_EQ("sigv4a", config.authPreferences[0]);
+  EXPECT_EQ("sigv4", config.authPreferences[1]);
+
+  Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+TEST_F(AWSConfigTestSuite, TestDefaultProfileSetsAuthPreferences) {
+  Aws::OFStream configFileNew(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+  configFileNew << "[profile default]" << std::endl;  // profile keyword is mandatory per specification
+  configFileNew << "auth_scheme_preference = bearer" << std::endl;
+  configFileNew.flush();
+  configFileNew.close();
+  Aws::Config::ReloadCachedConfigFile();
+
+  Aws::Client::ClientConfiguration config;
+
+  ASSERT_EQ(1u, config.authPreferences.size());
+  EXPECT_EQ("bearer", config.authPreferences[0]);
+
+  Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
+}
+
+TEST_F(AWSConfigTestSuite, TestEnvOverridesProfileForAuthPreferences) {
+  Aws::Environment::SetEnv("AWS_AUTH_SCHEME_PREFERENCE", "sigv4", 1/*overwrite*/);
+  Aws::OFStream configFileNew(m_configFileName.c_str(), Aws::OFStream::out | Aws::OFStream::trunc);
+  configFileNew << "[profile Dijkstra]" << std::endl;  // profile keyword is mandatory per specification
+  configFileNew << "auth_scheme_preference = sigv4a, sigv4" << std::endl;
+  configFileNew.flush();
+  configFileNew.close();
+  Aws::Config::ReloadCachedConfigFile();
+
+  Aws::Client::ClientConfiguration config("Dijkstra");
+
+  ASSERT_EQ(1u, config.authPreferences.size());
+  EXPECT_EQ("sigv4", config.authPreferences[0]);
+
+  Aws::FileSystem::RemoveFileIfExists(m_configFileName.c_str());
 }

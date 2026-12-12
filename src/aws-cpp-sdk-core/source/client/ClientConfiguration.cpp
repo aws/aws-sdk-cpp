@@ -63,6 +63,7 @@ static const char* AWS_WEB_IDENTITY_TOKEN_FILE_CONFIG_FILE_OPTION = "web_identit
 static const char* AWS_LOGIN_SESSION_FILE_OPTION = "login_session";
 static const char* AWS_LOGIN_CACHE_DIRECTORY_ENV_VAR = "AWS_LOGIN_CACHE_DIRECTORY";
 static const char* AWS_AUTH_SCHEME_PREFERENCE = "AWS_AUTH_SCHEME_PREFERENCE";
+static const char* AWS_AUTH_SCHEME_PREFERENCE_CONFIG_VAR = "auth_scheme_preference";
 static const char* AWS_SIGV4A_SIGNING_REGION_SET_ENV_VAR = "AWS_SIGV4A_SIGNING_REGION_SET";
 static const char* AWS_SIGV4A_SIGNING_REGION_SET_CONFIG_VAR = "sigv4a_signing_region_set";
 
@@ -286,10 +287,13 @@ Aws::String calculateRegion() {
 }
 
 
-Aws::Vector<Aws::String> calculateAuthPreferences() {
-  // Automatically determine the auth scheme preferences, based on environment vars.
+Aws::Vector<Aws::String> calculateAuthPreferences(const Aws::String& profileName) {
+  // Automatically determine the auth scheme preferences, based on environment vars or the shared config profile.
   Aws::Vector<Aws::String> res;
   auto prefs = Aws::Environment::GetEnv(AWS_AUTH_SCHEME_PREFERENCE);
+  if (prefs.empty()) {
+    prefs = Aws::Config::GetCachedConfigValue(profileName, AWS_AUTH_SCHEME_PREFERENCE_CONFIG_VAR);
+  }
   Aws::Vector<Aws::String> prefsList  = Aws::Utils::StringUtils::Split(prefs, ',');
   res.reserve(prefsList.size());  // avoid repeated allocations
   for (auto& pref : prefsList) {
@@ -382,7 +386,7 @@ void setLegacyClientConfigurationParameters(ClientConfiguration& clientConfig)
 
     clientConfig.region = calculateRegion();
     clientConfig.credentialProviderConfig.region = clientConfig.region;
-    clientConfig.authPreferences = calculateAuthPreferences();
+    clientConfig.authPreferences = calculateAuthPreferences(clientConfig.profileName);
     clientConfig.sigV4aSigningRegionSet = calculateSigV4aSigningRegionSet(clientConfig.profileName);
 
     // Set the endpoint to interact with EC2 instance's metadata service
