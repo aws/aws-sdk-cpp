@@ -19,6 +19,9 @@
 #include <aws/auth/signing.h>
 #include <aws/cal/ecc.h>
 #include <aws/common/encoding.h>
+// smithy/identity/auth/AuthSchemeResolverBase.h, pulled in by the SigV4a signer, uses Aws::Array without including it.
+#include <aws/core/utils/memory/stl/AWSArray.h>
+#include <smithy/identity/signer/built-in/SigV4aSigner.h>
 #include <fstream>
 #include <tuple>
 
@@ -191,7 +194,9 @@ static Aws::String MakeSigV4ResourceFilePath(const Aws::String& testName, const 
     return fileName.str();
 }
 
-static void VerifyV4ASignature(const Aws::String& stringToSign, const Aws::String& signature, const Aws::String& eccPublicKeyX, const Aws::String& eccPublicKeyY)
+// Returns the result of validating the signature against the string to sign, so that a caller which expects a
+// signature NOT to match can check that without failing the test.
+static int ValidateV4ASignature(const Aws::String& stringToSign, const Aws::String& signature, const Aws::String& eccPublicKeyX, const Aws::String& eccPublicKeyY)
 {
     Aws::Utils::ByteBuffer publicKeyXBuf = HashingUtils::HexDecode(eccPublicKeyX);
     Aws::Utils::ByteBuffer publicKeyYBuf = HashingUtils::HexDecode(eccPublicKeyY);
@@ -204,8 +209,14 @@ static void VerifyV4ASignature(const Aws::String& stringToSign, const Aws::Strin
     aws_ecc_key_pair* verification_key = aws_ecc_key_pair_new_from_public_key(Aws::get_aws_allocator(), AWS_CAL_ECDSA_P256, &pub_x_cursor, &pub_y_cursor);
     aws_byte_cursor string_to_sign_cursor = Aws::Crt::ByteCursorFromCString(stringToSign.c_str());
     aws_byte_cursor signature_cursor = Aws::Crt::ByteCursorFromCString(signature.c_str());
-    ASSERT_EQ(AWS_OP_SUCCESS, aws_validate_v4a_authorization_value(Aws::get_aws_allocator(), verification_key, string_to_sign_cursor, signature_cursor));
+    int result = aws_validate_v4a_authorization_value(Aws::get_aws_allocator(), verification_key, string_to_sign_cursor, signature_cursor);
     aws_ecc_key_pair_release(verification_key);
+    return result;
+}
+
+static void VerifyV4ASignature(const Aws::String& stringToSign, const Aws::String& signature, const Aws::String& eccPublicKeyX, const Aws::String& eccPublicKeyY)
+{
+    ASSERT_EQ(AWS_OP_SUCCESS, ValidateV4ASignature(stringToSign, signature, eccPublicKeyX, eccPublicKeyY));
 }
 
 static void AssertSigV4(const char* testCaseName)
@@ -735,4 +746,125 @@ TEST_F(AWSAuthV4ASignerTest, PostVanillaQuery)
 TEST_F(AWSAuthV4ASignerTest, PostXWWWFormURLEncoded)
 {
     AssertSigV4a("post-x-www-form-urlencoded");
+}
+
+// None of the test suite paths above contains a dot segment, so those vectors hold whether or not the signer
+// normalizes the path. The helpers below build the string to sign for a fixed GET request with an arbitrary canonical
+// path, so that a signature can be checked against the path it was actually signed with.
+static const char SIGV4A_PATH_TEST_DATE[] = "20150830T123600Z";
+static const char SIGV4A_PATH_TEST_PUBLIC_KEY_X[] = "b6618f6a65740a99e650b33b6b4b5bd0d43b176d721a3edfea7e7d2d56d936b1";
+static const char SIGV4A_PATH_TEST_PUBLIC_KEY_Y[] = "865ed22a7eadc9c5cb9d2cbaca1b3699139fedc5043dc6661864218330c8e518";
+
+static Aws::String MakeSigV4aStringToSignForPath(const Aws::String& canonicalPath)
+{
+    const Aws::String canonicalRequest = "GET\n" + canonicalPath +
+        "\n"
+        "\n"
+        "host:example.amazonaws.com\n"
+        "x-amz-date:" + Aws::String(SIGV4A_PATH_TEST_DATE) +
+        "\n"
+        "x-amz-region-set:us-east-1\n"
+        "\n"
+        "host;x-amz-date;x-amz-region-set\n" + EMPTY_STRING_SHA256;
+
+    return "AWS4-ECDSA-P256-SHA256\n" + Aws::String(SIGV4A_PATH_TEST_DATE) +
+        "\n20150830/service/aws4_request\n" + HashingUtils::HexEncode(HashingUtils::CalculateSHA256(canonicalRequest));
+}
+
+// Signs "GET http://example.amazonaws.com<path>" with SigV4a and returns the signature from the Authorization header.
+static bool SignV4aGetWithPath(const Aws::String& path, bool urlEscapePath, Aws::String& signature)
+{
+    Standard::StandardHttpRequest request("http://example.amazonaws.com" + path, HttpMethod::HTTP_GET);
+    request.SetHeaderValue("Host", "example.amazonaws.com");
+    // X-Amz-Date is left to the signer: the CRT refuses to sign a request that already carries a header it adds itself.
+
+    TestableAuthv4Signer signer(MakeStaticCredentialsProvider(), "service", "us-east-1",
+        AWSAuthV4Signer::PayloadSigningPolicy::Never, urlEscapePath, Aws::Auth::AWSSigningAlgorithm::ASYMMETRIC_SIGV4);
+    signer.SetSigningTimestamp(ParseTestFileDateTime(SIGV4A_PATH_TEST_DATE));
+
+    if (!signer.SignRequest(request))
+    {
+        return false;
+    }
+
+    const Aws::String authorization = request.GetAwsAuthorization();
+    const size_t signatureIndex = authorization.find("Signature=");
+    if (signatureIndex == Aws::String::npos)
+    {
+        return false;
+    }
+
+    signature = authorization.substr(signatureIndex + 10 /* len("Signature=") */);
+    return true;
+}
+
+// Anchors MakeSigV4aStringToSignForPath to a published vector: get-vanilla is the same request with the path "/".
+TEST_F(AWSAuthV4ASignerTest, PathStringToSignMatchesTestSuiteVector)
+{
+    const Aws::String stringToSign = MakeSigV4aStringToSignForPath("/");
+    EXPECT_EQ("cf59db423e841c8b7e3444158185aa261b724a5c27cbe762676f3eed19f4dc02",
+              stringToSign.substr(stringToSign.rfind('\n') + 1));
+}
+
+// A service that signs the path as sent (urlEscapePath == false, i.e. S3) does not normalize it: the service
+// computes the signature over the path in the request, so "/bucket/./a/../key" must not be signed as "/bucket/key".
+TEST_F(AWSAuthV4ASignerTest, PathIsNotNormalizedWhenUrlEscapePathIsDisabled)
+{
+    Aws::String signature;
+    ASSERT_TRUE(SignV4aGetWithPath("/bucket/./a/../key", false /*urlEscapePath*/, signature));
+    EXPECT_EQ(AWS_OP_SUCCESS, ValidateV4ASignature(MakeSigV4aStringToSignForPath("/bucket/./a/../key"), signature,
+              SIGV4A_PATH_TEST_PUBLIC_KEY_X, SIGV4A_PATH_TEST_PUBLIC_KEY_Y));
+    EXPECT_NE(AWS_OP_SUCCESS, ValidateV4ASignature(MakeSigV4aStringToSignForPath("/bucket/key"), signature,
+              SIGV4A_PATH_TEST_PUBLIC_KEY_X, SIGV4A_PATH_TEST_PUBLIC_KEY_Y));
+}
+
+// Callers that keep double URI encoding (everything but S3) keep the normalization they had before.
+TEST_F(AWSAuthV4ASignerTest, PathIsNormalizedWhenUrlEscapePathIsEnabled)
+{
+    Aws::String signature;
+    ASSERT_TRUE(SignV4aGetWithPath("/bucket/./a/../key", true /*urlEscapePath*/, signature));
+    EXPECT_EQ(AWS_OP_SUCCESS, ValidateV4ASignature(MakeSigV4aStringToSignForPath("/bucket/key"), signature,
+              SIGV4A_PATH_TEST_PUBLIC_KEY_X, SIGV4A_PATH_TEST_PUBLIC_KEY_Y));
+    EXPECT_NE(AWS_OP_SUCCESS, ValidateV4ASignature(MakeSigV4aStringToSignForPath("/bucket/./a/../key"), signature,
+              SIGV4A_PATH_TEST_PUBLIC_KEY_X, SIGV4A_PATH_TEST_PUBLIC_KEY_Y));
+}
+
+// smithy::AwsSigV4aSigner builds the CRT signing config in a protected method; this exposes it so that the flags
+// handed to the CRT signer can be inspected.
+class TestableSigV4aSigner : public smithy::AwsSigV4aSigner
+{
+public:
+    using smithy::AwsSigV4aSigner::AwsSigV4aSigner;
+
+    void CreateSigningConfig(const Aws::Http::HttpRequest& request, Aws::Crt::Auth::AwsSigningConfig& config)
+    {
+        auto crtCredentials = Aws::MakeShared<Aws::Crt::Auth::Credentials>(ALLOC_TAG,
+            Aws::Crt::ByteCursorFromCString("AKIDEXAMPLE"),
+            Aws::Crt::ByteCursorFromCString("wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"),
+            Aws::Crt::ByteCursorFromCString(""), UINT64_MAX);
+        EXPECT_TRUE(createAwsSigningConfig(crtCredentials, request, m_serviceName, m_region, config, false /*signBody*/,
+            Aws::Crt::Auth::SignatureType::HttpRequestViaHeaders));
+    }
+};
+
+TEST_F(AWSAuthV4ASignerTest, SmithySignerNormalizesPathOnlyWhenUrlEscapeIsEnabled)
+{
+    Standard::StandardHttpRequest request("https://example.amazonaws.com/bucket/./a/../key", HttpMethod::HTTP_GET);
+    Aws::Crt::Auth::AwsSigningConfig config;
+
+    TestableSigV4aSigner s3Signer("s3", "us-east-1", AWSAuthV4Signer::PayloadSigningPolicy::Never, false /*urlEscape*/);
+    s3Signer.CreateSigningConfig(request, config);
+    EXPECT_FALSE(config.GetUseDoubleUriEncode());
+    EXPECT_FALSE(config.GetShouldNormalizeUriPath());
+
+    TestableSigV4aSigner doubleEncodingSigner("service", "us-east-1", AWSAuthV4Signer::PayloadSigningPolicy::Never, true /*urlEscape*/);
+    doubleEncodingSigner.CreateSigningConfig(request, config);
+    EXPECT_TRUE(config.GetUseDoubleUriEncode());
+    EXPECT_TRUE(config.GetShouldNormalizeUriPath());
+
+    // The constructors that do not take the flag keep the default: double encoding and normalization.
+    TestableSigV4aSigner defaultSigner("service", "us-east-1");
+    defaultSigner.CreateSigningConfig(request, config);
+    EXPECT_TRUE(config.GetUseDoubleUriEncode());
+    EXPECT_TRUE(config.GetShouldNormalizeUriPath());
 }

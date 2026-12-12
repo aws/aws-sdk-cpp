@@ -99,7 +99,9 @@ bool AWSAuthV4Signer::SignRequestWithSigV4a(Aws::Http::HttpRequest& request, con
     const DateTime sigV4aSigningTime = request.GetSigningTimestampOverride() ? request.GetSigningTimestampOverride().value() : GetSigningTimestamp();
     awsSigningConfig.SetSigningTimepoint(sigV4aSigningTime.UnderlyingTimestamp());
     awsSigningConfig.SetUseDoubleUriEncode(m_urlEscapePath);
-    awsSigningConfig.SetShouldNormalizeUriPath(true);
+    // Services that sign the path as it is sent (urlEscapePath == false, i.e. S3) do not normalize it either.
+    // Collapsing dot segments here would make the canonical path differ from the one the service signs.
+    awsSigningConfig.SetShouldNormalizeUriPath(m_urlEscapePath);
     awsSigningConfig.SetOmitSessionToken(false);
     awsSigningConfig.SetShouldSignHeaderUserData(reinterpret_cast<void*>(const_cast<Aws::Set<Aws::String>*>(&m_unsignedHeaders)));
     awsSigningConfig.SetShouldSignHeaderCallback([](const Aws::Crt::ByteCursor *name, void *user_data) {
