@@ -85,6 +85,29 @@ static Aws::UniquePtr<Aws::Http::HttpResponse> BuildHttpResponse(const Aws::Stri
     return response;
 }
 
+// Builds a JSON error response straight from a raw body, for payloads that carry the error name
+// in a "Code"/"code" field rather than in "__type" or the x-amzn-ErrorType header.
+static Aws::UniquePtr<Aws::Http::HttpResponse> BuildHttpJsonBodyResponse(const Aws::String& body, Aws::Http::HttpResponseCode responseCode, const Aws::String& errorTypeHeader = "", const Aws::String& requestId = "Request Id")
+{
+    using namespace Aws::Http;
+    using namespace Aws::Http::Standard;
+    auto fakeRequest = Aws::MakeShared<StandardHttpRequest>(ERROR_MARSHALLER_TEST_ALLOC_TAG,
+            "/some/uri", Aws::Http::HttpMethod::HTTP_GET);
+    auto ss = Aws::New<Aws::StringStream>(ERROR_MARSHALLER_TEST_ALLOC_TAG);
+    fakeRequest->SetResponseStreamFactory([=] { return ss; });
+    *ss << body;
+
+    Aws::UniquePtr<Aws::Http::HttpResponse> response = Aws::MakeUnique<StandardHttpResponse>(ERROR_MARSHALLER_TEST_ALLOC_TAG, fakeRequest);
+    response->SetResponseCode(responseCode);
+    response->AddHeader(REQUEST_ID_HEADER, requestId);
+    if (!errorTypeHeader.empty())
+    {
+        response->AddHeader(ERROR_TYPE_HEADER, errorTypeHeader);
+    }
+
+    return response;
+}
+
 static Aws::UniquePtr<Aws::Http::HttpResponse> BuildHttpXmlResponse(const Aws::String& exception, const Aws::String& message, const Aws::String& requestId, int style = SingularErrorNode)
 {
     using namespace Aws::Http;
@@ -282,6 +305,98 @@ TEST_F(AWSErrorMarshallerTest, TestCombinationsOfJsonErrorPayload)
     ASSERT_EQ(message, error.GetMessage());
     ASSERT_EQ(requestId, error.GetRequestId());
     ASSERT_FALSE(error.ShouldRetry());
+}
+
+// Resolves a service specific name the way the marshaller of a generated client does.
+class ServiceSpecificJsonErrorMarshaller : public JsonErrorMarshaller
+{
+public:
+    AWSError<CoreErrors> FindErrorByName(const char* errorName) const override
+    {
+        if (Aws::String(errorName) == "WidgetNotFoundException")
+        {
+            return AWSError<CoreErrors>(CoreErrors::RESOURCE_NOT_FOUND, false);
+        }
+        return JsonErrorMarshaller::FindErrorByName(errorName);
+    }
+};
+
+TEST_F(AWSErrorMarshallerTest, TestJsonErrorCodeField)
+{
+    using Aws::Http::HttpResponseCode;
+    JsonErrorMarshaller awsErrorMarshaller;
+    Aws::String message = "Test Message";
+    Aws::String requestId = "Request Id";
+
+    // HTTP 400 whose only error name is a top-level "Code" field.
+    AWSError<CoreErrors> error = awsErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(
+        "{\"Code\":\"AccessDeniedException\",\"Message\":\"" + message + "\"}", HttpResponseCode::BAD_REQUEST, "", requestId));
+    ASSERT_EQ(CoreErrors::ACCESS_DENIED, error.GetErrorType());
+    ASSERT_EQ("AccessDeniedException", error.GetExceptionName());
+    ASSERT_EQ(message, error.GetMessage());
+    ASSERT_EQ(requestId, error.GetRequestId());
+    ASSERT_FALSE(error.ShouldRetry());
+
+    // The lower-case "code" spelling, and a name that carries a retry classification.
+    error = awsErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(
+        "{\"code\":\"ThrottlingException\",\"message\":\"slow down\"}", HttpResponseCode::BAD_REQUEST));
+    ASSERT_EQ(CoreErrors::THROTTLING, error.GetErrorType());
+    ASSERT_EQ("ThrottlingException", error.GetExceptionName());
+    ASSERT_EQ("slow down", error.GetMessage());
+    ASSERT_TRUE(error.ShouldRetry());
+    ASSERT_TRUE(error.ShouldThrottle());
+
+    // The service specific mapper of a generated client gets to resolve the name.
+    ServiceSpecificJsonErrorMarshaller serviceErrorMarshaller;
+    error = serviceErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(
+        "{\"Code\":\"WidgetNotFoundException\",\"Message\":\"no such widget\"}", HttpResponseCode::BAD_REQUEST));
+    ASSERT_EQ(CoreErrors::RESOURCE_NOT_FOUND, error.GetErrorType());
+    ASSERT_EQ("WidgetNotFoundException", error.GetExceptionName());
+    ASSERT_EQ("no such widget", error.GetMessage());
+
+    // The x-amzn-ErrorType header and "__type" still take precedence over "Code".
+    error = awsErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(
+        "{\"Code\":\"AccessDeniedException\",\"Message\":\"" + message + "\"}", HttpResponseCode::BAD_REQUEST, "IncompleteSignatureException"));
+    ASSERT_EQ(CoreErrors::INCOMPLETE_SIGNATURE, error.GetErrorType());
+    ASSERT_EQ("IncompleteSignatureException", error.GetExceptionName());
+
+    error = awsErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(
+        "{\"__type\":\"ThrottlingException\",\"Code\":\"AccessDeniedException\",\"Message\":\"" + message + "\"}", HttpResponseCode::BAD_REQUEST));
+    ASSERT_EQ(CoreErrors::THROTTLING, error.GetErrorType());
+    ASSERT_EQ("ThrottlingException", error.GetExceptionName());
+}
+
+TEST_F(AWSErrorMarshallerTest, TestUnmappedJsonErrorCodeFallsBackToHttpResponseCode)
+{
+    using Aws::Http::HttpResponseCode;
+    JsonErrorMarshaller awsErrorMarshaller;
+    Aws::String message = "Test Message";
+
+    // A code that no mapper recognizes leaves the classification to the HTTP status code:
+    // a 503 stays a retryable SERVICE_UNAVAILABLE.
+    AWSError<CoreErrors> error = awsErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(
+        "{\"Code\":\"SomeUnknownException\",\"Message\":\"" + message + "\"}", HttpResponseCode::SERVICE_UNAVAILABLE));
+    ASSERT_EQ(CoreErrors::SERVICE_UNAVAILABLE, error.GetErrorType());
+    ASSERT_TRUE(error.ShouldRetry());
+    ASSERT_EQ(message, error.GetMessage());
+    ASSERT_TRUE(error.GetExceptionName().empty());
+
+    // A status that maps to nothing is still not retryable, and keeps the payload's message.
+    error = awsErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(
+        "{\"code\":\"SomeUnknownException\",\"message\":\"" + message + "\"}", HttpResponseCode::BAD_REQUEST));
+    ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
+    ASSERT_FALSE(error.ShouldRetry());
+    ASSERT_EQ(message, error.GetMessage());
+
+    // A "Code"/"code" value that holds no name (empty, or not a string) is treated as absent.
+    for (const Aws::String& body : {Aws::String("{\"Code\":\"\",\"Message\":\"" + message + "\"}"),
+                                    Aws::String("{\"code\":503,\"message\":\"" + message + "\"}")})
+    {
+        error = awsErrorMarshaller.Marshall(*BuildHttpJsonBodyResponse(body, HttpResponseCode::SERVICE_UNAVAILABLE));
+        ASSERT_EQ(CoreErrors::SERVICE_UNAVAILABLE, error.GetErrorType());
+        ASSERT_TRUE(error.ShouldRetry());
+        ASSERT_EQ(message, error.GetMessage());
+    }
 }
 
 TEST_F(AWSErrorMarshallerTest, TestErrorsWithPrefixParse)

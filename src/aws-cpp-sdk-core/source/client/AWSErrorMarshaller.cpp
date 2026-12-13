@@ -29,6 +29,9 @@ AWS_CORE_API extern const char REQUEST_ID_HEADER[]      = "x-amzn-RequestId";
 AWS_CORE_API extern const char QUERY_ERROR_HEADER[]     = "x-amzn-query-error";
 AWS_CORE_API extern const char TYPE[]                   = "__type";
 
+static const char CODE_LOWER_CASE[] = "code";
+static const char CODE_CAMEL_CASE[] = "Code";
+
 static CoreErrors GuessBodylessErrorType(const Aws::Http::HttpResponseCode responseCode)
 {
     switch (responseCode)
@@ -41,6 +44,27 @@ static CoreErrors GuessBodylessErrorType(const Aws::Http::HttpResponseCode respo
     default:
         return CoreErrors::UNKNOWN;
     }
+}
+
+// Some services report the error name only in a top-level "Code" or "code" field of the payload,
+// instead of the x-amzn-ErrorType header or "__type". Returns the first of those fields that holds
+// a non-empty string, or an empty string if there is none. A missing, null, empty or non-string
+// value carries no name and is treated as absent.
+static Aws::String GetErrorCodeFromPayload(const JsonView& payloadView)
+{
+    for (const char* key : {CODE_CAMEL_CASE, CODE_LOWER_CASE})
+    {
+        if (payloadView.ValueExists(key))
+        {
+            Aws::String code = payloadView.GetString(key);
+            if (!code.empty())
+            {
+                return code;
+            }
+        }
+    }
+
+    return {};
 }
 
 JsonValue JsonErrorMarshaller::GetJsonPayloadHttpResponse(const Http::HttpResponse& httpResponse) {
@@ -68,8 +92,17 @@ AWSError<CoreErrors> JsonErrorMarshaller::Marshall(const Aws::Http::HttpResponse
     } else if (payloadView.ValueExists(TYPE)) {
       error = Marshall(payloadView.GetString(TYPE), message);
     } else {
-      error = FindErrorByHttpResponseCode(httpResponse.GetResponseCode());
-      error.SetMessage(message);
+      const Aws::String code = GetErrorCodeFromPayload(payloadView);
+      if (!code.empty()) {
+        error = Marshall(code, message);
+      }
+      if (code.empty() || error.GetErrorType() == CoreErrors::UNKNOWN) {
+        // There is no name, or a name that no mapper recognizes: a name we cannot map says nothing
+        // about the error, so keep classifying it by HTTP status code (a 503 stays a retryable
+        // SERVICE_UNAVAILABLE, for example) instead of returning a non-retryable UNKNOWN.
+        error = FindErrorByHttpResponseCode(httpResponse.GetResponseCode());
+        error.SetMessage(message);
+      }
     }
 
   } else {
