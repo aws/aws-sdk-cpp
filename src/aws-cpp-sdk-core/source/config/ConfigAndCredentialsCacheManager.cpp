@@ -5,7 +5,6 @@
 
 #include <aws/core/config/ConfigAndCredentialsCacheManager.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
-#include <aws/core/auth/ProfileCredentialsProvider.h>
 #include <aws/core/utils/memory/stl/AWSList.h>
 #include <aws/core/utils/json/JsonSerializer.h>
 #include <fstream>
@@ -30,10 +29,8 @@ namespace Aws
 
 
         ConfigAndCredentialsCacheManager::ConfigAndCredentialsCacheManager() :
-                m_credentialsFileLoader(Aws::Auth::ProfileCredentialsProvider::GetCredentialsProfileFilename()),
                 m_configFileLoader(Aws::Auth::GetConfigProfileFilename(), true/*use profile prefix*/)
         {
-            ReloadCredentialsFile();
             ReloadConfigFile();
         }
 
@@ -42,13 +39,6 @@ namespace Aws
             Aws::Utils::Threading::WriterLockGuard guard(m_configLock);
             m_configFileLoader.SetFileName(Aws::Auth::GetConfigProfileFilename());
             m_configFileLoader.Load();
-        }
-
-        void ConfigAndCredentialsCacheManager::ReloadCredentialsFile()
-        {
-            Aws::Utils::Threading::WriterLockGuard guard(m_credentialsLock);
-            m_credentialsFileLoader.SetFileName(Aws::Auth::ProfileCredentialsProvider::GetCredentialsProfileFilename());
-            m_credentialsFileLoader.Load();
         }
 
         bool ConfigAndCredentialsCacheManager::HasConfigProfile(const Aws::String& profileName) const
@@ -87,42 +77,6 @@ namespace Aws
             return iter->second.GetValue(key);
         }
 
-        bool ConfigAndCredentialsCacheManager::HasCredentialsProfile(const Aws::String& profileName) const
-        {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            return (m_credentialsFileLoader.GetProfiles().count(profileName) == 1);
-        }
-
-        Aws::Config::Profile ConfigAndCredentialsCacheManager::GetCredentialsProfile(const Aws::String& profileName) const
-        {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            const auto &profiles = m_credentialsFileLoader.GetProfiles();
-            const auto &iter = profiles.find(profileName);
-            if (iter == profiles.end())
-            {
-                return {};
-            }
-            return iter->second;
-        }
-
-        Aws::Map<Aws::String, Aws::Config::Profile> ConfigAndCredentialsCacheManager::GetCredentialsProfiles() const
-        {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            return m_credentialsFileLoader.GetProfiles();
-        }
-
-        Aws::Auth::AWSCredentials ConfigAndCredentialsCacheManager::GetCredentials(const Aws::String& profileName) const
-        {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            const auto& profiles = m_credentialsFileLoader.GetProfiles();
-            const auto &iter = profiles.find(profileName);
-            if (iter == profiles.end())
-            {
-                return {};
-            }
-            return iter->second.GetCredentials();
-        }
-
         void InitConfigAndCredentialsCacheManager()
         {
             if (s_configManager)
@@ -142,12 +96,6 @@ namespace Aws
         {
             assert(s_configManager);
             s_configManager->ReloadConfigFile();
-        }
-
-        void ReloadCachedCredentialsFile()
-        {
-            assert(s_configManager);
-            s_configManager->ReloadCredentialsFile();
         }
 
         bool HasCachedConfigProfile(const Aws::String& profileName)
@@ -180,28 +128,5 @@ namespace Aws
             return s_configManager->GetConfig(Aws::Auth::GetConfigProfileName(), key);
         }
 
-        bool HasCachedCredentialsProfile(const Aws::String& profileName)
-        {
-            assert(s_configManager);
-            return s_configManager->HasCredentialsProfile(profileName);
-        }
-
-        Aws::Config::Profile GetCachedCredentialsProfile(const Aws::String &profileName)
-        {
-            assert(s_configManager);
-            return s_configManager->GetCredentialsProfile(profileName);
-        }
-
-        Aws::Map<Aws::String, Aws::Config::Profile> GetCachedCredentialsProfiles()
-        {
-            assert(s_configManager);
-            return s_configManager->GetCredentialsProfiles();
-        }
-
-        Aws::Auth::AWSCredentials GetCachedCredentials(const Aws::String &profileName)
-        {
-            assert(s_configManager);
-            return s_configManager->GetCredentials(profileName);
-        }
     } // Config namespace
 } // Aws namespace
