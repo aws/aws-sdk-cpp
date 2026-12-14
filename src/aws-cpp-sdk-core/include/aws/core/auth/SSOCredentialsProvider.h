@@ -9,6 +9,8 @@
 #include <aws/core/Core_EXPORTS.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/auth/bearer-token-provider/SSOBearerTokenProvider.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
+
 #include <memory>
 
 namespace Aws {
@@ -27,7 +29,12 @@ namespace Aws {
              */
             AWSCredentials GetAWSCredentials() override;
 
-        private:
+            /**
+             * Invalidate marks the cached credentials for refresh if they match accessKeyId.
+             */
+            void Invalidate(const Aws::String& accessKeyId) override;
+
+           private:
             Aws::UniquePtr<Aws::Internal::SSOCredentialsClient> m_client;
             Aws::Auth::AWSCredentials m_credentials;
 
@@ -45,9 +52,13 @@ namespace Aws {
             Aws::Auth::SSOBearerTokenProvider m_bearerTokenProvider;
             // The client configuration to use
             std::shared_ptr<const Aws::Client::ClientConfiguration> m_config;
+            // Set by Reload when a refresh fails, so RetrieveForCache can report the classified error.
+            Aws::Internal::CredentialRetrieveError m_lastFailure;
+            bool m_hasFailure{false};
+            Aws::Internal::CredentialRetrieveOutcome RetrieveForCache();
+            std::shared_ptr<AWSCredentialsProvider> m_cachingProvider;
 
             void Reload() override;
-            void RefreshIfExpired();
             Aws::String LoadAccessTokenFile(const Aws::String& ssoAccessTokenPath);
         };
     } // namespace Auth

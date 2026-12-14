@@ -269,6 +269,9 @@ namespace Aws
              struct SSOGetRoleCredentialsResult
              {
                  Aws::Auth::AWSCredentials creds;
+                 // error is set when the GetRoleCredentials call failed; its exception name carries the SSO
+                 // error code (such as UnauthorizedException) so the provider can classify the failure.
+                 Aws::Client::AWSError<Aws::Client::CoreErrors> error;
              };
 
              SSOGetRoleCredentialsResult GetSSOCredentials(const SSOGetRoleCredentialsRequest& request);

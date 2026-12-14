@@ -92,6 +92,9 @@ void CoreErrorsMapper::InitCoreErrorsMapper()
     s_CoreErrorsMapper->emplace("RequestTimeTooSkewed", AWSError<CoreErrors>(CoreErrors::REQUEST_TIME_TOO_SKEWED, true));
     s_CoreErrorsMapper->emplace("RequestTimeoutException", AWSError<CoreErrors>(CoreErrors::REQUEST_TIMEOUT, true));
     s_CoreErrorsMapper->emplace("RequestTimeout", AWSError<CoreErrors>(CoreErrors::REQUEST_TIMEOUT, true));
+    s_CoreErrorsMapper->emplace("ExpiredToken", AWSError<CoreErrors>(CoreErrors::EXPIRED_TOKEN, true));
+    s_CoreErrorsMapper->emplace("ExpiredTokenException", AWSError<CoreErrors>(CoreErrors::EXPIRED_TOKEN, true));
+
     for (const char* name : Aws::Client::Internal::STANDARD_ONLY_THROTTLING_ERROR_NAMES)
     {
         s_CoreErrorsMapper->emplace(name, AWSError<CoreErrors>(CoreErrors::THROTTLING, RetryableType::RETRYABLE_THROTTLING));

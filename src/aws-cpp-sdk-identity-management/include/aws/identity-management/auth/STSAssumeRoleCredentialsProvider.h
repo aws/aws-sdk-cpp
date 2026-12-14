@@ -5,12 +5,13 @@
 
 #pragma once
 
-#include <aws/identity-management/IdentityManagment_EXPORTS.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
+#include <aws/identity-management/IdentityManagment_EXPORTS.h>
 
+#include <atomic>
 #include <memory>
 #include <mutex>
-#include <atomic>
 
 namespace Aws
 {
@@ -50,8 +51,13 @@ namespace Aws
 
             AWSCredentials GetAWSCredentials() override;
 
-        private:
-            void LoadCredentialsFromSTS();
+            /**
+             * Invalidate marks the cached credentials for refresh if they match accessKeyId.
+             */
+            void Invalidate(const Aws::String& accessKeyId) override;
+
+           private:
+            Aws::Internal::CredentialRetrieveError LoadCredentialsFromSTS();
 
             std::shared_ptr<Aws::STS::STSClient> m_stsClient;
             AWSCredentials m_cachedCredentials;
@@ -61,6 +67,8 @@ namespace Aws
             std::atomic<int64_t> m_expiry;
             std::mutex m_credsMutex;
             std::atomic<int> m_loadFrequency;
+            Aws::Internal::CredentialRetrieveOutcome RetrieveForCache();
+            std::shared_ptr<AWSCredentialsProvider> m_cachingProvider;
         };
     }
 }
