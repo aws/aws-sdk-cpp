@@ -37,7 +37,7 @@ class ListCodeIssueArtifactsResult {
 
   ///@{
   /**
-   * <p>The artifacts attached to the issue, ordered by artifactId descending.</p>
+   * <p>The items.</p>
    */
   inline const Aws::Vector<IssueArtifactItem>& GetItems() const { return m_items; }
   template <typename ItemsT = Aws::Vector<IssueArtifactItem>>

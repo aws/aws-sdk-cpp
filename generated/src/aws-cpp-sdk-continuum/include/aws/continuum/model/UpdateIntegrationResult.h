@@ -37,7 +37,9 @@ class UpdateIntegrationResult {
   AWS_CONTINUUM_API UpdateIntegrationResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
 
   ///@{
-
+  /**
+   * <p>Unique identifier of a Continuum integration.</p>
+   */
   inline const Aws::String& GetIntegrationId() const { return m_integrationId; }
   template <typename IntegrationIdT = Aws::String>
   void SetIntegrationId(IntegrationIdT&& value) {
@@ -52,7 +54,10 @@ class UpdateIntegrationResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>ARN of a Continuum integration, of the form
+   * <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
+   */
   inline const Aws::String& GetIntegrationArn() const { return m_integrationArn; }
   template <typename IntegrationArnT = Aws::String>
   void SetIntegrationArn(IntegrationArnT&& value) {
@@ -67,7 +72,9 @@ class UpdateIntegrationResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The name of the resource.</p>
+   */
   inline const Aws::String& GetName() const { return m_name; }
   template <typename NameT = Aws::String>
   void SetName(NameT&& value) {
@@ -82,7 +89,9 @@ class UpdateIntegrationResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The immutable provider type for the integration.</p>
+   */
   inline IntegrationType GetIntegrationType() const { return m_integrationType; }
   inline void SetIntegrationType(IntegrationType value) {
     m_integrationTypeHasBeenSet = true;
@@ -95,7 +104,10 @@ class UpdateIntegrationResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>Provider-specific details for an integration. Only one member will be
+   * present.</p>
+   */
   inline const ProviderDetails& GetProviderDetails() const { return m_providerDetails; }
   template <typename ProviderDetailsT = ProviderDetails>
   void SetProviderDetails(ProviderDetailsT&& value) {
@@ -111,7 +123,7 @@ class UpdateIntegrationResult {
 
   ///@{
   /**
-   * <p>When the integration was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -128,7 +140,7 @@ class UpdateIntegrationResult {
 
   ///@{
   /**
-   * <p>When the integration was last updated.</p>
+   * <p>The timestamp when the resource was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   template <typename UpdatedAtT = Aws::Utils::DateTime>

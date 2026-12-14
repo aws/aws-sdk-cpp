@@ -37,7 +37,13 @@ class CostCategoryRule {
   AWS_COSTEXPLORER_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The cost category value that Amazon Web Services assigns to a cost when the
+   * cost matches the <code>Rule</code> expression. You must specify
+   * <code>Value</code> for <code>REGULAR</code> rules. Don't specify it for
+   * <code>INHERITED_VALUE</code> rules. These rules take their value from
+   * <code>InheritedValue</code>.</p>
+   */
   inline const Aws::String& GetValue() const { return m_value; }
   inline bool ValueHasBeenSet() const { return m_valueHasBeenSet; }
   template <typename ValueT = Aws::String>
@@ -56,14 +62,34 @@ class CostCategoryRule {
   /**
    * <p>An <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   * object used to categorize costs. This supports dimensions, tags, and nested
-   * expressions. Currently the only dimensions supported are
-   * <code>LINKED_ACCOUNT</code>, <code>SERVICE_CODE</code>,
-   * <code>RECORD_TYPE</code>, <code>LINKED_ACCOUNT_NAME</code>, <code>REGION</code>,
-   * and <code>USAGE_TYPE</code>.</p> <p> <code>RECORD_TYPE</code> is a dimension
-   * used for Cost Explorer APIs, and is also supported for cost category
-   * expressions. This dimension uses different terms, depending on whether you're
-   * using the console or API/JSON editor. For a detailed comparison, see <a
+   * object used to categorize costs. This supports dimensions, tags, cost
+   * categories, product attributes, and nested expressions. You must specify
+   * <code>Rule</code> for <code>REGULAR</code> rules. Don't specify it for
+   * <code>INHERITED_VALUE</code> rules.</p> <p>The supported dimensions are
+   * <code>LINKED_ACCOUNT</code>, <code>LINKED_ACCOUNT_NAME</code>,
+   * <code>SERVICE</code>, <code>SERVICE_CODE</code>, <code>RECORD_TYPE</code>,
+   * <code>REGION</code>, <code>USAGE_TYPE</code>, and
+   * <code>BILLING_ENTITY</code>.</p> <p> <code>SERVICE</code> is the service name
+   * that Amazon Web Services Cost Explorer shows, such as <code>EC2 - Other</code>.
+   * <code>SERVICE_CODE</code> is the product code as shown in the Amazon Web
+   * Services Cost and Usage Report, such as <code>AmazonEC2</code>. They are
+   * separate dimensions.</p> <p>Tags, cost categories, product attributes, and the
+   * <code>LINKED_ACCOUNT_NAME</code>, <code>SERVICE</code>, and
+   * <code>USAGE_TYPE</code> dimensions support the <code>CONTAINS</code>,
+   * <code>STARTS_WITH</code>, and <code>ENDS_WITH</code> match options. Only tags
+   * support the <code>ABSENT</code> match option.</p> <p>For the product attribute
+   * keys and how product attribute conditions match, see <a
+   * href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-product-attributes">Product
+   * attributes</a> in the <i>Billing and Cost Management User Guide</i>.</p> <p>For
+   * more information about supported dimensions and operations, see <a
+   * href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-dimensions">Supported
+   * dimensions</a> and <a
+   * href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-ops">Supported
+   * operations</a> in the <i>Billing and Cost Management User Guide</i>.</p> <p>
+   * <code>RECORD_TYPE</code> is a dimension used for Cost Explorer APIs, and is also
+   * supported for cost category expressions. This dimension uses different terms,
+   * depending on whether you're using the console or API/JSON editor. For a detailed
+   * comparison, see <a
    * href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-terms">Term
    * Comparisons</a> in the <i>Billing and Cost Management User Guide</i>.</p>
    */

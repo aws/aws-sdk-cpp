@@ -21,8 +21,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Source and operating-policy settings for a new code
- * environment.</p><p><h3>See Also:</h3>   <a
+ * <p>The create Code Configuration.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCodeConfiguration">AWS
  * API Reference</a></p>
  */
@@ -35,7 +34,7 @@ class CreateCodeConfiguration {
 
   ///@{
   /**
-   * <p>Source configuration for the environment.</p>
+   * <p>GA source configuration for code and customer-authored context.</p>
    */
   inline const EnvironmentSourceConfiguration& GetSourceConfiguration() const { return m_sourceConfiguration; }
   inline bool SourceConfigurationHasBeenSet() const { return m_sourceConfigurationHasBeenSet; }

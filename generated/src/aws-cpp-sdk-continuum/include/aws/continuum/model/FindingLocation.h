@@ -33,7 +33,7 @@ class FindingLocation {
 
   ///@{
   /**
-   * <p>Repository-relative path.</p>
+   * <p>The file Path.</p>
    */
   inline const Aws::String& GetFilePath() const { return m_filePath; }
   inline bool FilePathHasBeenSet() const { return m_filePathHasBeenSet; }
@@ -51,7 +51,7 @@ class FindingLocation {
 
   ///@{
   /**
-   * <p>1-indexed first line of the affected range.</p>
+   * <p>The start Line.</p>
    */
   inline int GetStartLine() const { return m_startLine; }
   inline bool StartLineHasBeenSet() const { return m_startLineHasBeenSet; }
@@ -67,7 +67,7 @@ class FindingLocation {
 
   ///@{
   /**
-   * <p>1-indexed last line, when the producer reported a range.</p>
+   * <p>The end Line.</p>
    */
   inline int GetEndLine() const { return m_endLine; }
   inline bool EndLineHasBeenSet() const { return m_endLineHasBeenSet; }

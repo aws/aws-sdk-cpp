@@ -75,6 +75,7 @@ static const int ActiveCertificateAuthority_HASH = HashingUtils::HashString("Act
 static const int TrustedCertificateAuthorities_HASH = HashingUtils::HashString("TrustedCertificateAuthorities");
 static const int CertificateAuthorityId_HASH = HashingUtils::HashString("CertificateAuthorityId");
 static const int SigningStatus_HASH = HashingUtils::HashString("SigningStatus");
+static const int PreviousPlatformVersion_HASH = HashingUtils::HashString("PreviousPlatformVersion");
 
 UpdateParamType GetUpdateParamTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -198,6 +199,8 @@ UpdateParamType GetUpdateParamTypeForName(const Aws::String& name) {
     return UpdateParamType::CertificateAuthorityId;
   } else if (hashCode == SigningStatus_HASH) {
     return UpdateParamType::SigningStatus;
+  } else if (hashCode == PreviousPlatformVersion_HASH) {
+    return UpdateParamType::PreviousPlatformVersion;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -332,6 +335,8 @@ Aws::String GetNameForUpdateParamType(UpdateParamType enumValue) {
       return "CertificateAuthorityId";
     case UpdateParamType::SigningStatus:
       return "SigningStatus";
+    case UpdateParamType::PreviousPlatformVersion:
+      return "PreviousPlatformVersion";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

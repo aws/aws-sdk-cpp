@@ -26,6 +26,10 @@ JobAttachmentSettings& JobAttachmentSettings::operator=(JsonView jsonValue) {
     m_rootPrefix = jsonValue.GetString("rootPrefix");
     m_rootPrefixHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("multiRegionSettings")) {
+    m_multiRegionSettings = jsonValue.GetObject("multiRegionSettings");
+    m_multiRegionSettingsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue JobAttachmentSettings::Jsonize() const {
 
   if (m_rootPrefixHasBeenSet) {
     payload.WithString("rootPrefix", m_rootPrefix);
+  }
+
+  if (m_multiRegionSettingsHasBeenSet) {
+    payload.WithObject("multiRegionSettings", m_multiRegionSettings.Jsonize());
   }
 
   return payload;

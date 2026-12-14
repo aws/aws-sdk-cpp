@@ -70,7 +70,8 @@ class DeleteApplicationSnapshotRequest : public KinesisAnalyticsV2Request {
   ///@{
   /**
    * <p>The creation timestamp of the application snapshot to delete. You can
-   * retrieve this value using or .</p>
+   * retrieve this value using <a>DescribeApplicationSnapshot</a> or
+   * <a>ListApplicationSnapshots</a>.</p>
    */
   inline const Aws::Utils::DateTime& GetSnapshotCreationTimestamp() const { return m_snapshotCreationTimestamp; }
   inline bool SnapshotCreationTimestampHasBeenSet() const { return m_snapshotCreationTimestampHasBeenSet; }

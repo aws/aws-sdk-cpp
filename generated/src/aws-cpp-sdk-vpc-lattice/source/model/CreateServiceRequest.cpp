@@ -47,5 +47,9 @@ Aws::String CreateServiceRequest::SerializePayload() const {
     payload.WithInteger("idleTimeoutSeconds", m_idleTimeoutSeconds);
   }
 
+  if (m_maxRequestDurationSecondsHasBeenSet) {
+    payload.WithInteger("maxRequestDurationSeconds", m_maxRequestDurationSeconds);
+  }
+
   return payload.View().WriteReadable();
 }

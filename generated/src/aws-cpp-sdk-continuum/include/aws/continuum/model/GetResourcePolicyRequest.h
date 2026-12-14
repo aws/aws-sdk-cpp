@@ -38,7 +38,7 @@ class GetResourcePolicyRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The ARN of a resource in the caller's account.</p>
+   * <p>The Amazon Resource Name (ARN) of the resource.</p>
    */
   inline const Aws::String& GetArn() const { return m_arn; }
   inline bool ArnHasBeenSet() const { return m_arnHasBeenSet; }

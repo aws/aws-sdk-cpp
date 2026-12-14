@@ -37,8 +37,7 @@ class ListEnvironmentsResult {
 
   ///@{
   /**
-   * <p>Common metadata for the environments in the account, ordered by environmentId
-   * descending.</p>
+   * <p>The items.</p>
    */
   inline const Aws::Vector<EnvironmentListEntry>& GetItems() const { return m_items; }
   template <typename ItemsT = Aws::Vector<EnvironmentListEntry>>

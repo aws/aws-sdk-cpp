@@ -37,6 +37,7 @@ static const int ControlPlaneEgressUpdate_HASH = HashingUtils::HashString("Contr
 static const int VersionRollback_HASH = HashingUtils::HashString("VersionRollback");
 static const int ControlPlaneComponentConfigUpdate_HASH = HashingUtils::HashString("ControlPlaneComponentConfigUpdate");
 static const int CertificateAuthorityUpdate_HASH = HashingUtils::HashString("CertificateAuthorityUpdate");
+static const int PlatformVersionUpdate_HASH = HashingUtils::HashString("PlatformVersionUpdate");
 
 UpdateType GetUpdateTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -84,6 +85,8 @@ UpdateType GetUpdateTypeForName(const Aws::String& name) {
     return UpdateType::ControlPlaneComponentConfigUpdate;
   } else if (hashCode == CertificateAuthorityUpdate_HASH) {
     return UpdateType::CertificateAuthorityUpdate;
+  } else if (hashCode == PlatformVersionUpdate_HASH) {
+    return UpdateType::PlatformVersionUpdate;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -142,6 +145,8 @@ Aws::String GetNameForUpdateType(UpdateType enumValue) {
       return "ControlPlaneComponentConfigUpdate";
     case UpdateType::CertificateAuthorityUpdate:
       return "CertificateAuthorityUpdate";
+    case UpdateType::PlatformVersionUpdate:
+      return "PlatformVersionUpdate";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -37,10 +37,7 @@ class ListAssociatedCollectorsResult {
 
   ///@{
   /**
-   * <p>The Collectors associated with this Environment, ordered by collectorId
-   * ascending. Empty when the Environment has no associations, and also when every
-   * association on the page predates Continuum persisting the ARN — the page is
-   * still advanced by <code>nextToken</code> in that case.</p>
+   * <p>The associated Collectors.</p>
    */
   inline const Aws::Vector<AssociatedCollector>& GetAssociatedCollectors() const { return m_associatedCollectors; }
   template <typename AssociatedCollectorsT = Aws::Vector<AssociatedCollector>>

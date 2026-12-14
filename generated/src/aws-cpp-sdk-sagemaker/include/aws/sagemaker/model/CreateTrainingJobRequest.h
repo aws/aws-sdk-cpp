@@ -14,6 +14,7 @@
 #include <aws/sagemaker/model/CheckpointConfig.h>
 #include <aws/sagemaker/model/DebugHookConfig.h>
 #include <aws/sagemaker/model/DebugRuleConfiguration.h>
+#include <aws/sagemaker/model/DetailedObservabilityConfig.h>
 #include <aws/sagemaker/model/ExperimentConfig.h>
 #include <aws/sagemaker/model/InfraCheckConfig.h>
 #include <aws/sagemaker/model/MlflowConfig.h>
@@ -680,6 +681,27 @@ class CreateTrainingJobRequest : public SageMakerRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The configuration for detailed metrics that SageMaker collects from the
+   * instances of the training job and publishes to Amazon CloudWatch as
+   * OpenTelemetry metrics. SageMaker collects only the metric groups that you
+   * specify.</p>
+   */
+  inline const DetailedObservabilityConfig& GetDetailedObservabilityConfig() const { return m_detailedObservabilityConfig; }
+  inline bool DetailedObservabilityConfigHasBeenSet() const { return m_detailedObservabilityConfigHasBeenSet; }
+  template <typename DetailedObservabilityConfigT = DetailedObservabilityConfig>
+  void SetDetailedObservabilityConfig(DetailedObservabilityConfigT&& value) {
+    m_detailedObservabilityConfigHasBeenSet = true;
+    m_detailedObservabilityConfig = std::forward<DetailedObservabilityConfigT>(value);
+  }
+  template <typename DetailedObservabilityConfigT = DetailedObservabilityConfig>
+  CreateTrainingJobRequest& WithDetailedObservabilityConfig(DetailedObservabilityConfigT&& value) {
+    SetDetailedObservabilityConfig(std::forward<DetailedObservabilityConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_trainingJobName;
 
@@ -736,6 +758,8 @@ class CreateTrainingJobRequest : public SageMakerRequest {
   MlflowConfig m_mlflowConfig;
 
   ModelPackageConfig m_modelPackageConfig;
+
+  DetailedObservabilityConfig m_detailedObservabilityConfig;
   bool m_trainingJobNameHasBeenSet = false;
   bool m_hyperParametersHasBeenSet = false;
   bool m_algorithmSpecificationHasBeenSet = false;
@@ -764,6 +788,7 @@ class CreateTrainingJobRequest : public SageMakerRequest {
   bool m_serverlessJobConfigHasBeenSet = false;
   bool m_mlflowConfigHasBeenSet = false;
   bool m_modelPackageConfigHasBeenSet = false;
+  bool m_detailedObservabilityConfigHasBeenSet = false;
 };
 
 }  // namespace Model

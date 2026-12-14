@@ -20,8 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>The GitHub repository a patch is delivered to, and the pull request that
- * carries it once opened.</p><p><h3>See Also:</h3>   <a
+ * <p>The git Hub Target.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GitHubTarget">AWS
  * API Reference</a></p>
  */
@@ -34,7 +33,7 @@ class GitHubTarget {
 
   ///@{
   /**
-   * <p>The GitHub user or organization that owns the repository.</p>
+   * <p>The owner.</p>
    */
   inline const Aws::String& GetOwner() const { return m_owner; }
   inline bool OwnerHasBeenSet() const { return m_ownerHasBeenSet; }
@@ -52,7 +51,7 @@ class GitHubTarget {
 
   ///@{
   /**
-   * <p>The repository name.</p>
+   * <p>The repository.</p>
    */
   inline const Aws::String& GetRepository() const { return m_repository; }
   inline bool RepositoryHasBeenSet() const { return m_repositoryHasBeenSet; }
@@ -70,7 +69,7 @@ class GitHubTarget {
 
   ///@{
   /**
-   * <p>Repository-scoped pull request number assigned by GitHub.</p>
+   * <p>The pull Request Number.</p>
    */
   inline long long GetPullRequestNumber() const { return m_pullRequestNumber; }
   inline bool PullRequestNumberHasBeenSet() const { return m_pullRequestNumberHasBeenSet; }
@@ -86,8 +85,7 @@ class GitHubTarget {
 
   ///@{
   /**
-   * <p>The head commit SHA of the pull request. Absent until the pull request is
-   * opened.</p>
+   * <p>The head Sha.</p>
    */
   inline const Aws::String& GetHeadSha() const { return m_headSha; }
   inline bool HeadShaHasBeenSet() const { return m_headShaHasBeenSet; }

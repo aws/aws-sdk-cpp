@@ -34,7 +34,7 @@ class UpdateS3Configuration {
 
   ///@{
   /**
-   * <p>Role to use. Supply the current role when rotating only the external ID.</p>
+   * <p>The Amazon Resource Name (ARN) of the role.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
@@ -52,8 +52,7 @@ class UpdateS3Configuration {
 
   ///@{
   /**
-   * <p>If omitted, the existing external ID is preserved. Sensitive; never included
-   * on read.</p>
+   * <p>The identifier of the external.</p>
    */
   inline const Aws::String& GetExternalId() const { return m_externalId; }
   inline bool ExternalIdHasBeenSet() const { return m_externalIdHasBeenSet; }

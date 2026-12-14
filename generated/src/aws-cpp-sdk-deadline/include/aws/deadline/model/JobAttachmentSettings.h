@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/deadline/Deadline_EXPORTS.h>
+#include <aws/deadline/model/MultiRegionJobAttachmentSettings.h>
 
 #include <utility>
 
@@ -67,12 +68,38 @@ class JobAttachmentSettings {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The job attachment storage for additional Amazon Web Services Regions when
+   * the queue is associated with a multi-Region fleet. Workers in each additional
+   * Region read job attachments data from the bucket configured for that Region
+   * instead of accessing the home Region's bucket. If not provided, the queue has no
+   * additional-Region job attachment storage and can't be associated with a
+   * multi-Region fleet.</p>
+   */
+  inline const MultiRegionJobAttachmentSettings& GetMultiRegionSettings() const { return m_multiRegionSettings; }
+  inline bool MultiRegionSettingsHasBeenSet() const { return m_multiRegionSettingsHasBeenSet; }
+  template <typename MultiRegionSettingsT = MultiRegionJobAttachmentSettings>
+  void SetMultiRegionSettings(MultiRegionSettingsT&& value) {
+    m_multiRegionSettingsHasBeenSet = true;
+    m_multiRegionSettings = std::forward<MultiRegionSettingsT>(value);
+  }
+  template <typename MultiRegionSettingsT = MultiRegionJobAttachmentSettings>
+  JobAttachmentSettings& WithMultiRegionSettings(MultiRegionSettingsT&& value) {
+    SetMultiRegionSettings(std::forward<MultiRegionSettingsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_s3BucketName;
 
   Aws::String m_rootPrefix;
+
+  MultiRegionJobAttachmentSettings m_multiRegionSettings;
   bool m_s3BucketNameHasBeenSet = false;
   bool m_rootPrefixHasBeenSet = false;
+  bool m_multiRegionSettingsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -23,6 +23,10 @@ Aws::String CreateReportRequest::SerializePayload() const {
     payload.WithString("reportType", ReportTypeMapper::GetNameForReportType(m_reportType));
   }
 
+  if (m_testRunIdHasBeenSet) {
+    payload.WithString("testRunId", m_testRunId);
+  }
+
   if (m_clientTokenHasBeenSet) {
     payload.WithString("clientToken", m_clientToken);
   }

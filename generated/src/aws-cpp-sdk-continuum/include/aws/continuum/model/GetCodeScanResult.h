@@ -30,7 +30,7 @@ class GetCodeScanResult {
 
   ///@{
   /**
-   * <p>Complete customer-visible scan data.</p>
+   * <p>The scan.</p>
    */
   inline const CodeScanData& GetScan() const { return m_scan; }
   template <typename ScanT = CodeScanData>

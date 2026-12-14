@@ -37,7 +37,7 @@ class ListIntegrationsResult {
 
   ///@{
   /**
-   * <p>The integrations in the account, ordered by integrationId descending.</p>
+   * <p>The items.</p>
    */
   inline const Aws::Vector<IntegrationSummary>& GetItems() const { return m_items; }
   template <typename ItemsT = Aws::Vector<IntegrationSummary>>
@@ -60,8 +60,8 @@ class ListIntegrationsResult {
 
   ///@{
   /**
-   * <p>Pagination token for the next page. Absent when there are no more
-   * results.</p>
+   * <p>A pagination token returned by a previous call, used to retrieve the next
+   * page of results.</p>
    */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   template <typename NextTokenT = Aws::String>

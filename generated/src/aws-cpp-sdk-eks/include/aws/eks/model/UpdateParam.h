@@ -35,7 +35,9 @@ class UpdateParam {
 
   ///@{
   /**
-   * <p>The keys associated with an update request.</p>
+   * <p>The keys associated with an update request.</p> <p>For a
+   * <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the
+   * platform version of the cluster before the update.</p>
    */
   inline UpdateParamType GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }

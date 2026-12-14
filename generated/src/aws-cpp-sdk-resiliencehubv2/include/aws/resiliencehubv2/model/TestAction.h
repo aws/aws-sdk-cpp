@@ -4,7 +4,9 @@
  */
 
 #pragma once
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/resiliencehubv2/Resiliencehubv2_EXPORTS.h>
 
 #include <utility>
@@ -85,15 +87,92 @@ class TestAction {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The name of the action within the test template. Present for custom test
+   * templates only.</p>
+   */
+  inline const Aws::String& GetActionName() const { return m_actionName; }
+  inline bool ActionNameHasBeenSet() const { return m_actionNameHasBeenSet; }
+  template <typename ActionNameT = Aws::String>
+  void SetActionName(ActionNameT&& value) {
+    m_actionNameHasBeenSet = true;
+    m_actionName = std::forward<ActionNameT>(value);
+  }
+  template <typename ActionNameT = Aws::String>
+  TestAction& WithActionName(ActionNameT&& value) {
+    SetActionName(std::forward<ActionNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The parameters of the FIS action. Present for custom test templates only.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetParameters() const { return m_parameters; }
+  inline bool ParametersHasBeenSet() const { return m_parametersHasBeenSet; }
+  template <typename ParametersT = Aws::Map<Aws::String, Aws::String>>
+  void SetParameters(ParametersT&& value) {
+    m_parametersHasBeenSet = true;
+    m_parameters = std::forward<ParametersT>(value);
+  }
+  template <typename ParametersT = Aws::Map<Aws::String, Aws::String>>
+  TestAction& WithParameters(ParametersT&& value) {
+    SetParameters(std::forward<ParametersT>(value));
+    return *this;
+  }
+  template <typename ParametersKeyT = Aws::String, typename ParametersValueT = Aws::String>
+  TestAction& AddParameters(ParametersKeyT&& key, ParametersValueT&& value) {
+    m_parametersHasBeenSet = true;
+    m_parameters.emplace(std::forward<ParametersKeyT>(key), std::forward<ParametersValueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The names of the actions in the same test template that must finish before
+   * this action starts.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetStartAfter() const { return m_startAfter; }
+  inline bool StartAfterHasBeenSet() const { return m_startAfterHasBeenSet; }
+  template <typename StartAfterT = Aws::Vector<Aws::String>>
+  void SetStartAfter(StartAfterT&& value) {
+    m_startAfterHasBeenSet = true;
+    m_startAfter = std::forward<StartAfterT>(value);
+  }
+  template <typename StartAfterT = Aws::Vector<Aws::String>>
+  TestAction& WithStartAfter(StartAfterT&& value) {
+    SetStartAfter(std::forward<StartAfterT>(value));
+    return *this;
+  }
+  template <typename StartAfterT = Aws::String>
+  TestAction& AddStartAfter(StartAfterT&& value) {
+    m_startAfterHasBeenSet = true;
+    m_startAfter.emplace_back(std::forward<StartAfterT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_actionId;
 
   Aws::String m_description;
 
   Aws::String m_resourceType;
+
+  Aws::String m_actionName;
+
+  Aws::Map<Aws::String, Aws::String> m_parameters;
+
+  Aws::Vector<Aws::String> m_startAfter;
   bool m_actionIdHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_resourceTypeHasBeenSet = false;
+  bool m_actionNameHasBeenSet = false;
+  bool m_parametersHasBeenSet = false;
+  bool m_startAfterHasBeenSet = false;
 };
 
 }  // namespace Model

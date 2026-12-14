@@ -35,7 +35,7 @@ class SignalConfidenceReasoning {
 
   ///@{
   /**
-   * <p>One-line rationale.</p>
+   * <p>The summary.</p>
    */
   inline const Aws::String& GetSummary() const { return m_summary; }
   inline bool SummaryHasBeenSet() const { return m_summaryHasBeenSet; }
@@ -53,7 +53,7 @@ class SignalConfidenceReasoning {
 
   ///@{
   /**
-   * <p>The individual factors behind it.</p>
+   * <p>The factors.</p>
    */
   inline const Aws::Vector<Aws::String>& GetFactors() const { return m_factors; }
   inline bool FactorsHasBeenSet() const { return m_factorsHasBeenSet; }

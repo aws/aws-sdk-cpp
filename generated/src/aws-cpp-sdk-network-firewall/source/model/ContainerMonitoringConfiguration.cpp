@@ -89,6 +89,35 @@ ContainerMonitoringConfiguration& ContainerMonitoringConfiguration::operator=(co
                   }
                 }
                 m_attributeFiltersHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "AttributeFilterGroups") {
+                auto peekType_0 = decoder->PeekType();
+                if (peekType_0.has_value() &&
+                    (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                  if (peekType_0.value() == CborType::ArrayStart) {
+                    auto listSize_0 = decoder->PopNextArrayStart();
+                    if (listSize_0.has_value()) {
+                      for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                        m_attributeFilterGroups.push_back(ContainerAttributeFilterGroup(decoder));
+                      }
+                    }
+                  } else  // IndefArrayStart
+                  {
+                    decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType_0 = decoder->PeekType();
+                      if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                        if (nextType_0.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      m_attributeFilterGroups.push_back(ContainerAttributeFilterGroup(decoder));
+                    }
+                  }
+                }
+                m_attributeFilterGroupsHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -173,6 +202,35 @@ ContainerMonitoringConfiguration& ContainerMonitoringConfiguration::operator=(co
                 }
               }
               m_attributeFiltersHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "AttributeFilterGroups") {
+              auto peekType_0 = decoder->PeekType();
+              if (peekType_0.has_value() &&
+                  (peekType_0.value() == CborType::ArrayStart || peekType_0.value() == CborType::IndefArrayStart)) {
+                if (peekType_0.value() == CborType::ArrayStart) {
+                  auto listSize_0 = decoder->PopNextArrayStart();
+                  if (listSize_0.has_value()) {
+                    for (size_t j_0 = 0; j_0 < listSize_0.value(); j_0++) {
+                      m_attributeFilterGroups.push_back(ContainerAttributeFilterGroup(decoder));
+                    }
+                  }
+                } else  // IndefArrayStart
+                {
+                  decoder->ConsumeNextSingleElement();  // consume the IndefArrayStart
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType_0 = decoder->PeekType();
+                    if (!nextType_0.has_value() || nextType_0.value() == CborType::Break) {
+                      if (nextType_0.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    m_attributeFilterGroups.push_back(ContainerAttributeFilterGroup(decoder));
+                  }
+                }
+              }
+              m_attributeFilterGroupsHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -195,6 +253,9 @@ void ContainerMonitoringConfiguration::CborEncode(Aws::Crt::Cbor::CborEncoder& e
   if (m_attributeFiltersHasBeenSet) {
     mapSize++;
   }
+  if (m_attributeFilterGroupsHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -207,6 +268,14 @@ void ContainerMonitoringConfiguration::CborEncode(Aws::Crt::Cbor::CborEncoder& e
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("AttributeFilters"));
     encoder.WriteArrayStart(m_attributeFilters.size());
     for (const auto& item_0 : m_attributeFilters) {
+      item_0.CborEncode(encoder);
+    }
+  }
+
+  if (m_attributeFilterGroupsHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("AttributeFilterGroups"));
+    encoder.WriteArrayStart(m_attributeFilterGroups.size());
+    for (const auto& item_0 : m_attributeFilterGroups) {
       item_0.CborEncode(encoder);
     }
   }

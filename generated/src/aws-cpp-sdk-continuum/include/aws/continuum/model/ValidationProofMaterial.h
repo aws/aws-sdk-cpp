@@ -20,8 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>One proof program file. Further members, such as path and purpose, can be
- * added later as optional details.</p><p><h3>See Also:</h3>   <a
+ * <p>The validation Proof Material.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofMaterial">AWS
  * API Reference</a></p>
  */
@@ -34,8 +33,7 @@ class ValidationProofMaterial {
 
   ///@{
   /**
-   * <p>Pre-gate file text, including whitespace-only files, or the actual command
-   * for command-only.</p>
+   * <p>The content.</p>
    */
   inline const Aws::String& GetContent() const { return m_content; }
   inline bool ContentHasBeenSet() const { return m_contentHasBeenSet; }
@@ -54,8 +52,8 @@ class ValidationProofMaterial {
   ///@{
   /**
    * <p>Where the file lived, relative to the validation workspace root, e.g.
-   * &quot;.scanner/harness/ctxmod.py&quot;. Absent on command-only entries or when
-   * not recorded.</p>
+   * ".scanner/harness/ctxmod.py". Absent on command-only entries or when not
+   * recorded.</p>
    */
   inline const Aws::String& GetPath() const { return m_path; }
   inline bool PathHasBeenSet() const { return m_pathHasBeenSet; }

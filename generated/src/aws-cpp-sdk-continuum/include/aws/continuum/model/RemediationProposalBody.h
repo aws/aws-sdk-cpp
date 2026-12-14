@@ -36,7 +36,7 @@ class RemediationProposalBody {
 
   ///@{
   /**
-   * <p>The patch exactly as the remediation agent produced it, unmodified.</p>
+   * <p>The patch.</p>
    */
   inline const Aws::String& GetPatch() const { return m_patch; }
   inline bool PatchHasBeenSet() const { return m_patchHasBeenSet; }
@@ -54,8 +54,7 @@ class RemediationProposalBody {
 
   ///@{
   /**
-   * <p>The patch's wire format, which determines how to apply it. Absent when the
-   * producer recorded a format with no mapping yet.</p>
+   * <p>The format.</p>
    */
   inline PatchFormat GetFormat() const { return m_format; }
   inline bool FormatHasBeenSet() const { return m_formatHasBeenSet; }
@@ -71,7 +70,7 @@ class RemediationProposalBody {
 
   ///@{
   /**
-   * <p>Filename the producer suggests for the patch, when it named one.</p>
+   * <p>The filename.</p>
    */
   inline const Aws::String& GetFilename() const { return m_filename; }
   inline bool FilenameHasBeenSet() const { return m_filenameHasBeenSet; }
@@ -89,10 +88,7 @@ class RemediationProposalBody {
 
   ///@{
   /**
-   * <p>SHA-256 of the patch bytes in lowercase hex, as recorded by the producer.</p>
-   * <p>Lets a caller confirm the patch it applies is byte-for-byte the one that was
-   * reviewed. Computed over the patch bytes, so it is verifiable against
-   * <code>patch</code> without trusting this value.</p>
+   * <p>The patch Sha256.</p>
    */
   inline const Aws::String& GetPatchSha256() const { return m_patchSha256; }
   inline bool PatchSha256HasBeenSet() const { return m_patchSha256HasBeenSet; }

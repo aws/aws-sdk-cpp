@@ -42,9 +42,7 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>Exploitability verdict. Explicit UNCERTAIN replaces the producer's tri-state
-   * <code>exploitable: true | false | null</code>, so an absent verdict is never
-   * confused with a negative one.</p>
+   * <p>The exploitable.</p>
    */
   inline ExploitabilityVerdict GetExploitable() const { return m_exploitable; }
   inline bool ExploitableHasBeenSet() const { return m_exploitableHasBeenSet; }
@@ -60,9 +58,7 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>How the validation run ended. Absent when the producer reported a status with
-   * no mapping yet: the rest of the body still projects, so one unmapped enum never
-   * costs a customer the whole artifact.</p>
+   * <p>The terminal Status.</p>
    */
   inline ValidationTerminalStatus GetTerminalStatus() const { return m_terminalStatus; }
   inline bool TerminalStatusHasBeenSet() const { return m_terminalStatusHasBeenSet; }
@@ -78,7 +74,7 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>One verdict per attack flow assessed in the bundle.</p>
+   * <p>The flow Verdicts.</p>
    */
   inline const Aws::Vector<FlowVerdict>& GetFlowVerdicts() const { return m_flowVerdicts; }
   inline bool FlowVerdictsHasBeenSet() const { return m_flowVerdictsHasBeenSet; }
@@ -102,7 +98,7 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>Identifiers of attack flows upgraded to Confirmed provenance.</p>
+   * <p>The attack Flows Confirmed.</p>
    */
   inline const Aws::Vector<Aws::String>& GetAttackFlowsConfirmed() const { return m_attackFlowsConfirmed; }
   inline bool AttackFlowsConfirmedHasBeenSet() const { return m_attackFlowsConfirmedHasBeenSet; }
@@ -126,12 +122,7 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>Concrete payload and its observed effect, when validation produced one by
-   * sending an HTTP request.</p> <p>Only an HTTP proof projects here. A validation
-   * agent that proves exploitability by RUNNING code against the repository projects
-   * <code>executedProof</code>, and one that proves it by reading the source
-   * projects <code>sourceAnalysis</code>. All three are mutually exclusive: at most
-   * one is present.</p>
+   * <p>A concrete exploit payload and the effect validation observed from it.</p>
    */
   inline const ValidationExploitArtifact& GetExploitArtifact() const { return m_exploitArtifact; }
   inline bool ExploitArtifactHasBeenSet() const { return m_exploitArtifactHasBeenSet; }
@@ -149,8 +140,8 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>Proof the agent produced by executing code against the repository under test,
-   * with the output that execution produced.</p>
+   * <p>Proof of exploitability the validation agent produced by executing code
+   * against the repository under test, with the output that execution produced.</p>
    */
   inline const ValidationExecutedProof& GetExecutedProof() const { return m_executedProof; }
   inline bool ExecutedProofHasBeenSet() const { return m_executedProofHasBeenSet; }
@@ -168,8 +159,9 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>Proof the agent produced by reading the repository's source, with nothing
-   * built or run.</p>
+   * <p>Proof of exploitability the validation agent produced by reading the
+   * repository's source, with nothing built or run. Further members, such as diagram
+   * and references, can be added later as optional details.</p>
    */
   inline const ValidationSourceAnalysis& GetSourceAnalysis() const { return m_sourceAnalysis; }
   inline bool SourceAnalysisHasBeenSet() const { return m_sourceAnalysisHasBeenSet; }
@@ -187,8 +179,7 @@ class ValidationEvidenceBody {
 
   ///@{
   /**
-   * <p>Per-finding breakdown for a multi-finding bundle. Absent for a single-finding
-   * bundle.</p>
+   * <p>The per Finding Results.</p>
    */
   inline const Aws::Vector<PerFindingResult>& GetPerFindingResults() const { return m_perFindingResults; }
   inline bool PerFindingResultsHasBeenSet() const { return m_perFindingResultsHasBeenSet; }

@@ -34,7 +34,7 @@ class DisassociateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the Environment whose associations are updated.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -52,7 +52,7 @@ class DisassociateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The ARN of the Collector to disassociate from this Environment.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector.</p>
    */
   inline const Aws::String& GetCollectorArn() const { return m_collectorArn; }
   inline bool CollectorArnHasBeenSet() const { return m_collectorArnHasBeenSet; }

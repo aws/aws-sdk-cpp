@@ -51,7 +51,9 @@ class CostCategorySplitChargeRuleParameter {
 
   ///@{
   /**
-   * <p>The parameter values. </p>
+   * <p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one
+   * percentage for each target, in the same order as <code>Targets</code>. The
+   * percentages must add up to 100.</p>
    */
   inline const Aws::Vector<Aws::String>& GetValues() const { return m_values; }
   inline bool ValuesHasBeenSet() const { return m_valuesHasBeenSet; }

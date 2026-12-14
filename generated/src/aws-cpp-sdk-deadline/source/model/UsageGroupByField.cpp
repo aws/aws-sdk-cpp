@@ -22,6 +22,7 @@ static const int USER_ID_HASH = HashingUtils::HashString("USER_ID");
 static const int USAGE_TYPE_HASH = HashingUtils::HashString("USAGE_TYPE");
 static const int INSTANCE_TYPE_HASH = HashingUtils::HashString("INSTANCE_TYPE");
 static const int LICENSE_PRODUCT_HASH = HashingUtils::HashString("LICENSE_PRODUCT");
+static const int REGION_HASH = HashingUtils::HashString("REGION");
 
 UsageGroupByField GetUsageGroupByFieldForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -39,6 +40,8 @@ UsageGroupByField GetUsageGroupByFieldForName(const Aws::String& name) {
     return UsageGroupByField::INSTANCE_TYPE;
   } else if (hashCode == LICENSE_PRODUCT_HASH) {
     return UsageGroupByField::LICENSE_PRODUCT;
+  } else if (hashCode == REGION_HASH) {
+    return UsageGroupByField::REGION;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -67,6 +70,8 @@ Aws::String GetNameForUsageGroupByField(UsageGroupByField enumValue) {
       return "INSTANCE_TYPE";
     case UsageGroupByField::LICENSE_PRODUCT:
       return "LICENSE_PRODUCT";
+    case UsageGroupByField::REGION:
+      return "REGION";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

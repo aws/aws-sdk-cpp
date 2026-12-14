@@ -51,8 +51,7 @@ class StartIntegrationAuthorizationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Optional name the resulting integration will be created with. When set, the
-   * service pre-reserves the name against the forwarded customer account.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }

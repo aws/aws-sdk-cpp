@@ -39,7 +39,7 @@ class PerFindingResult {
 
   ///@{
   /**
-   * <p>The finding assessed.</p>
+   * <p>The identifier of the finding.</p>
    */
   inline const Aws::String& GetFindingId() const { return m_findingId; }
   inline bool FindingIdHasBeenSet() const { return m_findingIdHasBeenSet; }
@@ -57,7 +57,7 @@ class PerFindingResult {
 
   ///@{
   /**
-   * <p>Exploitability verdict for this finding.</p>
+   * <p>The exploitable.</p>
    */
   inline ExploitabilityVerdict GetExploitable() const { return m_exploitable; }
   inline bool ExploitableHasBeenSet() const { return m_exploitableHasBeenSet; }
@@ -73,7 +73,7 @@ class PerFindingResult {
 
   ///@{
   /**
-   * <p>Confidence in this finding's verdict. Absent when out of range.</p>
+   * <p>The confidence.</p>
    */
   inline double GetConfidence() const { return m_confidence; }
   inline bool ConfidenceHasBeenSet() const { return m_confidenceHasBeenSet; }
@@ -89,7 +89,7 @@ class PerFindingResult {
 
   ///@{
   /**
-   * <p>Per-flow verdicts recorded for this finding.</p>
+   * <p>The flow Verdicts.</p>
    */
   inline const Aws::Vector<FlowVerdict>& GetFlowVerdicts() const { return m_flowVerdicts; }
   inline bool FlowVerdictsHasBeenSet() const { return m_flowVerdictsHasBeenSet; }
@@ -113,7 +113,7 @@ class PerFindingResult {
 
   ///@{
   /**
-   * <p>Reasoning chain recorded for this finding.</p>
+   * <p>The reasoning Chain.</p>
    */
   inline const Aws::Vector<ReasoningStep>& GetReasoningChain() const { return m_reasoningChain; }
   inline bool ReasoningChainHasBeenSet() const { return m_reasoningChainHasBeenSet; }
@@ -137,7 +137,7 @@ class PerFindingResult {
 
   ///@{
   /**
-   * <p>Exploit artifact produced for this finding, when there was one.</p>
+   * <p>A concrete exploit payload and the effect validation observed from it.</p>
    */
   inline const ValidationExploitArtifact& GetExploitArtifact() const { return m_exploitArtifact; }
   inline bool ExploitArtifactHasBeenSet() const { return m_exploitArtifactHasBeenSet; }

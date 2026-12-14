@@ -38,7 +38,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>The unique identifier of the updated Collector.</p>
+   * <p>The identifier of the collector.</p>
    */
   inline const Aws::String& GetCollectorId() const { return m_collectorId; }
   template <typename CollectorIdT = Aws::String>
@@ -55,7 +55,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>The ARN of the updated Collector.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector.</p>
    */
   inline const Aws::String& GetCollectorArn() const { return m_collectorArn; }
   template <typename CollectorArnT = Aws::String>
@@ -72,7 +72,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>The source collected by this Collector.</p>
+   * <p>The type.</p>
    */
   inline CollectorType GetType() const { return m_type; }
   inline void SetType(CollectorType value) {
@@ -87,7 +87,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>The current lifecycle status.</p>
+   * <p>The current status of the resource.</p>
    */
   inline CollectorStatus GetStatus() const { return m_status; }
   inline void SetStatus(CollectorStatus value) {
@@ -102,7 +102,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>The ARN of the provisioned AWS Config Recorder.</p>
+   * <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
    */
   inline const Aws::String& GetConfigRecorderArn() const { return m_configRecorderArn; }
   template <typename ConfigRecorderArnT = Aws::String>
@@ -119,7 +119,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>IAM role used to collect Kubernetes cluster metadata.</p>
+   * <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
    */
   inline const Aws::String& GetKubernetesClusterRoleArn() const { return m_kubernetesClusterRoleArn; }
   template <typename KubernetesClusterRoleArnT = Aws::String>
@@ -136,7 +136,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>The timestamp when the Collector was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -153,8 +153,7 @@ class UpdateCollectorResult {
 
   ///@{
   /**
-   * <p>The time of the last successful UpdateCollector call, returned at
-   * whole-second precision in the same date-time format as createdAt.</p>
+   * <p>The timestamp when the resource was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   template <typename UpdatedAtT = Aws::Utils::DateTime>

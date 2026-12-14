@@ -63,6 +63,25 @@ class CreateReportRequest : public Resiliencehubv2Request {
   ///@}
 
   ///@{
+  /**
+   * <p>The identifier of the test run to generate the report for. Required when
+   * reportType is TESTING, and not supported for other report types.</p>
+   */
+  inline const Aws::String& GetTestRunId() const { return m_testRunId; }
+  inline bool TestRunIdHasBeenSet() const { return m_testRunIdHasBeenSet; }
+  template <typename TestRunIdT = Aws::String>
+  void SetTestRunId(TestRunIdT&& value) {
+    m_testRunIdHasBeenSet = true;
+    m_testRunId = std::forward<TestRunIdT>(value);
+  }
+  template <typename TestRunIdT = Aws::String>
+  CreateReportRequest& WithTestRunId(TestRunIdT&& value) {
+    SetTestRunId(std::forward<TestRunIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
@@ -82,9 +101,12 @@ class CreateReportRequest : public Resiliencehubv2Request {
 
   ReportType m_reportType{ReportType::NOT_SET};
 
+  Aws::String m_testRunId;
+
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
   bool m_serviceArnHasBeenSet = false;
   bool m_reportTypeHasBeenSet = false;
+  bool m_testRunIdHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
 };
 

@@ -36,7 +36,7 @@ class CreateCodeFindingRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The environment to ingest the finding into.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -54,15 +54,7 @@ class CreateCodeFindingRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The OCSF finding document to ingest, verbatim. Must declare a class_uid
-   * Continuum supports (2002 Vulnerability Finding, or 2007 Application Security
-   * Posture Finding) and validate against the vendored OCSF JSON Schema for that
-   * class, including the Continuum overlay requirements that finding_info.uid be
-   * present and that vulnerabilities[0].affected_code[0].file identify the code
-   * location. With several repositories in the environment, the file path must begin
-   * with the repository name. Maximum size 256 KB. Stored verbatim and normalized
-   * into the typed Finding members returned by GetCodeFinding. GetCodeFinding does
-   * not return the document itself.</p>
+   * <p>The ocsf Document.</p>
    */
   inline Aws::Utils::DocumentView GetOcsfDocument() const { return m_ocsfDocument; }
   inline bool OcsfDocumentHasBeenSet() const { return m_ocsfDocumentHasBeenSet; }
@@ -80,9 +72,8 @@ class CreateCodeFindingRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Caller-provided idempotency token. A retry with the same token and an
-   * identical finding document replays the original result; the same token with
-   * different content is rejected.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

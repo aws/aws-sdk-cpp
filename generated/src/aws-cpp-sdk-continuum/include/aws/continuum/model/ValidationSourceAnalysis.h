@@ -39,8 +39,7 @@ class ValidationSourceAnalysis {
 
   ///@{
   /**
-   * <p>The non-blank analysis as Markdown: the annotated entry-to-sink walk, its
-   * citations, and why the checked guards are absent or bypassed.</p>
+   * <p>The summary.</p>
    */
   inline const Aws::String& GetSummary() const { return m_summary; }
   inline bool SummaryHasBeenSet() const { return m_summaryHasBeenSet; }
@@ -58,9 +57,7 @@ class ValidationSourceAnalysis {
 
   ///@{
   /**
-   * <p>Effect the agent concluded WOULD occur. Deliberately not <code>effect</code>:
-   * nothing was executed, so this is reasoned from the source and must not be read
-   * as an observation. See <code>ValidationExecutedProof.observedEffect</code>.</p>
+   * <p>The inferred Effect.</p>
    */
   inline ExploitEffect GetInferredEffect() const { return m_inferredEffect; }
   inline bool InferredEffectHasBeenSet() const { return m_inferredEffectHasBeenSet; }

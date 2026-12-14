@@ -8,6 +8,8 @@
 #include <aws/payment-cryptography-data/model/MacAlgorithm.h>
 #include <aws/payment-cryptography-data/model/MacAlgorithmDukpt.h>
 #include <aws/payment-cryptography-data/model/MacAlgorithmEmv.h>
+#include <aws/payment-cryptography-data/model/MacAlgorithmZkaGenerate.h>
+#include <aws/payment-cryptography-data/model/MacAlgorithmZkaVerify.h>
 
 #include <utility>
 
@@ -36,7 +38,17 @@ class MacAttributes {
 
   ///@{
   /**
-   * <p>The encryption algorithm for MAC generation or verification.</p>
+   * <p>The encryption algorithm for MAC generation or verification.</p> <p>For HMAC,
+   * the algorithm you choose depends on the key algorithm of the
+   * <code>TR31_M7_HMAC_KEY</code> key:</p> <ul> <li> <p> <code>HMAC</code>: the key
+   * algorithm must be <code>HMAC_SHA224</code>, <code>HMAC_SHA256</code>,
+   * <code>HMAC_SHA384</code>, or <code>HMAC_SHA512</code>. The hash algorithm is the
+   * one set by the key.</p> </li> <li> <p> <code>HMAC_SHA224</code>,
+   * <code>HMAC_SHA256</code>, <code>HMAC_SHA384</code>, and
+   * <code>HMAC_SHA512</code>: the key algorithm must be <code>TDES_2KEY</code>,
+   * <code>TDES_3KEY</code>, <code>AES_128</code>, <code>AES_192</code>, or
+   * <code>AES_256</code>. You cannot use these values with an <code>HMAC_SHA*</code>
+   * key; use <code>HMAC</code> instead.</p> </li> </ul>
    */
   inline MacAlgorithm GetAlgorithm() const { return m_algorithm; }
   inline bool AlgorithmHasBeenSet() const { return m_algorithmHasBeenSet; }
@@ -125,6 +137,44 @@ class MacAttributes {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Parameters that are required for MAC generation using a DK (ZKA) key. You can
+   * use these parameters only with <code>GenerateMac</code>.</p>
+   */
+  inline const MacAlgorithmZkaGenerate& GetZkaGenerate() const { return m_zkaGenerate; }
+  inline bool ZkaGenerateHasBeenSet() const { return m_zkaGenerateHasBeenSet; }
+  template <typename ZkaGenerateT = MacAlgorithmZkaGenerate>
+  void SetZkaGenerate(ZkaGenerateT&& value) {
+    m_zkaGenerateHasBeenSet = true;
+    m_zkaGenerate = std::forward<ZkaGenerateT>(value);
+  }
+  template <typename ZkaGenerateT = MacAlgorithmZkaGenerate>
+  MacAttributes& WithZkaGenerate(ZkaGenerateT&& value) {
+    SetZkaGenerate(std::forward<ZkaGenerateT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Parameters that are required for MAC verification using a DK (ZKA) key. You
+   * can use these parameters only with <code>VerifyMac</code>.</p>
+   */
+  inline const MacAlgorithmZkaVerify& GetZkaVerify() const { return m_zkaVerify; }
+  inline bool ZkaVerifyHasBeenSet() const { return m_zkaVerifyHasBeenSet; }
+  template <typename ZkaVerifyT = MacAlgorithmZkaVerify>
+  void SetZkaVerify(ZkaVerifyT&& value) {
+    m_zkaVerifyHasBeenSet = true;
+    m_zkaVerify = std::forward<ZkaVerifyT>(value);
+  }
+  template <typename ZkaVerifyT = MacAlgorithmZkaVerify>
+  MacAttributes& WithZkaVerify(ZkaVerifyT&& value) {
+    SetZkaVerify(std::forward<ZkaVerifyT>(value));
+    return *this;
+  }
+  ///@}
  private:
   MacAlgorithm m_algorithm{MacAlgorithm::NOT_SET};
 
@@ -135,11 +185,17 @@ class MacAttributes {
   MacAlgorithmDukpt m_dukptIso9797Algorithm3;
 
   MacAlgorithmDukpt m_dukptCmac;
+
+  MacAlgorithmZkaGenerate m_zkaGenerate;
+
+  MacAlgorithmZkaVerify m_zkaVerify;
   bool m_algorithmHasBeenSet = false;
   bool m_emvMacHasBeenSet = false;
   bool m_dukptIso9797Algorithm1HasBeenSet = false;
   bool m_dukptIso9797Algorithm3HasBeenSet = false;
   bool m_dukptCmacHasBeenSet = false;
+  bool m_zkaGenerateHasBeenSet = false;
+  bool m_zkaVerifyHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -13,6 +13,7 @@
 #include <aws/route53/model/ListHealthChecksBySourcePaginationTraits.h>
 #include <aws/route53/model/ListHealthChecksPaginationTraits.h>
 #include <aws/route53/model/ListHostedZoneChangeBatchesPaginationTraits.h>
+#include <aws/route53/model/ListHostedZonesByVPCPaginationTraits.h>
 #include <aws/route53/model/ListHostedZonesPaginationTraits.h>
 #include <aws/route53/model/ListQueryLoggingConfigsPaginationTraits.h>
 #include <aws/route53/model/ListResourceRecordSetChangesPaginationTraits.h>
@@ -40,6 +41,8 @@ using ListHostedZoneChangeBatchesPaginator =
                                       Pagination::ListHostedZoneChangeBatchesPaginationTraits<Route53Client>>;
 using ListHostedZonesPaginator = Aws::Utils::Pagination::Paginator<Route53Client, Model::ListHostedZonesRequest,
                                                                    Pagination::ListHostedZonesPaginationTraits<Route53Client>>;
+using ListHostedZonesByVPCPaginator = Aws::Utils::Pagination::Paginator<Route53Client, Model::ListHostedZonesByVPCRequest,
+                                                                        Pagination::ListHostedZonesByVPCPaginationTraits<Route53Client>>;
 using ListQueryLoggingConfigsPaginator =
     Aws::Utils::Pagination::Paginator<Route53Client, Model::ListQueryLoggingConfigsRequest,
                                       Pagination::ListQueryLoggingConfigsPaginationTraits<Route53Client>>;

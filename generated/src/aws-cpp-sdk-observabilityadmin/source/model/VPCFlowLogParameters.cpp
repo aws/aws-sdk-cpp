@@ -30,6 +30,14 @@ VPCFlowLogParameters& VPCFlowLogParameters::operator=(JsonView jsonValue) {
     m_maxAggregationInterval = jsonValue.GetInteger("MaxAggregationInterval");
     m_maxAggregationIntervalHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("TagFieldSpecifications")) {
+    Aws::Utils::Array<JsonView> tagFieldSpecificationsJsonList = jsonValue.GetArray("TagFieldSpecifications");
+    for (unsigned tagFieldSpecificationsIndex = 0; tagFieldSpecificationsIndex < tagFieldSpecificationsJsonList.GetLength();
+         ++tagFieldSpecificationsIndex) {
+      m_tagFieldSpecifications.push_back(tagFieldSpecificationsJsonList[tagFieldSpecificationsIndex].AsObject());
+    }
+    m_tagFieldSpecificationsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +54,15 @@ JsonValue VPCFlowLogParameters::Jsonize() const {
 
   if (m_maxAggregationIntervalHasBeenSet) {
     payload.WithInteger("MaxAggregationInterval", m_maxAggregationInterval);
+  }
+
+  if (m_tagFieldSpecificationsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> tagFieldSpecificationsJsonList(m_tagFieldSpecifications.size());
+    for (unsigned tagFieldSpecificationsIndex = 0; tagFieldSpecificationsIndex < tagFieldSpecificationsJsonList.GetLength();
+         ++tagFieldSpecificationsIndex) {
+      tagFieldSpecificationsJsonList[tagFieldSpecificationsIndex].AsObject(m_tagFieldSpecifications[tagFieldSpecificationsIndex].Jsonize());
+    }
+    payload.WithArray("TagFieldSpecifications", std::move(tagFieldSpecificationsJsonList));
   }
 
   return payload;

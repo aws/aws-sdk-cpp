@@ -33,7 +33,9 @@ class PutResourcePolicyResult {
   AWS_CONTINUUM_API PutResourcePolicyResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
 
   ///@{
-
+  /**
+   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   */
   inline const Aws::String& GetArn() const { return m_arn; }
   template <typename ArnT = Aws::String>
   void SetArn(ArnT&& value) {
@@ -48,7 +50,9 @@ class PutResourcePolicyResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The policy.</p>
+   */
   inline const Aws::String& GetPolicy() const { return m_policy; }
   template <typename PolicyT = Aws::String>
   void SetPolicy(PolicyT&& value) {
@@ -63,7 +67,9 @@ class PutResourcePolicyResult {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The identifier of the revision.</p>
+   */
   inline const Aws::String& GetRevisionId() const { return m_revisionId; }
   template <typename RevisionIdT = Aws::String>
   void SetRevisionId(RevisionIdT&& value) {

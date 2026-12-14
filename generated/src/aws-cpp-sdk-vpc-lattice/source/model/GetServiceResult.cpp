@@ -66,6 +66,10 @@ GetServiceResult& GetServiceResult::operator=(const Aws::AmazonWebServiceResult<
     m_idleTimeoutSeconds = jsonValue.GetInteger("idleTimeoutSeconds");
     m_idleTimeoutSecondsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("maxRequestDurationSeconds")) {
+    m_maxRequestDurationSeconds = jsonValue.GetInteger("maxRequestDurationSeconds");
+    m_maxRequestDurationSecondsHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("failureCode")) {
     m_failureCode = jsonValue.GetString("failureCode");
     m_failureCodeHasBeenSet = true;

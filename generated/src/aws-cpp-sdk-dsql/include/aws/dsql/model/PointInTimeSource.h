@@ -41,7 +41,7 @@ class PointInTimeSource {
    * of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The
    * source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same
    * partition, Amazon Web Services Region, and account as the new cluster. You can
-   * specify a deleted cluster whose recovery window hasn't closed.</p>
+   * specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
    */
   inline const Aws::String& GetSourceClusterIdentifier() const { return m_sourceClusterIdentifier; }
   inline bool SourceClusterIdentifierHasBeenSet() const { return m_sourceClusterIdentifierHasBeenSet; }

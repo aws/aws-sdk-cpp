@@ -35,7 +35,7 @@ class SignalPreconditions {
 
   ///@{
   /**
-   * <p>Whether the vulnerable code path is reachable by an attacker.</p>
+   * <p>One assessed precondition with the basis behind it.</p>
    */
   inline const SignalPrecondition& GetReachableFromAttacker() const { return m_reachableFromAttacker; }
   inline bool ReachableFromAttackerHasBeenSet() const { return m_reachableFromAttackerHasBeenSet; }
@@ -53,7 +53,7 @@ class SignalPreconditions {
 
   ///@{
   /**
-   * <p>Whether exploitation depends on a non-default configuration.</p>
+   * <p>One assessed precondition with the basis behind it.</p>
    */
   inline const SignalPrecondition& GetConfigurationNeeded() const { return m_configurationNeeded; }
   inline bool ConfigurationNeededHasBeenSet() const { return m_configurationNeededHasBeenSet; }
@@ -71,7 +71,7 @@ class SignalPreconditions {
 
   ///@{
   /**
-   * <p>What level of access exploitation requires.</p>
+   * <p>The assessed access-level precondition with the basis behind it.</p>
    */
   inline const SignalAccessPrecondition& GetAccessLevel() const { return m_accessLevel; }
   inline bool AccessLevelHasBeenSet() const { return m_accessLevelHasBeenSet; }
@@ -89,8 +89,7 @@ class SignalPreconditions {
 
   ///@{
   /**
-   * <p>Whether exploitation requires a user other than the attacker to take part,
-   * for example by opening a link or a file (CVSS User Interaction).</p>
+   * <p>One assessed precondition with the basis behind it.</p>
    */
   inline const SignalPrecondition& GetUserInteractionRequired() const { return m_userInteractionRequired; }
   inline bool UserInteractionRequiredHasBeenSet() const { return m_userInteractionRequiredHasBeenSet; }

@@ -22,11 +22,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Customer delivery of the patches Continuum produced for an issue, summarized
- * across the issue's PATCH artifacts when the issue is read. Each artifact keeps
- * its own <code>delivery.destination</code> with the full detail; this summary
- * lets a caller see a failed delivery without listing artifacts.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>The issue Patch Delivery.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssuePatchDelivery">AWS
  * API Reference</a></p>
  */
@@ -39,10 +35,7 @@ class IssuePatchDelivery {
 
   ///@{
   /**
-   * <p>The overall result, in priority order: FAILED when any patch's destination
-   * delivery failed or exhausted its retries; otherwise PENDING while any is still
-   * in progress; otherwise SUCCEEDED when at least one was delivered; otherwise
-   * SKIPPED.</p>
+   * <p>The current status of the resource.</p>
    */
   inline IssuePatchDeliveryStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -58,7 +51,7 @@ class IssuePatchDelivery {
 
   ///@{
   /**
-   * <p>Number of the issue's patches that have a destination delivery.</p>
+   * <p>The patch Count.</p>
    */
   inline int GetPatchCount() const { return m_patchCount; }
   inline bool PatchCountHasBeenSet() const { return m_patchCountHasBeenSet; }
@@ -74,7 +67,7 @@ class IssuePatchDelivery {
 
   ///@{
   /**
-   * <p>Number of those patches delivered to their destination.</p>
+   * <p>The succeeded Count.</p>
    */
   inline int GetSucceededCount() const { return m_succeededCount; }
   inline bool SucceededCountHasBeenSet() const { return m_succeededCountHasBeenSet; }
@@ -90,7 +83,7 @@ class IssuePatchDelivery {
 
   ///@{
   /**
-   * <p>Number of those patches whose delivery failed or exhausted its retries.</p>
+   * <p>The failed Count.</p>
    */
   inline int GetFailedCount() const { return m_failedCount; }
   inline bool FailedCountHasBeenSet() const { return m_failedCountHasBeenSet; }
@@ -106,8 +99,7 @@ class IssuePatchDelivery {
 
   ///@{
   /**
-   * <p>Distinct reasons of the failed deliveries, in ascending order. Present only
-   * when failedCount is greater than zero.</p>
+   * <p>The failure Reasons.</p>
    */
   inline const Aws::Vector<DeliveryReason>& GetFailureReasons() const { return m_failureReasons; }
   inline bool FailureReasonsHasBeenSet() const { return m_failureReasonsHasBeenSet; }

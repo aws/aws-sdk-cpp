@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/continuum/Continuum_EXPORTS.h>
 #include <aws/continuum/model/CodeConfigurationDetails.h>
+#include <aws/continuum/model/PentestConfigurationDetails.h>
 
 #include <utility>
 
@@ -20,8 +21,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Type-specific configuration and state returned by GetEnvironment and
- * UpdateEnvironment.</p><p><h3>See Also:</h3>   <a
+ * <p>The environment Configuration Details.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentConfigurationDetails">AWS
  * API Reference</a></p>
  */
@@ -34,7 +34,7 @@ class EnvironmentConfigurationDetails {
 
   ///@{
   /**
-   * <p>Configuration and scan state for a code-scanning environment.</p>
+   * <p>The code Configuration.</p>
    */
   inline const CodeConfigurationDetails& GetCodeConfiguration() const { return m_codeConfiguration; }
   inline bool CodeConfigurationHasBeenSet() const { return m_codeConfigurationHasBeenSet; }
@@ -49,9 +49,31 @@ class EnvironmentConfigurationDetails {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The environment's pentest configuration. Omitted when the environment has no
+   * pentest configuration.</p>
+   */
+  inline const PentestConfigurationDetails& GetPentestConfiguration() const { return m_pentestConfiguration; }
+  inline bool PentestConfigurationHasBeenSet() const { return m_pentestConfigurationHasBeenSet; }
+  template <typename PentestConfigurationT = PentestConfigurationDetails>
+  void SetPentestConfiguration(PentestConfigurationT&& value) {
+    m_pentestConfigurationHasBeenSet = true;
+    m_pentestConfiguration = std::forward<PentestConfigurationT>(value);
+  }
+  template <typename PentestConfigurationT = PentestConfigurationDetails>
+  EnvironmentConfigurationDetails& WithPentestConfiguration(PentestConfigurationT&& value) {
+    SetPentestConfiguration(std::forward<PentestConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   CodeConfigurationDetails m_codeConfiguration;
+
+  PentestConfigurationDetails m_pentestConfiguration;
   bool m_codeConfigurationHasBeenSet = false;
+  bool m_pentestConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

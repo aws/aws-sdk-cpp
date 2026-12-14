@@ -51,5 +51,9 @@ Aws::String CreateTestRequest::SerializePayload() const {
     payload.WithObject("parameters", std::move(parametersJsonMap));
   }
 
+  if (m_testTemplateVersionHasBeenSet) {
+    payload.WithString("testTemplateVersion", m_testTemplateVersion);
+  }
+
   return payload.View().WriteReadable();
 }

@@ -54,11 +54,11 @@ class CostAllocationTag {
 
   ///@{
   /**
-   * <p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or
-   * <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags
-   * that Amazon Web Services defines and applies to support Amazon Web Services
-   * resources for cost allocation purposes. <code>UserDefined</code> type tags are
-   * tags that you define, create, and apply to resources. </p>
+   * <p>The tag type depends on the key:</p> <dl> <dt>AWSGenerated</dt> <dd> <p>The
+   * key starts with <code>aws:</code>. Amazon Web Services defines and applies these
+   * tags to supported Amazon Web Services resources for cost allocation
+   * purposes.</p> </dd> <dt>UserDefined</dt> <dd> <p>The key doesn't start with
+   * <code>aws:</code>.</p> </dd> </dl>
    */
   inline CostAllocationTagType GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }
@@ -90,7 +90,8 @@ class CostAllocationTag {
 
   ///@{
   /**
-   * <p>The last date that the tag was either activated or deactivated.</p>
+   * <p>The tag status last changed on this date. This field is empty if the tag
+   * status has never changed.</p>
    */
   inline const Aws::String& GetLastUpdatedDate() const { return m_lastUpdatedDate; }
   inline bool LastUpdatedDateHasBeenSet() const { return m_lastUpdatedDateHasBeenSet; }

@@ -37,8 +37,7 @@ class ListCollectorsResult {
 
   ///@{
   /**
-   * <p>The Collectors owned by the authenticated caller's account. At most one
-   * result is currently returned, so no result ordering applies.</p>
+   * <p>The items.</p>
    */
   inline const Aws::Vector<CollectorSummary>& GetItems() const { return m_items; }
   template <typename ItemsT = Aws::Vector<CollectorSummary>>

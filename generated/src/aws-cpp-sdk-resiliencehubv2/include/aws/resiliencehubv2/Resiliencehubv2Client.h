@@ -319,6 +319,75 @@ class AWS_RESILIENCEHUBV2_API Resiliencehubv2Client : public Aws::Client::AWSJso
   }
 
   /**
+   * <p>The <code>CreateTestTemplate</code> operation creates a custom test template
+   * in AWS Resilience Hub. A custom test template defines the fault actions to run,
+   * the order to run them in, the test boundary, and the evaluation criteria. You
+   * can then create tests for your services from the template. The new template
+   * starts at version 1.</p> <p>You don't specify a test duration. The maximum
+   * duration of a test run is the duration of the longest chain of actions in the
+   * template, up to 720 minutes. Each account has a quota of 100 test templates. If
+   * you exceed this quota, the operation fails with a
+   * <code>ServiceQuotaExceededException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateTestTemplateOutcome CreateTestTemplate(const Model::CreateTestTemplateRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateTestTemplate that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateTestTemplateRequestT = Model::CreateTestTemplateRequest>
+  Model::CreateTestTemplateOutcomeCallable CreateTestTemplateCallable(const CreateTestTemplateRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::CreateTestTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for CreateTestTemplate that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateTestTemplateRequestT = Model::CreateTestTemplateRequest>
+  void CreateTestTemplateAsync(const CreateTestTemplateRequestT& request, const CreateTestTemplateResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::CreateTestTemplate, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a new version of a custom test template. You must specify at least
+   * one of <code>evaluationCriteria</code>, <code>actions</code>, or
+   * <code>versionDescription</code>. Every request creates a new version, even if it
+   * matches the previous version. The new version becomes the latest version of the
+   * template, and fields that you don't specify keep their values from the previous
+   * latest version.</p> <p>Tests that you pinned to an earlier version keep using
+   * that version until you update them. You can't create versions of recommended
+   * test templates.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateVersion">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateTestTemplateVersionOutcome CreateTestTemplateVersion(const Model::CreateTestTemplateVersionRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateTestTemplateVersion that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateTestTemplateVersionRequestT = Model::CreateTestTemplateVersionRequest>
+  Model::CreateTestTemplateVersionOutcomeCallable CreateTestTemplateVersionCallable(
+      const CreateTestTemplateVersionRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::CreateTestTemplateVersion, request);
+  }
+
+  /**
+   * An Async wrapper for CreateTestTemplateVersion that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateTestTemplateVersionRequestT = Model::CreateTestTemplateVersionRequest>
+  void CreateTestTemplateVersionAsync(const CreateTestTemplateVersionRequestT& request,
+                                      const CreateTestTemplateVersionResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::CreateTestTemplateVersion, request, handler, context);
+  }
+
+  /**
    * <p>Creates a user journey within a system.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateUserJourney">AWS
    * API Reference</a></p>
@@ -576,6 +645,33 @@ class AWS_RESILIENCEHUBV2_API Resiliencehubv2Client : public Aws::Client::AWSJso
   void DeleteTestSourcesAsync(const DeleteTestSourcesRequestT& request, const DeleteTestSourcesResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Resiliencehubv2Client::DeleteTestSources, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a custom test template and all of its versions. You can't delete
+   * recommended test templates.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DeleteTestTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteTestTemplateOutcome DeleteTestTemplate(const Model::DeleteTestTemplateRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteTestTemplate that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteTestTemplateRequestT = Model::DeleteTestTemplateRequest>
+  Model::DeleteTestTemplateOutcomeCallable DeleteTestTemplateCallable(const DeleteTestTemplateRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::DeleteTestTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteTestTemplate that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteTestTemplateRequestT = Model::DeleteTestTemplateRequest>
+  void DeleteTestTemplateAsync(const DeleteTestTemplateRequestT& request, const DeleteTestTemplateResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::DeleteTestTemplate, request, handler, context);
   }
 
   /**
@@ -1591,6 +1687,35 @@ class AWS_RESILIENCEHUBV2_API Resiliencehubv2Client : public Aws::Client::AWSJso
   }
 
   /**
+   * <p>Lists the versions of a test template. We recommend using pagination to
+   * ensure that the operation returns quickly and successfully.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplateVersions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListTestTemplateVersionsOutcome ListTestTemplateVersions(const Model::ListTestTemplateVersionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListTestTemplateVersions that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListTestTemplateVersionsRequestT = Model::ListTestTemplateVersionsRequest>
+  Model::ListTestTemplateVersionsOutcomeCallable ListTestTemplateVersionsCallable(const ListTestTemplateVersionsRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::ListTestTemplateVersions, request);
+  }
+
+  /**
+   * An Async wrapper for ListTestTemplateVersions that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListTestTemplateVersionsRequestT = Model::ListTestTemplateVersionsRequest>
+  void ListTestTemplateVersionsAsync(const ListTestTemplateVersionsRequestT& request,
+                                     const ListTestTemplateVersionsResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::ListTestTemplateVersions, request, handler, context);
+  }
+
+  /**
    * <p>Lists the available resilience test templates. A test template is a
    * pre-configured, AWS recommended test that defines which resilience capability to
    * validate.</p><p><h3>See Also:</h3>   <a
@@ -2088,6 +2213,35 @@ class AWS_RESILIENCEHUBV2_API Resiliencehubv2Client : public Aws::Client::AWSJso
   void UpdateTestAsync(const UpdateTestRequestT& request, const UpdateTestResponseReceivedHandler& handler,
                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&Resiliencehubv2Client::UpdateTest, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the description and organization sharing of a custom test template.
+   * These settings apply to the template as a whole and don't create a new version.
+   * To change the actions or evaluation criteria, use
+   * <code>CreateTestTemplateVersion</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTestTemplate">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateTestTemplateOutcome UpdateTestTemplate(const Model::UpdateTestTemplateRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateTestTemplate that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateTestTemplateRequestT = Model::UpdateTestTemplateRequest>
+  Model::UpdateTestTemplateOutcomeCallable UpdateTestTemplateCallable(const UpdateTestTemplateRequestT& request) const {
+    return SubmitCallable(&Resiliencehubv2Client::UpdateTestTemplate, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateTestTemplate that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateTestTemplateRequestT = Model::UpdateTestTemplateRequest>
+  void UpdateTestTemplateAsync(const UpdateTestTemplateRequestT& request, const UpdateTestTemplateResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&Resiliencehubv2Client::UpdateTestTemplate, request, handler, context);
   }
 
   /**

@@ -1,3 +1,34 @@
+# 1.11.950 (2026-12-14)
+
+## SDK Highlights
+* **Bug Fix**: Fix use of stack memory after scope in `GeneralHTTPCredentialsProvider` when the host of `AWS_CONTAINER_CREDENTIALS_FULL_URI` resolves after the 1 second wait.
+* **Bug Fix**: Fix `S3CrtClient` to send the SDK user agent on `GetObject`, `PutObject` and `CopyObject` requests made through aws-c-s3.
+* **Feature**: Add the shared credential refresh lifecycle to built-in credential providers: advisory and mandatory refresh windows, a jittered backoff that keeps serving cached credentials when a refresh fails, and invalidation of credentials rejected with ExpiredToken or InvalidToken
+* **Feature**: Support JMESPath filter projections at the root of waiter path matchers, such as `Items[?Status != 'DELETED'].Status` with `allStringEquals` or `anyStringEquals`.
+
+## Service Updates
+* **Continuum**: Adds support for Continuum for penetration testing in the Continuum SDK
+* **Cost Explorer**: Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+* **DSQL**: Update the documentation of the point-in-time recover feature.
+* **Detective**: Documentation update release for AWS service
+* **EKS**: Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+* **Inspector Scan**: Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+* **Kinesis Analytics V2**: Documentation update release for AWS service
+* **License Manager Linux Subscriptions**: Documentation update release for AWS service
+* **License Manager**: Documentation update release for AWS service
+* **Network Firewall**: Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+* **ObservabilityAdmin**: Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+* **Omics**: Amazon HealthOmics adds support for task level VPC Configurations
+* **Payment Cryptography Data**: Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.
+* **Payment Cryptography**: Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.
+* **Route 53**: Add paginator for ListHostedZonesByVPC API
+* **S3**: Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+* **SageMaker**: Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+* **VPC Lattice**: Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+* **deadline**: Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.
+* **ivschat**: Documentation update release for AWS service
+* **resiliencehubv2**: Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+
 # 1.11.949 (2026-12-10)
 
 ## Service Updates

@@ -34,7 +34,7 @@ class ReasoningStep {
 
   ///@{
   /**
-   * <p>Position of this step in the chain.</p>
+   * <p>The step.</p>
    */
   inline int GetStep() const { return m_step; }
   inline bool StepHasBeenSet() const { return m_stepHasBeenSet; }
@@ -50,7 +50,7 @@ class ReasoningStep {
 
   ///@{
   /**
-   * <p>The claim or conclusion reached at this step.</p>
+   * <p>The claim.</p>
    */
   inline const Aws::String& GetClaim() const { return m_claim; }
   inline bool ClaimHasBeenSet() const { return m_claimHasBeenSet; }
@@ -68,7 +68,7 @@ class ReasoningStep {
 
   ///@{
   /**
-   * <p>Citation supporting the claim.</p>
+   * <p>The source.</p>
    */
   inline const Aws::String& GetSource() const { return m_source; }
   inline bool SourceHasBeenSet() const { return m_sourceHasBeenSet; }
@@ -86,7 +86,7 @@ class ReasoningStep {
 
   ///@{
   /**
-   * <p>Confidence in this individual claim, on the producer's native 0-1 scale.</p>
+   * <p>The confidence.</p>
    */
   inline double GetConfidence() const { return m_confidence; }
   inline bool ConfidenceHasBeenSet() const { return m_confidenceHasBeenSet; }

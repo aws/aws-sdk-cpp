@@ -38,6 +38,14 @@ MacAttributes& MacAttributes::operator=(JsonView jsonValue) {
     m_dukptCmac = jsonValue.GetObject("DukptCmac");
     m_dukptCmacHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ZkaGenerate")) {
+    m_zkaGenerate = jsonValue.GetObject("ZkaGenerate");
+    m_zkaGenerateHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ZkaVerify")) {
+    m_zkaVerify = jsonValue.GetObject("ZkaVerify");
+    m_zkaVerifyHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -62,6 +70,14 @@ JsonValue MacAttributes::Jsonize() const {
 
   if (m_dukptCmacHasBeenSet) {
     payload.WithObject("DukptCmac", m_dukptCmac.Jsonize());
+  }
+
+  if (m_zkaGenerateHasBeenSet) {
+    payload.WithObject("ZkaGenerate", m_zkaGenerate.Jsonize());
+  }
+
+  if (m_zkaVerifyHasBeenSet) {
+    payload.WithObject("ZkaVerify", m_zkaVerify.Jsonize());
   }
 
   return payload;

@@ -20,9 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Retained run output. Further members, such as completion and
- * outputCompleteness, can be added later as optional details.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>The validation Proof Output.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofOutput">AWS
  * API Reference</a></p>
  */
@@ -35,8 +33,7 @@ class ValidationProofOutput {
 
   ///@{
   /**
-   * <p>What the run printed: standard output and standard error merged, as retained.
-   * The text may be empty.</p>
+   * <p>The console Output.</p>
    */
   inline const Aws::String& GetConsoleOutput() const { return m_consoleOutput; }
   inline bool ConsoleOutputHasBeenSet() const { return m_consoleOutputHasBeenSet; }

@@ -73,9 +73,9 @@ class ListClustersRequest : public DSQLRequest {
   ///@{
   /**
    * <p>Specifies whether to include deleted clusters that you can still recover. If
-   * <code>true</code>, the list includes deleted clusters whose recovery window
-   * hasn't closed. If you omit this parameter or specify <code>false</code>, deleted
-   * clusters aren't listed.</p>
+   * <code>true</code>, the list includes deleted clusters whose
+   * <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or
+   * specify <code>false</code>, deleted clusters aren't listed.</p>
    */
   inline bool GetIncludeDeleted() const { return m_includeDeleted; }
   inline bool IncludeDeletedHasBeenSet() const { return m_includeDeletedHasBeenSet; }

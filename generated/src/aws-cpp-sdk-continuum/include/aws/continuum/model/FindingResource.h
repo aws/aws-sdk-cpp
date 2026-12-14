@@ -33,7 +33,9 @@ class FindingResource {
   AWS_CONTINUUM_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The identifier of the uid.</p>
+   */
   inline const Aws::String& GetUid() const { return m_uid; }
   inline bool UidHasBeenSet() const { return m_uidHasBeenSet; }
   template <typename UidT = Aws::String>
@@ -49,7 +51,9 @@ class FindingResource {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The name of the resource.</p>
+   */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
   template <typename NameT = Aws::String>
@@ -65,7 +69,9 @@ class FindingResource {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The type.</p>
+   */
   inline const Aws::String& GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }
   template <typename TypeT = Aws::String>
@@ -81,7 +87,9 @@ class FindingResource {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The region.</p>
+   */
   inline const Aws::String& GetRegion() const { return m_region; }
   inline bool RegionHasBeenSet() const { return m_regionHasBeenSet; }
   template <typename RegionT = Aws::String>

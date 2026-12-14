@@ -20,7 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>One Collector associated with an Environment.</p><p><h3>See Also:</h3>   <a
+ * <p>The associated Collector.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociatedCollector">AWS
  * API Reference</a></p>
  */
@@ -33,7 +33,7 @@ class AssociatedCollector {
 
   ///@{
   /**
-   * <p>The unique identifier of the associated Collector.</p>
+   * <p>The identifier of the collector.</p>
    */
   inline const Aws::String& GetCollectorId() const { return m_collectorId; }
   inline bool CollectorIdHasBeenSet() const { return m_collectorIdHasBeenSet; }
@@ -51,8 +51,7 @@ class AssociatedCollector {
 
   ///@{
   /**
-   * <p>The ARN of the associated Collector. The account and Region encoded in this
-   * ARN identify cross-account and cross-Region associations.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector.</p>
    */
   inline const Aws::String& GetCollectorArn() const { return m_collectorArn; }
   inline bool CollectorArnHasBeenSet() const { return m_collectorArnHasBeenSet; }

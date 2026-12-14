@@ -125,8 +125,9 @@ class GetClusterResult {
 
   ///@{
   /**
-   * <p>The time when you deleted the cluster. Present only when the status is
-   * <code>DELETED</code>.</p>
+   * <p>The last point in time that Aurora DSQL keeps data for the cluster. It's
+   * close to the time when you deleted the cluster. Present only when the status is
+   * <code>DELETING</code> or <code>DELETED</code>.</p>
    */
   inline const Aws::Utils::DateTime& GetDeletionTime() const { return m_deletionTime; }
   template <typename DeletionTimeT = Aws::Utils::DateTime>

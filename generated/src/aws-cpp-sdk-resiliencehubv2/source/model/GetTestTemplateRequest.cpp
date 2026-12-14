@@ -24,4 +24,10 @@ void GetTestTemplateRequest::AddQueryStringParameters(URI& uri) const {
     uri.AddQueryStringParameter("testTemplateArn", ss.str());
     ss.str("");
   }
+
+  if (m_testTemplateVersionHasBeenSet) {
+    ss << m_testTemplateVersion;
+    uri.AddQueryStringParameter("testTemplateVersion", ss.str());
+    ss.str("");
+  }
 }

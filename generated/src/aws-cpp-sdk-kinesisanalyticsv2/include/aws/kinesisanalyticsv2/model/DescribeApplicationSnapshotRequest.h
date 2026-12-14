@@ -51,7 +51,7 @@ class DescribeApplicationSnapshotRequest : public KinesisAnalyticsV2Request {
   ///@{
   /**
    * <p>The identifier of an application snapshot. You can retrieve this value using
-   * .</p>
+   * <a>ListApplicationSnapshots</a>.</p>
    */
   inline const Aws::String& GetSnapshotName() const { return m_snapshotName; }
   inline bool SnapshotNameHasBeenSet() const { return m_snapshotNameHasBeenSet; }

@@ -41,9 +41,9 @@ namespace Model {
  * attributes of supported services, such as Amazon Bedrock. Only
  * <code>GetCostAndUsage</code>, <code>GetCostAndUsageWithResources</code>,
  * <code>GetDimensionValues</code> (in the <code>COST_AND_USAGE</code> context),
- * <code>GetTags</code>, and <code>GetCostCategories</code> support
- * <code>ProductAttributes</code>. For the supported services, keys and
- * <code>SERVICE</code> filter rules, see <a
+ * <code>GetTags</code>, <code>GetCostCategories</code>, and
+ * <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the
+ * supported services, keys and <code>SERVICE</code> filter rules, see <a
  * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
  * <code>ProductAttributeValues</code> </a>.</p> </li> </ul> </li> <li> <p>For each
  * filter type, you can set the dimension name and values for the filters that you
@@ -226,8 +226,10 @@ class Expression {
    * attributes. The following operations support this filter:
    * <code>GetCostAndUsage</code>, <code>GetCostAndUsageWithResources</code>,
    * <code>GetDimensionValues</code> (in the <code>COST_AND_USAGE</code> context),
-   * <code>GetTags</code>, and <code>GetCostCategories</code>. For the supported
-   * services and keys, see <a
+   * <code>GetTags</code>, and <code>GetCostCategories</code>. Cost category rules
+   * also support product attributes. For more information, see <a
+   * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html">CostCategoryRule</a>.
+   * For the supported services and keys, see <a
    * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    * <code>ProductAttributeValues</code> </a>.</p>
    */

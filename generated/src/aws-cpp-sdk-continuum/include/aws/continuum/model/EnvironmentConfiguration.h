@@ -55,8 +55,7 @@ class EnvironmentConfiguration {
 
   ///@{
   /**
-   * <p>Recurring scan interval: P1D (1 day), P2D (2 days), or P7D (7 days). PT0H
-   * disables recurring scans. Defaults to P1D when creating an environment.</p>
+   * <p>The scan Frequency.</p>
    */
   inline const Aws::String& GetScanFrequency() const { return m_scanFrequency; }
   inline bool ScanFrequencyHasBeenSet() const { return m_scanFrequencyHasBeenSet; }
@@ -74,8 +73,7 @@ class EnvironmentConfiguration {
 
   ///@{
   /**
-   * <p>Whether Continuum creates a patch for a proposed remediation. Defaults to
-   * DISABLED.</p>
+   * <p>The patch Creation Policy.</p>
    */
   inline PatchCreationPolicy GetPatchCreationPolicy() const { return m_patchCreationPolicy; }
   inline bool PatchCreationPolicyHasBeenSet() const { return m_patchCreationPolicyHasBeenSet; }

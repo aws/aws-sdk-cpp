@@ -60,7 +60,10 @@ class CostCategoryInheritedValueDimension {
 
   ///@{
   /**
-   * <p>The key to extract cost category values.</p>
+   * <p>The key to extract cost category values. When <code>DimensionName</code> is
+   * <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The
+   * tag key can be up to 128 characters. Don't specify <code>DimensionKey</code>
+   * when <code>DimensionName</code> is <code>LINKED_ACCOUNT_NAME</code>.</p>
    */
   inline const Aws::String& GetDimensionKey() const { return m_dimensionKey; }
   inline bool DimensionKeyHasBeenSet() const { return m_dimensionKeyHasBeenSet; }

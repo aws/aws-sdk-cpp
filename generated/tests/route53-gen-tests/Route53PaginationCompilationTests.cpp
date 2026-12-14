@@ -16,6 +16,7 @@
 #include <aws/route53/model/ListCidrCollectionsPaginationTraits.h>
 #include <aws/route53/model/ListHostedZoneChangeBatchesPaginationTraits.h>
 #include <aws/route53/model/ListQueryLoggingConfigsPaginationTraits.h>
+#include <aws/route53/model/ListHostedZonesByVPCPaginationTraits.h>
 #include <aws/route53/model/ListCidrBlocksPaginationTraits.h>
 #include <aws/route53/model/ListHealthChecksPaginationTraits.h>
 #include <aws/route53/model/ListResourceRecordSetChangesPaginationTraits.h>

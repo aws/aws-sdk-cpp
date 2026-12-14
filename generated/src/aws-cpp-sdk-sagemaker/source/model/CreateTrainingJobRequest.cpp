@@ -155,6 +155,10 @@ Aws::String CreateTrainingJobRequest::SerializePayload() const {
     payload.WithObject("ModelPackageConfig", m_modelPackageConfig.Jsonize());
   }
 
+  if (m_detailedObservabilityConfigHasBeenSet) {
+    payload.WithObject("DetailedObservabilityConfig", m_detailedObservabilityConfig.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }
 

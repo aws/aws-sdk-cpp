@@ -21,7 +21,7 @@ namespace Detective {
 namespace Model {
 
 /**
- * <p>Detective investigations triages indicators of compromises such as a finding
+ * <p> Detective investigations triages indicators of compromises such as a finding
  * and surfaces only the most critical and suspicious issues, so you can focus on
  * high-level investigations. An <code>Indicator</code> lets you determine if an
  * Amazon Web Services resource is involved in unusual activity that could indicate

@@ -125,6 +125,25 @@ class TestRunSummary {
 
   ///@{
   /**
+   * <p>The version of the test template that the test run used. This value is 1 for
+   * recommended test templates.</p>
+   */
+  inline const Aws::String& GetTestTemplateVersion() const { return m_testTemplateVersion; }
+  inline bool TestTemplateVersionHasBeenSet() const { return m_testTemplateVersionHasBeenSet; }
+  template <typename TestTemplateVersionT = Aws::String>
+  void SetTestTemplateVersion(TestTemplateVersionT&& value) {
+    m_testTemplateVersionHasBeenSet = true;
+    m_testTemplateVersion = std::forward<TestTemplateVersionT>(value);
+  }
+  template <typename TestTemplateVersionT = Aws::String>
+  TestRunSummary& WithTestTemplateVersion(TestTemplateVersionT&& value) {
+    SetTestTemplateVersion(std::forward<TestTemplateVersionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ARN of the service the test run belongs to.</p>
    */
   inline const Aws::String& GetServiceArn() const { return m_serviceArn; }
@@ -203,6 +222,8 @@ class TestRunSummary {
 
   Aws::String m_testTemplateArn;
 
+  Aws::String m_testTemplateVersion;
+
   Aws::String m_serviceArn;
 
   Aws::String m_errorMessage;
@@ -215,6 +236,7 @@ class TestRunSummary {
   bool m_startedAtHasBeenSet = false;
   bool m_endedAtHasBeenSet = false;
   bool m_testTemplateArnHasBeenSet = false;
+  bool m_testTemplateVersionHasBeenSet = false;
   bool m_serviceArnHasBeenSet = false;
   bool m_errorMessageHasBeenSet = false;
   bool m_reasonCodeHasBeenSet = false;

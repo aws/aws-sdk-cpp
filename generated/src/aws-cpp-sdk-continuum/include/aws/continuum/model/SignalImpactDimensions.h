@@ -37,7 +37,7 @@ class SignalImpactDimensions {
 
   ///@{
   /**
-   * <p>What the attacker gains from exploitation.</p>
+   * <p>The assessed attacker-gains dimension with the basis behind it.</p>
    */
   inline const SignalAttackerGainsDimension& GetAttackerGains() const { return m_attackerGains; }
   inline bool AttackerGainsHasBeenSet() const { return m_attackerGainsHasBeenSet; }
@@ -55,7 +55,7 @@ class SignalImpactDimensions {
 
   ///@{
   /**
-   * <p>How far the consequences reach.</p>
+   * <p>The assessed blast-radius dimension with the basis behind it.</p>
    */
   inline const SignalBlastRadiusDimension& GetBlastRadius() const { return m_blastRadius; }
   inline bool BlastRadiusHasBeenSet() const { return m_blastRadiusHasBeenSet; }
@@ -73,7 +73,7 @@ class SignalImpactDimensions {
 
   ///@{
   /**
-   * <p>How valuable the target is, which can shift the band off its base value.</p>
+   * <p>The assessed target-value dimension with the basis behind it.</p>
    */
   inline const SignalTargetValueDimension& GetTargetValue() const { return m_targetValue; }
   inline bool TargetValueHasBeenSet() const { return m_targetValueHasBeenSet; }

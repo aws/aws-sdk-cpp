@@ -10,7 +10,7 @@
 namespace Aws {
 namespace deadline {
 namespace Model {
-enum class UsageGroupByField { NOT_SET, QUEUE_ID, FLEET_ID, JOB_ID, USER_ID, USAGE_TYPE, INSTANCE_TYPE, LICENSE_PRODUCT };
+enum class UsageGroupByField { NOT_SET, QUEUE_ID, FLEET_ID, JOB_ID, USER_ID, USAGE_TYPE, INSTANCE_TYPE, LICENSE_PRODUCT, REGION };
 
 namespace UsageGroupByFieldMapper {
 AWS_DEADLINE_API UsageGroupByField GetUsageGroupByFieldForName(const Aws::String& name);

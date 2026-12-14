@@ -38,7 +38,7 @@ class PatchDelivery {
 
   ///@{
   /**
-   * <p>How far delivery to the destination has progressed.</p>
+   * <p>The current status of the resource.</p>
    */
   inline DeliveryStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -54,9 +54,7 @@ class PatchDelivery {
 
   ///@{
   /**
-   * <p>Where the patch was or will be delivered. Absent while the destination is
-   * still being resolved, or when delivery was skipped before a destination was
-   * known.</p>
+   * <p>The target.</p>
    */
   inline const DestinationTarget& GetTarget() const { return m_target; }
   inline bool TargetHasBeenSet() const { return m_targetHasBeenSet; }
@@ -74,7 +72,7 @@ class PatchDelivery {
 
   ///@{
   /**
-   * <p>When the delivery status last changed.</p>
+   * <p>The timestamp when the resource was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   inline bool UpdatedAtHasBeenSet() const { return m_updatedAtHasBeenSet; }

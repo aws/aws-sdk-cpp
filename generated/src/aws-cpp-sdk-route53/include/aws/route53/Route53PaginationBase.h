@@ -14,6 +14,7 @@
 #include <aws/route53/model/ListHealthChecksBySourcePaginationTraits.h>
 #include <aws/route53/model/ListHealthChecksPaginationTraits.h>
 #include <aws/route53/model/ListHostedZoneChangeBatchesPaginationTraits.h>
+#include <aws/route53/model/ListHostedZonesByVPCPaginationTraits.h>
 #include <aws/route53/model/ListHostedZonesPaginationTraits.h>
 #include <aws/route53/model/ListQueryLoggingConfigsPaginationTraits.h>
 #include <aws/route53/model/ListResourceRecordSetChangesPaginationTraits.h>
@@ -120,6 +121,18 @@ class Route53PaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListHostedZonesRequest,
                                              Pagination::ListHostedZonesPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                          request};
+  }
+
+  /**
+   * Create a paginator for ListHostedZonesByVPC operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListHostedZonesByVPCRequest,
+                                    Pagination::ListHostedZonesByVPCPaginationTraits<DerivedClient>>
+  ListHostedZonesByVPCPaginator(const Model::ListHostedZonesByVPCRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListHostedZonesByVPCRequest,
+                                             Pagination::ListHostedZonesByVPCPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 
   /**

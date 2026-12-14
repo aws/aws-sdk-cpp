@@ -33,7 +33,8 @@ enum class UpdateType {
   ControlPlaneEgressUpdate,
   VersionRollback,
   ControlPlaneComponentConfigUpdate,
-  CertificateAuthorityUpdate
+  CertificateAuthorityUpdate,
+  PlatformVersionUpdate
 };
 
 namespace UpdateTypeMapper {

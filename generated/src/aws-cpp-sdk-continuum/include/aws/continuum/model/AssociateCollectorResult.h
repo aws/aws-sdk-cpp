@@ -36,7 +36,7 @@ class AssociateCollectorResult {
 
   ///@{
   /**
-   * <p>The unique identifier of the Environment making the association.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   template <typename EnvironmentIdT = Aws::String>
@@ -53,7 +53,7 @@ class AssociateCollectorResult {
 
   ///@{
   /**
-   * <p>The ARN of the Environment making the association.</p>
+   * <p>The Amazon Resource Name (ARN) of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentArn() const { return m_environmentArn; }
   template <typename EnvironmentArnT = Aws::String>
@@ -70,7 +70,7 @@ class AssociateCollectorResult {
 
   ///@{
   /**
-   * <p>The Collector identifier and ARN validated by this operation.</p>
+   * <p>The associated Collector.</p>
    */
   inline const AssociatedCollector& GetAssociatedCollector() const { return m_associatedCollector; }
   template <typename AssociatedCollectorT = AssociatedCollector>

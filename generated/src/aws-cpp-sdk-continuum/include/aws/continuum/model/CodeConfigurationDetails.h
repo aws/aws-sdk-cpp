@@ -23,9 +23,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Code-specific environment properties. GetEnvironment returns the source and
- * operating policy; UpdateEnvironment returns Collector details and the latest
- * scan.</p><p><h3>See Also:</h3>   <a
+ * <p>The code Configuration Details.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CodeConfigurationDetails">AWS
  * API Reference</a></p>
  */
@@ -38,8 +36,7 @@ class CodeConfigurationDetails {
 
   ///@{
   /**
-   * <p>Collector data access configuration. Omitted when no Collector data access
-   * role is configured.</p>
+   * <p>Collector data access configuration returned for an environment.</p>
    */
   inline const CollectorDetails& GetCollectorDetails() const { return m_collectorDetails; }
   inline bool CollectorDetailsHasBeenSet() const { return m_collectorDetailsHasBeenSet; }
@@ -57,7 +54,7 @@ class CodeConfigurationDetails {
 
   ///@{
   /**
-   * <p>Sources in the shape accepted by CreateEnvironment and UpdateEnvironment.</p>
+   * <p>GA source configuration for code and customer-authored context.</p>
    */
   inline const EnvironmentSourceConfiguration& GetSourceConfiguration() const { return m_sourceConfiguration; }
   inline bool SourceConfigurationHasBeenSet() const { return m_sourceConfigurationHasBeenSet; }
@@ -75,8 +72,7 @@ class CodeConfigurationDetails {
 
   ///@{
   /**
-   * <p>Operating policy in the shape accepted by CreateEnvironment and
-   * UpdateEnvironment.</p>
+   * <p>Environment-level operating policy.</p>
    */
   inline const EnvironmentConfiguration& GetEnvironmentConfiguration() const { return m_environmentConfiguration; }
   inline bool EnvironmentConfigurationHasBeenSet() const { return m_environmentConfigurationHasBeenSet; }
@@ -94,7 +90,7 @@ class CodeConfigurationDetails {
 
   ///@{
   /**
-   * <p>The newest scan requested for this environment, if one exists.</p>
+   * <p>The latest Scan.</p>
    */
   inline const CodeScanSummary& GetLatestScan() const { return m_latestScan; }
   inline bool LatestScanHasBeenSet() const { return m_latestScanHasBeenSet; }

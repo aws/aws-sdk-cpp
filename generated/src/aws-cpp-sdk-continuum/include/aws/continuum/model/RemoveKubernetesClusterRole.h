@@ -17,8 +17,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Empty marker selecting removal in KubernetesClusterRoleUpdate.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>The remove Kubernetes Cluster Role.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/RemoveKubernetesClusterRole">AWS
  * API Reference</a></p>
  */

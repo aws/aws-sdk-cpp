@@ -70,6 +70,25 @@ class TestSummary {
 
   ///@{
   /**
+   * <p>The version of the test template that the test is pinned to. This value is 1
+   * for recommended test templates.</p>
+   */
+  inline const Aws::String& GetTestTemplateVersion() const { return m_testTemplateVersion; }
+  inline bool TestTemplateVersionHasBeenSet() const { return m_testTemplateVersionHasBeenSet; }
+  template <typename TestTemplateVersionT = Aws::String>
+  void SetTestTemplateVersion(TestTemplateVersionT&& value) {
+    m_testTemplateVersionHasBeenSet = true;
+    m_testTemplateVersion = std::forward<TestTemplateVersionT>(value);
+  }
+  template <typename TestTemplateVersionT = Aws::String>
+  TestSummary& WithTestTemplateVersion(TestTemplateVersionT&& value) {
+    SetTestTemplateVersion(std::forward<TestTemplateVersionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The ARN of the service the test belongs to.</p>
    */
   inline const Aws::String& GetServiceArn() const { return m_serviceArn; }
@@ -140,6 +159,8 @@ class TestSummary {
 
   Aws::String m_testTemplateArn;
 
+  Aws::String m_testTemplateVersion;
+
   Aws::String m_serviceArn;
 
   int m_totalTestRuns{0};
@@ -149,6 +170,7 @@ class TestSummary {
   Aws::Utils::DateTime m_creationTime{};
   bool m_testIdHasBeenSet = false;
   bool m_testTemplateArnHasBeenSet = false;
+  bool m_testTemplateVersionHasBeenSet = false;
   bool m_serviceArnHasBeenSet = false;
   bool m_totalTestRunsHasBeenSet = false;
   bool m_successfulTestRunsHasBeenSet = false;

@@ -39,7 +39,7 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>The unique identifier of the integration.</p>
+   * <p>The identifier of the integration.</p>
    */
   inline const Aws::String& GetIntegrationId() const { return m_integrationId; }
   template <typename IntegrationIdT = Aws::String>
@@ -56,7 +56,7 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>The ARN of the integration.</p>
+   * <p>The Amazon Resource Name (ARN) of the integration.</p>
    */
   inline const Aws::String& GetIntegrationArn() const { return m_integrationArn; }
   template <typename IntegrationArnT = Aws::String>
@@ -73,7 +73,7 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>The name of the integration.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   template <typename NameT = Aws::String>
@@ -105,7 +105,8 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>Provider-specific details for the integration.</p>
+   * <p>Provider-specific details for an integration. Only one member will be
+   * present.</p>
    */
   inline const ProviderDetails& GetProviderDetails() const { return m_providerDetails; }
   template <typename ProviderDetailsT = ProviderDetails>
@@ -122,7 +123,7 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>The timestamp when the integration was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -139,7 +140,7 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>The timestamp when the integration was last updated.</p>
+   * <p>The timestamp when the resource was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   template <typename UpdatedAtT = Aws::Utils::DateTime>
@@ -156,7 +157,8 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>Customer managed KMS key ID, if the integration was created with one.</p>
+   * <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN,
+   * alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
    */
   inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
   template <typename KmsKeyIdT = Aws::String>
@@ -173,7 +175,10 @@ class GetIntegrationResult {
 
   ///@{
   /**
-   * <p>The tags on the integration.</p>
+   * <p>The tags on a resource, as a map of tag keys to tag values. A resource
+   * carries at most 50 tags of your own, plus up to 3
+   * <code>aws:cloudformation:</code> tags when a CloudFormation stack creates
+   * it.</p>
    */
   inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
   template <typename TagsT = Aws::Map<Aws::String, Aws::String>>

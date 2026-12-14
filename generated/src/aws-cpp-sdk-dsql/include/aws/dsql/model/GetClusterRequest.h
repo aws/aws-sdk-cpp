@@ -55,8 +55,8 @@ class GetClusterRequest : public DSQLRequest {
   /**
    * <p>Specifies whether to return a deleted cluster that you can still recover. If
    * <code>true</code>, a deleted cluster is returned with the status
-   * <code>DELETED</code> until its recovery window closes. If you omit this
-   * parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+   * <code>DELETED</code> until its <code>recoverableUntil</code> time. If you omit
+   * this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
    */
   inline bool GetIncludeDeleted() const { return m_includeDeleted; }
   inline bool IncludeDeletedHasBeenSet() const { return m_includeDeletedHasBeenSet; }

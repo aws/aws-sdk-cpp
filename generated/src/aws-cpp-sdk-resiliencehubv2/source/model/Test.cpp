@@ -26,6 +26,10 @@ Test& Test::operator=(JsonView jsonValue) {
     m_testTemplateArn = jsonValue.GetString("testTemplateArn");
     m_testTemplateArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("testTemplateVersion")) {
+    m_testTemplateVersion = jsonValue.GetString("testTemplateVersion");
+    m_testTemplateVersionHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("serviceArn")) {
     m_serviceArn = jsonValue.GetString("serviceArn");
     m_serviceArnHasBeenSet = true;
@@ -69,6 +73,18 @@ Test& Test::operator=(JsonView jsonValue) {
     }
     m_parametersHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("evaluationCriteria")) {
+    m_evaluationCriteria = TestEvaluationCriteriaMapper::GetTestEvaluationCriteriaForName(jsonValue.GetString("evaluationCriteria"));
+    m_evaluationCriteriaHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("testBoundary")) {
+    m_testBoundary = TestBoundaryMapper::GetTestBoundaryForName(jsonValue.GetString("testBoundary"));
+    m_testBoundaryHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("maxDurationInMinutes")) {
+    m_maxDurationInMinutes = jsonValue.GetInteger("maxDurationInMinutes");
+    m_maxDurationInMinutesHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("totalTestRuns")) {
     m_totalTestRuns = jsonValue.GetInteger("totalTestRuns");
     m_totalTestRunsHasBeenSet = true;
@@ -93,6 +109,10 @@ JsonValue Test::Jsonize() const {
 
   if (m_testTemplateArnHasBeenSet) {
     payload.WithString("testTemplateArn", m_testTemplateArn);
+  }
+
+  if (m_testTemplateVersionHasBeenSet) {
+    payload.WithString("testTemplateVersion", m_testTemplateVersion);
   }
 
   if (m_serviceArnHasBeenSet) {
@@ -137,6 +157,18 @@ JsonValue Test::Jsonize() const {
       parametersJsonMap.WithArray(parametersItem.first, std::move(stringListJsonList));
     }
     payload.WithObject("parameters", std::move(parametersJsonMap));
+  }
+
+  if (m_evaluationCriteriaHasBeenSet) {
+    payload.WithString("evaluationCriteria", TestEvaluationCriteriaMapper::GetNameForTestEvaluationCriteria(m_evaluationCriteria));
+  }
+
+  if (m_testBoundaryHasBeenSet) {
+    payload.WithString("testBoundary", TestBoundaryMapper::GetNameForTestBoundary(m_testBoundary));
+  }
+
+  if (m_maxDurationInMinutesHasBeenSet) {
+    payload.WithInteger("maxDurationInMinutes", m_maxDurationInMinutes);
   }
 
   if (m_totalTestRunsHasBeenSet) {

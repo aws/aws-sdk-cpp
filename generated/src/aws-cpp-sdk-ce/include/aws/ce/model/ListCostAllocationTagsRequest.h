@@ -52,7 +52,9 @@ class ListCostAllocationTagsRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>The list of cost allocation tag keys that are returned for this request. </p>
+   * <p>The request returns only the cost allocation tag keys in this list. Each key
+   * must match exactly, including case and any prefix. List each key only once.
+   * Otherwise, the request fails with a <code>ValidationException</code>.</p>
    */
   inline const Aws::Vector<Aws::String>& GetTagKeys() const { return m_tagKeys; }
   inline bool TagKeysHasBeenSet() const { return m_tagKeysHasBeenSet; }
@@ -76,11 +78,12 @@ class ListCostAllocationTagsRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>The type of <code>CostAllocationTag</code> object that are returned for this
-   * request. The <code>AWSGenerated</code> type tags are tags that Amazon Web
-   * Services defines and applies to support Amazon Web Services resources for cost
-   * allocation purposes. The <code>UserDefined</code> type tags are tags that you
-   * define, create, and apply to resources. </p>
+   * <p>The request returns only <code>CostAllocationTag</code> objects of this type.
+   * The tag type depends on the key:</p> <dl> <dt>AWSGenerated</dt> <dd> <p>The key
+   * starts with <code>aws:</code>. Amazon Web Services defines and applies these
+   * tags to supported Amazon Web Services resources for cost allocation
+   * purposes.</p> </dd> <dt>UserDefined</dt> <dd> <p>The key doesn't start with
+   * <code>aws:</code>.</p> </dd> </dl>
    */
   inline CostAllocationTagType GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }

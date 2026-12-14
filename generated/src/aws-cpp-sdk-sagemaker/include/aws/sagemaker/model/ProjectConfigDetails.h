@@ -89,7 +89,8 @@ class ProjectConfigDetails {
 
   ///@{
   /**
-   * <p>Why creating the project failed. Set only when creation fails.</p>
+   * <p>The reason that the project failed to be created. SageMaker returns this only
+   * when project creation fails.</p>
    */
   inline const Aws::String& GetStatusMessage() const { return m_statusMessage; }
   inline bool StatusMessageHasBeenSet() const { return m_statusMessageHasBeenSet; }

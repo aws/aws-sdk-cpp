@@ -35,7 +35,9 @@ class CostAllocationTagStatusEntry {
 
   ///@{
   /**
-   * <p>The key for the cost allocation tag. </p>
+   * <p>The key identifies the cost allocation tag. Use the key exactly as
+   * <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and
+   * some tag types have a prefix in the key.</p>
    */
   inline const Aws::String& GetTagKey() const { return m_tagKey; }
   inline bool TagKeyHasBeenSet() const { return m_tagKeyHasBeenSet; }

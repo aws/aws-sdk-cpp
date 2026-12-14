@@ -33,7 +33,7 @@ class DeleteIntegrationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the integration to delete.</p>
+   * <p>The identifier of the integration.</p>
    */
   inline const Aws::String& GetIntegrationId() const { return m_integrationId; }
   inline bool IntegrationIdHasBeenSet() const { return m_integrationIdHasBeenSet; }

@@ -31,7 +31,7 @@ class ListCodeScansResult {
 
   ///@{
   /**
-   * <p>Customer-visible scans ordered by scanRunId descending.</p>
+   * <p>The scans.</p>
    */
   inline const Aws::Vector<CodeScanSummary>& GetScans() const { return m_scans; }
   template <typename ScansT = Aws::Vector<CodeScanSummary>>

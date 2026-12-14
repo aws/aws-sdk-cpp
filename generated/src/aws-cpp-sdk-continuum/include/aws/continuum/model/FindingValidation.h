@@ -26,8 +26,8 @@ namespace Model {
 
 /**
  * <p>A validator's assessment of a finding. Present only when validation actually
- * ran -- absent for finding types that are ingested untested, rather than
- * reporting a verdict Continuum did not reach.</p><p><h3>See Also:</h3>   <a
+ * ran — absent for finding types that are ingested untested, rather than reporting
+ * a verdict Continuum did not reach.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingValidation">AWS
  * API Reference</a></p>
  */
@@ -40,7 +40,7 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>The validator's conclusion.</p>
+   * <p>A validator's conclusion about whether a finding is real.</p>
    */
   inline FindingVerdict GetVerdict() const { return m_verdict; }
   inline bool VerdictHasBeenSet() const { return m_verdictHasBeenSet; }
@@ -56,7 +56,7 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>Why the validator reached that verdict.</p>
+   * <p>Why a validator rejected a finding. NONE accompanies a true positive.</p>
    */
   inline FindingBlockingReason GetBlockingReason() const { return m_blockingReason; }
   inline bool BlockingReasonHasBeenSet() const { return m_blockingReasonHasBeenSet; }
@@ -72,10 +72,7 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>The validator's confidence, from 0.0 to 1.0 inclusive. Advisory: it does not
-   * drive Continuum's own routing decisions. The range is enforced server-side, not
-   * by a @range trait -- the smithy-rs server SDK does not support range constraints
-   * on double shapes (smithy-rs#2007).</p>
+   * <p>The confidence.</p>
    */
   inline double GetConfidence() const { return m_confidence; }
   inline bool ConfidenceHasBeenSet() const { return m_confidenceHasBeenSet; }
@@ -91,7 +88,7 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>The validator's reasoning.</p>
+   * <p>The rationale.</p>
    */
   inline const Aws::String& GetRationale() const { return m_rationale; }
   inline bool RationaleHasBeenSet() const { return m_rationaleHasBeenSet; }
@@ -109,7 +106,8 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>The validator's severity conclusion.</p>
+   * <p>A validator's severity conclusion. UNCHANGED means the producer's reported
+   * severity stands.</p>
    */
   inline FindingSeverityAdjustment GetSeverityAdjustment() const { return m_severityAdjustment; }
   inline bool SeverityAdjustmentHasBeenSet() const { return m_severityAdjustmentHasBeenSet; }
@@ -125,7 +123,7 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>Controls the validator found that reduce exploitability.</p>
+   * <p>The mitigating Controls.</p>
    */
   inline const Aws::Vector<Aws::String>& GetMitigatingControls() const { return m_mitigatingControls; }
   inline bool MitigatingControlsHasBeenSet() const { return m_mitigatingControlsHasBeenSet; }
@@ -149,7 +147,7 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>Conditions exploitation depends on, which bound the severity.</p>
+   * <p>The preconditions.</p>
    */
   inline const Aws::Vector<Aws::String>& GetPreconditions() const { return m_preconditions; }
   inline bool PreconditionsHasBeenSet() const { return m_preconditionsHasBeenSet; }
@@ -173,7 +171,7 @@ class FindingValidation {
 
   ///@{
   /**
-   * <p>Code citations supporting the verdict.</p>
+   * <p>The evidence.</p>
    */
   inline const Aws::Vector<FindingEvidence>& GetEvidence() const { return m_evidence; }
   inline bool EvidenceHasBeenSet() const { return m_evidenceHasBeenSet; }

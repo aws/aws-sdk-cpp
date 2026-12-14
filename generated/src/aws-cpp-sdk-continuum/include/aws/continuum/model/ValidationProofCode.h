@@ -22,8 +22,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>The whole declared harness and its invocation. Declaration completeness is
- * not guaranteed.</p><p><h3>See Also:</h3>   <a
+ * <p>The validation Proof Code.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofCode">AWS
  * API Reference</a></p>
  */
@@ -36,11 +35,7 @@ class ValidationProofCode {
 
   ///@{
   /**
-   * <p>Runtime pre-gate text of declared program files, helpers, payloads, fixtures
-   * and configuration, in declaration order with the main file first when retained.
-   * Zero-byte helpers are skipped; whitespace-only nonempty files are retained.
-   * Legacy content has one unnamed payload entry. Command present and no entry
-   * having a path means command-only: one actual command entry.</p>
+   * <p>The proof Code.</p>
    */
   inline const Aws::Vector<ValidationProofMaterial>& GetProofCode() const { return m_proofCode; }
   inline bool ProofCodeHasBeenSet() const { return m_proofCodeHasBeenSet; }

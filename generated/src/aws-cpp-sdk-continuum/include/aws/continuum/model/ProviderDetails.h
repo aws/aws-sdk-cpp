@@ -22,7 +22,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Provider-specific details for an integration. Exactly one member is
+ * <p>Provider-specific details for an integration. Only one member will be
  * present.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ProviderDetails">AWS
  * API Reference</a></p>
@@ -72,7 +72,8 @@ class ProviderDetails {
 
   ///@{
   /**
-   * <p>Public details for a customer-managed S3 integration.</p>
+   * <p>Public details for a customer-managed S3 integration. The sensitive external
+   * ID is intentionally omitted.</p>
    */
   inline const S3Details& GetS3() const { return m_s3; }
   inline bool S3HasBeenSet() const { return m_s3HasBeenSet; }

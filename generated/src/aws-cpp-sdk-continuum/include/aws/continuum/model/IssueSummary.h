@@ -39,7 +39,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The unique identifier of the issue.</p>
+   * <p>The identifier of the issue.</p>
    */
   inline const Aws::String& GetIssueId() const { return m_issueId; }
   inline bool IssueIdHasBeenSet() const { return m_issueIdHasBeenSet; }
@@ -57,7 +57,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The ARN of the issue.</p>
+   * <p>The Amazon Resource Name (ARN) of the issue.</p>
    */
   inline const Aws::String& GetIssueArn() const { return m_issueArn; }
   inline bool IssueArnHasBeenSet() const { return m_issueArnHasBeenSet; }
@@ -75,7 +75,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The name of the issue.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
@@ -93,7 +93,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>Scanner-derived severity assigned to the issue.</p>
+   * <p>The severity.</p>
    */
   inline IssueSeverity GetSeverity() const { return m_severity; }
   inline bool SeverityHasBeenSet() const { return m_severityHasBeenSet; }
@@ -109,8 +109,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The likelihood that this issue is a true positive, expressed as a percentage
-   * (0-100).</p>
+   * <p>The confidence.</p>
    */
   inline int GetConfidence() const { return m_confidence; }
   inline bool ConfidenceHasBeenSet() const { return m_confidenceHasBeenSet; }
@@ -126,7 +125,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The current lifecycle status of the issue.</p>
+   * <p>The current status of the resource.</p>
    */
   inline IssueStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -142,8 +141,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The part of the workflow the issue is in. Present when status is IN_PROGRESS,
-   * and when status is FAILED and the failing phase is known.</p>
+   * <p>The phase.</p>
    */
   inline IssuePhase GetPhase() const { return m_phase; }
   inline bool PhaseHasBeenSet() const { return m_phaseHasBeenSet; }
@@ -159,7 +157,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>Why the issue failed. Present only when status is FAILED.</p>
+   * <p>The status Reason.</p>
    */
   inline IssueStatusReason GetStatusReason() const { return m_statusReason; }
   inline bool StatusReasonHasBeenSet() const { return m_statusReasonHasBeenSet; }
@@ -175,8 +173,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>Customer-facing explanation of statusReason. Present only when status is
-   * FAILED.</p>
+   * <p>The status Message.</p>
    */
   inline const Aws::String& GetStatusMessage() const { return m_statusMessage; }
   inline bool StatusMessageHasBeenSet() const { return m_statusMessageHasBeenSet; }
@@ -194,7 +191,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The timestamp when the status or phase last changed.</p>
+   * <p>The status Updated At.</p>
    */
   inline const Aws::Utils::DateTime& GetStatusUpdatedAt() const { return m_statusUpdatedAt; }
   inline bool StatusUpdatedAtHasBeenSet() const { return m_statusUpdatedAtHasBeenSet; }
@@ -212,7 +209,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The timestamp when the issue was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
@@ -230,9 +227,7 @@ class IssueSummary {
 
   ///@{
   /**
-   * <p>The timestamp when any field of the issue last changed. Advances on every
-   * mutation (including score-only updates that do not transition status), so it is
-   * greater than or equal to statusUpdatedAt.</p>
+   * <p>The timestamp when the resource was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   inline bool UpdatedAtHasBeenSet() const { return m_updatedAtHasBeenSet; }

@@ -54,6 +54,10 @@ CreateServiceResult& CreateServiceResult::operator=(const Aws::AmazonWebServiceR
     m_idleTimeoutSeconds = jsonValue.GetInteger("idleTimeoutSeconds");
     m_idleTimeoutSecondsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("maxRequestDurationSeconds")) {
+    m_maxRequestDurationSeconds = jsonValue.GetInteger("maxRequestDurationSeconds");
+    m_maxRequestDurationSecondsHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("dnsEntry")) {
     m_dnsEntry = jsonValue.GetObject("dnsEntry");
     m_dnsEntryHasBeenSet = true;

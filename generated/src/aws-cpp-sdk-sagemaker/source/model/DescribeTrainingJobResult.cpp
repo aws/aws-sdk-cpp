@@ -255,6 +255,10 @@ DescribeTrainingJobResult& DescribeTrainingJobResult::operator=(const Aws::Amazo
     m_outputModelPackageArn = jsonValue.GetString("OutputModelPackageArn");
     m_outputModelPackageArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("DetailedObservabilityConfig")) {
+    m_detailedObservabilityConfig = jsonValue.GetObject("DetailedObservabilityConfig");
+    m_detailedObservabilityConfigHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

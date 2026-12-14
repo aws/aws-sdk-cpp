@@ -150,7 +150,15 @@ class VerifyPinDataRequest : public PaymentCryptographyDataRequest {
 
   ///@{
   /**
-   * <p>The length of PIN being verified.</p>
+   * <p>The length of PIN being verified. This value can be from 4 to 12 digits. If
+   * you do not specify this parameter, the entire PIN length that is protected by
+   * the offset value is validated.</p>  <p>If you want to validate only a
+   * part of the PIN, use the <code>PinDataLength</code> parameter. For example, if
+   * <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the
+   * rightmost 4 digits are validated and 2 digits are not checked. You might do this
+   * intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4
+   * digits, such as when the incoming network or merchant only supports a 4-digit
+   * PIN.</p>
    */
   inline int GetPinDataLength() const { return m_pinDataLength; }
   inline bool PinDataLengthHasBeenSet() const { return m_pinDataLengthHasBeenSet; }

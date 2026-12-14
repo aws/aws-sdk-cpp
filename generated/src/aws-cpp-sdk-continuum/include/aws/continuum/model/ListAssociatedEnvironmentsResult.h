@@ -37,10 +37,7 @@ class ListAssociatedEnvironmentsResult {
 
   ///@{
   /**
-   * <p>Summaries of the Environments associated with this Collector, ordered by
-   * environmentArn lexicographically ascending. Each summary has the same fields as
-   * a ListEnvironments item but uses an independent model shape. Empty when the
-   * Collector has no associations.</p>
+   * <p>The associated Environments.</p>
    */
   inline const Aws::Vector<AssociatedEnvironment>& GetAssociatedEnvironments() const { return m_associatedEnvironments; }
   template <typename AssociatedEnvironmentsT = Aws::Vector<AssociatedEnvironment>>

@@ -38,6 +38,10 @@ TestRunSummary& TestRunSummary::operator=(JsonView jsonValue) {
     m_testTemplateArn = jsonValue.GetString("testTemplateArn");
     m_testTemplateArnHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("testTemplateVersion")) {
+    m_testTemplateVersion = jsonValue.GetString("testTemplateVersion");
+    m_testTemplateVersionHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("serviceArn")) {
     m_serviceArn = jsonValue.GetString("serviceArn");
     m_serviceArnHasBeenSet = true;
@@ -78,6 +82,10 @@ JsonValue TestRunSummary::Jsonize() const {
 
   if (m_testTemplateArnHasBeenSet) {
     payload.WithString("testTemplateArn", m_testTemplateArn);
+  }
+
+  if (m_testTemplateVersionHasBeenSet) {
+    payload.WithString("testTemplateVersion", m_testTemplateVersion);
   }
 
   if (m_serviceArnHasBeenSet) {

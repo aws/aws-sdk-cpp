@@ -55,5 +55,13 @@ Aws::String TranslatePinDataRequest::SerializePayload() const {
     payload.WithObject("IncomingAs2805Attributes", m_incomingAs2805Attributes.Jsonize());
   }
 
+  if (m_incomingZkaAttributesHasBeenSet) {
+    payload.WithObject("IncomingZkaAttributes", m_incomingZkaAttributes.Jsonize());
+  }
+
+  if (m_outgoingZkaAttributesHasBeenSet) {
+    payload.WithObject("OutgoingZkaAttributes", m_outgoingZkaAttributes.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

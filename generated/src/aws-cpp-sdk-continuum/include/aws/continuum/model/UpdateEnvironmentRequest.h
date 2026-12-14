@@ -42,7 +42,7 @@ class UpdateEnvironmentRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the environment to update.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -60,7 +60,7 @@ class UpdateEnvironmentRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The new customer-visible name.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
@@ -78,8 +78,7 @@ class UpdateEnvironmentRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Type-specific configuration changes. Omission preserves the
-   * configuration.</p>
+   * <p>The configuration.</p>
    */
   inline const UpdateEnvironmentConfiguration& GetConfiguration() const { return m_configuration; }
   inline bool ConfigurationHasBeenSet() const { return m_configurationHasBeenSet; }

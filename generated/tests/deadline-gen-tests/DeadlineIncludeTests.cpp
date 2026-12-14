@@ -387,6 +387,8 @@
 #include <aws/deadline/model/MemoryMiBRange.h>
 #include <aws/deadline/model/MeteredProductSummary.h>
 #include <aws/deadline/model/MonitorSummary.h>
+#include <aws/deadline/model/MultiRegionConfiguration.h>
+#include <aws/deadline/model/MultiRegionJobAttachmentSettings.h>
 #include <aws/deadline/model/ParameterFilterExpression.h>
 #include <aws/deadline/model/ParameterSortExpression.h>
 #include <aws/deadline/model/ParameterSpace.h>
@@ -410,6 +412,9 @@
 #include <aws/deadline/model/QueueStatus.h>
 #include <aws/deadline/model/QueueSummary.h>
 #include <aws/deadline/model/RangeConstraint.h>
+#include <aws/deadline/model/RegionConfiguration.h>
+#include <aws/deadline/model/RegionSelectionConfiguration.h>
+#include <aws/deadline/model/RegionalJobAttachmentSetting.h>
 #include <aws/deadline/model/ResourceNotFoundException.h>
 #include <aws/deadline/model/ResponseBudgetAction.h>
 #include <aws/deadline/model/RunAs.h>

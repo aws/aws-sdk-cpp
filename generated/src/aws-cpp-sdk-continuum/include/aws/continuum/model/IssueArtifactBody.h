@@ -41,7 +41,8 @@ class IssueArtifactBody {
 
   ///@{
   /**
-   * <p>Projected VALIDATION_EVIDENCE content.</p>
+   * <p>Projected content for a VALIDATION_EVIDENCE artifact: the validation agent's
+   * durable proof of exploitability.</p>
    */
   inline const ValidationEvidenceBody& GetValidationEvidence() const { return m_validationEvidence; }
   inline bool ValidationEvidenceHasBeenSet() const { return m_validationEvidenceHasBeenSet; }
@@ -59,13 +60,8 @@ class IssueArtifactBody {
 
   ///@{
   /**
-   * <p>Projected EVIDENCE content whose stored envelope declares
-   * <code>artifact_kind: prevalidation_signals</code> — the severity signals
-   * prioritization uses.</p> <p>One artifactType can select different members here:
-   * EVIDENCE also carries the prioritization markdown narrative, which is not JSON
-   * and so returns through <code>raw</code>. The member is therefore chosen by
-   * artifactType AND, for a type that carries more than one payload kind, the
-   * content's own discriminator.</p>
+   * <p>Projected content for an EVIDENCE artifact carrying prioritization's
+   * prevalidation signals.</p>
    */
   inline const PrevalidationSignalsBody& GetPrevalidationSignals() const { return m_prevalidationSignals; }
   inline bool PrevalidationSignalsHasBeenSet() const { return m_prevalidationSignalsHasBeenSet; }
@@ -83,10 +79,9 @@ class IssueArtifactBody {
 
   ///@{
   /**
-   * <p>Projected REMEDIATION_PROPOSAL content: a patch the remediation agent
-   * produced, with the descriptors needed to apply and verify it.</p>
-   * <p>REMEDIATION_PROPOSAL content that does not match this shape is returned
-   * through <code>raw</code>.</p>
+   * <p>Projected content for a REMEDIATION_PROPOSAL artifact: the patch the
+   * remediation agent produced, with the descriptors needed to apply and verify
+   * it.</p>
    */
   inline const RemediationProposalBody& GetRemediationProposal() const { return m_remediationProposal; }
   inline bool RemediationProposalHasBeenSet() const { return m_remediationProposalHasBeenSet; }
@@ -104,12 +99,9 @@ class IssueArtifactBody {
 
   ///@{
   /**
-   * <p>Projected PATCH content: the remediation patch for one repository, with the
-   * descriptors needed to verify and apply it and the state of its delivery to the
-   * customer's own bucket or repository.</p> <p>Every PATCH projects here. The
-   * descriptors come from members Control Plane computes or owns when it stores the
-   * patch, not from producer metadata, so this member is the whole PATCH contract
-   * and <code>metadata</code> is omitted for it.</p>
+   * <p>Projected content for a PATCH artifact: the remediation patch for one
+   * repository, with the descriptors needed to verify and apply it and the state of
+   * its delivery to the customer's own bucket or repository.</p>
    */
   inline const PatchBody& GetPatch() const { return m_patch; }
   inline bool PatchHasBeenSet() const { return m_patchHasBeenSet; }
@@ -127,8 +119,7 @@ class IssueArtifactBody {
 
   ///@{
   /**
-   * <p>The producer's content verbatim, for an artifactType with no defined shape or
-   * content that failed to parse against its shape.</p>
+   * <p>The raw.</p>
    */
   inline const Aws::String& GetRaw() const { return m_raw; }
   inline bool RawHasBeenSet() const { return m_rawHasBeenSet; }

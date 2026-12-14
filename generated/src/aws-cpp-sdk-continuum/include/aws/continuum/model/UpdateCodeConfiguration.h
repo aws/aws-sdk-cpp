@@ -21,8 +21,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Mutable source and operating-policy settings for a code
- * environment.</p><p><h3>See Also:</h3>   <a
+ * <p>The update Code Configuration.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateCodeConfiguration">AWS
  * API Reference</a></p>
  */
@@ -35,8 +34,7 @@ class UpdateCodeConfiguration {
 
   ///@{
   /**
-   * <p>Source changes. s3Sources replaces the environment's S3 source, and
-   * repositorySources replaces its repository selections.</p>
+   * <p>GA source configuration for code and customer-authored context.</p>
    */
   inline const EnvironmentSourceConfiguration& GetSourceConfiguration() const { return m_sourceConfiguration; }
   inline bool SourceConfigurationHasBeenSet() const { return m_sourceConfigurationHasBeenSet; }
@@ -54,13 +52,7 @@ class UpdateCodeConfiguration {
 
   ///@{
   /**
-   * <p>Operating-policy changes. network replaces the environment's network policy;
-   * a network without allowedDomains allows no domains. Builds accepted before the
-   * change keep the domains they were accepted with. patchCreationPolicy replaces
-   * the patch creation policy. scanFrequency updates scan cadence. focusMode
-   * replaces the focus mode and applies only to findings created after the change;
-   * findings created before it are unaffected. Omitted members preserve their stored
-   * values.</p>
+   * <p>Environment-level operating policy.</p>
    */
   inline const EnvironmentConfiguration& GetEnvironmentConfiguration() const { return m_environmentConfiguration; }
   inline bool EnvironmentConfigurationHasBeenSet() const { return m_environmentConfigurationHasBeenSet; }

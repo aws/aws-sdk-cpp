@@ -37,7 +37,7 @@ class FindingPosture {
 
   ///@{
   /**
-   * <p>The application the posture was assessed against.</p>
+   * <p>The application.</p>
    */
   inline const Aws::String& GetApplication() const { return m_application; }
   inline bool ApplicationHasBeenSet() const { return m_applicationHasBeenSet; }
@@ -54,7 +54,9 @@ class FindingPosture {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The identifier of the application Uid.</p>
+   */
   inline const Aws::String& GetApplicationUid() const { return m_applicationUid; }
   inline bool ApplicationUidHasBeenSet() const { return m_applicationUidHasBeenSet; }
   template <typename ApplicationUidT = Aws::String>
@@ -70,7 +72,9 @@ class FindingPosture {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The application Version.</p>
+   */
   inline const Aws::String& GetApplicationVersion() const { return m_applicationVersion; }
   inline bool ApplicationVersionHasBeenSet() const { return m_applicationVersionHasBeenSet; }
   template <typename ApplicationVersionT = Aws::String>
@@ -87,7 +91,7 @@ class FindingPosture {
 
   ///@{
   /**
-   * <p>The control assessed, and the producer's description of it.</p>
+   * <p>The control.</p>
    */
   inline const Aws::String& GetControl() const { return m_control; }
   inline bool ControlHasBeenSet() const { return m_controlHasBeenSet; }
@@ -104,7 +108,9 @@ class FindingPosture {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The description.</p>
+   */
   inline const Aws::String& GetDescription() const { return m_description; }
   inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
   template <typename DescriptionT = Aws::String>
@@ -121,7 +127,7 @@ class FindingPosture {
 
   ///@{
   /**
-   * <p>Standards and requirements the control maps to.</p>
+   * <p>The standards.</p>
    */
   inline const Aws::Vector<Aws::String>& GetStandards() const { return m_standards; }
   inline bool StandardsHasBeenSet() const { return m_standardsHasBeenSet; }
@@ -144,7 +150,9 @@ class FindingPosture {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The requirements.</p>
+   */
   inline const Aws::Vector<Aws::String>& GetRequirements() const { return m_requirements; }
   inline bool RequirementsHasBeenSet() const { return m_requirementsHasBeenSet; }
   template <typename RequirementsT = Aws::Vector<Aws::String>>
@@ -167,7 +175,7 @@ class FindingPosture {
 
   ///@{
   /**
-   * <p>The individual checks performed.</p>
+   * <p>The checks.</p>
    */
   inline const Aws::Vector<FindingComplianceCheck>& GetChecks() const { return m_checks; }
   inline bool ChecksHasBeenSet() const { return m_checksHasBeenSet; }
@@ -191,7 +199,7 @@ class FindingPosture {
 
   ///@{
   /**
-   * <p>The producer's compliance status, and the enum value behind it.</p>
+   * <p>The current status of the resource.</p>
    */
   inline const Aws::String& GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -209,7 +217,7 @@ class FindingPosture {
 
   ///@{
   /**
-   * <p>The producer's numeric enum value for <code>status</code>.</p>
+   * <p>The identifier of the status.</p>
    */
   inline int GetStatusId() const { return m_statusId; }
   inline bool StatusIdHasBeenSet() const { return m_statusIdHasBeenSet; }
@@ -224,7 +232,9 @@ class FindingPosture {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The remediation.</p>
+   */
   inline const Aws::String& GetRemediation() const { return m_remediation; }
   inline bool RemediationHasBeenSet() const { return m_remediationHasBeenSet; }
   template <typename RemediationT = Aws::String>
@@ -240,7 +250,9 @@ class FindingPosture {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The remediation References.</p>
+   */
   inline const Aws::Vector<Aws::String>& GetRemediationReferences() const { return m_remediationReferences; }
   inline bool RemediationReferencesHasBeenSet() const { return m_remediationReferencesHasBeenSet; }
   template <typename RemediationReferencesT = Aws::Vector<Aws::String>>

@@ -54,13 +54,12 @@ class UntagResourceRequest : public IvschatRequest {
 
   ///@{
   /**
-   * <p>Array of tags to be removed. Array of maps, each of the form
-   * <code>string:string (key:value)</code>. See <a
+   * <p>Array of tag keys (strings) for the tags to be removed. See <a
    * href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best
    * practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag
    * Editor</i> for details, including restrictions that apply to tags and "Tag
-   * naming limits and requirements"; Amazon IVS Chat has no constraints beyond what
-   * is documented there.</p>
+   * naming limits and requirements"; Amazon IVS Chat has no constraints on tags
+   * beyond what is documented there.</p>
    */
   inline const Aws::Vector<Aws::String>& GetTagKeys() const { return m_tagKeys; }
   inline bool TagKeysHasBeenSet() const { return m_tagKeysHasBeenSet; }

@@ -5,7 +5,9 @@
 
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/observabilityadmin/ObservabilityAdmin_EXPORTS.h>
+#include <aws/observabilityadmin/model/VPCFlowLogTagFieldSpecification.h>
 
 #include <utility>
 
@@ -84,15 +86,49 @@ class VPCFlowLogParameters {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p> The tag keys whose values are used to populate the Amazon EC2 tag fields in
+   * the flow log records. This parameter is required when <code>LogFormat</code>
+   * includes any of the following fields: <code>${interface-tag}</code>,
+   * <code>${interface-tag-2}</code>, <code>${instance-tag}</code>,
+   * <code>${instance-tag-2}</code>, <code>${asg-tag}</code>, or
+   * <code>${asg-tag-2}</code>. </p> <p> Specify one entry for each resource type
+   * whose tag fields are used in <code>LogFormat</code>. Don't specify entries for
+   * resource types whose tag fields aren't used. </p>
+   */
+  inline const Aws::Vector<VPCFlowLogTagFieldSpecification>& GetTagFieldSpecifications() const { return m_tagFieldSpecifications; }
+  inline bool TagFieldSpecificationsHasBeenSet() const { return m_tagFieldSpecificationsHasBeenSet; }
+  template <typename TagFieldSpecificationsT = Aws::Vector<VPCFlowLogTagFieldSpecification>>
+  void SetTagFieldSpecifications(TagFieldSpecificationsT&& value) {
+    m_tagFieldSpecificationsHasBeenSet = true;
+    m_tagFieldSpecifications = std::forward<TagFieldSpecificationsT>(value);
+  }
+  template <typename TagFieldSpecificationsT = Aws::Vector<VPCFlowLogTagFieldSpecification>>
+  VPCFlowLogParameters& WithTagFieldSpecifications(TagFieldSpecificationsT&& value) {
+    SetTagFieldSpecifications(std::forward<TagFieldSpecificationsT>(value));
+    return *this;
+  }
+  template <typename TagFieldSpecificationsT = VPCFlowLogTagFieldSpecification>
+  VPCFlowLogParameters& AddTagFieldSpecifications(TagFieldSpecificationsT&& value) {
+    m_tagFieldSpecificationsHasBeenSet = true;
+    m_tagFieldSpecifications.emplace_back(std::forward<TagFieldSpecificationsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_logFormat;
 
   Aws::String m_trafficType;
 
   int m_maxAggregationInterval{0};
+
+  Aws::Vector<VPCFlowLogTagFieldSpecification> m_tagFieldSpecifications;
   bool m_logFormatHasBeenSet = false;
   bool m_trafficTypeHasBeenSet = false;
   bool m_maxAggregationIntervalHasBeenSet = false;
+  bool m_tagFieldSpecificationsHasBeenSet = false;
 };
 
 }  // namespace Model

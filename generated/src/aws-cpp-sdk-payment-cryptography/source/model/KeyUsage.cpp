@@ -40,6 +40,7 @@ static const int TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE_HASH =
 static const int TR31_V1_IBM3624_PIN_VERIFICATION_KEY_HASH = HashingUtils::HashString("TR31_V1_IBM3624_PIN_VERIFICATION_KEY");
 static const int TR31_V2_VISA_PIN_VERIFICATION_KEY_HASH = HashingUtils::HashString("TR31_V2_VISA_PIN_VERIFICATION_KEY");
 static const int TR31_K2_TR34_ASYMMETRIC_KEY_HASH = HashingUtils::HashString("TR31_K2_TR34_ASYMMETRIC_KEY");
+static const int TR31_11_ZKA_MASTER_KEY_HASH = HashingUtils::HashString("TR31_11_ZKA_MASTER_KEY");
 
 KeyUsage GetKeyUsageForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -91,6 +92,8 @@ KeyUsage GetKeyUsageForName(const Aws::String& name) {
     return KeyUsage::TR31_V2_VISA_PIN_VERIFICATION_KEY;
   } else if (hashCode == TR31_K2_TR34_ASYMMETRIC_KEY_HASH) {
     return KeyUsage::TR31_K2_TR34_ASYMMETRIC_KEY;
+  } else if (hashCode == TR31_11_ZKA_MASTER_KEY_HASH) {
+    return KeyUsage::TR31_11_ZKA_MASTER_KEY;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -153,6 +156,8 @@ Aws::String GetNameForKeyUsage(KeyUsage enumValue) {
       return "TR31_V2_VISA_PIN_VERIFICATION_KEY";
     case KeyUsage::TR31_K2_TR34_ASYMMETRIC_KEY:
       return "TR31_K2_TR34_ASYMMETRIC_KEY";
+    case KeyUsage::TR31_11_ZKA_MASTER_KEY:
+      return "TR31_11_ZKA_MASTER_KEY";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

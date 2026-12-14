@@ -34,7 +34,7 @@ class SignalComputation {
 
   ///@{
   /**
-   * <p>Computed likelihood band, on a likelihood signal.</p>
+   * <p>The likelihood Band.</p>
    */
   inline SignalBand GetLikelihoodBand() const { return m_likelihoodBand; }
   inline bool LikelihoodBandHasBeenSet() const { return m_likelihoodBandHasBeenSet; }
@@ -50,7 +50,7 @@ class SignalComputation {
 
   ///@{
   /**
-   * <p>Computed impact band, on an impact signal.</p>
+   * <p>The impact Band.</p>
    */
   inline SignalBand GetImpactBand() const { return m_impactBand; }
   inline bool ImpactBandHasBeenSet() const { return m_impactBandHasBeenSet; }
@@ -66,7 +66,7 @@ class SignalComputation {
 
   ///@{
   /**
-   * <p>How many of the four exploit preconditions act as barriers (0-4).</p>
+   * <p>The barriers.</p>
    */
   inline int GetBarriers() const { return m_barriers; }
   inline bool BarriersHasBeenSet() const { return m_barriersHasBeenSet; }

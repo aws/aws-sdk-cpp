@@ -40,7 +40,7 @@ class GetCodeIssueArtifactResult {
 
   ///@{
   /**
-   * <p>The unique identifier of the artifact.</p>
+   * <p>The identifier of the artifact.</p>
    */
   inline const Aws::String& GetArtifactId() const { return m_artifactId; }
   template <typename ArtifactIdT = Aws::String>
@@ -57,7 +57,7 @@ class GetCodeIssueArtifactResult {
 
   ///@{
   /**
-   * <p>Semantic category of the artifact.</p>
+   * <p>The artifact Type.</p>
    */
   inline IssueArtifactType GetArtifactType() const { return m_artifactType; }
   inline void SetArtifactType(IssueArtifactType value) {
@@ -72,7 +72,7 @@ class GetCodeIssueArtifactResult {
 
   ///@{
   /**
-   * <p>MIME type the producer declared for its content.</p>
+   * <p>The media Type.</p>
    */
   inline const Aws::String& GetMediaType() const { return m_mediaType; }
   template <typename MediaTypeT = Aws::String>
@@ -89,9 +89,11 @@ class GetCodeIssueArtifactResult {
 
   ///@{
   /**
-   * <p>The artifact body, projected against the shape defined for its artifactType.
-   * A type with a defined shape is returned as that structure, and anything else
-   * through <code>IssueArtifactBody.raw</code>.</p>
+   * <p>The projected body of an artifact. The active member is selected by the
+   * artifact's artifactType, and for a type that carries more than one payload kind
+   * by the stored content's own discriminator; <code>raw</code> carries content for
+   * types with no defined shape yet and for content that did not match its
+   * shape.</p>
    */
   inline const IssueArtifactBody& GetBody() const { return m_body; }
   template <typename BodyT = IssueArtifactBody>
@@ -108,10 +110,7 @@ class GetCodeIssueArtifactResult {
 
   ///@{
   /**
-   * <p>Producer-defined structured metadata, when the producer supplied any.</p>
-   * <p>Returned only for an artifactType whose content has no defined shape, so that
-   * the artifact stays inspectable. For an artifactType with a defined shape,
-   * <code>body</code> carries the content and this member is omitted.</p>
+   * <p>The metadata.</p>
    */
   inline Aws::Utils::DocumentView GetMetadata() const { return m_metadata; }
   template <typename MetadataT = Aws::Utils::Document>
@@ -128,7 +127,7 @@ class GetCodeIssueArtifactResult {
 
   ///@{
   /**
-   * <p>The agent that produced the artifact.</p>
+   * <p>The producer.</p>
    */
   inline const IssueArtifactProducerSummary& GetProducer() const { return m_producer; }
   template <typename ProducerT = IssueArtifactProducerSummary>
@@ -145,7 +144,7 @@ class GetCodeIssueArtifactResult {
 
   ///@{
   /**
-   * <p>The timestamp when the artifact was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>

@@ -37,9 +37,8 @@ class StartIntegrationAuthorizationResult {
 
   ///@{
   /**
-   * <p>Opaque value to send as the OAuth <code>state</code> parameter. Pass the
-   * value the provider returns in its callback to CreateIntegration as
-   * <code>providerConfiguration.github.authorization.state</code>.</p>
+   * <p>An opaque OAuth <code>state</code> value that binds the authorization
+   * callback to the request that started it.</p>
    */
   inline const Aws::String& GetState() const { return m_state; }
   template <typename StateT = Aws::String>
@@ -74,8 +73,7 @@ class StartIntegrationAuthorizationResult {
 
   ///@{
   /**
-   * <p>PKCE challenge method to send as the OAuth <code>code_challenge_method</code>
-   * parameter.</p>
+   * <p>The code Challenge Method.</p>
    */
   inline OAuthCodeChallengeMethod GetCodeChallengeMethod() const { return m_codeChallengeMethod; }
   inline void SetCodeChallengeMethod(OAuthCodeChallengeMethod value) {

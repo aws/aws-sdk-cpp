@@ -36,7 +36,9 @@ class ClusterStatusReason {
 
   ///@{
   /**
-   * <p>The reason code.</p>
+   * <p>The reason code. For what each code means, see <a
+   * href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting
+   * point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
    */
   inline ClusterStatusReasonCode GetError() const { return m_error; }
   inline bool ErrorHasBeenSet() const { return m_errorHasBeenSet; }

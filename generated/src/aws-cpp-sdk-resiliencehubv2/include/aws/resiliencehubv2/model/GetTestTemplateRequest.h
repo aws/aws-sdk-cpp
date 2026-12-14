@@ -50,9 +50,31 @@ class GetTestTemplateRequest : public Resiliencehubv2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The version of the test template to retrieve. If you don't specify a version,
+   * the operation returns the latest version.</p>
+   */
+  inline const Aws::String& GetTestTemplateVersion() const { return m_testTemplateVersion; }
+  inline bool TestTemplateVersionHasBeenSet() const { return m_testTemplateVersionHasBeenSet; }
+  template <typename TestTemplateVersionT = Aws::String>
+  void SetTestTemplateVersion(TestTemplateVersionT&& value) {
+    m_testTemplateVersionHasBeenSet = true;
+    m_testTemplateVersion = std::forward<TestTemplateVersionT>(value);
+  }
+  template <typename TestTemplateVersionT = Aws::String>
+  GetTestTemplateRequest& WithTestTemplateVersion(TestTemplateVersionT&& value) {
+    SetTestTemplateVersion(std::forward<TestTemplateVersionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_testTemplateArn;
+
+  Aws::String m_testTemplateVersion;
   bool m_testTemplateArnHasBeenSet = false;
+  bool m_testTemplateVersionHasBeenSet = false;
 };
 
 }  // namespace Model

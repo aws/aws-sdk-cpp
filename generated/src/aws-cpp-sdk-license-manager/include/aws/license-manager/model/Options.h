@@ -24,7 +24,7 @@ namespace Model {
  * <p>The options you can specify when you create a grant or a new version of a
  * grant, such as activation override behavior. For more information, see <a
  * href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
- * licenses in License Manager</a> in the <i>License Manager User
+ * licenses in License Manager </a> in the <i> License Manager User
  * Guide</i>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/license-manager-2018-08-01/Options">AWS
  * API Reference</a></p>

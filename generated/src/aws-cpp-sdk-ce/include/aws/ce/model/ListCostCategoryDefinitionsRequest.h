@@ -71,7 +71,8 @@ class ListCostCategoryDefinitionsRequest : public CostExplorerRequest {
 
   ///@{
   /**
-   * <p>The number of entries a paginated response contains. </p>
+   * <p>The number of entries a paginated response contains. The default is 100. To
+   * get the next page of results, use <code>NextToken</code>.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }

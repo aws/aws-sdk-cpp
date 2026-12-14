@@ -32,7 +32,9 @@ class FindingComplianceCheck {
   AWS_CONTINUUM_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The identifier of the uid.</p>
+   */
   inline const Aws::String& GetUid() const { return m_uid; }
   inline bool UidHasBeenSet() const { return m_uidHasBeenSet; }
   template <typename UidT = Aws::String>
@@ -48,7 +50,9 @@ class FindingComplianceCheck {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The name of the resource.</p>
+   */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
   template <typename NameT = Aws::String>
@@ -64,7 +68,9 @@ class FindingComplianceCheck {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The description.</p>
+   */
   inline const Aws::String& GetDescription() const { return m_description; }
   inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
   template <typename DescriptionT = Aws::String>

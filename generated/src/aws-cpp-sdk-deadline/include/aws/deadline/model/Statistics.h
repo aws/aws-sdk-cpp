@@ -264,6 +264,25 @@ class Statistics {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Web Services Region (for example, <code>us-west-2</code>) in which
+   * the usage occurred.</p>
+   */
+  inline const Aws::String& GetRegion() const { return m_region; }
+  inline bool RegionHasBeenSet() const { return m_regionHasBeenSet; }
+  template <typename RegionT = Aws::String>
+  void SetRegion(RegionT&& value) {
+    m_regionHasBeenSet = true;
+    m_region = std::forward<RegionT>(value);
+  }
+  template <typename RegionT = Aws::String>
+  Statistics& WithRegion(RegionT&& value) {
+    SetRegion(std::forward<RegionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_queueId;
 
@@ -290,6 +309,8 @@ class Statistics {
   Aws::Utils::DateTime m_aggregationStartTime{};
 
   Aws::Utils::DateTime m_aggregationEndTime{};
+
+  Aws::String m_region;
   bool m_queueIdHasBeenSet = false;
   bool m_fleetIdHasBeenSet = false;
   bool m_jobIdHasBeenSet = false;
@@ -303,6 +324,7 @@ class Statistics {
   bool m_runtimeInSecondsHasBeenSet = false;
   bool m_aggregationStartTimeHasBeenSet = false;
   bool m_aggregationEndTimeHasBeenSet = false;
+  bool m_regionHasBeenSet = false;
 };
 
 }  // namespace Model

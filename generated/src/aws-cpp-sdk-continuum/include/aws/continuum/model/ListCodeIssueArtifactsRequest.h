@@ -40,7 +40,7 @@ class ListCodeIssueArtifactsRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The environment that owns the issue.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -58,7 +58,7 @@ class ListCodeIssueArtifactsRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The issue whose artifacts to list.</p>
+   * <p>The identifier of the issue.</p>
    */
   inline const Aws::String& GetIssueId() const { return m_issueId; }
   inline bool IssueIdHasBeenSet() const { return m_issueIdHasBeenSet; }
@@ -76,8 +76,7 @@ class ListCodeIssueArtifactsRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Optional filter for a semantic artifact category. Omit to list all artifacts
-   * attached to the issue.</p>
+   * <p>The artifact Type.</p>
    */
   inline IssueArtifactType GetArtifactType() const { return m_artifactType; }
   inline bool ArtifactTypeHasBeenSet() const { return m_artifactTypeHasBeenSet; }

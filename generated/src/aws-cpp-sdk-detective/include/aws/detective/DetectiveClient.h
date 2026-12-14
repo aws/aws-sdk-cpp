@@ -16,7 +16,7 @@
 namespace Aws {
 namespace Detective {
 /**
- * <p>Detective uses machine learning and purpose-built visualizations to help you
+ * <p> Detective uses machine learning and purpose-built visualizations to help you
  * to analyze and investigate security issues across your Amazon Web Services
  * (Amazon Web Services) workloads. Detective automatically extracts time-based
  * events such as login attempts, API calls, and network traffic from CloudTrail
@@ -27,7 +27,7 @@ namespace Detective {
  * managed by an administrator account.</p> <p>To add a member account to the
  * behavior graph, the administrator account sends an invitation to the account.
  * When the account accepts the invitation, it becomes a member account in the
- * behavior graph.</p> <p>Detective is also integrated with Organizations. The
+ * behavior graph.</p> <p> Detective is also integrated with Organizations. The
  * organization management account designates the Detective administrator account
  * for the organization. That account becomes the administrator account for the
  * organization behavior graph. The Detective administrator account is also the
@@ -57,7 +57,7 @@ namespace Detective {
  * graph.</p> </li> <li> <p>Remove their account from a behavior graph.</p> </li>
  * </ul> <p>All API actions are logged as CloudTrail events. See <a
  * href="https://docs.aws.amazon.com/detective/latest/userguide/logging-using-cloudtrail.html">Logging
- * Detective API Calls with CloudTrail</a>.</p>  <p>We replaced the term
+ * Detective API Calls with CloudTrail </a>.</p>  <p>We replaced the term
  * "master account" with the term "administrator account". An administrator account
  * is used to centrally manage multiple accounts. In the case of Detective, the
  * administrator account manages the accounts in their behavior graph.</p>
@@ -499,7 +499,7 @@ class AWS_DETECTIVE_API DetectiveClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Detective investigations lets you investigate IAM users and IAM roles using
+   * <p> Detective investigations lets you investigate IAM users and IAM roles using
    * indicators of compromise. An indicator of compromise (IOC) is an artifact
    * observed in or on a network, system, or environment that can (with a high level
    * of confidence) identify malicious activity or a security incident.
@@ -642,7 +642,7 @@ class AWS_DETECTIVE_API DetectiveClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Detective investigations lets you investigate IAM users and IAM roles using
+   * <p> Detective investigations lets you investigate IAM users and IAM roles using
    * indicators of compromise. An indicator of compromise (IOC) is an artifact
    * observed in or on a network, system, or environment that can (with a high level
    * of confidence) identify malicious activity or a security incident.
@@ -735,8 +735,10 @@ class AWS_DETECTIVE_API DetectiveClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Returns information about the Detective administrator account for an
-   * organization. Can only be called by the organization management
-   * account.</p><p><h3>See Also:</h3>   <a
+   * organization. Can only be called by the organization management account.</p>
+   * <p>ListOrganizationAdminAccounts is authorized on the
+   * <code>detective:ListOrganizationAdminAccount</code> identity-based
+   * action.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/detective-2018-10-26/ListOrganizationAdminAccounts">AWS
    * API Reference</a></p>
    */
@@ -823,7 +825,7 @@ class AWS_DETECTIVE_API DetectiveClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Detective investigations lets you investigate IAM users and IAM roles using
+   * <p> Detective investigations lets you investigate IAM users and IAM roles using
    * indicators of compromise. An indicator of compromise (IOC) is an artifact
    * observed in or on a network, system, or environment that can (with a high level
    * of confidence) identify malicious activity or a security incident.

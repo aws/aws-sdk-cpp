@@ -54,7 +54,7 @@ class EnvironmentS3IntegrationSource {
 
   ///@{
   /**
-   * <p>Prefix containing source code. Defaults to code/ when omitted.</p>
+   * <p>The code Prefix.</p>
    */
   inline const Aws::String& GetCodePrefix() const { return m_codePrefix; }
   inline bool CodePrefixHasBeenSet() const { return m_codePrefixHasBeenSet; }
@@ -72,8 +72,7 @@ class EnvironmentS3IntegrationSource {
 
   ///@{
   /**
-   * <p>Prefix containing customer-authored context. Defaults to context/ when
-   * omitted.</p>
+   * <p>The context Prefix.</p>
    */
   inline const Aws::String& GetContextPrefix() const { return m_contextPrefix; }
   inline bool ContextPrefixHasBeenSet() const { return m_contextPrefixHasBeenSet; }

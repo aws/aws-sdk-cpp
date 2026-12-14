@@ -38,7 +38,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The unique identifier of the updated environment.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   template <typename EnvironmentIdT = Aws::String>
@@ -55,7 +55,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The ARN of the updated environment.</p>
+   * <p>The Amazon Resource Name (ARN) of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentArn() const { return m_environmentArn; }
   template <typename EnvironmentArnT = Aws::String>
@@ -72,7 +72,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The current customer-visible name of the environment.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   template <typename NameT = Aws::String>
@@ -89,7 +89,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The current operational status of the environment.</p>
+   * <p>The current status of the resource.</p>
    */
   inline EnvironmentStatus GetStatus() const { return m_status; }
   inline void SetStatus(EnvironmentStatus value) {
@@ -104,7 +104,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>Human-readable details about the current status.</p>
+   * <p>The status Message.</p>
    */
   inline const Aws::String& GetStatusMessage() const { return m_statusMessage; }
   template <typename StatusMessageT = Aws::String>
@@ -121,8 +121,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The timestamp when the status last transitioned. Uses the existing
-   * GetEnvironment/ListEnvironments ISO-8601 wire format for this field.</p>
+   * <p>The status Updated At.</p>
    */
   inline const Aws::Utils::DateTime& GetStatusUpdatedAt() const { return m_statusUpdatedAt; }
   template <typename StatusUpdatedAtT = Aws::Utils::DateTime>
@@ -139,8 +138,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The timestamp when the environment was created. Uses the existing
-   * GetEnvironment/ListEnvironments ISO-8601 wire format for this field.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -157,9 +155,7 @@ class UpdateEnvironmentResult {
 
   ///@{
   /**
-   * <p>Type-specific state, including Collector details, the latest scan, and the
-   * pentest configuration. Read source and operating-policy settings through
-   * GetEnvironment.</p>
+   * <p>The configuration.</p>
    */
   inline const EnvironmentConfigurationDetails& GetConfiguration() const { return m_configuration; }
   template <typename ConfigurationT = EnvironmentConfigurationDetails>

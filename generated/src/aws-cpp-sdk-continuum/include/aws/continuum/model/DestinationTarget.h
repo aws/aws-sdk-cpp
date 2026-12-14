@@ -22,8 +22,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Identity only. Future providers may add union members without duplicating
- * state.</p><p><h3>See Also:</h3>   <a
+ * <p>The destination Target.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DestinationTarget">AWS
  * API Reference</a></p>
  */
@@ -36,7 +35,7 @@ class DestinationTarget {
 
   ///@{
   /**
-   * <p>The S3 object the patch is delivered to.</p>
+   * <p>The s3.</p>
    */
   inline const S3Target& GetS3() const { return m_s3; }
   inline bool S3HasBeenSet() const { return m_s3HasBeenSet; }
@@ -54,8 +53,7 @@ class DestinationTarget {
 
   ///@{
   /**
-   * <p>The GitHub repository the patch is delivered to, including the pull request
-   * once it is opened.</p>
+   * <p>The github.</p>
    */
   inline const GitHubTarget& GetGithub() const { return m_github; }
   inline bool GithubHasBeenSet() const { return m_githubHasBeenSet; }

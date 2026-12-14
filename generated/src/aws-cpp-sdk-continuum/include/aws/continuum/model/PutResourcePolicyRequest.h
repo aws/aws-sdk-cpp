@@ -33,7 +33,7 @@ class PutResourcePolicyRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The ARN of a resource in the caller's account.</p>
+   * <p>The Amazon Resource Name (ARN) of the resource.</p>
    */
   inline const Aws::String& GetArn() const { return m_arn; }
   inline bool ArnHasBeenSet() const { return m_arnHasBeenSet; }
@@ -51,10 +51,11 @@ class PutResourcePolicyRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Omit or supply an empty Statement array to clear resource-policy grants and
-   * store the canonical empty-statement policy. Cross-account access is denied;
-   * same-account access remains subject to identity policies. Use an explicit Deny
-   * statement to deny same-account principals too.</p>
+   * <p>The resource policy document to attach.</p> <p>The following example policy
+   * allows the specified AWS account (the environment account) to call
+   * <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector
+   * identified by the resource ARN. This authorizes cross-account collector data
+   * access.</p>
    */
   inline const Aws::String& GetPolicy() const { return m_policy; }
   inline bool PolicyHasBeenSet() const { return m_policyHasBeenSet; }
@@ -72,7 +73,7 @@ class PutResourcePolicyRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Optional optimistic-concurrency token for the currently observed policy.</p>
+   * <p>The identifier of the expected Revision.</p>
    */
   inline const Aws::String& GetExpectedRevisionId() const { return m_expectedRevisionId; }
   inline bool ExpectedRevisionIdHasBeenSet() const { return m_expectedRevisionIdHasBeenSet; }

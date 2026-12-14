@@ -558,6 +558,8 @@
 #include <aws/sagemaker/model/DatabaseConfigurationRollbackStatus.h>
 #include <aws/sagemaker/model/DatasetDefinition.h>
 #include <aws/sagemaker/model/DatasetSource.h>
+#include <aws/sagemaker/model/DcgmMetricLevel.h>
+#include <aws/sagemaker/model/DcgmMetrics.h>
 #include <aws/sagemaker/model/DebugHookConfig.h>
 #include <aws/sagemaker/model/DebugRuleConfiguration.h>
 #include <aws/sagemaker/model/DebugRuleEvaluationStatus.h>
@@ -848,6 +850,7 @@
 #include <aws/sagemaker/model/DetachClusterNodeVolumeResult.h>
 #include <aws/sagemaker/model/DetailedAlgorithmStatus.h>
 #include <aws/sagemaker/model/DetailedModelPackageStatus.h>
+#include <aws/sagemaker/model/DetailedObservabilityConfig.h>
 #include <aws/sagemaker/model/Device.h>
 #include <aws/sagemaker/model/DeviceDeploymentStatus.h>
 #include <aws/sagemaker/model/DeviceDeploymentSummary.h>
@@ -1019,6 +1022,8 @@
 #include <aws/sagemaker/model/HiddenSageMakerImage.h>
 #include <aws/sagemaker/model/HolidayConfigAttributes.h>
 #include <aws/sagemaker/model/HomeEfsFileSystemCreation.h>
+#include <aws/sagemaker/model/HostMetricLevel.h>
+#include <aws/sagemaker/model/HostMetrics.h>
 #include <aws/sagemaker/model/HubAccessConfig.h>
 #include <aws/sagemaker/model/HubContent.h>
 #include <aws/sagemaker/model/HubContentDependency.h>
@@ -1669,9 +1674,13 @@
 #include <aws/sagemaker/model/MoveClusterNodesRequest.h>
 #include <aws/sagemaker/model/MoveClusterNodesResult.h>
 #include <aws/sagemaker/model/MultiModelConfig.h>
+#include <aws/sagemaker/model/NcclMetricLevel.h>
+#include <aws/sagemaker/model/NcclMetrics.h>
 #include <aws/sagemaker/model/NeoVpcConfig.h>
 #include <aws/sagemaker/model/NestedFilters.h>
 #include <aws/sagemaker/model/NetworkConfig.h>
+#include <aws/sagemaker/model/NetworkMetricLevel.h>
+#include <aws/sagemaker/model/NetworkMetrics.h>
 #include <aws/sagemaker/model/NodeAdditionResult.h>
 #include <aws/sagemaker/model/NodeUnavailabilityType.h>
 #include <aws/sagemaker/model/NotebookInstanceAcceleratorType.h>

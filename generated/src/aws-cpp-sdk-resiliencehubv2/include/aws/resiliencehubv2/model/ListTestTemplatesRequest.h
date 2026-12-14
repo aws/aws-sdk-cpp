@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/resiliencehubv2/Resiliencehubv2Request.h>
 #include <aws/resiliencehubv2/Resiliencehubv2_EXPORTS.h>
+#include <aws/resiliencehubv2/model/TestTemplateSource.h>
 
 #include <utility>
 
@@ -32,6 +33,23 @@ class ListTestTemplatesRequest : public Resiliencehubv2Request {
   AWS_RESILIENCEHUBV2_API Aws::String SerializePayload() const override;
 
   AWS_RESILIENCEHUBV2_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
+
+  ///@{
+  /**
+   * <p>Filters the test templates by where they come from. If you don't specify a
+   * source, the operation returns test templates from all sources.</p>
+   */
+  inline TestTemplateSource GetSource() const { return m_source; }
+  inline bool SourceHasBeenSet() const { return m_sourceHasBeenSet; }
+  inline void SetSource(TestTemplateSource value) {
+    m_sourceHasBeenSet = true;
+    m_source = value;
+  }
+  inline ListTestTemplatesRequest& WithSource(TestTemplateSource value) {
+    SetSource(value);
+    return *this;
+  }
+  ///@}
 
   ///@{
 
@@ -63,9 +81,12 @@ class ListTestTemplatesRequest : public Resiliencehubv2Request {
   }
   ///@}
  private:
+  TestTemplateSource m_source{TestTemplateSource::NOT_SET};
+
   int m_maxResults{0};
 
   Aws::String m_nextToken;
+  bool m_sourceHasBeenSet = false;
   bool m_maxResultsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
 };

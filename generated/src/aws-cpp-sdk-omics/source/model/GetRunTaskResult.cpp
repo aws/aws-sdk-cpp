@@ -90,6 +90,14 @@ GetRunTaskResult& GetRunTaskResult::operator=(const Aws::AmazonWebServiceResult<
     m_uuid = jsonValue.GetString("uuid");
     m_uuidHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("networkingMode")) {
+    m_networkingMode = NetworkingModeMapper::GetNetworkingModeForName(jsonValue.GetString("networkingMode"));
+    m_networkingModeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("configuration")) {
+    m_configuration = jsonValue.GetObject("configuration");
+    m_configurationHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

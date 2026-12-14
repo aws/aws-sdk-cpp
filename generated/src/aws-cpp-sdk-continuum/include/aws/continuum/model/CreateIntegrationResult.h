@@ -38,7 +38,7 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>Unique identifier of the created integration.</p>
+   * <p>Unique identifier of a Continuum integration.</p>
    */
   inline const Aws::String& GetIntegrationId() const { return m_integrationId; }
   template <typename IntegrationIdT = Aws::String>
@@ -55,7 +55,8 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>ARN of the created integration.</p>
+   * <p>ARN of a Continuum integration, of the form
+   * <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>
    */
   inline const Aws::String& GetIntegrationArn() const { return m_integrationArn; }
   template <typename IntegrationArnT = Aws::String>
@@ -72,7 +73,7 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>Time at which the integration was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -89,9 +90,8 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>Identifier of the customer managed KMS key, in key ARN form, resolved from
-   * the request's kmsKeyId. As in KMS responses, the key ID is returned as the key
-   * ARN. Present only when the request supplied kmsKeyId.</p>
+   * <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN,
+   * alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
    */
   inline const Aws::String& GetKmsKeyId() const { return m_kmsKeyId; }
   template <typename KmsKeyIdT = Aws::String>
@@ -108,7 +108,10 @@ class CreateIntegrationResult {
 
   ///@{
   /**
-   * <p>The tags on the integration.</p>
+   * <p>The tags on a resource, as a map of tag keys to tag values. A resource
+   * carries at most 50 tags of your own, plus up to 3
+   * <code>aws:cloudformation:</code> tags when a CloudFormation stack creates
+   * it.</p>
    */
   inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
   template <typename TagsT = Aws::Map<Aws::String, Aws::String>>

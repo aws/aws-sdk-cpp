@@ -83,6 +83,26 @@ class EncryptDataResult {
   ///@}
 
   ///@{
+  /**
+   * <p>This is the random value used to derive the data session key. Amazon Web
+   * Services Payment Cryptography returns it only when
+   * <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a
+   * <code>RandomValue</code> in the request, this is the same value.</p>
+   */
+  inline const Aws::String& GetRandomValue() const { return m_randomValue; }
+  template <typename RandomValueT = Aws::String>
+  void SetRandomValue(RandomValueT&& value) {
+    m_randomValueHasBeenSet = true;
+    m_randomValue = std::forward<RandomValueT>(value);
+  }
+  template <typename RandomValueT = Aws::String>
+  EncryptDataResult& WithRandomValue(RandomValueT&& value) {
+    SetRandomValue(std::forward<RandomValueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -105,11 +125,14 @@ class EncryptDataResult {
 
   Aws::String m_cipherText;
 
+  Aws::String m_randomValue;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_keyArnHasBeenSet = false;
   bool m_keyCheckValueHasBeenSet = false;
   bool m_cipherTextHasBeenSet = false;
+  bool m_randomValueHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

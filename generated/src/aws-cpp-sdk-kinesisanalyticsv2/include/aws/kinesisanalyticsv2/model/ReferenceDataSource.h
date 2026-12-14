@@ -57,10 +57,10 @@ class ReferenceDataSource {
 
   ///@{
   /**
-   * <p>Identifies the S3 bucket and object that contains the reference data. A
+   * <p>Identifies the S3 bucket and object that contains the reference data. <p>A
    * SQL-based Kinesis Data Analytics application loads reference data only once. If
    * the data changes, you call the <a>UpdateApplication</a> operation to trigger
-   * reloading of data into your application. </p>
+   * reloading of data into your application. </p></p>
    */
   inline const S3ReferenceDataSource& GetS3ReferenceDataSource() const { return m_s3ReferenceDataSource; }
   inline bool S3ReferenceDataSourceHasBeenSet() const { return m_s3ReferenceDataSourceHasBeenSet; }
