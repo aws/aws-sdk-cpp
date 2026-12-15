@@ -96,6 +96,7 @@ std::shared_ptr<ICredentialsProvider> CreateCrtProfileProvider(
 
   proxy_env_var_settings proxyOptions;
   AWS_ZERO_STRUCT(proxyOptions);
+  Aws::Crt::Http::ProxyEnvVarOptions proxyConfig{};
   if (credentialsConfig) {
     options.profile_name_override = aws_byte_cursor_from_c_str(credentialsConfig->profile.c_str());
     options.bootstrap = Aws::GetDefaultClientBootstrap()->GetUnderlyingHandle();
@@ -104,7 +105,6 @@ std::shared_ptr<ICredentialsProvider> CreateCrtProfileProvider(
       options.tls_ctx = tlsOptions->GetUnderlyingHandle()->ctx;
     }
     if (credentialsConfig->allowSystemProxy) {
-      Aws::Crt::Http::ProxyEnvVarOptions proxyConfig{};
       proxyConfig.proxyEnvVarType = Aws::Crt::Http::ProxyEnvVarType::Enabled;
       proxyConfig.connectionType = Aws::Crt::Http::AwsHttpProxyConnectionType::Legacy;
       if (tlsOptions) {
