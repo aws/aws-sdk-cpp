@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
+#include <aws/sagemaker/model/PartnerAppEventBridgeConfiguration.h>
 #include <aws/sagemaker/model/RoleGroupAssignment.h>
 
 #include <utility>
@@ -142,6 +143,26 @@ class PartnerAppConfig {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes
+   * alert events to. Supported only for Comet apps. If you don't specify this
+   * parameter, the app publishes to the default event bus in your account.</p>
+   */
+  inline const PartnerAppEventBridgeConfiguration& GetEventBridgeConfiguration() const { return m_eventBridgeConfiguration; }
+  inline bool EventBridgeConfigurationHasBeenSet() const { return m_eventBridgeConfigurationHasBeenSet; }
+  template <typename EventBridgeConfigurationT = PartnerAppEventBridgeConfiguration>
+  void SetEventBridgeConfiguration(EventBridgeConfigurationT&& value) {
+    m_eventBridgeConfigurationHasBeenSet = true;
+    m_eventBridgeConfiguration = std::forward<EventBridgeConfigurationT>(value);
+  }
+  template <typename EventBridgeConfigurationT = PartnerAppEventBridgeConfiguration>
+  PartnerAppConfig& WithEventBridgeConfiguration(EventBridgeConfigurationT&& value) {
+    SetEventBridgeConfiguration(std::forward<EventBridgeConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Aws::String> m_adminUsers;
 
@@ -150,10 +171,13 @@ class PartnerAppConfig {
   Aws::Vector<Aws::String> m_assignedGroupPatterns;
 
   Aws::Vector<RoleGroupAssignment> m_roleGroupAssignments;
+
+  PartnerAppEventBridgeConfiguration m_eventBridgeConfiguration;
   bool m_adminUsersHasBeenSet = false;
   bool m_argumentsHasBeenSet = false;
   bool m_assignedGroupPatternsHasBeenSet = false;
   bool m_roleGroupAssignmentsHasBeenSet = false;
+  bool m_eventBridgeConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

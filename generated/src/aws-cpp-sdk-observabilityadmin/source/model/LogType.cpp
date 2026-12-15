@@ -27,6 +27,7 @@ static const int ALB_HEALTH_CHECK_LOGS_HASH = HashingUtils::HashString("ALB_HEAL
 static const int FLOW_LOGS_HASH = HashingUtils::HashString("FLOW_LOGS");
 static const int ALERT_LOGS_HASH = HashingUtils::HashString("ALERT_LOGS");
 static const int TLS_LOGS_HASH = HashingUtils::HashString("TLS_LOGS");
+static const int AWS_CONFIG_CONFIGURATION_ITEM_LOGS_HASH = HashingUtils::HashString("AWS_CONFIG_CONFIGURATION_ITEM_LOGS");
 
 LogType GetLogTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -54,6 +55,8 @@ LogType GetLogTypeForName(const Aws::String& name) {
     return LogType::ALERT_LOGS;
   } else if (hashCode == TLS_LOGS_HASH) {
     return LogType::TLS_LOGS;
+  } else if (hashCode == AWS_CONFIG_CONFIGURATION_ITEM_LOGS_HASH) {
+    return LogType::AWS_CONFIG_CONFIGURATION_ITEM_LOGS;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -92,6 +95,8 @@ Aws::String GetNameForLogType(LogType enumValue) {
       return "ALERT_LOGS";
     case LogType::TLS_LOGS:
       return "TLS_LOGS";
+    case LogType::AWS_CONFIG_CONFIGURATION_ITEM_LOGS:
+      return "AWS_CONFIG_CONFIGURATION_ITEM_LOGS";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

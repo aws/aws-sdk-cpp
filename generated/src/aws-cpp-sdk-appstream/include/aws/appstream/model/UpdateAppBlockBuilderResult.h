@@ -29,7 +29,9 @@ class UpdateAppBlockBuilderResult {
   AWS_APPSTREAM_API UpdateAppBlockBuilderResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
 
   ///@{
-
+  /**
+   * <p>The app block builder.</p>
+   */
   inline const AppBlockBuilder& GetAppBlockBuilder() const { return m_appBlockBuilder; }
   template <typename AppBlockBuilderT = AppBlockBuilder>
   void SetAppBlockBuilder(AppBlockBuilderT&& value) {

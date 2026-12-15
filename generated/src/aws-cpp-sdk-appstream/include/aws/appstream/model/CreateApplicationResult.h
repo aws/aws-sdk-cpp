@@ -29,7 +29,9 @@ class CreateApplicationResult {
   AWS_APPSTREAM_API CreateApplicationResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
 
   ///@{
-
+  /**
+   * <p>The application.</p>
+   */
   inline const Application& GetApplication() const { return m_application; }
   template <typename ApplicationT = Application>
   void SetApplication(ApplicationT&& value) {

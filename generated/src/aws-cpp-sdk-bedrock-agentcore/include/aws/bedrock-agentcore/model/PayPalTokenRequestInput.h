@@ -17,9 +17,10 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>PayPal token request. Takes no parameters. The service mints a short-lived
- * OAuth2 bearer from the credential provider's PayPal client ID and client
- * secret.</p><p><h3>See Also:</h3>   <a
+ * <p>PayPal token request parameters. This structure has no members. Set it to
+ * request a short-lived PayPal OAuth 2.0 access token, which the service creates
+ * from the client ID and client secret that the payment credential provider
+ * stores.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PayPalTokenRequestInput">AWS
  * API Reference</a></p>
  */

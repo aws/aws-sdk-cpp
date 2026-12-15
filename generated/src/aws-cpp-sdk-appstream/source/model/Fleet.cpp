@@ -559,17 +559,17 @@ Fleet& Fleet::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
                 m_maxSessionsPerInstanceHasBeenSet = true;
               }
 
-              else if (initialKeyStr == "RootVolumeConfig") {
-                m_rootVolumeConfig = VolumeConfig(decoder);
-                m_rootVolumeConfigHasBeenSet = true;
-              }
-
               else if (initialKeyStr == "DisableIMDSV1") {
                 auto val = decoder->PopNextBooleanVal();
                 if (val.has_value()) {
                   m_disableIMDSV1 = val.value();
                 }
                 m_disableIMDSV1HasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "RootVolumeConfig") {
+                m_rootVolumeConfig = VolumeConfig(decoder);
+                m_rootVolumeConfigHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -1125,17 +1125,17 @@ Fleet& Fleet::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
               m_maxSessionsPerInstanceHasBeenSet = true;
             }
 
-            else if (initialKeyStr == "RootVolumeConfig") {
-              m_rootVolumeConfig = VolumeConfig(decoder);
-              m_rootVolumeConfigHasBeenSet = true;
-            }
-
             else if (initialKeyStr == "DisableIMDSV1") {
               auto val = decoder->PopNextBooleanVal();
               if (val.has_value()) {
                 m_disableIMDSV1 = val.value();
               }
               m_disableIMDSV1HasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "RootVolumeConfig") {
+              m_rootVolumeConfig = VolumeConfig(decoder);
+              m_rootVolumeConfigHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -1227,10 +1227,10 @@ void Fleet::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_maxSessionsPerInstanceHasBeenSet) {
     mapSize++;
   }
-  if (m_rootVolumeConfigHasBeenSet) {
+  if (m_disableIMDSV1HasBeenSet) {
     mapSize++;
   }
-  if (m_disableIMDSV1HasBeenSet) {
+  if (m_rootVolumeConfigHasBeenSet) {
     mapSize++;
   }
 
@@ -1370,14 +1370,14 @@ void Fleet::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     (m_maxSessionsPerInstance >= 0) ? encoder.WriteUInt(m_maxSessionsPerInstance) : encoder.WriteNegInt(m_maxSessionsPerInstance);
   }
 
-  if (m_rootVolumeConfigHasBeenSet) {
-    encoder.WriteText(Aws::Crt::ByteCursorFromCString("RootVolumeConfig"));
-    m_rootVolumeConfig.CborEncode(encoder);
-  }
-
   if (m_disableIMDSV1HasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("DisableIMDSV1"));
     encoder.WriteBool(m_disableIMDSV1);
+  }
+
+  if (m_rootVolumeConfigHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("RootVolumeConfig"));
+    m_rootVolumeConfig.CborEncode(encoder);
   }
 }
 

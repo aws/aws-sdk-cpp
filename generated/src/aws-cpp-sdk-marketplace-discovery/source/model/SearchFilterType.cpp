@@ -29,6 +29,7 @@ static const int PRODUCT_ID_HASH = HashingUtils::HashString("PRODUCT_ID");
 static const int SPECIALIZATION_HASH = HashingUtils::HashString("SPECIALIZATION");
 static const int SPECIALIZATION_CATEGORY_HASH = HashingUtils::HashString("SPECIALIZATION_CATEGORY");
 static const int SELLER_ENGAGEMENT_HASH = HashingUtils::HashString("SELLER_ENGAGEMENT");
+static const int PAYMENT_PROTOCOL_HASH = HashingUtils::HashString("PAYMENT_PROTOCOL");
 static const int TRUST_CENTER_HASH = HashingUtils::HashString("TRUST_CENTER");
 
 SearchFilterType GetSearchFilterTypeForName(const Aws::String& name) {
@@ -61,6 +62,8 @@ SearchFilterType GetSearchFilterTypeForName(const Aws::String& name) {
     return SearchFilterType::SPECIALIZATION_CATEGORY;
   } else if (hashCode == SELLER_ENGAGEMENT_HASH) {
     return SearchFilterType::SELLER_ENGAGEMENT;
+  } else if (hashCode == PAYMENT_PROTOCOL_HASH) {
+    return SearchFilterType::PAYMENT_PROTOCOL;
   } else if (hashCode == TRUST_CENTER_HASH) {
     return SearchFilterType::TRUST_CENTER;
   }
@@ -105,6 +108,8 @@ Aws::String GetNameForSearchFilterType(SearchFilterType enumValue) {
       return "SPECIALIZATION_CATEGORY";
     case SearchFilterType::SELLER_ENGAGEMENT:
       return "SELLER_ENGAGEMENT";
+    case SearchFilterType::PAYMENT_PROTOCOL:
+      return "PAYMENT_PROTOCOL";
     case SearchFilterType::TRUST_CENTER:
       return "TRUST_CENTER";
     default:

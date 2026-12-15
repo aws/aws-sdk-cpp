@@ -4,7 +4,6 @@
  */
 
 #pragma once
-#include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/marketplace-discovery/MarketplaceDiscovery_EXPORTS.h>
@@ -20,21 +19,27 @@
 #include <utility>
 
 namespace Aws {
-template <typename RESULT_TYPE>
-class AmazonWebServiceResult;
-
 namespace Utils {
 namespace Json {
 class JsonValue;
+class JsonView;
 }  // namespace Json
 }  // namespace Utils
 namespace MarketplaceDiscovery {
 namespace Model {
+
+/**
+ * <p>Information about a product. It has the same fields as the
+ * <code>GetProduct</code> output.</p><p><h3>See Also:</h3>   <a
+ * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetProductResult">AWS
+ * API Reference</a></p>
+ */
 class GetProductResult {
  public:
   AWS_MARKETPLACEDISCOVERY_API GetProductResult() = default;
-  AWS_MARKETPLACEDISCOVERY_API GetProductResult(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
-  AWS_MARKETPLACEDISCOVERY_API GetProductResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
+  AWS_MARKETPLACEDISCOVERY_API GetProductResult(Aws::Utils::Json::JsonView jsonValue);
+  AWS_MARKETPLACEDISCOVERY_API GetProductResult& operator=(Aws::Utils::Json::JsonView jsonValue);
+  AWS_MARKETPLACEDISCOVERY_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
   /**
@@ -43,6 +48,7 @@ class GetProductResult {
    * <code>Locale</code> for details.</p>
    */
   inline const Aws::String& GetLocale() const { return m_locale; }
+  inline bool LocaleHasBeenSet() const { return m_localeHasBeenSet; }
   template <typename LocaleT = Aws::String>
   void SetLocale(LocaleT&& value) {
     m_localeHasBeenSet = true;
@@ -60,6 +66,7 @@ class GetProductResult {
    * <p>The unique identifier of the product.</p>
    */
   inline const Aws::String& GetProductId() const { return m_productId; }
+  inline bool ProductIdHasBeenSet() const { return m_productIdHasBeenSet; }
   template <typename ProductIdT = Aws::String>
   void SetProductId(ProductIdT&& value) {
     m_productIdHasBeenSet = true;
@@ -77,6 +84,7 @@ class GetProductResult {
    * <p>The name of the catalog that the product belongs to.</p>
    */
   inline const Aws::String& GetCatalog() const { return m_catalog; }
+  inline bool CatalogHasBeenSet() const { return m_catalogHasBeenSet; }
   template <typename CatalogT = Aws::String>
   void SetCatalog(CatalogT&& value) {
     m_catalogHasBeenSet = true;
@@ -94,6 +102,7 @@ class GetProductResult {
    * <p>The human-readable display name of the product.</p>
    */
   inline const Aws::String& GetProductName() const { return m_productName; }
+  inline bool ProductNameHasBeenSet() const { return m_productNameHasBeenSet; }
   template <typename ProductNameT = Aws::String>
   void SetProductName(ProductNameT&& value) {
     m_productNameHasBeenSet = true;
@@ -111,6 +120,7 @@ class GetProductResult {
    * <p>The entity who manufactured the product.</p>
    */
   inline const SellerInformation& GetManufacturer() const { return m_manufacturer; }
+  inline bool ManufacturerHasBeenSet() const { return m_manufacturerHasBeenSet; }
   template <typename ManufacturerT = SellerInformation>
   void SetManufacturer(ManufacturerT&& value) {
     m_manufacturerHasBeenSet = true;
@@ -128,6 +138,7 @@ class GetProductResult {
    * <p>Specifies whether the product is deployed on AWS infrastructure.</p>
    */
   inline DeployedOnAwsStatus GetDeployedOnAws() const { return m_deployedOnAws; }
+  inline bool DeployedOnAwsHasBeenSet() const { return m_deployedOnAwsHasBeenSet; }
   inline void SetDeployedOnAws(DeployedOnAwsStatus value) {
     m_deployedOnAwsHasBeenSet = true;
     m_deployedOnAws = value;
@@ -143,6 +154,7 @@ class GetProductResult {
    * <p>A 1–3 sentence summary describing the key aspects of the product.</p>
    */
   inline const Aws::String& GetShortDescription() const { return m_shortDescription; }
+  inline bool ShortDescriptionHasBeenSet() const { return m_shortDescriptionHasBeenSet; }
   template <typename ShortDescriptionT = Aws::String>
   void SetShortDescription(ShortDescriptionT&& value) {
     m_shortDescriptionHasBeenSet = true;
@@ -160,6 +172,7 @@ class GetProductResult {
    * <p>A detailed description of what the product does, in paragraph format.</p>
    */
   inline const Aws::String& GetLongDescription() const { return m_longDescription; }
+  inline bool LongDescriptionHasBeenSet() const { return m_longDescriptionHasBeenSet; }
   template <typename LongDescriptionT = Aws::String>
   void SetLongDescription(LongDescriptionT&& value) {
     m_longDescriptionHasBeenSet = true;
@@ -177,6 +190,7 @@ class GetProductResult {
    * <p>The URL of the logo thumbnail image for the product.</p>
    */
   inline const Aws::String& GetLogoThumbnailUrl() const { return m_logoThumbnailUrl; }
+  inline bool LogoThumbnailUrlHasBeenSet() const { return m_logoThumbnailUrlHasBeenSet; }
   template <typename LogoThumbnailUrlT = Aws::String>
   void SetLogoThumbnailUrl(LogoThumbnailUrlT&& value) {
     m_logoThumbnailUrlHasBeenSet = true;
@@ -196,6 +210,7 @@ class GetProductResult {
    * Container.</p>
    */
   inline const Aws::Vector<FulfillmentOptionSummary>& GetFulfillmentOptionSummaries() const { return m_fulfillmentOptionSummaries; }
+  inline bool FulfillmentOptionSummariesHasBeenSet() const { return m_fulfillmentOptionSummariesHasBeenSet; }
   template <typename FulfillmentOptionSummariesT = Aws::Vector<FulfillmentOptionSummary>>
   void SetFulfillmentOptionSummaries(FulfillmentOptionSummariesT&& value) {
     m_fulfillmentOptionSummariesHasBeenSet = true;
@@ -219,6 +234,7 @@ class GetProductResult {
    * <p>The categories that classify this product into logical groups.</p>
    */
   inline const Aws::Vector<Category>& GetCategories() const { return m_categories; }
+  inline bool CategoriesHasBeenSet() const { return m_categoriesHasBeenSet; }
   template <typename CategoriesT = Aws::Vector<Category>>
   void SetCategories(CategoriesT&& value) {
     m_categoriesHasBeenSet = true;
@@ -242,6 +258,7 @@ class GetProductResult {
    * <p>A list of key features that the product offers to customers.</p>
    */
   inline const Aws::Vector<Aws::String>& GetHighlights() const { return m_highlights; }
+  inline bool HighlightsHasBeenSet() const { return m_highlightsHasBeenSet; }
   template <typename HighlightsT = Aws::Vector<Aws::String>>
   void SetHighlights(HighlightsT&& value) {
     m_highlightsHasBeenSet = true;
@@ -266,6 +283,7 @@ class GetProductResult {
    * images and videos.</p>
    */
   inline const Aws::Vector<PromotionalMedia>& GetPromotionalMedia() const { return m_promotionalMedia; }
+  inline bool PromotionalMediaHasBeenSet() const { return m_promotionalMediaHasBeenSet; }
   template <typename PromotionalMediaT = Aws::Vector<PromotionalMedia>>
   void SetPromotionalMedia(PromotionalMediaT&& value) {
     m_promotionalMediaHasBeenSet = true;
@@ -291,6 +309,7 @@ class GetProductResult {
    * instructions.</p>
    */
   inline const Aws::Vector<Resource>& GetResources() const { return m_resources; }
+  inline bool ResourcesHasBeenSet() const { return m_resourcesHasBeenSet; }
   template <typename ResourcesT = Aws::Vector<Resource>>
   void SetResources(ResourcesT&& value) {
     m_resourcesHasBeenSet = true;
@@ -315,6 +334,7 @@ class GetProductResult {
    * private offer, or requesting a demo.</p>
    */
   inline const Aws::Vector<SellerEngagement>& GetSellerEngagements() const { return m_sellerEngagements; }
+  inline bool SellerEngagementsHasBeenSet() const { return m_sellerEngagementsHasBeenSet; }
   template <typename SellerEngagementsT = Aws::Vector<SellerEngagement>>
   void SetSellerEngagements(SellerEngagementsT&& value) {
     m_sellerEngagementsHasBeenSet = true;
@@ -338,6 +358,7 @@ class GetProductResult {
    * <p>The default listing identifier associated with the product.</p>
    */
   inline const Aws::String& GetListingId() const { return m_listingId; }
+  inline bool ListingIdHasBeenSet() const { return m_listingIdHasBeenSet; }
   template <typename ListingIdT = Aws::String>
   void SetListingId(ListingIdT&& value) {
     m_listingIdHasBeenSet = true;
@@ -357,6 +378,7 @@ class GetProductResult {
    * empty when no special purchase conditions apply.</p>
    */
   inline const Aws::Vector<PurchaseIndicator>& GetPurchaseIndicators() const { return m_purchaseIndicators; }
+  inline bool PurchaseIndicatorsHasBeenSet() const { return m_purchaseIndicatorsHasBeenSet; }
   template <typename PurchaseIndicatorsT = Aws::Vector<PurchaseIndicator>>
   void SetPurchaseIndicators(PurchaseIndicatorsT&& value) {
     m_purchaseIndicatorsHasBeenSet = true;
@@ -374,23 +396,6 @@ class GetProductResult {
     return *this;
   }
   ///@}
-
-  ///@{
-
-  inline const Aws::String& GetRequestId() const { return m_requestId; }
-  template <typename RequestIdT = Aws::String>
-  void SetRequestId(RequestIdT&& value) {
-    m_requestIdHasBeenSet = true;
-    m_requestId = std::forward<RequestIdT>(value);
-  }
-  template <typename RequestIdT = Aws::String>
-  GetProductResult& WithRequestId(RequestIdT&& value) {
-    SetRequestId(std::forward<RequestIdT>(value));
-    return *this;
-  }
-  ///@}
-  inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
-
  private:
   Aws::String m_locale;
 
@@ -425,9 +430,6 @@ class GetProductResult {
   Aws::String m_listingId;
 
   Aws::Vector<PurchaseIndicator> m_purchaseIndicators;
-
-  Aws::String m_requestId;
-  Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_localeHasBeenSet = false;
   bool m_productIdHasBeenSet = false;
   bool m_catalogHasBeenSet = false;
@@ -445,7 +447,6 @@ class GetProductResult {
   bool m_sellerEngagementsHasBeenSet = false;
   bool m_listingIdHasBeenSet = false;
   bool m_purchaseIndicatorsHasBeenSet = false;
-  bool m_requestIdHasBeenSet = false;
 };
 
 }  // namespace Model

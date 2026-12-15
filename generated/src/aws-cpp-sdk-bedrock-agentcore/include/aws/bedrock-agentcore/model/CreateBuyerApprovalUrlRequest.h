@@ -16,7 +16,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Request structure for creating a Buyer Approval URL.</p><p><h3>See Also:</h3>
+ * <p>Request structure for creating a buyer approval URL.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrlRequest">AWS
  * API Reference</a></p>
@@ -91,7 +91,7 @@ class CreateBuyerApprovalUrlRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The ID of the payment intent whose current version requires approval.</p>
+   * <p>The ID of the payment intent whose current version the buyer approves.</p>
    */
   inline const Aws::String& GetPaymentIntentId() const { return m_paymentIntentId; }
   inline bool PaymentIntentIdHasBeenSet() const { return m_paymentIntentIdHasBeenSet; }
@@ -109,7 +109,8 @@ class CreateBuyerApprovalUrlRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The exact origin that is permitted to embed the Buyer Approval widget.</p>
+   * <p>The exact origin of the web page that is permitted to embed the buyer
+   * approval widget.</p>
    */
   inline const Aws::String& GetParentOrigin() const { return m_parentOrigin; }
   inline bool ParentOriginHasBeenSet() const { return m_parentOriginHasBeenSet; }
@@ -127,7 +128,9 @@ class CreateBuyerApprovalUrlRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>Idempotency token used to replay the original created URL response.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request. A retry with the same token returns the original
+   * URL.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

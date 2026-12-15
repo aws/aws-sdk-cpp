@@ -63,33 +63,12 @@ class GetApplicationRequest : public SsmSapRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The Amazon Resource Name (ARN) of the application registry.</p>
-   */
-  inline const Aws::String& GetAppRegistryArn() const { return m_appRegistryArn; }
-  inline bool AppRegistryArnHasBeenSet() const { return m_appRegistryArnHasBeenSet; }
-  template <typename AppRegistryArnT = Aws::String>
-  void SetAppRegistryArn(AppRegistryArnT&& value) {
-    m_appRegistryArnHasBeenSet = true;
-    m_appRegistryArn = std::forward<AppRegistryArnT>(value);
-  }
-  template <typename AppRegistryArnT = Aws::String>
-  GetApplicationRequest& WithAppRegistryArn(AppRegistryArnT&& value) {
-    SetAppRegistryArn(std::forward<AppRegistryArnT>(value));
-    return *this;
-  }
-  ///@}
  private:
   Aws::String m_applicationId;
 
   Aws::String m_applicationArn;
-
-  Aws::String m_appRegistryArn;
   bool m_applicationIdHasBeenSet = false;
   bool m_applicationArnHasBeenSet = false;
-  bool m_appRegistryArnHasBeenSet = false;
 };
 
 }  // namespace Model

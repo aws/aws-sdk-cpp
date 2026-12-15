@@ -112,17 +112,18 @@ class SearchFacetsRequest : public MarketplaceDiscoveryRequest {
    * <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p>
    * <code>SINGLE_PRODUCT</code> for single-product listings and
    * <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd>
-   * <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or
-   * <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such
-   * as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd>
-   * <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd>
-   * <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values,
-   * such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd>
-   * <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd>
-   * <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category
-   * identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value
-   * <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd>
-   * </dl>
+   * <dt>PAYMENT_PROTOCOL</dt> <dd> <p> <code>PaymentProtocolType</code> values, such
+   * as <code>X402</code>.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models,
+   * such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt>
+   * <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or
+   * <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher
+   * identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>
+   * <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or
+   * <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd>
+   * <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd>
+   * <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd>
+   * <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a
+   * trust center.</p> </dd> </dl>
    */
   inline const Aws::Vector<SearchFacetType>& GetFacetTypes() const { return m_facetTypes; }
   inline bool FacetTypesHasBeenSet() const { return m_facetTypesHasBeenSet; }

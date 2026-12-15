@@ -362,6 +362,27 @@ class CreateImageBuilderRequest : public AppStreamRequest {
 
   ///@{
   /**
+   * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and
+   * enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
+   * <p>Starting July 8, 2026, resources created with compatible images default to
+   * IMDSv2 only when this parameter is not explicitly set. A compatible image uses a
+   * base image or managed image update released on or after January 16, 2024. To
+   * retain IMDSv1 access, explicitly set this parameter to false.</p>
+   */
+  inline bool GetDisableIMDSV1() const { return m_disableIMDSV1; }
+  inline bool DisableIMDSV1HasBeenSet() const { return m_disableIMDSV1HasBeenSet; }
+  inline void SetDisableIMDSV1(bool value) {
+    m_disableIMDSV1HasBeenSet = true;
+    m_disableIMDSV1 = value;
+  }
+  inline CreateImageBuilderRequest& WithDisableIMDSV1(bool value) {
+    SetDisableIMDSV1(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The list of license included applications to install on the image builder
    * during creation.</p> <p>Possible values include the following:</p> <ul> <li>
    * <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li>
@@ -460,26 +481,6 @@ class CreateImageBuilderRequest : public AppStreamRequest {
 
   ///@{
   /**
-   * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and
-   * enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
-   * <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are
-   * running the agent version or managed image update released on or after January
-   * 16, 2024 to support IMDSv2 enforcement.</p>
-   */
-  inline bool GetDisableIMDSV1() const { return m_disableIMDSV1; }
-  inline bool DisableIMDSV1HasBeenSet() const { return m_disableIMDSV1HasBeenSet; }
-  inline void SetDisableIMDSV1(bool value) {
-    m_disableIMDSV1HasBeenSet = true;
-    m_disableIMDSV1 = value;
-  }
-  inline CreateImageBuilderRequest& WithDisableIMDSV1(bool value) {
-    SetDisableIMDSV1(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The configuration for agent access on the image builder. If specified, agent
    * access is enabled for the image builder.</p>
    */
@@ -525,11 +526,11 @@ class CreateImageBuilderRequest : public AppStreamRequest {
 
   VolumeConfig m_rootVolumeConfig;
 
+  bool m_disableIMDSV1{false};
+
   Aws::Vector<Aws::String> m_softwaresToInstall;
 
   Aws::Vector<Aws::String> m_softwaresToUninstall;
-
-  bool m_disableIMDSV1{false};
 
   ImageBuilderAgentAccessConfig m_agentAccessConfig;
   bool m_nameHasBeenSet = false;
@@ -546,9 +547,9 @@ class CreateImageBuilderRequest : public AppStreamRequest {
   bool m_tagsHasBeenSet = false;
   bool m_accessEndpointsHasBeenSet = false;
   bool m_rootVolumeConfigHasBeenSet = false;
+  bool m_disableIMDSV1HasBeenSet = false;
   bool m_softwaresToInstallHasBeenSet = false;
   bool m_softwaresToUninstallHasBeenSet = false;
-  bool m_disableIMDSV1HasBeenSet = false;
   bool m_agentAccessConfigHasBeenSet = false;
 };
 

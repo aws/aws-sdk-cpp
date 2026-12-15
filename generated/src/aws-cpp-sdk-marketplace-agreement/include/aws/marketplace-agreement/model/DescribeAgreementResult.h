@@ -145,7 +145,7 @@ class DescribeAgreementResult {
   ///@{
   /**
    * <p>The type of agreement. Values are <code>PurchaseAgreement</code> or
-   * <code>VendorInsightsAgreement</code>.</p>
+   * <code>PrincipalPurchaseAgreement</code>.</p>
    */
   inline const Aws::String& GetAgreementType() const { return m_agreementType; }
   template <typename AgreementTypeT = Aws::String>

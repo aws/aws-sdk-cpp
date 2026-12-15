@@ -10,7 +10,7 @@
 namespace Aws {
 namespace MarketplaceDiscovery {
 namespace Model {
-enum class PurchaseOptionType { NOT_SET, OFFER, OFFERSET };
+enum class PurchaseOptionType { NOT_SET, OFFER, OFFERSET, PRINCIPAL_OFFER };
 
 namespace PurchaseOptionTypeMapper {
 AWS_MARKETPLACEDISCOVERY_API PurchaseOptionType GetPurchaseOptionTypeForName(const Aws::String& name);

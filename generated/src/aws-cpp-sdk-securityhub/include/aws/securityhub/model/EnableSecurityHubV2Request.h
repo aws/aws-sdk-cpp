@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/securityhub/SecurityHubRequest.h>
 #include <aws/securityhub/SecurityHub_EXPORTS.h>
+#include <aws/securityhub/model/SecurityHubPlan.h>
 
 #include <utility>
 
@@ -52,9 +53,40 @@ class EnableSecurityHubV2Request : public SecurityHubRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Security Hub plan to enable for the account in the current Amazon Web
+   * Services Region. Valid values are the following:</p> <ul> <li> <p>
+   * <code>SECURITYHUB</code> - The standard Security Hub plan.</p> </li> <li> <p>
+   * <code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which
+   * includes opt-in capabilities you can use, such as network scanning
+   * (<code>NETWORK_SCANNING</code>), that aren't available with the
+   * <code>SECURITYHUB</code> plan.</p> </li> </ul> <p>If you omit this parameter,
+   * the default is <code>SECURITYHUB_ESSENTIALS</code>.</p> <p>If Security Hub is
+   * already enabled with a different plan, the request fails with a
+   * <code>ConflictException</code>. To change the plan of an enabled account, use
+   * <code>UpdateSecurityHubV2</code>. If an organization policy sets a plan for the
+   * account in the current Amazon Web Services Region, the plan that you specify
+   * must match it.</p>
+   */
+  inline SecurityHubPlan GetSecurityHubPlan() const { return m_securityHubPlan; }
+  inline bool SecurityHubPlanHasBeenSet() const { return m_securityHubPlanHasBeenSet; }
+  inline void SetSecurityHubPlan(SecurityHubPlan value) {
+    m_securityHubPlanHasBeenSet = true;
+    m_securityHubPlan = value;
+  }
+  inline EnableSecurityHubV2Request& WithSecurityHubPlan(SecurityHubPlan value) {
+    SetSecurityHubPlan(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Map<Aws::String, Aws::String> m_tags;
+
+  SecurityHubPlan m_securityHubPlan{SecurityHubPlan::NOT_SET};
   bool m_tagsHasBeenSet = false;
+  bool m_securityHubPlanHasBeenSet = false;
 };
 
 }  // namespace Model

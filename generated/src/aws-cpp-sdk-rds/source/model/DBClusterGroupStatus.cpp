@@ -20,6 +20,7 @@ static const int available_HASH = HashingUtils::HashString("available");
 static const int deleting_HASH = HashingUtils::HashString("deleting");
 static const int modifying_HASH = HashingUtils::HashString("modifying");
 static const int incompatible_restore_HASH = HashingUtils::HashString("incompatible-restore");
+static const int upgrading_HASH = HashingUtils::HashString("upgrading");
 
 DBClusterGroupStatus GetDBClusterGroupStatusForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -33,6 +34,8 @@ DBClusterGroupStatus GetDBClusterGroupStatusForName(const Aws::String& name) {
     return DBClusterGroupStatus::modifying;
   } else if (hashCode == incompatible_restore_HASH) {
     return DBClusterGroupStatus::incompatible_restore;
+  } else if (hashCode == upgrading_HASH) {
+    return DBClusterGroupStatus::upgrading;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -57,6 +60,8 @@ Aws::String GetNameForDBClusterGroupStatus(DBClusterGroupStatus enumValue) {
       return "modifying";
     case DBClusterGroupStatus::incompatible_restore:
       return "incompatible-restore";
+    case DBClusterGroupStatus::upgrading:
+      return "upgrading";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

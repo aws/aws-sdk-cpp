@@ -23,9 +23,9 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>A capture of previously-authorized funds against a payment intent. Created by
- * CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).</p><p><h3>See
- * Also:</h3>   <a
+ * <p>A capture of funds for a payment intent. <code>CapturePaymentIntent</code>
+ * creates a capture, and so does <code>AuthorizePaymentIntent</code> for the
+ * <code>INSTANT</code> capture strategy.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/Capture">AWS
  * API Reference</a></p>
  */
@@ -38,7 +38,7 @@ class Capture {
 
   ///@{
   /**
-   * <p>The AgentCore identifier for this capture.</p>
+   * <p>The ID of the capture.</p>
    */
   inline const Aws::String& GetCaptureId() const { return m_captureId; }
   inline bool CaptureIdHasBeenSet() const { return m_captureIdHasBeenSet; }
@@ -74,7 +74,14 @@ class Capture {
 
   ///@{
   /**
-   * <p>The status of this capture.</p>
+   * <p>The status of the capture. Valid values:</p> <ul> <li> <p>
+   * <code>CAPTURE_PENDING</code> - The payment provider accepted the capture but
+   * hasn't confirmed it yet, for example a PayPal capture with the status
+   * <code>PENDING</code> or an Amazon Pay capture with the status
+   * <code>Pending</code>. A pending capture isn't counted in the payment intent's
+   * <code>capturedAmount</code> until it settles.</p> </li> <li> <p>
+   * <code>CAPTURED</code> - The funds were captured.</p> </li> <li> <p>
+   * <code>FAILED</code> - The capture failed.</p> </li> </ul>
    */
   inline CaptureStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -90,8 +97,8 @@ class Capture {
 
   ///@{
   /**
-   * <p>The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay
-   * capture id).</p>
+   * <p>The payment provider's reference for the capture, such as the Stripe
+   * PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID.</p>
    */
   inline const Aws::String& GetPartnerCaptureReference() const { return m_partnerCaptureReference; }
   inline bool PartnerCaptureReferenceHasBeenSet() const { return m_partnerCaptureReferenceHasBeenSet; }
@@ -109,7 +116,7 @@ class Capture {
 
   ///@{
   /**
-   * <p>The timestamp when this capture was created.</p>
+   * <p>The time when the capture was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
@@ -127,7 +134,7 @@ class Capture {
 
   ///@{
   /**
-   * <p>The timestamp when this capture was last updated.</p>
+   * <p>The time when the capture was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   inline bool UpdatedAtHasBeenSet() const { return m_updatedAtHasBeenSet; }

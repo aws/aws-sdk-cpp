@@ -19,11 +19,15 @@
 /* End of generic header includes */
 
 /* Service model headers required in MarketplaceDiscoveryClient header */
+#include <aws/marketplace-discovery/model/BatchGetOfferResult.h>
+#include <aws/marketplace-discovery/model/BatchGetProductResult.h>
 #include <aws/marketplace-discovery/model/GetListingResult.h>
-#include <aws/marketplace-discovery/model/GetOfferResult.h>
+#include <aws/marketplace-discovery/model/GetOfferSdkResult.h>
 #include <aws/marketplace-discovery/model/GetOfferSetResult.h>
 #include <aws/marketplace-discovery/model/GetOfferTermsResult.h>
-#include <aws/marketplace-discovery/model/GetProductResult.h>
+#include <aws/marketplace-discovery/model/GetPrincipalOfferResult.h>
+#include <aws/marketplace-discovery/model/GetPrincipalOfferTermsResult.h>
+#include <aws/marketplace-discovery/model/GetProductSdkResult.h>
 #include <aws/marketplace-discovery/model/ListFulfillmentOptionsResult.h>
 #include <aws/marketplace-discovery/model/ListListingAttributesResult.h>
 #include <aws/marketplace-discovery/model/ListPurchaseOptionsRequest.h>
@@ -65,10 +69,14 @@ using MarketplaceDiscoveryEndpointProvider = Aws::MarketplaceDiscovery::Endpoint
 
 namespace Model {
 /* Service model forward declarations required in MarketplaceDiscoveryClient header */
+class BatchGetOfferRequest;
+class BatchGetProductRequest;
 class GetListingRequest;
 class GetOfferRequest;
 class GetOfferSetRequest;
 class GetOfferTermsRequest;
+class GetPrincipalOfferRequest;
+class GetPrincipalOfferTermsRequest;
 class GetProductRequest;
 class ListFulfillmentOptionsRequest;
 class ListListingAttributesRequest;
@@ -78,11 +86,15 @@ class SearchListingsRequest;
 /* End of service model forward declarations required in MarketplaceDiscoveryClient header */
 
 /* Service model Outcome class definitions */
+typedef Aws::Utils::Outcome<BatchGetOfferResult, MarketplaceDiscoveryError> BatchGetOfferOutcome;
+typedef Aws::Utils::Outcome<BatchGetProductResult, MarketplaceDiscoveryError> BatchGetProductOutcome;
 typedef Aws::Utils::Outcome<GetListingResult, MarketplaceDiscoveryError> GetListingOutcome;
-typedef Aws::Utils::Outcome<GetOfferResult, MarketplaceDiscoveryError> GetOfferOutcome;
+typedef Aws::Utils::Outcome<GetOfferSdkResult, MarketplaceDiscoveryError> GetOfferOutcome;
 typedef Aws::Utils::Outcome<GetOfferSetResult, MarketplaceDiscoveryError> GetOfferSetOutcome;
 typedef Aws::Utils::Outcome<GetOfferTermsResult, MarketplaceDiscoveryError> GetOfferTermsOutcome;
-typedef Aws::Utils::Outcome<GetProductResult, MarketplaceDiscoveryError> GetProductOutcome;
+typedef Aws::Utils::Outcome<GetPrincipalOfferResult, MarketplaceDiscoveryError> GetPrincipalOfferOutcome;
+typedef Aws::Utils::Outcome<GetPrincipalOfferTermsResult, MarketplaceDiscoveryError> GetPrincipalOfferTermsOutcome;
+typedef Aws::Utils::Outcome<GetProductSdkResult, MarketplaceDiscoveryError> GetProductOutcome;
 typedef Aws::Utils::Outcome<ListFulfillmentOptionsResult, MarketplaceDiscoveryError> ListFulfillmentOptionsOutcome;
 typedef Aws::Utils::Outcome<ListListingAttributesResult, MarketplaceDiscoveryError> ListListingAttributesOutcome;
 typedef Aws::Utils::Outcome<ListPurchaseOptionsResult, MarketplaceDiscoveryError> ListPurchaseOptionsOutcome;
@@ -91,10 +103,14 @@ typedef Aws::Utils::Outcome<SearchListingsResult, MarketplaceDiscoveryError> Sea
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
+typedef std::future<BatchGetOfferOutcome> BatchGetOfferOutcomeCallable;
+typedef std::future<BatchGetProductOutcome> BatchGetProductOutcomeCallable;
 typedef std::future<GetListingOutcome> GetListingOutcomeCallable;
 typedef std::future<GetOfferOutcome> GetOfferOutcomeCallable;
 typedef std::future<GetOfferSetOutcome> GetOfferSetOutcomeCallable;
 typedef std::future<GetOfferTermsOutcome> GetOfferTermsOutcomeCallable;
+typedef std::future<GetPrincipalOfferOutcome> GetPrincipalOfferOutcomeCallable;
+typedef std::future<GetPrincipalOfferTermsOutcome> GetPrincipalOfferTermsOutcomeCallable;
 typedef std::future<GetProductOutcome> GetProductOutcomeCallable;
 typedef std::future<ListFulfillmentOptionsOutcome> ListFulfillmentOptionsOutcomeCallable;
 typedef std::future<ListListingAttributesOutcome> ListListingAttributesOutcomeCallable;
@@ -107,6 +123,12 @@ typedef std::future<SearchListingsOutcome> SearchListingsOutcomeCallable;
 class MarketplaceDiscoveryClient;
 
 /* Service model async handlers definitions */
+typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::BatchGetOfferRequest&, const Model::BatchGetOfferOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetOfferResponseReceivedHandler;
+typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::BatchGetProductRequest&, const Model::BatchGetProductOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetProductResponseReceivedHandler;
 typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::GetListingRequest&, const Model::GetListingOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetListingResponseReceivedHandler;
@@ -119,6 +141,12 @@ typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::GetOf
 typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::GetOfferTermsRequest&, const Model::GetOfferTermsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetOfferTermsResponseReceivedHandler;
+typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::GetPrincipalOfferRequest&,
+                           const Model::GetPrincipalOfferOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetPrincipalOfferResponseReceivedHandler;
+typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::GetPrincipalOfferTermsRequest&,
+                           const Model::GetPrincipalOfferTermsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetPrincipalOfferTermsResponseReceivedHandler;
 typedef std::function<void(const MarketplaceDiscoveryClient*, const Model::GetProductRequest&, const Model::GetProductOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetProductResponseReceivedHandler;

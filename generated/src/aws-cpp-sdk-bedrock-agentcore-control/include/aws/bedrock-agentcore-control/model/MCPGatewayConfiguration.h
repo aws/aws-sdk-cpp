@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
+#include <aws/bedrock-agentcore-control/model/ListingFailureMode.h>
 #include <aws/bedrock-agentcore-control/model/SearchType.h>
 #include <aws/bedrock-agentcore-control/model/SessionConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/StreamingConfiguration.h>
@@ -157,6 +158,27 @@ class MCPGatewayConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies what the gateway does when an MCP server target that lists its
+   * capabilities dynamically fails during a Model Context Protocol (MCP) list
+   * operation (<code>tools/list</code>, <code>prompts/list</code>,
+   * <code>resources/list</code>, or <code>resources/templates/list</code>). The
+   * setting applies to all such targets on the gateway. If you don't specify a
+   * value, the gateway uses <code>FAIL_FAST</code>.</p>
+   */
+  inline ListingFailureMode GetListingFailureMode() const { return m_listingFailureMode; }
+  inline bool ListingFailureModeHasBeenSet() const { return m_listingFailureModeHasBeenSet; }
+  inline void SetListingFailureMode(ListingFailureMode value) {
+    m_listingFailureModeHasBeenSet = true;
+    m_listingFailureMode = value;
+  }
+  inline MCPGatewayConfiguration& WithListingFailureMode(ListingFailureMode value) {
+    SetListingFailureMode(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Aws::String> m_supportedVersions;
 
@@ -169,12 +191,15 @@ class MCPGatewayConfiguration {
   StreamingConfiguration m_streamingConfiguration;
 
   bool m_disableMcpListToolsPagination{false};
+
+  ListingFailureMode m_listingFailureMode{ListingFailureMode::NOT_SET};
   bool m_supportedVersionsHasBeenSet = false;
   bool m_instructionsHasBeenSet = false;
   bool m_searchTypeHasBeenSet = false;
   bool m_sessionConfigurationHasBeenSet = false;
   bool m_streamingConfigurationHasBeenSet = false;
   bool m_disableMcpListToolsPaginationHasBeenSet = false;
+  bool m_listingFailureModeHasBeenSet = false;
 };
 
 }  // namespace Model

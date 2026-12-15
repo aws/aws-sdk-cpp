@@ -23,9 +23,5 @@ Aws::String GetApplicationRequest::SerializePayload() const {
     payload.WithString("ApplicationArn", m_applicationArn);
   }
 
-  if (m_appRegistryArnHasBeenSet) {
-    payload.WithString("AppRegistryArn", m_appRegistryArn);
-  }
-
   return payload.View().WriteReadable();
 }

@@ -7,6 +7,7 @@
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/crt/Optional.h>
 #include <aws/ssm-sap/SsmSap_EXPORTS.h>
 #include <aws/ssm-sap/model/OperationStatus.h>
 
@@ -109,22 +110,27 @@ class Operation {
   /**
    * <p>The properties of the operation.</p>
    */
-  inline const Aws::Map<Aws::String, Aws::String>& GetProperties() const { return m_properties; }
+  inline const Aws::Map<Aws::String, Aws::Crt::Optional<Aws::String>>& GetProperties() const { return m_properties; }
   inline bool PropertiesHasBeenSet() const { return m_propertiesHasBeenSet; }
-  template <typename PropertiesT = Aws::Map<Aws::String, Aws::String>>
+  template <typename PropertiesT = Aws::Map<Aws::String, Aws::Crt::Optional<Aws::String>>>
   void SetProperties(PropertiesT&& value) {
     m_propertiesHasBeenSet = true;
     m_properties = std::forward<PropertiesT>(value);
   }
-  template <typename PropertiesT = Aws::Map<Aws::String, Aws::String>>
+  template <typename PropertiesT = Aws::Map<Aws::String, Aws::Crt::Optional<Aws::String>>>
   Operation& WithProperties(PropertiesT&& value) {
     SetProperties(std::forward<PropertiesT>(value));
     return *this;
   }
-  template <typename PropertiesKeyT = Aws::String, typename PropertiesValueT = Aws::String>
+  template <typename PropertiesKeyT = Aws::String, typename PropertiesValueT = Aws::Crt::Optional<Aws::String>>
   Operation& AddProperties(PropertiesKeyT&& key, PropertiesValueT&& value) {
     m_propertiesHasBeenSet = true;
     m_properties.emplace(std::forward<PropertiesKeyT>(key), std::forward<PropertiesValueT>(value));
+    return *this;
+  }
+  inline Operation& AddProperties(Aws::String key, Aws::Crt::Optional<Aws::String> value) {
+    m_propertiesHasBeenSet = true;
+    m_properties.emplace(key, value);
     return *this;
   }
   ///@}
@@ -245,7 +251,7 @@ class Operation {
 
   Aws::String m_statusMessage;
 
-  Aws::Map<Aws::String, Aws::String> m_properties;
+  Aws::Map<Aws::String, Aws::Crt::Optional<Aws::String>> m_properties;
 
   Aws::String m_resourceType;
 

@@ -32,5 +32,9 @@ Aws::String AssociateServiceRequest::SerializePayload() const {
     payload.WithObject("capabilities", std::move(capabilitiesJsonMap));
   }
 
+  if (m_notificationPolicyHasBeenSet) {
+    payload.WithObject("notificationPolicy", m_notificationPolicy.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

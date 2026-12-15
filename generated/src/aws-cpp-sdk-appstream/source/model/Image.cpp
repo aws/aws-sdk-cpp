@@ -360,6 +360,11 @@ Image& Image::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
                 m_imagePermissionsHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "RootVolumeConfig") {
+                m_rootVolumeConfig = VolumeConfig(decoder);
+                m_rootVolumeConfigHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "ImageErrors") {
                 auto peekType_0 = decoder->PeekType();
                 if (peekType_0.has_value() &&
@@ -499,14 +504,6 @@ Image& Image::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
                 m_imageSharedWithOthersHasBeenSet = true;
               }
 
-              else if (initialKeyStr == "ManagedSoftwareIncluded") {
-                auto val = decoder->PopNextBooleanVal();
-                if (val.has_value()) {
-                  m_managedSoftwareIncluded = val.value();
-                }
-                m_managedSoftwareIncludedHasBeenSet = true;
-              }
-
               else if (initialKeyStr == "ImageType") {
                 auto val = decoder->PopNextTextVal();
                 if (val.has_value()) {
@@ -519,6 +516,14 @@ Image& Image::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
               else if (initialKeyStr == "ImageSoftwareMetadata") {
                 m_imageSoftwareMetadata = ImageSoftwareMetadata(decoder);
                 m_imageSoftwareMetadataHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "ManagedSoftwareIncluded") {
+                auto val = decoder->PopNextBooleanVal();
+                if (val.has_value()) {
+                  m_managedSoftwareIncluded = val.value();
+                }
+                m_managedSoftwareIncludedHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -876,6 +881,11 @@ Image& Image::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
               m_imagePermissionsHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "RootVolumeConfig") {
+              m_rootVolumeConfig = VolumeConfig(decoder);
+              m_rootVolumeConfigHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "ImageErrors") {
               auto peekType_0 = decoder->PeekType();
               if (peekType_0.has_value() &&
@@ -1015,14 +1025,6 @@ Image& Image::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
               m_imageSharedWithOthersHasBeenSet = true;
             }
 
-            else if (initialKeyStr == "ManagedSoftwareIncluded") {
-              auto val = decoder->PopNextBooleanVal();
-              if (val.has_value()) {
-                m_managedSoftwareIncluded = val.value();
-              }
-              m_managedSoftwareIncludedHasBeenSet = true;
-            }
-
             else if (initialKeyStr == "ImageType") {
               auto val = decoder->PopNextTextVal();
               if (val.has_value()) {
@@ -1035,6 +1037,14 @@ Image& Image::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
             else if (initialKeyStr == "ImageSoftwareMetadata") {
               m_imageSoftwareMetadata = ImageSoftwareMetadata(decoder);
               m_imageSoftwareMetadataHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "ManagedSoftwareIncluded") {
+              auto val = decoder->PopNextBooleanVal();
+              if (val.has_value()) {
+                m_managedSoftwareIncluded = val.value();
+              }
+              m_managedSoftwareIncludedHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -1099,6 +1109,9 @@ void Image::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_imagePermissionsHasBeenSet) {
     mapSize++;
   }
+  if (m_rootVolumeConfigHasBeenSet) {
+    mapSize++;
+  }
   if (m_imageErrorsHasBeenSet) {
     mapSize++;
   }
@@ -1114,13 +1127,13 @@ void Image::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_imageSharedWithOthersHasBeenSet) {
     mapSize++;
   }
-  if (m_managedSoftwareIncludedHasBeenSet) {
-    mapSize++;
-  }
   if (m_imageTypeHasBeenSet) {
     mapSize++;
   }
   if (m_imageSoftwareMetadataHasBeenSet) {
+    mapSize++;
+  }
+  if (m_managedSoftwareIncludedHasBeenSet) {
     mapSize++;
   }
 
@@ -1211,6 +1224,11 @@ void Image::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     m_imagePermissions.CborEncode(encoder);
   }
 
+  if (m_rootVolumeConfigHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("RootVolumeConfig"));
+    m_rootVolumeConfig.CborEncode(encoder);
+  }
+
   if (m_imageErrorsHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ImageErrors"));
     encoder.WriteArrayStart(m_imageErrors.size());
@@ -1245,11 +1263,6 @@ void Image::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
         Aws::Crt::ByteCursorFromCString(ImageSharedWithOthersMapper::GetNameForImageSharedWithOthers(m_imageSharedWithOthers).c_str()));
   }
 
-  if (m_managedSoftwareIncludedHasBeenSet) {
-    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ManagedSoftwareIncluded"));
-    encoder.WriteBool(m_managedSoftwareIncluded);
-  }
-
   if (m_imageTypeHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ImageType"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(ImageTypeMapper::GetNameForImageType(m_imageType).c_str()));
@@ -1258,6 +1271,11 @@ void Image::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_imageSoftwareMetadataHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ImageSoftwareMetadata"));
     m_imageSoftwareMetadata.CborEncode(encoder);
+  }
+
+  if (m_managedSoftwareIncludedHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ManagedSoftwareIncluded"));
+    encoder.WriteBool(m_managedSoftwareIncluded);
   }
 }
 

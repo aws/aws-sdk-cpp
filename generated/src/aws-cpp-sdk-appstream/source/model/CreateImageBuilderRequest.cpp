@@ -59,13 +59,13 @@ Aws::String CreateImageBuilderRequest::SerializePayload() const {
   if (m_rootVolumeConfigHasBeenSet) {
     mapSize++;
   }
+  if (m_disableIMDSV1HasBeenSet) {
+    mapSize++;
+  }
   if (m_softwaresToInstallHasBeenSet) {
     mapSize++;
   }
   if (m_softwaresToUninstallHasBeenSet) {
-    mapSize++;
-  }
-  if (m_disableIMDSV1HasBeenSet) {
     mapSize++;
   }
   if (m_agentAccessConfigHasBeenSet) {
@@ -151,6 +151,11 @@ Aws::String CreateImageBuilderRequest::SerializePayload() const {
     m_rootVolumeConfig.CborEncode(encoder);
   }
 
+  if (m_disableIMDSV1HasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("DisableIMDSV1"));
+    encoder.WriteBool(m_disableIMDSV1);
+  }
+
   if (m_softwaresToInstallHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("SoftwaresToInstall"));
     encoder.WriteArrayStart(m_softwaresToInstall.size());
@@ -165,11 +170,6 @@ Aws::String CreateImageBuilderRequest::SerializePayload() const {
     for (const auto& item_0 : m_softwaresToUninstall) {
       encoder.WriteText(Aws::Crt::ByteCursorFromCString(item_0.c_str()));
     }
-  }
-
-  if (m_disableIMDSV1HasBeenSet) {
-    encoder.WriteText(Aws::Crt::ByteCursorFromCString("DisableIMDSV1"));
-    encoder.WriteBool(m_disableIMDSV1);
   }
 
   if (m_agentAccessConfigHasBeenSet) {

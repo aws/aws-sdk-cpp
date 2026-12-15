@@ -74,7 +74,7 @@ class PaymentProviderConfigurationInput {
 
   ///@{
   /**
-   * <p>Configuration for a Stripe payment credential provider.</p>
+   * <p>The Stripe configuration.</p>
    */
   inline const StripeConfigurationInput& GetStripeConfiguration() const { return m_stripeConfiguration; }
   inline bool StripeConfigurationHasBeenSet() const { return m_stripeConfigurationHasBeenSet; }
@@ -92,7 +92,7 @@ class PaymentProviderConfigurationInput {
 
   ///@{
   /**
-   * <p>Configuration for a PayPal payment credential provider.</p>
+   * <p>The PayPal configuration.</p>
    */
   inline const PayPalConfigurationInput& GetPayPalConfiguration() const { return m_payPalConfiguration; }
   inline bool PayPalConfigurationHasBeenSet() const { return m_payPalConfigurationHasBeenSet; }
@@ -110,7 +110,7 @@ class PaymentProviderConfigurationInput {
 
   ///@{
   /**
-   * <p>Configuration for an Amazon Pay payment credential provider.</p>
+   * <p>The Amazon Pay configuration.</p>
    */
   inline const AmazonPayConfigurationInput& GetAmazonPayConfiguration() const { return m_amazonPayConfiguration; }
   inline bool AmazonPayConfigurationHasBeenSet() const { return m_amazonPayConfigurationHasBeenSet; }

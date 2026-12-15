@@ -402,6 +402,14 @@ ImageBuilder& ImageBuilder::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
                 m_rootVolumeConfigHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "DisableIMDSV1") {
+                auto val = decoder->PopNextBooleanVal();
+                if (val.has_value()) {
+                  m_disableIMDSV1 = val.value();
+                }
+                m_disableIMDSV1HasBeenSet = true;
+              }
+
               else if (initialKeyStr == "LatestAppstreamAgentVersion") {
                 auto val = decoder->PopNextTextVal();
                 if (val.has_value()) {
@@ -409,14 +417,6 @@ ImageBuilder& ImageBuilder::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
                       Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
                 }
                 m_latestAppstreamAgentVersionHasBeenSet = true;
-              }
-
-              else if (initialKeyStr == "DisableIMDSV1") {
-                auto val = decoder->PopNextBooleanVal();
-                if (val.has_value()) {
-                  m_disableIMDSV1 = val.value();
-                }
-                m_disableIMDSV1HasBeenSet = true;
               }
 
               else if (initialKeyStr == "AgentAccessConfig") {
@@ -821,6 +821,14 @@ ImageBuilder& ImageBuilder::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
               m_rootVolumeConfigHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "DisableIMDSV1") {
+              auto val = decoder->PopNextBooleanVal();
+              if (val.has_value()) {
+                m_disableIMDSV1 = val.value();
+              }
+              m_disableIMDSV1HasBeenSet = true;
+            }
+
             else if (initialKeyStr == "LatestAppstreamAgentVersion") {
               auto val = decoder->PopNextTextVal();
               if (val.has_value()) {
@@ -828,14 +836,6 @@ ImageBuilder& ImageBuilder::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
                     Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
               }
               m_latestAppstreamAgentVersionHasBeenSet = true;
-            }
-
-            else if (initialKeyStr == "DisableIMDSV1") {
-              auto val = decoder->PopNextBooleanVal();
-              if (val.has_value()) {
-                m_disableIMDSV1 = val.value();
-              }
-              m_disableIMDSV1HasBeenSet = true;
             }
 
             else if (initialKeyStr == "AgentAccessConfig") {
@@ -914,10 +914,10 @@ void ImageBuilder::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_rootVolumeConfigHasBeenSet) {
     mapSize++;
   }
-  if (m_latestAppstreamAgentVersionHasBeenSet) {
+  if (m_disableIMDSV1HasBeenSet) {
     mapSize++;
   }
-  if (m_disableIMDSV1HasBeenSet) {
+  if (m_latestAppstreamAgentVersionHasBeenSet) {
     mapSize++;
   }
   if (m_agentAccessConfigHasBeenSet) {
@@ -1028,15 +1028,15 @@ void ImageBuilder::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     m_rootVolumeConfig.CborEncode(encoder);
   }
 
+  if (m_disableIMDSV1HasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("DisableIMDSV1"));
+    encoder.WriteBool(m_disableIMDSV1);
+  }
+
   if (m_latestAppstreamAgentVersionHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("LatestAppstreamAgentVersion"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(
         LatestAppstreamAgentVersionMapper::GetNameForLatestAppstreamAgentVersion(m_latestAppstreamAgentVersion).c_str()));
-  }
-
-  if (m_disableIMDSV1HasBeenSet) {
-    encoder.WriteText(Aws::Crt::ByteCursorFromCString("DisableIMDSV1"));
-    encoder.WriteBool(m_disableIMDSV1);
   }
 
   if (m_agentAccessConfigHasBeenSet) {

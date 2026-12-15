@@ -20,9 +20,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>A merchant (payee) that receives the payment. Copied into the Payment Mandate
- * <code>payee</code> from trusted server state when the buyer confirms; the agent
- * does not supply it at authorization.</p><p><h3>See Also:</h3>   <a
+ * <p>The merchant (payee) that receives a payment.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/Merchant">AWS
  * API Reference</a></p>
  */
@@ -35,8 +33,8 @@ class Merchant {
 
   ///@{
   /**
-   * <p>The merchant name. The widget shows it to the buyer on the Trusted
-   * Surface.</p>
+   * <p>The name of the merchant. The buyer approval widget shows it to the
+   * buyer.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
@@ -54,8 +52,8 @@ class Merchant {
 
   ///@{
   /**
-   * <p>The optional website URL. The widget shows it so the buyer can confirm the
-   * payee.</p>
+   * <p>The website URL of the merchant. The buyer approval widget shows it so that
+   * the buyer can confirm who they are paying.</p>
    */
   inline const Aws::String& GetWebsite() const { return m_website; }
   inline bool WebsiteHasBeenSet() const { return m_websiteHasBeenSet; }

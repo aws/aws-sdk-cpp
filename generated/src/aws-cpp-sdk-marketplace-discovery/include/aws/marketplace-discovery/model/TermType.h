@@ -24,7 +24,9 @@ enum class TermType {
   SupportTerm,
   ValidityTerm,
   VariablePaymentTerm,
-  NetPaymentTerm
+  NetPaymentTerm,
+  DiscountPricingTerm,
+  CommitmentTerm
 };
 
 namespace TermTypeMapper {

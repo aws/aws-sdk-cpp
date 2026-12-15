@@ -36,7 +36,8 @@ class ProposalSummary {
 
   ///@{
   /**
-   * <p>The list of resources involved in the agreement.</p>
+   * <p>The list of resources involved in the agreement. The list is empty for a
+   * <code>PrincipalPurchaseAgreement</code>, which covers no resources.</p>
    */
   inline const Aws::Vector<Resource>& GetResources() const { return m_resources; }
   inline bool ResourcesHasBeenSet() const { return m_resourcesHasBeenSet; }
@@ -60,7 +61,8 @@ class ProposalSummary {
 
   ///@{
   /**
-   * <p>The unique identifier of the offer in AWS Marketplace.</p>
+   * <p>The unique identifier of the offer in AWS Marketplace. This field is present
+   * only for a <code>PurchaseAgreement</code>.</p>
    */
   inline const Aws::String& GetOfferId() const { return m_offerId; }
   inline bool OfferIdHasBeenSet() const { return m_offerIdHasBeenSet; }
@@ -79,7 +81,8 @@ class ProposalSummary {
   ///@{
   /**
    * <p>A unique identifier for the offer set containing this offer. All agreements
-   * created from offers in this set include this identifier as context.</p>
+   * created from offers in this set include this identifier as context. This field
+   * is present only for a <code>PurchaseAgreement</code>.</p>
    */
   inline const Aws::String& GetOfferSetId() const { return m_offerSetId; }
   inline bool OfferSetIdHasBeenSet() const { return m_offerSetIdHasBeenSet; }
@@ -94,15 +97,37 @@ class ProposalSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The unique identifier of the principal offer that the agreement comes from.
+   * This field is present only for a <code>PrincipalPurchaseAgreement</code>.</p>
+   */
+  inline const Aws::String& GetPrincipalOfferId() const { return m_principalOfferId; }
+  inline bool PrincipalOfferIdHasBeenSet() const { return m_principalOfferIdHasBeenSet; }
+  template <typename PrincipalOfferIdT = Aws::String>
+  void SetPrincipalOfferId(PrincipalOfferIdT&& value) {
+    m_principalOfferIdHasBeenSet = true;
+    m_principalOfferId = std::forward<PrincipalOfferIdT>(value);
+  }
+  template <typename PrincipalOfferIdT = Aws::String>
+  ProposalSummary& WithPrincipalOfferId(PrincipalOfferIdT&& value) {
+    SetPrincipalOfferId(std::forward<PrincipalOfferIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Resource> m_resources;
 
   Aws::String m_offerId;
 
   Aws::String m_offerSetId;
+
+  Aws::String m_principalOfferId;
   bool m_resourcesHasBeenSet = false;
   bool m_offerIdHasBeenSet = false;
   bool m_offerSetIdHasBeenSet = false;
+  bool m_principalOfferIdHasBeenSet = false;
 };
 
 }  // namespace Model

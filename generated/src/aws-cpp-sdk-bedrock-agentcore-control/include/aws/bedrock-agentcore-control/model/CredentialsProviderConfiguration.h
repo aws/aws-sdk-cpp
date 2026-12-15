@@ -74,7 +74,9 @@ class CredentialsProviderConfiguration {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The credential provider configuration for a Stripe payment connector.</p>
+   */
   inline const PaymentCredentialProviderConfiguration& GetStripe() const { return m_stripe; }
   inline bool StripeHasBeenSet() const { return m_stripeHasBeenSet; }
   template <typename StripeT = PaymentCredentialProviderConfiguration>
@@ -90,7 +92,9 @@ class CredentialsProviderConfiguration {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The credential provider configuration for a PayPal payment connector.</p>
+   */
   inline const PaymentCredentialProviderConfiguration& GetPayPal() const { return m_payPal; }
   inline bool PayPalHasBeenSet() const { return m_payPalHasBeenSet; }
   template <typename PayPalT = PaymentCredentialProviderConfiguration>
@@ -106,7 +110,10 @@ class CredentialsProviderConfiguration {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The credential provider configuration for an Amazon Pay payment
+   * connector.</p>
+   */
   inline const PaymentCredentialProviderConfiguration& GetAmazonPay() const { return m_amazonPay; }
   inline bool AmazonPayHasBeenSet() const { return m_amazonPayHasBeenSet; }
   template <typename AmazonPayT = PaymentCredentialProviderConfiguration>

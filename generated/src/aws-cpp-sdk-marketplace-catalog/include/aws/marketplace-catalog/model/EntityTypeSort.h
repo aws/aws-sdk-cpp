@@ -12,6 +12,7 @@
 #include <aws/marketplace-catalog/model/MachineLearningProductSort.h>
 #include <aws/marketplace-catalog/model/OfferSetSort.h>
 #include <aws/marketplace-catalog/model/OfferSort.h>
+#include <aws/marketplace-catalog/model/PrincipalOfferSort.h>
 #include <aws/marketplace-catalog/model/ResaleAuthorizationSort.h>
 #include <aws/marketplace-catalog/model/SaaSProductSort.h>
 #include <aws/marketplace-catalog/model/SubsidiaryAuthorizationSort.h>
@@ -109,6 +110,24 @@ class EntityTypeSort {
   template <typename OfferSortT = OfferSort>
   EntityTypeSort& WithOfferSort(OfferSortT&& value) {
     SetOfferSort(std::forward<OfferSortT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A sort for principal offers.</p>
+   */
+  inline const PrincipalOfferSort& GetPrincipalOfferSort() const { return m_principalOfferSort; }
+  inline bool PrincipalOfferSortHasBeenSet() const { return m_principalOfferSortHasBeenSet; }
+  template <typename PrincipalOfferSortT = PrincipalOfferSort>
+  void SetPrincipalOfferSort(PrincipalOfferSortT&& value) {
+    m_principalOfferSortHasBeenSet = true;
+    m_principalOfferSort = std::forward<PrincipalOfferSortT>(value);
+  }
+  template <typename PrincipalOfferSortT = PrincipalOfferSort>
+  EntityTypeSort& WithPrincipalOfferSort(PrincipalOfferSortT&& value) {
+    SetPrincipalOfferSort(std::forward<PrincipalOfferSortT>(value));
     return *this;
   }
   ///@}
@@ -229,6 +248,8 @@ class EntityTypeSort {
 
   OfferSort m_offerSort;
 
+  PrincipalOfferSort m_principalOfferSort;
+
   ContainerProductSort m_containerProductSort;
 
   ResaleAuthorizationSort m_resaleAuthorizationSort;
@@ -244,6 +265,7 @@ class EntityTypeSort {
   bool m_saaSProductSortHasBeenSet = false;
   bool m_amiProductSortHasBeenSet = false;
   bool m_offerSortHasBeenSet = false;
+  bool m_principalOfferSortHasBeenSet = false;
   bool m_containerProductSortHasBeenSet = false;
   bool m_resaleAuthorizationSortHasBeenSet = false;
   bool m_machineLearningProductSortHasBeenSet = false;

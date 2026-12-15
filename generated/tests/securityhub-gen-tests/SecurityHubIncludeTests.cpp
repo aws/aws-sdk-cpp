@@ -1097,6 +1097,7 @@
 #include <aws/securityhub/model/SecurityControlsConfiguration.h>
 #include <aws/securityhub/model/SecurityControlsProvider.h>
 #include <aws/securityhub/model/SecurityHubFeature.h>
+#include <aws/securityhub/model/SecurityHubPlan.h>
 #include <aws/securityhub/model/SecurityHubPolicy.h>
 #include <aws/securityhub/model/SensitiveDataDetections.h>
 #include <aws/securityhub/model/SensitiveDataResult.h>
@@ -1197,6 +1198,8 @@
 #include <aws/securityhub/model/UpdateSecurityControlResult.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationRequest.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationResult.h>
+#include <aws/securityhub/model/UpdateSecurityHubV2Request.h>
+#include <aws/securityhub/model/UpdateSecurityHubV2Result.h>
 #include <aws/securityhub/model/UpdateStandardsControlRequest.h>
 #include <aws/securityhub/model/UpdateStandardsControlResult.h>
 #include <aws/securityhub/model/UpdateStatus.h>

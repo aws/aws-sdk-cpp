@@ -30,8 +30,9 @@ static const int STREAMING_EXPERIENCE_SETTINGS_HASH = HashingUtils::HashString("
 static const int CONTENT_REDIRECTION_HASH = HashingUtils::HashString("CONTENT_REDIRECTION");
 static const int WEB_AUTHN_REDIRECTION_HASH = HashingUtils::HashString("WEB_AUTHN_REDIRECTION");
 static const int AGENT_ACCESS_CONFIG_HASH = HashingUtils::HashString("AGENT_ACCESS_CONFIG");
-static const int STORAGE_CONNECTOR_AUTHENTICATION_HASH = HashingUtils::HashString("STORAGE_CONNECTOR_AUTHENTICATION");
 static const int AGENT_ACCESS_CONFIG_KMS_KEY_ARN_HASH = HashingUtils::HashString("AGENT_ACCESS_CONFIG_KMS_KEY_ARN");
+static const int STORAGE_CONNECTOR_AUTHENTICATION_HASH = HashingUtils::HashString("STORAGE_CONNECTOR_AUTHENTICATION");
+static const int NETWORK_OPTIMIZER_CONFIGURATION_HASH = HashingUtils::HashString("NETWORK_OPTIMIZER_CONFIGURATION");
 
 StackAttribute GetStackAttributeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -65,10 +66,12 @@ StackAttribute GetStackAttributeForName(const Aws::String& name) {
     return StackAttribute::WEB_AUTHN_REDIRECTION;
   } else if (hashCode == AGENT_ACCESS_CONFIG_HASH) {
     return StackAttribute::AGENT_ACCESS_CONFIG;
-  } else if (hashCode == STORAGE_CONNECTOR_AUTHENTICATION_HASH) {
-    return StackAttribute::STORAGE_CONNECTOR_AUTHENTICATION;
   } else if (hashCode == AGENT_ACCESS_CONFIG_KMS_KEY_ARN_HASH) {
     return StackAttribute::AGENT_ACCESS_CONFIG_KMS_KEY_ARN;
+  } else if (hashCode == STORAGE_CONNECTOR_AUTHENTICATION_HASH) {
+    return StackAttribute::STORAGE_CONNECTOR_AUTHENTICATION;
+  } else if (hashCode == NETWORK_OPTIMIZER_CONFIGURATION_HASH) {
+    return StackAttribute::NETWORK_OPTIMIZER_CONFIGURATION;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -113,10 +116,12 @@ Aws::String GetNameForStackAttribute(StackAttribute enumValue) {
       return "WEB_AUTHN_REDIRECTION";
     case StackAttribute::AGENT_ACCESS_CONFIG:
       return "AGENT_ACCESS_CONFIG";
-    case StackAttribute::STORAGE_CONNECTOR_AUTHENTICATION:
-      return "STORAGE_CONNECTOR_AUTHENTICATION";
     case StackAttribute::AGENT_ACCESS_CONFIG_KMS_KEY_ARN:
       return "AGENT_ACCESS_CONFIG_KMS_KEY_ARN";
+    case StackAttribute::STORAGE_CONNECTOR_AUTHENTICATION:
+      return "STORAGE_CONNECTOR_AUTHENTICATION";
+    case StackAttribute::NETWORK_OPTIMIZER_CONFIGURATION:
+      return "NETWORK_OPTIMIZER_CONFIGURATION";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

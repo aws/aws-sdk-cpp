@@ -24,7 +24,7 @@ class JsonValue;
 namespace BedrockAgentCore {
 namespace Model {
 /**
- * <p>Response structure for capturing a payment intent</p><p><h3>See Also:</h3>
+ * <p>Response structure for capturing a payment intent.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntentResponse">AWS
  * API Reference</a></p>
@@ -37,8 +37,8 @@ class CapturePaymentIntentResult {
 
   ///@{
   /**
-   * <p>The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED;
-   * capturedAmount rolled up).</p>
+   * <p>The updated payment intent, with the status <code>CAPTURED</code> or
+   * <code>PARTIALLY_CAPTURED</code> and the updated <code>capturedAmount</code>.</p>
    */
   inline const PaymentIntent& GetPaymentIntent() const { return m_paymentIntent; }
   template <typename PaymentIntentT = PaymentIntent>

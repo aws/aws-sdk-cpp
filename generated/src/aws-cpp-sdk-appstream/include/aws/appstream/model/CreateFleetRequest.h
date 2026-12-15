@@ -241,7 +241,7 @@ class CreateFleetRequest : public AppStreamRequest {
    * disconnection or network interruption within this time interval, they are
    * connected to their previous session. Otherwise, they are connected to a new
    * session with a new streaming instance. </p> <p>Specify a value between 60 and
-   * 36000.</p>
+   * 432000.</p>
    */
   inline int GetDisconnectTimeoutInSeconds() const { return m_disconnectTimeoutInSeconds; }
   inline bool DisconnectTimeoutInSecondsHasBeenSet() const { return m_disconnectTimeoutInSecondsHasBeenSet; }
@@ -540,6 +540,28 @@ class CreateFleetRequest : public AppStreamRequest {
 
   ///@{
   /**
+   * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and
+   * enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
+   * <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter
+   * is not explicitly set, if the fleet uses a compatible image or is an elastic
+   * fleet. A compatible image uses a base image or managed image update released on
+   * or after January 16, 2024. Elastic fleets always use compatible base images. To
+   * retain IMDSv1 access, explicitly set this parameter to false.</p>
+   */
+  inline bool GetDisableIMDSV1() const { return m_disableIMDSV1; }
+  inline bool DisableIMDSV1HasBeenSet() const { return m_disableIMDSV1HasBeenSet; }
+  inline void SetDisableIMDSV1(bool value) {
+    m_disableIMDSV1HasBeenSet = true;
+    m_disableIMDSV1 = value;
+  }
+  inline CreateFleetRequest& WithDisableIMDSV1(bool value) {
+    SetDisableIMDSV1(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The configuration for the root volume of fleet instances. Use this to
    * customize storage capacity from 200 GB up to 500 GB based on your application
    * requirements.</p>
@@ -554,26 +576,6 @@ class CreateFleetRequest : public AppStreamRequest {
   template <typename RootVolumeConfigT = VolumeConfig>
   CreateFleetRequest& WithRootVolumeConfig(RootVolumeConfigT&& value) {
     SetRootVolumeConfig(std::forward<RootVolumeConfigT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and
-   * enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
-   * <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are
-   * running the agent version or managed image update released on or after January
-   * 16, 2024 to support IMDSv2 enforcement.</p>
-   */
-  inline bool GetDisableIMDSV1() const { return m_disableIMDSV1; }
-  inline bool DisableIMDSV1HasBeenSet() const { return m_disableIMDSV1HasBeenSet; }
-  inline void SetDisableIMDSV1(bool value) {
-    m_disableIMDSV1HasBeenSet = true;
-    m_disableIMDSV1 = value;
-  }
-  inline CreateFleetRequest& WithDisableIMDSV1(bool value) {
-    SetDisableIMDSV1(value);
     return *this;
   }
   ///@}
@@ -622,9 +624,9 @@ class CreateFleetRequest : public AppStreamRequest {
 
   int m_maxSessionsPerInstance{0};
 
-  VolumeConfig m_rootVolumeConfig;
-
   bool m_disableIMDSV1{false};
+
+  VolumeConfig m_rootVolumeConfig;
   bool m_nameHasBeenSet = false;
   bool m_imageNameHasBeenSet = false;
   bool m_imageArnHasBeenSet = false;
@@ -647,8 +649,8 @@ class CreateFleetRequest : public AppStreamRequest {
   bool m_usbDeviceFilterStringsHasBeenSet = false;
   bool m_sessionScriptS3LocationHasBeenSet = false;
   bool m_maxSessionsPerInstanceHasBeenSet = false;
-  bool m_rootVolumeConfigHasBeenSet = false;
   bool m_disableIMDSV1HasBeenSet = false;
+  bool m_rootVolumeConfigHasBeenSet = false;
 };
 
 }  // namespace Model

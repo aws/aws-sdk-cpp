@@ -48,6 +48,10 @@ PartnerAppConfig& PartnerAppConfig::operator=(JsonView jsonValue) {
     }
     m_roleGroupAssignmentsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("EventBridgeConfiguration")) {
+    m_eventBridgeConfiguration = jsonValue.GetObject("EventBridgeConfiguration");
+    m_eventBridgeConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -86,6 +90,10 @@ JsonValue PartnerAppConfig::Jsonize() const {
       roleGroupAssignmentsJsonList[roleGroupAssignmentsIndex].AsObject(m_roleGroupAssignments[roleGroupAssignmentsIndex].Jsonize());
     }
     payload.WithArray("RoleGroupAssignments", std::move(roleGroupAssignmentsJsonList));
+  }
+
+  if (m_eventBridgeConfigurationHasBeenSet) {
+    payload.WithObject("EventBridgeConfiguration", m_eventBridgeConfiguration.Jsonize());
   }
 
   return payload;

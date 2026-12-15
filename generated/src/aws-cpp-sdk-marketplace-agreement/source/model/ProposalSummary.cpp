@@ -117,6 +117,36 @@ ProposalSummary& ProposalSummary::operator=(const std::shared_ptr<Aws::Crt::Cbor
                   }
                 }
                 m_offerSetIdHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "principalOfferId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_principalOfferId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_principalOfferId = ss.str();
+                  }
+                }
+                m_principalOfferIdHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -231,6 +261,36 @@ ProposalSummary& ProposalSummary::operator=(const std::shared_ptr<Aws::Crt::Cbor
                 }
               }
               m_offerSetIdHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "principalOfferId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_principalOfferId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_principalOfferId = ss.str();
+                }
+              }
+              m_principalOfferIdHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -256,6 +316,9 @@ void ProposalSummary::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_offerSetIdHasBeenSet) {
     mapSize++;
   }
+  if (m_principalOfferIdHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -275,6 +338,11 @@ void ProposalSummary::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_offerSetIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("offerSetId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_offerSetId.c_str()));
+  }
+
+  if (m_principalOfferIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("principalOfferId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_principalOfferId.c_str()));
   }
 }
 

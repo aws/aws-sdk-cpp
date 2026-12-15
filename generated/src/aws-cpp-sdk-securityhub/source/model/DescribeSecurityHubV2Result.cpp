@@ -37,6 +37,10 @@ DescribeSecurityHubV2Result& DescribeSecurityHubV2Result::operator=(const Aws::A
     }
     m_featuresHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("SecurityHubPlan")) {
+    m_securityHubPlan = SecurityHubPlanMapper::GetSecurityHubPlanForName(jsonValue.GetString("SecurityHubPlan"));
+    m_securityHubPlanHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

@@ -26,7 +26,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Checkout details for a payment intent</p><p><h3>See Also:</h3>   <a
+ * <p>The checkout details for a payment intent.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentIntentCheckoutDetails">AWS
  * API Reference</a></p>
  */
@@ -39,11 +39,12 @@ class PaymentIntentCheckoutDetails {
 
   ///@{
   /**
-   * <p>The line items included in this payment intent. When present, the service
-   * requires the sum of <code>amount</code> × <code>quantity</code> across them,
-   * plus <code>amountBreakdown.shipping</code> and <code>amountBreakdown.tax</code>,
-   * minus <code>amountBreakdown.discount</code>, to equal <code>totalAmount</code>,
-   * or, for a SETUP intent whose <code>totalAmount</code> is an UPTO ceiling, not to
+   * <p>The line items in this payment intent. When you provide line items, the sum
+   * of <code>amount</code> × <code>quantity</code> across them, plus
+   * <code>amountBreakdown.shipping</code> and <code>amountBreakdown.tax</code>,
+   * minus <code>amountBreakdown.discount</code>, must equal
+   * <code>totalAmount</code>. For a payment intent that uses the <code>UPTO</code>
+   * amount mode, where <code>totalAmount</code> is a maximum, the sum must not
    * exceed it.</p>
    */
   inline const Aws::Vector<PaymentLineItem>& GetLineItems() const { return m_lineItems; }
@@ -68,7 +69,7 @@ class PaymentIntentCheckoutDetails {
 
   ///@{
   /**
-   * <p>The total amount for this payment intent.</p>
+   * <p>The total amount of this payment intent.</p>
    */
   inline const PaymentIntentAmount& GetTotalAmount() const { return m_totalAmount; }
   inline bool TotalAmountHasBeenSet() const { return m_totalAmountHasBeenSet; }
@@ -86,8 +87,8 @@ class PaymentIntentCheckoutDetails {
 
   ///@{
   /**
-   * <p>The shipping, tax and discount that make up <code>totalAmount</code>
-   * alongside the line items. Optional; absent means none of them apply.</p>
+   * <p>The shipping, tax, and discount that make up <code>totalAmount</code>
+   * together with the line items. If you omit it, none of them apply.</p>
    */
   inline const PaymentIntentAmountBreakdown& GetAmountBreakdown() const { return m_amountBreakdown; }
   inline bool AmountBreakdownHasBeenSet() const { return m_amountBreakdownHasBeenSet; }
@@ -105,11 +106,13 @@ class PaymentIntentCheckoutDetails {
 
   ///@{
   /**
-   * <p>How to interpret totalAmount. EXACT (default) charges totalAmount exactly.
-   * UPTO treats totalAmount as a ceiling for the save-and-reuse flow: off-session
-   * charges accumulate up to it, and the service rejects any charge that would take
-   * the total above it. Optional; absent means EXACT, so existing callers are
-   * unaffected.</p>
+   * <p>How the service interprets <code>totalAmount</code>. If you omit it, the
+   * default is <code>EXACT</code>. Valid values:</p> <ul> <li> <p>
+   * <code>EXACT</code> - Charges exactly the total amount. This is the default, for
+   * a purchase that the buyer completes now.</p> </li> <li> <p> <code>UPTO</code> -
+   * Treats the total amount as a maximum. Off-session charges can add up to this
+   * amount, and the service rejects any charge that would take the total above it.
+   * Use it with the <code>SETUP</code> capture strategy.</p> </li> </ul>
    */
   inline AmountMode GetAmountMode() const { return m_amountMode; }
   inline bool AmountModeHasBeenSet() const { return m_amountModeHasBeenSet; }
@@ -125,7 +128,7 @@ class PaymentIntentCheckoutDetails {
 
   ///@{
   /**
-   * <p>The URL to redirect to after payment selection.</p>
+   * <p>The URL to redirect the buyer to after they select a payment method.</p>
    */
   inline const Aws::String& GetReturnUrl() const { return m_returnUrl; }
   inline bool ReturnUrlHasBeenSet() const { return m_returnUrlHasBeenSet; }
@@ -143,8 +146,8 @@ class PaymentIntentCheckoutDetails {
 
   ///@{
   /**
-   * <p>The merchant's reference identifier. The service sends it to the payment
-   * provider. Optional.</p>
+   * <p>Your reference for this payment intent, such as an order number. The service
+   * sends it to the payment provider.</p>
    */
   inline const Aws::String& GetReferenceId() const { return m_referenceId; }
   inline bool ReferenceIdHasBeenSet() const { return m_referenceIdHasBeenSet; }
@@ -162,9 +165,9 @@ class PaymentIntentCheckoutDetails {
 
   ///@{
   /**
-   * <p>The merchant (payee) that receives this payment. The service copies it into
-   * the Payment Mandate <code>payee</code> when the buyer confirms, so the payee is
-   * trusted server state — the agent does not supply it at authorization.</p>
+   * <p>The merchant (payee) that receives this payment. The service records the
+   * merchant when the buyer approves the payment intent, so the agent doesn't
+   * provide it at authorization.</p>
    */
   inline const Merchant& GetMerchant() const { return m_merchant; }
   inline bool MerchantHasBeenSet() const { return m_merchantHasBeenSet; }

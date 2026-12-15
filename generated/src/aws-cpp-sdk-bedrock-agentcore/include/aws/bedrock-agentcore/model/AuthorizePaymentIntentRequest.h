@@ -16,7 +16,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Request structure for authorizing a payment intent</p><p><h3>See Also:</h3>
+ * <p>Request structure for authorizing a payment intent.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntentRequest">AWS
  * API Reference</a></p>
@@ -91,7 +91,8 @@ class AuthorizePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The ID of the payment intent to authorize (must be in INITIATED status).</p>
+   * <p>The ID of the payment intent to authorize. The payment intent must be in the
+   * <code>INITIATED</code> status.</p>
    */
   inline const Aws::String& GetPaymentIntentId() const { return m_paymentIntentId; }
   inline bool PaymentIntentIdHasBeenSet() const { return m_paymentIntentIdHasBeenSet; }
@@ -109,9 +110,11 @@ class AuthorizePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>Optional callback result returned by the payment partner after browser
-   * interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay
-   * uses it.</p>
+   * <p>The result that the payment provider returns after the buyer completes the
+   * provider's checkout. The content depends on the payment provider:</p> <ul> <li>
+   * <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p> </li> <li>
+   * <p>PayPal - Not required.</p> </li> <li> <p>Stripe - Not required. The buyer
+   * confirms the payment in the browser.</p> </li> </ul>
    */
   inline const Aws::String& GetPartnerCallbackResult() const { return m_partnerCallbackResult; }
   inline bool PartnerCallbackResultHasBeenSet() const { return m_partnerCallbackResultHasBeenSet; }
@@ -129,7 +132,8 @@ class AuthorizePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>Idempotency token to ensure request uniqueness.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

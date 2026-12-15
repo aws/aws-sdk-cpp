@@ -142,6 +142,7 @@
 #include <aws/securityhub/model/UpdateOrganizationConfigurationRequest.h>
 #include <aws/securityhub/model/UpdateSecurityControlRequest.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationRequest.h>
+#include <aws/securityhub/model/UpdateSecurityHubV2Request.h>
 #include <aws/securityhub/model/UpdateStandardsControlRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
@@ -1887,6 +1888,17 @@ UpdateSecurityHubConfigurationOutcome SecurityHubClient::UpdateSecurityHubConfig
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
   return result.IsSuccess() ? UpdateSecurityHubConfigurationOutcome(result.GetResultWithOwnership())
                             : UpdateSecurityHubConfigurationOutcome(std::move(result.GetError()));
+}
+
+UpdateSecurityHubV2Outcome SecurityHubClient::UpdateSecurityHubV2(const UpdateSecurityHubV2Request& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/hubv2");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
+  return result.IsSuccess() ? UpdateSecurityHubV2Outcome(result.GetResultWithOwnership())
+                            : UpdateSecurityHubV2Outcome(std::move(result.GetError()));
 }
 
 UpdateStandardsControlOutcome SecurityHubClient::UpdateStandardsControl(const UpdateStandardsControlRequest& request) const {

@@ -44,6 +44,10 @@ OAuthCredentialProvider& OAuthCredentialProvider::operator=(JsonView jsonValue) 
     m_defaultReturnUrl = jsonValue.GetString("defaultReturnUrl");
     m_defaultReturnUrlHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("enableScopeDiscovery")) {
+    m_enableScopeDiscovery = jsonValue.GetBool("enableScopeDiscovery");
+    m_enableScopeDiscoveryHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -76,6 +80,10 @@ JsonValue OAuthCredentialProvider::Jsonize() const {
 
   if (m_defaultReturnUrlHasBeenSet) {
     payload.WithString("defaultReturnUrl", m_defaultReturnUrl);
+  }
+
+  if (m_enableScopeDiscoveryHasBeenSet) {
+    payload.WithBool("enableScopeDiscovery", m_enableScopeDiscovery);
   }
 
   return payload;

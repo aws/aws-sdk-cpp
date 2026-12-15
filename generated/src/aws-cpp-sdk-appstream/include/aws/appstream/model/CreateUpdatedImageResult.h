@@ -29,7 +29,9 @@ class CreateUpdatedImageResult {
   AWS_APPSTREAM_API CreateUpdatedImageResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Cbor::CborValue>& result);
 
   ///@{
-
+  /**
+   * <p>Information about the image.</p>
+   */
   inline const Image& GetImage() const { return m_image; }
   template <typename ImageT = Image>
   void SetImage(ImageT&& value) {

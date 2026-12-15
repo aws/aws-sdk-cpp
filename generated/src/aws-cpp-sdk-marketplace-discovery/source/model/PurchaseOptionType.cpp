@@ -17,6 +17,7 @@ namespace PurchaseOptionTypeMapper {
 
 static const int OFFER_HASH = HashingUtils::HashString("OFFER");
 static const int OFFERSET_HASH = HashingUtils::HashString("OFFERSET");
+static const int PRINCIPAL_OFFER_HASH = HashingUtils::HashString("PRINCIPAL_OFFER");
 
 PurchaseOptionType GetPurchaseOptionTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ PurchaseOptionType GetPurchaseOptionTypeForName(const Aws::String& name) {
     return PurchaseOptionType::OFFER;
   } else if (hashCode == OFFERSET_HASH) {
     return PurchaseOptionType::OFFERSET;
+  } else if (hashCode == PRINCIPAL_OFFER_HASH) {
+    return PurchaseOptionType::PRINCIPAL_OFFER;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForPurchaseOptionType(PurchaseOptionType enumValue) {
       return "OFFER";
     case PurchaseOptionType::OFFERSET:
       return "OFFERSET";
+    case PurchaseOptionType::PRINCIPAL_OFFER:
+      return "PRINCIPAL_OFFER";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

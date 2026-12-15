@@ -10,6 +10,7 @@
 #include <aws/devops-agent/DevOpsAgent_EXPORTS.h>
 #include <aws/devops-agent/model/CapabilityConfiguration.h>
 #include <aws/devops-agent/model/CapabilityType.h>
+#include <aws/devops-agent/model/NotificationPolicy.h>
 #include <aws/devops-agent/model/ServiceConfiguration.h>
 
 #include <utility>
@@ -113,6 +114,25 @@ class AssociateServiceRequest : public DevOpsAgentRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The notification policy to set on the new association. If you omit it, the
+   * association receives every notification.</p>
+   */
+  inline const NotificationPolicy& GetNotificationPolicy() const { return m_notificationPolicy; }
+  inline bool NotificationPolicyHasBeenSet() const { return m_notificationPolicyHasBeenSet; }
+  template <typename NotificationPolicyT = NotificationPolicy>
+  void SetNotificationPolicy(NotificationPolicyT&& value) {
+    m_notificationPolicyHasBeenSet = true;
+    m_notificationPolicy = std::forward<NotificationPolicyT>(value);
+  }
+  template <typename NotificationPolicyT = NotificationPolicy>
+  AssociateServiceRequest& WithNotificationPolicy(NotificationPolicyT&& value) {
+    SetNotificationPolicy(std::forward<NotificationPolicyT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_agentSpaceId;
 
@@ -121,10 +141,13 @@ class AssociateServiceRequest : public DevOpsAgentRequest {
   ServiceConfiguration m_configuration;
 
   Aws::Map<CapabilityType, CapabilityConfiguration> m_capabilities;
+
+  NotificationPolicy m_notificationPolicy;
   bool m_agentSpaceIdHasBeenSet = false;
   bool m_serviceIdHasBeenSet = false;
   bool m_configurationHasBeenSet = false;
   bool m_capabilitiesHasBeenSet = false;
+  bool m_notificationPolicyHasBeenSet = false;
 };
 
 }  // namespace Model

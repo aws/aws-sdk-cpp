@@ -22,7 +22,8 @@ enum class RegistrationVersionStatus {
   DENIED,
   REVOKED,
   ARCHIVED,
-  REQUIRES_OFFLINE_REVIEW
+  REQUIRES_OFFLINE_REVIEW,
+  PARTIALLY_APPROVED
 };
 
 namespace RegistrationVersionStatusMapper {

@@ -8,6 +8,7 @@
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/utils/pagination/Paginator.h>
 #include <aws/marketplace-discovery/model/GetOfferTermsPaginationTraits.h>
+#include <aws/marketplace-discovery/model/GetPrincipalOfferTermsPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListFulfillmentOptionsPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListListingAttributesPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListPurchaseOptionsPaginationTraits.h>
@@ -31,6 +32,18 @@ class MarketplaceDiscoveryPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::GetOfferTermsRequest,
                                              Pagination::GetOfferTermsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                        request};
+  }
+
+  /**
+   * Create a paginator for GetPrincipalOfferTerms operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::GetPrincipalOfferTermsRequest,
+                                    Pagination::GetPrincipalOfferTermsPaginationTraits<DerivedClient>>
+  GetPrincipalOfferTermsPaginator(const Model::GetPrincipalOfferTermsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::GetPrincipalOfferTermsRequest,
+                                             Pagination::GetPrincipalOfferTermsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 
   /**

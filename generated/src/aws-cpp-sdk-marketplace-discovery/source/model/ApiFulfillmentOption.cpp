@@ -42,6 +42,32 @@ ApiFulfillmentOption& ApiFulfillmentOption::operator=(JsonView jsonValue) {
     }
     m_awsSupportedServicesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("availableFromTime")) {
+    m_availableFromTime = jsonValue.GetDouble("availableFromTime");
+    m_availableFromTimeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("apiType")) {
+    m_apiType = ApiTypeMapper::GetApiTypeForName(jsonValue.GetString("apiType"));
+    m_apiTypeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("quickLaunch")) {
+    m_quickLaunch = ApiQuickLaunchStatusMapper::GetApiQuickLaunchStatusForName(jsonValue.GetString("quickLaunch"));
+    m_quickLaunchHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("endpoints")) {
+    Aws::Utils::Array<JsonView> endpointsJsonList = jsonValue.GetArray("endpoints");
+    for (unsigned endpointsIndex = 0; endpointsIndex < endpointsJsonList.GetLength(); ++endpointsIndex) {
+      m_endpoints.push_back(endpointsJsonList[endpointsIndex].AsObject());
+    }
+    m_endpointsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("accessModels")) {
+    Aws::Utils::Array<JsonView> accessModelsJsonList = jsonValue.GetArray("accessModels");
+    for (unsigned accessModelsIndex = 0; accessModelsIndex < accessModelsJsonList.GetLength(); ++accessModelsIndex) {
+      m_accessModels.push_back(accessModelsJsonList[accessModelsIndex].AsObject());
+    }
+    m_accessModelsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -71,6 +97,34 @@ JsonValue ApiFulfillmentOption::Jsonize() const {
       awsSupportedServicesJsonList[awsSupportedServicesIndex].AsObject(m_awsSupportedServices[awsSupportedServicesIndex].Jsonize());
     }
     payload.WithArray("awsSupportedServices", std::move(awsSupportedServicesJsonList));
+  }
+
+  if (m_availableFromTimeHasBeenSet) {
+    payload.WithDouble("availableFromTime", m_availableFromTime.SecondsWithMSPrecision());
+  }
+
+  if (m_apiTypeHasBeenSet) {
+    payload.WithString("apiType", ApiTypeMapper::GetNameForApiType(m_apiType));
+  }
+
+  if (m_quickLaunchHasBeenSet) {
+    payload.WithString("quickLaunch", ApiQuickLaunchStatusMapper::GetNameForApiQuickLaunchStatus(m_quickLaunch));
+  }
+
+  if (m_endpointsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> endpointsJsonList(m_endpoints.size());
+    for (unsigned endpointsIndex = 0; endpointsIndex < endpointsJsonList.GetLength(); ++endpointsIndex) {
+      endpointsJsonList[endpointsIndex].AsObject(m_endpoints[endpointsIndex].Jsonize());
+    }
+    payload.WithArray("endpoints", std::move(endpointsJsonList));
+  }
+
+  if (m_accessModelsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> accessModelsJsonList(m_accessModels.size());
+    for (unsigned accessModelsIndex = 0; accessModelsIndex < accessModelsJsonList.GetLength(); ++accessModelsIndex) {
+      accessModelsJsonList[accessModelsIndex].AsObject(m_accessModels[accessModelsIndex].Jsonize());
+    }
+    payload.WithArray("accessModels", std::move(accessModelsJsonList));
   }
 
   return payload;

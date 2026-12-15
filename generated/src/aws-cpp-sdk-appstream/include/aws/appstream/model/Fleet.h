@@ -251,7 +251,7 @@ class Fleet {
    * before this limit is reached, they are prompted to save any open documents
    * before being disconnected. After this time elapses, the instance is terminated
    * and replaced by a new instance. </p> <p>Specify a value between 600 and
-   * 360000.</p>
+   * 432000.</p>
    */
   inline int64_t GetMaxUserDurationInSeconds() const { return m_maxUserDurationInSeconds; }
   inline bool MaxUserDurationInSecondsHasBeenSet() const { return m_maxUserDurationInSecondsHasBeenSet; }
@@ -272,7 +272,7 @@ class Fleet {
    * disconnection or network interruption within this time interval, they are
    * connected to their previous session. Otherwise, they are connected to a new
    * session with a new streaming instance.</p> <p>Specify a value between 60 and
-   * 36000.</p>
+   * 432000.</p>
    */
   inline int64_t GetDisconnectTimeoutInSeconds() const { return m_disconnectTimeoutInSeconds; }
   inline bool DisconnectTimeoutInSecondsHasBeenSet() const { return m_disconnectTimeoutInSecondsHasBeenSet; }
@@ -574,6 +574,23 @@ class Fleet {
 
   ///@{
   /**
+   * <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled
+   * for the fleet.</p>
+   */
+  inline bool GetDisableIMDSV1() const { return m_disableIMDSV1; }
+  inline bool DisableIMDSV1HasBeenSet() const { return m_disableIMDSV1HasBeenSet; }
+  inline void SetDisableIMDSV1(bool value) {
+    m_disableIMDSV1HasBeenSet = true;
+    m_disableIMDSV1 = value;
+  }
+  inline Fleet& WithDisableIMDSV1(bool value) {
+    SetDisableIMDSV1(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The current configuration of the root volume for fleet instances, including
    * the storage size in GB.</p>
    */
@@ -587,23 +604,6 @@ class Fleet {
   template <typename RootVolumeConfigT = VolumeConfig>
   Fleet& WithRootVolumeConfig(RootVolumeConfigT&& value) {
     SetRootVolumeConfig(std::forward<RootVolumeConfigT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled
-   * for the fleet.</p>
-   */
-  inline bool GetDisableIMDSV1() const { return m_disableIMDSV1; }
-  inline bool DisableIMDSV1HasBeenSet() const { return m_disableIMDSV1HasBeenSet; }
-  inline void SetDisableIMDSV1(bool value) {
-    m_disableIMDSV1HasBeenSet = true;
-    m_disableIMDSV1 = value;
-  }
-  inline Fleet& WithDisableIMDSV1(bool value) {
-    SetDisableIMDSV1(value);
     return *this;
   }
   ///@}
@@ -658,9 +658,9 @@ class Fleet {
 
   int64_t m_maxSessionsPerInstance{0};
 
-  VolumeConfig m_rootVolumeConfig;
-
   bool m_disableIMDSV1{false};
+
+  VolumeConfig m_rootVolumeConfig;
   bool m_arnHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_displayNameHasBeenSet = false;
@@ -686,8 +686,8 @@ class Fleet {
   bool m_usbDeviceFilterStringsHasBeenSet = false;
   bool m_sessionScriptS3LocationHasBeenSet = false;
   bool m_maxSessionsPerInstanceHasBeenSet = false;
-  bool m_rootVolumeConfigHasBeenSet = false;
   bool m_disableIMDSV1HasBeenSet = false;
+  bool m_rootVolumeConfigHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -92,6 +92,7 @@
 #include <aws/marketplace-agreement/model/CancelAgreementResult.h>
 #include <aws/marketplace-agreement/model/Charge.h>
 #include <aws/marketplace-agreement/model/ChargeSummary.h>
+#include <aws/marketplace-agreement/model/CommitmentTerm.h>
 #include <aws/marketplace-agreement/model/ConfigurableUpfrontPricingTerm.h>
 #include <aws/marketplace-agreement/model/ConfigurableUpfrontPricingTermConfiguration.h>
 #include <aws/marketplace-agreement/model/ConfigurableUpfrontRateCardItem.h>
@@ -103,6 +104,11 @@
 #include <aws/marketplace-agreement/model/DescribeAgreementRequest.h>
 #include <aws/marketplace-agreement/model/DescribeAgreementResult.h>
 #include <aws/marketplace-agreement/model/Dimension.h>
+#include <aws/marketplace-agreement/model/DimensionDiscount.h>
+#include <aws/marketplace-agreement/model/DiscountAppliesTo.h>
+#include <aws/marketplace-agreement/model/DiscountPricingTerm.h>
+#include <aws/marketplace-agreement/model/DiscountProduct.h>
+#include <aws/marketplace-agreement/model/DiscountRule.h>
 #include <aws/marketplace-agreement/model/DocumentItem.h>
 #include <aws/marketplace-agreement/model/EmailApprover.h>
 #include <aws/marketplace-agreement/model/EmailApproverOutcome.h>
@@ -182,6 +188,7 @@
 #include <aws/marketplace-agreement/model/PaymentScheduleTermTemplate.h>
 #include <aws/marketplace-agreement/model/PercentageRange.h>
 #include <aws/marketplace-agreement/model/PriceIncrease.h>
+#include <aws/marketplace-agreement/model/PriceProtection.h>
 #include <aws/marketplace-agreement/model/PricingCurrencyAmount.h>
 #include <aws/marketplace-agreement/model/ProcurementToolApprover.h>
 #include <aws/marketplace-agreement/model/ProcurementToolApproverOutcome.h>

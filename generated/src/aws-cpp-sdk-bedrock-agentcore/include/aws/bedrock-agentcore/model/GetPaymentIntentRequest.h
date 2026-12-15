@@ -15,7 +15,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Request structure for getting a payment intent</p><p><h3>See Also:</h3>   <a
+ * <p>Request structure for getting a payment intent.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntentRequest">AWS
  * API Reference</a></p>
  */
@@ -89,7 +89,7 @@ class GetPaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The ID of the payment intent to retrieve.</p>
+   * <p>The ID of the payment intent to get.</p>
    */
   inline const Aws::String& GetPaymentIntentId() const { return m_paymentIntentId; }
   inline bool PaymentIntentIdHasBeenSet() const { return m_paymentIntentIdHasBeenSet; }

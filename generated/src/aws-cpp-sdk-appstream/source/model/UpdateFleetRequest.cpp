@@ -80,10 +80,10 @@ Aws::String UpdateFleetRequest::SerializePayload() const {
   if (m_maxSessionsPerInstanceHasBeenSet) {
     mapSize++;
   }
-  if (m_rootVolumeConfigHasBeenSet) {
+  if (m_disableIMDSV1HasBeenSet) {
     mapSize++;
   }
-  if (m_disableIMDSV1HasBeenSet) {
+  if (m_rootVolumeConfigHasBeenSet) {
     mapSize++;
   }
 
@@ -202,14 +202,14 @@ Aws::String UpdateFleetRequest::SerializePayload() const {
     (m_maxSessionsPerInstance >= 0) ? encoder.WriteUInt(m_maxSessionsPerInstance) : encoder.WriteNegInt(m_maxSessionsPerInstance);
   }
 
-  if (m_rootVolumeConfigHasBeenSet) {
-    encoder.WriteText(Aws::Crt::ByteCursorFromCString("RootVolumeConfig"));
-    m_rootVolumeConfig.CborEncode(encoder);
-  }
-
   if (m_disableIMDSV1HasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("DisableIMDSV1"));
     encoder.WriteBool(m_disableIMDSV1);
+  }
+
+  if (m_rootVolumeConfigHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("RootVolumeConfig"));
+    m_rootVolumeConfig.CborEncode(encoder);
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

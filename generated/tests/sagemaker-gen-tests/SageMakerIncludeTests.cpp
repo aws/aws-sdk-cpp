@@ -1733,6 +1733,7 @@
 #include <aws/sagemaker/model/ParentHyperParameterTuningJob.h>
 #include <aws/sagemaker/model/PartnerAppAuthType.h>
 #include <aws/sagemaker/model/PartnerAppConfig.h>
+#include <aws/sagemaker/model/PartnerAppEventBridgeConfiguration.h>
 #include <aws/sagemaker/model/PartnerAppMaintenanceConfig.h>
 #include <aws/sagemaker/model/PartnerAppStatus.h>
 #include <aws/sagemaker/model/PartnerAppSummary.h>

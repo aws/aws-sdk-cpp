@@ -13,6 +13,7 @@
 #include <aws/marketplace-catalog/model/MachineLearningProductSummary.h>
 #include <aws/marketplace-catalog/model/OfferSetSummary.h>
 #include <aws/marketplace-catalog/model/OfferSummary.h>
+#include <aws/marketplace-catalog/model/PrincipalOfferSummary.h>
 #include <aws/marketplace-catalog/model/ResaleAuthorizationSummary.h>
 #include <aws/marketplace-catalog/model/SaaSProductSummary.h>
 #include <aws/marketplace-catalog/model/SubsidiaryAuthorizationSummary.h>
@@ -249,6 +250,24 @@ class EntitySummary {
 
   ///@{
   /**
+   * <p>An object that contains summary information about the principal offer.</p>
+   */
+  inline const PrincipalOfferSummary& GetPrincipalOfferSummary() const { return m_principalOfferSummary; }
+  inline bool PrincipalOfferSummaryHasBeenSet() const { return m_principalOfferSummaryHasBeenSet; }
+  template <typename PrincipalOfferSummaryT = PrincipalOfferSummary>
+  void SetPrincipalOfferSummary(PrincipalOfferSummaryT&& value) {
+    m_principalOfferSummaryHasBeenSet = true;
+    m_principalOfferSummary = std::forward<PrincipalOfferSummaryT>(value);
+  }
+  template <typename PrincipalOfferSummaryT = PrincipalOfferSummary>
+  EntitySummary& WithPrincipalOfferSummary(PrincipalOfferSummaryT&& value) {
+    SetPrincipalOfferSummary(std::forward<PrincipalOfferSummaryT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>An object that contains summary information about the Resale
    * Authorization.</p>
    */
@@ -363,6 +382,8 @@ class EntitySummary {
 
   OfferSummary m_offerSummary;
 
+  PrincipalOfferSummary m_principalOfferSummary;
+
   ResaleAuthorizationSummary m_resaleAuthorizationSummary;
 
   MachineLearningProductSummary m_machineLearningProductSummary;
@@ -383,6 +404,7 @@ class EntitySummary {
   bool m_dataProductSummaryHasBeenSet = false;
   bool m_saaSProductSummaryHasBeenSet = false;
   bool m_offerSummaryHasBeenSet = false;
+  bool m_principalOfferSummaryHasBeenSet = false;
   bool m_resaleAuthorizationSummaryHasBeenSet = false;
   bool m_machineLearningProductSummaryHasBeenSet = false;
   bool m_offerSetSummaryHasBeenSet = false;

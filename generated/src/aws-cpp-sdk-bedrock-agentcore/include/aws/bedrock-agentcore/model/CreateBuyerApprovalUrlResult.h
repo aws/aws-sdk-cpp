@@ -23,7 +23,7 @@ class JsonValue;
 namespace BedrockAgentCore {
 namespace Model {
 /**
- * <p>Response structure containing the opaque Buyer Approval URL.</p><p><h3>See
+ * <p>Response structure for creating a buyer approval URL.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrlResponse">AWS
  * API Reference</a></p>
@@ -36,7 +36,7 @@ class CreateBuyerApprovalUrlResult {
 
   ///@{
   /**
-   * <p>The ID of the payment intent the buyer approval URL is for.</p>
+   * <p>The ID of the payment intent that the buyer approval URL is for.</p>
    */
   inline const Aws::String& GetPaymentIntentId() const { return m_paymentIntentId; }
   template <typename PaymentIntentIdT = Aws::String>
@@ -86,7 +86,7 @@ class CreateBuyerApprovalUrlResult {
 
   ///@{
   /**
-   * <p>Deadline for the first redemption of this URL.</p>
+   * <p>The time by which the URL must first be opened.</p>
    */
   inline const Aws::Utils::DateTime& GetExpiresAt() const { return m_expiresAt; }
   template <typename ExpiresAtT = Aws::Utils::DateTime>

@@ -42,6 +42,10 @@ GetTrafficDistributionResult& GetTrafficDistributionResult::operator=(const Aws:
     m_agentConfig = jsonValue.GetObject("AgentConfig");
     m_agentConfigHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ChannelsConfig")) {
+    m_channelsConfig = jsonValue.GetObject("ChannelsConfig");
+    m_channelsConfigHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("LastFailoverTime")) {
     m_lastFailoverTime = jsonValue.GetDouble("LastFailoverTime");
     m_lastFailoverTimeHasBeenSet = true;

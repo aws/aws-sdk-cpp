@@ -24,7 +24,7 @@ class JsonValue;
 namespace BedrockAgentCore {
 namespace Model {
 /**
- * <p>Response structure for authorizing a payment intent</p><p><h3>See Also:</h3>
+ * <p>Response structure for authorizing a payment intent.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntentResponse">AWS
  * API Reference</a></p>
@@ -37,11 +37,15 @@ class AuthorizePaymentIntentResult {
 
   ///@{
   /**
-   * <p>The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for
-   * INSTANT). For INSTANT, if the provider accepted the capture but has not settled
-   * it (capture status CAPTURE_PENDING), the intent stays INITIATED; call
-   * AuthorizePaymentIntent again to refresh it. Its partnerAuthorizationReference
-   * carries the provider authorization reference.</p>
+   * <p>The updated payment intent. Its status is <code>AUTHORIZED</code> for the
+   * <code>FUTURE</code> capture strategy and <code>CAPTURED</code> for the
+   * <code>INSTANT</code> capture strategy. Its
+   * <code>partnerAuthorizationReference</code> contains the payment provider's
+   * authorization reference.</p> <p>For the <code>INSTANT</code> capture strategy,
+   * if the payment provider accepted the capture but hasn't settled it (capture
+   * status <code>CAPTURE_PENDING</code>), the payment intent stays
+   * <code>INITIATED</code>. Call <code>AuthorizePaymentIntent</code> again to
+   * refresh it.</p>
    */
   inline const PaymentIntent& GetPaymentIntent() const { return m_paymentIntent; }
   template <typename PaymentIntentT = PaymentIntent>
@@ -58,8 +62,8 @@ class AuthorizePaymentIntentResult {
 
   ///@{
   /**
-   * <p>The capture created when captureStrategy=INSTANT (funds captured at
-   * authorization).</p>
+   * <p>The capture created at authorization, for the <code>INSTANT</code> capture
+   * strategy.</p>
    */
   inline const Capture& GetCapture() const { return m_capture; }
   template <typename CaptureT = Capture>

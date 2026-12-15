@@ -23,6 +23,7 @@ static const int REQUIRES_AUTHENTICATION_HASH = HashingUtils::HashString("REQUIR
 static const int PROVISIONING_HASH = HashingUtils::HashString("PROVISIONING");
 static const int COMPLETE_HASH = HashingUtils::HashString("COMPLETE");
 static const int REQUIRES_UPDATES_HASH = HashingUtils::HashString("REQUIRES_UPDATES");
+static const int ARCHIVED_HASH = HashingUtils::HashString("ARCHIVED");
 static const int CLOSED_HASH = HashingUtils::HashString("CLOSED");
 static const int DELETED_HASH = HashingUtils::HashString("DELETED");
 
@@ -44,6 +45,8 @@ RegistrationStatus GetRegistrationStatusForName(const Aws::String& name) {
     return RegistrationStatus::COMPLETE;
   } else if (hashCode == REQUIRES_UPDATES_HASH) {
     return RegistrationStatus::REQUIRES_UPDATES;
+  } else if (hashCode == ARCHIVED_HASH) {
+    return RegistrationStatus::ARCHIVED;
   } else if (hashCode == CLOSED_HASH) {
     return RegistrationStatus::CLOSED;
   } else if (hashCode == DELETED_HASH) {
@@ -78,6 +81,8 @@ Aws::String GetNameForRegistrationStatus(RegistrationStatus enumValue) {
       return "COMPLETE";
     case RegistrationStatus::REQUIRES_UPDATES:
       return "REQUIRES_UPDATES";
+    case RegistrationStatus::ARCHIVED:
+      return "ARCHIVED";
     case RegistrationStatus::CLOSED:
       return "CLOSED";
     case RegistrationStatus::DELETED:

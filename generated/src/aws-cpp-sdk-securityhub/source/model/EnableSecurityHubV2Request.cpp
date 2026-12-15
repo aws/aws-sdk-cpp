@@ -23,5 +23,9 @@ Aws::String EnableSecurityHubV2Request::SerializePayload() const {
     payload.WithObject("Tags", std::move(tagsJsonMap));
   }
 
+  if (m_securityHubPlanHasBeenSet) {
+    payload.WithString("SecurityHubPlan", SecurityHubPlanMapper::GetNameForSecurityHubPlan(m_securityHubPlan));
+  }
+
   return payload.View().WriteReadable();
 }

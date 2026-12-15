@@ -96,15 +96,56 @@ class DistributionData {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The number of rows with a null value in the column. Null values are not
+   * included in any bin.</p>
+   */
+  inline int GetNullCount() const { return m_nullCount; }
+  inline bool NullCountHasBeenSet() const { return m_nullCountHasBeenSet; }
+  inline void SetNullCount(int value) {
+    m_nullCountHasBeenSet = true;
+    m_nullCount = value;
+  }
+  inline DistributionData& WithNullCount(int value) {
+    SetNullCount(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The number of rows in values that are not included in the bins because they
+   * are less frequent than the values returned. Applies only to value
+   * distributions.</p>
+   */
+  inline int GetTailCount() const { return m_tailCount; }
+  inline bool TailCountHasBeenSet() const { return m_tailCountHasBeenSet; }
+  inline void SetTailCount(int value) {
+    m_tailCountHasBeenSet = true;
+    m_tailCount = value;
+  }
+  inline DistributionData& WithTailCount(int value) {
+    SetTailCount(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<Aws::String> m_binEdges;
 
   Aws::Vector<int> m_count;
 
   Aws::String m_dataType;
+
+  int m_nullCount{0};
+
+  int m_tailCount{0};
   bool m_binEdgesHasBeenSet = false;
   bool m_countHasBeenSet = false;
   bool m_dataTypeHasBeenSet = false;
+  bool m_nullCountHasBeenSet = false;
+  bool m_tailCountHasBeenSet = false;
 };
 
 }  // namespace Model

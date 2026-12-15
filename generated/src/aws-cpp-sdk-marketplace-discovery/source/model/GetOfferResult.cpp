@@ -3,25 +3,21 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-#include <aws/core/AmazonWebServiceResult.h>
-#include <aws/core/utils/StringUtils.h>
-#include <aws/core/utils/UnreferencedParam.h>
 #include <aws/core/utils/json/JsonSerializer.h>
-#include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/marketplace-discovery/model/GetOfferResult.h>
 
 #include <utility>
 
-using namespace Aws::MarketplaceDiscovery::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
-using namespace Aws;
 
-GetOfferResult::GetOfferResult(const Aws::AmazonWebServiceResult<JsonValue>& result) { *this = result; }
+namespace Aws {
+namespace MarketplaceDiscovery {
+namespace Model {
 
-GetOfferResult& GetOfferResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
-  m_HttpResponseCode = result.GetResponseCode();
-  JsonView jsonValue = result.GetPayload().View();
+GetOfferResult::GetOfferResult(JsonView jsonValue) { *this = jsonValue; }
+
+GetOfferResult& GetOfferResult::operator=(JsonView jsonValue) {
   if (jsonValue.ValueExists("locale")) {
     m_locale = jsonValue.GetString("locale");
     m_localeHasBeenSet = true;
@@ -95,13 +91,90 @@ GetOfferResult& GetOfferResult::operator=(const Aws::AmazonWebServiceResult<Json
     }
     m_sellerComplianceDocumentsHasBeenSet = true;
   }
-
-  const auto& headers = result.GetHeaderValueCollection();
-  const auto& requestIdIter = headers.find("x-amzn-requestid");
-  if (requestIdIter != headers.end()) {
-    m_requestId = requestIdIter->second;
-    m_requestIdHasBeenSet = true;
-  }
-
   return *this;
 }
+
+JsonValue GetOfferResult::Jsonize() const {
+  JsonValue payload;
+
+  if (m_localeHasBeenSet) {
+    payload.WithString("locale", m_locale);
+  }
+
+  if (m_offerIdHasBeenSet) {
+    payload.WithString("offerId", m_offerId);
+  }
+
+  if (m_catalogHasBeenSet) {
+    payload.WithString("catalog", m_catalog);
+  }
+
+  if (m_offerNameHasBeenSet) {
+    payload.WithString("offerName", m_offerName);
+  }
+
+  if (m_expirationTimeHasBeenSet) {
+    payload.WithDouble("expirationTime", m_expirationTime.SecondsWithMSPrecision());
+  }
+
+  if (m_availableFromTimeHasBeenSet) {
+    payload.WithDouble("availableFromTime", m_availableFromTime.SecondsWithMSPrecision());
+  }
+
+  if (m_sellerOfRecordHasBeenSet) {
+    payload.WithObject("sellerOfRecord", m_sellerOfRecord.Jsonize());
+  }
+
+  if (m_associatedEntitiesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> associatedEntitiesJsonList(m_associatedEntities.size());
+    for (unsigned associatedEntitiesIndex = 0; associatedEntitiesIndex < associatedEntitiesJsonList.GetLength();
+         ++associatedEntitiesIndex) {
+      associatedEntitiesJsonList[associatedEntitiesIndex].AsObject(m_associatedEntities[associatedEntitiesIndex].Jsonize());
+    }
+    payload.WithArray("associatedEntities", std::move(associatedEntitiesJsonList));
+  }
+
+  if (m_agreementProposalIdHasBeenSet) {
+    payload.WithString("agreementProposalId", m_agreementProposalId);
+  }
+
+  if (m_replacementAgreementIdHasBeenSet) {
+    payload.WithString("replacementAgreementId", m_replacementAgreementId);
+  }
+
+  if (m_amendmentAgreementIdHasBeenSet) {
+    payload.WithString("amendmentAgreementId", m_amendmentAgreementId);
+  }
+
+  if (m_pricingModelHasBeenSet) {
+    payload.WithObject("pricingModel", m_pricingModel.Jsonize());
+  }
+
+  if (m_badgesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> badgesJsonList(m_badges.size());
+    for (unsigned badgesIndex = 0; badgesIndex < badgesJsonList.GetLength(); ++badgesIndex) {
+      badgesJsonList[badgesIndex].AsObject(m_badges[badgesIndex].Jsonize());
+    }
+    payload.WithArray("badges", std::move(badgesJsonList));
+  }
+
+  if (m_sellerComplianceDocumentsHasBeenSet) {
+    JsonValue sellerComplianceDocumentsJsonMap;
+    for (auto& sellerComplianceDocumentsItem : m_sellerComplianceDocuments) {
+      Aws::Utils::Array<JsonValue> sellerComplianceDocumentListJsonList(sellerComplianceDocumentsItem.second.size());
+      for (unsigned sellerComplianceDocumentListIndex = 0;
+           sellerComplianceDocumentListIndex < sellerComplianceDocumentListJsonList.GetLength(); ++sellerComplianceDocumentListIndex) {
+        sellerComplianceDocumentListJsonList[sellerComplianceDocumentListIndex].AsObject(
+            sellerComplianceDocumentsItem.second[sellerComplianceDocumentListIndex].Jsonize());
+      }
+      sellerComplianceDocumentsJsonMap.WithArray(sellerComplianceDocumentsItem.first, std::move(sellerComplianceDocumentListJsonList));
+    }
+    payload.WithObject("sellerComplianceDocuments", std::move(sellerComplianceDocumentsJsonMap));
+  }
+
+  return payload;
+}
+
+}  // namespace Model
+}  // namespace MarketplaceDiscovery
+}  // namespace Aws

@@ -10,6 +10,7 @@
 #include <aws/devops-agent/DevOpsAgent_EXPORTS.h>
 #include <aws/devops-agent/model/CapabilityConfiguration.h>
 #include <aws/devops-agent/model/CapabilityType.h>
+#include <aws/devops-agent/model/NotificationPolicy.h>
 #include <aws/devops-agent/model/ServiceConfiguration.h>
 
 #include <utility>
@@ -113,6 +114,27 @@ class UpdateAssociationRequest : public DevOpsAgentRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The notification policy to set on the association. It replaces the stored
+   * policy: a policy without <code>delivery</code> turns notifications on, and one
+   * without <code>filter</code> removes the filter. If you omit this field, the
+   * stored policy doesn't change.</p>
+   */
+  inline const NotificationPolicy& GetNotificationPolicy() const { return m_notificationPolicy; }
+  inline bool NotificationPolicyHasBeenSet() const { return m_notificationPolicyHasBeenSet; }
+  template <typename NotificationPolicyT = NotificationPolicy>
+  void SetNotificationPolicy(NotificationPolicyT&& value) {
+    m_notificationPolicyHasBeenSet = true;
+    m_notificationPolicy = std::forward<NotificationPolicyT>(value);
+  }
+  template <typename NotificationPolicyT = NotificationPolicy>
+  UpdateAssociationRequest& WithNotificationPolicy(NotificationPolicyT&& value) {
+    SetNotificationPolicy(std::forward<NotificationPolicyT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_agentSpaceId;
 
@@ -121,10 +143,13 @@ class UpdateAssociationRequest : public DevOpsAgentRequest {
   ServiceConfiguration m_configuration;
 
   Aws::Map<CapabilityType, CapabilityConfiguration> m_capabilities;
+
+  NotificationPolicy m_notificationPolicy;
   bool m_agentSpaceIdHasBeenSet = false;
   bool m_associationIdHasBeenSet = false;
   bool m_configurationHasBeenSet = false;
   bool m_capabilitiesHasBeenSet = false;
+  bool m_notificationPolicyHasBeenSet = false;
 };
 
 }  // namespace Model

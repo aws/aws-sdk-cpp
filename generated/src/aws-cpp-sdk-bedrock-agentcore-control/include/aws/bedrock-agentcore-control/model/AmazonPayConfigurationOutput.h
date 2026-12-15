@@ -24,8 +24,8 @@ namespace BedrockAgentCoreControl {
 namespace Model {
 
 /**
- * <p>Amazon Pay configuration output with secret ARNs. No SP key pair
- * (service-owned) and no raw token value.</p><p><h3>See Also:</h3>   <a
+ * <p>Amazon Pay configuration output, with the ARN of the secret that holds the
+ * authorization token.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AmazonPayConfigurationOutput">AWS
  * API Reference</a></p>
  */
@@ -38,7 +38,7 @@ class AmazonPayConfigurationOutput {
 
   ///@{
   /**
-   * <p>Amazon Pay merchant ID (Seller ID) of the merchant account.</p>
+   * <p>The Amazon Pay merchant ID (Seller ID) of the merchant account.</p>
    */
   inline const Aws::String& GetMerchantId() const { return m_merchantId; }
   inline bool MerchantIdHasBeenSet() const { return m_merchantIdHasBeenSet; }
@@ -56,7 +56,7 @@ class AmazonPayConfigurationOutput {
 
   ///@{
   /**
-   * <p>Amazon Pay client store ID of the merchant's store.</p>
+   * <p>The Amazon Pay client store ID of the merchant's store.</p>
    */
   inline const Aws::String& GetStoreId() const { return m_storeId; }
   inline bool StoreIdHasBeenSet() const { return m_storeIdHasBeenSet; }
@@ -92,8 +92,9 @@ class AmazonPayConfigurationOutput {
 
   ///@{
   /**
-   * <p>JSON key of the authorization token inside the secret value, for an EXTERNAL
-   * secret.</p>
+   * <p>The key in the secret's JSON value that holds the authorization token.
+   * Present only when the secret stores the authorization token under a named
+   * key.</p>
    */
   inline const Aws::String& GetAuthorizationTokenJsonKey() const { return m_authorizationTokenJsonKey; }
   inline bool AuthorizationTokenJsonKeyHasBeenSet() const { return m_authorizationTokenJsonKeyHasBeenSet; }
@@ -111,8 +112,10 @@ class AmazonPayConfigurationOutput {
 
   ///@{
   /**
-   * <p>Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in
-   * your Secrets Manager secret.</p>
+   * <p>Where the authorization token is stored.</p> <ul> <li> <p>
+   * <code>MANAGED</code> - AgentCore stores the authorization token.</p> </li> <li>
+   * <p> <code>EXTERNAL</code> - The authorization token is in your own Amazon Web
+   * Services Secrets Manager secret.</p> </li> </ul>
    */
   inline SecretSourceType GetAuthorizationTokenSource() const { return m_authorizationTokenSource; }
   inline bool AuthorizationTokenSourceHasBeenSet() const { return m_authorizationTokenSourceHasBeenSet; }
@@ -128,7 +131,10 @@ class AmazonPayConfigurationOutput {
 
   ///@{
   /**
-   * <p>Amazon Pay environment: LIVE or SANDBOX.</p>
+   * <p>The Amazon Pay environment of the merchant account.</p> <ul> <li> <p>
+   * <code>LIVE</code> - The Amazon Pay production environment.</p> </li> <li> <p>
+   * <code>SANDBOX</code> - The Amazon Pay sandbox environment, for testing.</p>
+   * </li> </ul>
    */
   inline AmazonPayEnvironmentType GetEnvironment() const { return m_environment; }
   inline bool EnvironmentHasBeenSet() const { return m_environmentHasBeenSet; }
@@ -144,8 +150,9 @@ class AmazonPayConfigurationOutput {
 
   ///@{
   /**
-   * <p>The Amazon Pay region the merchant's authorization token belongs to (NA or
-   * EU).</p>
+   * <p>The Amazon Pay region that the merchant's authorization token belongs to.</p>
+   * <ul> <li> <p> <code>NA</code> - North America.</p> </li> <li> <p>
+   * <code>EU</code> - Europe.</p> </li> </ul>
    */
   inline AmazonPayRegionType GetAmazonPayRegion() const { return m_amazonPayRegion; }
   inline bool AmazonPayRegionHasBeenSet() const { return m_amazonPayRegionHasBeenSet; }

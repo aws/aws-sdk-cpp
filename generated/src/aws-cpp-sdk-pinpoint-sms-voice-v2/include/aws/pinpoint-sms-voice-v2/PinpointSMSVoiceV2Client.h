@@ -117,10 +117,11 @@ class AWS_PINPOINTSMSVOICEV2_API PinpointSMSVoiceV2Client : public Aws::Client::
 
   /**
    * <p>Associates the specified origination identity with a pool.</p> <p>If the
-   * origination identity is a phone number and is already associated with another
-   * pool, an error is returned. A sender ID can be associated with multiple
-   * pools.</p> <p>If the origination identity configuration doesn't match the pool's
-   * configuration, an error is returned.</p><p><h3>See Also:</h3>   <a
+   * origination identity is a phone number or an Amazon Web Services RCS Agent and
+   * is already associated with another pool, an error is returned. A sender ID can
+   * be associated with multiple pools.</p> <p>If the origination identity
+   * configuration doesn't match the pool's configuration, an error is
+   * returned.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/pinpoint-sms-voice-v2-2022-03-31/AssociateOriginationIdentity">AWS
    * API Reference</a></p>
    */
@@ -351,9 +352,10 @@ class AWS_PINPOINTSMSVOICEV2_API PinpointSMSVoiceV2Client : public Aws::Client::
    * its configuration from the specified origination identity. This includes
    * keywords, message type, opt-out list, two-way configuration, and self-managed
    * opt-out configuration. Deletion protection isn't inherited from the origination
-   * identity and defaults to false.</p> <p>If the origination identity is a phone
-   * number and is already associated with another pool, an error is returned. A
-   * sender ID can be associated with multiple pools.</p><p><h3>See Also:</h3>   <a
+   * identity and defaults to false.</p> <p>A phone number or an Amazon Web Services
+   * RCS Agent can belong to only one pool. If the origination identity you specify
+   * already belongs to another pool, this operation returns an error. A sender ID
+   * can belong to multiple pools.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/pinpoint-sms-voice-v2-2022-03-31/CreatePool">AWS
    * API Reference</a></p>
    */

@@ -91,24 +91,6 @@ class Application {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the Application Registry.</p>
-   */
-  inline const Aws::String& GetAppRegistryArn() const { return m_appRegistryArn; }
-  inline bool AppRegistryArnHasBeenSet() const { return m_appRegistryArnHasBeenSet; }
-  template <typename AppRegistryArnT = Aws::String>
-  void SetAppRegistryArn(AppRegistryArnT&& value) {
-    m_appRegistryArnHasBeenSet = true;
-    m_appRegistryArn = std::forward<AppRegistryArnT>(value);
-  }
-  template <typename AppRegistryArnT = Aws::String>
-  Application& WithAppRegistryArn(AppRegistryArnT&& value) {
-    SetAppRegistryArn(std::forward<AppRegistryArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The status of the application.</p>
    */
   inline ApplicationStatus GetStatus() const { return m_status; }
@@ -230,8 +212,6 @@ class Application {
 
   Aws::String m_arn;
 
-  Aws::String m_appRegistryArn;
-
   ApplicationStatus m_status{ApplicationStatus::NOT_SET};
 
   ApplicationDiscoveryStatus m_discoveryStatus{ApplicationDiscoveryStatus::NOT_SET};
@@ -246,7 +226,6 @@ class Application {
   bool m_idHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_arnHasBeenSet = false;
-  bool m_appRegistryArnHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_discoveryStatusHasBeenSet = false;
   bool m_componentsHasBeenSet = false;

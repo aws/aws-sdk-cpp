@@ -10,6 +10,7 @@
 #include <aws/appstream/model/AgentAccessConfigForUpdate.h>
 #include <aws/appstream/model/ApplicationSettings.h>
 #include <aws/appstream/model/ContentRedirection.h>
+#include <aws/appstream/model/NetworkOptimizerConfiguration.h>
 #include <aws/appstream/model/StackAttribute.h>
 #include <aws/appstream/model/StorageConnector.h>
 #include <aws/appstream/model/StorageConnectorAuthentication.h>
@@ -296,7 +297,11 @@ class UpdateStackRequest : public AppStreamRequest {
   ///@}
 
   ///@{
-
+  /**
+   * <p>Configuration for bidirectional URL redirection between the streaming session
+   * and the local client. Use HostToClient to redirect URLs from the remote desktop
+   * to the local browser.</p>
+   */
   inline const ContentRedirection& GetContentRedirection() const { return m_contentRedirection; }
   inline bool ContentRedirectionHasBeenSet() const { return m_contentRedirectionHasBeenSet; }
   template <typename ContentRedirectionT = ContentRedirection>
@@ -372,6 +377,27 @@ class UpdateStackRequest : public AppStreamRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The network optimization configuration for the stack. If you omit this
+   * parameter, the current configuration is unchanged. To return the stack to the
+   * AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION
+   * value.</p>
+   */
+  inline const NetworkOptimizerConfiguration& GetNetworkOptimizerConfiguration() const { return m_networkOptimizerConfiguration; }
+  inline bool NetworkOptimizerConfigurationHasBeenSet() const { return m_networkOptimizerConfigurationHasBeenSet; }
+  template <typename NetworkOptimizerConfigurationT = NetworkOptimizerConfiguration>
+  void SetNetworkOptimizerConfiguration(NetworkOptimizerConfigurationT&& value) {
+    m_networkOptimizerConfigurationHasBeenSet = true;
+    m_networkOptimizerConfiguration = std::forward<NetworkOptimizerConfigurationT>(value);
+  }
+  template <typename NetworkOptimizerConfigurationT = NetworkOptimizerConfiguration>
+  UpdateStackRequest& WithNetworkOptimizerConfiguration(NetworkOptimizerConfigurationT&& value) {
+    SetNetworkOptimizerConfiguration(std::forward<NetworkOptimizerConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_displayName;
 
@@ -404,6 +430,8 @@ class UpdateStackRequest : public AppStreamRequest {
   AgentAccessConfigForUpdate m_agentAccessConfig;
 
   StorageConnectorAuthentication m_storageConnectorAuthentication{StorageConnectorAuthentication::NOT_SET};
+
+  NetworkOptimizerConfiguration m_networkOptimizerConfiguration;
   bool m_displayNameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_nameHasBeenSet = false;
@@ -420,6 +448,7 @@ class UpdateStackRequest : public AppStreamRequest {
   bool m_webAuthnRedirectionHasBeenSet = false;
   bool m_agentAccessConfigHasBeenSet = false;
   bool m_storageConnectorAuthenticationHasBeenSet = false;
+  bool m_networkOptimizerConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

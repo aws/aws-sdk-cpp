@@ -62,6 +62,10 @@ EntitySummary& EntitySummary::operator=(JsonView jsonValue) {
     m_offerSummary = jsonValue.GetObject("OfferSummary");
     m_offerSummaryHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("PrincipalOfferSummary")) {
+    m_principalOfferSummary = jsonValue.GetObject("PrincipalOfferSummary");
+    m_principalOfferSummaryHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("ResaleAuthorizationSummary")) {
     m_resaleAuthorizationSummary = jsonValue.GetObject("ResaleAuthorizationSummary");
     m_resaleAuthorizationSummaryHasBeenSet = true;
@@ -130,6 +134,10 @@ JsonValue EntitySummary::Jsonize() const {
 
   if (m_offerSummaryHasBeenSet) {
     payload.WithObject("OfferSummary", m_offerSummary.Jsonize());
+  }
+
+  if (m_principalOfferSummaryHasBeenSet) {
+    payload.WithObject("PrincipalOfferSummary", m_principalOfferSummary.Jsonize());
   }
 
   if (m_resaleAuthorizationSummaryHasBeenSet) {

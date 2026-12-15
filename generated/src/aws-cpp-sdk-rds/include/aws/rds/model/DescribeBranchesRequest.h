@@ -85,7 +85,7 @@ class DescribeBranchesRequest : public RDSRequest {
    * Filters:</p> <ul> <li> <p> <code>root-db-cluster-identifier</code> – Accepts DB
    * cluster names and DB cluster Amazon Resource Names (ARNs). The results list only
    * includes branches of these DB clusters.</p> </li> <li> <p>
-   * <code>source-branch</code> – Accepts branch names and branch ARNs. The results
+   * <code>source-branch</code> �� Accepts branch names and branch ARNs. The results
    * list only includes branches created from these branches.</p> </li> <li> <p>
    * <code>status</code> – Accepts branch statuses. The results list only includes
    * branches with these statuses. For the valid values, see <code>Status</code> in

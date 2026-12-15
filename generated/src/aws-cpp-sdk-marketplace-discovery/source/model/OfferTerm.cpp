@@ -70,6 +70,10 @@ OfferTerm& OfferTerm::operator=(JsonView jsonValue) {
     m_netPaymentTerm = jsonValue.GetObject("netPaymentTerm");
     m_netPaymentTermHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("commitmentTerm")) {
+    m_commitmentTerm = jsonValue.GetObject("commitmentTerm");
+    m_commitmentTermHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -126,6 +130,10 @@ JsonValue OfferTerm::Jsonize() const {
 
   if (m_netPaymentTermHasBeenSet) {
     payload.WithObject("netPaymentTerm", m_netPaymentTerm.Jsonize());
+  }
+
+  if (m_commitmentTermHasBeenSet) {
+    payload.WithObject("commitmentTerm", m_commitmentTerm.Jsonize());
   }
 
   return payload;

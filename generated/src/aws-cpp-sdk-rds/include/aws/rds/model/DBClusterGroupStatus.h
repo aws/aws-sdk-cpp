@@ -10,7 +10,7 @@
 namespace Aws {
 namespace RDS {
 namespace Model {
-enum class DBClusterGroupStatus { NOT_SET, creating, available, deleting, modifying, incompatible_restore };
+enum class DBClusterGroupStatus { NOT_SET, creating, available, deleting, modifying, incompatible_restore, upgrading };
 
 namespace DBClusterGroupStatusMapper {
 AWS_RDS_API DBClusterGroupStatus GetDBClusterGroupStatusForName(const Aws::String& name);

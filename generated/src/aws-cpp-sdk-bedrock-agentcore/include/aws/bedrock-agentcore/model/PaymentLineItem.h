@@ -21,7 +21,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>A line item in a payment intent</p><p><h3>See Also:</h3>   <a
+ * <p>A line item in a payment intent.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentLineItem">AWS
  * API Reference</a></p>
  */
@@ -34,7 +34,7 @@ class PaymentLineItem {
 
   ///@{
   /**
-   * <p>The SKU identifier for this line item.</p>
+   * <p>The SKU of this line item.</p>
    */
   inline const Aws::String& GetSku() const { return m_sku; }
   inline bool SkuHasBeenSet() const { return m_skuHasBeenSet; }
@@ -52,7 +52,7 @@ class PaymentLineItem {
 
   ///@{
   /**
-   * <p>The quantity of this line item. Defaults to 1 if not specified.</p>
+   * <p>The quantity of this line item. Must be at least 1.</p>
    */
   inline int GetQuantity() const { return m_quantity; }
   inline bool QuantityHasBeenSet() const { return m_quantityHasBeenSet; }

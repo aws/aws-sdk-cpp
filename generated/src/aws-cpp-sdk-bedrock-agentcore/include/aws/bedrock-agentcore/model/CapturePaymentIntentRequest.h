@@ -17,7 +17,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Request structure for capturing a payment intent</p><p><h3>See Also:</h3>
+ * <p>Request structure for capturing a payment intent.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntentRequest">AWS
  * API Reference</a></p>
@@ -92,8 +92,9 @@ class CapturePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The ID of the payment intent to capture (must be in AUTHORIZED or
-   * PARTIALLY_CAPTURED status).</p>
+   * <p>The ID of the payment intent to capture. The payment intent must be in the
+   * <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the
+   * <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>
    */
   inline const Aws::String& GetPaymentIntentId() const { return m_paymentIntentId; }
   inline bool PaymentIntentIdHasBeenSet() const { return m_paymentIntentIdHasBeenSet; }
@@ -111,7 +112,9 @@ class CapturePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The amount to capture. Omit to capture the remaining authorized amount.</p>
+   * <p>The amount to capture. If you omit it, the service captures the remaining
+   * authorized amount, or, for the <code>SETUP</code> capture strategy, charges the
+   * rest of the total amount.</p>
    */
   inline const PaymentIntentAmount& GetCaptureAmount() const { return m_captureAmount; }
   inline bool CaptureAmountHasBeenSet() const { return m_captureAmountHasBeenSet; }
@@ -129,12 +132,13 @@ class CapturePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>Idempotency token identifying this capture. AWS SDKs and the CLI generate one
-   * automatically.</p> <p>An intent can be captured more than once (partial
-   * captures), so the service cannot tell a retry from a new capture on its own: the
-   * token is what makes them distinguishable. Reuse the same clientToken when
-   * retrying the same capture (the original result is returned and the provider is
-   * not charged again); a new clientToken always requests a new capture.</p>
+   * <p>A unique, case-sensitive identifier for this capture. The Amazon Web Services
+   * SDKs and the Amazon Web Services CLI generate one automatically.</p> <p>Because
+   * you can capture a payment intent more than once, the token is what distinguishes
+   * a retry from a new capture. To retry a capture, use the same
+   * <code>clientToken</code>: the original result is returned, and the payment
+   * provider doesn't charge the buyer again. A new <code>clientToken</code> always
+   * requests a new capture.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

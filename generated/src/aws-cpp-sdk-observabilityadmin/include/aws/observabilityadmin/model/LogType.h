@@ -23,7 +23,8 @@ enum class LogType {
   ALB_HEALTH_CHECK_LOGS,
   FLOW_LOGS,
   ALERT_LOGS,
-  TLS_LOGS
+  TLS_LOGS,
+  AWS_CONFIG_CONFIGURATION_ITEM_LOGS
 };
 
 namespace LogTypeMapper {

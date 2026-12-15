@@ -26,8 +26,8 @@ namespace MarketplaceDiscovery {
 namespace Model {
 
 /**
- * <p>Summary information about a purchase option (offer or offer set) available to
- * you, including the seller, badges, and associated products.</p><p><h3>See
+ * <p>Summary information about a purchase option (offer, offer set, or principal
+ * offer) available to you, including the seller and badges.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/PurchaseOptionSummary">AWS
  * API Reference</a></p>
@@ -80,7 +80,8 @@ class PurchaseOptionSummary {
    * <p>The type of purchase option. This field has one of the following values:</p>
    * <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd>
    * <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several
-   * products.</p> </dd> </dl>
+   * products.</p> </dd> <dt>PRINCIPAL_OFFER</dt> <dd> <p>An offer whose terms apply
+   * across multiple products.</p> </dd> </dl>
    */
   inline PurchaseOptionType GetPurchaseOptionType() const { return m_purchaseOptionType; }
   inline bool PurchaseOptionTypeHasBeenSet() const { return m_purchaseOptionTypeHasBeenSet; }
@@ -195,8 +196,8 @@ class PurchaseOptionSummary {
 
   ///@{
   /**
-   * <p>The products, offers, and offer sets associated with this purchase
-   * option.</p>
+   * <p>The products, offers, and offer sets associated with this purchase option.
+   * For <code>PRINCIPAL_OFFER</code> purchase options, this list is empty.</p>
    */
   inline const Aws::Vector<PurchaseOptionAssociatedEntity>& GetAssociatedEntities() const { return m_associatedEntities; }
   inline bool AssociatedEntitiesHasBeenSet() const { return m_associatedEntitiesHasBeenSet; }

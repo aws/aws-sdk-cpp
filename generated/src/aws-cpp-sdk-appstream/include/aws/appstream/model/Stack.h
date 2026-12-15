@@ -9,6 +9,7 @@
 #include <aws/appstream/model/AgentAccessConfig.h>
 #include <aws/appstream/model/ApplicationSettingsResponse.h>
 #include <aws/appstream/model/ContentRedirection.h>
+#include <aws/appstream/model/NetworkOptimizerConfiguration.h>
 #include <aws/appstream/model/StackError.h>
 #include <aws/appstream/model/StorageConnector.h>
 #include <aws/appstream/model/StorageConnectorAuthentication.h>
@@ -409,6 +410,26 @@ class Stack {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The network optimization configuration of the stack. This value is returned
+   * only if network optimization is configured for the stack. If it isn't returned,
+   * the AWS default applies.</p>
+   */
+  inline const NetworkOptimizerConfiguration& GetNetworkOptimizerConfiguration() const { return m_networkOptimizerConfiguration; }
+  inline bool NetworkOptimizerConfigurationHasBeenSet() const { return m_networkOptimizerConfigurationHasBeenSet; }
+  template <typename NetworkOptimizerConfigurationT = NetworkOptimizerConfiguration>
+  void SetNetworkOptimizerConfiguration(NetworkOptimizerConfigurationT&& value) {
+    m_networkOptimizerConfigurationHasBeenSet = true;
+    m_networkOptimizerConfiguration = std::forward<NetworkOptimizerConfigurationT>(value);
+  }
+  template <typename NetworkOptimizerConfigurationT = NetworkOptimizerConfiguration>
+  Stack& WithNetworkOptimizerConfiguration(NetworkOptimizerConfigurationT&& value) {
+    SetNetworkOptimizerConfiguration(std::forward<NetworkOptimizerConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_arn;
 
@@ -445,6 +466,8 @@ class Stack {
   AgentAccessConfig m_agentAccessConfig;
 
   StorageConnectorAuthentication m_storageConnectorAuthentication{StorageConnectorAuthentication::NOT_SET};
+
+  NetworkOptimizerConfiguration m_networkOptimizerConfiguration;
   bool m_arnHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
@@ -463,6 +486,7 @@ class Stack {
   bool m_webAuthnRedirectionHasBeenSet = false;
   bool m_agentAccessConfigHasBeenSet = false;
   bool m_storageConnectorAuthenticationHasBeenSet = false;
+  bool m_networkOptimizerConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

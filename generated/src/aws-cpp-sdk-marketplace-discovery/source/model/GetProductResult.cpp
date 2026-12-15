@@ -3,25 +3,21 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-#include <aws/core/AmazonWebServiceResult.h>
-#include <aws/core/utils/StringUtils.h>
-#include <aws/core/utils/UnreferencedParam.h>
 #include <aws/core/utils/json/JsonSerializer.h>
-#include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/marketplace-discovery/model/GetProductResult.h>
 
 #include <utility>
 
-using namespace Aws::MarketplaceDiscovery::Model;
 using namespace Aws::Utils::Json;
 using namespace Aws::Utils;
-using namespace Aws;
 
-GetProductResult::GetProductResult(const Aws::AmazonWebServiceResult<JsonValue>& result) { *this = result; }
+namespace Aws {
+namespace MarketplaceDiscovery {
+namespace Model {
 
-GetProductResult& GetProductResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
-  m_HttpResponseCode = result.GetResponseCode();
-  JsonView jsonValue = result.GetPayload().View();
+GetProductResult::GetProductResult(JsonView jsonValue) { *this = jsonValue; }
+
+GetProductResult& GetProductResult::operator=(JsonView jsonValue) {
   if (jsonValue.ValueExists("locale")) {
     m_locale = jsonValue.GetString("locale");
     m_localeHasBeenSet = true;
@@ -113,13 +109,114 @@ GetProductResult& GetProductResult::operator=(const Aws::AmazonWebServiceResult<
     }
     m_purchaseIndicatorsHasBeenSet = true;
   }
-
-  const auto& headers = result.GetHeaderValueCollection();
-  const auto& requestIdIter = headers.find("x-amzn-requestid");
-  if (requestIdIter != headers.end()) {
-    m_requestId = requestIdIter->second;
-    m_requestIdHasBeenSet = true;
-  }
-
   return *this;
 }
+
+JsonValue GetProductResult::Jsonize() const {
+  JsonValue payload;
+
+  if (m_localeHasBeenSet) {
+    payload.WithString("locale", m_locale);
+  }
+
+  if (m_productIdHasBeenSet) {
+    payload.WithString("productId", m_productId);
+  }
+
+  if (m_catalogHasBeenSet) {
+    payload.WithString("catalog", m_catalog);
+  }
+
+  if (m_productNameHasBeenSet) {
+    payload.WithString("productName", m_productName);
+  }
+
+  if (m_manufacturerHasBeenSet) {
+    payload.WithObject("manufacturer", m_manufacturer.Jsonize());
+  }
+
+  if (m_deployedOnAwsHasBeenSet) {
+    payload.WithString("deployedOnAws", DeployedOnAwsStatusMapper::GetNameForDeployedOnAwsStatus(m_deployedOnAws));
+  }
+
+  if (m_shortDescriptionHasBeenSet) {
+    payload.WithString("shortDescription", m_shortDescription);
+  }
+
+  if (m_longDescriptionHasBeenSet) {
+    payload.WithString("longDescription", m_longDescription);
+  }
+
+  if (m_logoThumbnailUrlHasBeenSet) {
+    payload.WithString("logoThumbnailUrl", m_logoThumbnailUrl);
+  }
+
+  if (m_fulfillmentOptionSummariesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> fulfillmentOptionSummariesJsonList(m_fulfillmentOptionSummaries.size());
+    for (unsigned fulfillmentOptionSummariesIndex = 0; fulfillmentOptionSummariesIndex < fulfillmentOptionSummariesJsonList.GetLength();
+         ++fulfillmentOptionSummariesIndex) {
+      fulfillmentOptionSummariesJsonList[fulfillmentOptionSummariesIndex].AsObject(
+          m_fulfillmentOptionSummaries[fulfillmentOptionSummariesIndex].Jsonize());
+    }
+    payload.WithArray("fulfillmentOptionSummaries", std::move(fulfillmentOptionSummariesJsonList));
+  }
+
+  if (m_categoriesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> categoriesJsonList(m_categories.size());
+    for (unsigned categoriesIndex = 0; categoriesIndex < categoriesJsonList.GetLength(); ++categoriesIndex) {
+      categoriesJsonList[categoriesIndex].AsObject(m_categories[categoriesIndex].Jsonize());
+    }
+    payload.WithArray("categories", std::move(categoriesJsonList));
+  }
+
+  if (m_highlightsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> highlightsJsonList(m_highlights.size());
+    for (unsigned highlightsIndex = 0; highlightsIndex < highlightsJsonList.GetLength(); ++highlightsIndex) {
+      highlightsJsonList[highlightsIndex].AsString(m_highlights[highlightsIndex]);
+    }
+    payload.WithArray("highlights", std::move(highlightsJsonList));
+  }
+
+  if (m_promotionalMediaHasBeenSet) {
+    Aws::Utils::Array<JsonValue> promotionalMediaJsonList(m_promotionalMedia.size());
+    for (unsigned promotionalMediaIndex = 0; promotionalMediaIndex < promotionalMediaJsonList.GetLength(); ++promotionalMediaIndex) {
+      promotionalMediaJsonList[promotionalMediaIndex].AsObject(m_promotionalMedia[promotionalMediaIndex].Jsonize());
+    }
+    payload.WithArray("promotionalMedia", std::move(promotionalMediaJsonList));
+  }
+
+  if (m_resourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> resourcesJsonList(m_resources.size());
+    for (unsigned resourcesIndex = 0; resourcesIndex < resourcesJsonList.GetLength(); ++resourcesIndex) {
+      resourcesJsonList[resourcesIndex].AsObject(m_resources[resourcesIndex].Jsonize());
+    }
+    payload.WithArray("resources", std::move(resourcesJsonList));
+  }
+
+  if (m_sellerEngagementsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> sellerEngagementsJsonList(m_sellerEngagements.size());
+    for (unsigned sellerEngagementsIndex = 0; sellerEngagementsIndex < sellerEngagementsJsonList.GetLength(); ++sellerEngagementsIndex) {
+      sellerEngagementsJsonList[sellerEngagementsIndex].AsObject(m_sellerEngagements[sellerEngagementsIndex].Jsonize());
+    }
+    payload.WithArray("sellerEngagements", std::move(sellerEngagementsJsonList));
+  }
+
+  if (m_listingIdHasBeenSet) {
+    payload.WithString("listingId", m_listingId);
+  }
+
+  if (m_purchaseIndicatorsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> purchaseIndicatorsJsonList(m_purchaseIndicators.size());
+    for (unsigned purchaseIndicatorsIndex = 0; purchaseIndicatorsIndex < purchaseIndicatorsJsonList.GetLength();
+         ++purchaseIndicatorsIndex) {
+      purchaseIndicatorsJsonList[purchaseIndicatorsIndex].AsObject(m_purchaseIndicators[purchaseIndicatorsIndex].Jsonize());
+    }
+    payload.WithArray("purchaseIndicators", std::move(purchaseIndicatorsJsonList));
+  }
+
+  return payload;
+}
+
+}  // namespace Model
+}  // namespace MarketplaceDiscovery
+}  // namespace Aws

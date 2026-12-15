@@ -162,6 +162,8 @@
 #include <aws/connect/model/CategoriesAttributeFilter.h>
 #include <aws/connect/model/Channel.h>
 #include <aws/connect/model/ChannelWorkloadBehaviorType.h>
+#include <aws/connect/model/ChannelsConfig.h>
+#include <aws/connect/model/ChannelsDistribution.h>
 #include <aws/connect/model/ChatContactMetrics.h>
 #include <aws/connect/model/ChatEntryPointParameters.h>
 #include <aws/connect/model/ChatEvent.h>

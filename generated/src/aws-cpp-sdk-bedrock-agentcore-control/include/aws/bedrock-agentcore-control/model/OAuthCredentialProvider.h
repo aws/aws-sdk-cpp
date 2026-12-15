@@ -145,6 +145,28 @@ class OAuthCredentialProvider {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the gateway discovers the OAuth scopes that an MCP server
+   * target requires. When set to <code>true</code>, the gateway sends
+   * unauthenticated requests to the MCP server before it requests an access token.
+   * It adds the scopes from the <code>WWW-Authenticate</code> header of each
+   * <code>401</code> response to the scopes in <code>scopes</code>. When set to
+   * <code>false</code> or omitted, the gateway uses only the scopes in
+   * <code>scopes</code>. This setting has no effect on other target types.</p>
+   */
+  inline bool GetEnableScopeDiscovery() const { return m_enableScopeDiscovery; }
+  inline bool EnableScopeDiscoveryHasBeenSet() const { return m_enableScopeDiscoveryHasBeenSet; }
+  inline void SetEnableScopeDiscovery(bool value) {
+    m_enableScopeDiscoveryHasBeenSet = true;
+    m_enableScopeDiscovery = value;
+  }
+  inline OAuthCredentialProvider& WithEnableScopeDiscovery(bool value) {
+    SetEnableScopeDiscovery(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_providerArn;
 
@@ -155,11 +177,14 @@ class OAuthCredentialProvider {
   OAuthGrantType m_grantType{OAuthGrantType::NOT_SET};
 
   Aws::String m_defaultReturnUrl;
+
+  bool m_enableScopeDiscovery{false};
   bool m_providerArnHasBeenSet = false;
   bool m_scopesHasBeenSet = false;
   bool m_customParametersHasBeenSet = false;
   bool m_grantTypeHasBeenSet = false;
   bool m_defaultReturnUrlHasBeenSet = false;
+  bool m_enableScopeDiscoveryHasBeenSet = false;
 };
 
 }  // namespace Model

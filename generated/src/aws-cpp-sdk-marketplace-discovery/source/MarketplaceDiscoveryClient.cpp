@@ -20,10 +20,14 @@
 #include <aws/marketplace-discovery/MarketplaceDiscoveryClient.h>
 #include <aws/marketplace-discovery/MarketplaceDiscoveryEndpointProvider.h>
 #include <aws/marketplace-discovery/MarketplaceDiscoveryErrorMarshaller.h>
+#include <aws/marketplace-discovery/model/BatchGetOfferRequest.h>
+#include <aws/marketplace-discovery/model/BatchGetProductRequest.h>
 #include <aws/marketplace-discovery/model/GetListingRequest.h>
 #include <aws/marketplace-discovery/model/GetOfferRequest.h>
 #include <aws/marketplace-discovery/model/GetOfferSetRequest.h>
 #include <aws/marketplace-discovery/model/GetOfferTermsRequest.h>
+#include <aws/marketplace-discovery/model/GetPrincipalOfferRequest.h>
+#include <aws/marketplace-discovery/model/GetPrincipalOfferTermsRequest.h>
 #include <aws/marketplace-discovery/model/GetProductRequest.h>
 #include <aws/marketplace-discovery/model/ListFulfillmentOptionsRequest.h>
 #include <aws/marketplace-discovery/model/ListListingAttributesRequest.h>
@@ -198,6 +202,27 @@ MarketplaceDiscoveryClient::InvokeOperationOutcome MarketplaceDiscoveryClient::I
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+BatchGetOfferOutcome MarketplaceDiscoveryClient::BatchGetOffer(const BatchGetOfferRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2026-02-05/batchGetOffer");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetOfferOutcome(result.GetResultWithOwnership()) : BatchGetOfferOutcome(std::move(result.GetError()));
+}
+
+BatchGetProductOutcome MarketplaceDiscoveryClient::BatchGetProduct(const BatchGetProductRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2026-02-05/batchGetProduct");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? BatchGetProductOutcome(result.GetResultWithOwnership())
+                            : BatchGetProductOutcome(std::move(result.GetError()));
+}
+
 GetListingOutcome MarketplaceDiscoveryClient::GetListing(const GetListingRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -236,6 +261,28 @@ GetOfferTermsOutcome MarketplaceDiscoveryClient::GetOfferTerms(const GetOfferTer
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetOfferTermsOutcome(result.GetResultWithOwnership()) : GetOfferTermsOutcome(std::move(result.GetError()));
+}
+
+GetPrincipalOfferOutcome MarketplaceDiscoveryClient::GetPrincipalOffer(const GetPrincipalOfferRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2026-02-05/getPrincipalOffer");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetPrincipalOfferOutcome(result.GetResultWithOwnership())
+                            : GetPrincipalOfferOutcome(std::move(result.GetError()));
+}
+
+GetPrincipalOfferTermsOutcome MarketplaceDiscoveryClient::GetPrincipalOfferTerms(const GetPrincipalOfferTermsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2026-02-05/getPrincipalOfferTerms");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetPrincipalOfferTermsOutcome(result.GetResultWithOwnership())
+                            : GetPrincipalOfferTermsOutcome(std::move(result.GetError()));
 }
 
 GetProductOutcome MarketplaceDiscoveryClient::GetProduct(const GetProductRequest& request) const {
