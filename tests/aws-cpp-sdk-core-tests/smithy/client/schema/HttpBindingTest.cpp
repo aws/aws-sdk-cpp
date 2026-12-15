@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/testing/AwsCppSdkGTestSuite.h>
 #include <smithy/client/schema/ClientProtocol.h>
+#include <smithy/client/schema/Document.h>
 #include <smithy/client/schema/HostPrefix.h>
 #include <smithy/client/schema/HttpBinding.h>
 #include <smithy/client/schema/HttpTraits.h>
@@ -373,4 +374,14 @@ TEST_F(HttpBindingTest, MalformedBodyFailsAnOutputWithoutBodyMembers) {
     Recorder badXml(*schema);
     EXPECT_FALSE(RestXmlProtocol().DeserializeResponse(OperationRequestContext{}, Ok("<Output><a>x</Out"), badXml).IsSuccess());
   }
+}
+
+TEST_F(HttpBindingTest, DocumentPayloadIsWrittenByTheJsonSerializer) {
+  const auto root = Schema::StructureBuilder("Input").PutMember("doc", Schema::CreateDocument("doc"), {MakeTrait<HttpPayloadTrait>()}).Build();
+  const auto document = Document::FromMap({{"a", Document::FromInteger(1)}, {"b", Document::FromList({Document::FromString("x")})}});
+  LambdaStruct input(*root, [&](ShapeSerializer& s) { s.WriteDocument(Member(*root, "doc"), *document); });
+  const auto outcome = RestJsonProtocol().SerializeRequest(OperationRequestContext{"", "", "/", "", Aws::Http::HttpMethod::HTTP_PUT}, input);
+  ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_EQ(R"({"a":1,"b":["x"]})", Body(outcome.GetResult()));
+  EXPECT_EQ("application/json", outcome.GetResult()->GetHeaderValue(Aws::Http::CONTENT_TYPE_HEADER));
 }

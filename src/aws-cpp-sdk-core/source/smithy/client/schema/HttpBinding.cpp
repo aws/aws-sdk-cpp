@@ -9,11 +9,11 @@
 #include <aws/core/utils/memory/stl/AWSSet.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <smithy/client/schema/ClientProtocol.h>
-#include <smithy/client/schema/DocumentConversion.h>
 #include <smithy/client/schema/HttpBinding.h>
 #include <smithy/client/schema/HttpBindingValues.h>
 #include <smithy/client/schema/HttpTraits.h>
 #include <smithy/client/schema/InterceptingSerializer.h>
+#include <smithy/client/schema/JsonShapeSerializer.h>
 #include <smithy/client/schema/MapSerializer.h>
 #include <smithy/client/schema/Schema.h>
 #include <smithy/client/schema/SerdeTraits.h>
@@ -245,8 +245,10 @@ class RequestRouter final : public SpecificShapeSerializer {
   }
   void WriteDocument(const Schema& schema, const Document& value) override {
     if (Classify(schema) == HttpBinding::Payload) {
-      // Aws::Utils::Document is JSON; document payloads only exist on JSON protocols.
-      SetPayload(ToUtilsDocument(value).View().WriteCompact(), m_contentType);
+      // Document payloads only exist on JSON protocols.
+      JsonShapeSerializer json(CodecSettings::Json());
+      json.WriteDocument(schema, value);
+      SetPayload(json.GetPayload(), m_contentType);
     }
   }
 
