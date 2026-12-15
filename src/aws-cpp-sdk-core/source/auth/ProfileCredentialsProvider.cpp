@@ -11,6 +11,7 @@
 #include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSSet.h>
 #include <aws/auth/credentials.h>
+#include <aws/common/string.h>
 #include <aws/crt/auth/Credentials.h>
 #include <aws/crt/http/HttpConnection.h>
 #include <aws/http/proxy.h>
@@ -29,19 +30,11 @@ const char PROFILE_DEFAULT_CREDENTIALS_FILE[] = "credentials";
 const char PROFILE_PROFILE_DIRECTORY[] = ".aws";
 const long DEFAULT_REFRESH_RATE_MS = 300000;
 
-bool HasProperty(const aws_profile* profile, const char* name) {
-  aws_string* propertyName = aws_string_new_from_c_str(Aws::get_aws_allocator(), name);
-  const bool found = aws_profile_get_property(profile, propertyName) != nullptr;
-  aws_string_destroy(propertyName);
-  return found;
-}
-
-Aws::String GetPropertyValue(const aws_profile* profile, const char* name) {
-  aws_string* propertyName = aws_string_new_from_c_str(Aws::get_aws_allocator(), name);
-  const aws_profile_property* property = aws_profile_get_property(profile, propertyName);
-  aws_string_destroy(propertyName);
-  return property ? aws_string_c_str(aws_profile_property_get_value(property)) : "";
-}
+AWS_STATIC_STRING_FROM_LITERAL(s_accessKeyId, "aws_access_key_id");
+AWS_STATIC_STRING_FROM_LITERAL(s_secretAccessKey, "aws_secret_access_key");
+AWS_STATIC_STRING_FROM_LITERAL(s_roleArn, "role_arn");
+AWS_STATIC_STRING_FROM_LITERAL(s_sourceProfile, "source_profile");
+AWS_STATIC_STRING_FROM_LITERAL(s_credentialProcess, "credential_process");
 
 UserAgentFeature GetProfileUserAgentFeature(const aws_profile_collection* profiles, Aws::String profileName) {
   Aws::Set<Aws::String> visited;
@@ -53,14 +46,15 @@ UserAgentFeature GetProfileUserAgentFeature(const aws_profile_collection* profil
     if (!profile) {
       break;
     }
-    const bool hasCredentials = HasProperty(profile, "aws_access_key_id") || HasProperty(profile, "aws_secret_access_key");
-    if (HasProperty(profile, "role_arn") && (firstInChain || !hasCredentials)) {
-      profileName = GetPropertyValue(profile, "source_profile");
+    const bool hasCredentials = aws_profile_get_property(profile, s_accessKeyId) || aws_profile_get_property(profile, s_secretAccessKey);
+    if (aws_profile_get_property(profile, s_roleArn) && (firstInChain || !hasCredentials)) {
+      const aws_profile_property* sourceProfile = aws_profile_get_property(profile, s_sourceProfile);
+      profileName = sourceProfile ? aws_string_c_str(aws_profile_property_get_value(sourceProfile)) : "";
       firstInChain = false;
       continue;
     }
-    return HasProperty(profile, "credential_process") && !hasCredentials ? UserAgentFeature::CREDENTIALS_PROFILE_PROCESS
-                                                                         : UserAgentFeature::CREDENTIALS_PROFILE;
+    return aws_profile_get_property(profile, s_credentialProcess) && !hasCredentials ? UserAgentFeature::CREDENTIALS_PROFILE_PROCESS
+                                                                                     : UserAgentFeature::CREDENTIALS_PROFILE;
   }
   return UserAgentFeature::CREDENTIALS_PROFILE;
 }
