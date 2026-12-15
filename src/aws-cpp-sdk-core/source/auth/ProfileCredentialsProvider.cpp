@@ -10,12 +10,9 @@
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSSet.h>
-#include <aws/auth/credentials.h>
-#include <aws/common/string.h>
+#include <aws/crt/Profile.h>
 #include <aws/crt/auth/Credentials.h>
 #include <aws/crt/http/HttpConnection.h>
-#include <aws/http/proxy.h>
-#include <aws/sdkutils/aws_profile.h>
 
 #include <chrono>
 
@@ -30,102 +27,74 @@ const char PROFILE_DEFAULT_CREDENTIALS_FILE[] = "credentials";
 const char PROFILE_PROFILE_DIRECTORY[] = ".aws";
 const long DEFAULT_REFRESH_RATE_MS = 300000;
 
-AWS_STATIC_STRING_FROM_LITERAL(s_accessKeyId, "aws_access_key_id");
-AWS_STATIC_STRING_FROM_LITERAL(s_secretAccessKey, "aws_secret_access_key");
-AWS_STATIC_STRING_FROM_LITERAL(s_roleArn, "role_arn");
-AWS_STATIC_STRING_FROM_LITERAL(s_sourceProfile, "source_profile");
-AWS_STATIC_STRING_FROM_LITERAL(s_credentialProcess, "credential_process");
-
-UserAgentFeature GetProfileUserAgentFeature(const aws_profile_collection* profiles, Aws::String profileName) {
+UserAgentFeature GetProfileUserAgentFeature(const Aws::Crt::ProfileCollection& profiles, Aws::String profileName) {
   Aws::Set<Aws::String> visited;
   bool firstInChain = true;
   while (visited.insert(profileName).second) {
-    aws_string* name = aws_string_new_from_c_str(Aws::get_aws_allocator(), profileName.c_str());
-    const aws_profile* profile = aws_profile_collection_get_profile(profiles, name);
-    aws_string_destroy(name);
+    auto profile = profiles.GetProfile(Aws::Crt::ByteCursorFromCString(profileName.c_str()));
     if (!profile) {
       break;
     }
-    const bool hasCredentials = aws_profile_get_property(profile, s_accessKeyId) || aws_profile_get_property(profile, s_secretAccessKey);
-    if (aws_profile_get_property(profile, s_roleArn) && (firstInChain || !hasCredentials)) {
-      const aws_profile_property* sourceProfile = aws_profile_get_property(profile, s_sourceProfile);
-      profileName = sourceProfile ? aws_string_c_str(aws_profile_property_get_value(sourceProfile)) : "";
+    const bool hasCredentials = profile->HasProperty(Aws::Crt::ByteCursorFromCString("aws_access_key_id")) ||
+                                profile->HasProperty(Aws::Crt::ByteCursorFromCString("aws_secret_access_key"));
+    if (profile->HasProperty(Aws::Crt::ByteCursorFromCString("role_arn")) && (firstInChain || !hasCredentials)) {
+      auto sourceProfile = profile->GetProperty(Aws::Crt::ByteCursorFromCString("source_profile"));
+      profileName = sourceProfile ? Aws::String(sourceProfile->c_str(), sourceProfile->size()) : "";
       firstInChain = false;
       continue;
     }
-    return aws_profile_get_property(profile, s_credentialProcess) && !hasCredentials ? UserAgentFeature::CREDENTIALS_PROFILE_PROCESS
-                                                                                     : UserAgentFeature::CREDENTIALS_PROFILE;
+    return profile->HasProperty(Aws::Crt::ByteCursorFromCString("credential_process")) && !hasCredentials
+               ? UserAgentFeature::CREDENTIALS_PROFILE_PROCESS
+               : UserAgentFeature::CREDENTIALS_PROFILE;
   }
   return UserAgentFeature::CREDENTIALS_PROFILE;
 }
 
-aws_profile_collection* LoadProfiles() {
-  auto* allocator = Aws::get_aws_allocator();
-  aws_string* configPath = aws_get_config_file_path(allocator, nullptr);
-  aws_string* credentialsPath = aws_get_credentials_file_path(allocator, nullptr);
-  aws_profile_collection* config = configPath ? aws_profile_collection_new_from_file(allocator, configPath, AWS_PST_CONFIG) : nullptr;
-  aws_profile_collection* credentials =
-      credentialsPath ? aws_profile_collection_new_from_file(allocator, credentialsPath, AWS_PST_CREDENTIALS) : nullptr;
-  aws_profile_collection* merged = aws_profile_collection_new_from_merge(allocator, config, credentials);
-  aws_profile_collection_release(config);
-  aws_profile_collection_release(credentials);
-  aws_string_destroy(configPath);
-  aws_string_destroy(credentialsPath);
-  return merged;
-}
-
 Aws::String GetProfileName(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration* credentialsConfig) {
-  aws_byte_cursor overrideName = credentialsConfig ? aws_byte_cursor_from_c_str(credentialsConfig->profile.c_str()) : aws_byte_cursor{};
-  aws_string* name = aws_get_profile_name(Aws::get_aws_allocator(), credentialsConfig ? &overrideName : nullptr);
-  Aws::String result = name ? aws_string_c_str(name) : "";
-  aws_string_destroy(name);
-  return result;
+  const auto overrideName =
+      credentialsConfig ? Aws::Crt::ByteCursorFromCString(credentialsConfig->profile.c_str()) : Aws::Crt::ByteCursor{0, nullptr};
+  const auto name = Aws::Crt::ProfileCollection::ResolveProfileName(overrideName, Aws::get_aws_allocator());
+  return {name.c_str(), name.size()};
 }
 
 std::shared_ptr<ICredentialsProvider> CreateCrtProfileProvider(
-    const Aws::Client::ClientConfiguration::CredentialProviderConfiguration* credentialsConfig, aws_profile_collection* profiles) {
-  aws_credentials_provider_profile_options options;
-  AWS_ZERO_STRUCT(options);
-  options.profile_collection_cached = profiles;
-
-  proxy_env_var_settings proxyOptions;
-  AWS_ZERO_STRUCT(proxyOptions);
-  Aws::Crt::Http::ProxyEnvVarOptions proxyConfig{};
+    const Aws::Client::ClientConfiguration::CredentialProviderConfiguration* credentialsConfig,
+    const std::shared_ptr<Aws::Crt::ProfileCollection>& profiles) {
+  CredentialsProviderProfileConfig config{};
+  config.ProfileCollection = profiles;
   if (credentialsConfig) {
-    options.profile_name_override = aws_byte_cursor_from_c_str(credentialsConfig->profile.c_str());
-    options.bootstrap = Aws::GetDefaultClientBootstrap()->GetUnderlyingHandle();
+    config.ProfileNameOverride = Aws::Crt::ByteCursorFromCString(credentialsConfig->profile.c_str());
+    config.Bootstrap = Aws::GetDefaultClientBootstrap();
     const auto tlsOptions = Aws::GetDefaultTlsConnectionOptions();
     if (tlsOptions) {
-      options.tls_ctx = tlsOptions->GetUnderlyingHandle()->ctx;
+      config.TlsConnectionOptions = *tlsOptions;
     }
     if (credentialsConfig->allowSystemProxy) {
+      Aws::Crt::Http::ProxyEnvVarOptions proxyConfig{};
       proxyConfig.proxyEnvVarType = Aws::Crt::Http::ProxyEnvVarType::Enabled;
       proxyConfig.connectionType = Aws::Crt::Http::AwsHttpProxyConnectionType::Legacy;
       if (tlsOptions) {
         proxyConfig.TlsOptions = *tlsOptions;
       }
-      proxyConfig.InitializeRawProxyOptions(proxyOptions);
-      options.proxy_ev_settings = &proxyOptions;
+      config.ProxyEnvVarOptions = proxyConfig;
     }
   }
-
-  auto* allocator = Aws::get_aws_allocator();
-  aws_credentials_provider* provider = aws_credentials_provider_new_profile(allocator, &options);
-  return provider ? Aws::Crt::MakeShared<CredentialsProvider>(allocator, provider, allocator) : nullptr;
+  return CredentialsProvider::CreateCredentialsProviderProfile(config, Aws::get_aws_allocator());
 }
 }  // namespace
 
 class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCredentialsProvider {
  public:
-  ProfileCredentialsProviderImp() : ProfileCredentialsProviderImp(nullptr, LoadProfiles()) {}
+  ProfileCredentialsProviderImp()
+      : ProfileCredentialsProviderImp(
+            nullptr, Aws::Crt::ProfileCollection::CreateFromFiles(Aws::Crt::ProfileCollectionConfig{}, Aws::get_aws_allocator())) {}
 
   ProfileCredentialsProviderImp(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialsConfig)
-      : ProfileCredentialsProviderImp(&credentialsConfig, LoadProfiles()) {}
+      : ProfileCredentialsProviderImp(&credentialsConfig, Aws::Crt::ProfileCollection::CreateFromFiles(Aws::Crt::ProfileCollectionConfig{},
+                                                                                                       Aws::get_aws_allocator())) {}
 
   ProfileCredentialsProviderImp(const ProfileCredentialsProviderImp&) = delete;
   ProfileCredentialsProviderImp& operator=(const ProfileCredentialsProviderImp&) = delete;
-
-  ~ProfileCredentialsProviderImp() override { aws_profile_collection_release(m_profiles); }
 
   static Aws::String GetCredentialsProfileFilename() {
     auto credentialsFileNameFromVar = Aws::Environment::GetEnv(PROFILE_AWS_CREDENTIALS_FILE);
@@ -148,15 +117,12 @@ class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCred
 
  private:
   ProfileCredentialsProviderImp(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration* credentialsConfig,
-                                aws_profile_collection* profiles)
-      : CrtCredentialsProvider([credentialsConfig, profiles]() { return CreateCrtProfileProvider(credentialsConfig, profiles); },
-                               std::chrono::milliseconds(DEFAULT_REFRESH_RATE_MS),
-                               profiles ? GetProfileUserAgentFeature(profiles, GetProfileName(credentialsConfig))
-                                        : UserAgentFeature::CREDENTIALS_PROFILE,
-                               "ProfileCredentialsProvider"),
-        m_profiles(profiles) {}
-
-  aws_profile_collection* m_profiles;
+                                std::shared_ptr<Aws::Crt::ProfileCollection> profiles)
+      : CrtCredentialsProvider(
+            [credentialsConfig, profiles]() { return CreateCrtProfileProvider(credentialsConfig, profiles); },
+            std::chrono::milliseconds(DEFAULT_REFRESH_RATE_MS),
+            profiles ? GetProfileUserAgentFeature(*profiles, GetProfileName(credentialsConfig)) : UserAgentFeature::CREDENTIALS_PROFILE,
+            "ProfileCredentialsProvider") {}
 };
 
 ProfileCredentialsProvider::ProfileCredentialsProvider() : m_impl(std::make_shared<ProfileCredentialsProviderImp>()) {}
