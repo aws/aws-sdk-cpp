@@ -19,6 +19,7 @@
 #include <aws/core/client/ClientConfiguration.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
+#include <aws/core/utils/DNS.h>
 #include <aws/core/utils/FutureOutcome.h>
 #include <aws/core/utils/Outcome.h>
 #include <aws/core/utils/threading/Executor.h>
@@ -27,9 +28,8 @@
 #include <smithy/identity/signer/built-in/SignerProperties.h>
 #include <smithy/client/AwsLegacyClient.h>
 #include <smithy/client/schema/ClientProtocol.h>
-#include <smithy/client/schema/HttpBinding.h>
+#include <smithy/client/schema/HostPrefix.h>
 #include <smithy/client/schema/OperationRequestContext.h>
-#include <smithy/client/schema/NoOutput.h>
 #include <smithy/client/schema/SerializableStruct.h>
 
 #include <type_traits>
@@ -263,134 +263,116 @@ namespace client
           return GetContextEndpointParametersImpl(ctx);
         }
 
-        // The client's protocol parses the raw body once into the result, which is the schema-serde shape itself; an
-        // operation without output reads into NoOutput. A malformed body fails the operation, keeping the response's
-        // status and headers.
-        template <typename ResultT, typename AwsResultT>
-        Aws::Utils::Outcome<ResultT, Aws::Client::AWSError<Aws::Client::CoreErrors>> BuildOperationResult(
-            AwsResultT&& awsResult, const smithy::schema::OperationRequestContext& operation) const {
-          const auto& protocol = this->GetClientProtocol();
-          if (!protocol) {
-            return Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "SerializationException",
-                                                                  "This client has no protocol to read the response with", false);
-          }
-          ResultT typed = [&]() {
-            if constexpr (std::is_same<ResultT, Aws::NoResult>::value) {
-              return Aws::NoResult();
-            } else {
-              static_assert(std::is_base_of<smithy::schema::SerializableStruct, ResultT>::value,
-                            "A schema-serde result must derive from smithy::schema::SerializableStruct");
-              return ResultT(awsResult);
-            }
-          }();
-          smithy::schema::NoOutput noOutput;
-          smithy::schema::SerializableStruct& output = [&]() -> smithy::schema::SerializableStruct& {
-            if constexpr (std::is_same<ResultT, Aws::NoResult>::value) {
-              return noOutput;
-            } else {
-              return typed;
-            }
-          }();
-          const Aws::String& rawBody = awsResult.GetPayload();
-          smithy::schema::DeserializerOutcome deserialized = Aws::NoResult();
-          components::tracing::TracingUtils::MakeCallWithTiming(
-              [&]() -> void {
-                deserialized = protocol->DeserializeHttpResponse(
-                    operation, static_cast<int>(awsResult.GetResponseCode()), awsResult.GetHeaderValueCollection(),
-                    Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(rawBody.data()), rawBody.size()), output);
-              },
-              components::tracing::TracingUtils::SMITHY_CLIENT_DESERIALIZATION_METRIC,
-              *m_clientConfiguration.telemetryProvider->getMeter(GetServiceClientName(), {}),
-              {{components::tracing::TracingUtils::SMITHY_METHOD_DIMENSION, operation.action},
-               {components::tracing::TracingUtils::SMITHY_SERVICE_DIMENSION, GetServiceClientName()}});
-          if (!deserialized.IsSuccess()) {
-            auto error = deserialized.GetError();
-            error.SetResponseCode(awsResult.GetResponseCode());
-            error.SetResponseHeaders(awsResult.GetHeaderValueCollection());
-            return error;
-          }
-          return typed;
-        }
-
-        // The protocol builds a schema-serde request's HTTP parts once. Each attempt, retries included, places them on
-        // that attempt's endpoint (AwsSmithyClientBase::BuildHttpRequest).
-        Aws::Utils::Outcome<std::shared_ptr<const smithy::schema::HttpRequestParts>, Aws::Client::AWSError<Aws::Client::CoreErrors>>
-        CreateHttpRequestParts(const smithy::schema::OperationRequestContext& operation, const smithy::schema::SerializableStruct& input) const {
-          const auto& protocol = this->GetClientProtocol();
-          if (!protocol) {
-            return Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "SerializationException",
-                                                                  "This client has no protocol to build the request with", false);
-          }
-          auto parts = protocol->SerializeHttpRequest(operation, input);
-          if (!parts.IsSuccess()) {
-            AWS_LOGSTREAM_ERROR(GetServiceClientName(), "Request serialization failed: " << parts.GetError().GetMessage());
-            return parts.GetError();
-          }
-          return std::shared_ptr<const smithy::schema::HttpRequestParts>(
-              Aws::MakeShared<smithy::schema::HttpRequestParts>(GetServiceClientName(), parts.GetResultWithOwnership()));
-        }
-
-        // Sends a schema-serde request and reads its response through the client's protocol, on the synchronous and
-        // the asynchronous path alike. RequestT is the schema-serde shape; ResultT is too, or Aws::NoResult.
+        // A schema-serde operation: the client's protocol builds the request once from the input, and reads the
+        // response into the result. RequestT is the schema-serde shape; ResultT is too, or Aws::NoResult.
         template <typename OutcomeT, typename ResultT, typename RequestT>
-        OutcomeT Invoke(const smithy::schema::OperationRequestContext& operation, const RequestT& request, Aws::Http::HttpMethod method,
-                        EndpointUpdateCallback&& endpointCallback = [](Aws::Endpoint::AWSEndpoint&) {}) const {
+        OutcomeT MakeRequestDeserialize(const smithy::schema::OperationRequestContext& operation, const RequestT& request) const
+        {
           static_assert(std::is_base_of<smithy::schema::SerializableStruct, RequestT>::value,
                         "A schema-serde request must derive from smithy::schema::SerializableStruct");
-          auto parts = CreateHttpRequestParts(operation, request);
-          if (!parts.IsSuccess()) {
-            return OutcomeT(parts.GetError());
+          const auto& protocol = this->GetClientProtocol();
+          if (!protocol) {
+            return OutcomeT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "SerializationException",
+                                                                           "This client has no protocol to build the request with", false));
           }
-          const char* requestName = request.GetServiceRequestName();
-          if (const auto asyncState = Aws::Client::ProtocolAsyncOperationState<ResponseT>::Take(request)) {
-            // The async caller expects OutcomeT, so the protocol reads the response before it is delivered.
-            const auto outcomeState = std::static_pointer_cast<Aws::Client::OutcomeAsyncOperationState<OutcomeT, ResponseT>>(asyncState);
-            outcomeState->ExtendRequestLifetime();
-            AwsSmithyClientBase::MakeRequestAsync(&request, requestName, method, std::move(endpointCallback),
-                [this, requestName, operation, outcomeState](HttpResponseOutcome&& httpResponseOutcome) {
-                  outcomeState->CompleteWithOutcome(
-                      ToOperationOutcome<OutcomeT, ResultT>(m_serializer->Deserialize(std::move(httpResponseOutcome), GetServiceClientName(), requestName), operation));
-                },
-                nullptr, m_clientConfiguration.executor, parts.GetResultWithOwnership());
-            return OutcomeT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "",
-                                                                           "Request continues on the async request path", false));
+          auto built = protocol->SerializeRequest(operation, request);
+          if (!built.IsSuccess()) {
+            AWS_LOGSTREAM_ERROR(GetServiceClientName(), "Request serialization failed: " << built.GetError().GetMessage());
+            return OutcomeT(built.GetError());
           }
-          auto httpResponseOutcome = MakeRequestSync(&request, requestName, method, std::move(endpointCallback), nullptr, parts.GetResultWithOwnership());
-          return ToOperationOutcome<OutcomeT, ResultT>(m_serializer->Deserialize(std::move(httpResponseOutcome), GetServiceClientName(), requestName),
-                                                       operation);
-        }
-
-        template <typename OutcomeT, typename ResultT>
-        OutcomeT ToOperationOutcome(ResponseT&& response, const smithy::schema::OperationRequestContext& operation) const {
-          if (!response.IsSuccess()) {
-            return OutcomeT(std::move(response.GetError()));
+          auto hostPrefix = smithy::schema::ExpandHostPrefix(operation.hostPrefix, request);
+          if (!hostPrefix.IsSuccess()) {
+            return OutcomeT(hostPrefix.GetError());
           }
-          auto result = BuildOperationResult<ResultT>(response.GetResultWithOwnership(), operation);
-          return result.IsSuccess() ? OutcomeT(result.GetResultWithOwnership()) : OutcomeT(std::move(result.GetError()));
+          // As in C2J, the prefix must make a valid host name; it is then applied with the endpoint.
+          if (!hostPrefix.GetResult().empty() && IsHostPrefixInjectionEnabled() && !Aws::Utils::IsValidHost(hostPrefix.GetResult() + "a")) {
+            AWS_LOGSTREAM_ERROR(GetServiceClientName(), "Invalid DNS host prefix: " << hostPrefix.GetResult());
+            return OutcomeT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER",
+                                                                           "Host is invalid", false));
+          }
+          EndpointUpdateCallback endpointCallback = [this, prefix = hostPrefix.GetResultWithOwnership()](Aws::Endpoint::AWSEndpoint& endpoint) {
+            if (!prefix.empty() && IsHostPrefixInjectionEnabled()) {
+              endpoint.AddPrefixIfMissing(prefix);
+            }
+          };
+          return SendRequest<OutcomeT>(&request, request.GetServiceRequestName(), operation.method, std::move(endpointCallback), nullptr,
+                                       built.GetResultWithOwnership(),
+                                       [this, operation](HttpResponseOutcome&& response) { return ReadResult<OutcomeT, ResultT>(operation, std::move(response)); });
         }
 
         ResponseT MakeRequestDeserialize(Aws::AmazonWebServiceRequest const * const request,
                                      const char* requestName,
                                      Aws::Http::HttpMethod method,
                                      EndpointUpdateCallback&& endpointCallback,
-                                     AuthResolvedCallback&& authCallback = nullptr,
-                                     std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts = nullptr) const
+                                     AuthResolvedCallback&& authCallback = nullptr) const
         {
-          if (const auto asyncOperationState = request ? Aws::Client::ProtocolAsyncOperationState<ResponseT>::Take(*request) : nullptr)
+          return SendRequest<ResponseT>(request, requestName, method, std::move(endpointCallback), std::move(authCallback), nullptr,
+                                        [this, requestName](HttpResponseOutcome&& response) {
+                                          return m_serializer->Deserialize(std::move(response), GetServiceClientName(), requestName);
+                                        });
+        }
+
+    private:
+        // The one send path: sync, or async when the request carries an async operation state. Only reading the
+        // response differs between operations.
+        template <typename OutcomeT, typename ReadT>
+        OutcomeT SendRequest(Aws::AmazonWebServiceRequest const * const request,
+                             const char* requestName,
+                             Aws::Http::HttpMethod method,
+                             EndpointUpdateCallback&& endpointCallback,
+                             AuthResolvedCallback&& authCallback,
+                             std::shared_ptr<Aws::Http::HttpRequest> builtRequest,
+                             ReadT&& read) const
+        {
+          if (const auto asyncOperationState = request ? Aws::Client::ProtocolAsyncOperationState<OutcomeT>::Take(*request) : nullptr)
           {
             asyncOperationState->ExtendRequestLifetime();
             AwsSmithyClientBase::MakeRequestAsync(request, requestName, method, std::move(endpointCallback),
-                [this, requestName, asyncOperationState](HttpResponseOutcome&& httpResponseOutcome)
+                [asyncOperationState, read](HttpResponseOutcome&& httpResponseOutcome)
                 {
-                  asyncOperationState->Complete(m_serializer->Deserialize(std::move(httpResponseOutcome), GetServiceClientName(), requestName));
+                  asyncOperationState->Complete(read(std::move(httpResponseOutcome)));
                 },
-                std::move(authCallback), m_clientConfiguration.executor, std::move(httpRequestParts));
-            return ResponseT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "", "Request continues on the async request path", false));
+                std::move(authCallback), m_clientConfiguration.executor, std::move(builtRequest));
+            return OutcomeT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "", "Request continues on the async request path", false));
           }
-          auto httpResponseOutcome = MakeRequestSync(request, requestName, method, std::move(endpointCallback), std::move(authCallback),
-                                                     std::move(httpRequestParts));
-          return m_serializer->Deserialize(std::move(httpResponseOutcome), GetServiceClientName(), requestName);
+          return read(MakeRequestSync(request, requestName, method, std::move(endpointCallback), std::move(authCallback), std::move(builtRequest)));
         }
+
+        // Reads the response through the client's protocol. A malformed body fails the operation, keeping the
+        // response's status and headers.
+        template <typename OutcomeT, typename ResultT>
+        OutcomeT ReadResult(const smithy::schema::OperationRequestContext& operation, HttpResponseOutcome&& response) const
+        {
+          if (!response.IsSuccess()) {
+            return OutcomeT(std::move(response.GetError()));
+          }
+          const std::shared_ptr<Aws::Http::HttpResponse>& httpResponse = response.GetResult();
+          ResultT result;
+          smithy::schema::DeserializerOutcome read = Aws::NoResult();
+          components::tracing::TracingUtils::MakeCallWithTiming(
+              [&]() -> void {
+                if constexpr (std::is_same<ResultT, Aws::NoResult>::value) {
+                  read = this->GetClientProtocol()->DeserializeResponse(operation, httpResponse);
+                } else {
+                  static_assert(std::is_base_of<smithy::schema::SerializableStruct, ResultT>::value,
+                                "A schema-serde result must derive from smithy::schema::SerializableStruct");
+                  read = this->GetClientProtocol()->DeserializeResponse(operation, httpResponse, result);
+                }
+              },
+              components::tracing::TracingUtils::SMITHY_CLIENT_DESERIALIZATION_METRIC,
+              *m_clientConfiguration.telemetryProvider->getMeter(GetServiceClientName(), {}),
+              {{components::tracing::TracingUtils::SMITHY_METHOD_DIMENSION, operation.action},
+               {components::tracing::TracingUtils::SMITHY_SERVICE_DIMENSION, GetServiceClientName()}});
+          if (!read.IsSuccess()) {
+            auto error = read.GetError();
+            error.SetResponseCode(httpResponse->GetResponseCode());
+            error.SetResponseHeaders(httpResponse->GetHeaders());
+            return OutcomeT(std::move(error));
+          }
+          return OutcomeT(std::move(result));
+        }
+
+    protected:
 
         Aws::String GeneratePresignedUrl(
             EndpointUpdateCallback&& endpointCallback,

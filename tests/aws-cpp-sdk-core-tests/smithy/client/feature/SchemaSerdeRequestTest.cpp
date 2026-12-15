@@ -24,7 +24,7 @@
 #include <smithy/client/schema/SchemaBuilder.h>
 #include <smithy/client/schema/ShapeDeserializer.h>
 #include <smithy/client/schema/ShapeSerializer.h>
-#include <smithy/client/serializer/RawOutcomeSerializer.h>
+#include <smithy/client/serializer/JsonOutcomeSerializer.h>
 #include <smithy/identity/auth/built-in/GenericAuthSchemeResolver.h>
 #include <smithy/identity/auth/built-in/SigV4AuthScheme.h>
 
@@ -35,9 +35,9 @@ using smithy::schema::OperationRequestContext;
 using smithy::schema::Schema;
 
 namespace {
-const char ALLOCATION_TAG[] = "InvokeTest";
+const char ALLOCATION_TAG[] = "SchemaSerdeRequestTest";
 const char ENDPOINT_URL[] = "https://example.com";
-constexpr char SERVICE_NAME[] = "InvokeService";
+constexpr char SERVICE_NAME[] = "ThingService";
 
 class InlineExecutor : public Aws::Utils::Threading::Executor {
  protected:
@@ -77,21 +77,21 @@ class TestCredentialsProviderChain : public Aws::Auth::AWSCredentialsProviderCha
 
 using TestClient =
     smithy::client::AwsSmithyClientT<SERVICE_NAME, Aws::Client::ClientConfiguration, smithy::GenericAuthSchemeResolver<>,
-                                     Aws::Crt::Variant<smithy::SigV4AuthScheme>, TestEndpointProvider, smithy::client::RawOutcomeSerializer,
-                                     smithy::client::RawOutcome, Aws::Client::JsonErrorMarshaller>;
+                                     Aws::Crt::Variant<smithy::SigV4AuthScheme>, TestEndpointProvider, smithy::client::JsonOutcomeSerializer,
+                                     smithy::client::JsonOutcome, Aws::Client::JsonErrorMarshaller>;
 
-class InvokeClient : public TestClient {
+class ThingClient : public TestClient {
  public:
-  InvokeClient(const Aws::Client::ClientConfiguration& config, const std::shared_ptr<MockHttpClient>& httpClient,
-               const std::shared_ptr<smithy::schema::ClientProtocol>& protocol)
-      : TestClient(config, SERVICE_NAME, "InvokeServiceUserAgent", httpClient, Aws::MakeShared<Aws::Client::JsonErrorMarshaller>(ALLOCATION_TAG),
+  ThingClient(const Aws::Client::ClientConfiguration& config, const std::shared_ptr<MockHttpClient>& httpClient,
+              const std::shared_ptr<smithy::schema::HttpClientProtocol>& protocol)
+      : TestClient(config, SERVICE_NAME, "ThingServiceUserAgent", httpClient, Aws::MakeShared<Aws::Client::JsonErrorMarshaller>(ALLOCATION_TAG),
                    Aws::MakeShared<TestEndpointProvider>(ALLOCATION_TAG),
                    Aws::MakeShared<smithy::GenericAuthSchemeResolver<>>(
                        ALLOCATION_TAG, Aws::Vector<smithy::AuthSchemeOption>({smithy::SigV4AuthSchemeOption::sigV4AuthSchemeOption})),
                    AuthSchemes()) {
     SetClientProtocol(protocol);
   }
-  using TestClient::Invoke;
+  using TestClient::MakeRequestDeserialize;
 
  private:
   static Aws::UnorderedMap<Aws::String, Aws::Crt::Variant<smithy::SigV4AuthScheme>> AuthSchemes() {
@@ -134,8 +134,6 @@ class ThingRequest : public AmazonWebServiceRequestMock, public smithy::schema::
 class ThingResult : public smithy::schema::SerializableStruct {
  public:
   ThingResult() = default;
-  // Not explicit, like generated results: the async path converts the raw result to the outcome.
-  ThingResult(const smithy::client::RawServiceResult&) {}  // NOLINT(google-explicit-constructor)
   const Schema& GetSchema() const override { return *m_schema; }
   void SerializeMembers(smithy::schema::ShapeSerializer&) const override {}
   void From(const Schema& member, smithy::schema::ShapeDeserializer& deserializer) override {
@@ -164,7 +162,7 @@ Aws::String Body(const Aws::Http::Standard::StandardHttpRequest& request) {
 }
 }  // namespace
 
-class InvokeTest : public Aws::Testing::AwsCppSdkGTestSuite {
+class SchemaSerdeRequestTest : public Aws::Testing::AwsCppSdkGTestSuite {
  protected:
   void SetUp() override {
     m_httpClient = Aws::MakeShared<MockHttpClient>(ALLOCATION_TAG);
@@ -175,11 +173,11 @@ class InvokeTest : public Aws::Testing::AwsCppSdkGTestSuite {
     m_executor = nullptr;
   }
 
-  std::shared_ptr<InvokeClient> MakeClient(std::shared_ptr<smithy::schema::ClientProtocol> protocol) const {
+  std::shared_ptr<ThingClient> MakeClient(std::shared_ptr<smithy::schema::HttpClientProtocol> protocol) const {
     Aws::Client::ClientConfiguration config;
     config.retryStrategy = Aws::MakeShared<DefaultRetryStrategy>(ALLOCATION_TAG, 3);
     config.executor = m_executor;
-    return Aws::MakeShared<InvokeClient>(ALLOCATION_TAG, config, m_httpClient, std::move(protocol));
+    return Aws::MakeShared<ThingClient>(ALLOCATION_TAG, config, m_httpClient, std::move(protocol));
   }
 
   std::shared_ptr<StandardHttpResponse> Response(HttpResponseCode code, const Aws::String& body) const {
@@ -204,11 +202,11 @@ class InvokeTest : public Aws::Testing::AwsCppSdkGTestSuite {
 
 const OperationRequestContext GET_THING{"GetThing", "2020-01-01"};
 
-TEST_F(InvokeTest, SendsTheProtocolBodyAndReadsTheResult) {
+TEST_F(SchemaSerdeRequestTest, SendsTheProtocolRequestAndReadsTheResult) {
   m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, R"({"name":"out"})"));
   const ThingRequest request("in");
-  const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG))
-                           ->Invoke<ThingOutcome, ThingResult>(GET_THING, request, HttpMethod::HTTP_POST);
+  const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG, SERVICE_NAME))
+                           ->MakeRequestDeserialize<ThingOutcome, ThingResult>(GET_THING, request);
 
   ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError();
   EXPECT_EQ("out", outcome.GetResult().GetName());
@@ -216,15 +214,17 @@ TEST_F(InvokeTest, SendsTheProtocolBodyAndReadsTheResult) {
   ASSERT_EQ(1u, requests.size());
   EXPECT_EQ(R"({"name":"in"})", Body(requests[0]));
   EXPECT_EQ("application/x-amz-json-1.0", requests[0].GetHeaderValue(CONTENT_TYPE_HEADER));
+  EXPECT_EQ("ThingService.GetThing", requests[0].GetHeaderValue("X-Amz-Target"));
+  EXPECT_EQ("example.com", requests[0].GetUri().GetAuthority());
 }
 
-// The protocol builds the request once; a retry sends the same parts to the endpoint again.
-TEST_F(InvokeTest, BuildsTheRequestOnceAcrossRetries) {
+// The protocol builds the request once; each attempt sends its own copy, so a retry sends the same bytes.
+TEST_F(SchemaSerdeRequestTest, BuildsTheRequestOnceAcrossRetries) {
   m_httpClient->AddResponseToReturn(NetworkError());
   m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, R"({"name":"out"})"));
   const ThingRequest request("in");
-  const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG))
-                           ->Invoke<ThingOutcome, ThingResult>(GET_THING, request, HttpMethod::HTTP_POST);
+  const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG, SERVICE_NAME))
+                           ->MakeRequestDeserialize<ThingOutcome, ThingResult>(GET_THING, request);
 
   ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError();
   EXPECT_EQ(1, request.SerializeCount());
@@ -234,21 +234,66 @@ TEST_F(InvokeTest, BuildsTheRequestOnceAcrossRetries) {
   EXPECT_EQ(R"({"name":"in"})", Body(requests[1]));
 }
 
-TEST_F(InvokeTest, MalformedResponseFailsTheOperation) {
+// Headers come from the protocol; only what the customer sets on the request is still taken from it.
+TEST_F(SchemaSerdeRequestTest, TakesOnlyCustomerHeadersFromTheRequest) {
+  m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, "{}"));
+  ThingRequest request("in");
+  request.SetHeaders({{"x-from-request", "1"}, {"content-type", "text/plain"}});
+  request.SetAdditionalCustomHeaderValue("x-customer", "2");
+  const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG, SERVICE_NAME))
+                           ->MakeRequestDeserialize<ThingOutcome, ThingResult>(GET_THING, request);
+
+  ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError();
+  const auto requests = m_httpClient->GetAllRequestsMade();
+  ASSERT_EQ(1u, requests.size());
+  EXPECT_FALSE(requests[0].HasHeader("x-from-request"));
+  EXPECT_EQ("application/x-amz-json-1.0", requests[0].GetHeaderValue(CONTENT_TYPE_HEADER));
+  EXPECT_EQ("2", requests[0].GetHeaderValue("x-customer"));
+}
+
+TEST_F(SchemaSerdeRequestTest, MalformedResponseFailsTheOperation) {
   m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, R"({"name":"ou)"));
   const ThingRequest request("in");
-  const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG))
-                           ->Invoke<ThingOutcome, ThingResult>(GET_THING, request, HttpMethod::HTTP_POST);
+  const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG, SERVICE_NAME))
+                           ->MakeRequestDeserialize<ThingOutcome, ThingResult>(GET_THING, request);
 
   ASSERT_FALSE(outcome.IsSuccess());
   EXPECT_EQ("SerializationException", outcome.GetError().GetExceptionName());
+  EXPECT_EQ(HttpResponseCode::OK, outcome.GetError().GetResponseCode());
 }
 
-TEST_F(InvokeTest, RequestBuildErrorKeepsTheProtocolMessage) {
+// An operation without output still reads its body, so a malformed one fails, as in the other SDKs.
+TEST_F(SchemaSerdeRequestTest, OperationWithoutOutputChecksTheBody) {
+  using NoResultOutcome = Aws::Utils::Outcome<Aws::NoResult, AWSError<CoreErrors>>;
+  const ThingRequest request("in");
+  for (const auto& protocol : {std::shared_ptr<smithy::schema::HttpClientProtocol>(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG)),
+                               std::shared_ptr<smithy::schema::HttpClientProtocol>(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG))}) {
+    const OperationRequestContext operation{"DeleteThing", "2020-01-01", "/", ""};
+    m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, ""));
+    EXPECT_TRUE((MakeClient(protocol)->MakeRequestDeserialize<NoResultOutcome, Aws::NoResult>(operation, request).IsSuccess()));
+    m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, "{}"));
+    EXPECT_TRUE((MakeClient(protocol)->MakeRequestDeserialize<NoResultOutcome, Aws::NoResult>(operation, request).IsSuccess()));
+    m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, "{"));
+    const auto malformed = MakeClient(protocol)->MakeRequestDeserialize<NoResultOutcome, Aws::NoResult>(operation, request);
+    ASSERT_FALSE(malformed.IsSuccess());
+    EXPECT_EQ("SerializationException", malformed.GetError().GetExceptionName());
+  }
+}
+
+TEST_F(SchemaSerdeRequestTest, FailsWithoutAProtocol) {
+  const ThingRequest request("in");
+  const auto outcome = MakeClient(nullptr)->MakeRequestDeserialize<ThingOutcome, ThingResult>(GET_THING, request);
+
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(CoreErrors::INTERNAL_FAILURE, outcome.GetError().GetErrorType());
+  EXPECT_TRUE(m_httpClient->GetAllRequestsMade().empty());
+}
+
+TEST_F(SchemaSerdeRequestTest, RequestBuildErrorKeepsTheProtocolMessage) {
   const ThingRequest request("", {MakeTrait<smithy::schema::HttpLabelTrait>()});
   const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG))
-                           ->Invoke<ThingOutcome, ThingResult>(OperationRequestContext{"GetThing", "2020-01-01", "/{name}", ""}, request,
-                                                               HttpMethod::HTTP_GET);
+                           ->MakeRequestDeserialize<ThingOutcome, ThingResult>(
+                               OperationRequestContext{"GetThing", "2020-01-01", "/{name}", "", HttpMethod::HTTP_GET}, request);
 
   ASSERT_FALSE(outcome.IsSuccess());
   EXPECT_EQ("Missing or empty value for URI label 'name'", outcome.GetError().GetMessage());
@@ -256,23 +301,34 @@ TEST_F(InvokeTest, RequestBuildErrorKeepsTheProtocolMessage) {
   EXPECT_TRUE(m_httpClient->GetAllRequestsMade().empty());
 }
 
-TEST_F(InvokeTest, InvalidHostPrefixFailsTheRequest) {
-  const ThingRequest request("evil.com/x?", {MakeTrait<smithy::schema::HostLabelTrait>()});
+// The host prefix is applied with the endpoint; an invalid one fails before anything is sent.
+TEST_F(SchemaSerdeRequestTest, HostPrefixIsAppliedToTheEndpoint) {
+  m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, "{}"));
+  const ThingRequest request("bucket", {MakeTrait<smithy::schema::HostLabelTrait>()});
   const auto outcome = MakeClient(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG))
-                           ->Invoke<ThingOutcome, ThingResult>(OperationRequestContext{"GetThing", "2020-01-01", "/", "{name}.data."}, request,
-                                                               HttpMethod::HTTP_GET);
+                           ->MakeRequestDeserialize<ThingOutcome, ThingResult>(
+                               OperationRequestContext{"GetThing", "2020-01-01", "/", "{name}.data.", HttpMethod::HTTP_GET}, request);
 
-  ASSERT_FALSE(outcome.IsSuccess());
-  EXPECT_EQ(CoreErrors::INVALID_PARAMETER_VALUE, outcome.GetError().GetErrorType());
-  EXPECT_EQ("Host is invalid", outcome.GetError().GetMessage());
-  EXPECT_TRUE(m_httpClient->GetAllRequestsMade().empty());
+  ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError();
+  const auto requests = m_httpClient->GetAllRequestsMade();
+  ASSERT_EQ(1u, requests.size());
+  EXPECT_EQ("bucket.data.example.com", requests[0].GetUri().GetAuthority());
+
+  const ThingRequest invalid("evil.com/x?", {MakeTrait<smithy::schema::HostLabelTrait>()});
+  const auto rejected = MakeClient(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG))
+                            ->MakeRequestDeserialize<ThingOutcome, ThingResult>(
+                                OperationRequestContext{"GetThing", "2020-01-01", "/", "{name}.data.", HttpMethod::HTTP_GET}, invalid);
+  ASSERT_FALSE(rejected.IsSuccess());
+  EXPECT_EQ(CoreErrors::INVALID_PARAMETER_VALUE, rejected.GetError().GetErrorType());
+  EXPECT_EQ("Host is invalid", rejected.GetError().GetMessage());
+  EXPECT_EQ(1u, m_httpClient->GetAllRequestsMade().size());
 }
 
-// An async operation gets the result the protocol read, not one built only from the response's metadata.
-TEST_F(InvokeTest, AsyncPathDeliversTheParsedResult) {
+// An async operation completes with the outcome the protocol read.
+TEST_F(SchemaSerdeRequestTest, AsyncPathDeliversTheParsedResult) {
   m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, R"({"name":"out"})"));
-  auto client = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG));
-  auto state = Aws::MakeShared<OutcomeAsyncOperationState<ThingOutcome, smithy::client::RawOutcome>>(ALLOCATION_TAG, m_executor);
+  auto client = MakeClient(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG, SERVICE_NAME));
+  auto state = Aws::MakeShared<OutcomeAsyncOperationState<ThingOutcome, ThingOutcome>>(ALLOCATION_TAG, m_executor);
   ThingOutcome delivered;
   bool deliveredCalled = false;
   state->Bind(nullptr, [&](ThingOutcome&& outcome) {
@@ -281,7 +337,7 @@ TEST_F(InvokeTest, AsyncPathDeliversTheParsedResult) {
   });
   const AsyncOperationRequest<ThingRequest> request(ThingRequest("in"), state);
 
-  client->Invoke<ThingOutcome, ThingResult>(GET_THING, request, HttpMethod::HTTP_POST);
+  client->MakeRequestDeserialize<ThingOutcome, ThingResult>(GET_THING, request);
 
   ASSERT_TRUE(deliveredCalled);
   ASSERT_TRUE(delivered.IsSuccess()) << delivered.GetError();

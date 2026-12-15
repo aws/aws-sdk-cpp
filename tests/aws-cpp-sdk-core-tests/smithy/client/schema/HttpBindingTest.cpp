@@ -2,10 +2,14 @@
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0.
  */
+#include <aws/core/http/HttpClientFactory.h>
+#include <aws/core/http/URI.h>
+#include <aws/core/http/standard/StandardHttpResponse.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/testing/AwsCppSdkGTestSuite.h>
 #include <smithy/client/schema/ClientProtocol.h>
+#include <smithy/client/schema/HostPrefix.h>
 #include <smithy/client/schema/HttpBinding.h>
 #include <smithy/client/schema/HttpTraits.h>
 #include <smithy/client/schema/MapSerializer.h>
@@ -20,6 +24,28 @@ using namespace smithy::schema;
 using Aws::Utils::DateTime;
 
 namespace {
+
+Aws::String Body(const std::shared_ptr<Aws::Http::HttpRequest>& request) {
+  const auto& body = request->GetContentBody();
+  if (!body) {
+    return {};
+  }
+  body->clear();
+  body->seekg(0);
+  return Aws::String((std::istreambuf_iterator<char>(*body)), std::istreambuf_iterator<char>());
+}
+
+std::shared_ptr<Aws::Http::HttpResponse> Response(int code, const Aws::Http::HeaderValueCollection& headers, const Aws::String& body) {
+  auto request = Aws::Http::CreateHttpRequest(Aws::String("https://example.com"), Aws::Http::HttpMethod::HTTP_GET,
+                                              Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+  auto response = Aws::MakeShared<Aws::Http::Standard::StandardHttpResponse>("HttpBindingTest", request);
+  response->SetResponseCode(static_cast<Aws::Http::HttpResponseCode>(code));
+  for (const auto& header : headers) {
+    response->AddHeader(header.first, header.second);
+  }
+  response->GetResponseBody() << body;
+  return response;
+}
 
 constexpr char TAG[] = "HttpBindingTest";
 
@@ -158,28 +184,56 @@ TEST_F(HttpBindingTest, SerializesEveryRequestBinding) {
     s.WriteString(Member(*root, "host"), "bucket");
     s.WriteString(Member(*root, "name"), "body");
   });
-  OperationRequestContext operation{"", "", "/items/{id}/{path+}?x-id=Get", "{host}.data."};
+  OperationRequestContext operation{"", "", "/items/{id}/{path+}?x-id=Get", "{host}.data.", Aws::Http::HttpMethod::HTTP_PUT};
 
-  const auto outcome = RestJsonProtocol().SerializeHttpRequest(operation, input);
+  const auto outcome = RestJsonProtocol().SerializeRequest(operation, input);
   ASSERT_TRUE(outcome.IsSuccess()) << outcome.GetError().GetMessage();
-  const HttpRequestParts& parts = outcome.GetResult();
-  EXPECT_EQ("/items/a%20b/x/y%20z", parts.path);
-  EXPECT_EQ("x-id=Get&Flag=true&tag=t1&tag=t%202&when=2019-12-16T23%3A48%3A18Z&extra=e", parts.query);
-  EXPECT_EQ("bucket.data.", parts.hostPrefix);
-  EXPECT_EQ("7", parts.headers.at("X-Count"));
-  EXPECT_EQ("a, \"b,c\"", parts.headers.at("X-List"));
-  EXPECT_EQ("Mon, 16 Dec 2019 23:48:18 GMT", parts.headers.at("X-Stamp"));
-  EXPECT_EQ("dHJ1ZQ==", parts.headers.at("X-Json"));
-  EXPECT_EQ("v", parts.headers.at("X-Meta-k"));
-  ASSERT_TRUE(parts.body.has_value());
-  EXPECT_EQ(R"({"host":"bucket","name":"body"})", *parts.body);
-  EXPECT_EQ("application/json", parts.contentType);
+  const auto& request = outcome.GetResult();
+  EXPECT_EQ(Aws::Http::HttpMethod::HTTP_PUT, request->GetMethod());
+  EXPECT_EQ("/items/a%20b/x/y%20z", request->GetUri().GetURLEncodedPathRFC3986());
+  EXPECT_EQ("?x-id=Get&Flag=true&tag=t1&tag=t%202&when=2019-12-16T23%3A48%3A18Z&extra=e", request->GetUri().GetQueryString());
+  EXPECT_EQ("7", request->GetHeaderValue("X-Count"));
+  EXPECT_EQ("a, \"b,c\"", request->GetHeaderValue("X-List"));
+  EXPECT_EQ("Mon, 16 Dec 2019 23:48:18 GMT", request->GetHeaderValue("X-Stamp"));
+  EXPECT_EQ("dHJ1ZQ==", request->GetHeaderValue("X-Json"));
+  EXPECT_EQ("v", request->GetHeaderValue("X-Meta-k"));
+  EXPECT_EQ(R"({"host":"bucket","name":"body"})", Body(request));
+  EXPECT_EQ("application/json", request->GetHeaderValue(Aws::Http::CONTENT_TYPE_HEADER));
+
+  // The host prefix is applied with the endpoint, not to the request.
+  const auto prefix = ExpandHostPrefix(operation.hostPrefix, input);
+  ASSERT_TRUE(prefix.IsSuccess());
+  EXPECT_EQ("bucket.data.", prefix.GetResult());
+}
+
+TEST_F(HttpBindingTest, GreedyLabelKeepsEmptySegmentsWhenPathSeparatorsArePreserved) {
+  const auto root = Schema::StructureBuilder("Input").PutMember("key", Schema::CreateString("key"), {MakeTrait<HttpLabelTrait>()}).Build();
+  LambdaStruct input(*root, [&](ShapeSerializer& s) { s.WriteString(Member(*root, "key"), "a//b"); });
+  const OperationRequestContext operation{"", "", "/{key+}", "", Aws::Http::HttpMethod::HTTP_GET};
+
+  auto collapsed = RestXmlProtocol().SerializeRequest(operation, input);
+  ASSERT_TRUE(collapsed.IsSuccess());
+  EXPECT_EQ("/a/b", collapsed.GetResult()->GetUri().GetURLEncodedPathRFC3986());
+
+  Aws::Http::SetPreservePathSeparators(true);
+  auto preserved = RestXmlProtocol().SerializeRequest(operation, input);
+  Aws::Http::SetPreservePathSeparators(false);
+  ASSERT_TRUE(preserved.IsSuccess());
+  EXPECT_EQ("/a//b", preserved.GetResult()->GetUri().GetURLEncodedPathRFC3986());
+}
+
+TEST_F(HttpBindingTest, MissingHostLabelIsASerializationError) {
+  const auto root = Schema::StructureBuilder("Input").PutMember("host", Schema::CreateString("host"), {MakeTrait<HostLabelTrait>()}).Build();
+  LambdaStruct input(*root, [](ShapeSerializer&) {});
+  const auto outcome = ExpandHostPrefix("{host}.data.", input);
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("'host'"));
 }
 
 TEST_F(HttpBindingTest, MissingLabelIsASerializationError) {
   const auto root = Schema::StructureBuilder("Input").PutMember("id", Schema::CreateString("id"), {MakeTrait<HttpLabelTrait>()}).Build();
   LambdaStruct input(*root, [](ShapeSerializer&) {});
-  const auto outcome = RestJsonProtocol().SerializeHttpRequest(OperationRequestContext{"", "", "/items/{id}", ""}, input);
+  const auto outcome = RestJsonProtocol().SerializeRequest(OperationRequestContext{"", "", "/items/{id}", ""}, input);
   ASSERT_FALSE(outcome.IsSuccess());
   EXPECT_NE(Aws::String::npos, outcome.GetError().GetMessage().find("'id'"));
 }
@@ -189,27 +243,27 @@ TEST_F(HttpBindingTest, PayloadsChooseTheBodyAndContentType) {
   const auto structRoot = Schema::StructureBuilder("Input").PutMember("payload", nested, {MakeTrait<HttpPayloadTrait>()}).Build();
   // An unset structure payload sends {} on restJson1.
   LambdaStruct unset(*structRoot, [](ShapeSerializer&) {});
-  auto outcome = RestJsonProtocol().SerializeHttpRequest(OperationRequestContext{"", "", "/", ""}, unset);
+  auto outcome = RestJsonProtocol().SerializeRequest(OperationRequestContext{"", "", "/", ""}, unset);
   ASSERT_TRUE(outcome.IsSuccess());
-  EXPECT_EQ("{}", *outcome.GetResult().body);
-  EXPECT_EQ("application/json", outcome.GetResult().contentType);
+  EXPECT_EQ("{}", Body(outcome.GetResult()));
+  EXPECT_EQ("application/json", outcome.GetResult()->GetHeaderValue(Aws::Http::CONTENT_TYPE_HEADER));
 
   const auto blobRoot = Schema::StructureBuilder("Input").PutMember("data", Schema::CreateBlob("data"), {MakeTrait<HttpPayloadTrait>()}).Build();
   LambdaStruct blob(*blobRoot, [&](ShapeSerializer& s) {
     s.WriteBlob(Member(*blobRoot, "data"), Aws::Utils::ByteBuffer(reinterpret_cast<const unsigned char*>("raw"), 3));
   });
-  outcome = RestJsonProtocol().SerializeHttpRequest(OperationRequestContext{"", "", "/", ""}, blob);
+  outcome = RestJsonProtocol().SerializeRequest(OperationRequestContext{"", "", "/", ""}, blob);
   ASSERT_TRUE(outcome.IsSuccess());
-  EXPECT_EQ("raw", *outcome.GetResult().body);
-  EXPECT_EQ("application/octet-stream", outcome.GetResult().contentType);
+  EXPECT_EQ("raw", Body(outcome.GetResult()));
+  EXPECT_EQ("application/octet-stream", outcome.GetResult()->GetHeaderValue(Aws::Http::CONTENT_TYPE_HEADER));
 
   // No body members and no payload: no body at all.
   const auto headerOnly = Schema::StructureBuilder("Input").PutMember("h", Schema::CreateString("h"), {MakeTrait<HttpHeaderTrait>("X-H")}).Build();
   LambdaStruct headers(*headerOnly, [&](ShapeSerializer& s) { s.WriteString(Member(*headerOnly, "h"), "v"); });
-  outcome = RestJsonProtocol().SerializeHttpRequest(OperationRequestContext{"", "", "/", ""}, headers);
+  outcome = RestJsonProtocol().SerializeRequest(OperationRequestContext{"", "", "/", ""}, headers);
   ASSERT_TRUE(outcome.IsSuccess());
-  EXPECT_FALSE(outcome.GetResult().body.has_value());
-  EXPECT_EQ("", outcome.GetResult().contentType);
+  EXPECT_EQ(nullptr, outcome.GetResult()->GetContentBody());
+  EXPECT_FALSE(outcome.GetResult()->HasHeader(Aws::Http::CONTENT_TYPE_HEADER));
 }
 
 TEST_F(HttpBindingTest, DeserializesHeadersStatusAndBody) {
@@ -230,8 +284,7 @@ TEST_F(HttpBindingTest, DeserializesHeadersStatusAndBody) {
                                            {"content-length", "15"}};
   const Aws::String body = R"({"name":"body"})";
   Recorder output(*root);
-  RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 201, headers,
-                                             Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(body.data()), body.size()), output);
+  RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Response(201, headers, body), output);
   const auto& values = output.Values();
   EXPECT_EQ("7", values.at("count"));
   EXPECT_EQ("true", values.at("flag"));
@@ -246,15 +299,12 @@ TEST_F(HttpBindingTest, DeserializesRawStringPayload) {
   const auto root = Schema::StructureBuilder("Output").PutMember("text", Schema::CreateString("text"), {MakeTrait<HttpPayloadTrait>()}).Build();
   const Aws::String body = "plain text";
   Recorder output(*root);
-  RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {},
-                                             Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(body.data()), body.size()), output);
+  RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Response(200, {}, body), output);
   EXPECT_EQ("plain text", output.Values().at("text"));
 }
 
 namespace {
-Aws::Crt::ByteCursor Cursor(const Aws::String& text) {
-  return Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(text.data()), text.size());
-}
+std::shared_ptr<Aws::Http::HttpResponse> Ok(const Aws::String& body) { return Response(200, {}, body); }
 }  // namespace
 
 TEST_F(HttpBindingTest, MalformedBodyFailsTheResponse) {
@@ -263,30 +313,29 @@ TEST_F(HttpBindingTest, MalformedBodyFailsTheResponse) {
                         .PutMember("name", Schema::CreateString("name"))
                         .Build();
   Recorder good(*root);
-  EXPECT_TRUE(RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(R"({"name":"body"})"), good).IsSuccess());
+  EXPECT_TRUE(RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Ok(R"({"name":"body"})"), good).IsSuccess());
 
   // Truncated and non-JSON bodies, as a broken proxy or a cut connection can produce.
   for (const Aws::String body : {R"({"name":"bo)", "<html>bad gateway</html>"}) {
     Recorder output(*root);
-    const auto outcome = RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(body), output);
+    const auto outcome = RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Ok(body), output);
     EXPECT_FALSE(outcome.IsSuccess()) << body;
     EXPECT_EQ("SerializationException", outcome.GetError().GetExceptionName()) << body;
   }
 
   // An empty body is an empty result, not an error.
   Recorder empty(*root);
-  EXPECT_TRUE(RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(""), empty).IsSuccess());
+  EXPECT_TRUE(RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Ok(""), empty).IsSuccess());
 }
 
 TEST_F(HttpBindingTest, MalformedRpcBodyFailsTheResponse) {
   const auto root = Schema::StructureBuilder("Output").PutMember("name", Schema::CreateString("name")).Build();
   Recorder json(*root);
-  EXPECT_FALSE(AwsJson10Protocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(R"({"name":)"), json).IsSuccess());
+  EXPECT_FALSE(AwsJson10Protocol().DeserializeResponse(OperationRequestContext{}, Ok(R"({"name":)"), json).IsSuccess());
 
   Recorder query(*root);
   EXPECT_FALSE(AwsQueryProtocol()
-                   .DeserializeHttpResponse(OperationRequestContext{"Op", "2020-01-01"}, 200, {},
-                                            Cursor("<OpResponse><OpResult><name>x</na"), query)
+                   .DeserializeResponse(OperationRequestContext{"Op", "2020-01-01"}, Ok("<OpResponse><OpResult><name>x</na"), query)
                    .IsSuccess());
 }
 
@@ -294,10 +343,10 @@ TEST_F(HttpBindingTest, UnsetUnionPayloadSendsNoBody) {
   const auto choice = Schema::UnionBuilder("Choice").PutMember("a", Schema::CreateString("a")).Build();
   const auto root = Schema::StructureBuilder("Input").PutMember("payload", choice, {MakeTrait<HttpPayloadTrait>()}).Build();
   LambdaStruct unset(*root, [](ShapeSerializer&) {});
-  const auto outcome = RestJsonProtocol().SerializeHttpRequest(OperationRequestContext{"", "", "/", ""}, unset);
+  const auto outcome = RestJsonProtocol().SerializeRequest(OperationRequestContext{"", "", "/", ""}, unset);
   ASSERT_TRUE(outcome.IsSuccess());
-  EXPECT_FALSE(outcome.GetResult().body.has_value());
-  EXPECT_EQ("", outcome.GetResult().contentType);
+  EXPECT_EQ(nullptr, outcome.GetResult()->GetContentBody());
+  EXPECT_FALSE(outcome.GetResult()->HasHeader(Aws::Http::CONTENT_TYPE_HEADER));
 }
 
 TEST_F(HttpBindingTest, HeaderIntegerOutOfRangeIsUnset) {
@@ -306,8 +355,8 @@ TEST_F(HttpBindingTest, HeaderIntegerOutOfRangeIsUnset) {
                         .PutMember("big", Schema::CreateInteger("big"), {MakeTrait<HttpHeaderTrait>("X-Big")})
                         .Build();
   Recorder output(*root);
-  RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {{"x-small", "-2147483648"}, {"x-big", "4294967297"}},
-                                             Aws::Crt::ByteCursor{}, output);
+  RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Response(200, {{"x-small", "-2147483648"}, {"x-big", "4294967297"}}, ""),
+                                         output);
   EXPECT_EQ("-2147483648", output.Values().at("small"));
   EXPECT_EQ(0u, output.Values().count("big"));
 }
@@ -318,10 +367,10 @@ TEST_F(HttpBindingTest, MalformedBodyFailsAnOutputWithoutBodyMembers) {
   const auto headerOnly = Schema::StructureBuilder("Output").PutMember("h", Schema::CreateString("h"), {MakeTrait<HttpHeaderTrait>("X-H")}).Build();
   for (const auto& schema : {unit, headerOnly}) {
     Recorder good(*schema);
-    EXPECT_TRUE(RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(R"({"other":1})"), good).IsSuccess());
+    EXPECT_TRUE(RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Ok(R"({"other":1})"), good).IsSuccess());
     Recorder bad(*schema);
-    EXPECT_FALSE(RestJsonProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor(R"({"a":)"), bad).IsSuccess());
+    EXPECT_FALSE(RestJsonProtocol().DeserializeResponse(OperationRequestContext{}, Ok(R"({"a":)"), bad).IsSuccess());
     Recorder badXml(*schema);
-    EXPECT_FALSE(RestXmlProtocol().DeserializeHttpResponse(OperationRequestContext{}, 200, {}, Cursor("<Output><a>x</Out"), badXml).IsSuccess());
+    EXPECT_FALSE(RestXmlProtocol().DeserializeResponse(OperationRequestContext{}, Ok("<Output><a>x</Out"), badXml).IsSuccess());
   }
 }

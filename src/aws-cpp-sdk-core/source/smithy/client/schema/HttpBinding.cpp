@@ -2,6 +2,7 @@
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0.
  */
+#include <aws/core/http/URI.h>
 #include <aws/core/utils/Document.h>
 #include <aws/core/utils/HashingUtils.h>
 #include <aws/core/utils/StringUtils.h>
@@ -167,11 +168,11 @@ class EmptyStruct final : public SerializableStruct {
 /** Receives the input's top-level member writes and routes each to its HTTP location. Body members are skipped. */
 class RequestRouter final : public SpecificShapeSerializer {
  public:
-  explicit RequestRouter(const ClientProtocol& protocol) : m_protocol(protocol) {}
+  RequestRouter(const Codec& codec, Aws::String contentType) : m_codec(codec), m_contentType(std::move(contentType)) {}
 
   void WriteStruct(const Schema& schema, const SerializableStruct& value) override {
     if (Classify(schema) == HttpBinding::Payload) {
-      SetPayload(m_protocol.SerializeInput(schema, value), m_protocol.GetContentType());
+      SetPayload(m_codec.Serialize(schema, value), m_contentType);
     }
   }
   void WriteList(const Schema& schema, size_t size, const std::function<void(ShapeSerializer&)>& consumer) override {
@@ -228,9 +229,6 @@ class RequestRouter final : public SpecificShapeSerializer {
     Scalar(schema, [&](ShapeSerializer& s) { s.WriteTimestamp(schema, value); });
   }
   void WriteString(const Schema& schema, const Aws::String& value) override {
-    if (schema.HasTrait(HostLabelTrait::KEY())) {
-      m_hostLabels[schema.GetMemberName()] = value;
-    }
     if (Classify(schema) == HttpBinding::Payload) {
       SetPayload(value, MediaTypeOr(schema, "text/plain"));
       return;
@@ -248,7 +246,7 @@ class RequestRouter final : public SpecificShapeSerializer {
   void WriteDocument(const Schema& schema, const Document& value) override {
     if (Classify(schema) == HttpBinding::Payload) {
       // Aws::Utils::Document is JSON; document payloads only exist on JSON protocols.
-      SetPayload(ToUtilsDocument(value).View().WriteCompact(), m_protocol.GetContentType());
+      SetPayload(ToUtilsDocument(value).View().WriteCompact(), m_contentType);
     }
   }
 
@@ -257,7 +255,6 @@ class RequestRouter final : public SpecificShapeSerializer {
   const Aws::Vector<std::pair<Aws::String, Aws::String>>& Query() const { return m_query; }
   const Aws::Vector<std::pair<Aws::String, Aws::Vector<Aws::String>>>& QueryParams() const { return m_queryParams; }
   const Aws::Map<Aws::String, Aws::String>& Labels() const { return m_labels; }
-  const Aws::Map<Aws::String, Aws::String>& HostLabels() const { return m_hostLabels; }
   bool HasPayload() const { return m_payloadSet; }
   const Aws::Crt::Optional<Error>& PayloadError() const { return m_payloadError; }
   Aws::String& Payload() { return m_payload; }
@@ -291,7 +288,7 @@ class RequestRouter final : public SpecificShapeSerializer {
     }
   }
 
-  void SetPayload(const ClientProtocol::SerializerOutcome& outcome, const Aws::String& contentType) {
+  void SetPayload(const Codec::SerializerOutcome& outcome, const Aws::String& contentType) {
     if (!outcome.IsSuccess()) {
       m_payloadError = outcome.GetError();
       return;
@@ -304,33 +301,30 @@ class RequestRouter final : public SpecificShapeSerializer {
     m_payloadSet = true;
   }
 
-  const ClientProtocol& m_protocol;
+  const Codec& m_codec;
+  Aws::String m_contentType;
   Aws::Http::HeaderValueCollection m_headers;
   Aws::Vector<std::pair<Aws::String, Aws::String>> m_prefixHeaders;
   Aws::Vector<std::pair<Aws::String, Aws::String>> m_query;
   Aws::Vector<std::pair<Aws::String, Aws::Vector<Aws::String>>> m_queryParams;
   Aws::Map<Aws::String, Aws::String> m_labels;
-  Aws::Map<Aws::String, Aws::String> m_hostLabels;
   bool m_payloadSet = false;
   Aws::Crt::Optional<Error> m_payloadError;
   Aws::String m_payload;
   Aws::String m_payloadContentType;
 };
 
-/** Substitutes {@code {label}} / {@code {label+}} in {@code pattern}; labels are encoded unless {@code encode} is false. */
-bool ExpandLabels(const Aws::String& pattern, const Aws::Map<Aws::String, Aws::String>& labels, bool encode, Aws::String& out,
-                  Aws::String& missing) {
-  for (size_t i = 0; i < pattern.size(); ++i) {
-    if (pattern[i] != '{') {
-      out += pattern[i];
+/**
+ * Adds the path part of an {@code @http} URI pattern to the URI, segment by segment, as legacy clients do: a label
+ * is one segment, a greedy label adds each of its {@code /}-separated segments, and the URI encodes them.
+ */
+bool AppendPattern(Aws::Http::URI& uri, const Aws::String& pattern, const Aws::Map<Aws::String, Aws::String>& labels, Aws::String& missing) {
+  for (const auto& segment : StringUtils::Split(pattern, '/')) {
+    if (segment.size() < 2 || segment.front() != '{' || segment.back() != '}') {
+      uri.AddPathSegment(segment);
       continue;
     }
-    const size_t close = pattern.find('}', i);
-    if (close == Aws::String::npos) {
-      out += pattern.substr(i);
-      return true;
-    }
-    Aws::String name = pattern.substr(i + 1, close - i - 1);
+    Aws::String name = segment.substr(1, segment.size() - 2);
     const bool greedy = !name.empty() && name.back() == '+';
     if (greedy) {
       name.pop_back();
@@ -340,10 +334,24 @@ bool ExpandLabels(const Aws::String& pattern, const Aws::Map<Aws::String, Aws::S
       missing = name;
       return false;
     }
-    out += encode ? hbv::EncodeUnreserved(label->second, greedy) : label->second;
-    i = close;
+    if (greedy) {
+      uri.AddPathSegments(label->second);
+    } else {
+      uri.AddPathSegment(label->second);
+    }
+  }
+  if (pattern.size() > 1 && pattern.back() == '/') {
+    uri.AddPathSegments("/");
   }
   return true;
+}
+
+Aws::String EncodeQueryPair(const Aws::String& key, const Aws::String& value) {
+  return StringUtils::URLEncode(key.c_str()) + "=" + StringUtils::URLEncode(value.c_str());
+}
+
+Aws::Crt::ByteCursor Cursor(const Aws::String& bytes) {
+  return Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(bytes.data()), bytes.size());
 }
 
 
@@ -476,24 +484,23 @@ HttpBinding ClassifyHttpMember(const Schema& member, HttpBindingDirection direct
   return HttpBinding::Body;
 }
 
-HttpRequestOutcome SerializeHttpBindings(const OperationRequestContext& operation, const SerializableStruct& input,
-                                         const ClientProtocol& bodyProtocol, bool allowEmptyStructPayload) {
+HttpClientProtocol::RequestOutcome HttpBindingProtocol::SerializeRequest(const OperationRequestContext& operation,
+                                                                         const SerializableStruct& input) const {
   const Schema& schema = input.GetSchema();
-  RequestRouter router(bodyProtocol);
+  const Codec& codec = GetCodec();
+  RequestRouter router(codec, GetContentType());
   input.SerializeMembers(router);
   if (router.PayloadError()) {
     return *router.PayloadError();
   }
 
-  HttpRequestParts parts;
+  auto request = NewHttpRequest(operation.method);
+  Aws::Http::URI& uri = request->GetUri();
 
   const size_t queryStart = operation.uriPattern.find('?');
   Aws::String missing;
-  if (!ExpandLabels(operation.uriPattern.substr(0, queryStart), router.Labels(), true, parts.path, missing)) {
+  if (!AppendPattern(uri, operation.uriPattern.substr(0, queryStart), router.Labels(), missing)) {
     return SerializationError("Missing or empty value for URI label '" + missing + "'");
-  }
-  if (!operation.hostPrefix.empty() && !ExpandLabels(operation.hostPrefix, router.HostLabels(), false, parts.hostPrefix, missing)) {
-    return SerializationError("Missing or empty value for host label '" + missing + "'");
   }
 
   Aws::Vector<Aws::String> query;
@@ -505,7 +512,7 @@ HttpRequestOutcome SerializeHttpBindings(const OperationRequestContext& operatio
     }
   }
   for (const auto& param : router.Query()) {
-    query.push_back(hbv::EncodeUnreserved(param.first, false) + "=" + hbv::EncodeUnreserved(param.second, false));
+    query.push_back(EncodeQueryPair(param.first, param.second));
     reservedKeys.insert(param.first);
   }
   // @httpQuery members (and URI literals) win over @httpQueryParams regardless of member order.
@@ -514,22 +521,24 @@ HttpRequestOutcome SerializeHttpBindings(const OperationRequestContext& operatio
       continue;
     }
     for (const auto& value : param.second) {
-      query.push_back(hbv::EncodeUnreserved(param.first, false) + "=" + hbv::EncodeUnreserved(value, false));
+      query.push_back(EncodeQueryPair(param.first, value));
     }
   }
+  Aws::String queryString;
   for (size_t i = 0; i < query.size(); ++i) {
-    parts.query += (i > 0 ? "&" : "") + query[i];
+    queryString += (i > 0 ? "&" : "") + query[i];
   }
+  uri.SetQueryString(queryString);
 
   // Headers: an explicit @httpHeader wins over a prefix-header entry of the same name.
-  parts.headers = router.Headers();
   Aws::Set<Aws::String> headerNames;
-  for (const auto& header : parts.headers) {
+  for (const auto& header : router.Headers()) {
+    request->SetHeaderValue(header.first, header.second);
     headerNames.insert(Lower(header.first));
   }
   for (const auto& header : router.PrefixHeaders()) {
     if (headerNames.insert(Lower(header.first)).second) {
-      parts.headers[header.first] = header.second;
+      request->SetHeaderValue(header.first, header.second);
     }
   }
 
@@ -547,36 +556,41 @@ HttpRequestOutcome SerializeHttpBindings(const OperationRequestContext& operatio
       hasBodyMembers = true;
     }
   }
+  Aws::Crt::Optional<Aws::String> body;
   Aws::String contentType;
   if (router.HasPayload()) {
-    parts.body = std::move(router.Payload());
+    body = std::move(router.Payload());
     contentType = router.PayloadContentType();
-  } else if (payloadMember && allowEmptyStructPayload && payloadMember->GetType() == ShapeType::Structure) {
+  } else if (payloadMember && AllowsEmptyStructPayload() && payloadMember->GetType() == ShapeType::Structure) {
     // restJson1 sends {} for an unset structure payload; an unset union payload sends no body.
-    const auto empty = bodyProtocol.SerializeInput(*payloadMember, EmptyStruct(*payloadMember));
+    const auto empty = codec.Serialize(*payloadMember, EmptyStruct(*payloadMember));
     if (!empty.IsSuccess()) {
       return empty.GetError();
     }
-    parts.body = empty.GetResult();
-    contentType = bodyProtocol.GetContentType();
+    body = empty.GetResult();
+    contentType = GetContentType();
   } else if (hasBodyMembers) {
-    const auto body = bodyProtocol.SerializeInput(schema, BodyOnly(input));
-    if (!body.IsSuccess()) {
-      return body.GetError();
+    const auto members = codec.Serialize(schema, BodyOnly(input));
+    if (!members.IsSuccess()) {
+      return members.GetError();
     }
-    parts.body = body.GetResult();
-    contentType = bodyProtocol.GetContentType();
+    body = members.GetResult();
+    contentType = GetContentType();
   }
-  if (parts.body && headerNames.count("content-type") == 0) {
-    parts.contentType = contentType;
-  }
-  return parts;
+  // A modeled Content-Type header wins over the body's.
+  SetBody(*request, operation, body ? &*body : nullptr, headerNames.count("content-type") == 0 ? contentType : Aws::String());
+  return request;
 }
 
-DeserializerOutcome DeserializeHttpBindings(int statusCode, const Aws::Http::HeaderValueCollection& headers, Aws::Crt::ByteCursor body,
-                                            SerializableStruct& output, const ClientProtocol& bodyProtocol) {
+DeserializerOutcome HttpBindingProtocol::DeserializeResponse(const OperationRequestContext&,
+                                                             const std::shared_ptr<Aws::Http::HttpResponse>& response,
+                                                             SerializableStruct& output) const {
+  const int statusCode = static_cast<int>(response->GetResponseCode());
+  const Aws::String bodyBytes = ReadBody(*response);
+  const Aws::Crt::ByteCursor body = Cursor(bodyBytes);
+  const Codec& codec = GetCodec();
   Aws::Map<Aws::String, Aws::String> lowered;
-  for (const auto& header : headers) {
+  for (const auto& header : response->GetHeaders()) {
     lowered[Lower(header.first)] = header.second;
   }
 
@@ -638,12 +652,12 @@ DeserializerOutcome DeserializeHttpBindings(int statusCode, const Aws::Http::Hea
       output.From(*payloadMember, raw);
       return Aws::NoResult();
     }
-    auto deserializer = bodyProtocol.CreateOutputDeserializer(body);
+    auto deserializer = codec.CreateDeserializer(body);
     output.From(*payloadMember, *deserializer);
     return ToOutcome(*deserializer);
   }
   if (hasBodyMembers) {
-    auto deserializer = bodyProtocol.CreateOutputDeserializer(body);
+    auto deserializer = codec.CreateDeserializer(body);
     deserializer->ReadStruct(schema, [&output](const Schema& member, ShapeDeserializer& memberDeserializer) {
       if (ClassifyHttpMember(member, HttpBindingDirection::Response) == HttpBinding::Body) {
         output.From(member, memberDeserializer);
@@ -652,9 +666,17 @@ DeserializerOutcome DeserializeHttpBindings(int statusCode, const Aws::Http::Hea
     return ToOutcome(*deserializer);
   }
   // No member reads the body; a non-empty one is still read, so a malformed body fails.
-  auto deserializer = bodyProtocol.CreateOutputDeserializer(body);
+  auto deserializer = codec.CreateDeserializer(body);
   deserializer->ReadStruct(schema, [](const Schema&, ShapeDeserializer&) {});
   return ToOutcome(*deserializer);
+}
+
+HttpClientProtocol::SerializerOutcome HttpBindingProtocol::SerializeInput(const Schema& schema, const SerializableStruct& input) const {
+  return GetCodec().Serialize(schema, input);
+}
+
+Aws::UniquePtr<ShapeDeserializer> HttpBindingProtocol::CreateOutputDeserializer(Aws::Crt::ByteCursor data) const {
+  return GetCodec().CreateDeserializer(data);
 }
 
 }  // namespace schema

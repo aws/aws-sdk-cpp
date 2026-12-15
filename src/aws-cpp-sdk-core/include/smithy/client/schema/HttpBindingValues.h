@@ -28,12 +28,6 @@ SMITHY_API Aws::String FormatDouble(double value);
 SMITHY_API Aws::String FormatFloat(float value);
 
 /**
- * Percent-encodes everything except the RFC 3986 unreserved characters ({@code A-Za-z0-9-._~}); with
- * {@code preserveSlashes} (greedy labels) {@code /} is kept too.
- */
-SMITHY_API Aws::String EncodeUnreserved(const Aws::String& value, bool preserveSlashes);
-
-/**
  * Joins list header values with {@code ", "}. Unless {@code quoteElements} is false (HTTP-date
  * timestamps, whose commas are part of the value), an element containing {@code ,} or {@code "} is
  * wrapped in double quotes with {@code "} and {@code \} backslash-escaped.

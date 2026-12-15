@@ -74,7 +74,7 @@ namespace Aws
 }
 
 namespace smithy {
-namespace schema { class ClientProtocol; struct HttpRequestParts; }
+namespace schema { class HttpClientProtocol; }
 namespace client
 {
     class AwsSmithyClientAsyncRequestContext;
@@ -152,21 +152,21 @@ namespace client
                               ResponseHandlerFunc&& responseHandler,
                               AuthResolvedCallback&& authCallback,
                               std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = nullptr,
-                              std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts = nullptr) const;
+                              std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr) const;
 
         HttpResponseOutcome MakeRequestSync(Aws::AmazonWebServiceRequest const * const request,
                                             const char* requestName,
                                             Aws::Http::HttpMethod method,
                                             EndpointUpdateCallback&& endpointCallback,
                                             AuthResolvedCallback&& authCallback,
-                                            std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts = nullptr) const;
+                                            std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr) const;
 
-        // httpRequestParts: a schema-serde request's HTTP parts, built once by the client's protocol.
+        // builtRequest: a schema-serde request the client's protocol built once; each attempt places it on its endpoint.
         StreamOutcome MakeRequestWithUnparsedResponse(Aws::AmazonWebServiceRequest const * const request,
                                 const char* requestName,
                                 Aws::Http::HttpMethod method,
                                 EndpointUpdateCallback&& endpointCallback,
-                                std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts = nullptr
+                                std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr
                                 ) const;
         void AppendToUserAgent(const Aws::String& valueToAppend);
         virtual void DisableRequestProcessing();
@@ -176,8 +176,8 @@ namespace client
         const std::shared_ptr<Aws::Http::HttpClient>& GetHttpClient() const { return m_httpClient; }
 
         /** The protocol that writes requests and reads responses for schema-serde shapes; null for legacy clients. */
-        void SetClientProtocol(const std::shared_ptr<smithy::schema::ClientProtocol>& protocol) { m_clientProtocol = protocol; }
-        const std::shared_ptr<smithy::schema::ClientProtocol>& GetClientProtocol() const { return m_clientProtocol; }
+        void SetClientProtocol(const std::shared_ptr<smithy::schema::HttpClientProtocol>& protocol) { m_clientProtocol = protocol; }
+        const std::shared_ptr<smithy::schema::HttpClientProtocol>& GetClientProtocol() const { return m_clientProtocol; }
 
     protected:
         template <typename OutcomeT, typename ClientT, typename RequestT, typename HandlerT>
@@ -257,9 +257,8 @@ namespace client
         Aws::Vector<std::shared_ptr<smithy::interceptor::Interceptor>> m_interceptors{};
         std::shared_ptr<smithy::client::UserAgentInterceptor> m_userAgentInterceptor;
         mutable std::shared_ptr<Aws::Internal::ClientSkew> m_clientSkew;
-        std::shared_ptr<smithy::schema::ClientProtocol> m_clientProtocol;
+        std::shared_ptr<smithy::schema::HttpClientProtocol> m_clientProtocol;
     private:
-        void ApplyHttpRequestParts(const smithy::schema::HttpRequestParts& parts, Aws::Http::HttpRequest& httpRequest) const;
         void UpdateAuthSchemeFromEndpoint(const Aws::Endpoint::AWSEndpoint& endpoint, AuthSchemeOption& authscheme) const;
         static StreamOutcome ProcessUnparsedResponse(HttpResponseOutcome& httpResponseOutcome);
         std::shared_ptr<AwsSmithyClientAsyncRequestContext> CreateRequestContext(Aws::AmazonWebServiceRequest const * const request,
@@ -269,7 +268,7 @@ namespace client
                                                                                 ResponseHandlerFunc&& responseHandler,
                                                                                 AuthResolvedCallback&& authCallback,
                                                                                 std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
-                                                                                std::shared_ptr<const smithy::schema::HttpRequestParts> httpRequestParts) const;
+                                                                                std::shared_ptr<Aws::Http::HttpRequest> builtRequest) const;
         void RunAttemptsAsync(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
         void RunAttemptsBlocking(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
 

@@ -16,11 +16,6 @@ namespace HttpBindingValues {
 
 namespace {
 
-bool IsUnreserved(char c) {
-  return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' ||
-         c == '~';
-}
-
 Aws::String Trimmed(const Aws::String& text) { return Aws::Utils::StringUtils::Trim(text.c_str()); }
 
 }  // namespace
@@ -45,23 +40,6 @@ Aws::String FormatFloat(float value) {
     return value > 0 ? "Infinity" : "-Infinity";
   }
   return Aws::Utils::StringUtils::FormatLosslessFloat(value);
-}
-
-Aws::String EncodeUnreserved(const Aws::String& value, bool preserveSlashes) {
-  static const char* const HEX = "0123456789ABCDEF";
-  Aws::String out;
-  out.reserve(value.size());
-  for (char c : value) {
-    if (IsUnreserved(c) || (preserveSlashes && c == '/')) {
-      out += c;
-    } else {
-      const auto byte = static_cast<unsigned char>(c);
-      out += '%';
-      out += HEX[byte >> 4];
-      out += HEX[byte & 0x0F];
-    }
-  }
-  return out;
 }
 
 Aws::String JoinHeaderList(const Aws::Vector<Aws::String>& values, bool quoteElements) {

@@ -26,13 +26,6 @@ TEST_F(HttpBindingValuesTest, FormatsScalars) {
   EXPECT_EQ("-Infinity", hbv::FormatDouble(-HUGE_VAL));
 }
 
-TEST_F(HttpBindingValuesTest, EncodesUnreservedOnly) {
-  EXPECT_EQ("a-b_c.d~e", hbv::EncodeUnreserved("a-b_c.d~e", false));
-  EXPECT_EQ("%20%25%3A%2F%3F", hbv::EncodeUnreserved(" %:/?", false));
-  EXPECT_EQ("foo/bar%20baz", hbv::EncodeUnreserved("foo/bar baz", true));
-  EXPECT_EQ("%C3%A9", hbv::EncodeUnreserved("\xC3\xA9", false));
-}
-
 TEST_F(HttpBindingValuesTest, JoinsListHeadersQuotingDelimiters) {
   // restJson1 InputAndOutputWithQuotedStringHeaders.
   EXPECT_EQ(R"(b, "c,d", "\"e\"", f)", hbv::JoinHeaderList({"b", "c,d", "\"e\"", "f"}));
