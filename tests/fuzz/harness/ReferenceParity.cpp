@@ -715,6 +715,24 @@ size_t ClosingMarksInTree(const tinyxml2::XMLNode& node) {
   return marks;
 }
 
+// tinyxml2 drops whitespace between a CDATA section and adjacent markup; the codec keeps it.
+bool HasWhitespaceBesideCData(const Aws::String& bytes) {
+  const char* whitespace = " \t\n\v\f\r";
+  for (size_t end = bytes.find("]]>"); end != Aws::String::npos; end = bytes.find("]]>", end + 1)) {
+    const size_t next = bytes.find_first_not_of(whitespace, end + 3);
+    if (next != end + 3 && next != Aws::String::npos && bytes[next] == '<') {
+      return true;
+    }
+  }
+  for (size_t open = bytes.find("<![CDATA["); open != Aws::String::npos && open > 0; open = bytes.find("<![CDATA[", open + 1)) {
+    const size_t previous = bytes.find_last_not_of(whitespace, open - 1);
+    if (previous != open - 1 && previous != Aws::String::npos && bytes[previous] == '>') {
+      return true;
+    }
+  }
+  return false;
+}
+
 class XmlReferenceDocuments final {
  public:
   explicit XmlReferenceDocuments(const std::string& bytes)
@@ -725,6 +743,7 @@ class XmlReferenceDocuments final {
     const Aws::String copy(bytes.data(), bytes.size());
     // tinyxml2 drops a closing tag outside the root without an error.
     m_strayClosingTag = m_parsed && ClosingMarks(copy.c_str()) > ClosingMarksInTree(m_raw);
+    m_whitespaceBesideCData = HasWhitespaceBesideCData(copy);
   }
 
   // tinyxml2 stops just short of 500 nested elements, so it rejects some depths the codecs accept.
@@ -749,6 +768,9 @@ class XmlReferenceDocuments final {
     if (m_strayClosingTag) {
       Note(reading.mustReject, "a closing tag that closes no element");
     }
+    if (m_whitespaceBesideCData) {
+      Note(reading.valueUnjudged, "whitespace beside CDATA, which tinyxml2 drops");
+    }
     XmlNode node{m_decoded.RootElement(), m_raw.RootElement()};
     const tinyxml2::XMLElement* wrapper = resultWrapper.empty() ? nullptr : node.decoded->FirstChildElement(resultWrapper.c_str());
     if (wrapper != nullptr) {
@@ -765,6 +787,7 @@ class XmlReferenceDocuments final {
   tinyxml2::XMLError m_status = tinyxml2::XML_SUCCESS;
   bool m_parsed = false;
   bool m_strayClosingTag = false;
+  bool m_whitespaceBesideCData = false;
 };
 
 template <typename ReadCodec, typename ReadReference>
