@@ -216,6 +216,8 @@ TEST_F(SchemaSerdeRequestTest, SendsTheProtocolRequestAndReadsTheResult) {
   EXPECT_EQ("application/x-amz-json-1.0", requests[0].GetHeaderValue(CONTENT_TYPE_HEADER));
   EXPECT_EQ("ThingService.GetThing", requests[0].GetHeaderValue("X-Amz-Target"));
   EXPECT_EQ("example.com", requests[0].GetUri().GetAuthority());
+  EXPECT_EQ("example.com", requests[0].GetHeaderValue(HOST_HEADER));
+  EXPECT_TRUE(requests[0].HasHeader("authorization"));
 }
 
 // The protocol builds the request once; each attempt sends its own copy, so a retry sends the same bytes.
@@ -313,6 +315,7 @@ TEST_F(SchemaSerdeRequestTest, HostPrefixIsAppliedToTheEndpoint) {
   const auto requests = m_httpClient->GetAllRequestsMade();
   ASSERT_EQ(1u, requests.size());
   EXPECT_EQ("bucket.data.example.com", requests[0].GetUri().GetAuthority());
+  EXPECT_EQ("bucket.data.example.com", requests[0].GetHeaderValue(HOST_HEADER));
 
   const ThingRequest invalid("evil.com/x?", {MakeTrait<smithy::schema::HostLabelTrait>()});
   const auto rejected = MakeClient(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG))

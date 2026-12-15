@@ -326,6 +326,7 @@ TEST_F(ClientProtocolTest, SetServiceEndpointReturnsAFreshRequestOnTheEndpoint) 
   EXPECT_NE(first, master);
   EXPECT_NE(first, second);
   EXPECT_EQ(first->GetUri().GetAuthority(), "thing.us-east-1.amazonaws.com");
+  EXPECT_EQ(first->GetHeaderValue(Aws::Http::HOST_HEADER), "thing.us-east-1.amazonaws.com");
   EXPECT_EQ(first->GetUri().GetPath(), "/base");
   EXPECT_EQ(first->GetHeaderValue("X-Amz-Target"), "ThingService.GetThing");
   EXPECT_EQ(Body(first), Body(master));

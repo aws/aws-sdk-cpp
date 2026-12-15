@@ -91,8 +91,11 @@ std::shared_ptr<HttpRequest> HttpClientProtocol::SetServiceEndpoint(const std::s
   if (!attempt) {
     return nullptr;
   }
+  // Host comes from the endpoint; the built request has none.
   for (const auto& header : request->GetHeaders()) {
-    attempt->SetHeaderValue(header.first, header.second);
+    if (Aws::Utils::StringUtils::ToLower(header.first.c_str()) != Aws::Http::HOST_HEADER) {
+      attempt->SetHeaderValue(header.first, header.second);
+    }
   }
   if (const auto& body = request->GetContentBody()) {
     body->clear();
