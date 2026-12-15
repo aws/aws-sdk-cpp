@@ -110,3 +110,20 @@ TEST_F(RequestCompressionInterceptorTest, CompressesALegacyRequestBody) {
   EXPECT_EQ(GZIP_MAGIC, Read(*httpRequest->GetContentBody()).substr(0, 2));
 }
 #endif
+
+// A request without a body, e.g. a GET the protocol built, is left alone.
+TEST_F(RequestCompressionInterceptorTest, LeavesARequestWithoutABodyAlone) {
+  RequestCompressionConfig config;
+  config.requestMinCompressionSizeBytes = 0;
+  RequestCompressionInterceptor interceptor(config, Aws::MakeShared<MockHttpClient>(TAG));
+  auto httpRequest = Aws::MakeShared<Aws::Http::Standard::StandardHttpRequest>(TAG, "https://example.com", Aws::Http::HttpMethod::HTTP_GET);
+  const CompressibleRequest request("");
+  smithy::interceptor::InterceptorContext context(request);
+  context.SetTransmitRequest(httpRequest);
+
+  const auto outcome = interceptor.ModifyBeforeSigning(context);
+
+  ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_EQ(nullptr, httpRequest->GetContentBody());
+  EXPECT_FALSE(httpRequest->HasHeader(Aws::Http::CONTENT_ENCODING_HEADER));
+}

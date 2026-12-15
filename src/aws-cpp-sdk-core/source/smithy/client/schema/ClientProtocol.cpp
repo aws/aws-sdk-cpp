@@ -100,11 +100,10 @@ std::shared_ptr<HttpRequest> HttpClientProtocol::SetServiceEndpoint(const std::s
   if (const auto& body = request->GetContentBody()) {
     body->clear();
     body->seekg(0, std::ios_base::beg);
-    auto copy = Aws::MakeShared<Aws::StringStream>(ALLOC_TAG);
-    *copy << body->rdbuf();
+    Aws::String bytes((std::istreambuf_iterator<char>(*body)), std::istreambuf_iterator<char>());
     body->clear();
     body->seekg(0, std::ios_base::beg);
-    attempt->AddContentBody(copy);
+    attempt->AddContentBody(Aws::MakeShared<Aws::StringStream>(ALLOC_TAG, bytes));
   }
   return attempt;
 }

@@ -268,7 +268,7 @@ TEST_F(SchemaSerdeRequestTest, MalformedResponseFailsTheOperation) {
 TEST_F(SchemaSerdeRequestTest, OperationWithoutOutputChecksTheBody) {
   using NoResultOutcome = Aws::Utils::Outcome<Aws::NoResult, AWSError<CoreErrors>>;
   const ThingRequest request("in");
-  for (const auto& protocol : {std::shared_ptr<smithy::schema::HttpClientProtocol>(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG)),
+  for (const auto& protocol : {std::shared_ptr<smithy::schema::HttpClientProtocol>(Aws::MakeShared<smithy::schema::AwsJson10Protocol>(ALLOCATION_TAG, SERVICE_NAME)),
                                std::shared_ptr<smithy::schema::HttpClientProtocol>(Aws::MakeShared<smithy::schema::RestJsonProtocol>(ALLOCATION_TAG))}) {
     const OperationRequestContext operation{"DeleteThing", "2020-01-01", "/", ""};
     m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, ""));
@@ -303,7 +303,7 @@ TEST_F(SchemaSerdeRequestTest, RequestBuildErrorKeepsTheProtocolMessage) {
   EXPECT_TRUE(m_httpClient->GetAllRequestsMade().empty());
 }
 
-// The host prefix is applied with the endpoint; an invalid one fails before anything is sent.
+// The host prefix is added to the resolved endpoint; one that makes an invalid host fails before anything is sent.
 TEST_F(SchemaSerdeRequestTest, HostPrefixIsAppliedToTheEndpoint) {
   m_httpClient->AddResponseToReturn(Response(HttpResponseCode::OK, "{}"));
   const ThingRequest request("bucket", {MakeTrait<smithy::schema::HostLabelTrait>()});
@@ -322,8 +322,8 @@ TEST_F(SchemaSerdeRequestTest, HostPrefixIsAppliedToTheEndpoint) {
                             ->MakeRequestDeserialize<ThingOutcome, ThingResult>(
                                 OperationRequestContext{"GetThing", "2020-01-01", "/", "{name}.data.", HttpMethod::HTTP_GET}, invalid);
   ASSERT_FALSE(rejected.IsSuccess());
-  EXPECT_EQ(CoreErrors::INVALID_PARAMETER_VALUE, rejected.GetError().GetErrorType());
-  EXPECT_EQ("Host is invalid", rejected.GetError().GetMessage());
+  EXPECT_EQ(CoreErrors::ENDPOINT_RESOLUTION_FAILURE, rejected.GetError().GetErrorType());
+  EXPECT_NE(Aws::String::npos, rejected.GetError().GetMessage().find("Failed to add host prefix"));
   EXPECT_EQ(1u, m_httpClient->GetAllRequestsMade().size());
 }
 

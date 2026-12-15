@@ -258,6 +258,16 @@ bool AwsSmithyClientBase::ResolveIdentityAuth(
         return false;
     }
     pRequestCtx->m_endpoint = std::move(epResolutionOutcome.GetResultWithOwnership());
+    // A schema-serde operation's @endpoint host prefix, as C2J clients add it after resolving the endpoint.
+    if (!pRequestCtx->m_hostPrefix.empty() && IsHostPrefixInjectionEnabled())
+    {
+        if (const auto prefixError = pRequestCtx->m_endpoint.AddPrefixIfMissing(pRequestCtx->m_hostPrefix))
+        {
+            AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG, prefixError->GetMessage());
+            responseHandler(HttpResponseOutcome(*prefixError));
+            return false;
+        }
+    }
     if (!Aws::Utils::IsValidHost(pRequestCtx->m_endpoint.GetURI().GetAuthority()))
     {
         AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG, "Invalid DNS Label found in URI host");
@@ -275,10 +285,11 @@ void AwsSmithyClientBase::MakeRequestAsync(Aws::AmazonWebServiceRequest const* c
                                            ResponseHandlerFunc&& responseHandler,
                                            AuthResolvedCallback&& authCallback,
                                            std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
-                                           std::shared_ptr<Aws::Http::HttpRequest> builtRequest) const
+                                           std::shared_ptr<Aws::Http::HttpRequest> builtRequest,
+                                           Aws::String hostPrefix) const
 {
     const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback),
-                                                  std::move(pExecutor), std::move(builtRequest));
+                                                  std::move(pExecutor), std::move(builtRequest), std::move(hostPrefix));
     if (!pRequestCtx)
     {
         return;
@@ -297,7 +308,8 @@ std::shared_ptr<AwsSmithyClientAsyncRequestContext> AwsSmithyClientBase::CreateR
                                                                                               ResponseHandlerFunc&& responseHandler,
                                                                                               AuthResolvedCallback&& authCallback,
                                                                                               std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
-                                                                                              std::shared_ptr<Aws::Http::HttpRequest> builtRequest) const
+                                                                                              std::shared_ptr<Aws::Http::HttpRequest> builtRequest,
+                                                                                              Aws::String hostPrefix) const
 {
     if (!pExecutor)
     {
@@ -323,6 +335,7 @@ std::shared_ptr<AwsSmithyClientAsyncRequestContext> AwsSmithyClientBase::CreateR
         return nullptr;
     }
     pRequestCtx->m_builtRequest = std::move(builtRequest);
+    pRequestCtx->m_hostPrefix = std::move(hostPrefix);
 
     pRequestCtx->m_method = method;
     ResponseHandlerFunc modifiedResponseHandler = [&](HttpResponseOutcome&& outcome){
@@ -769,7 +782,8 @@ AwsSmithyClientBase::MakeRequestSync(Aws::AmazonWebServiceRequest const * const 
                                      Aws::Http::HttpMethod method,
                                      EndpointUpdateCallback&& endpointCallback,
                                      AuthResolvedCallback&& authCallback,
-                                     std::shared_ptr<Aws::Http::HttpRequest> builtRequest) const
+                                     std::shared_ptr<Aws::Http::HttpRequest> builtRequest,
+                                     Aws::String hostPrefix) const
 {
     std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = Aws::MakeShared<Aws::Utils::Threading::SameThreadExecutor>(AWS_SMITHY_CLIENT_LOG);
     assert(pExecutor);
@@ -783,7 +797,7 @@ AwsSmithyClientBase::MakeRequestSync(Aws::AmazonWebServiceRequest const * const 
     pExecutor->Submit([&]()
     {
         if (const auto pRequestCtx = CreateRequestContext(request, requestName, method, std::move(endpointCallback), std::move(responseHandler), std::move(authCallback),
-                                                          pExecutor, std::move(builtRequest)))
+                                                          pExecutor, std::move(builtRequest), std::move(hostPrefix)))
         {
             RunAttemptsBlocking(pRequestCtx);
         }
@@ -806,8 +820,7 @@ void AwsSmithyClientBase::EnableRequestProcessing()
 AwsSmithyClientBase::StreamOutcome AwsSmithyClientBase::MakeRequestWithUnparsedResponse(Aws::AmazonWebServiceRequest const * const request,
                                 const char* requestName,
                                 Aws::Http::HttpMethod method,
-                                EndpointUpdateCallback&& endpointCallback,
-                                std::shared_ptr<Aws::Http::HttpRequest> builtRequest
+                                EndpointUpdateCallback&& endpointCallback
                                 ) const
 {
     if (const auto asyncOperationState = request ? Aws::Client::ProtocolAsyncOperationState<StreamOutcome>::Take(*request) : nullptr)
@@ -817,11 +830,11 @@ AwsSmithyClientBase::StreamOutcome AwsSmithyClientBase::MakeRequestWithUnparsedR
             {
                 asyncOperationState->Complete(ProcessUnparsedResponse(httpResponseOutcome));
             },
-            nullptr, m_clientConfig->executor, std::move(builtRequest));
+            nullptr, m_clientConfig->executor);
         return StreamOutcome(ClientError(CoreErrors::INTERNAL_FAILURE, "", "Request continues on the async request path", false));
     }
 
-    auto httpResponseOutcome = MakeRequestSync(request, requestName, method, std::move(endpointCallback), nullptr, std::move(builtRequest));
+    auto httpResponseOutcome = MakeRequestSync(request, requestName, method, std::move(endpointCallback), nullptr);
     return ProcessUnparsedResponse(httpResponseOutcome);
 }
 

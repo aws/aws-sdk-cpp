@@ -37,12 +37,18 @@ class RequestCompressionInterceptor : public smithy::interceptor::Interceptor {
       return httpRequest;
     }
 
+    if (!httpRequest->GetContentBody()) {
+      return httpRequest;
+    }
     // A body smaller than the minimum is sent as it is. The size is the body's Content-Length, whatever built it;
     // a streaming body's size is left to the operation.
-    if (!request.IsStreaming() && httpRequest->HasHeader(Aws::Http::CONTENT_LENGTH_HEADER) &&
-        Aws::Utils::StringUtils::ConvertToInt64(httpRequest->GetContentLength().c_str()) <
-            static_cast<int64_t>(m_compressionConfig.requestMinCompressionSizeBytes)) {
-      return httpRequest;
+    if (!request.IsStreaming()) {
+      const int64_t size = httpRequest->HasHeader(Aws::Http::CONTENT_LENGTH_HEADER)
+                               ? Aws::Utils::StringUtils::ConvertToInt64(httpRequest->GetContentLength().c_str())
+                               : 0;
+      if (size < static_cast<int64_t>(m_compressionConfig.requestMinCompressionSizeBytes)) {
+        return httpRequest;
+      }
     }
 
     const auto algorithm = request.GetSelectedCompressionAlgorithm(m_compressionConfig);

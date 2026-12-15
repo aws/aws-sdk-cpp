@@ -19,7 +19,6 @@
 #include <aws/core/client/ClientConfiguration.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
-#include <aws/core/utils/DNS.h>
 #include <aws/core/utils/FutureOutcome.h>
 #include <aws/core/utils/Outcome.h>
 #include <aws/core/utils/threading/Executor.h>
@@ -284,19 +283,8 @@ namespace client
           if (!hostPrefix.IsSuccess()) {
             return OutcomeT(hostPrefix.GetError());
           }
-          // As in C2J, the prefix must make a valid host name; it is then applied with the endpoint.
-          if (!hostPrefix.GetResult().empty() && IsHostPrefixInjectionEnabled() && !Aws::Utils::IsValidHost(hostPrefix.GetResult() + "a")) {
-            AWS_LOGSTREAM_ERROR(GetServiceClientName(), "Invalid DNS host prefix: " << hostPrefix.GetResult());
-            return OutcomeT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER",
-                                                                           "Host is invalid", false));
-          }
-          EndpointUpdateCallback endpointCallback = [this, prefix = hostPrefix.GetResultWithOwnership()](Aws::Endpoint::AWSEndpoint& endpoint) {
-            if (!prefix.empty() && IsHostPrefixInjectionEnabled()) {
-              endpoint.AddPrefixIfMissing(prefix);
-            }
-          };
-          return SendRequest<OutcomeT>(&request, request.GetServiceRequestName(), operation.method, std::move(endpointCallback), nullptr,
-                                       built.GetResultWithOwnership(),
+          return SendRequest<OutcomeT>(&request, request.GetServiceRequestName(), operation.method, [](Aws::Endpoint::AWSEndpoint&) {}, nullptr,
+                                       built.GetResultWithOwnership(), hostPrefix.GetResultWithOwnership(),
                                        [this, operation](HttpResponseOutcome&& response) { return ReadResult<OutcomeT, ResultT>(operation, std::move(response)); });
         }
 
@@ -307,7 +295,7 @@ namespace client
                                      AuthResolvedCallback&& authCallback = nullptr) const
         {
           return SendRequest<ResponseT>(request, requestName, method, std::move(endpointCallback), std::move(authCallback), nullptr,
-                                        [this, requestName](HttpResponseOutcome&& response) {
+                                        {}, [this, requestName](HttpResponseOutcome&& response) {
                                           return m_serializer->Deserialize(std::move(response), GetServiceClientName(), requestName);
                                         });
         }
@@ -322,6 +310,7 @@ namespace client
                              EndpointUpdateCallback&& endpointCallback,
                              AuthResolvedCallback&& authCallback,
                              std::shared_ptr<Aws::Http::HttpRequest> builtRequest,
+                             Aws::String hostPrefix,
                              ReadT&& read) const
         {
           if (const auto asyncOperationState = request ? Aws::Client::ProtocolAsyncOperationState<OutcomeT>::Take(*request) : nullptr)
@@ -332,10 +321,11 @@ namespace client
                 {
                   asyncOperationState->Complete(read(std::move(httpResponseOutcome)));
                 },
-                std::move(authCallback), m_clientConfiguration.executor, std::move(builtRequest));
+                std::move(authCallback), m_clientConfiguration.executor, std::move(builtRequest), std::move(hostPrefix));
             return OutcomeT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "", "Request continues on the async request path", false));
           }
-          return read(MakeRequestSync(request, requestName, method, std::move(endpointCallback), std::move(authCallback), std::move(builtRequest)));
+          return read(MakeRequestSync(request, requestName, method, std::move(endpointCallback), std::move(authCallback), std::move(builtRequest),
+                                      std::move(hostPrefix)));
         }
 
         // Reads the response through the client's protocol. A malformed body fails the operation, keeping the

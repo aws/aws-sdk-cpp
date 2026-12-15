@@ -42,3 +42,20 @@ TEST_F(SchemaSerdeChecksumTest, HashesTheBodyOnTheHttpRequest) {
   Aws::String sent((std::istreambuf_iterator<char>(*outcome.GetResult()->GetContentBody())), std::istreambuf_iterator<char>());
   EXPECT_EQ("Take your time", sent);
 }
+
+// A checksum the customer supplied is on the HTTP request, which the protocol built; it is kept, not recomputed.
+TEST_F(SchemaSerdeChecksumTest, KeepsAChecksumTheCustomerSupplied) {
+  ProtocolBodyRequest request;
+  InterceptorContext context{request};
+  auto httpRequest = Aws::Http::CreateHttpRequest(Aws::String("https://example.com/thing"), Aws::Http::HttpMethod::HTTP_PUT,
+                                                  Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+  httpRequest->AddContentBody(Aws::MakeShared<Aws::StringStream>(ALLOCATION_TAG, "Take your time"));
+  httpRequest->SetHeaderValue("x-amz-checksum-crc32", "provided==");
+  context.SetTransmitRequest(httpRequest);
+
+  ChecksumInterceptor interceptor;
+  const auto outcome = interceptor.ModifyBeforeSigning(context);
+
+  ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_EQ("provided==", outcome.GetResult()->GetHeaderValue("x-amz-checksum-crc32"));
+}

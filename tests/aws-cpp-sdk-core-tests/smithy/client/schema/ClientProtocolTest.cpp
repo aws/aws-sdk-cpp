@@ -124,9 +124,9 @@ std::shared_ptr<const Schema> CallerIdentityResultSchema() {
 TEST_F(ClientProtocolTest, ContentTypesAndIds) {
   EXPECT_EQ(RestJsonProtocol().GetContentType(), "application/json");
   EXPECT_EQ(RestJsonProtocol().GetProtocolId(), "aws.protocols#restJson1");
-  EXPECT_EQ(AwsJson10Protocol().GetContentType(), "application/x-amz-json-1.0");
-  EXPECT_EQ(AwsJson11Protocol().GetContentType(), "application/x-amz-json-1.1");
-  EXPECT_EQ(RpcV2CborProtocol().GetContentType(), "application/cbor");
+  EXPECT_EQ(AwsJson10Protocol("Service").GetContentType(), "application/x-amz-json-1.0");
+  EXPECT_EQ(AwsJson11Protocol("Service").GetContentType(), "application/x-amz-json-1.1");
+  EXPECT_EQ(RpcV2CborProtocol("Service").GetContentType(), "application/cbor");
   EXPECT_EQ(RestXmlProtocol().GetContentType(), "application/xml");
   EXPECT_EQ(AwsQueryProtocol().GetContentType(), "application/x-www-form-urlencoded");
   EXPECT_EQ(Ec2QueryProtocol().GetContentType(), "application/x-www-form-urlencoded");
@@ -134,8 +134,8 @@ TEST_F(ClientProtocolTest, ContentTypesAndIds) {
 }
 
 TEST_F(ClientProtocolTest, RestJsonRoundTrip) { RoundTrip(RestJsonProtocol(), TwoMemberRoot(false)); }
-TEST_F(ClientProtocolTest, AwsJson11RoundTrip) { RoundTrip(AwsJson11Protocol(), TwoMemberRoot(false)); }
-TEST_F(ClientProtocolTest, RpcV2CborRoundTrip) { RoundTrip(RpcV2CborProtocol(), TwoMemberRoot(false)); }
+TEST_F(ClientProtocolTest, AwsJson11RoundTrip) { RoundTrip(AwsJson11Protocol("Service"), TwoMemberRoot(false)); }
+TEST_F(ClientProtocolTest, RpcV2CborRoundTrip) { RoundTrip(RpcV2CborProtocol("Service"), TwoMemberRoot(false)); }
 TEST_F(ClientProtocolTest, RestXmlRoundTrip) { RoundTrip(RestXmlProtocol(), TwoMemberRoot(true)); }
 
 TEST_F(ClientProtocolTest, AwsQuerySerializesForm) {
@@ -200,8 +200,8 @@ TEST_F(ClientProtocolTest, NonQuerySerializeRequestHasNoEnvelope) {
   });
   OperationRequestContext ctx{"Op", "2020-01-01"};
   // awsJson has no envelope: the body is the input as SerializeInput writes it.
-  auto viaRequest = AwsJson11Protocol().SerializeRequest(ctx, shape);
-  auto viaInput = AwsJson11Protocol().SerializeInput(*root, shape);
+  auto viaRequest = AwsJson11Protocol("Service").SerializeRequest(ctx, shape);
+  auto viaInput = AwsJson11Protocol("Service").SerializeInput(*root, shape);
   ASSERT_TRUE(viaRequest.IsSuccess());
   ASSERT_TRUE(viaInput.IsSuccess());
   EXPECT_EQ(Body(viaRequest.GetResult()), viaInput.GetResult());
@@ -301,7 +301,7 @@ TEST_F(ClientProtocolTest, AddsContentMd5WhenTheOperationRequiresIt) {
   LambdaStruct shape(*root, [&](ShapeSerializer& ser) { ser.WriteString(*name, "hello"); });
   OperationRequestContext ctx{"PutThing", "2020-01-01"};
   ctx.requestChecksumRequired = true;
-  auto request = AwsJson11Protocol().SerializeRequest(ctx, shape);
+  auto request = AwsJson11Protocol("Service").SerializeRequest(ctx, shape);
   ASSERT_TRUE(request.IsSuccess());
   const Aws::String body = Body(request.GetResult());
   EXPECT_EQ(request.GetResult()->GetHeaderValue(Aws::Http::CONTENT_MD5_HEADER),
@@ -342,7 +342,24 @@ TEST_F(ClientProtocolTest, SetServiceEndpointReturnsAFreshRequestOnTheEndpoint) 
 
 TEST_F(ClientProtocolTest, NoOutputResponseStillChecksTheBody) {
   const OperationRequestContext ctx{"DeleteThing", "2020-01-01"};
-  EXPECT_TRUE(AwsJson11Protocol().DeserializeResponse(ctx, Response("")).IsSuccess());
-  EXPECT_TRUE(AwsJson11Protocol().DeserializeResponse(ctx, Response("{}")).IsSuccess());
-  EXPECT_FALSE(AwsJson11Protocol().DeserializeResponse(ctx, Response(R"({"unterminated)")).IsSuccess());
+  EXPECT_TRUE(AwsJson11Protocol("Service").DeserializeResponse(ctx, Response("")).IsSuccess());
+  EXPECT_TRUE(AwsJson11Protocol("Service").DeserializeResponse(ctx, Response("{}")).IsSuccess());
+  EXPECT_FALSE(AwsJson11Protocol("Service").DeserializeResponse(ctx, Response(R"({"unterminated)")).IsSuccess());
+}
+
+// An empty body is still a readable stream on each attempt.
+TEST_F(ClientProtocolTest, SetServiceEndpointCopiesAnEmptyBody) {
+  const auto root = Schema::StructureBuilder("Input").Build();
+  LambdaStruct shape(*root, [](ShapeSerializer&) {});
+  const AwsQueryProtocol protocol;
+  auto built = protocol.SerializeRequest(OperationRequestContext{"Op", "2020-01-01"}, shape);
+  ASSERT_TRUE(built.IsSuccess());
+  built.GetResult()->AddContentBody(Aws::MakeShared<Aws::StringStream>(ALLOCATION_TAG, ""));
+
+  Aws::Endpoint::AWSEndpoint endpoint;
+  endpoint.SetURL("https://example.com");
+  const auto attempt = protocol.SetServiceEndpoint(built.GetResult(), endpoint);
+
+  ASSERT_NE(nullptr, attempt->GetContentBody());
+  EXPECT_TRUE(attempt->GetContentBody()->good());
 }

@@ -88,7 +88,12 @@ class ChecksumInterceptor : public smithy::interceptor::Interceptor {
       if (!checksumAlgorithmName.empty()) {
         // Check if user has provided a checksum value for the specified algorithm
         const Aws::String checksumType = "x-amz-checksum-" + checksumAlgorithmName;
-        const HeaderValueCollection& headers = request.GetHeaders();
+        // The value may be on the modeled request's headers or, for a request the client's protocol built, only on
+        // the HTTP request.
+        HeaderValueCollection headers = request.GetHeaders();
+        if (headers.find(checksumType) == headers.end() && httpRequest->HasHeader(checksumType.c_str())) {
+          headers.emplace(checksumType, httpRequest->GetHeaderValue(checksumType.c_str()));
+        }
         const auto checksumHeader = headers.find(checksumType);
         bool checksumValueAndAlgorithmProvided = checksumHeader != headers.end();
 

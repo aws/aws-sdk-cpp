@@ -70,6 +70,8 @@ namespace smithy
             Aws::Crt::Optional<AwsCoreError> m_lastError;
             // Set for schema-serde requests: the protocol built it once, and each attempt places a copy on its endpoint.
             std::shared_ptr<Aws::Http::HttpRequest> m_builtRequest;
+            // A schema-serde operation's expanded @endpoint host prefix, added to the resolved endpoint.
+            Aws::String m_hostPrefix;
 
             std::chrono::milliseconds m_attemptSkew{0};
             Aws::Utils::DateTime m_timeRequestSent;

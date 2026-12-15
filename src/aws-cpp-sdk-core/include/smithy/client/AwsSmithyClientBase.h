@@ -152,21 +152,21 @@ namespace client
                               ResponseHandlerFunc&& responseHandler,
                               AuthResolvedCallback&& authCallback,
                               std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = nullptr,
-                              std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr) const;
+                              std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr,
+                              Aws::String hostPrefix = {}) const;
 
         HttpResponseOutcome MakeRequestSync(Aws::AmazonWebServiceRequest const * const request,
                                             const char* requestName,
                                             Aws::Http::HttpMethod method,
                                             EndpointUpdateCallback&& endpointCallback,
                                             AuthResolvedCallback&& authCallback,
-                                            std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr) const;
+                                            std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr,
+                              Aws::String hostPrefix = {}) const;
 
-        // builtRequest: a schema-serde request the client's protocol built once; each attempt places it on its endpoint.
         StreamOutcome MakeRequestWithUnparsedResponse(Aws::AmazonWebServiceRequest const * const request,
                                 const char* requestName,
                                 Aws::Http::HttpMethod method,
-                                EndpointUpdateCallback&& endpointCallback,
-                                std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr
+                                EndpointUpdateCallback&& endpointCallback
                                 ) const;
         void AppendToUserAgent(const Aws::String& valueToAppend);
         virtual void DisableRequestProcessing();
@@ -268,7 +268,8 @@ namespace client
                                                                                 ResponseHandlerFunc&& responseHandler,
                                                                                 AuthResolvedCallback&& authCallback,
                                                                                 std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
-                                                                                std::shared_ptr<Aws::Http::HttpRequest> builtRequest) const;
+                                                                                std::shared_ptr<Aws::Http::HttpRequest> builtRequest,
+                                                                                Aws::String hostPrefix) const;
         void RunAttemptsAsync(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
         void RunAttemptsBlocking(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
 

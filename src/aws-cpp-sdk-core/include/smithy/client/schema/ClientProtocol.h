@@ -141,7 +141,7 @@ class SMITHY_API RestXmlProtocol final : public HttpBindingProtocol {
 class SMITHY_API AwsJson10Protocol final : public RpcHttpProtocol {
  public:
   /** @param targetPrefix the service's X-Amz-Target prefix; the header is {@code <targetPrefix>.<operation>} */
-  explicit AwsJson10Protocol(Aws::String targetPrefix = {}) : m_targetPrefix(std::move(targetPrefix)) {}
+  explicit AwsJson10Protocol(Aws::String targetPrefix) : m_targetPrefix(std::move(targetPrefix)) {}
   Aws::String GetProtocolId() const override;
   Aws::String GetContentType() const override;
   SerializerOutcome SerializeInput(const Schema& schema, const SerializableStruct& input) const override;
@@ -158,7 +158,7 @@ class SMITHY_API AwsJson10Protocol final : public RpcHttpProtocol {
 class SMITHY_API AwsJson11Protocol final : public RpcHttpProtocol {
  public:
   /** @param targetPrefix the service's X-Amz-Target prefix; the header is {@code <targetPrefix>.<operation>} */
-  explicit AwsJson11Protocol(Aws::String targetPrefix = {}) : m_targetPrefix(std::move(targetPrefix)) {}
+  explicit AwsJson11Protocol(Aws::String targetPrefix) : m_targetPrefix(std::move(targetPrefix)) {}
   Aws::String GetProtocolId() const override;
   Aws::String GetContentType() const override;
   SerializerOutcome SerializeInput(const Schema& schema, const SerializableStruct& input) const override;
@@ -175,7 +175,7 @@ class SMITHY_API AwsJson11Protocol final : public RpcHttpProtocol {
 class SMITHY_API RpcV2CborProtocol final : public RpcHttpProtocol {
  public:
   /** @param serviceName the service shape's name, used in the request path */
-  explicit RpcV2CborProtocol(Aws::String serviceName = {}) : m_serviceName(std::move(serviceName)) {}
+  explicit RpcV2CborProtocol(Aws::String serviceName) : m_serviceName(std::move(serviceName)) {}
   Aws::String GetProtocolId() const override;
   Aws::String GetContentType() const override;
   SerializerOutcome SerializeInput(const Schema& schema, const SerializableStruct& input) const override;

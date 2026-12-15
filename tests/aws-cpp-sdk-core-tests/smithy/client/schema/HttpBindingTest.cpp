@@ -332,7 +332,7 @@ TEST_F(HttpBindingTest, MalformedBodyFailsTheResponse) {
 TEST_F(HttpBindingTest, MalformedRpcBodyFailsTheResponse) {
   const auto root = Schema::StructureBuilder("Output").PutMember("name", Schema::CreateString("name")).Build();
   Recorder json(*root);
-  EXPECT_FALSE(AwsJson10Protocol().DeserializeResponse(OperationRequestContext{}, Ok(R"({"name":)"), json).IsSuccess());
+  EXPECT_FALSE(AwsJson10Protocol("Service").DeserializeResponse(OperationRequestContext{}, Ok(R"({"name":)"), json).IsSuccess());
 
   Recorder query(*root);
   EXPECT_FALSE(AwsQueryProtocol()
