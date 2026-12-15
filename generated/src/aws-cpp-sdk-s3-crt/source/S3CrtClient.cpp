@@ -472,6 +472,7 @@ void S3CrtClient::init(const S3Crt::ClientConfiguration& config,
 
   s3CrtConfig.tls_mode = config.scheme == Aws::Http::Scheme::HTTPS ? AWS_MR_TLS_ENABLED : AWS_MR_TLS_DISABLED;
   s3CrtConfig.throughput_target_gbps = config.throughputTargetGbps;
+  s3CrtConfig.max_active_connections_override = config.maxActiveConnectionsOverride;
   m_clientShutdownSem = Aws::MakeShared<Threading::Semaphore>(ALLOCATION_TAG, 0, 1);
   m_wrappedData.data = config.shutdownCallbackUserData;
   m_wrappedData.fn = config.clientShutdownCallback;
