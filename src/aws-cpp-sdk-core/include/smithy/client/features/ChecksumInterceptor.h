@@ -58,7 +58,11 @@ class ChecksumInterceptor : public smithy::interceptor::Interceptor {
   ChecksumInterceptor& operator=(const ChecksumInterceptor& other) = delete;
   ChecksumInterceptor& operator=(ChecksumInterceptor&& other) noexcept = default;
 
-  static std::shared_ptr<Aws::IOStream> GetBodyStream(const Aws::AmazonWebServiceRequest& request) {
+  // The body the HTTP request will send, whatever built it; the modeled request's body if none is attached yet.
+  static std::shared_ptr<Aws::IOStream> GetBodyStream(const Aws::AmazonWebServiceRequest& request, const Aws::Http::HttpRequest& httpRequest) {
+    if (httpRequest.GetContentBody() != nullptr) {
+      return httpRequest.GetContentBody();
+    }
     if (request.GetBody() != nullptr) {
       return request.GetBody();
     }
@@ -255,7 +259,12 @@ class ChecksumInterceptor : public smithy::interceptor::Interceptor {
         httpRequest->SetRequestHash(algorithm, it->second.createHash());
       }
     } else {
-      httpRequest->SetHeaderValue(checksumType, it->second.calculateHash(*GetBodyStream(request)));
+      const auto body = GetBodyStream(request, *httpRequest);
+      body->clear();
+      body->seekg(0, std::ios_base::beg);
+      httpRequest->SetHeaderValue(checksumType, it->second.calculateHash(*body));
+      body->clear();
+      body->seekg(0, std::ios_base::beg);
     }
   }
 

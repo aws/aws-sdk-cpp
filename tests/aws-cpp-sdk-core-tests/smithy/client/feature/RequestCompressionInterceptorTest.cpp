@@ -26,10 +26,11 @@ Aws::String Read(Aws::IOStream& stream) {
   return Aws::String(std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>());
 }
 
-// A request with a compressible operation. Like generated code, it sizes its own GetBody() to pick the algorithm.
+// A request with a compressible operation. A legacy request sizes its own GetBody() to pick the algorithm, as C2J
+// generated code does; a schema-serde request has no body of its own, so it only picks the algorithm.
 class CompressibleRequest : public Aws::AmazonWebServiceRequest {
  public:
-  explicit CompressibleRequest(Aws::String ownBody) : m_ownBody(std::move(ownBody)) {}
+  explicit CompressibleRequest(Aws::String ownBody) : m_ownBody(std::move(ownBody)), m_sizesOwnBody(!m_ownBody.empty()) {}
   std::shared_ptr<Aws::IOStream> GetBody() const override { return Stream(m_ownBody); }
   Aws::Http::HeaderValueCollection GetHeaders() const override { return {}; }
   const char* GetServiceRequestName() const override { return "Compressible"; }
@@ -37,11 +38,15 @@ class CompressibleRequest : public Aws::AmazonWebServiceRequest {
     if (config.useRequestCompression == Aws::Client::UseRequestCompression::DISABLE) {
       return CompressionAlgorithm::NONE;
     }
-    return m_ownBody.size() < config.requestMinCompressionSizeBytes ? CompressionAlgorithm::NONE : CompressionAlgorithm::GZIP;
+    if (m_sizesOwnBody && m_ownBody.size() < config.requestMinCompressionSizeBytes) {
+      return CompressionAlgorithm::NONE;
+    }
+    return CompressionAlgorithm::GZIP;
   }
 
  private:
   Aws::String m_ownBody;
+  bool m_sizesOwnBody;
 };
 
 class RequestCompressionInterceptorTest : public Aws::Testing::AwsCppSdkGTestSuite {
