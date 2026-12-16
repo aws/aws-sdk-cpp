@@ -113,8 +113,18 @@ AWSError<CoreErrors> JsonErrorMarshaller::Marshall(const Aws::Http::HttpResponse
       error = Marshall(payloadView.GetString(TYPE), message);
     } else if (payloadView.KeyExists(CODE) && payloadView.GetObject(CODE).IsString() && !payloadView.GetString(CODE).empty()) {
       // restJson1 / awsJson1_x also allow the error type in a "code" body member.
-      error = Marshall(payloadView.GetString(CODE), message);
-      resolvedFromCode = true;
+      const Aws::String code = payloadView.GetString(CODE);
+      AWSError<CoreErrors> byCode = Marshall(code, message);
+      if (byCode.GetErrorType() != CoreErrors::UNKNOWN) {
+        error = std::move(byCode);
+        resolvedFromCode = true;
+      } else {
+        // Unmapped (e.g. an AWS-compatible service's own name): keep the HTTP-status fallback this body got before
+        // "code" was read, and report the name.
+        error = FindErrorByHttpResponseCode(httpResponse.GetResponseCode());
+        error.SetMessage(message);
+        error.SetExceptionName(FormalExceptionName(code));
+      }
     } else {
       error = FindErrorByHttpResponseCode(httpResponse.GetResponseCode());
       error.SetMessage(message);

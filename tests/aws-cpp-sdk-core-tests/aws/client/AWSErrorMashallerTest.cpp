@@ -1506,6 +1506,46 @@ TEST_F(AWSErrorMarshallerTest, TestRestJsonErrorTypeResolution) {
   EXPECT_EQ("m", error.GetMessage());
 }
 
+// A "code" that neither the service nor core maps (e.g. an AWS-compatible service's own name) keeps the HTTP-status
+// fallback it got before "code" was read, so a 404 stays RESOURCE_NOT_FOUND and an unmodeled 429 stays SLOW_DOWN
+// (retry_mode=legacy skips an UNKNOWN 429 that carries a name, so the type must not be UNKNOWN). The name is still
+// reported, and the message has no "Unable to parse" prefix.
+TEST_F(AWSErrorMarshallerTest, TestUnmappedCodeKeepsStatusFallback) {
+  JsonErrorMarshaller marshaller;
+
+  auto notFound = BuildRawJsonErrorResponse(R"({"code":"NoSuchThing","message":"gone"})");
+  notFound->SetResponseCode(Aws::Http::HttpResponseCode::NOT_FOUND);
+  AWSError<CoreErrors> error = marshaller.Marshall(*notFound);
+  EXPECT_EQ(CoreErrors::RESOURCE_NOT_FOUND, error.GetErrorType());
+  EXPECT_EQ("NoSuchThing", error.GetExceptionName());
+  EXPECT_EQ("gone", error.GetMessage());
+  EXPECT_FALSE(error.ShouldRetry());
+
+  auto namespaced = BuildRawJsonErrorResponse(R"({"code":"com.example#NoSuchThing:http://example.com/","message":"gone"})");
+  namespaced->SetResponseCode(Aws::Http::HttpResponseCode::NOT_FOUND);
+  error = marshaller.Marshall(*namespaced);
+  EXPECT_EQ(CoreErrors::RESOURCE_NOT_FOUND, error.GetErrorType());
+  EXPECT_EQ("NoSuchThing", error.GetExceptionName());
+
+  std::shared_ptr<Aws::Http::HttpResponse> throttled(BuildRawJsonErrorResponse(R"({"code":"TooFast","message":"m"})"));
+  throttled->SetResponseCode(Aws::Http::HttpResponseCode::TOO_MANY_REQUESTS);
+  error = marshaller.BuildAWSError(throttled);
+  EXPECT_EQ(CoreErrors::SLOW_DOWN, error.GetErrorType());
+  EXPECT_EQ("TooFast", error.GetExceptionName());
+  EXPECT_TRUE(error.ShouldThrottle());
+
+  auto unavailable = BuildRawJsonErrorResponse(R"({"code":"Busy","message":"m"})");
+  unavailable->SetResponseCode(Aws::Http::HttpResponseCode::SERVICE_UNAVAILABLE);
+  error = marshaller.Marshall(*unavailable);
+  EXPECT_EQ(CoreErrors::SERVICE_UNAVAILABLE, error.GetErrorType());
+  EXPECT_EQ("Busy", error.GetExceptionName());
+  EXPECT_TRUE(error.ShouldRetry());
+
+  error = marshaller.Marshall(*BuildRawJsonErrorResponse(R"({"code":"Odd","message":"m"})"));
+  EXPECT_EQ("Odd", error.GetExceptionName());
+  EXPECT_EQ("m", error.GetMessage());
+}
+
 TEST_F(AWSErrorMarshallerTest, TestJsonBodylessErrorUsesErrorTypeHeader) {
   JsonErrorMarshaller marshaller;
   const Aws::String uri = ":http://internal.amazon.com/coral/com.amazon.coral.validate/";
