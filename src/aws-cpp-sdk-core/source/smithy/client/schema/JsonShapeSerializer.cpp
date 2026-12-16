@@ -16,6 +16,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <iomanip>
+#include <limits>
 
 #include "aws/core/client/AWSClient.h"
 #include "aws/core/utils/Outcome.h"
@@ -26,6 +27,46 @@ using namespace Aws::Utils;
 using SerializerOutcome = Aws::Utils::Outcome<Aws::String, Aws::Client::AWSError<Aws::Client::CoreErrors>>;
 
 static constexpr int MAX_DEPTH = 500;
+
+namespace {
+// Rewrites the CRT's "<mantissa>e<exponent>" text the way Java's BigDecimal.toString writes the value: plain
+// notation ("1.50") when the exponent is not positive and the leading digit is within six places of the decimal
+// point, else scientific notation ("1.5E+12"). Both keep the scale, so parsing the text gives back the same value.
+Aws::String DecimalText(const char* text, size_t length) {
+  const Aws::String crtText(text, length);
+  const auto separator = crtText.rfind('e');
+  if (separator == Aws::String::npos) {
+    return crtText;
+  }
+  const int64_t exponent = std::strtoll(crtText.c_str() + separator + 1, nullptr, 10);
+  const bool negative = crtText[0] == '-';
+  const Aws::String digits = crtText.substr(negative ? 1 : 0, separator - (negative ? 1 : 0));
+  const Aws::String sign = negative ? "-" : "";
+  if (exponent == 0) {
+    return sign + digits;
+  }
+
+  const auto digitCount = static_cast<int64_t>(digits.size());
+  if (exponent < 0 && exponent >= -digitCount - 5) {
+    const auto fractionCount = static_cast<size_t>(-exponent);
+    if (fractionCount < digits.size()) {
+      const auto point = digits.size() - fractionCount;
+      return sign + digits.substr(0, point) + "." + digits.substr(point);
+    }
+    return sign + "0." + Aws::String(fractionCount - digits.size(), '0') + digits;
+  }
+
+  if (exponent > std::numeric_limits<int64_t>::max() - (digitCount - 1)) {
+    return sign + digits + "E+" + StringUtils::to_string(exponent);
+  }
+  const int64_t adjusted = exponent + (digitCount - 1);
+  Aws::String out = sign + digits.substr(0, 1);
+  if (digits.size() > 1) {
+    out += "." + digits.substr(1);
+  }
+  return out + (adjusted >= 0 ? "E+" : "E") + StringUtils::to_string(adjusted);
+}
+}  // namespace
 
 class JsonShapeSerializer::Impl final : public ShapeSerializer {
  public:
@@ -75,15 +116,16 @@ class JsonShapeSerializer::Impl final : public ShapeSerializer {
   void WriteShort(const Schema&, int16_t value) override { m_buf += StringUtils::to_string(static_cast<int>(value)); }
   void WriteBigInteger(const Schema&, const Aws::Crt::BigInteger& value) override {
     const auto text = value.ToString();
-    m_buf.append(text.data(), text.size());
+    WriteBigNumberText(Aws::String(text.data(), text.size()));
   }
   void WriteBigDecimal(const Schema&, const Aws::Crt::BigDecimal& value) override {
     const auto text = value.ToString();
-    m_buf.append(text.data(), text.size());
+    WriteBigNumberText(m_settings.UsesStringsForBigNumbers() ? DecimalText(text.data(), text.size())
+                                                             : Aws::String(text.data(), text.size()));
   }
   void WriteString(const Schema&, const Aws::String& value) override { Aws::Schema::WriteQuotedJsonString(m_buf, value); }
   void WriteTimestamp(const Schema& schema, const DateTime& value) override {
-    const auto format = ResolveTimestampFormat(schema, m_settings.GetDefaultTimestampFormat());
+    const auto format = m_settings.ResolveTimestampFormat(schema);
     if (format == TimestampFormatTrait::Format::EPOCH_SECONDS) {
       m_buf += FormatTimestampText(value, format);
     } else {
@@ -138,6 +180,17 @@ class JsonShapeSerializer::Impl final : public ShapeSerializer {
       text += ".0";
     }
     return text;
+  }
+
+  // The text holds only digits, signs, a decimal point and an exponent, so a quoted form needs no escaping.
+  void WriteBigNumberText(const Aws::String& text) {
+    if (m_settings.UsesStringsForBigNumbers()) {
+      m_buf += '"';
+      m_buf += text;
+      m_buf += '"';
+    } else {
+      m_buf += text;
+    }
   }
 
   // Non-finite floats have no JSON number form; Smithy encodes them as quoted strings.

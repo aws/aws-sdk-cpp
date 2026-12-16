@@ -76,6 +76,17 @@ class SMITHY_API RpcV2CborProtocol final : public ClientProtocol {
   CborCodec m_codec;
 };
 
+class SMITHY_API RpcV2JsonProtocol final : public ClientProtocol {
+ public:
+  Aws::String GetProtocolId() const override;
+  Aws::String GetContentType() const override;
+  SerializerOutcome SerializeInput(const Schema& schema, const SerializableStruct& input) const override;
+  Aws::UniquePtr<ShapeDeserializer> CreateOutputDeserializer(Aws::Crt::ByteCursor data) const override;
+
+ private:
+  JsonCodec m_codec{CodecSettings::RpcV2Json()};
+};
+
 class SMITHY_API RestXmlProtocol final : public ClientProtocol {
  public:
   Aws::String GetProtocolId() const override;

@@ -16,7 +16,7 @@ namespace schema {
 
 class Schema;
 
-// Per-protocol timestamp default threaded to a codec's serializer and deserializer. The format is the
+// Per-protocol serde settings threaded to a codec's serializer and deserializer. The timestamp format is the
 // fallback used when a member carries no @timestampFormat trait.
 class CodecSettings final {
  public:
@@ -27,10 +27,32 @@ class CodecSettings final {
   static CodecSettings Xml() { return CodecSettings{TimestampFormatTrait::Format::DATE_TIME}; }
   static CodecSettings Query() { return CodecSettings{TimestampFormatTrait::Format::DATE_TIME}; }
 
+  // smithy.protocols#rpcv2Json: epoch-seconds regardless of @timestampFormat, and bigInteger/bigDecimal as strings.
+  static CodecSettings RpcV2Json() {
+    CodecSettings settings{TimestampFormatTrait::Format::EPOCH_SECONDS};
+    settings.m_ignoreTimestampFormatTrait = true;
+    settings.m_bigNumbersAsStrings = true;
+    return settings;
+  }
+
   TimestampFormatTrait::Format GetDefaultTimestampFormat() const { return m_defaultTimestampFormat; }
+
+  // When set, every timestamp uses the default format and the @timestampFormat trait is ignored.
+  bool IgnoresTimestampFormatTrait() const { return m_ignoreTimestampFormatTrait; }
+
+  // When set, bigInteger and bigDecimal are written as strings, so a peer that reads JSON numbers into a double
+  // cannot lose precision. Readers then also accept a string, which must match the rpcv2Json grammar for the type.
+  bool UsesStringsForBigNumbers() const { return m_bigNumbersAsStrings; }
+
+  TimestampFormatTrait::Format ResolveTimestampFormat(const Schema& schema) const {
+    return m_ignoreTimestampFormatTrait ? m_defaultTimestampFormat
+                                        : ::smithy::schema::ResolveTimestampFormat(schema, m_defaultTimestampFormat);
+  }
 
  private:
   TimestampFormatTrait::Format m_defaultTimestampFormat;
+  bool m_ignoreTimestampFormatTrait = false;
+  bool m_bigNumbersAsStrings = false;
 };
 
 class SMITHY_API Codec {
