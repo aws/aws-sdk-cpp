@@ -10,6 +10,7 @@
 #include <aws/elasticloadbalancingv2/ElasticLoadBalancingv2_EXPORTS.h>
 #include <aws/elasticloadbalancingv2/model/Matcher.h>
 #include <aws/elasticloadbalancingv2/model/ProtocolEnum.h>
+#include <aws/elasticloadbalancingv2/model/QuicCidEncryption.h>
 #include <aws/elasticloadbalancingv2/model/TargetGroupIpAddressTypeEnum.h>
 #include <aws/elasticloadbalancingv2/model/TargetTypeEnum.h>
 
@@ -379,6 +380,25 @@ class TargetGroup {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The QUIC connection ID encryption settings for the target group. This appears
+   * only if QUIC connection ID encryption is enabled for the target group.</p>
+   */
+  inline const QuicCidEncryption& GetQuicCidEncryption() const { return m_quicCidEncryption; }
+  inline bool QuicCidEncryptionHasBeenSet() const { return m_quicCidEncryptionHasBeenSet; }
+  template <typename QuicCidEncryptionT = QuicCidEncryption>
+  void SetQuicCidEncryption(QuicCidEncryptionT&& value) {
+    m_quicCidEncryptionHasBeenSet = true;
+    m_quicCidEncryption = std::forward<QuicCidEncryptionT>(value);
+  }
+  template <typename QuicCidEncryptionT = QuicCidEncryption>
+  TargetGroup& WithQuicCidEncryption(QuicCidEncryptionT&& value) {
+    SetQuicCidEncryption(std::forward<QuicCidEncryptionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_targetGroupArn;
 
@@ -417,6 +437,8 @@ class TargetGroup {
   TargetGroupIpAddressTypeEnum m_ipAddressType{TargetGroupIpAddressTypeEnum::NOT_SET};
 
   int m_targetControlPort{0};
+
+  QuicCidEncryption m_quicCidEncryption;
   bool m_targetGroupArnHasBeenSet = false;
   bool m_targetGroupNameHasBeenSet = false;
   bool m_protocolHasBeenSet = false;
@@ -436,6 +458,7 @@ class TargetGroup {
   bool m_protocolVersionHasBeenSet = false;
   bool m_ipAddressTypeHasBeenSet = false;
   bool m_targetControlPortHasBeenSet = false;
+  bool m_quicCidEncryptionHasBeenSet = false;
 };
 
 }  // namespace Model

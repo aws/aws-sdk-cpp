@@ -9,6 +9,7 @@
 #include <aws/continuum/model/CollectorType.h>
 #include <aws/continuum/model/KubernetesClusterRoleConfiguration.h>
 #include <aws/core/utils/UUID.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
@@ -37,7 +38,7 @@ class CreateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Source to collect. Defaults to AWS_COLLECTOR when omitted.</p>
+   * <p>The type.</p>
    */
   inline CollectorType GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }
@@ -53,8 +54,7 @@ class CreateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>IAM role configuration used to collect Kubernetes cluster metadata. The
-   * authenticated caller must be allowed to pass its exact roleArn to Continuum.</p>
+   * <p>The kubernetes Cluster Role.</p>
    */
   inline const KubernetesClusterRoleConfiguration& GetKubernetesClusterRole() const { return m_kubernetesClusterRole; }
   inline bool KubernetesClusterRoleHasBeenSet() const { return m_kubernetesClusterRoleHasBeenSet; }
@@ -72,8 +72,8 @@ class CreateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Caller-provided token that makes retried create requests return the original
-   * Collector rather than creating a duplicate.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
@@ -88,15 +88,42 @@ class CreateCollectorRequest : public ContinuumRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Tags to add to the Collector when it is created.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
+  inline bool TagsHasBeenSet() const { return m_tagsHasBeenSet; }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetTags(TagsT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags = std::forward<TagsT>(value);
+  }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  CreateCollectorRequest& WithTags(TagsT&& value) {
+    SetTags(std::forward<TagsT>(value));
+    return *this;
+  }
+  template <typename TagsKeyT = Aws::String, typename TagsValueT = Aws::String>
+  CreateCollectorRequest& AddTags(TagsKeyT&& key, TagsValueT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags.emplace(std::forward<TagsKeyT>(key), std::forward<TagsValueT>(value));
+    return *this;
+  }
+  ///@}
  private:
   CollectorType m_type{CollectorType::NOT_SET};
 
   KubernetesClusterRoleConfiguration m_kubernetesClusterRole;
 
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+
+  Aws::Map<Aws::String, Aws::String> m_tags;
   bool m_typeHasBeenSet = false;
   bool m_kubernetesClusterRoleHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
+  bool m_tagsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -18,13 +18,13 @@ namespace Model {
 AccessRights::AccessRights(JsonView jsonValue) { *this = jsonValue; }
 
 AccessRights& AccessRights::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("AutoEnroll")) {
-    m_autoEnroll = AccessRightMapper::GetAccessRightForName(jsonValue.GetString("AutoEnroll"));
-    m_autoEnrollHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("Enroll")) {
     m_enroll = AccessRightMapper::GetAccessRightForName(jsonValue.GetString("Enroll"));
     m_enrollHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("AutoEnroll")) {
+    m_autoEnroll = AccessRightMapper::GetAccessRightForName(jsonValue.GetString("AutoEnroll"));
+    m_autoEnrollHasBeenSet = true;
   }
   return *this;
 }
@@ -32,12 +32,12 @@ AccessRights& AccessRights::operator=(JsonView jsonValue) {
 JsonValue AccessRights::Jsonize() const {
   JsonValue payload;
 
-  if (m_autoEnrollHasBeenSet) {
-    payload.WithString("AutoEnroll", AccessRightMapper::GetNameForAccessRight(m_autoEnroll));
-  }
-
   if (m_enrollHasBeenSet) {
     payload.WithString("Enroll", AccessRightMapper::GetNameForAccessRight(m_enroll));
+  }
+
+  if (m_autoEnrollHasBeenSet) {
+    payload.WithString("AutoEnroll", AccessRightMapper::GetNameForAccessRight(m_autoEnroll));
   }
 
   return payload;

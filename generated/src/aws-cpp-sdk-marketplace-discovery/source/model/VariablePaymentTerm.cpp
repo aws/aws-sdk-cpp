@@ -34,6 +34,17 @@ VariablePaymentTerm& VariablePaymentTerm::operator=(JsonView jsonValue) {
     m_maxTotalChargeAmount = jsonValue.GetString("maxTotalChargeAmount");
     m_maxTotalChargeAmountHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("paymentRequestApprovalStrategies")) {
+    Aws::Utils::Array<JsonView> paymentRequestApprovalStrategiesJsonList = jsonValue.GetArray("paymentRequestApprovalStrategies");
+    for (unsigned paymentRequestApprovalStrategiesIndex = 0;
+         paymentRequestApprovalStrategiesIndex < paymentRequestApprovalStrategiesJsonList.GetLength();
+         ++paymentRequestApprovalStrategiesIndex) {
+      m_paymentRequestApprovalStrategies.push_back(
+          VariablePaymentRequestApprovalStrategyMapper::GetVariablePaymentRequestApprovalStrategyForName(
+              paymentRequestApprovalStrategiesJsonList[paymentRequestApprovalStrategiesIndex].AsString()));
+    }
+    m_paymentRequestApprovalStrategiesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +65,18 @@ JsonValue VariablePaymentTerm::Jsonize() const {
 
   if (m_maxTotalChargeAmountHasBeenSet) {
     payload.WithString("maxTotalChargeAmount", m_maxTotalChargeAmount);
+  }
+
+  if (m_paymentRequestApprovalStrategiesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> paymentRequestApprovalStrategiesJsonList(m_paymentRequestApprovalStrategies.size());
+    for (unsigned paymentRequestApprovalStrategiesIndex = 0;
+         paymentRequestApprovalStrategiesIndex < paymentRequestApprovalStrategiesJsonList.GetLength();
+         ++paymentRequestApprovalStrategiesIndex) {
+      paymentRequestApprovalStrategiesJsonList[paymentRequestApprovalStrategiesIndex].AsString(
+          VariablePaymentRequestApprovalStrategyMapper::GetNameForVariablePaymentRequestApprovalStrategy(
+              m_paymentRequestApprovalStrategies[paymentRequestApprovalStrategiesIndex]));
+    }
+    payload.WithArray("paymentRequestApprovalStrategies", std::move(paymentRequestApprovalStrategiesJsonList));
   }
 
   return payload;

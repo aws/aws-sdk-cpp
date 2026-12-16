@@ -24,8 +24,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Customer-visible summary of one environment scan.</p><p><h3>See Also:</h3>
- * <a
+ * <p>The code Scan Summary.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CodeScanSummary">AWS
  * API Reference</a></p>
  */
@@ -38,7 +37,7 @@ class CodeScanSummary {
 
   ///@{
   /**
-   * <p>The unique scan identifier.</p>
+   * <p>The identifier of the scan Run.</p>
    */
   inline const Aws::String& GetScanRunId() const { return m_scanRunId; }
   inline bool ScanRunIdHasBeenSet() const { return m_scanRunIdHasBeenSet; }
@@ -56,7 +55,7 @@ class CodeScanSummary {
 
   ///@{
   /**
-   * <p>Current customer-visible status.</p>
+   * <p>The current status of the resource.</p>
    */
   inline ScanStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -72,7 +71,7 @@ class CodeScanSummary {
 
   ///@{
   /**
-   * <p>Why the scan was created. Always present.</p>
+   * <p>The origin.</p>
    */
   inline ScanOrigin GetOrigin() const { return m_origin; }
   inline bool OriginHasBeenSet() const { return m_originHasBeenSet; }
@@ -88,7 +87,7 @@ class CodeScanSummary {
 
   ///@{
   /**
-   * <p>Time at which Continuum accepted the scan request.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
@@ -106,7 +105,7 @@ class CodeScanSummary {
 
   ///@{
   /**
-   * <p>Time at which a terminal result was recorded.</p>
+   * <p>The completed At.</p>
    */
   inline const Aws::Utils::DateTime& GetCompletedAt() const { return m_completedAt; }
   inline bool CompletedAtHasBeenSet() const { return m_completedAtHasBeenSet; }
@@ -124,7 +123,7 @@ class CodeScanSummary {
 
   ///@{
   /**
-   * <p>Failure detail present for unsuccessful scans.</p>
+   * <p>The failure Message.</p>
    */
   inline const Aws::String& GetFailureMessage() const { return m_failureMessage; }
   inline bool FailureMessageHasBeenSet() const { return m_failureMessageHasBeenSet; }
@@ -142,8 +141,7 @@ class CodeScanSummary {
 
   ///@{
   /**
-   * <p>Phase this scan failed in. Present only when <code>status</code> is FAILED,
-   * and absent for a scan that failed before this field existed.</p>
+   * <p>The failure Stage.</p>
    */
   inline ScanFailureStage GetFailureStage() const { return m_failureStage; }
   inline bool FailureStageHasBeenSet() const { return m_failureStageHasBeenSet; }

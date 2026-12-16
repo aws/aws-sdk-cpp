@@ -27,5 +27,9 @@ Aws::String UpdateTrafficDistributionRequest::SerializePayload() const {
     payload.WithObject("AgentConfig", m_agentConfig.Jsonize());
   }
 
+  if (m_channelsConfigHasBeenSet) {
+    payload.WithObject("ChannelsConfig", m_channelsConfig.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

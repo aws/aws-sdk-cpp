@@ -26,6 +26,10 @@ RunLogLocation& RunLogLocation::operator=(JsonView jsonValue) {
     m_runLogStream = jsonValue.GetString("runLogStream");
     m_runLogStreamHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("manifestLogStream")) {
+    m_manifestLogStream = jsonValue.GetString("manifestLogStream");
+    m_manifestLogStreamHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue RunLogLocation::Jsonize() const {
 
   if (m_runLogStreamHasBeenSet) {
     payload.WithString("runLogStream", m_runLogStream);
+  }
+
+  if (m_manifestLogStreamHasBeenSet) {
+    payload.WithString("manifestLogStream", m_manifestLogStream);
   }
 
   return payload;

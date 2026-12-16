@@ -62,73 +62,25 @@ class TemplateV3 {
 
   ///@{
   /**
-   * <p>Enrollment flags describe the enrollment settings for certificates such as
-   * using the existing private key and deleting expired or revoked certificates.</p>
-   */
-  inline const EnrollmentFlagsV3& GetEnrollmentFlags() const { return m_enrollmentFlags; }
-  inline bool EnrollmentFlagsHasBeenSet() const { return m_enrollmentFlagsHasBeenSet; }
-  template <typename EnrollmentFlagsT = EnrollmentFlagsV3>
-  void SetEnrollmentFlags(EnrollmentFlagsT&& value) {
-    m_enrollmentFlagsHasBeenSet = true;
-    m_enrollmentFlags = std::forward<EnrollmentFlagsT>(value);
-  }
-  template <typename EnrollmentFlagsT = EnrollmentFlagsV3>
-  TemplateV3& WithEnrollmentFlags(EnrollmentFlagsT&& value) {
-    SetEnrollmentFlags(std::forward<EnrollmentFlagsT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Extensions describe the key usage extensions and application policies for a
+   * <p>List of templates in Active Directory that are superseded by this
    * template.</p>
    */
-  inline const ExtensionsV3& GetExtensions() const { return m_extensions; }
-  inline bool ExtensionsHasBeenSet() const { return m_extensionsHasBeenSet; }
-  template <typename ExtensionsT = ExtensionsV3>
-  void SetExtensions(ExtensionsT&& value) {
-    m_extensionsHasBeenSet = true;
-    m_extensions = std::forward<ExtensionsT>(value);
+  inline const Aws::Vector<Aws::String>& GetSupersededTemplates() const { return m_supersededTemplates; }
+  inline bool SupersededTemplatesHasBeenSet() const { return m_supersededTemplatesHasBeenSet; }
+  template <typename SupersededTemplatesT = Aws::Vector<Aws::String>>
+  void SetSupersededTemplates(SupersededTemplatesT&& value) {
+    m_supersededTemplatesHasBeenSet = true;
+    m_supersededTemplates = std::forward<SupersededTemplatesT>(value);
   }
-  template <typename ExtensionsT = ExtensionsV3>
-  TemplateV3& WithExtensions(ExtensionsT&& value) {
-    SetExtensions(std::forward<ExtensionsT>(value));
+  template <typename SupersededTemplatesT = Aws::Vector<Aws::String>>
+  TemplateV3& WithSupersededTemplates(SupersededTemplatesT&& value) {
+    SetSupersededTemplates(std::forward<SupersededTemplatesT>(value));
     return *this;
   }
-  ///@}
-
-  ///@{
-  /**
-   * <p>General flags describe whether the template is used for computers or users
-   * and if the template can be used with autoenrollment.</p>
-   */
-  inline const GeneralFlagsV3& GetGeneralFlags() const { return m_generalFlags; }
-  inline bool GeneralFlagsHasBeenSet() const { return m_generalFlagsHasBeenSet; }
-  template <typename GeneralFlagsT = GeneralFlagsV3>
-  void SetGeneralFlags(GeneralFlagsT&& value) {
-    m_generalFlagsHasBeenSet = true;
-    m_generalFlags = std::forward<GeneralFlagsT>(value);
-  }
-  template <typename GeneralFlagsT = GeneralFlagsV3>
-  TemplateV3& WithGeneralFlags(GeneralFlagsT&& value) {
-    SetGeneralFlags(std::forward<GeneralFlagsT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Specifies the hash algorithm used to hash the private key.</p>
-   */
-  inline HashAlgorithm GetHashAlgorithm() const { return m_hashAlgorithm; }
-  inline bool HashAlgorithmHasBeenSet() const { return m_hashAlgorithmHasBeenSet; }
-  inline void SetHashAlgorithm(HashAlgorithm value) {
-    m_hashAlgorithmHasBeenSet = true;
-    m_hashAlgorithm = value;
-  }
-  inline TemplateV3& WithHashAlgorithm(HashAlgorithm value) {
-    SetHashAlgorithm(value);
+  template <typename SupersededTemplatesT = Aws::String>
+  TemplateV3& AddSupersededTemplates(SupersededTemplatesT&& value) {
+    m_supersededTemplatesHasBeenSet = true;
+    m_supersededTemplates.emplace_back(std::forward<SupersededTemplatesT>(value));
     return *this;
   }
   ///@}
@@ -176,6 +128,25 @@ class TemplateV3 {
 
   ///@{
   /**
+   * <p>Enrollment flags describe the enrollment settings for certificates such as
+   * using the existing private key and deleting expired or revoked certificates.</p>
+   */
+  inline const EnrollmentFlagsV3& GetEnrollmentFlags() const { return m_enrollmentFlags; }
+  inline bool EnrollmentFlagsHasBeenSet() const { return m_enrollmentFlagsHasBeenSet; }
+  template <typename EnrollmentFlagsT = EnrollmentFlagsV3>
+  void SetEnrollmentFlags(EnrollmentFlagsT&& value) {
+    m_enrollmentFlagsHasBeenSet = true;
+    m_enrollmentFlags = std::forward<EnrollmentFlagsT>(value);
+  }
+  template <typename EnrollmentFlagsT = EnrollmentFlagsV3>
+  TemplateV3& WithEnrollmentFlags(EnrollmentFlagsT&& value) {
+    SetEnrollmentFlags(std::forward<EnrollmentFlagsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Subject name flags describe the subject name and subject alternate name that
    * is included in a certificate.</p>
    */
@@ -195,55 +166,84 @@ class TemplateV3 {
 
   ///@{
   /**
-   * <p>List of templates in Active Directory that are superseded by this
-   * template.</p>
+   * <p>General flags describe whether the template is used for computers or users
+   * and if the template can be used with autoenrollment.</p>
    */
-  inline const Aws::Vector<Aws::String>& GetSupersededTemplates() const { return m_supersededTemplates; }
-  inline bool SupersededTemplatesHasBeenSet() const { return m_supersededTemplatesHasBeenSet; }
-  template <typename SupersededTemplatesT = Aws::Vector<Aws::String>>
-  void SetSupersededTemplates(SupersededTemplatesT&& value) {
-    m_supersededTemplatesHasBeenSet = true;
-    m_supersededTemplates = std::forward<SupersededTemplatesT>(value);
+  inline const GeneralFlagsV3& GetGeneralFlags() const { return m_generalFlags; }
+  inline bool GeneralFlagsHasBeenSet() const { return m_generalFlagsHasBeenSet; }
+  template <typename GeneralFlagsT = GeneralFlagsV3>
+  void SetGeneralFlags(GeneralFlagsT&& value) {
+    m_generalFlagsHasBeenSet = true;
+    m_generalFlags = std::forward<GeneralFlagsT>(value);
   }
-  template <typename SupersededTemplatesT = Aws::Vector<Aws::String>>
-  TemplateV3& WithSupersededTemplates(SupersededTemplatesT&& value) {
-    SetSupersededTemplates(std::forward<SupersededTemplatesT>(value));
+  template <typename GeneralFlagsT = GeneralFlagsV3>
+  TemplateV3& WithGeneralFlags(GeneralFlagsT&& value) {
+    SetGeneralFlags(std::forward<GeneralFlagsT>(value));
     return *this;
   }
-  template <typename SupersededTemplatesT = Aws::String>
-  TemplateV3& AddSupersededTemplates(SupersededTemplatesT&& value) {
-    m_supersededTemplatesHasBeenSet = true;
-    m_supersededTemplates.emplace_back(std::forward<SupersededTemplatesT>(value));
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the hash algorithm used to hash the private key.</p>
+   */
+  inline HashAlgorithm GetHashAlgorithm() const { return m_hashAlgorithm; }
+  inline bool HashAlgorithmHasBeenSet() const { return m_hashAlgorithmHasBeenSet; }
+  inline void SetHashAlgorithm(HashAlgorithm value) {
+    m_hashAlgorithmHasBeenSet = true;
+    m_hashAlgorithm = value;
+  }
+  inline TemplateV3& WithHashAlgorithm(HashAlgorithm value) {
+    SetHashAlgorithm(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Extensions describe the key usage extensions and application policies for a
+   * template.</p>
+   */
+  inline const ExtensionsV3& GetExtensions() const { return m_extensions; }
+  inline bool ExtensionsHasBeenSet() const { return m_extensionsHasBeenSet; }
+  template <typename ExtensionsT = ExtensionsV3>
+  void SetExtensions(ExtensionsT&& value) {
+    m_extensionsHasBeenSet = true;
+    m_extensions = std::forward<ExtensionsT>(value);
+  }
+  template <typename ExtensionsT = ExtensionsV3>
+  TemplateV3& WithExtensions(ExtensionsT&& value) {
+    SetExtensions(std::forward<ExtensionsT>(value));
     return *this;
   }
   ///@}
  private:
   CertificateValidity m_certificateValidity;
 
-  EnrollmentFlagsV3 m_enrollmentFlags;
-
-  ExtensionsV3 m_extensions;
-
-  GeneralFlagsV3 m_generalFlags;
-
-  HashAlgorithm m_hashAlgorithm{HashAlgorithm::NOT_SET};
+  Aws::Vector<Aws::String> m_supersededTemplates;
 
   PrivateKeyAttributesV3 m_privateKeyAttributes;
 
   PrivateKeyFlagsV3 m_privateKeyFlags;
 
+  EnrollmentFlagsV3 m_enrollmentFlags;
+
   SubjectNameFlagsV3 m_subjectNameFlags;
 
-  Aws::Vector<Aws::String> m_supersededTemplates;
+  GeneralFlagsV3 m_generalFlags;
+
+  HashAlgorithm m_hashAlgorithm{HashAlgorithm::NOT_SET};
+
+  ExtensionsV3 m_extensions;
   bool m_certificateValidityHasBeenSet = false;
-  bool m_enrollmentFlagsHasBeenSet = false;
-  bool m_extensionsHasBeenSet = false;
-  bool m_generalFlagsHasBeenSet = false;
-  bool m_hashAlgorithmHasBeenSet = false;
+  bool m_supersededTemplatesHasBeenSet = false;
   bool m_privateKeyAttributesHasBeenSet = false;
   bool m_privateKeyFlagsHasBeenSet = false;
+  bool m_enrollmentFlagsHasBeenSet = false;
   bool m_subjectNameFlagsHasBeenSet = false;
-  bool m_supersededTemplatesHasBeenSet = false;
+  bool m_generalFlagsHasBeenSet = false;
+  bool m_hashAlgorithmHasBeenSet = false;
+  bool m_extensionsHasBeenSet = false;
 };
 
 }  // namespace Model

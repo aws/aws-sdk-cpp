@@ -66,6 +66,10 @@ TestRun& TestRun::operator=(JsonView jsonValue) {
     }
     m_parametersHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("maxDurationInMinutes")) {
+    m_maxDurationInMinutes = jsonValue.GetInteger("maxDurationInMinutes");
+    m_maxDurationInMinutesHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("errorMessage")) {
     m_errorMessage = jsonValue.GetString("errorMessage");
     m_errorMessageHasBeenSet = true;
@@ -92,6 +96,10 @@ TestRun& TestRun::operator=(JsonView jsonValue) {
   if (jsonValue.ValueExists("testTemplateArn")) {
     m_testTemplateArn = jsonValue.GetString("testTemplateArn");
     m_testTemplateArnHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("testTemplateVersion")) {
+    m_testTemplateVersion = jsonValue.GetString("testTemplateVersion");
+    m_testTemplateVersionHasBeenSet = true;
   }
   if (jsonValue.ValueExists("reportConfiguration")) {
     m_reportConfiguration = jsonValue.GetObject("reportConfiguration");
@@ -190,6 +198,10 @@ JsonValue TestRun::Jsonize() const {
     payload.WithObject("parameters", std::move(parametersJsonMap));
   }
 
+  if (m_maxDurationInMinutesHasBeenSet) {
+    payload.WithInteger("maxDurationInMinutes", m_maxDurationInMinutes);
+  }
+
   if (m_errorMessageHasBeenSet) {
     payload.WithString("errorMessage", m_errorMessage);
   }
@@ -216,6 +228,10 @@ JsonValue TestRun::Jsonize() const {
 
   if (m_testTemplateArnHasBeenSet) {
     payload.WithString("testTemplateArn", m_testTemplateArn);
+  }
+
+  if (m_testTemplateVersionHasBeenSet) {
+    payload.WithString("testTemplateVersion", m_testTemplateVersion);
   }
 
   if (m_reportConfigurationHasBeenSet) {

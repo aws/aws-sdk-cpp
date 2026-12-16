@@ -15,8 +15,18 @@
 #include <aws/continuum/model/ListEnvironmentsPaginationTraits.h>
 #include <aws/continuum/model/ListIntegrationsPaginationTraits.h>
 #include <aws/continuum/model/ListPackageDecisionsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestActorMessagesPaginationTraits.h>
+#include <aws/continuum/model/ListPentestDiscoveredEndpointsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestFindingsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestIntegratedResourcesPaginationTraits.h>
+#include <aws/continuum/model/ListPentestJobTasksPaginationTraits.h>
+#include <aws/continuum/model/ListPentestJobsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestThreatModelRunsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestThreatsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestsPaginationTraits.h>
 #include <aws/continuum/model/ListSupplyChainPoliciesPaginationTraits.h>
 #include <aws/continuum/model/ListSupplyChainPolicyExceptionsPaginationTraits.h>
+#include <aws/continuum/model/ListTargetDomainsPaginationTraits.h>
 #include <aws/core/utils/pagination/Paginator.h>
 
 namespace Aws {
@@ -45,12 +55,36 @@ using ListIntegrationsPaginator = Aws::Utils::Pagination::Paginator<ContinuumCli
                                                                     Pagination::ListIntegrationsPaginationTraits<ContinuumClient>>;
 using ListPackageDecisionsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPackageDecisionsRequest,
                                                                         Pagination::ListPackageDecisionsPaginationTraits<ContinuumClient>>;
+using ListPentestActorMessagesPaginator =
+    Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestActorMessagesRequest,
+                                      Pagination::ListPentestActorMessagesPaginationTraits<ContinuumClient>>;
+using ListPentestDiscoveredEndpointsPaginator =
+    Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestDiscoveredEndpointsRequest,
+                                      Pagination::ListPentestDiscoveredEndpointsPaginationTraits<ContinuumClient>>;
+using ListPentestFindingsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestFindingsRequest,
+                                                                       Pagination::ListPentestFindingsPaginationTraits<ContinuumClient>>;
+using ListPentestIntegratedResourcesPaginator =
+    Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestIntegratedResourcesRequest,
+                                      Pagination::ListPentestIntegratedResourcesPaginationTraits<ContinuumClient>>;
+using ListPentestJobsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestJobsRequest,
+                                                                   Pagination::ListPentestJobsPaginationTraits<ContinuumClient>>;
+using ListPentestJobTasksPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestJobTasksRequest,
+                                                                       Pagination::ListPentestJobTasksPaginationTraits<ContinuumClient>>;
+using ListPentestsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestsRequest,
+                                                                Pagination::ListPentestsPaginationTraits<ContinuumClient>>;
+using ListPentestThreatModelRunsPaginator =
+    Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestThreatModelRunsRequest,
+                                      Pagination::ListPentestThreatModelRunsPaginationTraits<ContinuumClient>>;
+using ListPentestThreatsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListPentestThreatsRequest,
+                                                                      Pagination::ListPentestThreatsPaginationTraits<ContinuumClient>>;
 using ListSupplyChainPoliciesPaginator =
     Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListSupplyChainPoliciesRequest,
                                       Pagination::ListSupplyChainPoliciesPaginationTraits<ContinuumClient>>;
 using ListSupplyChainPolicyExceptionsPaginator =
     Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListSupplyChainPolicyExceptionsRequest,
                                       Pagination::ListSupplyChainPolicyExceptionsPaginationTraits<ContinuumClient>>;
+using ListTargetDomainsPaginator = Aws::Utils::Pagination::Paginator<ContinuumClient, Model::ListTargetDomainsRequest,
+                                                                     Pagination::ListTargetDomainsPaginationTraits<ContinuumClient>>;
 
 }  // namespace Continuum
 }  // namespace Aws

@@ -109,6 +109,13 @@ ListingSummary& ListingSummary::operator=(JsonView jsonValue) {
     }
     m_sellerEngagementsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("paymentProtocols")) {
+    Aws::Utils::Array<JsonView> paymentProtocolsJsonList = jsonValue.GetArray("paymentProtocols");
+    for (unsigned paymentProtocolsIndex = 0; paymentProtocolsIndex < paymentProtocolsJsonList.GetLength(); ++paymentProtocolsIndex) {
+      m_paymentProtocols.push_back(paymentProtocolsJsonList[paymentProtocolsIndex].AsObject());
+    }
+    m_paymentProtocolsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -212,6 +219,14 @@ JsonValue ListingSummary::Jsonize() const {
       sellerEngagementsJsonList[sellerEngagementsIndex].AsObject(m_sellerEngagements[sellerEngagementsIndex].Jsonize());
     }
     payload.WithArray("sellerEngagements", std::move(sellerEngagementsJsonList));
+  }
+
+  if (m_paymentProtocolsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> paymentProtocolsJsonList(m_paymentProtocols.size());
+    for (unsigned paymentProtocolsIndex = 0; paymentProtocolsIndex < paymentProtocolsJsonList.GetLength(); ++paymentProtocolsIndex) {
+      paymentProtocolsJsonList[paymentProtocolsIndex].AsObject(m_paymentProtocols[paymentProtocolsIndex].Jsonize());
+    }
+    payload.WithArray("paymentProtocols", std::move(paymentProtocolsJsonList));
   }
 
   return payload;

@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/sesv2/SESV2Request.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/ContactListOptions.h>
 #include <aws/sesv2/model/MessageSecurityOptions.h>
 #include <aws/sesv2/model/TrackingOptions.h>
 
@@ -93,15 +94,45 @@ class UpdateConfigurationSetRequest : public SESV2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>An object that contains the contact list, and optionally the topic, that
+   * Amazon SES applies to emails that you send using the configuration set. If you
+   * specify this value, it replaces the stored value. To stop applying a contact
+   * list or topic, specify <code>NoContactListOptions</code>.</p> <p>If the contact
+   * list or the topic that you specify doesn't exist, the request fails with a
+   * <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon
+   * SES API v2 authorizes the request against both the configuration set and the
+   * contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code>
+   * on the contact list's ARN as well as on the configuration set's ARN. Otherwise,
+   * the request fails with an <code>AccessDeniedException</code>.</p>
+   */
+  inline const ContactListOptions& GetContactListOptions() const { return m_contactListOptions; }
+  inline bool ContactListOptionsHasBeenSet() const { return m_contactListOptionsHasBeenSet; }
+  template <typename ContactListOptionsT = ContactListOptions>
+  void SetContactListOptions(ContactListOptionsT&& value) {
+    m_contactListOptionsHasBeenSet = true;
+    m_contactListOptions = std::forward<ContactListOptionsT>(value);
+  }
+  template <typename ContactListOptionsT = ContactListOptions>
+  UpdateConfigurationSetRequest& WithContactListOptions(ContactListOptionsT&& value) {
+    SetContactListOptions(std::forward<ContactListOptionsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_configurationSetName;
 
   MessageSecurityOptions m_messageSecurityOptions;
 
   TrackingOptions m_trackingOptions;
+
+  ContactListOptions m_contactListOptions;
   bool m_configurationSetNameHasBeenSet = false;
   bool m_messageSecurityOptionsHasBeenSet = false;
   bool m_trackingOptionsHasBeenSet = false;
+  bool m_contactListOptionsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -34,7 +34,7 @@ class EnvironmentNetworkConfiguration {
 
   ///@{
   /**
-   * <p>Domains that an environment's agent execution may contact.</p>
+   * <p>The allowed Domains.</p>
    */
   inline const Aws::Vector<Aws::String>& GetAllowedDomains() const { return m_allowedDomains; }
   inline bool AllowedDomainsHasBeenSet() const { return m_allowedDomainsHasBeenSet; }

@@ -21,6 +21,7 @@
 #include <aws/sesv2/model/ListExportJobsPaginationTraits.h>
 #include <aws/sesv2/model/ListImportJobsPaginationTraits.h>
 #include <aws/sesv2/model/ListMultiRegionEndpointsPaginationTraits.h>
+#include <aws/sesv2/model/ListRecommendationEventsPaginationTraits.h>
 #include <aws/sesv2/model/ListRecommendationsPaginationTraits.h>
 #include <aws/sesv2/model/ListReputationEntitiesPaginationTraits.h>
 #include <aws/sesv2/model/ListResourceTenantsPaginationTraits.h>
@@ -198,6 +199,18 @@ class SESV2PaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListMultiRegionEndpointsRequest,
                                              Pagination::ListMultiRegionEndpointsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListRecommendationEvents operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListRecommendationEventsRequest,
+                                    Pagination::ListRecommendationEventsPaginationTraits<DerivedClient>>
+  ListRecommendationEventsPaginator(const Model::ListRecommendationEventsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListRecommendationEventsRequest,
+                                             Pagination::ListRecommendationEventsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

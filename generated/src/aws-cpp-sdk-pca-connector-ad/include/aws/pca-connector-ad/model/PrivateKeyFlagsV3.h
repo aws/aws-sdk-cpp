@@ -36,22 +36,6 @@ class PrivateKeyFlagsV3 {
 
   ///@{
   /**
-   * <p>Defines the minimum client compatibility.</p>
-   */
-  inline ClientCompatibilityV3 GetClientVersion() const { return m_clientVersion; }
-  inline bool ClientVersionHasBeenSet() const { return m_clientVersionHasBeenSet; }
-  inline void SetClientVersion(ClientCompatibilityV3 value) {
-    m_clientVersionHasBeenSet = true;
-    m_clientVersion = value;
-  }
-  inline PrivateKeyFlagsV3& WithClientVersion(ClientCompatibilityV3 value) {
-    SetClientVersion(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Allows the private key to be exported.</p>
    */
   inline bool GetExportableKey() const { return m_exportableKey; }
@@ -62,6 +46,22 @@ class PrivateKeyFlagsV3 {
   }
   inline PrivateKeyFlagsV3& WithExportableKey(bool value) {
     SetExportableKey(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Requirer user input when using the private key for enrollment.</p>
+   */
+  inline bool GetStrongKeyProtectionRequired() const { return m_strongKeyProtectionRequired; }
+  inline bool StrongKeyProtectionRequiredHasBeenSet() const { return m_strongKeyProtectionRequiredHasBeenSet; }
+  inline void SetStrongKeyProtectionRequired(bool value) {
+    m_strongKeyProtectionRequiredHasBeenSet = true;
+    m_strongKeyProtectionRequired = value;
+  }
+  inline PrivateKeyFlagsV3& WithStrongKeyProtectionRequired(bool value) {
+    SetStrongKeyProtectionRequired(value);
     return *this;
   }
   ///@}
@@ -86,31 +86,31 @@ class PrivateKeyFlagsV3 {
 
   ///@{
   /**
-   * <p>Requirer user input when using the private key for enrollment.</p>
+   * <p>Defines the minimum client compatibility.</p>
    */
-  inline bool GetStrongKeyProtectionRequired() const { return m_strongKeyProtectionRequired; }
-  inline bool StrongKeyProtectionRequiredHasBeenSet() const { return m_strongKeyProtectionRequiredHasBeenSet; }
-  inline void SetStrongKeyProtectionRequired(bool value) {
-    m_strongKeyProtectionRequiredHasBeenSet = true;
-    m_strongKeyProtectionRequired = value;
+  inline ClientCompatibilityV3 GetClientVersion() const { return m_clientVersion; }
+  inline bool ClientVersionHasBeenSet() const { return m_clientVersionHasBeenSet; }
+  inline void SetClientVersion(ClientCompatibilityV3 value) {
+    m_clientVersionHasBeenSet = true;
+    m_clientVersion = value;
   }
-  inline PrivateKeyFlagsV3& WithStrongKeyProtectionRequired(bool value) {
-    SetStrongKeyProtectionRequired(value);
+  inline PrivateKeyFlagsV3& WithClientVersion(ClientCompatibilityV3 value) {
+    SetClientVersion(value);
     return *this;
   }
   ///@}
  private:
-  ClientCompatibilityV3 m_clientVersion{ClientCompatibilityV3::NOT_SET};
-
   bool m_exportableKey{false};
+
+  bool m_strongKeyProtectionRequired{false};
 
   bool m_requireAlternateSignatureAlgorithm{false};
 
-  bool m_strongKeyProtectionRequired{false};
-  bool m_clientVersionHasBeenSet = false;
+  ClientCompatibilityV3 m_clientVersion{ClientCompatibilityV3::NOT_SET};
   bool m_exportableKeyHasBeenSet = false;
-  bool m_requireAlternateSignatureAlgorithmHasBeenSet = false;
   bool m_strongKeyProtectionRequiredHasBeenSet = false;
+  bool m_requireAlternateSignatureAlgorithmHasBeenSet = false;
+  bool m_clientVersionHasBeenSet = false;
 };
 
 }  // namespace Model

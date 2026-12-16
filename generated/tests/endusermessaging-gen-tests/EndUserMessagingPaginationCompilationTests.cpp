@@ -9,7 +9,9 @@
 #include <aws/endusermessaging/EndUserMessagingClientPagination.h>
 #include <aws/endusermessaging/EndUserMessagingPaginationBase.h>
 #include <aws/endusermessaging/model/ListBrandProfileAttributesPaginationTraits.h>
+#include <aws/endusermessaging/model/ListAgreementsPaginationTraits.h>
 #include <aws/endusermessaging/model/ListJobsPaginationTraits.h>
+#include <aws/endusermessaging/model/ListAgreementAcceptancesPaginationTraits.h>
 #include <aws/endusermessaging/model/ListRegistrationsFromBrandProfilePaginationTraits.h>
 #include <aws/endusermessaging/model/ListNotifyCodeConfigurationsPaginationTraits.h>
 #include <aws/endusermessaging/model/ListBrandProfilesPaginationTraits.h>

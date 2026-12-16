@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/deadline/Deadline_EXPORTS.h>
+#include <aws/deadline/model/MultiRegionConfiguration.h>
 #include <aws/deadline/model/PersistentVolumeConfiguration.h>
 #include <aws/deadline/model/ServiceManagedEc2AutoScalingConfiguration.h>
 #include <aws/deadline/model/ServiceManagedEc2InstanceCapabilities.h>
@@ -145,6 +146,26 @@ class ServiceManagedEc2FleetConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The multi-Region configuration for the service managed Amazon EC2 fleet,
+   * which controls the Amazon Web Services Regions in which the fleet can launch
+   * workers.</p>
+   */
+  inline const MultiRegionConfiguration& GetMultiRegionConfiguration() const { return m_multiRegionConfiguration; }
+  inline bool MultiRegionConfigurationHasBeenSet() const { return m_multiRegionConfigurationHasBeenSet; }
+  template <typename MultiRegionConfigurationT = MultiRegionConfiguration>
+  void SetMultiRegionConfiguration(MultiRegionConfigurationT&& value) {
+    m_multiRegionConfigurationHasBeenSet = true;
+    m_multiRegionConfiguration = std::forward<MultiRegionConfigurationT>(value);
+  }
+  template <typename MultiRegionConfigurationT = MultiRegionConfiguration>
+  ServiceManagedEc2FleetConfiguration& WithMultiRegionConfiguration(MultiRegionConfigurationT&& value) {
+    SetMultiRegionConfiguration(std::forward<MultiRegionConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   ServiceManagedEc2InstanceCapabilities m_instanceCapabilities;
 
@@ -157,12 +178,15 @@ class ServiceManagedEc2FleetConfiguration {
   PersistentVolumeConfiguration m_persistentVolumeConfiguration;
 
   ServiceManagedEc2AutoScalingConfiguration m_autoScalingConfiguration;
+
+  MultiRegionConfiguration m_multiRegionConfiguration;
   bool m_instanceCapabilitiesHasBeenSet = false;
   bool m_instanceMarketOptionsHasBeenSet = false;
   bool m_vpcConfigurationHasBeenSet = false;
   bool m_storageProfileIdHasBeenSet = false;
   bool m_persistentVolumeConfigurationHasBeenSet = false;
   bool m_autoScalingConfigurationHasBeenSet = false;
+  bool m_multiRegionConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

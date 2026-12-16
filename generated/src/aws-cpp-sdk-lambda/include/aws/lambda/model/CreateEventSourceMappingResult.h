@@ -138,7 +138,9 @@ class CreateEventSourceMappingResult {
    * restore the default batching window, you must create a new event source
    * mapping.</p> <p>Related setting: For streams and Amazon SQS event sources, when
    * you set <code>BatchSize</code> to a value greater than 10, you must set
-   * <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p>
+   * <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p> <p>For Amazon SQS
+   * FIFO queues, you can set a batching window greater than 0 seconds only if the
+   * event source mapping uses provisioned mode.</p>
    */
   inline int GetMaximumBatchingWindowInSeconds() const { return m_maximumBatchingWindowInSeconds; }
   inline void SetMaximumBatchingWindowInSeconds(int value) {

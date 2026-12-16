@@ -39,7 +39,8 @@ class ListIntegrationsRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Maximum number of integrations to return per page.</p>
+   * <p>The maximum number of results to return in a single call. Must be between 1
+   * and 100.</p>
    */
   inline int GetMaxResults() const { return m_maxResults; }
   inline bool MaxResultsHasBeenSet() const { return m_maxResultsHasBeenSet; }
@@ -55,7 +56,8 @@ class ListIntegrationsRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Pagination token returned by a previous call. Omit for the first request.</p>
+   * <p>A pagination token returned by a previous call, used to retrieve the next
+   * page of results.</p>
    */
   inline const Aws::String& GetNextToken() const { return m_nextToken; }
   inline bool NextTokenHasBeenSet() const { return m_nextTokenHasBeenSet; }

@@ -52,6 +52,13 @@ GetContactListResult& GetContactListResult::operator=(const Aws::AmazonWebServic
     }
     m_tagsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AttributesSchemaDetails")) {
+    Aws::Map<Aws::String, JsonView> attributesSchemaDetailsJsonMap = jsonValue.GetObject("AttributesSchemaDetails").GetAllObjects();
+    for (auto& attributesSchemaDetailsItem : attributesSchemaDetailsJsonMap) {
+      m_attributesSchemaDetails[attributesSchemaDetailsItem.first] = attributesSchemaDetailsItem.second.AsObject();
+    }
+    m_attributesSchemaDetailsHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

@@ -523,8 +523,8 @@ TEST_F(AWSErrorMarshallerTest, TestErrorsWithPrefixParse)
 
     error = awsErrorMarshaller.Marshall(*BuildHttpResponse(exceptionPrefix + "IDon'tExist", "JunkMessage", requestId));
     ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
-    ASSERT_EQ(exceptionPrefix + "IDon'tExist", error.GetExceptionName());
-    ASSERT_EQ("Unable to parse ExceptionName: " + exceptionPrefix + "IDon'tExist Message: JunkMessage", error.GetMessage());
+    ASSERT_EQ("IDon'tExist", error.GetExceptionName());
+    ASSERT_EQ("Unable to parse ExceptionName: IDon'tExist Message: JunkMessage", error.GetMessage());
     ASSERT_EQ(requestId, error.GetRequestId());
     ASSERT_FALSE(error.ShouldRetry());
 
@@ -536,6 +536,26 @@ TEST_F(AWSErrorMarshallerTest, TestErrorsWithPrefixParse)
     ASSERT_EQ(message, error.GetMessage());
     ASSERT_EQ(requestId, error.GetRequestId());
     ASSERT_FALSE(error.ShouldRetry());
+}
+
+TEST_F(AWSErrorMarshallerTest, TestCoralPrefixStrippedFromErrorName) {
+  JsonErrorMarshaller awsErrorMarshaller;
+  Aws::String message = "Test Message";
+  Aws::String requestId = "Request Id";
+
+  // A recognized credential-rejection error carrying a coral prefix: the prefix is stripped so the bare
+  // name matches (the credential-rejection check that triggers invalidation), and it resolves to the core
+  // EXPIRED_TOKEN type.
+  AWSError<CoreErrors> error =
+      awsErrorMarshaller.Marshall(*BuildHttpResponse("com.amazon.coral.service#ExpiredTokenException", message, requestId));
+  ASSERT_EQ(CoreErrors::EXPIRED_TOKEN, error.GetErrorType());
+  ASSERT_EQ("ExpiredTokenException", error.GetExceptionName());
+
+  // A genuinely unmodeled error carrying a coral prefix: it stays UNKNOWN, but the prefix is still stripped
+  // so the recorded name is the bare error code.
+  error = awsErrorMarshaller.Marshall(*BuildHttpResponse("com.amazon.coral.service#SomeUnmodeledException", message, requestId));
+  ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
+  ASSERT_EQ("SomeUnmodeledException", error.GetExceptionName());
 }
 
 TEST_F(AWSErrorMarshallerTest, TestErrorsWithoutPrefixParse)
@@ -792,8 +812,8 @@ TEST_F(AWSErrorMarshallerTest, TestErrorsWithoutPrefixParse)
 
     error = awsErrorMarshaller.Marshall(*BuildHttpResponse(exceptionPrefix + "IDon'tExist", "JunkMessage", requestId));
     ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
-    ASSERT_EQ(exceptionPrefix + "IDon'tExist", error.GetExceptionName());
-    ASSERT_EQ("Unable to parse ExceptionName: " + exceptionPrefix + "IDon'tExist Message: JunkMessage", error.GetMessage());
+    ASSERT_EQ("IDon'tExist", error.GetExceptionName());
+    ASSERT_EQ("Unable to parse ExceptionName: IDon'tExist Message: JunkMessage", error.GetMessage());
     ASSERT_EQ(requestId, error.GetRequestId());
     ASSERT_FALSE(error.ShouldRetry());
 
@@ -1101,8 +1121,8 @@ TEST_F(AWSErrorMarshallerTest, TestRpcV2ErrorMarshallerWithoutPrefix)
 
     error = awsErrorMarshaller.Marshall(*BuildHttpCborResponse(exceptionPrefix + "IDon'tExist", "JunkMessage", requestId));
     ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
-    ASSERT_EQ(exceptionPrefix + "IDon'tExist", error.GetExceptionName());
-    ASSERT_EQ("Unable to parse ExceptionName: " + exceptionPrefix + "IDon'tExist Message: JunkMessage", error.GetMessage());
+    ASSERT_EQ("IDon'tExist", error.GetExceptionName());
+    ASSERT_EQ("Unable to parse ExceptionName: IDon'tExist Message: JunkMessage", error.GetMessage());
     ASSERT_EQ(requestId, error.GetRequestId());
     ASSERT_FALSE(error.ShouldRetry());
 
@@ -1371,8 +1391,8 @@ TEST_F(AWSErrorMarshallerTest, TestRpcV2ErrorMarshallerWithPrefix)
 
     error = awsErrorMarshaller.Marshall(*BuildHttpCborResponse(exceptionPrefix + "IDon'tExist", "JunkMessage", requestId));
     ASSERT_EQ(CoreErrors::UNKNOWN, error.GetErrorType());
-    ASSERT_EQ(exceptionPrefix + "IDon'tExist", error.GetExceptionName());
-    ASSERT_EQ("Unable to parse ExceptionName: " + exceptionPrefix + "IDon'tExist Message: JunkMessage", error.GetMessage());
+    ASSERT_EQ("IDon'tExist", error.GetExceptionName());
+    ASSERT_EQ("Unable to parse ExceptionName: IDon'tExist Message: JunkMessage", error.GetMessage());
     ASSERT_EQ(requestId, error.GetRequestId());
     ASSERT_FALSE(error.ShouldRetry());
 

@@ -100,6 +100,11 @@ EbsBlockDevice& EbsBlockDevice::operator=(const XmlNode& xmlNode) {
           StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(ebsCardIndexNode.GetText()).c_str()).c_str());
       m_ebsCardIndexHasBeenSet = true;
     }
+    XmlNode volumePlacementNode = resultNode.FirstChild("VolumePlacement");
+    if (!volumePlacementNode.IsNull()) {
+      m_volumePlacement = volumePlacementNode;
+      m_volumePlacementHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -164,6 +169,12 @@ void EbsBlockDevice::OutputToStream(Aws::OStream& oStream, const char* location,
   if (m_ebsCardIndexHasBeenSet) {
     oStream << location << index << locationValue << ".EbsCardIndex=" << m_ebsCardIndex << "&";
   }
+
+  if (m_volumePlacementHasBeenSet) {
+    Aws::StringStream volumePlacementLocationAndMemberSs;
+    volumePlacementLocationAndMemberSs << location << index << locationValue << ".VolumePlacement";
+    m_volumePlacement.OutputToStream(oStream, volumePlacementLocationAndMemberSs.str().c_str());
+  }
 }
 
 void EbsBlockDevice::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -210,6 +221,11 @@ void EbsBlockDevice::OutputToStream(Aws::OStream& oStream, const char* location)
   }
   if (m_ebsCardIndexHasBeenSet) {
     oStream << location << ".EbsCardIndex=" << m_ebsCardIndex << "&";
+  }
+  if (m_volumePlacementHasBeenSet) {
+    Aws::String volumePlacementLocationAndMember(location);
+    volumePlacementLocationAndMember += ".VolumePlacement";
+    m_volumePlacement.OutputToStream(oStream, volumePlacementLocationAndMember.c_str());
   }
 }
 

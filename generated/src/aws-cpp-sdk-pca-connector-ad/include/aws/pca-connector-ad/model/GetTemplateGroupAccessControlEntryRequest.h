@@ -30,25 +30,6 @@ class GetTemplateGroupAccessControlEntryRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID
-   * starts with "S-".</p>
-   */
-  inline const Aws::String& GetGroupSecurityIdentifier() const { return m_groupSecurityIdentifier; }
-  inline bool GroupSecurityIdentifierHasBeenSet() const { return m_groupSecurityIdentifierHasBeenSet; }
-  template <typename GroupSecurityIdentifierT = Aws::String>
-  void SetGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
-    m_groupSecurityIdentifierHasBeenSet = true;
-    m_groupSecurityIdentifier = std::forward<GroupSecurityIdentifierT>(value);
-  }
-  template <typename GroupSecurityIdentifierT = Aws::String>
-  GetTemplateGroupAccessControlEntryRequest& WithGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
-    SetGroupSecurityIdentifier(std::forward<GroupSecurityIdentifierT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The Amazon Resource Name (ARN) that was returned when you called <a
    * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a>.</p>
    */
@@ -65,12 +46,31 @@ class GetTemplateGroupAccessControlEntryRequest : public PcaConnectorAdRequest {
     return *this;
   }
   ///@}
- private:
-  Aws::String m_groupSecurityIdentifier;
 
+  ///@{
+  /**
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID
+   * starts with "S-".</p>
+   */
+  inline const Aws::String& GetGroupSecurityIdentifier() const { return m_groupSecurityIdentifier; }
+  inline bool GroupSecurityIdentifierHasBeenSet() const { return m_groupSecurityIdentifierHasBeenSet; }
+  template <typename GroupSecurityIdentifierT = Aws::String>
+  void SetGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
+    m_groupSecurityIdentifierHasBeenSet = true;
+    m_groupSecurityIdentifier = std::forward<GroupSecurityIdentifierT>(value);
+  }
+  template <typename GroupSecurityIdentifierT = Aws::String>
+  GetTemplateGroupAccessControlEntryRequest& WithGroupSecurityIdentifier(GroupSecurityIdentifierT&& value) {
+    SetGroupSecurityIdentifier(std::forward<GroupSecurityIdentifierT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   Aws::String m_templateArn;
-  bool m_groupSecurityIdentifierHasBeenSet = false;
+
+  Aws::String m_groupSecurityIdentifier;
   bool m_templateArnHasBeenSet = false;
+  bool m_groupSecurityIdentifierHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -26,7 +26,7 @@ namespace Model {
  * metadata keys into the log events: <code>@logGroupName</code>,
  * <code>@logGroupStream</code>, <code>@accountId</code>, <code>@regionName</code>.
  * </p> <p>For more information about this processor including examples, see <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue">
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue">
  * copyValue</a> in the <i>CloudWatch Logs User Guide</i>.</p><p><h3>See Also:</h3>
  * <a href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/CopyValue">AWS
  * API Reference</a></p>

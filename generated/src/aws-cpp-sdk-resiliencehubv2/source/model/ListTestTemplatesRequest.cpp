@@ -19,6 +19,12 @@ Aws::String ListTestTemplatesRequest::SerializePayload() const { return {}; }
 
 void ListTestTemplatesRequest::AddQueryStringParameters(URI& uri) const {
   Aws::StringStream ss;
+  if (m_sourceHasBeenSet) {
+    ss << TestTemplateSourceMapper::GetNameForTestTemplateSource(m_source);
+    uri.AddQueryStringParameter("source", ss.str());
+    ss.str("");
+  }
+
   if (m_maxResultsHasBeenSet) {
     ss << m_maxResults;
     uri.AddQueryStringParameter("maxResults", ss.str());

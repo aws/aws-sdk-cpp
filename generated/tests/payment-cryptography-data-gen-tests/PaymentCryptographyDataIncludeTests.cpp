@@ -73,6 +73,7 @@
 #include <aws/payment-cryptography-data/model/Ibm3624RandomPin.h>
 #include <aws/payment-cryptography-data/model/IncomingDiffieHellmanTr31KeyBlock.h>
 #include <aws/payment-cryptography-data/model/IncomingKeyMaterial.h>
+#include <aws/payment-cryptography-data/model/IncomingZkaPekDerivationAttributes.h>
 #include <aws/payment-cryptography-data/model/KekValidationRequest.h>
 #include <aws/payment-cryptography-data/model/KekValidationResponse.h>
 #include <aws/payment-cryptography-data/model/KeyCheckValueAlgorithm.h>
@@ -81,11 +82,14 @@
 #include <aws/payment-cryptography-data/model/MacAlgorithm.h>
 #include <aws/payment-cryptography-data/model/MacAlgorithmDukpt.h>
 #include <aws/payment-cryptography-data/model/MacAlgorithmEmv.h>
+#include <aws/payment-cryptography-data/model/MacAlgorithmZkaGenerate.h>
+#include <aws/payment-cryptography-data/model/MacAlgorithmZkaVerify.h>
 #include <aws/payment-cryptography-data/model/MacAttributes.h>
 #include <aws/payment-cryptography-data/model/MajorKeyDerivationMode.h>
 #include <aws/payment-cryptography-data/model/MasterCardAttributes.h>
 #include <aws/payment-cryptography-data/model/OutgoingKeyMaterial.h>
 #include <aws/payment-cryptography-data/model/OutgoingTr31KeyBlock.h>
+#include <aws/payment-cryptography-data/model/OutgoingZkaPekDerivationAttributes.h>
 #include <aws/payment-cryptography-data/model/PaddingType.h>
 #include <aws/payment-cryptography-data/model/PinBlockFormatForEmvPinChange.h>
 #include <aws/payment-cryptography-data/model/PinBlockFormatForPinData.h>
@@ -109,6 +113,7 @@
 #include <aws/payment-cryptography-data/model/SessionKeyMastercard.h>
 #include <aws/payment-cryptography-data/model/SessionKeyUnionPay.h>
 #include <aws/payment-cryptography-data/model/SessionKeyVisa.h>
+#include <aws/payment-cryptography-data/model/StoredPinBlockVerification.h>
 #include <aws/payment-cryptography-data/model/SymmetricEncryptionAttributes.h>
 #include <aws/payment-cryptography-data/model/SymmetricKeyAlgorithm.h>
 #include <aws/payment-cryptography-data/model/TranslateKeyMaterialRequest.h>
@@ -140,6 +145,10 @@
 #include <aws/payment-cryptography-data/model/WrappedKeyMaterial.h>
 #include <aws/payment-cryptography-data/model/WrappedKeyMaterialFormat.h>
 #include <aws/payment-cryptography-data/model/WrappedWorkingKey.h>
+#include <aws/payment-cryptography-data/model/ZkaDecryptAttributes.h>
+#include <aws/payment-cryptography-data/model/ZkaEncryptAttributes.h>
+#include <aws/payment-cryptography-data/model/ZkaEncryptionMode.h>
+#include <aws/payment-cryptography-data/model/ZkaMacAlgorithm.h>
 
 using PaymentCryptographyDataIncludeTest = ::testing::Test;
 

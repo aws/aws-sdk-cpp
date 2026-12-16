@@ -37,16 +37,33 @@ class PrivateKeyAttributesV3 {
 
   ///@{
   /**
-   * <p>Defines the algorithm used to generate the private key.</p>
+   * <p>Set the minimum key length of the private key.</p>
    */
-  inline PrivateKeyAlgorithm GetAlgorithm() const { return m_algorithm; }
-  inline bool AlgorithmHasBeenSet() const { return m_algorithmHasBeenSet; }
-  inline void SetAlgorithm(PrivateKeyAlgorithm value) {
-    m_algorithmHasBeenSet = true;
-    m_algorithm = value;
+  inline int GetMinimalKeyLength() const { return m_minimalKeyLength; }
+  inline bool MinimalKeyLengthHasBeenSet() const { return m_minimalKeyLengthHasBeenSet; }
+  inline void SetMinimalKeyLength(int value) {
+    m_minimalKeyLengthHasBeenSet = true;
+    m_minimalKeyLength = value;
   }
-  inline PrivateKeyAttributesV3& WithAlgorithm(PrivateKeyAlgorithm value) {
-    SetAlgorithm(value);
+  inline PrivateKeyAttributesV3& WithMinimalKeyLength(int value) {
+    SetMinimalKeyLength(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or
+   * "SIGNATURE" value.</p>
+   */
+  inline KeySpec GetKeySpec() const { return m_keySpec; }
+  inline bool KeySpecHasBeenSet() const { return m_keySpecHasBeenSet; }
+  inline void SetKeySpec(KeySpec value) {
+    m_keySpecHasBeenSet = true;
+    m_keySpec = value;
+  }
+  inline PrivateKeyAttributesV3& WithKeySpec(KeySpec value) {
+    SetKeySpec(value);
     return *this;
   }
   ///@}
@@ -77,23 +94,6 @@ class PrivateKeyAttributesV3 {
 
   ///@{
   /**
-   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or
-   * "SIGNATURE" value.</p>
-   */
-  inline KeySpec GetKeySpec() const { return m_keySpec; }
-  inline bool KeySpecHasBeenSet() const { return m_keySpecHasBeenSet; }
-  inline void SetKeySpec(KeySpec value) {
-    m_keySpecHasBeenSet = true;
-    m_keySpec = value;
-  }
-  inline PrivateKeyAttributesV3& WithKeySpec(KeySpec value) {
-    SetKeySpec(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The key usage property defines the purpose of the private key contained in
    * the certificate. You can specify specific purposes using property flags or all
    * by using property type ALL.</p>
@@ -114,34 +114,34 @@ class PrivateKeyAttributesV3 {
 
   ///@{
   /**
-   * <p>Set the minimum key length of the private key.</p>
+   * <p>Defines the algorithm used to generate the private key.</p>
    */
-  inline int GetMinimalKeyLength() const { return m_minimalKeyLength; }
-  inline bool MinimalKeyLengthHasBeenSet() const { return m_minimalKeyLengthHasBeenSet; }
-  inline void SetMinimalKeyLength(int value) {
-    m_minimalKeyLengthHasBeenSet = true;
-    m_minimalKeyLength = value;
+  inline PrivateKeyAlgorithm GetAlgorithm() const { return m_algorithm; }
+  inline bool AlgorithmHasBeenSet() const { return m_algorithmHasBeenSet; }
+  inline void SetAlgorithm(PrivateKeyAlgorithm value) {
+    m_algorithmHasBeenSet = true;
+    m_algorithm = value;
   }
-  inline PrivateKeyAttributesV3& WithMinimalKeyLength(int value) {
-    SetMinimalKeyLength(value);
+  inline PrivateKeyAttributesV3& WithAlgorithm(PrivateKeyAlgorithm value) {
+    SetAlgorithm(value);
     return *this;
   }
   ///@}
  private:
-  PrivateKeyAlgorithm m_algorithm{PrivateKeyAlgorithm::NOT_SET};
-
-  Aws::Vector<Aws::String> m_cryptoProviders;
+  int m_minimalKeyLength{0};
 
   KeySpec m_keySpec{KeySpec::NOT_SET};
 
+  Aws::Vector<Aws::String> m_cryptoProviders;
+
   KeyUsageProperty m_keyUsageProperty;
 
-  int m_minimalKeyLength{0};
-  bool m_algorithmHasBeenSet = false;
-  bool m_cryptoProvidersHasBeenSet = false;
-  bool m_keySpecHasBeenSet = false;
-  bool m_keyUsagePropertyHasBeenSet = false;
+  PrivateKeyAlgorithm m_algorithm{PrivateKeyAlgorithm::NOT_SET};
   bool m_minimalKeyLengthHasBeenSet = false;
+  bool m_keySpecHasBeenSet = false;
+  bool m_cryptoProvidersHasBeenSet = false;
+  bool m_keyUsagePropertyHasBeenSet = false;
+  bool m_algorithmHasBeenSet = false;
 };
 
 }  // namespace Model

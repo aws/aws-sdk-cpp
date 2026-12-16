@@ -82,16 +82,14 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   virtual ~BedrockAgentCoreClient();
 
   /**
-   * <p>Authorize a payment intent with its stored payment connector.</p>
-   * <p>Completes provider authorization and transitions the intent to AUTHORIZED
-   * (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT —
-   * funds captured). For Stripe this is a server-side verify of the
-   * browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server
-   * call that produces the authorization/charge-permission.</p> <p>The
-   * partnerCallbackResult varies by partner:</p> <ul> <li>Stripe: not required
-   * (confirmed client-side)</li> <li>PayPal: not required</li> <li>Amazon Pay:
-   * amazonCheckoutSessionId (required)</li> </ul> <p>Authentication: IAM or
-   * OAuth</p><p><h3>See Also:</h3>   <a
+   * <p>Authorizes a payment intent with its payment connector. For the
+   * <code>FUTURE</code> capture strategy, the funds are held and the payment intent
+   * moves to <code>AUTHORIZED</code>. For the <code>INSTANT</code> capture strategy,
+   * the funds are captured and the payment intent moves to
+   * <code>CAPTURED</code>.</p> <p>For Stripe, this operation verifies the
+   * authorization that the buyer confirmed in the browser. For PayPal and Amazon
+   * Pay, this operation creates the authorization with the payment
+   * provider.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntent">AWS
    * API Reference</a></p>
    */
@@ -202,11 +200,13 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
-   * <p>Cancel a payment intent.</p> <p>Cancels an intent that has not been captured:
-   * a pre-authorization intent is abandoned (CANCELLED), and an authorized (held)
-   * intent has its authorization released / voided. Terminal intents (CAPTURED,
-   * FAILED, already CANCELLED) cannot be cancelled.</p> <p>Authentication: IAM or
-   * OAuth</p><p><h3>See Also:</h3>   <a
+   * <p>Cancels a payment intent that hasn't been captured. You can cancel a payment
+   * intent in the <code>CREATED</code>, <code>INITIATED</code>, or
+   * <code>AUTHORIZED</code> status. A payment intent that the payment provider has
+   * authorized has its authorization released (voided). The payment intent moves to
+   * <code>CANCELLED</code>.</p> <p>Supported for Stripe, PayPal, and Amazon Pay
+   * payment connectors. For the <code>SETUP</code> capture strategy, cancellation is
+   * supported for Stripe only.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntent">AWS
    * API Reference</a></p>
    */
@@ -232,17 +232,23 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
-   * <p>Capture previously-authorized funds for a payment intent (FUTURE capture
-   * strategy).</p> <p>Settles funds held at Authorize using the intent's
-   * partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final)
-   * or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at
-   * Authorize). Supported for Stripe and PayPal.</p> <p>If the provider accepts the
-   * capture but has not settled it yet (e.g. PayPal capture status PENDING), the
-   * capture is returned with status CAPTURE_PENDING, it is not counted in the
-   * intent's capturedAmount, and the intent status is unchanged. Do not retry with a
-   * new clientToken: the capture already exists at the provider. Any later
-   * CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent
-   * lists them.</p> <p>Authentication: IAM or OAuth</p><p><h3>See Also:</h3>   <a
+   * <p>Captures funds for a payment intent. For the <code>FUTURE</code> capture
+   * strategy, this operation captures funds that were held at authorization. For the
+   * <code>SETUP</code> capture strategy, it charges the saved payment method
+   * off-session. You don't call this operation for the <code>INSTANT</code> capture
+   * strategy, which captures the funds at authorization.</p> <p>The payment intent
+   * moves to <code>CAPTURED</code> when the full amount is captured, or to
+   * <code>PARTIALLY_CAPTURED</code> when part of it is. Supported for Stripe,
+   * PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per
+   * authorization.</p> <p>If the payment provider accepts the capture but hasn't
+   * settled it yet, for example a PayPal capture with the status
+   * <code>PENDING</code>, the capture is returned with the status
+   * <code>CAPTURE_PENDING</code>. A pending capture isn't counted in the payment
+   * intent's <code>capturedAmount</code>, and the payment intent status doesn't
+   * change. Don't retry with a new <code>clientToken</code>, because the capture
+   * already exists with the payment provider. Later
+   * <code>CapturePaymentIntent</code> calls refresh pending captures, and
+   * <code>GetPaymentIntent</code> lists them.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntent">AWS
    * API Reference</a></p>
    */
@@ -325,9 +331,9 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
-   * <p>Create an opaque URL for collecting buyer approval of the current
-   * PaymentIntent version.</p> <p>Authentication: IAM or OAuth</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Creates a URL that the buyer opens to approve the current version of a
+   * payment intent. The URL is opaque, and it must first be opened before the time
+   * in <code>expiresAt</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrl">AWS
    * API Reference</a></p>
    */
@@ -411,11 +417,13 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
-   * <p>Create a new payment intent.</p> <p>A payment intent represents a customer's
-   * intention to make a payment. It captures the checkout details (line items, total
-   * amount, return URL) and serves as the entry point for the traditional payment
-   * flow before a specific connector is selected.</p> <p>Authentication: IAM or
-   * OAuth</p><p><h3>See Also:</h3>   <a
+   * <p>Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and
+   * manage payment intents, which represent a buyer's intention to pay a merchant.
+   * <code>CreatePaymentIntent</code> creates a payment intent that records the
+   * checkout details, such as the line items, the total amount, and the return URL,
+   * and the payment connector that processes the payment.</p> <p>Before the payment
+   * can proceed, the buyer approves the payment intent through the URL that
+   * <code>CreateBuyerApprovalUrl</code> returns.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntent">AWS
    * API Reference</a></p>
    */
@@ -1078,9 +1086,8 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
-   * <p>Get a payment intent by ID.</p> <p>Returns the full payment intent record
-   * from the database.</p> <p>Authentication: IAM or OAuth</p><p><h3>See Also:</h3>
-   * <a
+   * <p>Gets a payment intent, including its checkout details, status, and
+   * captures.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntent">AWS
    * API Reference</a></p>
    */
@@ -1358,11 +1365,11 @@ class AWS_BEDROCKAGENTCORE_API BedrockAgentCoreClient : public Aws::Client::AWSJ
   }
 
   /**
-   * <p>Initiate the approved payment intent with its stored payment connector.</p>
-   * <p>Creates a partner-side payment session only after Buyer Approval is confirmed
-   * for the current PaymentIntent version. The connector is selected at
-   * CreatePaymentIntent and loaded by the service.</p> <p>Authentication: IAM or
-   * OAuth</p><p><h3>See Also:</h3>   <a
+   * <p>Initiates a payment intent with its payment connector after the buyer
+   * approves it. This operation creates a payment session with the payment provider,
+   * and it succeeds only after buyer approval is confirmed for the current version
+   * of the payment intent. The payment connector is the one that you specified when
+   * you created the payment intent.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntent">AWS
    * API Reference</a></p>
    */

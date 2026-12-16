@@ -218,7 +218,7 @@ class UpdateFleetRequest : public AppStreamRequest {
    * disconnection or network interruption within this time interval, they are
    * connected to their previous session. Otherwise, they are connected to a new
    * session with a new streaming instance. </p> <p>Specify a value between 60 and
-   * 36000.</p>
+   * 432000.</p>
    */
   inline int GetDisconnectTimeoutInSeconds() const { return m_disconnectTimeoutInSeconds; }
   inline bool DisconnectTimeoutInSecondsHasBeenSet() const { return m_disconnectTimeoutInSecondsHasBeenSet; }
@@ -506,25 +506,6 @@ class UpdateFleetRequest : public AppStreamRequest {
 
   ///@{
   /**
-   * <p>The updated configuration for the root volume of fleet instances. Note that
-   * volume size cannot be decreased below the image volume size.</p>
-   */
-  inline const VolumeConfig& GetRootVolumeConfig() const { return m_rootVolumeConfig; }
-  inline bool RootVolumeConfigHasBeenSet() const { return m_rootVolumeConfigHasBeenSet; }
-  template <typename RootVolumeConfigT = VolumeConfig>
-  void SetRootVolumeConfig(RootVolumeConfigT&& value) {
-    m_rootVolumeConfigHasBeenSet = true;
-    m_rootVolumeConfig = std::forward<RootVolumeConfigT>(value);
-  }
-  template <typename RootVolumeConfigT = VolumeConfig>
-  UpdateFleetRequest& WithRootVolumeConfig(RootVolumeConfigT&& value) {
-    SetRootVolumeConfig(std::forward<RootVolumeConfigT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and
    * enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
    * <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are
@@ -539,6 +520,25 @@ class UpdateFleetRequest : public AppStreamRequest {
   }
   inline UpdateFleetRequest& WithDisableIMDSV1(bool value) {
     SetDisableIMDSV1(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The updated configuration for the root volume of fleet instances. Note that
+   * volume size cannot be decreased below the image volume size.</p>
+   */
+  inline const VolumeConfig& GetRootVolumeConfig() const { return m_rootVolumeConfig; }
+  inline bool RootVolumeConfigHasBeenSet() const { return m_rootVolumeConfigHasBeenSet; }
+  template <typename RootVolumeConfigT = VolumeConfig>
+  void SetRootVolumeConfig(RootVolumeConfigT&& value) {
+    m_rootVolumeConfigHasBeenSet = true;
+    m_rootVolumeConfig = std::forward<RootVolumeConfigT>(value);
+  }
+  template <typename RootVolumeConfigT = VolumeConfig>
+  UpdateFleetRequest& WithRootVolumeConfig(RootVolumeConfigT&& value) {
+    SetRootVolumeConfig(std::forward<RootVolumeConfigT>(value));
     return *this;
   }
   ///@}
@@ -585,9 +585,9 @@ class UpdateFleetRequest : public AppStreamRequest {
 
   int m_maxSessionsPerInstance{0};
 
-  VolumeConfig m_rootVolumeConfig;
-
   bool m_disableIMDSV1{false};
+
+  VolumeConfig m_rootVolumeConfig;
   bool m_imageNameHasBeenSet = false;
   bool m_imageArnHasBeenSet = false;
   bool m_nameHasBeenSet = false;
@@ -609,8 +609,8 @@ class UpdateFleetRequest : public AppStreamRequest {
   bool m_usbDeviceFilterStringsHasBeenSet = false;
   bool m_sessionScriptS3LocationHasBeenSet = false;
   bool m_maxSessionsPerInstanceHasBeenSet = false;
-  bool m_rootVolumeConfigHasBeenSet = false;
   bool m_disableIMDSV1HasBeenSet = false;
+  bool m_rootVolumeConfigHasBeenSet = false;
 };
 
 }  // namespace Model

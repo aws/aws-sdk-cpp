@@ -35,14 +35,7 @@ class SignalPrecondition {
 
   ///@{
   /**
-   * <p>The producer's determination.</p> <p>A Boolean rather than an enum, against
-   * the Common Terms preference for enums on extensibility grounds. The question
-   * each precondition answers is closed — is the code reachable, is configuration
-   * required, must a user other than the attacker interact — and the only third
-   * state, &quot;not determined&quot;, is already expressed by omitting this member,
-   * which the projection does whenever the stored value is not a bool. An enum would
-   * give two ways to say the same thing, while <code>basis</code> and
-   * <code>missingInfo</code> already qualify how firm the answer is.</p>
+   * <p>The value.</p>
    */
   inline bool GetValue() const { return m_value; }
   inline bool ValueHasBeenSet() const { return m_valueHasBeenSet; }
@@ -58,7 +51,7 @@ class SignalPrecondition {
 
   ///@{
   /**
-   * <p>Where the producer's determination came from.</p>
+   * <p>The basis.</p>
    */
   inline SignalBasis GetBasis() const { return m_basis; }
   inline bool BasisHasBeenSet() const { return m_basisHasBeenSet; }
@@ -74,7 +67,7 @@ class SignalPrecondition {
 
   ///@{
   /**
-   * <p>The producer's explanation.</p>
+   * <p>The reason.</p>
    */
   inline const Aws::String& GetReason() const { return m_reason; }
   inline bool ReasonHasBeenSet() const { return m_reasonHasBeenSet; }
@@ -92,7 +85,7 @@ class SignalPrecondition {
 
   ///@{
   /**
-   * <p>What the producer could not determine, when anything was missing.</p>
+   * <p>The missing Info.</p>
    */
   inline const Aws::String& GetMissingInfo() const { return m_missingInfo; }
   inline bool MissingInfoHasBeenSet() const { return m_missingInfoHasBeenSet; }

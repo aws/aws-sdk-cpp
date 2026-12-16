@@ -23,7 +23,7 @@ namespace Model {
 /**
  * <p>Use this processor to remove leading and trailing whitespace.</p> <p>For more
  * information about this processor including examples, see <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString">
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString">
  * trimString</a> in the <i>CloudWatch Logs User Guide</i>.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/TrimString">AWS API

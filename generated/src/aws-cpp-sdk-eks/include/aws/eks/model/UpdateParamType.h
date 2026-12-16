@@ -71,7 +71,8 @@ enum class UpdateParamType {
   ActiveCertificateAuthority,
   TrustedCertificateAuthorities,
   CertificateAuthorityId,
-  SigningStatus
+  SigningStatus,
+  PreviousPlatformVersion
 };
 
 namespace UpdateParamTypeMapper {

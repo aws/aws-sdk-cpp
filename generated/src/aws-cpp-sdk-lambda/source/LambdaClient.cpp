@@ -23,6 +23,7 @@
 #include <aws/lambda/LambdaErrorMarshaller.h>
 #include <aws/lambda/model/AddLayerVersionPermissionRequest.h>
 #include <aws/lambda/model/AddPermissionRequest.h>
+#include <aws/lambda/model/CancelDurableExecutionJobRequest.h>
 #include <aws/lambda/model/CheckpointDurableExecutionRequest.h>
 #include <aws/lambda/model/CreateAliasRequest.h>
 #include <aws/lambda/model/CreateCapacityProviderRequest.h>
@@ -50,6 +51,7 @@
 #include <aws/lambda/model/GetCapacityProviderRequest.h>
 #include <aws/lambda/model/GetCodeSigningConfigRequest.h>
 #include <aws/lambda/model/GetDurableExecutionHistoryRequest.h>
+#include <aws/lambda/model/GetDurableExecutionJobRequest.h>
 #include <aws/lambda/model/GetDurableExecutionRequest.h>
 #include <aws/lambda/model/GetDurableExecutionStateRequest.h>
 #include <aws/lambda/model/GetEventSourceMappingRequest.h>
@@ -74,6 +76,7 @@
 #include <aws/lambda/model/ListAliasesRequest.h>
 #include <aws/lambda/model/ListCapacityProvidersRequest.h>
 #include <aws/lambda/model/ListCodeSigningConfigsRequest.h>
+#include <aws/lambda/model/ListDurableExecutionJobsRequest.h>
 #include <aws/lambda/model/ListDurableExecutionsByFunctionRequest.h>
 #include <aws/lambda/model/ListEventSourceMappingsRequest.h>
 #include <aws/lambda/model/ListFunctionEventInvokeConfigsRequest.h>
@@ -104,6 +107,7 @@
 #include <aws/lambda/model/SendDurableExecutionCallbackHeartbeatRequest.h>
 #include <aws/lambda/model/SendDurableExecutionCallbackSuccessRequest.h>
 #include <aws/lambda/model/StopDurableExecutionRequest.h>
+#include <aws/lambda/model/StopDurableExecutionsByFunctionRequest.h>
 #include <aws/lambda/model/TagResourceRequest.h>
 #include <aws/lambda/model/UntagResourceRequest.h>
 #include <aws/lambda/model/UpdateAliasRequest.h>
@@ -316,6 +320,30 @@ AddPermissionOutcome LambdaClient::AddPermission(const AddPermissionRequest& req
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? AddPermissionOutcome(result.GetResultWithOwnership()) : AddPermissionOutcome(std::move(result.GetError()));
+}
+
+CancelDurableExecutionJobOutcome LambdaClient::CancelDurableExecutionJob(const CancelDurableExecutionJobRequest& request) const {
+  if (!request.FunctionNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CancelDurableExecutionJob", "Required field: FunctionName, is not set");
+    return CancelDurableExecutionJobOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [FunctionName]", false));
+  }
+  if (!request.JobIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CancelDurableExecutionJob", "Required field: JobId, is not set");
+    return CancelDurableExecutionJobOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2025-12-01/functions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetFunctionName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/durable-execution-jobs/cancel");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CancelDurableExecutionJobOutcome(result.GetResultWithOwnership())
+                            : CancelDurableExecutionJobOutcome(std::move(result.GetError()));
 }
 
 CheckpointDurableExecutionOutcome LambdaClient::CheckpointDurableExecution(const CheckpointDurableExecutionRequest& request) const {
@@ -811,6 +839,30 @@ GetDurableExecutionHistoryOutcome LambdaClient::GetDurableExecutionHistory(const
                             : GetDurableExecutionHistoryOutcome(std::move(result.GetError()));
 }
 
+GetDurableExecutionJobOutcome LambdaClient::GetDurableExecutionJob(const GetDurableExecutionJobRequest& request) const {
+  if (!request.FunctionNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDurableExecutionJob", "Required field: FunctionName, is not set");
+    return GetDurableExecutionJobOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [FunctionName]", false));
+  }
+  if (!request.JobIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetDurableExecutionJob", "Required field: JobId, is not set");
+    return GetDurableExecutionJobOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2025-12-01/functions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetFunctionName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/durable-execution-jobs/job");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetDurableExecutionJobOutcome(result.GetResultWithOwnership())
+                            : GetDurableExecutionJobOutcome(std::move(result.GetError()));
+}
+
 GetDurableExecutionStateOutcome LambdaClient::GetDurableExecutionState(const GetDurableExecutionStateRequest& request) const {
   if (!request.DurableExecutionArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDurableExecutionState", "Required field: DurableExecutionArn, is not set");
@@ -1303,6 +1355,25 @@ ListCodeSigningConfigsOutcome LambdaClient::ListCodeSigningConfigs(const ListCod
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListCodeSigningConfigsOutcome(result.GetResultWithOwnership())
                             : ListCodeSigningConfigsOutcome(std::move(result.GetError()));
+}
+
+ListDurableExecutionJobsOutcome LambdaClient::ListDurableExecutionJobs(const ListDurableExecutionJobsRequest& request) const {
+  if (!request.FunctionNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListDurableExecutionJobs", "Required field: FunctionName, is not set");
+    return ListDurableExecutionJobsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                               "Missing required field [FunctionName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2025-12-01/functions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetFunctionName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/durable-execution-jobs");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListDurableExecutionJobsOutcome(result.GetResultWithOwnership())
+                            : ListDurableExecutionJobsOutcome(std::move(result.GetError()));
 }
 
 ListDurableExecutionsByFunctionOutcome LambdaClient::ListDurableExecutionsByFunction(
@@ -1884,6 +1955,26 @@ StopDurableExecutionOutcome LambdaClient::StopDurableExecution(const StopDurable
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StopDurableExecutionOutcome(result.GetResultWithOwnership())
                             : StopDurableExecutionOutcome(std::move(result.GetError()));
+}
+
+StopDurableExecutionsByFunctionOutcome LambdaClient::StopDurableExecutionsByFunction(
+    const StopDurableExecutionsByFunctionRequest& request) const {
+  if (!request.FunctionNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StopDurableExecutionsByFunction", "Required field: FunctionName, is not set");
+    return StopDurableExecutionsByFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                      "Missing required field [FunctionName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/2025-12-01/functions/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetFunctionName());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/durable-executions/stop");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StopDurableExecutionsByFunctionOutcome(result.GetResultWithOwnership())
+                            : StopDurableExecutionsByFunctionOutcome(std::move(result.GetError()));
 }
 
 TagResourceOutcome LambdaClient::TagResource(const TagResourceRequest& request) const {

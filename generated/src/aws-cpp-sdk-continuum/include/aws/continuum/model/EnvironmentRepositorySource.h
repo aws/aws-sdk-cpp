@@ -52,8 +52,7 @@ class EnvironmentRepositorySource {
 
   ///@{
   /**
-   * <p>Repository selected from that integration: owner/repository for GitHub, or
-   * the project's full (possibly nested) path for GitLab.</p>
+   * <p>The repository.</p>
    */
   inline const Aws::String& GetRepository() const { return m_repository; }
   inline bool RepositoryHasBeenSet() const { return m_repositoryHasBeenSet; }
@@ -71,7 +70,7 @@ class EnvironmentRepositorySource {
 
   ///@{
   /**
-   * <p>Branch used when a scan does not choose a more specific revision.</p>
+   * <p>The default Branch.</p>
    */
   inline const Aws::String& GetDefaultBranch() const { return m_defaultBranch; }
   inline bool DefaultBranchHasBeenSet() const { return m_defaultBranchHasBeenSet; }

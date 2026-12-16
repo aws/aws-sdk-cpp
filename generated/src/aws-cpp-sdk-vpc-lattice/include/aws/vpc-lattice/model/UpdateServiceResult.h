@@ -145,6 +145,22 @@ class UpdateServiceResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can
+   * take before VPC Lattice ends it.</p>
+   */
+  inline int GetMaxRequestDurationSeconds() const { return m_maxRequestDurationSeconds; }
+  inline void SetMaxRequestDurationSeconds(int value) {
+    m_maxRequestDurationSecondsHasBeenSet = true;
+    m_maxRequestDurationSeconds = value;
+  }
+  inline UpdateServiceResult& WithMaxRequestDurationSeconds(int value) {
+    SetMaxRequestDurationSeconds(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -175,6 +191,8 @@ class UpdateServiceResult {
 
   int m_idleTimeoutSeconds{0};
 
+  int m_maxRequestDurationSeconds{0};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_idHasBeenSet = false;
@@ -184,6 +202,7 @@ class UpdateServiceResult {
   bool m_certificateArnHasBeenSet = false;
   bool m_authTypeHasBeenSet = false;
   bool m_idleTimeoutSecondsHasBeenSet = false;
+  bool m_maxRequestDurationSecondsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -66,7 +66,7 @@ class AddApplicationReferenceDataSourceResult {
 
   ///@{
   /**
-   * <p>Describes reference data sources configured for the application. </p>
+   * <p>Describes reference data sources configured for the application. <p></p></p>
    */
   inline const Aws::Vector<ReferenceDataSourceDescription>& GetReferenceDataSourceDescriptions() const {
     return m_referenceDataSourceDescriptions;

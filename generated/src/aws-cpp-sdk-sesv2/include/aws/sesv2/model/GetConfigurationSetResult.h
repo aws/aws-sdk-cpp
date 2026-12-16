@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
 #include <aws/sesv2/model/ArchivingOptions.h>
+#include <aws/sesv2/model/ContactListOptions.h>
 #include <aws/sesv2/model/DeliveryOptions.h>
 #include <aws/sesv2/model/MessageSecurityOptions.h>
 #include <aws/sesv2/model/ReputationOptions.h>
@@ -229,6 +230,24 @@ class GetConfigurationSetResult {
   ///@}
 
   ///@{
+  /**
+   * <p>An object that contains the contact list, and optionally the topic, that
+   * Amazon SES applies to emails that you send using the configuration set.</p>
+   */
+  inline const ContactListOptions& GetContactListOptions() const { return m_contactListOptions; }
+  template <typename ContactListOptionsT = ContactListOptions>
+  void SetContactListOptions(ContactListOptionsT&& value) {
+    m_contactListOptionsHasBeenSet = true;
+    m_contactListOptions = std::forward<ContactListOptionsT>(value);
+  }
+  template <typename ContactListOptionsT = ContactListOptions>
+  GetConfigurationSetResult& WithContactListOptions(ContactListOptionsT&& value) {
+    SetContactListOptions(std::forward<ContactListOptionsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -265,6 +284,8 @@ class GetConfigurationSetResult {
 
   MessageSecurityOptions m_messageSecurityOptions;
 
+  ContactListOptions m_contactListOptions;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_configurationSetNameHasBeenSet = false;
@@ -277,6 +298,7 @@ class GetConfigurationSetResult {
   bool m_vdmOptionsHasBeenSet = false;
   bool m_archivingOptionsHasBeenSet = false;
   bool m_messageSecurityOptionsHasBeenSet = false;
+  bool m_contactListOptionsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/DefaultContactSubscriptionStatus.h>
 #include <aws/sesv2/model/TopicPreference.h>
 
 #include <utility>
@@ -55,7 +56,9 @@ class Contact {
 
   ///@{
   /**
-   * <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
+   * <p>The contact's preference for being opted-in to or opted-out of a topic. This
+   * list doesn't include topics whose <code>SubscriptionManagement</code> is
+   * <code>DISABLED</code>.</p>
    */
   inline const Aws::Vector<TopicPreference>& GetTopicPreferences() const { return m_topicPreferences; }
   inline bool TopicPreferencesHasBeenSet() const { return m_topicPreferencesHasBeenSet; }
@@ -79,7 +82,9 @@ class Contact {
 
   ///@{
   /**
-   * <p>The default topic preferences applied to the contact.</p>
+   * <p>The default topic preferences applied to the contact. This list doesn't
+   * include topics whose <code>SubscriptionManagement</code> is
+   * <code>DISABLED</code>.</p>
    */
   inline const Aws::Vector<TopicPreference>& GetTopicDefaultPreferences() const { return m_topicDefaultPreferences; }
   inline bool TopicDefaultPreferencesHasBeenSet() const { return m_topicDefaultPreferencesHasBeenSet; }
@@ -120,6 +125,28 @@ class Contact {
 
   ///@{
   /**
+   * <p>The attribute data attached to the contact. In a <code>ListContacts</code>
+   * response, this value contains only the attributes that the request names in
+   * <code>AttributesToGet</code>. Without <code>AttributesToGet</code>,
+   * <code>ListContacts</code> doesn't return attribute data, even if the request
+   * contains an <code>AttributeFilter</code>.</p>
+   */
+  inline const Aws::String& GetAttributesData() const { return m_attributesData; }
+  inline bool AttributesDataHasBeenSet() const { return m_attributesDataHasBeenSet; }
+  template <typename AttributesDataT = Aws::String>
+  void SetAttributesData(AttributesDataT&& value) {
+    m_attributesDataHasBeenSet = true;
+    m_attributesData = std::forward<AttributesDataT>(value);
+  }
+  template <typename AttributesDataT = Aws::String>
+  Contact& WithAttributesData(AttributesDataT&& value) {
+    SetAttributesData(std::forward<AttributesDataT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A timestamp noting the last time the contact's information was updated.</p>
    */
   inline const Aws::Utils::DateTime& GetLastUpdatedTimestamp() const { return m_lastUpdatedTimestamp; }
@@ -135,6 +162,46 @@ class Contact {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The time at or after which Amazon SES deletes the contact, unless the contact
+   * opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to
+   * <code>INHERIT</code>. <code>ListContacts</code> can omit this value, so a
+   * missing value doesn't mean that Amazon SES keeps the contact. To check, call
+   * <code>GetContact</code>.</p>
+   */
+  inline const Aws::Utils::DateTime& GetContactExpiryTime() const { return m_contactExpiryTime; }
+  inline bool ContactExpiryTimeHasBeenSet() const { return m_contactExpiryTimeHasBeenSet; }
+  template <typename ContactExpiryTimeT = Aws::Utils::DateTime>
+  void SetContactExpiryTime(ContactExpiryTimeT&& value) {
+    m_contactExpiryTimeHasBeenSet = true;
+    m_contactExpiryTime = std::forward<ContactExpiryTimeT>(value);
+  }
+  template <typename ContactExpiryTimeT = Aws::Utils::DateTime>
+  Contact& WithContactExpiryTime(ContactExpiryTimeT&& value) {
+    SetContactExpiryTime(std::forward<ContactExpiryTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The default subscription status of the contact. <code>ListContacts</code> can
+   * omit this value. A missing value means that the value isn't known. It doesn't
+   * mean <code>INHERIT</code>.</p>
+   */
+  inline DefaultContactSubscriptionStatus GetDefaultSubscriptionStatus() const { return m_defaultSubscriptionStatus; }
+  inline bool DefaultSubscriptionStatusHasBeenSet() const { return m_defaultSubscriptionStatusHasBeenSet; }
+  inline void SetDefaultSubscriptionStatus(DefaultContactSubscriptionStatus value) {
+    m_defaultSubscriptionStatusHasBeenSet = true;
+    m_defaultSubscriptionStatus = value;
+  }
+  inline Contact& WithDefaultSubscriptionStatus(DefaultContactSubscriptionStatus value) {
+    SetDefaultSubscriptionStatus(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_emailAddress;
 
@@ -144,12 +211,21 @@ class Contact {
 
   bool m_unsubscribeAll{false};
 
+  Aws::String m_attributesData;
+
   Aws::Utils::DateTime m_lastUpdatedTimestamp{};
+
+  Aws::Utils::DateTime m_contactExpiryTime{};
+
+  DefaultContactSubscriptionStatus m_defaultSubscriptionStatus{DefaultContactSubscriptionStatus::NOT_SET};
   bool m_emailAddressHasBeenSet = false;
   bool m_topicPreferencesHasBeenSet = false;
   bool m_topicDefaultPreferencesHasBeenSet = false;
   bool m_unsubscribeAllHasBeenSet = false;
+  bool m_attributesDataHasBeenSet = false;
   bool m_lastUpdatedTimestampHasBeenSet = false;
+  bool m_contactExpiryTimeHasBeenSet = false;
+  bool m_defaultSubscriptionStatusHasBeenSet = false;
 };
 
 }  // namespace Model

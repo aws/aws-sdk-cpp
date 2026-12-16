@@ -33,6 +33,24 @@ class CreateConnectorRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
+   * <p>The identifier of the Active Directory.</p>
+   */
+  inline const Aws::String& GetDirectoryId() const { return m_directoryId; }
+  inline bool DirectoryIdHasBeenSet() const { return m_directoryIdHasBeenSet; }
+  template <typename DirectoryIdT = Aws::String>
+  void SetDirectoryId(DirectoryIdT&& value) {
+    m_directoryIdHasBeenSet = true;
+    m_directoryId = std::forward<DirectoryIdT>(value);
+  }
+  template <typename DirectoryIdT = Aws::String>
+  CreateConnectorRequest& WithDirectoryId(DirectoryIdT&& value) {
+    SetDirectoryId(std::forward<DirectoryIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p> The Amazon Resource Name (ARN) of the certificate authority being used.</p>
    */
   inline const Aws::String& GetCertificateAuthorityArn() const { return m_certificateAuthorityArn; }
@@ -51,6 +69,24 @@ class CreateConnectorRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
+   * <p>Information about your VPC and security groups used with the connector.</p>
+   */
+  inline const VpcInformation& GetVpcInformation() const { return m_vpcInformation; }
+  inline bool VpcInformationHasBeenSet() const { return m_vpcInformationHasBeenSet; }
+  template <typename VpcInformationT = VpcInformation>
+  void SetVpcInformation(VpcInformationT&& value) {
+    m_vpcInformationHasBeenSet = true;
+    m_vpcInformation = std::forward<VpcInformationT>(value);
+  }
+  template <typename VpcInformationT = VpcInformation>
+  CreateConnectorRequest& WithVpcInformation(VpcInformationT&& value) {
+    SetVpcInformation(std::forward<VpcInformationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Idempotency token.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
@@ -63,24 +99,6 @@ class CreateConnectorRequest : public PcaConnectorAdRequest {
   template <typename ClientTokenT = Aws::String>
   CreateConnectorRequest& WithClientToken(ClientTokenT&& value) {
     SetClientToken(std::forward<ClientTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The identifier of the Active Directory.</p>
-   */
-  inline const Aws::String& GetDirectoryId() const { return m_directoryId; }
-  inline bool DirectoryIdHasBeenSet() const { return m_directoryIdHasBeenSet; }
-  template <typename DirectoryIdT = Aws::String>
-  void SetDirectoryId(DirectoryIdT&& value) {
-    m_directoryIdHasBeenSet = true;
-    m_directoryId = std::forward<DirectoryIdT>(value);
-  }
-  template <typename DirectoryIdT = Aws::String>
-  CreateConnectorRequest& WithDirectoryId(DirectoryIdT&& value) {
-    SetDirectoryId(std::forward<DirectoryIdT>(value));
     return *this;
   }
   ///@}
@@ -108,39 +126,21 @@ class CreateConnectorRequest : public PcaConnectorAdRequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>Information about your VPC and security groups used with the connector.</p>
-   */
-  inline const VpcInformation& GetVpcInformation() const { return m_vpcInformation; }
-  inline bool VpcInformationHasBeenSet() const { return m_vpcInformationHasBeenSet; }
-  template <typename VpcInformationT = VpcInformation>
-  void SetVpcInformation(VpcInformationT&& value) {
-    m_vpcInformationHasBeenSet = true;
-    m_vpcInformation = std::forward<VpcInformationT>(value);
-  }
-  template <typename VpcInformationT = VpcInformation>
-  CreateConnectorRequest& WithVpcInformation(VpcInformationT&& value) {
-    SetVpcInformation(std::forward<VpcInformationT>(value));
-    return *this;
-  }
-  ///@}
  private:
+  Aws::String m_directoryId;
+
   Aws::String m_certificateAuthorityArn;
+
+  VpcInformation m_vpcInformation;
 
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
-  Aws::String m_directoryId;
-
   Aws::Map<Aws::String, Aws::String> m_tags;
-
-  VpcInformation m_vpcInformation;
-  bool m_certificateAuthorityArnHasBeenSet = false;
-  bool m_clientTokenHasBeenSet = true;
   bool m_directoryIdHasBeenSet = false;
-  bool m_tagsHasBeenSet = false;
+  bool m_certificateAuthorityArnHasBeenSet = false;
   bool m_vpcInformationHasBeenSet = false;
+  bool m_clientTokenHasBeenSet = true;
+  bool m_tagsHasBeenSet = false;
 };
 
 }  // namespace Model

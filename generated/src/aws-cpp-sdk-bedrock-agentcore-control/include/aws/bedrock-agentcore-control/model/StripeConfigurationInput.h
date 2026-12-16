@@ -22,13 +22,11 @@ namespace BedrockAgentCoreControl {
 namespace Model {
 
 /**
- * <p>Stripe configuration - a restricted key the merchant creates in the Stripe
- * Dashboard. Stripe documents these as restricted API keys:
- * https://docs.stripe.com/keys/restricted-api-keys</p> <p>The key is supplied only
- * as a Secrets Manager reference. AgentCore accepts a restricted key
- * (<code>rk_live_*</code> or <code>rk_test_*</code>) and rejects a secret key
- * (<code>sk_*</code>) or a publishable key (<code>pk_*</code>). Rotate by pointing
- * restrictedKeyConfig at a new secret version.</p><p><h3>See Also:</h3>   <a
+ * <p>Stripe configuration: a restricted API key for the merchant's own Stripe
+ * account. You create the restricted key in the Stripe Dashboard. The key must be
+ * a restricted key (<code>rk_live_</code> or <code>rk_test_</code>); a secret key
+ * (<code>sk_</code>) or a publishable key (<code>pk_</code>) is
+ * rejected.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/StripeConfigurationInput">AWS
  * API Reference</a></p>
  */
@@ -61,9 +59,12 @@ class StripeConfigurationInput {
 
   ///@{
   /**
-   * <p>Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the
-   * merchant. Optional — supply restrictedKey inline and MANAGED is implied,
-   * matching CoinbaseCDP and StripePrivy.</p>
+   * <p>Where the restricted key is stored. If you provide <code>restrictedKey</code>
+   * and omit this field, <code>MANAGED</code> is used.</p> <ul> <li> <p>
+   * <code>MANAGED</code> - AgentCore stores the restricted key that you provide in
+   * <code>restrictedKey</code>.</p> </li> <li> <p> <code>EXTERNAL</code> - The
+   * restricted key is in your own Amazon Web Services Secrets Manager secret,
+   * referenced by <code>restrictedKeyConfig</code>.</p> </li> </ul>
    */
   inline SecretSourceType GetRestrictedKeySource() const { return m_restrictedKeySource; }
   inline bool RestrictedKeySourceHasBeenSet() const { return m_restrictedKeySourceHasBeenSet; }
@@ -100,10 +101,10 @@ class StripeConfigurationInput {
 
   ///@{
   /**
-   * <p>Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's
-   * design, so it is stored as a plain attribute on the provider record, never in
-   * Secrets Manager. Its mode must match the restricted key's (pk_test_ with
-   * rk_test_, pk_live_ with rk_live_).</p>
+   * <p>The Stripe publishable key, which begins with <code>pk_live_</code> or
+   * <code>pk_test_</code>. Optional. Its mode must match the restricted key's: use
+   * <code>pk_test_</code> with <code>rk_test_</code> and <code>pk_live_</code> with
+   * <code>rk_live_</code>.</p>
    */
   inline const Aws::String& GetPublishableKey() const { return m_publishableKey; }
   inline bool PublishableKeyHasBeenSet() const { return m_publishableKeyHasBeenSet; }

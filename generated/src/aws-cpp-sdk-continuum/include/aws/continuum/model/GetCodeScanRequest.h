@@ -30,7 +30,7 @@ class GetCodeScanRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Environment that owns the scan.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -48,7 +48,7 @@ class GetCodeScanRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Scan to retrieve.</p>
+   * <p>The identifier of the scan Run.</p>
    */
   inline const Aws::String& GetScanRunId() const { return m_scanRunId; }
   inline bool ScanRunIdHasBeenSet() const { return m_scanRunIdHasBeenSet; }

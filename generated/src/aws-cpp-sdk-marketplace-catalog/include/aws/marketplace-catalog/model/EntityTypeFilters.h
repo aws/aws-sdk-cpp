@@ -12,6 +12,7 @@
 #include <aws/marketplace-catalog/model/MachineLearningProductFilters.h>
 #include <aws/marketplace-catalog/model/OfferFilters.h>
 #include <aws/marketplace-catalog/model/OfferSetFilters.h>
+#include <aws/marketplace-catalog/model/PrincipalOfferFilters.h>
 #include <aws/marketplace-catalog/model/ResaleAuthorizationFilters.h>
 #include <aws/marketplace-catalog/model/SaaSProductFilters.h>
 #include <aws/marketplace-catalog/model/SubsidiaryAuthorizationFilters.h>
@@ -109,6 +110,24 @@ class EntityTypeFilters {
   template <typename OfferFiltersT = OfferFilters>
   EntityTypeFilters& WithOfferFilters(OfferFiltersT&& value) {
     SetOfferFilters(std::forward<OfferFiltersT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A filter for principal offers.</p>
+   */
+  inline const PrincipalOfferFilters& GetPrincipalOfferFilters() const { return m_principalOfferFilters; }
+  inline bool PrincipalOfferFiltersHasBeenSet() const { return m_principalOfferFiltersHasBeenSet; }
+  template <typename PrincipalOfferFiltersT = PrincipalOfferFilters>
+  void SetPrincipalOfferFilters(PrincipalOfferFiltersT&& value) {
+    m_principalOfferFiltersHasBeenSet = true;
+    m_principalOfferFilters = std::forward<PrincipalOfferFiltersT>(value);
+  }
+  template <typename PrincipalOfferFiltersT = PrincipalOfferFilters>
+  EntityTypeFilters& WithPrincipalOfferFilters(PrincipalOfferFiltersT&& value) {
+    SetPrincipalOfferFilters(std::forward<PrincipalOfferFiltersT>(value));
     return *this;
   }
   ///@}
@@ -229,6 +248,8 @@ class EntityTypeFilters {
 
   OfferFilters m_offerFilters;
 
+  PrincipalOfferFilters m_principalOfferFilters;
+
   ContainerProductFilters m_containerProductFilters;
 
   ResaleAuthorizationFilters m_resaleAuthorizationFilters;
@@ -244,6 +265,7 @@ class EntityTypeFilters {
   bool m_saaSProductFiltersHasBeenSet = false;
   bool m_amiProductFiltersHasBeenSet = false;
   bool m_offerFiltersHasBeenSet = false;
+  bool m_principalOfferFiltersHasBeenSet = false;
   bool m_containerProductFiltersHasBeenSet = false;
   bool m_resaleAuthorizationFiltersHasBeenSet = false;
   bool m_machineLearningProductFiltersHasBeenSet = false;

@@ -37,7 +37,7 @@ class CreateCodeFindingResult {
 
   ///@{
   /**
-   * <p>The unique identifier assigned to the finding.</p>
+   * <p>The identifier of the finding.</p>
    */
   inline const Aws::String& GetFindingId() const { return m_findingId; }
   template <typename FindingIdT = Aws::String>
@@ -54,7 +54,7 @@ class CreateCodeFindingResult {
 
   ///@{
   /**
-   * <p>The ARN of the ingested finding.</p>
+   * <p>The Amazon Resource Name (ARN) of the finding.</p>
    */
   inline const Aws::String& GetFindingArn() const { return m_findingArn; }
   template <typename FindingArnT = Aws::String>
@@ -71,8 +71,7 @@ class CreateCodeFindingResult {
 
   ///@{
   /**
-   * <p>The title extracted from the submitted document. Always populated at
-   * ingestion.</p>
+   * <p>The title.</p>
    */
   inline const Aws::String& GetTitle() const { return m_title; }
   template <typename TitleT = Aws::String>
@@ -89,9 +88,10 @@ class CreateCodeFindingResult {
 
   ///@{
   /**
-   * <p>The finding's current lifecycle status -- SUBMITTED for a newly ingested
-   * finding, or the finding's present status when an idempotent retry replays an
-   * already-processed finding.</p>
+   * <p>The lifecycle status of a finding as it moves through Continuum's processing
+   * pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
+   * promoted into a separate Issue (not yet implemented), which owns the subsequent
+   * remediation lifecycle; the finding's own status does not change after that.</p>
    */
   inline FindingStatus GetStatus() const { return m_status; }
   inline void SetStatus(FindingStatus value) {
@@ -106,7 +106,7 @@ class CreateCodeFindingResult {
 
   ///@{
   /**
-   * <p>The timestamp when the finding was ingested.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>

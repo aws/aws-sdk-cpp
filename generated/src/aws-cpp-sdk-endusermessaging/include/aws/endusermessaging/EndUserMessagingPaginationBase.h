@@ -7,6 +7,8 @@
 
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/utils/pagination/Paginator.h>
+#include <aws/endusermessaging/model/ListAgreementAcceptancesPaginationTraits.h>
+#include <aws/endusermessaging/model/ListAgreementsPaginationTraits.h>
 #include <aws/endusermessaging/model/ListBrandProfileAttributesPaginationTraits.h>
 #include <aws/endusermessaging/model/ListBrandProfilesPaginationTraits.h>
 #include <aws/endusermessaging/model/ListJobsPaginationTraits.h>
@@ -21,6 +23,29 @@ namespace EndUserMessaging {
 template <typename DerivedClient>
 class EndUserMessagingPaginationBase {
  public:
+  /**
+   * Create a paginator for ListAgreementAcceptances operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgreementAcceptancesRequest,
+                                    Pagination::ListAgreementAcceptancesPaginationTraits<DerivedClient>>
+  ListAgreementAcceptancesPaginator(const Model::ListAgreementAcceptancesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgreementAcceptancesRequest,
+                                             Pagination::ListAgreementAcceptancesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListAgreements operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgreementsRequest, Pagination::ListAgreementsPaginationTraits<DerivedClient>>
+  ListAgreementsPaginator(const Model::ListAgreementsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgreementsRequest,
+                                             Pagination::ListAgreementsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                        request};
+  }
+
   /**
    * Create a paginator for ListBrandProfileAttributes operation
    */

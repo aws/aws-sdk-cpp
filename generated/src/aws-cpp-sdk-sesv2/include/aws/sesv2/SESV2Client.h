@@ -400,6 +400,63 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns a DNS setup URL that you open at the DNS provider of a domain
+   * identity to review and approve the DNS records that Amazon SES recommends.
+   * Amazon SES doesn't write any DNS records itself. Your DNS provider publishes
+   * them only after you approve them there.</p> <p>To choose which record sets to
+   * request, supply the matching block in the request. You can request the following
+   * record sets:</p> <ul> <li> <p> <code>Dkim</code> – Easy DKIM.</p> </li> <li> <p>
+   * <code>MailFrom</code> – A custom MAIL FROM domain.</p> </li> <li> <p>
+   * <code>Dmarc</code> – Domain-based Message Authentication, Reporting, and
+   * Conformance (DMARC).</p> </li> <li> <p> <code>Tracking</code> – Open and click
+   * tracking.</p> </li> <li> <p> <code>Bimi</code> – Brand Indicators for Message
+   * Identification (BIMI).</p> </li> </ul> <p>You must supply at least one of these
+   * blocks. If you don't, the request returns a
+   * <code>BadRequestException</code>.</p> <p>For each record set that you request,
+   * the <code>SetupRecords</code> field in the response reports whether that set was
+   * <code>INCLUDED</code> in the URL or <code>SKIPPED</code>. When a set is skipped,
+   * the field also reports the reason.</p> <p>Amazon SES skips a record set for one
+   * of the following reasons:</p> <ul> <li> <p>The records already exist, and Amazon
+   * SES keeps them.</p> </li> <li> <p>The records would conflict with records that
+   * Amazon SES manages, or Amazon SES can't resolve the DNS name.</p> </li> <li>
+   * <p>The identity has nothing to publish for the set.</p> </li> <li> <p>The
+   * identity doesn't use Easy DKIM for signing.</p> </li> </ul> <p>The response
+   * includes <code>SetupUrl</code> only when at least one requested record set is
+   * <code>INCLUDED</code>. When no record set is included, the response omits
+   * <code>SetupUrl</code> and reports the outcome for each requested set. For manual
+   * setup, get the DKIM tokens and MAIL FROM domain from
+   * <code>GetEmailIdentity</code>.</p> <p>The <code>EmailIdentity</code> that you
+   * specify must be a domain identity in your account. If you specify an email
+   * address identity, the request returns a <code>BadRequestException</code>. If the
+   * domain identity doesn't exist in your account, the request returns a
+   * <code>NotFoundException</code>.</p> <p>If the domain's DNS provider doesn't
+   * support automatic setup, the request returns a
+   * <code>DnsSetupNotSupportedException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateDnsSetupUrl">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateDnsSetupUrlOutcome CreateDnsSetupUrl(const Model::CreateDnsSetupUrlRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateDnsSetupUrl that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateDnsSetupUrlRequestT = Model::CreateDnsSetupUrlRequest>
+  Model::CreateDnsSetupUrlOutcomeCallable CreateDnsSetupUrlCallable(const CreateDnsSetupUrlRequestT& request) const {
+    return SubmitCallable(&SESV2Client::CreateDnsSetupUrl, request);
+  }
+
+  /**
+   * An Async wrapper for CreateDnsSetupUrl that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateDnsSetupUrlRequestT = Model::CreateDnsSetupUrlRequest>
+  void CreateDnsSetupUrlAsync(const CreateDnsSetupUrlRequestT& request, const CreateDnsSetupUrlResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SESV2Client::CreateDnsSetupUrl, request, handler, context);
+  }
+
+  /**
    * <p>Starts the process of verifying an email identity. An <i>identity</i> is an
    * email address or domain that you use when you send email. Before you can use an
    * identity to send email, you first have to verify it. By verifying an identity,
@@ -769,8 +826,9 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Deletes a contact list and all of the contacts on that list.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Deletes a contact list and all of the contacts on that list.</p> <p>While a
+   * configuration set uses the contact list in its <code>ContactListOptions</code>,
+   * the request fails.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DeleteContactList">AWS
    * API Reference</a></p>
    */
@@ -1672,6 +1730,35 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Retrieves the health of your Amazon SES account in the current Amazon Web
+   * Services Region: a score out of 100, its status, and the state of each vital.
+   * For each vital, the response lists the issues that lower its score and the
+   * recommendations that fix them.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetHealth">AWS API
+   * Reference</a></p>
+   */
+  virtual Model::GetHealthOutcome GetHealth(const Model::GetHealthRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetHealth that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetHealthRequestT = Model::GetHealthRequest>
+  Model::GetHealthOutcomeCallable GetHealthCallable(const GetHealthRequestT& request = {}) const {
+    return SubmitCallable(&SESV2Client::GetHealth, request);
+  }
+
+  /**
+   * An Async wrapper for GetHealth that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetHealthRequestT = Model::GetHealthRequest>
+  void GetHealthAsync(const GetHealthResponseReceivedHandler& handler,
+                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                      const GetHealthRequestT& request = {}) const {
+    return SubmitAsync(&SESV2Client::GetHealth, request, handler, context);
+  }
+
+  /**
    * <p>Provides information about an import job.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetImportJob">AWS
    * API Reference</a></p>
@@ -1753,6 +1840,33 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
                                    const GetMultiRegionEndpointResponseReceivedHandler& handler,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SESV2Client::GetMultiRegionEndpoint, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves details about a recommendation for your Amazon SES account in the
+   * current Amazon Web Services Region.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetRecommendation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetRecommendationOutcome GetRecommendation(const Model::GetRecommendationRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetRecommendation that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetRecommendationRequestT = Model::GetRecommendationRequest>
+  Model::GetRecommendationOutcomeCallable GetRecommendationCallable(const GetRecommendationRequestT& request) const {
+    return SubmitCallable(&SESV2Client::GetRecommendation, request);
+  }
+
+  /**
+   * An Async wrapper for GetRecommendation that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetRecommendationRequestT = Model::GetRecommendationRequest>
+  void GetRecommendationAsync(const GetRecommendationRequestT& request, const GetRecommendationResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SESV2Client::GetRecommendation, request, handler, context);
   }
 
   /**
@@ -2242,6 +2356,36 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists the history of a recommendation in your Amazon SES account in the
+   * current Amazon Web Services Region: what Amazon SES observed, each decision and
+   * change, and what Amazon SES observed after a change.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListRecommendationEvents">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListRecommendationEventsOutcome ListRecommendationEvents(const Model::ListRecommendationEventsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListRecommendationEvents that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListRecommendationEventsRequestT = Model::ListRecommendationEventsRequest>
+  Model::ListRecommendationEventsOutcomeCallable ListRecommendationEventsCallable(const ListRecommendationEventsRequestT& request) const {
+    return SubmitCallable(&SESV2Client::ListRecommendationEvents, request);
+  }
+
+  /**
+   * An Async wrapper for ListRecommendationEvents that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListRecommendationEventsRequestT = Model::ListRecommendationEventsRequest>
+  void ListRecommendationEventsAsync(const ListRecommendationEventsRequestT& request,
+                                     const ListRecommendationEventsResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SESV2Client::ListRecommendationEvents, request, handler, context);
+  }
+
+  /**
    * <p>Lists the recommendations present in your Amazon SES account in the current
    * Amazon Web Services Region.</p> <p>You can execute this operation no more than
    * once per second.</p><p><h3>See Also:</h3>   <a
@@ -2695,9 +2839,9 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Associate a configuration set with a dedicated IP pool. You can use dedicated
-   * IP pools to create groups of dedicated IP addresses for sending specific types
-   * of email.</p><p><h3>See Also:</h3>   <a
+   * <p>Specify the delivery options for a configuration set. You can associate the
+   * configuration set with a dedicated IP pool, and set its TLS policy, maximum
+   * delivery time, and shared pool delivery mode.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/PutConfigurationSetDeliveryOptions">AWS
    * API Reference</a></p>
    */
@@ -3518,8 +3662,14 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Updates contact list metadata. This operation does a complete
-   * replacement.</p><p><h3>See Also:</h3>   <a
+   * <p>Updates contact list metadata. The request replaces the description and the
+   * topics of the contact list. If you don't specify <code>Description</code> or
+   * <code>Topics</code>, Amazon SES API v2 removes it from the contact list. The
+   * contact attributes schema changes only if you specify
+   * <code>AttributesSchema</code>.</p> <p>The request fails if it removes a topic
+   * that a configuration set uses in its <code>ContactListOptions</code>, or if it
+   * specifies a different <code>SubscriptionManagement</code> value for an existing
+   * topic.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateContactList">AWS
    * API Reference</a></p>
    */
@@ -3644,6 +3794,46 @@ class AWS_SESV2_API SESV2Client : public Aws::Client::AWSJsonClient,
   void UpdateEmailTemplateAsync(const UpdateEmailTemplateRequestT& request, const UpdateEmailTemplateResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SESV2Client::UpdateEmailTemplate, request, handler, context);
+  }
+
+  /**
+   * <p>Records your decision on a recommendation in your Amazon SES account in the
+   * current Amazon Web Services Region. <code>ACCEPTED</code> lets Amazon SES make
+   * the change that the recommendation's action describes. <code>REJECTED</code>
+   * declines the change.</p> <p>A successful response confirms that your decision is
+   * recorded. Action execution is asynchronous. Use <code>GetRecommendation</code>
+   * to check progress. An action status of <code>SUCCESS</code> means the action
+   * completed. A recommendation status of <code>FIXED</code> means the success
+   * condition has been met.</p> <p>Retry a failed request with the same decision.
+   * Repeating a recorded decision preserves it. Retrying <code>ACCEPTED</code> can
+   * resume action execution.</p> <p> <code>ConflictException</code> indicates that
+   * the decision conflicts with the recommendation's current state.
+   * <code>BadRequestException</code> indicates a request with no decision to record,
+   * because it omits the optional <code>Status</code>.
+   * <code>NotFoundException</code> indicates that the recommendation or action is
+   * unavailable.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateRecommendation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateRecommendationOutcome UpdateRecommendation(const Model::UpdateRecommendationRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateRecommendation that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateRecommendationRequestT = Model::UpdateRecommendationRequest>
+  Model::UpdateRecommendationOutcomeCallable UpdateRecommendationCallable(const UpdateRecommendationRequestT& request) const {
+    return SubmitCallable(&SESV2Client::UpdateRecommendation, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateRecommendation that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateRecommendationRequestT = Model::UpdateRecommendationRequest>
+  void UpdateRecommendationAsync(const UpdateRecommendationRequestT& request, const UpdateRecommendationResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SESV2Client::UpdateRecommendation, request, handler, context);
   }
 
   /**

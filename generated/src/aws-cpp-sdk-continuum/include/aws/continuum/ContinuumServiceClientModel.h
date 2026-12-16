@@ -20,6 +20,14 @@
 
 /* Service model headers required in ContinuumClient header */
 #include <aws/continuum/model/AssociateCollectorResult.h>
+#include <aws/continuum/model/BatchDeletePentestsResult.h>
+#include <aws/continuum/model/BatchGetPentestFindingsResult.h>
+#include <aws/continuum/model/BatchGetPentestJobTasksResult.h>
+#include <aws/continuum/model/BatchGetPentestJobsResult.h>
+#include <aws/continuum/model/BatchGetPentestThreatModelRunsResult.h>
+#include <aws/continuum/model/BatchGetPentestThreatsResult.h>
+#include <aws/continuum/model/BatchGetPentestsResult.h>
+#include <aws/continuum/model/BatchGetTargetDomainsResult.h>
 #include <aws/continuum/model/CreateCodeFindingResult.h>
 #include <aws/continuum/model/CreateCodeScanResult.h>
 #include <aws/continuum/model/CreateCollectorRequest.h>
@@ -27,8 +35,11 @@
 #include <aws/continuum/model/CreateEnvironmentResult.h>
 #include <aws/continuum/model/CreateIntegrationResult.h>
 #include <aws/continuum/model/CreatePackageDecisionResult.h>
+#include <aws/continuum/model/CreatePentestResult.h>
 #include <aws/continuum/model/CreateSupplyChainPolicyExceptionResult.h>
 #include <aws/continuum/model/CreateSupplyChainPolicyResult.h>
+#include <aws/continuum/model/CreateTargetDomainResult.h>
+#include <aws/continuum/model/DeleteTargetDomainResult.h>
 #include <aws/continuum/model/GetCodeFindingResult.h>
 #include <aws/continuum/model/GetCodeIssueArtifactResult.h>
 #include <aws/continuum/model/GetCodeIssueResult.h>
@@ -58,20 +69,41 @@
 #include <aws/continuum/model/ListIntegrationsResult.h>
 #include <aws/continuum/model/ListPackageDecisionsRequest.h>
 #include <aws/continuum/model/ListPackageDecisionsResult.h>
+#include <aws/continuum/model/ListPentestActorMessagesResult.h>
+#include <aws/continuum/model/ListPentestDiscoveredEndpointsResult.h>
+#include <aws/continuum/model/ListPentestFindingsResult.h>
+#include <aws/continuum/model/ListPentestIntegratedResourcesResult.h>
+#include <aws/continuum/model/ListPentestJobTasksResult.h>
+#include <aws/continuum/model/ListPentestJobsResult.h>
+#include <aws/continuum/model/ListPentestThreatModelRunsResult.h>
+#include <aws/continuum/model/ListPentestThreatsResult.h>
+#include <aws/continuum/model/ListPentestsResult.h>
 #include <aws/continuum/model/ListSupplyChainPoliciesRequest.h>
 #include <aws/continuum/model/ListSupplyChainPoliciesResult.h>
 #include <aws/continuum/model/ListSupplyChainPolicyExceptionsRequest.h>
 #include <aws/continuum/model/ListSupplyChainPolicyExceptionsResult.h>
 #include <aws/continuum/model/ListTagsForResourceResult.h>
+#include <aws/continuum/model/ListTargetDomainsRequest.h>
+#include <aws/continuum/model/ListTargetDomainsResult.h>
 #include <aws/continuum/model/PutResourcePolicyResult.h>
 #include <aws/continuum/model/StartIntegrationAuthorizationResult.h>
+#include <aws/continuum/model/StartPentestCodeRemediationResult.h>
+#include <aws/continuum/model/StartPentestJobResult.h>
+#include <aws/continuum/model/StartPentestThreatModelRunResult.h>
+#include <aws/continuum/model/StopPentestJobResult.h>
+#include <aws/continuum/model/StopPentestThreatModelRunResult.h>
 #include <aws/continuum/model/TagResourceResult.h>
 #include <aws/continuum/model/UntagResourceResult.h>
 #include <aws/continuum/model/UpdateCollectorResult.h>
 #include <aws/continuum/model/UpdateEnvironmentResult.h>
 #include <aws/continuum/model/UpdateIntegrationResult.h>
+#include <aws/continuum/model/UpdatePentestFindingResult.h>
+#include <aws/continuum/model/UpdatePentestIntegratedResourcesResult.h>
+#include <aws/continuum/model/UpdatePentestResult.h>
 #include <aws/continuum/model/UpdateSupplyChainPolicyExceptionResult.h>
 #include <aws/continuum/model/UpdateSupplyChainPolicyResult.h>
+#include <aws/continuum/model/UpdateTargetDomainResult.h>
+#include <aws/continuum/model/VerifyTargetDomainResult.h>
 #include <aws/core/NoResult.h>
 /* End of service model headers required in ContinuumClient header */
 
@@ -107,19 +139,30 @@ using ContinuumEndpointProvider = Aws::Continuum::Endpoint::ContinuumEndpointPro
 namespace Model {
 /* Service model forward declarations required in ContinuumClient header */
 class AssociateCollectorRequest;
+class BatchDeletePentestsRequest;
+class BatchGetPentestFindingsRequest;
+class BatchGetPentestJobTasksRequest;
+class BatchGetPentestJobsRequest;
+class BatchGetPentestThreatModelRunsRequest;
+class BatchGetPentestThreatsRequest;
+class BatchGetPentestsRequest;
+class BatchGetTargetDomainsRequest;
 class CreateCodeFindingRequest;
 class CreateCodeScanRequest;
 class CreateCollectorRequest;
 class CreateEnvironmentRequest;
 class CreateIntegrationRequest;
 class CreatePackageDecisionRequest;
+class CreatePentestRequest;
 class CreateSupplyChainPolicyRequest;
 class CreateSupplyChainPolicyExceptionRequest;
+class CreateTargetDomainRequest;
 class DeleteCollectorRequest;
 class DeleteEnvironmentRequest;
 class DeleteIntegrationRequest;
 class DeleteSupplyChainPolicyRequest;
 class DeleteSupplyChainPolicyExceptionRequest;
+class DeleteTargetDomainRequest;
 class DisassociateCollectorRequest;
 class GetCodeFindingRequest;
 class GetCodeIssueRequest;
@@ -146,35 +189,66 @@ class ListDecisionEvidenceRequest;
 class ListEnvironmentsRequest;
 class ListIntegrationsRequest;
 class ListPackageDecisionsRequest;
+class ListPentestActorMessagesRequest;
+class ListPentestDiscoveredEndpointsRequest;
+class ListPentestFindingsRequest;
+class ListPentestIntegratedResourcesRequest;
+class ListPentestJobTasksRequest;
+class ListPentestJobsRequest;
+class ListPentestThreatModelRunsRequest;
+class ListPentestThreatsRequest;
+class ListPentestsRequest;
 class ListSupplyChainPoliciesRequest;
 class ListSupplyChainPolicyExceptionsRequest;
 class ListTagsForResourceRequest;
+class ListTargetDomainsRequest;
 class PutResourcePolicyRequest;
 class StartIntegrationAuthorizationRequest;
+class StartPentestCodeRemediationRequest;
+class StartPentestJobRequest;
+class StartPentestThreatModelRunRequest;
+class StopPentestJobRequest;
+class StopPentestThreatModelRunRequest;
 class TagResourceRequest;
 class UntagResourceRequest;
 class UpdateCollectorRequest;
 class UpdateEnvironmentRequest;
 class UpdateIntegrationRequest;
+class UpdatePentestRequest;
+class UpdatePentestFindingRequest;
+class UpdatePentestIntegratedResourcesRequest;
 class UpdateSupplyChainPolicyRequest;
 class UpdateSupplyChainPolicyExceptionRequest;
+class UpdateTargetDomainRequest;
+class VerifyTargetDomainRequest;
 /* End of service model forward declarations required in ContinuumClient header */
 
 /* Service model Outcome class definitions */
 typedef Aws::Utils::Outcome<AssociateCollectorResult, ContinuumError> AssociateCollectorOutcome;
+typedef Aws::Utils::Outcome<BatchDeletePentestsResult, ContinuumError> BatchDeletePentestsOutcome;
+typedef Aws::Utils::Outcome<BatchGetPentestFindingsResult, ContinuumError> BatchGetPentestFindingsOutcome;
+typedef Aws::Utils::Outcome<BatchGetPentestJobTasksResult, ContinuumError> BatchGetPentestJobTasksOutcome;
+typedef Aws::Utils::Outcome<BatchGetPentestJobsResult, ContinuumError> BatchGetPentestJobsOutcome;
+typedef Aws::Utils::Outcome<BatchGetPentestThreatModelRunsResult, ContinuumError> BatchGetPentestThreatModelRunsOutcome;
+typedef Aws::Utils::Outcome<BatchGetPentestThreatsResult, ContinuumError> BatchGetPentestThreatsOutcome;
+typedef Aws::Utils::Outcome<BatchGetPentestsResult, ContinuumError> BatchGetPentestsOutcome;
+typedef Aws::Utils::Outcome<BatchGetTargetDomainsResult, ContinuumError> BatchGetTargetDomainsOutcome;
 typedef Aws::Utils::Outcome<CreateCodeFindingResult, ContinuumError> CreateCodeFindingOutcome;
 typedef Aws::Utils::Outcome<CreateCodeScanResult, ContinuumError> CreateCodeScanOutcome;
 typedef Aws::Utils::Outcome<CreateCollectorResult, ContinuumError> CreateCollectorOutcome;
 typedef Aws::Utils::Outcome<CreateEnvironmentResult, ContinuumError> CreateEnvironmentOutcome;
 typedef Aws::Utils::Outcome<CreateIntegrationResult, ContinuumError> CreateIntegrationOutcome;
 typedef Aws::Utils::Outcome<CreatePackageDecisionResult, ContinuumError> CreatePackageDecisionOutcome;
+typedef Aws::Utils::Outcome<CreatePentestResult, ContinuumError> CreatePentestOutcome;
 typedef Aws::Utils::Outcome<CreateSupplyChainPolicyResult, ContinuumError> CreateSupplyChainPolicyOutcome;
 typedef Aws::Utils::Outcome<CreateSupplyChainPolicyExceptionResult, ContinuumError> CreateSupplyChainPolicyExceptionOutcome;
+typedef Aws::Utils::Outcome<CreateTargetDomainResult, ContinuumError> CreateTargetDomainOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ContinuumError> DeleteCollectorOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ContinuumError> DeleteEnvironmentOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ContinuumError> DeleteIntegrationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ContinuumError> DeleteSupplyChainPolicyOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ContinuumError> DeleteSupplyChainPolicyExceptionOutcome;
+typedef Aws::Utils::Outcome<DeleteTargetDomainResult, ContinuumError> DeleteTargetDomainOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ContinuumError> DisassociateCollectorOutcome;
 typedef Aws::Utils::Outcome<GetCodeFindingResult, ContinuumError> GetCodeFindingOutcome;
 typedef Aws::Utils::Outcome<GetCodeIssueResult, ContinuumError> GetCodeIssueOutcome;
@@ -201,35 +275,66 @@ typedef Aws::Utils::Outcome<ListDecisionEvidenceResult, ContinuumError> ListDeci
 typedef Aws::Utils::Outcome<ListEnvironmentsResult, ContinuumError> ListEnvironmentsOutcome;
 typedef Aws::Utils::Outcome<ListIntegrationsResult, ContinuumError> ListIntegrationsOutcome;
 typedef Aws::Utils::Outcome<ListPackageDecisionsResult, ContinuumError> ListPackageDecisionsOutcome;
+typedef Aws::Utils::Outcome<ListPentestActorMessagesResult, ContinuumError> ListPentestActorMessagesOutcome;
+typedef Aws::Utils::Outcome<ListPentestDiscoveredEndpointsResult, ContinuumError> ListPentestDiscoveredEndpointsOutcome;
+typedef Aws::Utils::Outcome<ListPentestFindingsResult, ContinuumError> ListPentestFindingsOutcome;
+typedef Aws::Utils::Outcome<ListPentestIntegratedResourcesResult, ContinuumError> ListPentestIntegratedResourcesOutcome;
+typedef Aws::Utils::Outcome<ListPentestJobTasksResult, ContinuumError> ListPentestJobTasksOutcome;
+typedef Aws::Utils::Outcome<ListPentestJobsResult, ContinuumError> ListPentestJobsOutcome;
+typedef Aws::Utils::Outcome<ListPentestThreatModelRunsResult, ContinuumError> ListPentestThreatModelRunsOutcome;
+typedef Aws::Utils::Outcome<ListPentestThreatsResult, ContinuumError> ListPentestThreatsOutcome;
+typedef Aws::Utils::Outcome<ListPentestsResult, ContinuumError> ListPentestsOutcome;
 typedef Aws::Utils::Outcome<ListSupplyChainPoliciesResult, ContinuumError> ListSupplyChainPoliciesOutcome;
 typedef Aws::Utils::Outcome<ListSupplyChainPolicyExceptionsResult, ContinuumError> ListSupplyChainPolicyExceptionsOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, ContinuumError> ListTagsForResourceOutcome;
+typedef Aws::Utils::Outcome<ListTargetDomainsResult, ContinuumError> ListTargetDomainsOutcome;
 typedef Aws::Utils::Outcome<PutResourcePolicyResult, ContinuumError> PutResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<StartIntegrationAuthorizationResult, ContinuumError> StartIntegrationAuthorizationOutcome;
+typedef Aws::Utils::Outcome<StartPentestCodeRemediationResult, ContinuumError> StartPentestCodeRemediationOutcome;
+typedef Aws::Utils::Outcome<StartPentestJobResult, ContinuumError> StartPentestJobOutcome;
+typedef Aws::Utils::Outcome<StartPentestThreatModelRunResult, ContinuumError> StartPentestThreatModelRunOutcome;
+typedef Aws::Utils::Outcome<StopPentestJobResult, ContinuumError> StopPentestJobOutcome;
+typedef Aws::Utils::Outcome<StopPentestThreatModelRunResult, ContinuumError> StopPentestThreatModelRunOutcome;
 typedef Aws::Utils::Outcome<TagResourceResult, ContinuumError> TagResourceOutcome;
 typedef Aws::Utils::Outcome<UntagResourceResult, ContinuumError> UntagResourceOutcome;
 typedef Aws::Utils::Outcome<UpdateCollectorResult, ContinuumError> UpdateCollectorOutcome;
 typedef Aws::Utils::Outcome<UpdateEnvironmentResult, ContinuumError> UpdateEnvironmentOutcome;
 typedef Aws::Utils::Outcome<UpdateIntegrationResult, ContinuumError> UpdateIntegrationOutcome;
+typedef Aws::Utils::Outcome<UpdatePentestResult, ContinuumError> UpdatePentestOutcome;
+typedef Aws::Utils::Outcome<UpdatePentestFindingResult, ContinuumError> UpdatePentestFindingOutcome;
+typedef Aws::Utils::Outcome<UpdatePentestIntegratedResourcesResult, ContinuumError> UpdatePentestIntegratedResourcesOutcome;
 typedef Aws::Utils::Outcome<UpdateSupplyChainPolicyResult, ContinuumError> UpdateSupplyChainPolicyOutcome;
 typedef Aws::Utils::Outcome<UpdateSupplyChainPolicyExceptionResult, ContinuumError> UpdateSupplyChainPolicyExceptionOutcome;
+typedef Aws::Utils::Outcome<UpdateTargetDomainResult, ContinuumError> UpdateTargetDomainOutcome;
+typedef Aws::Utils::Outcome<VerifyTargetDomainResult, ContinuumError> VerifyTargetDomainOutcome;
 /* End of service model Outcome class definitions */
 
 /* Service model Outcome callable definitions */
 typedef std::future<AssociateCollectorOutcome> AssociateCollectorOutcomeCallable;
+typedef std::future<BatchDeletePentestsOutcome> BatchDeletePentestsOutcomeCallable;
+typedef std::future<BatchGetPentestFindingsOutcome> BatchGetPentestFindingsOutcomeCallable;
+typedef std::future<BatchGetPentestJobTasksOutcome> BatchGetPentestJobTasksOutcomeCallable;
+typedef std::future<BatchGetPentestJobsOutcome> BatchGetPentestJobsOutcomeCallable;
+typedef std::future<BatchGetPentestThreatModelRunsOutcome> BatchGetPentestThreatModelRunsOutcomeCallable;
+typedef std::future<BatchGetPentestThreatsOutcome> BatchGetPentestThreatsOutcomeCallable;
+typedef std::future<BatchGetPentestsOutcome> BatchGetPentestsOutcomeCallable;
+typedef std::future<BatchGetTargetDomainsOutcome> BatchGetTargetDomainsOutcomeCallable;
 typedef std::future<CreateCodeFindingOutcome> CreateCodeFindingOutcomeCallable;
 typedef std::future<CreateCodeScanOutcome> CreateCodeScanOutcomeCallable;
 typedef std::future<CreateCollectorOutcome> CreateCollectorOutcomeCallable;
 typedef std::future<CreateEnvironmentOutcome> CreateEnvironmentOutcomeCallable;
 typedef std::future<CreateIntegrationOutcome> CreateIntegrationOutcomeCallable;
 typedef std::future<CreatePackageDecisionOutcome> CreatePackageDecisionOutcomeCallable;
+typedef std::future<CreatePentestOutcome> CreatePentestOutcomeCallable;
 typedef std::future<CreateSupplyChainPolicyOutcome> CreateSupplyChainPolicyOutcomeCallable;
 typedef std::future<CreateSupplyChainPolicyExceptionOutcome> CreateSupplyChainPolicyExceptionOutcomeCallable;
+typedef std::future<CreateTargetDomainOutcome> CreateTargetDomainOutcomeCallable;
 typedef std::future<DeleteCollectorOutcome> DeleteCollectorOutcomeCallable;
 typedef std::future<DeleteEnvironmentOutcome> DeleteEnvironmentOutcomeCallable;
 typedef std::future<DeleteIntegrationOutcome> DeleteIntegrationOutcomeCallable;
 typedef std::future<DeleteSupplyChainPolicyOutcome> DeleteSupplyChainPolicyOutcomeCallable;
 typedef std::future<DeleteSupplyChainPolicyExceptionOutcome> DeleteSupplyChainPolicyExceptionOutcomeCallable;
+typedef std::future<DeleteTargetDomainOutcome> DeleteTargetDomainOutcomeCallable;
 typedef std::future<DisassociateCollectorOutcome> DisassociateCollectorOutcomeCallable;
 typedef std::future<GetCodeFindingOutcome> GetCodeFindingOutcomeCallable;
 typedef std::future<GetCodeIssueOutcome> GetCodeIssueOutcomeCallable;
@@ -256,18 +361,38 @@ typedef std::future<ListDecisionEvidenceOutcome> ListDecisionEvidenceOutcomeCall
 typedef std::future<ListEnvironmentsOutcome> ListEnvironmentsOutcomeCallable;
 typedef std::future<ListIntegrationsOutcome> ListIntegrationsOutcomeCallable;
 typedef std::future<ListPackageDecisionsOutcome> ListPackageDecisionsOutcomeCallable;
+typedef std::future<ListPentestActorMessagesOutcome> ListPentestActorMessagesOutcomeCallable;
+typedef std::future<ListPentestDiscoveredEndpointsOutcome> ListPentestDiscoveredEndpointsOutcomeCallable;
+typedef std::future<ListPentestFindingsOutcome> ListPentestFindingsOutcomeCallable;
+typedef std::future<ListPentestIntegratedResourcesOutcome> ListPentestIntegratedResourcesOutcomeCallable;
+typedef std::future<ListPentestJobTasksOutcome> ListPentestJobTasksOutcomeCallable;
+typedef std::future<ListPentestJobsOutcome> ListPentestJobsOutcomeCallable;
+typedef std::future<ListPentestThreatModelRunsOutcome> ListPentestThreatModelRunsOutcomeCallable;
+typedef std::future<ListPentestThreatsOutcome> ListPentestThreatsOutcomeCallable;
+typedef std::future<ListPentestsOutcome> ListPentestsOutcomeCallable;
 typedef std::future<ListSupplyChainPoliciesOutcome> ListSupplyChainPoliciesOutcomeCallable;
 typedef std::future<ListSupplyChainPolicyExceptionsOutcome> ListSupplyChainPolicyExceptionsOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
+typedef std::future<ListTargetDomainsOutcome> ListTargetDomainsOutcomeCallable;
 typedef std::future<PutResourcePolicyOutcome> PutResourcePolicyOutcomeCallable;
 typedef std::future<StartIntegrationAuthorizationOutcome> StartIntegrationAuthorizationOutcomeCallable;
+typedef std::future<StartPentestCodeRemediationOutcome> StartPentestCodeRemediationOutcomeCallable;
+typedef std::future<StartPentestJobOutcome> StartPentestJobOutcomeCallable;
+typedef std::future<StartPentestThreatModelRunOutcome> StartPentestThreatModelRunOutcomeCallable;
+typedef std::future<StopPentestJobOutcome> StopPentestJobOutcomeCallable;
+typedef std::future<StopPentestThreatModelRunOutcome> StopPentestThreatModelRunOutcomeCallable;
 typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdateCollectorOutcome> UpdateCollectorOutcomeCallable;
 typedef std::future<UpdateEnvironmentOutcome> UpdateEnvironmentOutcomeCallable;
 typedef std::future<UpdateIntegrationOutcome> UpdateIntegrationOutcomeCallable;
+typedef std::future<UpdatePentestOutcome> UpdatePentestOutcomeCallable;
+typedef std::future<UpdatePentestFindingOutcome> UpdatePentestFindingOutcomeCallable;
+typedef std::future<UpdatePentestIntegratedResourcesOutcome> UpdatePentestIntegratedResourcesOutcomeCallable;
 typedef std::future<UpdateSupplyChainPolicyOutcome> UpdateSupplyChainPolicyOutcomeCallable;
 typedef std::future<UpdateSupplyChainPolicyExceptionOutcome> UpdateSupplyChainPolicyExceptionOutcomeCallable;
+typedef std::future<UpdateTargetDomainOutcome> UpdateTargetDomainOutcomeCallable;
+typedef std::future<VerifyTargetDomainOutcome> VerifyTargetDomainOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
 
@@ -277,6 +402,31 @@ class ContinuumClient;
 typedef std::function<void(const ContinuumClient*, const Model::AssociateCollectorRequest&, const Model::AssociateCollectorOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AssociateCollectorResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchDeletePentestsRequest&, const Model::BatchDeletePentestsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchDeletePentestsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchGetPentestFindingsRequest&,
+                           const Model::BatchGetPentestFindingsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetPentestFindingsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchGetPentestJobTasksRequest&,
+                           const Model::BatchGetPentestJobTasksOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetPentestJobTasksResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchGetPentestJobsRequest&, const Model::BatchGetPentestJobsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetPentestJobsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchGetPentestThreatModelRunsRequest&,
+                           const Model::BatchGetPentestThreatModelRunsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetPentestThreatModelRunsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchGetPentestThreatsRequest&, const Model::BatchGetPentestThreatsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetPentestThreatsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchGetPentestsRequest&, const Model::BatchGetPentestsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetPentestsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::BatchGetTargetDomainsRequest&, const Model::BatchGetTargetDomainsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    BatchGetTargetDomainsResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::CreateCodeFindingRequest&, const Model::CreateCodeFindingOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateCodeFindingResponseReceivedHandler;
@@ -295,6 +445,9 @@ typedef std::function<void(const ContinuumClient*, const Model::CreateIntegratio
 typedef std::function<void(const ContinuumClient*, const Model::CreatePackageDecisionRequest&, const Model::CreatePackageDecisionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreatePackageDecisionResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::CreatePentestRequest&, const Model::CreatePentestOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreatePentestResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::CreateSupplyChainPolicyRequest&,
                            const Model::CreateSupplyChainPolicyOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateSupplyChainPolicyResponseReceivedHandler;
@@ -302,6 +455,9 @@ typedef std::function<void(const ContinuumClient*, const Model::CreateSupplyChai
                            const Model::CreateSupplyChainPolicyExceptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateSupplyChainPolicyExceptionResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::CreateTargetDomainRequest&, const Model::CreateTargetDomainOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateTargetDomainResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::DeleteCollectorRequest&, const Model::DeleteCollectorOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteCollectorResponseReceivedHandler;
@@ -318,6 +474,9 @@ typedef std::function<void(const ContinuumClient*, const Model::DeleteSupplyChai
                            const Model::DeleteSupplyChainPolicyExceptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteSupplyChainPolicyExceptionResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::DeleteTargetDomainRequest&, const Model::DeleteTargetDomainOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteTargetDomainResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::DisassociateCollectorRequest&, const Model::DisassociateCollectorOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DisassociateCollectorResponseReceivedHandler;
@@ -398,6 +557,35 @@ typedef std::function<void(const ContinuumClient*, const Model::ListIntegrations
 typedef std::function<void(const ContinuumClient*, const Model::ListPackageDecisionsRequest&, const Model::ListPackageDecisionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListPackageDecisionsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestActorMessagesRequest&,
+                           const Model::ListPentestActorMessagesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestActorMessagesResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestDiscoveredEndpointsRequest&,
+                           const Model::ListPentestDiscoveredEndpointsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestDiscoveredEndpointsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestFindingsRequest&, const Model::ListPentestFindingsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestFindingsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestIntegratedResourcesRequest&,
+                           const Model::ListPentestIntegratedResourcesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestIntegratedResourcesResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestJobTasksRequest&, const Model::ListPentestJobTasksOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestJobTasksResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestJobsRequest&, const Model::ListPentestJobsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestJobsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestThreatModelRunsRequest&,
+                           const Model::ListPentestThreatModelRunsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestThreatModelRunsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestThreatsRequest&, const Model::ListPentestThreatsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestThreatsResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListPentestsRequest&, const Model::ListPentestsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListPentestsResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::ListSupplyChainPoliciesRequest&,
                            const Model::ListSupplyChainPoliciesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListSupplyChainPoliciesResponseReceivedHandler;
@@ -408,6 +596,9 @@ typedef std::function<void(const ContinuumClient*, const Model::ListSupplyChainP
 typedef std::function<void(const ContinuumClient*, const Model::ListTagsForResourceRequest&, const Model::ListTagsForResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTagsForResourceResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::ListTargetDomainsRequest&, const Model::ListTargetDomainsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListTargetDomainsResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::PutResourcePolicyRequest&, const Model::PutResourcePolicyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     PutResourcePolicyResponseReceivedHandler;
@@ -415,6 +606,21 @@ typedef std::function<void(const ContinuumClient*, const Model::StartIntegration
                            const Model::StartIntegrationAuthorizationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     StartIntegrationAuthorizationResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::StartPentestCodeRemediationRequest&,
+                           const Model::StartPentestCodeRemediationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StartPentestCodeRemediationResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::StartPentestJobRequest&, const Model::StartPentestJobOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StartPentestJobResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::StartPentestThreatModelRunRequest&,
+                           const Model::StartPentestThreatModelRunOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StartPentestThreatModelRunResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::StopPentestJobRequest&, const Model::StopPentestJobOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StopPentestJobResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::StopPentestThreatModelRunRequest&,
+                           const Model::StopPentestThreatModelRunOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StopPentestThreatModelRunResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::TagResourceRequest&, const Model::TagResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     TagResourceResponseReceivedHandler;
@@ -430,6 +636,16 @@ typedef std::function<void(const ContinuumClient*, const Model::UpdateEnvironmen
 typedef std::function<void(const ContinuumClient*, const Model::UpdateIntegrationRequest&, const Model::UpdateIntegrationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateIntegrationResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::UpdatePentestRequest&, const Model::UpdatePentestOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdatePentestResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::UpdatePentestFindingRequest&, const Model::UpdatePentestFindingOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdatePentestFindingResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::UpdatePentestIntegratedResourcesRequest&,
+                           const Model::UpdatePentestIntegratedResourcesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdatePentestIntegratedResourcesResponseReceivedHandler;
 typedef std::function<void(const ContinuumClient*, const Model::UpdateSupplyChainPolicyRequest&,
                            const Model::UpdateSupplyChainPolicyOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSupplyChainPolicyResponseReceivedHandler;
@@ -437,6 +653,12 @@ typedef std::function<void(const ContinuumClient*, const Model::UpdateSupplyChai
                            const Model::UpdateSupplyChainPolicyExceptionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSupplyChainPolicyExceptionResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::UpdateTargetDomainRequest&, const Model::UpdateTargetDomainOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateTargetDomainResponseReceivedHandler;
+typedef std::function<void(const ContinuumClient*, const Model::VerifyTargetDomainRequest&, const Model::VerifyTargetDomainOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    VerifyTargetDomainResponseReceivedHandler;
 /* End of service model async handlers definitions */
 }  // namespace Continuum
 }  // namespace Aws

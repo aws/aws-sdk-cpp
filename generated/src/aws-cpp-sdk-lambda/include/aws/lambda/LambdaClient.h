@@ -210,6 +210,45 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Cancels a job. The job status changes to <code>CANCELLING</code>, and then to
+   * <code>CANCELLED</code>. If the job finishes before Lambda processes the
+   * cancellation, its status changes to <code>COMPLETED</code>, <code>FAILED</code>,
+   * or <code>TIMED_OUT</code> instead. Executions that the job already stopped stay
+   * stopped.</p> <p>If the job status is already <code>CANCELLING</code> or
+   * <code>CANCELLED</code>, this operation returns a successful response with the
+   * current status. If the job already finished with the status
+   * <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code>, this
+   * operation returns a <code>ResourceConflictException</code>.</p> <p>For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling
+   * a job</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CancelDurableExecutionJobOutcome CancelDurableExecutionJob(const Model::CancelDurableExecutionJobRequest& request) const;
+
+  /**
+   * A Callable wrapper for CancelDurableExecutionJob that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CancelDurableExecutionJobRequestT = Model::CancelDurableExecutionJobRequest>
+  Model::CancelDurableExecutionJobOutcomeCallable CancelDurableExecutionJobCallable(
+      const CancelDurableExecutionJobRequestT& request) const {
+    return SubmitCallable(&LambdaClient::CancelDurableExecutionJob, request);
+  }
+
+  /**
+   * An Async wrapper for CancelDurableExecutionJob that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CancelDurableExecutionJobRequestT = Model::CancelDurableExecutionJobRequest>
+  void CancelDurableExecutionJobAsync(const CancelDurableExecutionJobRequestT& request,
+                                      const CancelDurableExecutionJobResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::CancelDurableExecutionJob, request, handler, context);
+  }
+
+  /**
    * <p>Saves the progress of a <a
    * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable
    * function</a> execution during runtime. This API is used by the Lambda durable
@@ -529,10 +568,14 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
    * and its versions. For more information, see <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define
    * permissions based on attributes with ABAC authorization</a>. To add a version to
-   * the layer, use <a>PublishLayerVersion</a>.</p> <p>The layer's <code>State</code>
-   * is <code>Pending</code> until the layer is ready. Use <a>GetLayer</a> to check
-   * when the <code>State</code> is <code>Active</code>.</p><p><h3>See Also:</h3>
-   * <a
+   * the layer, use <a>PublishLayerVersion</a>.</p> <p>If the layer name has versions
+   * but no layer resource, those versions become versions of the new layer. Lambda
+   * uses the layer's tags for ABAC on requests for those versions. The versions and
+   * their permissions don't change. If a layer with this name already exists,
+   * <code>CreateLayer</code> returns <code>ResourceConflictException</code>.</p>
+   * <p>The layer's <code>State</code> is <code>Pending</code> until the layer is
+   * ready. Use <a>GetLayer</a> to check when the <code>State</code> is
+   * <code>Active</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayer">AWS
    * API Reference</a></p>
    */
@@ -865,8 +908,9 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
    * layer</a> resource and all of its versions. Lambda also deletes the permissions
    * of each version and the tags of the layer.</p> <p>The layer enters the
    * <code>Deleting</code> state and might not be deleted immediately. You can't
-   * recover a deleted layer. If the layer name has versions but no layer resource,
-   * <code>DeleteLayer</code> returns
+   * recover a deleted layer. After you delete a layer, it can take several minutes
+   * before you can create a layer with the same name. If the layer name has versions
+   * but no layer resource, <code>DeleteLayer</code> returns
    * <code>ResourceNotFoundException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayer">AWS
    * API Reference</a></p>
@@ -1153,6 +1197,39 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
                                        const GetDurableExecutionHistoryResponseReceivedHandler& handler,
                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&LambdaClient::GetDurableExecutionHistory, request, handler, context);
+  }
+
+  /**
+   * <p>Returns details about a job, including its status. For a
+   * <code>StopDurableExecutionsByFunction</code> job, the response also includes the
+   * filters that you specified and how many executions the job has stopped. Lambda
+   * keeps a job for at least 90 days after it finishes.</p> <p>For more information,
+   * see <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+   * jobs</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetDurableExecutionJobOutcome GetDurableExecutionJob(const Model::GetDurableExecutionJobRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetDurableExecutionJob that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetDurableExecutionJobRequestT = Model::GetDurableExecutionJobRequest>
+  Model::GetDurableExecutionJobOutcomeCallable GetDurableExecutionJobCallable(const GetDurableExecutionJobRequestT& request) const {
+    return SubmitCallable(&LambdaClient::GetDurableExecutionJob, request);
+  }
+
+  /**
+   * An Async wrapper for GetDurableExecutionJob that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetDurableExecutionJobRequestT = Model::GetDurableExecutionJobRequest>
+  void GetDurableExecutionJobAsync(const GetDurableExecutionJobRequestT& request,
+                                   const GetDurableExecutionJobResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::GetDurableExecutionJob, request, handler, context);
   }
 
   /**
@@ -1882,6 +1959,42 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                    const ListCodeSigningConfigsRequestT& request = {}) const {
     return SubmitAsync(&LambdaClient::ListCodeSigningConfigs, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the jobs for a Lambda durable function, newest first. You can filter
+   * the results by job status, job type, and whether the job is a dry run.</p> <p>If
+   * you specify a version in <code>FunctionName</code> or <code>Qualifier</code>,
+   * this operation returns only the jobs that you started for that version, not jobs
+   * that cover all versions. If you don't specify a version, this operation returns
+   * every job for the function. A job that you just started might not appear right
+   * away. To get a job by ID, call <code>GetDurableExecutionJob</code>.</p> <p>For
+   * more information, see <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+   * jobs</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobs">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListDurableExecutionJobsOutcome ListDurableExecutionJobs(const Model::ListDurableExecutionJobsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListDurableExecutionJobs that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListDurableExecutionJobsRequestT = Model::ListDurableExecutionJobsRequest>
+  Model::ListDurableExecutionJobsOutcomeCallable ListDurableExecutionJobsCallable(const ListDurableExecutionJobsRequestT& request) const {
+    return SubmitCallable(&LambdaClient::ListDurableExecutionJobs, request);
+  }
+
+  /**
+   * An Async wrapper for ListDurableExecutionJobs that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListDurableExecutionJobsRequestT = Model::ListDurableExecutionJobsRequest>
+  void ListDurableExecutionJobsAsync(const ListDurableExecutionJobsRequestT& request,
+                                     const ListDurableExecutionJobsResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::ListDurableExecutionJobs, request, handler, context);
   }
 
   /**
@@ -2866,6 +2979,63 @@ class AWS_LAMBDA_API LambdaClient : public Aws::Client::AWSJsonClient,
   void StopDurableExecutionAsync(const StopDurableExecutionRequestT& request, const StopDurableExecutionResponseReceivedHandler& handler,
                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&LambdaClient::StopDurableExecution, request, handler, context);
+  }
+
+  /**
+   * <p>Starts a <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html">durable
+   * execution job</a> that stops the durable executions of a Lambda durable function
+   * that match the filters. Stopped executions change to <code>STOPPED</code> and
+   * can't be resumed. You get a job ID back right away. To track the job, call
+   * <code>GetDurableExecutionJob</code>, and to stop it, call
+   * <code>CancelDurableExecutionJob</code>.</p> <p>To use this operation, you must
+   * also have permission for <code>lambda:StopDurableExecution</code> on the
+   * function's durable executions, because the job stops each execution by calling
+   * <code>StopDurableExecution</code> as you. If a stop request is denied or fails
+   * with an error that can't be retried, the job fails, and
+   * <code>FailureReason</code> says why. Executions that the job already stopped
+   * stay stopped. For more information, see <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions">Permissions
+   * for durable execution jobs</a>.</p> <p>The job can miss an execution that
+   * changes status while the job runs, or one that started shortly before the job
+   * and isn't listed yet. If matching executions remain after the job finishes,
+   * start another job.</p> <p>A function version can have one active job (status
+   * <code>IN_PROGRESS</code> or <code>CANCELLING</code>), and a job that covers all
+   * versions blocks every other job for the function. A conflicting request returns
+   * a <code>ResourceConflictException</code>. An account can have up to 5 active
+   * jobs in each Amazon Web Services Region. Beyond that, this operation returns a
+   * <code>TooManyRequestsException</code> with the reason
+   * <code>ConcurrentJobLimitExceeded</code>. Wait for a job to finish, or cancel
+   * one, before you start another. For more information, see <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits">Stop
+   * job limits</a>.</p> <p>For more information, see <a
+   * href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html">Stopping
+   * executions in bulk</a>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunction">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StopDurableExecutionsByFunctionOutcome StopDurableExecutionsByFunction(
+      const Model::StopDurableExecutionsByFunctionRequest& request) const;
+
+  /**
+   * A Callable wrapper for StopDurableExecutionsByFunction that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StopDurableExecutionsByFunctionRequestT = Model::StopDurableExecutionsByFunctionRequest>
+  Model::StopDurableExecutionsByFunctionOutcomeCallable StopDurableExecutionsByFunctionCallable(
+      const StopDurableExecutionsByFunctionRequestT& request) const {
+    return SubmitCallable(&LambdaClient::StopDurableExecutionsByFunction, request);
+  }
+
+  /**
+   * An Async wrapper for StopDurableExecutionsByFunction that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename StopDurableExecutionsByFunctionRequestT = Model::StopDurableExecutionsByFunctionRequest>
+  void StopDurableExecutionsByFunctionAsync(const StopDurableExecutionsByFunctionRequestT& request,
+                                            const StopDurableExecutionsByFunctionResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&LambdaClient::StopDurableExecutionsByFunction, request, handler, context);
   }
 
   /**

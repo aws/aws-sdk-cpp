@@ -54,6 +54,14 @@ CreateClusterResult& CreateClusterResult::operator=(const Aws::AmazonWebServiceR
     m_endpoint = jsonValue.GetString("endpoint");
     m_endpointHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("recoveryDetails")) {
+    m_recoveryDetails = jsonValue.GetObject("recoveryDetails");
+    m_recoveryDetailsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("source")) {
+    m_source = jsonValue.GetObject("source");
+    m_sourceHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("metricGroups")) {
     Aws::Utils::Array<JsonView> metricGroupsJsonList = jsonValue.GetArray("metricGroups");
     for (unsigned metricGroupsIndex = 0; metricGroupsIndex < metricGroupsJsonList.GetLength(); ++metricGroupsIndex) {

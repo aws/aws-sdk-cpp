@@ -164,6 +164,9 @@
 #include <aws/elasticloadbalancingv2/model/ProtocolEnum.h>
 #include <aws/elasticloadbalancingv2/model/QueryStringConditionConfig.h>
 #include <aws/elasticloadbalancingv2/model/QueryStringKeyValuePair.h>
+#include <aws/elasticloadbalancingv2/model/QuicCidEncryption.h>
+#include <aws/elasticloadbalancingv2/model/QuicCidEncryptionSecretReasonEnum.h>
+#include <aws/elasticloadbalancingv2/model/QuicCidEncryptionSecretStatusEnum.h>
 #include <aws/elasticloadbalancingv2/model/RedirectActionConfig.h>
 #include <aws/elasticloadbalancingv2/model/RedirectActionStatusCodeEnum.h>
 #include <aws/elasticloadbalancingv2/model/RegisterTargetsRequest.h>

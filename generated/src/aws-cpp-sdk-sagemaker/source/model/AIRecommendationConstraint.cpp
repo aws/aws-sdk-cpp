@@ -22,6 +22,14 @@ AIRecommendationConstraint& AIRecommendationConstraint::operator=(JsonView jsonV
     m_metric = AIRecommendationMetricMapper::GetAIRecommendationMetricForName(jsonValue.GetString("Metric"));
     m_metricHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Stat")) {
+    m_stat = AIRecommendationStatMapper::GetAIRecommendationStatForName(jsonValue.GetString("Stat"));
+    m_statHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("Target")) {
+    m_target = jsonValue.GetDouble("Target");
+    m_targetHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +38,14 @@ JsonValue AIRecommendationConstraint::Jsonize() const {
 
   if (m_metricHasBeenSet) {
     payload.WithString("Metric", AIRecommendationMetricMapper::GetNameForAIRecommendationMetric(m_metric));
+  }
+
+  if (m_statHasBeenSet) {
+    payload.WithString("Stat", AIRecommendationStatMapper::GetNameForAIRecommendationStat(m_stat));
+  }
+
+  if (m_targetHasBeenSet) {
+    payload.WithDouble("Target", m_target);
   }
 
   return payload;

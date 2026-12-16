@@ -8,6 +8,7 @@
 #include <aws/continuum/model/EnvironmentStatus.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
@@ -37,7 +38,7 @@ class CreateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The unique identifier assigned to the environment.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   template <typename EnvironmentIdT = Aws::String>
@@ -54,7 +55,7 @@ class CreateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The ARN of the created environment.</p>
+   * <p>The Amazon Resource Name (ARN) of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentArn() const { return m_environmentArn; }
   template <typename EnvironmentArnT = Aws::String>
@@ -71,8 +72,7 @@ class CreateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The initial status of the environment. Always ACTIVE on successful
-   * creation.</p>
+   * <p>The current status of the resource.</p>
    */
   inline EnvironmentStatus GetStatus() const { return m_status; }
   inline void SetStatus(EnvironmentStatus value) {
@@ -87,7 +87,7 @@ class CreateEnvironmentResult {
 
   ///@{
   /**
-   * <p>The timestamp when the environment was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -98,6 +98,29 @@ class CreateEnvironmentResult {
   template <typename CreatedAtT = Aws::Utils::DateTime>
   CreateEnvironmentResult& WithCreatedAt(CreatedAtT&& value) {
     SetCreatedAt(std::forward<CreatedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The tags on the environment.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetTags(TagsT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags = std::forward<TagsT>(value);
+  }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  CreateEnvironmentResult& WithTags(TagsT&& value) {
+    SetTags(std::forward<TagsT>(value));
+    return *this;
+  }
+  template <typename TagsKeyT = Aws::String, typename TagsValueT = Aws::String>
+  CreateEnvironmentResult& AddTags(TagsKeyT&& key, TagsValueT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags.emplace(std::forward<TagsKeyT>(key), std::forward<TagsValueT>(value));
     return *this;
   }
   ///@}
@@ -127,12 +150,15 @@ class CreateEnvironmentResult {
 
   Aws::Utils::DateTime m_createdAt{};
 
+  Aws::Map<Aws::String, Aws::String> m_tags;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_environmentIdHasBeenSet = false;
   bool m_environmentArnHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
+  bool m_tagsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

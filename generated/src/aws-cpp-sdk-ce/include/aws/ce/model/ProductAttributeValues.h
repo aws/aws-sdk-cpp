@@ -36,15 +36,18 @@ namespace Model {
  * following operations support product attributes: <code>GetCostAndUsage</code>,
  * <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in
  * the <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and
- * <code>GetCostCategories</code>.</p> <p>Product attribute data is available for
- * time periods that start on or after September 1, 2026. Requests for earlier time
- * periods that use product attributes fail with a
- * <code>DataUnavailableException</code>.</p> <p>The <code>SERVICE</code> filter
- * rules for product attributes depend on the operation:</p> <ul> <li> <p>
- * <code>GetCostAndUsage</code> and <code>GetCostAndUsageWithResources</code> -
- * Optional.</p> </li> <li> <p> <code>GetDimensionValues</code> - Required when the
- * filter includes <code>ProductAttributes</code>, for any <code>Dimension</code>.
- * Otherwise, optional.</p> </li> <li> <p> <code>GetTags</code> and
+ * <code>GetCostCategories</code>. Cost category rules also support product
+ * attributes. For more information, see <a
+ * href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html">CostCategoryRule</a>.</p>
+ * <p>Product attribute data is available for time periods that start on or after
+ * September 1, 2026. Requests for earlier time periods that use product attributes
+ * fail with a <code>DataUnavailableException</code>.</p> <p>The
+ * <code>SERVICE</code> filter rules for product attributes depend on the
+ * operation:</p> <ul> <li> <p> <code>GetCostAndUsage</code> and
+ * <code>GetCostAndUsageWithResources</code> - Optional.</p> </li> <li> <p>
+ * <code>GetDimensionValues</code> - Required when the filter includes
+ * <code>ProductAttributes</code>, for any <code>Dimension</code>. Otherwise,
+ * optional.</p> </li> <li> <p> <code>GetTags</code> and
  * <code>GetCostCategories</code> - Required when the filter includes
  * <code>ProductAttributes</code>.</p> </li> </ul> <p>A <code>SERVICE</code> filter
  * must contain only supported services, or the request fails with a

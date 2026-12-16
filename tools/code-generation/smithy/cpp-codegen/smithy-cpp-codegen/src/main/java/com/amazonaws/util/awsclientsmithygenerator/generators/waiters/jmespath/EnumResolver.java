@@ -7,6 +7,7 @@ package com.amazonaws.util.awsclientsmithygenerator.generators.waiters.jmespath;
 import software.amazon.smithy.jmespath.JmespathExpression;
 import software.amazon.smithy.jmespath.ast.CurrentExpression;
 import software.amazon.smithy.jmespath.ast.FieldExpression;
+import software.amazon.smithy.jmespath.ast.FilterProjectionExpression;
 import software.amazon.smithy.jmespath.ast.FlattenExpression;
 import software.amazon.smithy.jmespath.ast.ObjectProjectionExpression;
 import software.amazon.smithy.jmespath.ast.ProjectionExpression;
@@ -70,18 +71,26 @@ public class EnumResolver {
             return afterLeft;
         } else if (expr instanceof ProjectionExpression) {
             ProjectionExpression proj = (ProjectionExpression) expr;
-            Shape afterLeft = walkProjectionLeft(proj.getLeft(), current, model);
-            if (afterLeft != null && afterLeft.isListShape()) {
-                afterLeft = model.expectShape(afterLeft.asListShape().get().getMember().getTarget());
-            }
-            if (proj.getRight() != null && !(proj.getRight() instanceof CurrentExpression)) {
-                return walkExpression(proj.getRight(), afterLeft, model);
-            }
-            return afterLeft;
+            return walkListProjection(proj.getLeft(), proj.getRight(), current, model);
+        } else if (expr instanceof FilterProjectionExpression) {
+            FilterProjectionExpression proj = (FilterProjectionExpression) expr;
+            return walkListProjection(proj.getLeft(), proj.getRight(), current, model);
         } else if (expr instanceof FlattenExpression) {
             return walkExpression(((FlattenExpression) expr).getExpression(), current, model);
         }
         return current;
+    }
+
+    private static Shape walkListProjection(JmespathExpression left, JmespathExpression right,
+                                            Shape current, Model model) {
+        Shape afterLeft = walkProjectionLeft(left, current, model);
+        if (afterLeft != null && afterLeft.isListShape()) {
+            afterLeft = model.expectShape(afterLeft.asListShape().get().getMember().getTarget());
+        }
+        if (right != null && !(right instanceof CurrentExpression)) {
+            return walkExpression(right, afterLeft, model);
+        }
+        return afterLeft;
     }
 
     private static Shape walkProjectionLeft(JmespathExpression expr, Shape current, Model model) {

@@ -208,6 +208,7 @@
 #include <aws/route53/model/ListHostedZoneChangeBatchesResult.h>
 #include <aws/route53/model/ListHostedZonesByNameRequest.h>
 #include <aws/route53/model/ListHostedZonesByNameResult.h>
+#include <aws/route53/model/ListHostedZonesByVPCPaginationTraits.h>
 #include <aws/route53/model/ListHostedZonesByVPCRequest.h>
 #include <aws/route53/model/ListHostedZonesByVPCResult.h>
 #include <aws/route53/model/ListHostedZonesPaginationTraits.h>

@@ -24,7 +24,7 @@ namespace Model {
  * convert them into a JSON format. This processor always processes the entire log
  * event message. For more information about this processor including examples, see
  * <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53">
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53">
  * parseRoute53</a>.</p>  <p>If you use this processor, it must be the
  * first processor in your transformer.</p> <p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/ParseRoute53">AWS

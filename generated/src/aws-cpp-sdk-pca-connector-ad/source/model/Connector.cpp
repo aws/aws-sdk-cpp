@@ -30,13 +30,13 @@ Connector& Connector::operator=(JsonView jsonValue) {
     m_certificateEnrollmentPolicyServerEndpoint = jsonValue.GetString("CertificateEnrollmentPolicyServerEndpoint");
     m_certificateEnrollmentPolicyServerEndpointHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("CreatedAt")) {
-    m_createdAt = jsonValue.GetDouble("CreatedAt");
-    m_createdAtHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("DirectoryId")) {
     m_directoryId = jsonValue.GetString("DirectoryId");
     m_directoryIdHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("VpcInformation")) {
+    m_vpcInformation = jsonValue.GetObject("VpcInformation");
+    m_vpcInformationHasBeenSet = true;
   }
   if (jsonValue.ValueExists("Status")) {
     m_status = ConnectorStatusMapper::GetConnectorStatusForName(jsonValue.GetString("Status"));
@@ -46,13 +46,13 @@ Connector& Connector::operator=(JsonView jsonValue) {
     m_statusReason = ConnectorStatusReasonMapper::GetConnectorStatusReasonForName(jsonValue.GetString("StatusReason"));
     m_statusReasonHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("CreatedAt")) {
+    m_createdAt = jsonValue.GetDouble("CreatedAt");
+    m_createdAtHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("UpdatedAt")) {
     m_updatedAt = jsonValue.GetDouble("UpdatedAt");
     m_updatedAtHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("VpcInformation")) {
-    m_vpcInformation = jsonValue.GetObject("VpcInformation");
-    m_vpcInformationHasBeenSet = true;
   }
   return *this;
 }
@@ -72,12 +72,12 @@ JsonValue Connector::Jsonize() const {
     payload.WithString("CertificateEnrollmentPolicyServerEndpoint", m_certificateEnrollmentPolicyServerEndpoint);
   }
 
-  if (m_createdAtHasBeenSet) {
-    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
-  }
-
   if (m_directoryIdHasBeenSet) {
     payload.WithString("DirectoryId", m_directoryId);
+  }
+
+  if (m_vpcInformationHasBeenSet) {
+    payload.WithObject("VpcInformation", m_vpcInformation.Jsonize());
   }
 
   if (m_statusHasBeenSet) {
@@ -88,12 +88,12 @@ JsonValue Connector::Jsonize() const {
     payload.WithString("StatusReason", ConnectorStatusReasonMapper::GetNameForConnectorStatusReason(m_statusReason));
   }
 
-  if (m_updatedAtHasBeenSet) {
-    payload.WithDouble("UpdatedAt", m_updatedAt.SecondsWithMSPrecision());
+  if (m_createdAtHasBeenSet) {
+    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
   }
 
-  if (m_vpcInformationHasBeenSet) {
-    payload.WithObject("VpcInformation", m_vpcInformation.Jsonize());
+  if (m_updatedAtHasBeenSet) {
+    payload.WithDouble("UpdatedAt", m_updatedAt.SecondsWithMSPrecision());
   }
 
   return payload;

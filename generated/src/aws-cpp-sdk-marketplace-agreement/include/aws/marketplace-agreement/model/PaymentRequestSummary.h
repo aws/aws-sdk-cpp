@@ -164,6 +164,24 @@ class PaymentRequestSummary {
 
   ///@{
   /**
+   * <p>The unique identifier of the invoice generated for the payment request.</p>
+   */
+  inline const Aws::String& GetInvoiceId() const { return m_invoiceId; }
+  inline bool InvoiceIdHasBeenSet() const { return m_invoiceIdHasBeenSet; }
+  template <typename InvoiceIdT = Aws::String>
+  void SetInvoiceId(InvoiceIdT&& value) {
+    m_invoiceIdHasBeenSet = true;
+    m_invoiceId = std::forward<InvoiceIdT>(value);
+  }
+  template <typename InvoiceIdT = Aws::String>
+  PaymentRequestSummary& WithInvoiceId(InvoiceIdT&& value) {
+    SetInvoiceId(std::forward<InvoiceIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The date and time when the payment request was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
@@ -212,6 +230,8 @@ class PaymentRequestSummary {
 
   Aws::String m_currencyCode;
 
+  Aws::String m_invoiceId;
+
   Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
@@ -222,6 +242,7 @@ class PaymentRequestSummary {
   bool m_chargeIdHasBeenSet = false;
   bool m_chargeAmountHasBeenSet = false;
   bool m_currencyCodeHasBeenSet = false;
+  bool m_invoiceIdHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
 };

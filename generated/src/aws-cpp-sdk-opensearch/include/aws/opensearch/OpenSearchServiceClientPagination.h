@@ -17,6 +17,8 @@
 #include <aws/opensearch/model/ListApplicationsPaginationTraits.h>
 #include <aws/opensearch/model/ListDomainMaintenancesPaginationTraits.h>
 #include <aws/opensearch/model/ListDomainsForPackagePaginationTraits.h>
+#include <aws/opensearch/model/ListIngestionJobsPaginationTraits.h>
+#include <aws/opensearch/model/ListIngestionStreamsPaginationTraits.h>
 #include <aws/opensearch/model/ListInstanceTypeDetailsPaginationTraits.h>
 #include <aws/opensearch/model/ListPackagesForDomainPaginationTraits.h>
 #include <aws/opensearch/model/ListScheduledActionsPaginationTraits.h>
@@ -56,6 +58,12 @@ using ListDomainMaintenancesPaginator =
 using ListDomainsForPackagePaginator =
     Aws::Utils::Pagination::Paginator<OpenSearchServiceClient, Model::ListDomainsForPackageRequest,
                                       Pagination::ListDomainsForPackagePaginationTraits<OpenSearchServiceClient>>;
+using ListIngestionJobsPaginator =
+    Aws::Utils::Pagination::Paginator<OpenSearchServiceClient, Model::ListIngestionJobsRequest,
+                                      Pagination::ListIngestionJobsPaginationTraits<OpenSearchServiceClient>>;
+using ListIngestionStreamsPaginator =
+    Aws::Utils::Pagination::Paginator<OpenSearchServiceClient, Model::ListIngestionStreamsRequest,
+                                      Pagination::ListIngestionStreamsPaginationTraits<OpenSearchServiceClient>>;
 using ListInstanceTypeDetailsPaginator =
     Aws::Utils::Pagination::Paginator<OpenSearchServiceClient, Model::ListInstanceTypeDetailsRequest,
                                       Pagination::ListInstanceTypeDetailsPaginationTraits<OpenSearchServiceClient>>;

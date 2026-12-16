@@ -134,6 +134,23 @@ class OAuthCredentialProvider {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Scope discovery is not supported for outbound authentication from a harness
+   * to an AgentCore Gateway.</p>
+   */
+  inline bool GetEnableScopeDiscovery() const { return m_enableScopeDiscovery; }
+  inline bool EnableScopeDiscoveryHasBeenSet() const { return m_enableScopeDiscoveryHasBeenSet; }
+  inline void SetEnableScopeDiscovery(bool value) {
+    m_enableScopeDiscoveryHasBeenSet = true;
+    m_enableScopeDiscovery = value;
+  }
+  inline OAuthCredentialProvider& WithEnableScopeDiscovery(bool value) {
+    SetEnableScopeDiscovery(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_providerArn;
 
@@ -144,11 +161,14 @@ class OAuthCredentialProvider {
   OAuthGrantType m_grantType{OAuthGrantType::NOT_SET};
 
   Aws::String m_defaultReturnUrl;
+
+  bool m_enableScopeDiscovery{false};
   bool m_providerArnHasBeenSet = false;
   bool m_scopesHasBeenSet = false;
   bool m_customParametersHasBeenSet = false;
   bool m_grantTypeHasBeenSet = false;
   bool m_defaultReturnUrlHasBeenSet = false;
+  bool m_enableScopeDiscoveryHasBeenSet = false;
 };
 
 }  // namespace Model

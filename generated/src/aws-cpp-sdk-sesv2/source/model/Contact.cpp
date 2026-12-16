@@ -41,9 +41,22 @@ Contact& Contact::operator=(JsonView jsonValue) {
     m_unsubscribeAll = jsonValue.GetBool("UnsubscribeAll");
     m_unsubscribeAllHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AttributesData")) {
+    m_attributesData = jsonValue.GetString("AttributesData");
+    m_attributesDataHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("LastUpdatedTimestamp")) {
     m_lastUpdatedTimestamp = jsonValue.GetDouble("LastUpdatedTimestamp");
     m_lastUpdatedTimestampHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ContactExpiryTime")) {
+    m_contactExpiryTime = jsonValue.GetDouble("ContactExpiryTime");
+    m_contactExpiryTimeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("DefaultSubscriptionStatus")) {
+    m_defaultSubscriptionStatus = DefaultContactSubscriptionStatusMapper::GetDefaultContactSubscriptionStatusForName(
+        jsonValue.GetString("DefaultSubscriptionStatus"));
+    m_defaultSubscriptionStatusHasBeenSet = true;
   }
   return *this;
 }
@@ -77,8 +90,21 @@ JsonValue Contact::Jsonize() const {
     payload.WithBool("UnsubscribeAll", m_unsubscribeAll);
   }
 
+  if (m_attributesDataHasBeenSet) {
+    payload.WithString("AttributesData", m_attributesData);
+  }
+
   if (m_lastUpdatedTimestampHasBeenSet) {
     payload.WithDouble("LastUpdatedTimestamp", m_lastUpdatedTimestamp.SecondsWithMSPrecision());
+  }
+
+  if (m_contactExpiryTimeHasBeenSet) {
+    payload.WithDouble("ContactExpiryTime", m_contactExpiryTime.SecondsWithMSPrecision());
+  }
+
+  if (m_defaultSubscriptionStatusHasBeenSet) {
+    payload.WithString("DefaultSubscriptionStatus",
+                       DefaultContactSubscriptionStatusMapper::GetNameForDefaultContactSubscriptionStatus(m_defaultSubscriptionStatus));
   }
 
   return payload;

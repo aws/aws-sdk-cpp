@@ -50,24 +50,6 @@ class ThrottlingException {
 
   ///@{
   /**
-   * <p>The code associated with the quota.</p>
-   */
-  inline const Aws::String& GetQuotaCode() const { return m_quotaCode; }
-  inline bool QuotaCodeHasBeenSet() const { return m_quotaCodeHasBeenSet; }
-  template <typename QuotaCodeT = Aws::String>
-  void SetQuotaCode(QuotaCodeT&& value) {
-    m_quotaCodeHasBeenSet = true;
-    m_quotaCode = std::forward<QuotaCodeT>(value);
-  }
-  template <typename QuotaCodeT = Aws::String>
-  ThrottlingException& WithQuotaCode(QuotaCodeT&& value) {
-    SetQuotaCode(std::forward<QuotaCodeT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Identifies the originating service.</p>
    */
   inline const Aws::String& GetServiceCode() const { return m_serviceCode; }
@@ -83,15 +65,33 @@ class ThrottlingException {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The code associated with the quota.</p>
+   */
+  inline const Aws::String& GetQuotaCode() const { return m_quotaCode; }
+  inline bool QuotaCodeHasBeenSet() const { return m_quotaCodeHasBeenSet; }
+  template <typename QuotaCodeT = Aws::String>
+  void SetQuotaCode(QuotaCodeT&& value) {
+    m_quotaCodeHasBeenSet = true;
+    m_quotaCode = std::forward<QuotaCodeT>(value);
+  }
+  template <typename QuotaCodeT = Aws::String>
+  ThrottlingException& WithQuotaCode(QuotaCodeT&& value) {
+    SetQuotaCode(std::forward<QuotaCodeT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_message;
 
-  Aws::String m_quotaCode;
-
   Aws::String m_serviceCode;
+
+  Aws::String m_quotaCode;
   bool m_messageHasBeenSet = false;
-  bool m_quotaCodeHasBeenSet = false;
   bool m_serviceCodeHasBeenSet = false;
+  bool m_quotaCodeHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -68,12 +68,34 @@ class CaseEntry {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The unique identifier of the case. Use this field to reference the case; it
+   * is stable and unique.</p>
+   */
+  inline const Aws::String& GetCaseReferenceId() const { return m_caseReferenceId; }
+  inline bool CaseReferenceIdHasBeenSet() const { return m_caseReferenceIdHasBeenSet; }
+  template <typename CaseReferenceIdT = Aws::String>
+  void SetCaseReferenceId(CaseReferenceIdT&& value) {
+    m_caseReferenceIdHasBeenSet = true;
+    m_caseReferenceId = std::forward<CaseReferenceIdT>(value);
+  }
+  template <typename CaseReferenceIdT = Aws::String>
+  CaseEntry& WithCaseReferenceId(CaseReferenceIdT&& value) {
+    SetCaseReferenceId(std::forward<CaseReferenceIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_caseId;
 
   Aws::String m_caseReferenceNumber;
+
+  Aws::String m_caseReferenceId;
   bool m_caseIdHasBeenSet = false;
   bool m_caseReferenceNumberHasBeenSet = false;
+  bool m_caseReferenceIdHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -4823,6 +4823,12 @@
                     "traits": {
                         "smithy.api#enumValue": "eusc-de-east-1"
                     }
+                },
+                "sa_west_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sa-west-1"
+                    }
                 }
             },
             "traits": {
@@ -11287,6 +11293,12 @@
                     "method": "GET",
                     "uri": "/2013-04-01/hostedzonesbyvpc",
                     "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "HostedZoneSummaries",
+                    "pageSize": "MaxItems"
                 }
             }
         },
@@ -14001,6 +14013,12 @@
                     "traits": {
                         "smithy.api#enumValue": "eusc-de-east-1"
                     }
+                },
+                "sa_west_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sa-west-1"
+                    }
                 }
             },
             "traits": {
@@ -15933,6 +15951,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "eusc-de-east-1"
+                    }
+                },
+                "sa_west_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sa-west-1"
                     }
                 }
             },

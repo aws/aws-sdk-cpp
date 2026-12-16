@@ -72,7 +72,7 @@ class DeleteContactDataRequest : public ConnectRequest {
   ///@{
   /**
    * <p>The categories of PII to redact from the contact. Specify one or more of the
-   * following values:</p> <ul> <li> <p> <code>CUSTOMER_ENDPOINT</code> – The
+   * following values:</p> <ul> <li> <p> <code>CUSTOMER_ENDPOINT</code> �� The
    * customer's contact endpoint.</p> </li> <li> <p>
    * <code>ADDITIONAL_EMAIL_RECIPIENTS</code> – Additional recipients on an email
    * contact (email channel only).</p> </li> <li> <p> <code>EMAIL_SUBJECT</code> –

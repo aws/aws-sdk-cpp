@@ -261,6 +261,8 @@
 #include <aws/observabilityadmin/model/UpdateTelemetryRuleRequest.h>
 #include <aws/observabilityadmin/model/UpdateTelemetryRuleResult.h>
 #include <aws/observabilityadmin/model/VPCFlowLogParameters.h>
+#include <aws/observabilityadmin/model/VPCFlowLogTagFieldResourceType.h>
+#include <aws/observabilityadmin/model/VPCFlowLogTagFieldSpecification.h>
 #include <aws/observabilityadmin/model/ValidateTelemetryPipelineConfigurationRequest.h>
 #include <aws/observabilityadmin/model/ValidateTelemetryPipelineConfigurationResult.h>
 #include <aws/observabilityadmin/model/ValidationError.h>

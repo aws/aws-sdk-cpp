@@ -809,6 +809,9 @@ void S3CrtClient::InitCommonCrtRequestOption(CrtRequestCallbackUserData* userDat
   if (request) {
     httpRequest = CreateHttpRequest(uri, method, request->GetResponseStreamFactory());
     BuildHttpRequest(*request, httpRequest);
+    smithy::interceptor::InterceptorContext context{*request};
+    context.SetTransmitRequest(httpRequest);
+    GetUserAgentInterceptor()->ModifyBeforeSigning(context);
   } else {
     httpRequest = CreateHttpRequest(uri, method, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
   }

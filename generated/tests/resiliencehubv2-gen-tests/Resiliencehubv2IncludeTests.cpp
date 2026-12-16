@@ -55,6 +55,10 @@
 #include <aws/resiliencehubv2/model/CreateSystemResult.h>
 #include <aws/resiliencehubv2/model/CreateTestRequest.h>
 #include <aws/resiliencehubv2/model/CreateTestResult.h>
+#include <aws/resiliencehubv2/model/CreateTestTemplateRequest.h>
+#include <aws/resiliencehubv2/model/CreateTestTemplateResult.h>
+#include <aws/resiliencehubv2/model/CreateTestTemplateVersionRequest.h>
+#include <aws/resiliencehubv2/model/CreateTestTemplateVersionResult.h>
 #include <aws/resiliencehubv2/model/CreateUserJourneyRequest.h>
 #include <aws/resiliencehubv2/model/CreateUserJourneyResult.h>
 #include <aws/resiliencehubv2/model/CrossAccountRole.h>
@@ -77,6 +81,8 @@
 #include <aws/resiliencehubv2/model/DeleteTestResult.h>
 #include <aws/resiliencehubv2/model/DeleteTestSourcesRequest.h>
 #include <aws/resiliencehubv2/model/DeleteTestSourcesResult.h>
+#include <aws/resiliencehubv2/model/DeleteTestTemplateRequest.h>
+#include <aws/resiliencehubv2/model/DeleteTestTemplateResult.h>
 #include <aws/resiliencehubv2/model/DeleteUserJourneyRequest.h>
 #include <aws/resiliencehubv2/model/DeleteUserJourneyResult.h>
 #include <aws/resiliencehubv2/model/DependencyCriticality.h>
@@ -218,6 +224,9 @@
 #include <aws/resiliencehubv2/model/ListTestSourcesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestSourcesRequest.h>
 #include <aws/resiliencehubv2/model/ListTestSourcesResult.h>
+#include <aws/resiliencehubv2/model/ListTestTemplateVersionsPaginationTraits.h>
+#include <aws/resiliencehubv2/model/ListTestTemplateVersionsRequest.h>
+#include <aws/resiliencehubv2/model/ListTestTemplateVersionsResult.h>
 #include <aws/resiliencehubv2/model/ListTestTemplatesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestTemplatesRequest.h>
 #include <aws/resiliencehubv2/model/ListTestTemplatesResult.h>
@@ -355,6 +364,8 @@
 #include <aws/resiliencehubv2/model/TargetSource.h>
 #include <aws/resiliencehubv2/model/Test.h>
 #include <aws/resiliencehubv2/model/TestAction.h>
+#include <aws/resiliencehubv2/model/TestBoundary.h>
+#include <aws/resiliencehubv2/model/TestEvaluationCriteria.h>
 #include <aws/resiliencehubv2/model/TestRun.h>
 #include <aws/resiliencehubv2/model/TestRunDependencySource.h>
 #include <aws/resiliencehubv2/model/TestRunDependencySummary.h>
@@ -382,8 +393,13 @@
 #include <aws/resiliencehubv2/model/TestSourceType.h>
 #include <aws/resiliencehubv2/model/TestSummary.h>
 #include <aws/resiliencehubv2/model/TestTemplate.h>
+#include <aws/resiliencehubv2/model/TestTemplateActionInput.h>
+#include <aws/resiliencehubv2/model/TestTemplateEvaluationCriteria.h>
 #include <aws/resiliencehubv2/model/TestTemplateParameter.h>
+#include <aws/resiliencehubv2/model/TestTemplateSource.h>
 #include <aws/resiliencehubv2/model/TestTemplateSummary.h>
+#include <aws/resiliencehubv2/model/TestTemplateTestBoundary.h>
+#include <aws/resiliencehubv2/model/TestTemplateVersionSummary.h>
 #include <aws/resiliencehubv2/model/TestingRecommendation.h>
 #include <aws/resiliencehubv2/model/ThrottlingException.h>
 #include <aws/resiliencehubv2/model/TopologyType.h>
@@ -405,6 +421,8 @@
 #include <aws/resiliencehubv2/model/UpdateSystemResult.h>
 #include <aws/resiliencehubv2/model/UpdateTestRequest.h>
 #include <aws/resiliencehubv2/model/UpdateTestResult.h>
+#include <aws/resiliencehubv2/model/UpdateTestTemplateRequest.h>
+#include <aws/resiliencehubv2/model/UpdateTestTemplateResult.h>
 #include <aws/resiliencehubv2/model/UpdateUserJourneyRequest.h>
 #include <aws/resiliencehubv2/model/UpdateUserJourneyResult.h>
 #include <aws/resiliencehubv2/model/UserJourney.h>

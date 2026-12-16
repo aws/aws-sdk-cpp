@@ -72,7 +72,7 @@ class PaymentTokenResponseOutput {
 
   ///@{
   /**
-   * <p>The Stripe restricted key that the credential provider stores.</p>
+   * <p>The Stripe token response, containing the Stripe restricted key.</p>
    */
   inline const StripeTokenResponseOutput& GetStripeTokenResponse() const { return m_stripeTokenResponse; }
   inline bool StripeTokenResponseHasBeenSet() const { return m_stripeTokenResponseHasBeenSet; }
@@ -90,8 +90,8 @@ class PaymentTokenResponseOutput {
 
   ///@{
   /**
-   * <p>The short-lived PayPal OAuth2 access token and the environment it is valid
-   * in.</p>
+   * <p>The PayPal token response, containing a short-lived OAuth 2.0 access token
+   * and its PayPal environment.</p>
    */
   inline const PayPalTokenResponseOutput& GetPayPalTokenResponse() const { return m_payPalTokenResponse; }
   inline bool PayPalTokenResponseHasBeenSet() const { return m_payPalTokenResponseHasBeenSet; }

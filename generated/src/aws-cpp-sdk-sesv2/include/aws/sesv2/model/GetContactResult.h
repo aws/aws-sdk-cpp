@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/DefaultContactSubscriptionStatus.h>
 #include <aws/sesv2/model/TopicPreference.h>
 
 #include <utility>
@@ -66,8 +67,9 @@ class GetContactResult {
 
   ///@{
   /**
-   * <p>The contact's preference for being opted-in to or opted-out of a
-   * topic.&gt;</p>
+   * <p>The contact's preference for being opted-in to or opted-out of a topic. This
+   * list doesn't include topics whose <code>SubscriptionManagement</code> is
+   * <code>DISABLED</code>.</p>
    */
   inline const Aws::Vector<TopicPreference>& GetTopicPreferences() const { return m_topicPreferences; }
   template <typename TopicPreferencesT = Aws::Vector<TopicPreference>>
@@ -90,7 +92,9 @@ class GetContactResult {
 
   ///@{
   /**
-   * <p>The default topic preferences applied to the contact.</p>
+   * <p>The default topic preferences applied to the contact. This list doesn't
+   * include topics whose <code>SubscriptionManagement</code> is
+   * <code>DISABLED</code>.</p>
    */
   inline const Aws::Vector<TopicPreference>& GetTopicDefaultPreferences() const { return m_topicDefaultPreferences; }
   template <typename TopicDefaultPreferencesT = Aws::Vector<TopicPreference>>
@@ -179,6 +183,41 @@ class GetContactResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The time at or after which Amazon SES deletes the contact, unless the contact
+   * opts in to a topic or you set <code>DefaultSubscriptionStatus</code> to
+   * <code>INHERIT</code>. If this value is absent, Amazon SES doesn't delete the
+   * contact.</p>
+   */
+  inline const Aws::Utils::DateTime& GetContactExpiryTime() const { return m_contactExpiryTime; }
+  template <typename ContactExpiryTimeT = Aws::Utils::DateTime>
+  void SetContactExpiryTime(ContactExpiryTimeT&& value) {
+    m_contactExpiryTimeHasBeenSet = true;
+    m_contactExpiryTime = std::forward<ContactExpiryTimeT>(value);
+  }
+  template <typename ContactExpiryTimeT = Aws::Utils::DateTime>
+  GetContactResult& WithContactExpiryTime(ContactExpiryTimeT&& value) {
+    SetContactExpiryTime(std::forward<ContactExpiryTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The default subscription status of the contact.</p>
+   */
+  inline DefaultContactSubscriptionStatus GetDefaultSubscriptionStatus() const { return m_defaultSubscriptionStatus; }
+  inline void SetDefaultSubscriptionStatus(DefaultContactSubscriptionStatus value) {
+    m_defaultSubscriptionStatusHasBeenSet = true;
+    m_defaultSubscriptionStatus = value;
+  }
+  inline GetContactResult& WithDefaultSubscriptionStatus(DefaultContactSubscriptionStatus value) {
+    SetDefaultSubscriptionStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -211,6 +250,10 @@ class GetContactResult {
 
   Aws::Utils::DateTime m_lastUpdatedTimestamp{};
 
+  Aws::Utils::DateTime m_contactExpiryTime{};
+
+  DefaultContactSubscriptionStatus m_defaultSubscriptionStatus{DefaultContactSubscriptionStatus::NOT_SET};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_contactListNameHasBeenSet = false;
@@ -221,6 +264,8 @@ class GetContactResult {
   bool m_attributesDataHasBeenSet = false;
   bool m_createdTimestampHasBeenSet = false;
   bool m_lastUpdatedTimestampHasBeenSet = false;
+  bool m_contactExpiryTimeHasBeenSet = false;
+  bool m_defaultSubscriptionStatusHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

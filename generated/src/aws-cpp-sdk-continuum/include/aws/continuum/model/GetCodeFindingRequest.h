@@ -33,7 +33,7 @@ class GetCodeFindingRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The environment that owns the finding.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -51,7 +51,7 @@ class GetCodeFindingRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the finding to retrieve.</p>
+   * <p>The identifier of the finding.</p>
    */
   inline const Aws::String& GetFindingId() const { return m_findingId; }
   inline bool FindingIdHasBeenSet() const { return m_findingIdHasBeenSet; }

@@ -23,7 +23,7 @@ namespace Model {
 /**
  * <p>Use this processor to rename keys in a log event.</p> <p>For more information
  * about this processor including examples, see <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys">
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys">
  * renameKeys</a> in the <i>CloudWatch Logs User Guide</i>.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/RenameKeys">AWS API

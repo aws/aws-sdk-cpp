@@ -39,7 +39,7 @@ class GetCollectorDataAccessAuthorizationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The AWS account that owns the Collector.</p>
+   * <p>The identifier of the account.</p>
    */
   inline const Aws::String& GetAccountId() const { return m_accountId; }
   inline bool AccountIdHasBeenSet() const { return m_accountIdHasBeenSet; }
@@ -57,7 +57,7 @@ class GetCollectorDataAccessAuthorizationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the Collector.</p>
+   * <p>The identifier of the collector.</p>
    */
   inline const Aws::String& GetCollectorId() const { return m_collectorId; }
   inline bool CollectorIdHasBeenSet() const { return m_collectorIdHasBeenSet; }
@@ -75,9 +75,7 @@ class GetCollectorDataAccessAuthorizationRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The full ARN of the Environment requesting the Collector's data. The
-   * Environment must be in the caller's account. Continuum supplies this value as
-   * the continuum:EnvironmentArn condition key.</p>
+   * <p>The Amazon Resource Name (ARN) of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentArn() const { return m_environmentArn; }
   inline bool EnvironmentArnHasBeenSet() const { return m_environmentArnHasBeenSet; }

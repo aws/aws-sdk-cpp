@@ -338,7 +338,9 @@ class ImageBuilder {
   ///@}
 
   ///@{
-
+  /**
+   * <p>The network details for the image builder.</p>
+   */
   inline const NetworkAccessConfiguration& GetNetworkAccessConfiguration() const { return m_networkAccessConfiguration; }
   inline bool NetworkAccessConfigurationHasBeenSet() const { return m_networkAccessConfigurationHasBeenSet; }
   template <typename NetworkAccessConfigurationT = NetworkAccessConfiguration>
@@ -443,23 +445,6 @@ class ImageBuilder {
 
   ///@{
   /**
-   * <p>Indicates whether the image builder is using the latest WorkSpaces
-   * Applications agent version or not.</p>
-   */
-  inline LatestAppstreamAgentVersion GetLatestAppstreamAgentVersion() const { return m_latestAppstreamAgentVersion; }
-  inline bool LatestAppstreamAgentVersionHasBeenSet() const { return m_latestAppstreamAgentVersionHasBeenSet; }
-  inline void SetLatestAppstreamAgentVersion(LatestAppstreamAgentVersion value) {
-    m_latestAppstreamAgentVersionHasBeenSet = true;
-    m_latestAppstreamAgentVersion = value;
-  }
-  inline ImageBuilder& WithLatestAppstreamAgentVersion(LatestAppstreamAgentVersion value) {
-    SetLatestAppstreamAgentVersion(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled
    * for the image builder.</p>
    */
@@ -471,6 +456,23 @@ class ImageBuilder {
   }
   inline ImageBuilder& WithDisableIMDSV1(bool value) {
     SetDisableIMDSV1(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether the image builder is using the latest WorkSpaces
+   * Applications agent version or not.</p>
+   */
+  inline LatestAppstreamAgentVersion GetLatestAppstreamAgentVersion() const { return m_latestAppstreamAgentVersion; }
+  inline bool LatestAppstreamAgentVersionHasBeenSet() const { return m_latestAppstreamAgentVersionHasBeenSet; }
+  inline void SetLatestAppstreamAgentVersion(LatestAppstreamAgentVersion value) {
+    m_latestAppstreamAgentVersionHasBeenSet = true;
+    m_latestAppstreamAgentVersion = value;
+  }
+  inline ImageBuilder& WithLatestAppstreamAgentVersion(LatestAppstreamAgentVersion value) {
+    SetLatestAppstreamAgentVersion(value);
     return *this;
   }
   ///@}
@@ -532,9 +534,9 @@ class ImageBuilder {
 
   VolumeConfig m_rootVolumeConfig;
 
-  LatestAppstreamAgentVersion m_latestAppstreamAgentVersion{LatestAppstreamAgentVersion::NOT_SET};
-
   bool m_disableIMDSV1{false};
+
+  LatestAppstreamAgentVersion m_latestAppstreamAgentVersion{LatestAppstreamAgentVersion::NOT_SET};
 
   ImageBuilderAgentAccessConfig m_agentAccessConfig;
   bool m_nameHasBeenSet = false;
@@ -556,8 +558,8 @@ class ImageBuilder {
   bool m_appstreamAgentVersionHasBeenSet = false;
   bool m_accessEndpointsHasBeenSet = false;
   bool m_rootVolumeConfigHasBeenSet = false;
-  bool m_latestAppstreamAgentVersionHasBeenSet = false;
   bool m_disableIMDSV1HasBeenSet = false;
+  bool m_latestAppstreamAgentVersionHasBeenSet = false;
   bool m_agentAccessConfigHasBeenSet = false;
 };
 

@@ -30,6 +30,30 @@ TestTemplateSummary& TestTemplateSummary::operator=(JsonView jsonValue) {
     m_description = jsonValue.GetString("description");
     m_descriptionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("testBoundary")) {
+    m_testBoundary = TestTemplateTestBoundaryMapper::GetTestTemplateTestBoundaryForName(jsonValue.GetString("testBoundary"));
+    m_testBoundaryHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("latestVersion")) {
+    m_latestVersion = jsonValue.GetString("latestVersion");
+    m_latestVersionHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("source")) {
+    m_source = TestTemplateSourceMapper::GetTestTemplateSourceForName(jsonValue.GetString("source"));
+    m_sourceHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("createdAt")) {
+    m_createdAt = jsonValue.GetDouble("createdAt");
+    m_createdAtHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("sharingEnabled")) {
+    m_sharingEnabled = jsonValue.GetBool("sharingEnabled");
+    m_sharingEnabledHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("organizationId")) {
+    m_organizationId = jsonValue.GetString("organizationId");
+    m_organizationIdHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +70,30 @@ JsonValue TestTemplateSummary::Jsonize() const {
 
   if (m_descriptionHasBeenSet) {
     payload.WithString("description", m_description);
+  }
+
+  if (m_testBoundaryHasBeenSet) {
+    payload.WithString("testBoundary", TestTemplateTestBoundaryMapper::GetNameForTestTemplateTestBoundary(m_testBoundary));
+  }
+
+  if (m_latestVersionHasBeenSet) {
+    payload.WithString("latestVersion", m_latestVersion);
+  }
+
+  if (m_sourceHasBeenSet) {
+    payload.WithString("source", TestTemplateSourceMapper::GetNameForTestTemplateSource(m_source));
+  }
+
+  if (m_createdAtHasBeenSet) {
+    payload.WithDouble("createdAt", m_createdAt.SecondsWithMSPrecision());
+  }
+
+  if (m_sharingEnabledHasBeenSet) {
+    payload.WithBool("sharingEnabled", m_sharingEnabled);
+  }
+
+  if (m_organizationIdHasBeenSet) {
+    payload.WithString("organizationId", m_organizationId);
   }
 
   return payload;

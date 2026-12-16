@@ -30,22 +30,6 @@ class EnrollmentFlagsV2 {
 
   ///@{
   /**
-   * <p>Allow renewal using the same key.</p>
-   */
-  inline bool GetEnableKeyReuseOnNtTokenKeysetStorageFull() const { return m_enableKeyReuseOnNtTokenKeysetStorageFull; }
-  inline bool EnableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet() const { return m_enableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet; }
-  inline void SetEnableKeyReuseOnNtTokenKeysetStorageFull(bool value) {
-    m_enableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet = true;
-    m_enableKeyReuseOnNtTokenKeysetStorageFull = value;
-  }
-  inline EnrollmentFlagsV2& WithEnableKeyReuseOnNtTokenKeysetStorageFull(bool value) {
-    SetEnableKeyReuseOnNtTokenKeysetStorageFull(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Include symmetric algorithms allowed by the subject.</p>
    */
   inline bool GetIncludeSymmetricAlgorithms() const { return m_includeSymmetricAlgorithms; }
@@ -56,6 +40,39 @@ class EnrollmentFlagsV2 {
   }
   inline EnrollmentFlagsV2& WithIncludeSymmetricAlgorithms(bool value) {
     SetIncludeSymmetricAlgorithms(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Require user interaction when the subject is enrolled and the private key
+   * associated with the certificate is used.</p>
+   */
+  inline bool GetUserInteractionRequired() const { return m_userInteractionRequired; }
+  inline bool UserInteractionRequiredHasBeenSet() const { return m_userInteractionRequiredHasBeenSet; }
+  inline void SetUserInteractionRequired(bool value) {
+    m_userInteractionRequiredHasBeenSet = true;
+    m_userInteractionRequired = value;
+  }
+  inline EnrollmentFlagsV2& WithUserInteractionRequired(bool value) {
+    SetUserInteractionRequired(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Delete expired or revoked certificates instead of archiving them.</p>
+   */
+  inline bool GetRemoveInvalidCertificateFromPersonalStore() const { return m_removeInvalidCertificateFromPersonalStore; }
+  inline bool RemoveInvalidCertificateFromPersonalStoreHasBeenSet() const { return m_removeInvalidCertificateFromPersonalStoreHasBeenSet; }
+  inline void SetRemoveInvalidCertificateFromPersonalStore(bool value) {
+    m_removeInvalidCertificateFromPersonalStoreHasBeenSet = true;
+    m_removeInvalidCertificateFromPersonalStore = value;
+  }
+  inline EnrollmentFlagsV2& WithRemoveInvalidCertificateFromPersonalStore(bool value) {
+    SetRemoveInvalidCertificateFromPersonalStore(value);
     return *this;
   }
   ///@}
@@ -81,51 +98,34 @@ class EnrollmentFlagsV2 {
 
   ///@{
   /**
-   * <p>Delete expired or revoked certificates instead of archiving them.</p>
+   * <p>Allow renewal using the same key.</p>
    */
-  inline bool GetRemoveInvalidCertificateFromPersonalStore() const { return m_removeInvalidCertificateFromPersonalStore; }
-  inline bool RemoveInvalidCertificateFromPersonalStoreHasBeenSet() const { return m_removeInvalidCertificateFromPersonalStoreHasBeenSet; }
-  inline void SetRemoveInvalidCertificateFromPersonalStore(bool value) {
-    m_removeInvalidCertificateFromPersonalStoreHasBeenSet = true;
-    m_removeInvalidCertificateFromPersonalStore = value;
+  inline bool GetEnableKeyReuseOnNtTokenKeysetStorageFull() const { return m_enableKeyReuseOnNtTokenKeysetStorageFull; }
+  inline bool EnableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet() const { return m_enableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet; }
+  inline void SetEnableKeyReuseOnNtTokenKeysetStorageFull(bool value) {
+    m_enableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet = true;
+    m_enableKeyReuseOnNtTokenKeysetStorageFull = value;
   }
-  inline EnrollmentFlagsV2& WithRemoveInvalidCertificateFromPersonalStore(bool value) {
-    SetRemoveInvalidCertificateFromPersonalStore(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>Require user interaction when the subject is enrolled and the private key
-   * associated with the certificate is used.</p>
-   */
-  inline bool GetUserInteractionRequired() const { return m_userInteractionRequired; }
-  inline bool UserInteractionRequiredHasBeenSet() const { return m_userInteractionRequiredHasBeenSet; }
-  inline void SetUserInteractionRequired(bool value) {
-    m_userInteractionRequiredHasBeenSet = true;
-    m_userInteractionRequired = value;
-  }
-  inline EnrollmentFlagsV2& WithUserInteractionRequired(bool value) {
-    SetUserInteractionRequired(value);
+  inline EnrollmentFlagsV2& WithEnableKeyReuseOnNtTokenKeysetStorageFull(bool value) {
+    SetEnableKeyReuseOnNtTokenKeysetStorageFull(value);
     return *this;
   }
   ///@}
  private:
-  bool m_enableKeyReuseOnNtTokenKeysetStorageFull{false};
-
   bool m_includeSymmetricAlgorithms{false};
 
-  bool m_noSecurityExtension{false};
+  bool m_userInteractionRequired{false};
 
   bool m_removeInvalidCertificateFromPersonalStore{false};
 
-  bool m_userInteractionRequired{false};
-  bool m_enableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet = false;
+  bool m_noSecurityExtension{false};
+
+  bool m_enableKeyReuseOnNtTokenKeysetStorageFull{false};
   bool m_includeSymmetricAlgorithmsHasBeenSet = false;
-  bool m_noSecurityExtensionHasBeenSet = false;
-  bool m_removeInvalidCertificateFromPersonalStoreHasBeenSet = false;
   bool m_userInteractionRequiredHasBeenSet = false;
+  bool m_removeInvalidCertificateFromPersonalStoreHasBeenSet = false;
+  bool m_noSecurityExtensionHasBeenSet = false;
+  bool m_enableKeyReuseOnNtTokenKeysetStorageFullHasBeenSet = false;
 };
 
 }  // namespace Model

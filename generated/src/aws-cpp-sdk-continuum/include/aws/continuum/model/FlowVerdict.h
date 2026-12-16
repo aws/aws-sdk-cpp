@@ -35,7 +35,7 @@ class FlowVerdict {
 
   ///@{
   /**
-   * <p>Identifier of the attack flow assessed.</p>
+   * <p>The identifier of the flow.</p>
    */
   inline const Aws::String& GetFlowId() const { return m_flowId; }
   inline bool FlowIdHasBeenSet() const { return m_flowIdHasBeenSet; }
@@ -53,7 +53,7 @@ class FlowVerdict {
 
   ///@{
   /**
-   * <p>Outcome for this flow.</p>
+   * <p>The verdict.</p>
    */
   inline FlowVerdictValue GetVerdict() const { return m_verdict; }
   inline bool VerdictHasBeenSet() const { return m_verdictHasBeenSet; }
@@ -69,7 +69,7 @@ class FlowVerdict {
 
   ///@{
   /**
-   * <p>Confidence in this flow's verdict. Absent when out of range.</p>
+   * <p>The confidence.</p>
    */
   inline double GetConfidence() const { return m_confidence; }
   inline bool ConfidenceHasBeenSet() const { return m_confidenceHasBeenSet; }
@@ -85,7 +85,7 @@ class FlowVerdict {
 
   ///@{
   /**
-   * <p>Citations supporting the verdict.</p>
+   * <p>The evidence.</p>
    */
   inline const Aws::Vector<Aws::String>& GetEvidence() const { return m_evidence; }
   inline bool EvidenceHasBeenSet() const { return m_evidenceHasBeenSet; }

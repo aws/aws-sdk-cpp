@@ -31,8 +31,9 @@ class ListPurchaseOptionsResult {
 
   ///@{
   /**
-   * <p>The purchase options available to you. Each option is either an offer for a
-   * single product or an offer set spanning multiple products.</p>
+   * <p>The purchase options available to you. Each option is an offer for a single
+   * product, an offer set spanning multiple products, or a principal offer whose
+   * terms apply across multiple products.</p>
    */
   inline const Aws::Vector<PurchaseOptionSummary>& GetPurchaseOptions() const { return m_purchaseOptions; }
   template <typename PurchaseOptionsT = Aws::Vector<PurchaseOptionSummary>>

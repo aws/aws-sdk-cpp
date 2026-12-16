@@ -20,7 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>The agent that produced an artifact.</p><p><h3>See Also:</h3>   <a
+ * <p>The issue Artifact Producer Summary.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssueArtifactProducerSummary">AWS
  * API Reference</a></p>
  */
@@ -33,7 +33,7 @@ class IssueArtifactProducerSummary {
 
   ///@{
   /**
-   * <p>Stable producer name, such as ContinuumValidation.</p>
+   * <p>The agent.</p>
    */
   inline const Aws::String& GetAgent() const { return m_agent; }
   inline bool AgentHasBeenSet() const { return m_agentHasBeenSet; }

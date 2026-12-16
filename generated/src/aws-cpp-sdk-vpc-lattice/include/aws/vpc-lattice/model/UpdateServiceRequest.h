@@ -103,6 +103,26 @@ class UpdateServiceRequest : public VPCLatticeRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can
+   * take, including a streamed response, before VPC Lattice ends it. The valid range
+   * is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the
+   * default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS
+   * listeners and has no effect on TLS passthrough listeners.</p>
+   */
+  inline int GetMaxRequestDurationSeconds() const { return m_maxRequestDurationSeconds; }
+  inline bool MaxRequestDurationSecondsHasBeenSet() const { return m_maxRequestDurationSecondsHasBeenSet; }
+  inline void SetMaxRequestDurationSeconds(int value) {
+    m_maxRequestDurationSecondsHasBeenSet = true;
+    m_maxRequestDurationSeconds = value;
+  }
+  inline UpdateServiceRequest& WithMaxRequestDurationSeconds(int value) {
+    SetMaxRequestDurationSeconds(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_serviceIdentifier;
 
@@ -111,10 +131,13 @@ class UpdateServiceRequest : public VPCLatticeRequest {
   AuthType m_authType{AuthType::NOT_SET};
 
   int m_idleTimeoutSeconds{0};
+
+  int m_maxRequestDurationSeconds{0};
   bool m_serviceIdentifierHasBeenSet = false;
   bool m_certificateArnHasBeenSet = false;
   bool m_authTypeHasBeenSet = false;
   bool m_idleTimeoutSecondsHasBeenSet = false;
+  bool m_maxRequestDurationSecondsHasBeenSet = false;
 };
 
 }  // namespace Model

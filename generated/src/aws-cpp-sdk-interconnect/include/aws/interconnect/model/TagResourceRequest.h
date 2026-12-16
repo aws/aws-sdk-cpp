@@ -33,7 +33,8 @@ class TagResourceRequest : public InterconnectRequest {
 
   ///@{
   /**
-   * <p>The ARN of the resource that should receive the new tags.</p>
+   * <p>The ARN of the resource that should receive the new tags.</p> <p>Currently
+   * this must be an ARN for a <a>Connection</a> resource.</p>
    */
   inline const Aws::String& GetArn() const { return m_arn; }
   inline bool ArnHasBeenSet() const { return m_arnHasBeenSet; }

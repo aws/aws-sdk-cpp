@@ -38,6 +38,8 @@
 #include <aws/lambda/model/CallbackSucceededDetails.h>
 #include <aws/lambda/model/CallbackTimedOutDetails.h>
 #include <aws/lambda/model/CallbackTimeoutException.h>
+#include <aws/lambda/model/CancelDurableExecutionJobRequest.h>
+#include <aws/lambda/model/CancelDurableExecutionJobResult.h>
 #include <aws/lambda/model/CapacityProvider.h>
 #include <aws/lambda/model/CapacityProviderConfig.h>
 #include <aws/lambda/model/CapacityProviderLimitExceededException.h>
@@ -115,6 +117,9 @@
 #include <aws/lambda/model/DocumentDBEventSourceConfig.h>
 #include <aws/lambda/model/DurableConfig.h>
 #include <aws/lambda/model/DurableExecutionAlreadyStartedException.h>
+#include <aws/lambda/model/DurableExecutionJob.h>
+#include <aws/lambda/model/DurableExecutionJobStatus.h>
+#include <aws/lambda/model/DurableExecutionJobType.h>
 #include <aws/lambda/model/EC2AccessDeniedException.h>
 #include <aws/lambda/model/EC2ThrottledException.h>
 #include <aws/lambda/model/EC2UnexpectedException.h>
@@ -183,6 +188,8 @@
 #include <aws/lambda/model/GetDurableExecutionHistoryPaginationTraits.h>
 #include <aws/lambda/model/GetDurableExecutionHistoryRequest.h>
 #include <aws/lambda/model/GetDurableExecutionHistoryResult.h>
+#include <aws/lambda/model/GetDurableExecutionJobRequest.h>
+#include <aws/lambda/model/GetDurableExecutionJobResult.h>
 #include <aws/lambda/model/GetDurableExecutionRequest.h>
 #include <aws/lambda/model/GetDurableExecutionResult.h>
 #include <aws/lambda/model/GetDurableExecutionStatePaginationTraits.h>
@@ -275,6 +282,9 @@
 #include <aws/lambda/model/ListCodeSigningConfigsPaginationTraits.h>
 #include <aws/lambda/model/ListCodeSigningConfigsRequest.h>
 #include <aws/lambda/model/ListCodeSigningConfigsResult.h>
+#include <aws/lambda/model/ListDurableExecutionJobsPaginationTraits.h>
+#include <aws/lambda/model/ListDurableExecutionJobsRequest.h>
+#include <aws/lambda/model/ListDurableExecutionJobsResult.h>
 #include <aws/lambda/model/ListDurableExecutionsByFunctionPaginationTraits.h>
 #include <aws/lambda/model/ListDurableExecutionsByFunctionRequest.h>
 #include <aws/lambda/model/ListDurableExecutionsByFunctionResult.h>
@@ -411,6 +421,10 @@
 #include <aws/lambda/model/StepSucceededDetails.h>
 #include <aws/lambda/model/StopDurableExecutionRequest.h>
 #include <aws/lambda/model/StopDurableExecutionResult.h>
+#include <aws/lambda/model/StopDurableExecutionsByFunctionDetails.h>
+#include <aws/lambda/model/StopDurableExecutionsByFunctionRequest.h>
+#include <aws/lambda/model/StopDurableExecutionsByFunctionResult.h>
+#include <aws/lambda/model/StopDurableExecutionsByFunctionStatusFilter.h>
 #include <aws/lambda/model/SubnetIPAddressLimitReachedException.h>
 #include <aws/lambda/model/SystemLogLevel.h>
 #include <aws/lambda/model/TagResourceRequest.h>

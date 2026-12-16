@@ -94,6 +94,8 @@
 #include <aws/cloudtrail-data/CloudTrailDataClient.h>
 #include <aws/cloudtrail/CloudTrailClient.h>
 #include <aws/cloudwatchomni/CloudWatchOmniClient.h>
+#include <aws/coda-access/CODAAccessClient.h>
+#include <aws/coda/CODAClient.h>
 #include <aws/codeartifact/CodeArtifactClient.h>
 #include <aws/codebuild/CodeBuildClient.h>
 #include <aws/codecatalyst/CodeCatalystClient.h>

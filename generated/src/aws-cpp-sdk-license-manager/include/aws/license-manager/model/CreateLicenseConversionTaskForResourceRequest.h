@@ -52,10 +52,11 @@ class CreateLicenseConversionTaskForResourceRequest : public LicenseManagerReque
 
   ///@{
   /**
-   * <p>Information that identifies the license type you are converting from. For the
-   * structure of the source license, see <a
+   * <p>Information that identifies the license type you are converting from. <p>For
+   * the structure of the source license, see <a
    * href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert
-   * a license type using the CLI </a> in the <i>License Manager User Guide</i>.</p>
+   * a license type using the CLI </a> in the <i> License Manager User
+   * Guide</i>.</p></p>
    */
   inline const LicenseConversionContext& GetSourceLicenseContext() const { return m_sourceLicenseContext; }
   inline bool SourceLicenseContextHasBeenSet() const { return m_sourceLicenseContextHasBeenSet; }
@@ -76,7 +77,7 @@ class CreateLicenseConversionTaskForResourceRequest : public LicenseManagerReque
    * <p>Information that identifies the license type you are converting to. For the
    * structure of the destination license, see <a
    * href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert
-   * a license type using the CLI </a> in the <i>License Manager User Guide</i>.</p>
+   * a license type using the CLI </a> in the <i> License Manager User Guide</i>.</p>
    */
   inline const LicenseConversionContext& GetDestinationLicenseContext() const { return m_destinationLicenseContext; }
   inline bool DestinationLicenseContextHasBeenSet() const { return m_destinationLicenseContextHasBeenSet; }

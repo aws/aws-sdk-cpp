@@ -10,7 +10,7 @@
 namespace Aws {
 namespace SageMaker {
 namespace Model {
-enum class AIRecommendationMetric { NOT_SET, ttft_ms, throughput, cost };
+enum class AIRecommendationMetric { NOT_SET, ttft_ms, throughput, cost, request_latency_ms, requests_per_second, cost_per_million_tokens };
 
 namespace AIRecommendationMetricMapper {
 AWS_SAGEMAKER_API AIRecommendationMetric GetAIRecommendationMetricForName(const Aws::String& name);

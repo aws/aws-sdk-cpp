@@ -113,7 +113,16 @@ class WebhookFilter {
    * <code>WebHookFilter</code> that uses <code>HEAD_REF</code> for its
    * <code>type</code> and the pattern <code>^refs/heads/</code> triggers a build
    * when the head reference is a branch with a reference name
-   * <code>refs/heads/branch-name</code>. </p>
+   * <code>refs/heads/branch-name</code>. </p> <p> CodeBuild evaluates filter
+   * patterns using <a href="https://github.com/google/re2/wiki/Syntax">RE2 regular
+   * expression syntax</a>. RE2 does not support lookahead assertions
+   * (<code>(?=</code>, <code>(?!</code>), lookbehind assertions
+   * (<code>(?&lt;=</code>, <code>(?&lt;!</code>), or backreferences
+   * (<code>\1</code>). <code>CreateWebhook</code> and <code>UpdateWebhook</code>
+   * requests that include an unsupported pattern fail with an
+   * <code>InvalidInputException</code>. To trigger builds only on events that do not
+   * match a pattern, use a matching pattern with <code>excludeMatchedPattern</code>
+   * set to <code>true</code> instead of negative lookahead. </p>
    */
   inline const Aws::String& GetPattern() const { return m_pattern; }
   inline bool PatternHasBeenSet() const { return m_patternHasBeenSet; }

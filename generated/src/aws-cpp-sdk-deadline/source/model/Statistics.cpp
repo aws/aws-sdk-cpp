@@ -70,6 +70,10 @@ Statistics& Statistics::operator=(JsonView jsonValue) {
     m_aggregationEndTime = jsonValue.GetString("aggregationEndTime");
     m_aggregationEndTimeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("region")) {
+    m_region = jsonValue.GetString("region");
+    m_regionHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -126,6 +130,10 @@ JsonValue Statistics::Jsonize() const {
 
   if (m_aggregationEndTimeHasBeenSet) {
     payload.WithString("aggregationEndTime", m_aggregationEndTime.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
+  }
+
+  if (m_regionHasBeenSet) {
+    payload.WithString("region", m_region);
   }
 
   return payload;

@@ -232,6 +232,8 @@
 #include <aws/appstream/model/ListTagsForResourceResult.h>
 #include <aws/appstream/model/MessageAction.h>
 #include <aws/appstream/model/NetworkAccessConfiguration.h>
+#include <aws/appstream/model/NetworkOptimizerConfiguration.h>
+#include <aws/appstream/model/NetworkOptimizerStatus.h>
 #include <aws/appstream/model/PackagingType.h>
 #include <aws/appstream/model/Permission.h>
 #include <aws/appstream/model/PlatformType.h>

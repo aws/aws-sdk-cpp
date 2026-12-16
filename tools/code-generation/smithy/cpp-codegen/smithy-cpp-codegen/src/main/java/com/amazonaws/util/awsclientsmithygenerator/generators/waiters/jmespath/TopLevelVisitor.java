@@ -9,6 +9,7 @@ import software.amazon.smithy.jmespath.JmespathExpression;
 import software.amazon.smithy.jmespath.ast.AndExpression;
 import software.amazon.smithy.jmespath.ast.ComparatorExpression;
 import software.amazon.smithy.jmespath.ast.FieldExpression;
+import software.amazon.smithy.jmespath.ast.FilterProjectionExpression;
 import software.amazon.smithy.jmespath.ast.FlattenExpression;
 import software.amazon.smithy.jmespath.ast.FunctionExpression;
 import software.amazon.smithy.jmespath.ast.LiteralExpression;
@@ -85,6 +86,11 @@ public class TopLevelVisitor extends UnsupportedExpressionVisitor<String> {
 
     @Override
     public String visitObjectProjection(ObjectProjectionExpression expression) {
+        return emitPathCode(expression);
+    }
+
+    @Override
+    public String visitFilterProjection(FilterProjectionExpression expression) {
         return emitPathCode(expression);
     }
 

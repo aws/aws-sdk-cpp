@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/marketplace-discovery/MarketplaceDiscovery_EXPORTS.h>
 #include <aws/marketplace-discovery/model/ByolPricingTerm.h>
+#include <aws/marketplace-discovery/model/CommitmentTerm.h>
 #include <aws/marketplace-discovery/model/ConfigurableUpfrontPricingTerm.h>
 #include <aws/marketplace-discovery/model/FixedUpfrontPricingTerm.h>
 #include <aws/marketplace-discovery/model/FreeTrialPricingTerm.h>
@@ -254,6 +255,22 @@ class OfferTerm {
     return *this;
   }
   ///@}
+
+  ///@{
+
+  inline const CommitmentTerm& GetCommitmentTerm() const { return m_commitmentTerm; }
+  inline bool CommitmentTermHasBeenSet() const { return m_commitmentTermHasBeenSet; }
+  template <typename CommitmentTermT = CommitmentTerm>
+  void SetCommitmentTerm(CommitmentTermT&& value) {
+    m_commitmentTermHasBeenSet = true;
+    m_commitmentTerm = std::forward<CommitmentTermT>(value);
+  }
+  template <typename CommitmentTermT = CommitmentTerm>
+  OfferTerm& WithCommitmentTerm(CommitmentTermT&& value) {
+    SetCommitmentTerm(std::forward<CommitmentTermT>(value));
+    return *this;
+  }
+  ///@}
  private:
   ByolPricingTerm m_byolPricingTerm;
 
@@ -280,6 +297,8 @@ class OfferTerm {
   VariablePaymentTerm m_variablePaymentTerm;
 
   NetPaymentTerm m_netPaymentTerm;
+
+  CommitmentTerm m_commitmentTerm;
   bool m_byolPricingTermHasBeenSet = false;
   bool m_configurableUpfrontPricingTermHasBeenSet = false;
   bool m_fixedUpfrontPricingTermHasBeenSet = false;
@@ -293,6 +312,7 @@ class OfferTerm {
   bool m_validityTermHasBeenSet = false;
   bool m_variablePaymentTermHasBeenSet = false;
   bool m_netPaymentTermHasBeenSet = false;
+  bool m_commitmentTermHasBeenSet = false;
 };
 
 }  // namespace Model

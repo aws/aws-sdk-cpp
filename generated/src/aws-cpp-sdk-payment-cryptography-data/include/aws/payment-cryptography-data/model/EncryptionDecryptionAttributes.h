@@ -9,6 +9,8 @@
 #include <aws/payment-cryptography-data/model/DukptEncryptionAttributes.h>
 #include <aws/payment-cryptography-data/model/EmvEncryptionAttributes.h>
 #include <aws/payment-cryptography-data/model/SymmetricEncryptionAttributes.h>
+#include <aws/payment-cryptography-data/model/ZkaDecryptAttributes.h>
+#include <aws/payment-cryptography-data/model/ZkaEncryptAttributes.h>
 
 #include <utility>
 
@@ -103,6 +105,44 @@ class EncryptionDecryptionAttributes {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Parameters for plaintext encryption using DK (ZKA) keys. You can use these
+   * parameters only with <code>EncryptData</code>.</p>
+   */
+  inline const ZkaEncryptAttributes& GetZkaEncrypt() const { return m_zkaEncrypt; }
+  inline bool ZkaEncryptHasBeenSet() const { return m_zkaEncryptHasBeenSet; }
+  template <typename ZkaEncryptT = ZkaEncryptAttributes>
+  void SetZkaEncrypt(ZkaEncryptT&& value) {
+    m_zkaEncryptHasBeenSet = true;
+    m_zkaEncrypt = std::forward<ZkaEncryptT>(value);
+  }
+  template <typename ZkaEncryptT = ZkaEncryptAttributes>
+  EncryptionDecryptionAttributes& WithZkaEncrypt(ZkaEncryptT&& value) {
+    SetZkaEncrypt(std::forward<ZkaEncryptT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Parameters for ciphertext decryption using DK (ZKA) keys. You can use these
+   * parameters only with <code>DecryptData</code>.</p>
+   */
+  inline const ZkaDecryptAttributes& GetZkaDecrypt() const { return m_zkaDecrypt; }
+  inline bool ZkaDecryptHasBeenSet() const { return m_zkaDecryptHasBeenSet; }
+  template <typename ZkaDecryptT = ZkaDecryptAttributes>
+  void SetZkaDecrypt(ZkaDecryptT&& value) {
+    m_zkaDecryptHasBeenSet = true;
+    m_zkaDecrypt = std::forward<ZkaDecryptT>(value);
+  }
+  template <typename ZkaDecryptT = ZkaDecryptAttributes>
+  EncryptionDecryptionAttributes& WithZkaDecrypt(ZkaDecryptT&& value) {
+    SetZkaDecrypt(std::forward<ZkaDecryptT>(value));
+    return *this;
+  }
+  ///@}
  private:
   SymmetricEncryptionAttributes m_symmetric;
 
@@ -111,10 +151,16 @@ class EncryptionDecryptionAttributes {
   DukptEncryptionAttributes m_dukpt;
 
   EmvEncryptionAttributes m_emv;
+
+  ZkaEncryptAttributes m_zkaEncrypt;
+
+  ZkaDecryptAttributes m_zkaDecrypt;
   bool m_symmetricHasBeenSet = false;
   bool m_asymmetricHasBeenSet = false;
   bool m_dukptHasBeenSet = false;
   bool m_emvHasBeenSet = false;
+  bool m_zkaEncryptHasBeenSet = false;
+  bool m_zkaDecryptHasBeenSet = false;
 };
 
 }  // namespace Model

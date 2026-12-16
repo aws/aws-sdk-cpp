@@ -222,6 +222,11 @@
 #include <aws/devops-agent/model/NewRelicRegion.h>
 #include <aws/devops-agent/model/NewRelicServiceAuthorizationConfig.h>
 #include <aws/devops-agent/model/NewRelicServiceDetails.h>
+#include <aws/devops-agent/model/NotificationDeliveryStatus.h>
+#include <aws/devops-agent/model/NotificationFilter.h>
+#include <aws/devops-agent/model/NotificationFilterPriority.h>
+#include <aws/devops-agent/model/NotificationFilterTriageOutcome.h>
+#include <aws/devops-agent/model/NotificationPolicy.h>
 #include <aws/devops-agent/model/OAuthAdditionalStepDetails.h>
 #include <aws/devops-agent/model/OrderType.h>
 #include <aws/devops-agent/model/OrgSourceAccountReasonCode.h>

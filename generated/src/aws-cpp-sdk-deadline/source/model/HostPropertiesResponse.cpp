@@ -34,6 +34,10 @@ HostPropertiesResponse& HostPropertiesResponse::operator=(JsonView jsonValue) {
     m_ec2InstanceType = jsonValue.GetString("ec2InstanceType");
     m_ec2InstanceTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("region")) {
+    m_region = jsonValue.GetString("region");
+    m_regionHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +58,10 @@ JsonValue HostPropertiesResponse::Jsonize() const {
 
   if (m_ec2InstanceTypeHasBeenSet) {
     payload.WithString("ec2InstanceType", m_ec2InstanceType);
+  }
+
+  if (m_regionHasBeenSet) {
+    payload.WithString("region", m_region);
   }
 
   return payload;

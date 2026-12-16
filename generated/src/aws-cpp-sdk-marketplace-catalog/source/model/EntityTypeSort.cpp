@@ -34,6 +34,10 @@ EntityTypeSort& EntityTypeSort::operator=(JsonView jsonValue) {
     m_offerSort = jsonValue.GetObject("OfferSort");
     m_offerSortHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("PrincipalOfferSort")) {
+    m_principalOfferSort = jsonValue.GetObject("PrincipalOfferSort");
+    m_principalOfferSortHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("ContainerProductSort")) {
     m_containerProductSort = jsonValue.GetObject("ContainerProductSort");
     m_containerProductSortHasBeenSet = true;
@@ -78,6 +82,10 @@ JsonValue EntityTypeSort::Jsonize() const {
 
   if (m_offerSortHasBeenSet) {
     payload.WithObject("OfferSort", m_offerSort.Jsonize());
+  }
+
+  if (m_principalOfferSortHasBeenSet) {
+    payload.WithObject("PrincipalOfferSort", m_principalOfferSort.Jsonize());
   }
 
   if (m_containerProductSortHasBeenSet) {

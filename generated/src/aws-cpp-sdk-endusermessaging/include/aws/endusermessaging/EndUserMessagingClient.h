@@ -83,6 +83,37 @@ class AWS_ENDUSERMESSAGING_API EndUserMessagingClient : public Aws::Client::AWSJ
   virtual ~EndUserMessagingClient();
 
   /**
+   * <p>Accepts an agreement for your account. An account has at most one agreement
+   * acceptance for each agreement, in any status. If you withdrew an acceptance, use
+   * UpdateAgreementAcceptance to accept again. If AWS revoked your acceptance, you
+   * can't create a new one.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateAgreementAcceptance">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateAgreementAcceptanceOutcome CreateAgreementAcceptance(const Model::CreateAgreementAcceptanceRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateAgreementAcceptance that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateAgreementAcceptanceRequestT = Model::CreateAgreementAcceptanceRequest>
+  Model::CreateAgreementAcceptanceOutcomeCallable CreateAgreementAcceptanceCallable(
+      const CreateAgreementAcceptanceRequestT& request) const {
+    return SubmitCallable(&EndUserMessagingClient::CreateAgreementAcceptance, request);
+  }
+
+  /**
+   * An Async wrapper for CreateAgreementAcceptance that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateAgreementAcceptanceRequestT = Model::CreateAgreementAcceptanceRequest>
+  void CreateAgreementAcceptanceAsync(const CreateAgreementAcceptanceRequestT& request,
+                                      const CreateAgreementAcceptanceResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EndUserMessagingClient::CreateAgreementAcceptance, request, handler, context);
+  }
+
+  /**
    * <p>Creates a brand profile. A brand profile is a lightweight container that
    * holds your brand identity information as flexible attributes. After you create a
    * brand profile, use the CreateBrandProfileAttributes operation to add company
@@ -240,6 +271,38 @@ class AWS_ENDUSERMESSAGING_API EndUserMessagingClient : public Aws::Client::AWSJ
   }
 
   /**
+   * <p>Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a
+   * new ID. You can't delete an agreement acceptance while its status is REVOKED. To
+   * withdraw your acceptance but keep the record visible, use
+   * UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteAgreementAcceptance">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteAgreementAcceptanceOutcome DeleteAgreementAcceptance(const Model::DeleteAgreementAcceptanceRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteAgreementAcceptance that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteAgreementAcceptanceRequestT = Model::DeleteAgreementAcceptanceRequest>
+  Model::DeleteAgreementAcceptanceOutcomeCallable DeleteAgreementAcceptanceCallable(
+      const DeleteAgreementAcceptanceRequestT& request) const {
+    return SubmitCallable(&EndUserMessagingClient::DeleteAgreementAcceptance, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteAgreementAcceptance that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteAgreementAcceptanceRequestT = Model::DeleteAgreementAcceptanceRequest>
+  void DeleteAgreementAcceptanceAsync(const DeleteAgreementAcceptanceRequestT& request,
+                                      const DeleteAgreementAcceptanceResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EndUserMessagingClient::DeleteAgreementAcceptance, request, handler, context);
+  }
+
+  /**
    * <p>Deletes a brand profile. This operation also deletes the attributes of the
    * profile and any associated media. The request fails if deletion protection is
    * enabled for the profile.</p><p><h3>See Also:</h3>   <a
@@ -326,6 +389,61 @@ class AWS_ENDUSERMESSAGING_API EndUserMessagingClient : public Aws::Client::AWSJ
                                           const DeleteNotifyCodeConfigurationResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EndUserMessagingClient::DeleteNotifyCodeConfiguration, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves an agreement, including a presigned URL for its document. If the
+   * agreement name or version doesn't exist, the operation returns a
+   * ValidationException. The operation also returns agreements that aren't active,
+   * so that you can preview upcoming features.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreement">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetAgreementOutcome GetAgreement(const Model::GetAgreementRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetAgreement that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetAgreementRequestT = Model::GetAgreementRequest>
+  Model::GetAgreementOutcomeCallable GetAgreementCallable(const GetAgreementRequestT& request) const {
+    return SubmitCallable(&EndUserMessagingClient::GetAgreement, request);
+  }
+
+  /**
+   * An Async wrapper for GetAgreement that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetAgreementRequestT = Model::GetAgreementRequest>
+  void GetAgreementAsync(const GetAgreementRequestT& request, const GetAgreementResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EndUserMessagingClient::GetAgreement, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves an agreement acceptance.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementAcceptance">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetAgreementAcceptanceOutcome GetAgreementAcceptance(const Model::GetAgreementAcceptanceRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetAgreementAcceptance that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetAgreementAcceptanceRequestT = Model::GetAgreementAcceptanceRequest>
+  Model::GetAgreementAcceptanceOutcomeCallable GetAgreementAcceptanceCallable(const GetAgreementAcceptanceRequestT& request) const {
+    return SubmitCallable(&EndUserMessagingClient::GetAgreementAcceptance, request);
+  }
+
+  /**
+   * An Async wrapper for GetAgreementAcceptance that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetAgreementAcceptanceRequestT = Model::GetAgreementAcceptanceRequest>
+  void GetAgreementAcceptanceAsync(const GetAgreementAcceptanceRequestT& request,
+                                   const GetAgreementAcceptanceResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EndUserMessagingClient::GetAgreementAcceptance, request, handler, context);
   }
 
   /**
@@ -436,6 +554,66 @@ class AWS_ENDUSERMESSAGING_API EndUserMessagingClient : public Aws::Client::AWSJ
                                        const GetNotifyCodeConfigurationResponseReceivedHandler& handler,
                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EndUserMessagingClient::GetNotifyCodeConfiguration, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a paginated list of the agreement acceptances in your account. The
+   * response doesn't include the agreements. Use the nextToken parameter to retrieve
+   * additional results. You can filter by the agreementName and acceptanceStatus
+   * names.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementAcceptances">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAgreementAcceptancesOutcome ListAgreementAcceptances(const Model::ListAgreementAcceptancesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAgreementAcceptances that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAgreementAcceptancesRequestT = Model::ListAgreementAcceptancesRequest>
+  Model::ListAgreementAcceptancesOutcomeCallable ListAgreementAcceptancesCallable(
+      const ListAgreementAcceptancesRequestT& request = {}) const {
+    return SubmitCallable(&EndUserMessagingClient::ListAgreementAcceptances, request);
+  }
+
+  /**
+   * An Async wrapper for ListAgreementAcceptances that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListAgreementAcceptancesRequestT = Model::ListAgreementAcceptancesRequest>
+  void ListAgreementAcceptancesAsync(const ListAgreementAcceptancesResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                     const ListAgreementAcceptancesRequestT& request = {}) const {
+    return SubmitAsync(&EndUserMessagingClient::ListAgreementAcceptances, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a paginated list of agreements. The response doesn't include the
+   * agreementUrl of each agreement. To retrieve the document, use GetAgreement. Use
+   * the nextToken parameter to retrieve additional results. You can filter by the
+   * agreementName and agreementStatus names.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreements">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAgreementsOutcome ListAgreements(const Model::ListAgreementsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListAgreements that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListAgreementsRequestT = Model::ListAgreementsRequest>
+  Model::ListAgreementsOutcomeCallable ListAgreementsCallable(const ListAgreementsRequestT& request = {}) const {
+    return SubmitCallable(&EndUserMessagingClient::ListAgreements, request);
+  }
+
+  /**
+   * An Async wrapper for ListAgreements that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListAgreementsRequestT = Model::ListAgreementsRequest>
+  void ListAgreementsAsync(const ListAgreementsResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                           const ListAgreementsRequestT& request = {}) const {
+    return SubmitAsync(&EndUserMessagingClient::ListAgreements, request, handler, context);
   }
 
   /**
@@ -694,6 +872,36 @@ class AWS_ENDUSERMESSAGING_API EndUserMessagingClient : public Aws::Client::AWSJ
   void UntagResourceAsync(const UntagResourceRequestT& request, const UntagResourceResponseReceivedHandler& handler,
                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EndUserMessagingClient::UntagResource, request, handler, context);
+  }
+
+  /**
+   * <p>Withdraws an agreement acceptance, accepts again after a withdrawal, or
+   * accepts the latest version of the agreement. You can't update an agreement
+   * acceptance while its status is REVOKED.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateAgreementAcceptance">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateAgreementAcceptanceOutcome UpdateAgreementAcceptance(const Model::UpdateAgreementAcceptanceRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateAgreementAcceptance that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateAgreementAcceptanceRequestT = Model::UpdateAgreementAcceptanceRequest>
+  Model::UpdateAgreementAcceptanceOutcomeCallable UpdateAgreementAcceptanceCallable(
+      const UpdateAgreementAcceptanceRequestT& request) const {
+    return SubmitCallable(&EndUserMessagingClient::UpdateAgreementAcceptance, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateAgreementAcceptance that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateAgreementAcceptanceRequestT = Model::UpdateAgreementAcceptanceRequest>
+  void UpdateAgreementAcceptanceAsync(const UpdateAgreementAcceptanceRequestT& request,
+                                      const UpdateAgreementAcceptanceResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EndUserMessagingClient::UpdateAgreementAcceptance, request, handler, context);
   }
 
   /**

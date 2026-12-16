@@ -29,11 +29,14 @@
 #include <aws/opensearch/model/AttachDataSourceResult.h>
 #include <aws/opensearch/model/AuthorizeVpcEndpointAccessResult.h>
 #include <aws/opensearch/model/CancelDomainConfigChangeResult.h>
+#include <aws/opensearch/model/CancelIngestionJobResult.h>
 #include <aws/opensearch/model/CancelServiceSoftwareUpdateResult.h>
 #include <aws/opensearch/model/CompareDomainConfigurationResult.h>
 #include <aws/opensearch/model/CreateApplicationResult.h>
 #include <aws/opensearch/model/CreateDomainResult.h>
 #include <aws/opensearch/model/CreateIndexResult.h>
+#include <aws/opensearch/model/CreateIngestionJobResult.h>
+#include <aws/opensearch/model/CreateIngestionStreamResult.h>
 #include <aws/opensearch/model/CreateOutboundConnectionResult.h>
 #include <aws/opensearch/model/CreatePackageResult.h>
 #include <aws/opensearch/model/CreateVpcEndpointResult.h>
@@ -42,6 +45,7 @@
 #include <aws/opensearch/model/DeleteDomainResult.h>
 #include <aws/opensearch/model/DeleteInboundConnectionResult.h>
 #include <aws/opensearch/model/DeleteIndexResult.h>
+#include <aws/opensearch/model/DeleteIngestionStreamResult.h>
 #include <aws/opensearch/model/DeleteOutboundConnectionResult.h>
 #include <aws/opensearch/model/DeletePackageResult.h>
 #include <aws/opensearch/model/DeleteVpcEndpointResult.h>
@@ -83,6 +87,8 @@
 #include <aws/opensearch/model/GetDirectQueryDataSourceResult.h>
 #include <aws/opensearch/model/GetDomainMaintenanceStatusResult.h>
 #include <aws/opensearch/model/GetIndexResult.h>
+#include <aws/opensearch/model/GetIngestionJobResult.h>
+#include <aws/opensearch/model/GetIngestionStreamResult.h>
 #include <aws/opensearch/model/GetMigrationResult.h>
 #include <aws/opensearch/model/GetPackageVersionHistoryResult.h>
 #include <aws/opensearch/model/GetUpgradeHistoryResult.h>
@@ -98,6 +104,8 @@
 #include <aws/opensearch/model/ListDomainNamesRequest.h>
 #include <aws/opensearch/model/ListDomainNamesResult.h>
 #include <aws/opensearch/model/ListDomainsForPackageResult.h>
+#include <aws/opensearch/model/ListIngestionJobsResult.h>
+#include <aws/opensearch/model/ListIngestionStreamsResult.h>
 #include <aws/opensearch/model/ListInsightsResult.h>
 #include <aws/opensearch/model/ListInstanceTypeDetailsResult.h>
 #include <aws/opensearch/model/ListMigrationsResult.h>
@@ -175,11 +183,14 @@ class AssociatePackagesRequest;
 class AttachDataSourceRequest;
 class AuthorizeVpcEndpointAccessRequest;
 class CancelDomainConfigChangeRequest;
+class CancelIngestionJobRequest;
 class CancelServiceSoftwareUpdateRequest;
 class CompareDomainConfigurationRequest;
 class CreateApplicationRequest;
 class CreateDomainRequest;
 class CreateIndexRequest;
+class CreateIngestionJobRequest;
+class CreateIngestionStreamRequest;
 class CreateOutboundConnectionRequest;
 class CreatePackageRequest;
 class CreateVpcEndpointRequest;
@@ -189,6 +200,7 @@ class DeleteDirectQueryDataSourceRequest;
 class DeleteDomainRequest;
 class DeleteInboundConnectionRequest;
 class DeleteIndexRequest;
+class DeleteIngestionStreamRequest;
 class DeleteOutboundConnectionRequest;
 class DeletePackageRequest;
 class DeleteVpcEndpointRequest;
@@ -223,6 +235,8 @@ class GetDefaultApplicationSettingRequest;
 class GetDirectQueryDataSourceRequest;
 class GetDomainMaintenanceStatusRequest;
 class GetIndexRequest;
+class GetIngestionJobRequest;
+class GetIngestionStreamRequest;
 class GetMigrationRequest;
 class GetPackageVersionHistoryRequest;
 class GetUpgradeHistoryRequest;
@@ -235,6 +249,8 @@ class ListDirectQueryDataSourcesRequest;
 class ListDomainMaintenancesRequest;
 class ListDomainNamesRequest;
 class ListDomainsForPackageRequest;
+class ListIngestionJobsRequest;
+class ListIngestionStreamsRequest;
 class ListInsightsRequest;
 class ListInstanceTypeDetailsRequest;
 class ListMigrationsRequest;
@@ -281,11 +297,14 @@ typedef Aws::Utils::Outcome<AssociatePackagesResult, OpenSearchServiceError> Ass
 typedef Aws::Utils::Outcome<AttachDataSourceResult, OpenSearchServiceError> AttachDataSourceOutcome;
 typedef Aws::Utils::Outcome<AuthorizeVpcEndpointAccessResult, OpenSearchServiceError> AuthorizeVpcEndpointAccessOutcome;
 typedef Aws::Utils::Outcome<CancelDomainConfigChangeResult, OpenSearchServiceError> CancelDomainConfigChangeOutcome;
+typedef Aws::Utils::Outcome<CancelIngestionJobResult, OpenSearchServiceError> CancelIngestionJobOutcome;
 typedef Aws::Utils::Outcome<CancelServiceSoftwareUpdateResult, OpenSearchServiceError> CancelServiceSoftwareUpdateOutcome;
 typedef Aws::Utils::Outcome<CompareDomainConfigurationResult, OpenSearchServiceError> CompareDomainConfigurationOutcome;
 typedef Aws::Utils::Outcome<CreateApplicationResult, OpenSearchServiceError> CreateApplicationOutcome;
 typedef Aws::Utils::Outcome<CreateDomainResult, OpenSearchServiceError> CreateDomainOutcome;
 typedef Aws::Utils::Outcome<CreateIndexResult, OpenSearchServiceError> CreateIndexOutcome;
+typedef Aws::Utils::Outcome<CreateIngestionJobResult, OpenSearchServiceError> CreateIngestionJobOutcome;
+typedef Aws::Utils::Outcome<CreateIngestionStreamResult, OpenSearchServiceError> CreateIngestionStreamOutcome;
 typedef Aws::Utils::Outcome<CreateOutboundConnectionResult, OpenSearchServiceError> CreateOutboundConnectionOutcome;
 typedef Aws::Utils::Outcome<CreatePackageResult, OpenSearchServiceError> CreatePackageOutcome;
 typedef Aws::Utils::Outcome<CreateVpcEndpointResult, OpenSearchServiceError> CreateVpcEndpointOutcome;
@@ -295,6 +314,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, OpenSearchServiceError> DeleteDirectQ
 typedef Aws::Utils::Outcome<DeleteDomainResult, OpenSearchServiceError> DeleteDomainOutcome;
 typedef Aws::Utils::Outcome<DeleteInboundConnectionResult, OpenSearchServiceError> DeleteInboundConnectionOutcome;
 typedef Aws::Utils::Outcome<DeleteIndexResult, OpenSearchServiceError> DeleteIndexOutcome;
+typedef Aws::Utils::Outcome<DeleteIngestionStreamResult, OpenSearchServiceError> DeleteIngestionStreamOutcome;
 typedef Aws::Utils::Outcome<DeleteOutboundConnectionResult, OpenSearchServiceError> DeleteOutboundConnectionOutcome;
 typedef Aws::Utils::Outcome<DeletePackageResult, OpenSearchServiceError> DeletePackageOutcome;
 typedef Aws::Utils::Outcome<DeleteVpcEndpointResult, OpenSearchServiceError> DeleteVpcEndpointOutcome;
@@ -329,6 +349,8 @@ typedef Aws::Utils::Outcome<GetDefaultApplicationSettingResult, OpenSearchServic
 typedef Aws::Utils::Outcome<GetDirectQueryDataSourceResult, OpenSearchServiceError> GetDirectQueryDataSourceOutcome;
 typedef Aws::Utils::Outcome<GetDomainMaintenanceStatusResult, OpenSearchServiceError> GetDomainMaintenanceStatusOutcome;
 typedef Aws::Utils::Outcome<GetIndexResult, OpenSearchServiceError> GetIndexOutcome;
+typedef Aws::Utils::Outcome<GetIngestionJobResult, OpenSearchServiceError> GetIngestionJobOutcome;
+typedef Aws::Utils::Outcome<GetIngestionStreamResult, OpenSearchServiceError> GetIngestionStreamOutcome;
 typedef Aws::Utils::Outcome<GetMigrationResult, OpenSearchServiceError> GetMigrationOutcome;
 typedef Aws::Utils::Outcome<GetPackageVersionHistoryResult, OpenSearchServiceError> GetPackageVersionHistoryOutcome;
 typedef Aws::Utils::Outcome<GetUpgradeHistoryResult, OpenSearchServiceError> GetUpgradeHistoryOutcome;
@@ -341,6 +363,8 @@ typedef Aws::Utils::Outcome<ListDirectQueryDataSourcesResult, OpenSearchServiceE
 typedef Aws::Utils::Outcome<ListDomainMaintenancesResult, OpenSearchServiceError> ListDomainMaintenancesOutcome;
 typedef Aws::Utils::Outcome<ListDomainNamesResult, OpenSearchServiceError> ListDomainNamesOutcome;
 typedef Aws::Utils::Outcome<ListDomainsForPackageResult, OpenSearchServiceError> ListDomainsForPackageOutcome;
+typedef Aws::Utils::Outcome<ListIngestionJobsResult, OpenSearchServiceError> ListIngestionJobsOutcome;
+typedef Aws::Utils::Outcome<ListIngestionStreamsResult, OpenSearchServiceError> ListIngestionStreamsOutcome;
 typedef Aws::Utils::Outcome<ListInsightsResult, OpenSearchServiceError> ListInsightsOutcome;
 typedef Aws::Utils::Outcome<ListInstanceTypeDetailsResult, OpenSearchServiceError> ListInstanceTypeDetailsOutcome;
 typedef Aws::Utils::Outcome<ListMigrationsResult, OpenSearchServiceError> ListMigrationsOutcome;
@@ -387,11 +411,14 @@ typedef std::future<AssociatePackagesOutcome> AssociatePackagesOutcomeCallable;
 typedef std::future<AttachDataSourceOutcome> AttachDataSourceOutcomeCallable;
 typedef std::future<AuthorizeVpcEndpointAccessOutcome> AuthorizeVpcEndpointAccessOutcomeCallable;
 typedef std::future<CancelDomainConfigChangeOutcome> CancelDomainConfigChangeOutcomeCallable;
+typedef std::future<CancelIngestionJobOutcome> CancelIngestionJobOutcomeCallable;
 typedef std::future<CancelServiceSoftwareUpdateOutcome> CancelServiceSoftwareUpdateOutcomeCallable;
 typedef std::future<CompareDomainConfigurationOutcome> CompareDomainConfigurationOutcomeCallable;
 typedef std::future<CreateApplicationOutcome> CreateApplicationOutcomeCallable;
 typedef std::future<CreateDomainOutcome> CreateDomainOutcomeCallable;
 typedef std::future<CreateIndexOutcome> CreateIndexOutcomeCallable;
+typedef std::future<CreateIngestionJobOutcome> CreateIngestionJobOutcomeCallable;
+typedef std::future<CreateIngestionStreamOutcome> CreateIngestionStreamOutcomeCallable;
 typedef std::future<CreateOutboundConnectionOutcome> CreateOutboundConnectionOutcomeCallable;
 typedef std::future<CreatePackageOutcome> CreatePackageOutcomeCallable;
 typedef std::future<CreateVpcEndpointOutcome> CreateVpcEndpointOutcomeCallable;
@@ -401,6 +428,7 @@ typedef std::future<DeleteDirectQueryDataSourceOutcome> DeleteDirectQueryDataSou
 typedef std::future<DeleteDomainOutcome> DeleteDomainOutcomeCallable;
 typedef std::future<DeleteInboundConnectionOutcome> DeleteInboundConnectionOutcomeCallable;
 typedef std::future<DeleteIndexOutcome> DeleteIndexOutcomeCallable;
+typedef std::future<DeleteIngestionStreamOutcome> DeleteIngestionStreamOutcomeCallable;
 typedef std::future<DeleteOutboundConnectionOutcome> DeleteOutboundConnectionOutcomeCallable;
 typedef std::future<DeletePackageOutcome> DeletePackageOutcomeCallable;
 typedef std::future<DeleteVpcEndpointOutcome> DeleteVpcEndpointOutcomeCallable;
@@ -435,6 +463,8 @@ typedef std::future<GetDefaultApplicationSettingOutcome> GetDefaultApplicationSe
 typedef std::future<GetDirectQueryDataSourceOutcome> GetDirectQueryDataSourceOutcomeCallable;
 typedef std::future<GetDomainMaintenanceStatusOutcome> GetDomainMaintenanceStatusOutcomeCallable;
 typedef std::future<GetIndexOutcome> GetIndexOutcomeCallable;
+typedef std::future<GetIngestionJobOutcome> GetIngestionJobOutcomeCallable;
+typedef std::future<GetIngestionStreamOutcome> GetIngestionStreamOutcomeCallable;
 typedef std::future<GetMigrationOutcome> GetMigrationOutcomeCallable;
 typedef std::future<GetPackageVersionHistoryOutcome> GetPackageVersionHistoryOutcomeCallable;
 typedef std::future<GetUpgradeHistoryOutcome> GetUpgradeHistoryOutcomeCallable;
@@ -447,6 +477,8 @@ typedef std::future<ListDirectQueryDataSourcesOutcome> ListDirectQueryDataSource
 typedef std::future<ListDomainMaintenancesOutcome> ListDomainMaintenancesOutcomeCallable;
 typedef std::future<ListDomainNamesOutcome> ListDomainNamesOutcomeCallable;
 typedef std::future<ListDomainsForPackageOutcome> ListDomainsForPackageOutcomeCallable;
+typedef std::future<ListIngestionJobsOutcome> ListIngestionJobsOutcomeCallable;
+typedef std::future<ListIngestionStreamsOutcome> ListIngestionStreamsOutcomeCallable;
 typedef std::future<ListInsightsOutcome> ListInsightsOutcomeCallable;
 typedef std::future<ListInstanceTypeDetailsOutcome> ListInstanceTypeDetailsOutcomeCallable;
 typedef std::future<ListMigrationsOutcome> ListMigrationsOutcomeCallable;
@@ -516,6 +548,9 @@ typedef std::function<void(const OpenSearchServiceClient*, const Model::Authoriz
 typedef std::function<void(const OpenSearchServiceClient*, const Model::CancelDomainConfigChangeRequest&,
                            const Model::CancelDomainConfigChangeOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CancelDomainConfigChangeResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::CancelIngestionJobRequest&, const Model::CancelIngestionJobOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CancelIngestionJobResponseReceivedHandler;
 typedef std::function<void(const OpenSearchServiceClient*, const Model::CancelServiceSoftwareUpdateRequest&,
                            const Model::CancelServiceSoftwareUpdateOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CancelServiceSoftwareUpdateResponseReceivedHandler;
@@ -531,6 +566,12 @@ typedef std::function<void(const OpenSearchServiceClient*, const Model::CreateDo
 typedef std::function<void(const OpenSearchServiceClient*, const Model::CreateIndexRequest&, const Model::CreateIndexOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateIndexResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::CreateIngestionJobRequest&, const Model::CreateIngestionJobOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateIngestionJobResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::CreateIngestionStreamRequest&,
+                           const Model::CreateIngestionStreamOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateIngestionStreamResponseReceivedHandler;
 typedef std::function<void(const OpenSearchServiceClient*, const Model::CreateOutboundConnectionRequest&,
                            const Model::CreateOutboundConnectionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateOutboundConnectionResponseReceivedHandler;
@@ -558,6 +599,9 @@ typedef std::function<void(const OpenSearchServiceClient*, const Model::DeleteIn
 typedef std::function<void(const OpenSearchServiceClient*, const Model::DeleteIndexRequest&, const Model::DeleteIndexOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteIndexResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::DeleteIngestionStreamRequest&,
+                           const Model::DeleteIngestionStreamOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteIngestionStreamResponseReceivedHandler;
 typedef std::function<void(const OpenSearchServiceClient*, const Model::DeleteOutboundConnectionRequest&,
                            const Model::DeleteOutboundConnectionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteOutboundConnectionResponseReceivedHandler;
@@ -664,6 +708,12 @@ typedef std::function<void(const OpenSearchServiceClient*, const Model::GetDomai
 typedef std::function<void(const OpenSearchServiceClient*, const Model::GetIndexRequest&, const Model::GetIndexOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetIndexResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::GetIngestionJobRequest&, const Model::GetIngestionJobOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetIngestionJobResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::GetIngestionStreamRequest&, const Model::GetIngestionStreamOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetIngestionStreamResponseReceivedHandler;
 typedef std::function<void(const OpenSearchServiceClient*, const Model::GetMigrationRequest&, const Model::GetMigrationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetMigrationResponseReceivedHandler;
@@ -700,6 +750,12 @@ typedef std::function<void(const OpenSearchServiceClient*, const Model::ListDoma
 typedef std::function<void(const OpenSearchServiceClient*, const Model::ListDomainsForPackageRequest&,
                            const Model::ListDomainsForPackageOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListDomainsForPackageResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::ListIngestionJobsRequest&, const Model::ListIngestionJobsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListIngestionJobsResponseReceivedHandler;
+typedef std::function<void(const OpenSearchServiceClient*, const Model::ListIngestionStreamsRequest&,
+                           const Model::ListIngestionStreamsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListIngestionStreamsResponseReceivedHandler;
 typedef std::function<void(const OpenSearchServiceClient*, const Model::ListInsightsRequest&, const Model::ListInsightsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListInsightsResponseReceivedHandler;

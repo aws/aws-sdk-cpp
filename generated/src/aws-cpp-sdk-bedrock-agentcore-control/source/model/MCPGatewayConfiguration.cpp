@@ -45,6 +45,10 @@ MCPGatewayConfiguration& MCPGatewayConfiguration::operator=(JsonView jsonValue) 
     m_disableMcpListToolsPagination = jsonValue.GetBool("disableMcpListToolsPagination");
     m_disableMcpListToolsPaginationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("listingFailureMode")) {
+    m_listingFailureMode = ListingFailureModeMapper::GetListingFailureModeForName(jsonValue.GetString("listingFailureMode"));
+    m_listingFailureModeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -77,6 +81,10 @@ JsonValue MCPGatewayConfiguration::Jsonize() const {
 
   if (m_disableMcpListToolsPaginationHasBeenSet) {
     payload.WithBool("disableMcpListToolsPagination", m_disableMcpListToolsPagination);
+  }
+
+  if (m_listingFailureModeHasBeenSet) {
+    payload.WithString("listingFailureMode", ListingFailureModeMapper::GetNameForListingFailureMode(m_listingFailureMode));
   }
 
   return payload;

@@ -36,7 +36,8 @@ enum class ResourceType {
   AWS_Bedrock_KnowledgeBase,
   AWS_XRay_TransactionSearchConfig,
   AWS_CloudWatchOmni,
-  AWS_NetworkFirewall_Firewall
+  AWS_NetworkFirewall_Firewall,
+  AWS_Config_ConfigurationRecorder
 };
 
 namespace ResourceTypeMapper {

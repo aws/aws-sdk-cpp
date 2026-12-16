@@ -23,7 +23,7 @@ class JsonValue;
 namespace BedrockAgentCore {
 namespace Model {
 /**
- * <p>Response structure for initiating a payment intent</p><p><h3>See Also:</h3>
+ * <p>Response structure for initiating a payment intent.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntentResponse">AWS
  * API Reference</a></p>
@@ -53,7 +53,8 @@ class InitiatePaymentIntentResult {
 
   ///@{
   /**
-   * <p>The ID of the payment connector that was initiated.</p>
+   * <p>The ID of the payment connector that the payment intent was initiated
+   * with.</p>
    */
   inline const Aws::String& GetPaymentConnectorId() const { return m_paymentConnectorId; }
   template <typename PaymentConnectorIdT = Aws::String>
@@ -87,7 +88,8 @@ class InitiatePaymentIntentResult {
 
   ///@{
   /**
-   * <p>The partner reference identifier needed for frontend rendering.</p>
+   * <p>The payment provider's reference for the payment session, which your checkout
+   * page uses to show the provider's payment experience.</p>
    */
   inline const Aws::String& GetPartnerIntentReference() const { return m_partnerIntentReference; }
   template <typename PartnerIntentReferenceT = Aws::String>
@@ -104,11 +106,11 @@ class InitiatePaymentIntentResult {
 
   ///@{
   /**
-   * <p>Partner intent data needed for frontend rendering (stringified JSON or
-   * encrypted string). For the SETUP capture strategy (save-and-reuse), this carries
-   * the Stripe-hosted Checkout Session URL the buyer opens to save a payment method
-   * with no charge — the setup Checkout Session is created here, during
-   * InitiatePaymentIntent, not at CreatePaymentIntent.</p>
+   * <p>The data that your checkout page needs to show the payment provider's payment
+   * experience.</p> <p>For the <code>SETUP</code> capture strategy, this contains
+   * the URL of the Stripe-hosted Checkout Session where the buyer saves a payment
+   * method without being charged. <code>InitiatePaymentIntent</code> creates this
+   * Checkout Session; <code>CreatePaymentIntent</code> doesn't.</p>
    */
   inline Aws::Utils::DocumentView GetPartnerIntentData() const { return m_partnerIntentData; }
   template <typename PartnerIntentDataT = Aws::Utils::Document>

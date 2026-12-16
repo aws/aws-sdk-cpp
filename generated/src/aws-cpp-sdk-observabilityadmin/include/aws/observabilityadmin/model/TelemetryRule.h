@@ -45,8 +45,8 @@ class TelemetryRule {
    * <code>AWS::Bedrock::KnowledgeBase</code>,
    * <code>AWS::BedrockAgentCore::PaymentManager</code>,
    * <code>AWS::XRay::TransactionSearchConfig</code>,
-   * <code>AWS::CloudWatchOmni</code>, or
-   * <code>AWS::NetworkFirewall::Firewall</code>). </p>
+   * <code>AWS::CloudWatchOmni</code>, <code>AWS::NetworkFirewall::Firewall</code>,
+   * or <code>AWS::Config::ConfigurationRecorder</code>). </p>
    */
   inline ResourceType GetResourceType() const { return m_resourceType; }
   inline bool ResourceTypeHasBeenSet() const { return m_resourceTypeHasBeenSet; }

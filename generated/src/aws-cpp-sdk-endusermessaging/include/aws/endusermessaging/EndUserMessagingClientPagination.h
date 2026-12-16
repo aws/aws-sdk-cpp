@@ -6,6 +6,8 @@
 #pragma once
 #include <aws/core/utils/pagination/Paginator.h>
 #include <aws/endusermessaging/EndUserMessagingClient.h>
+#include <aws/endusermessaging/model/ListAgreementAcceptancesPaginationTraits.h>
+#include <aws/endusermessaging/model/ListAgreementsPaginationTraits.h>
 #include <aws/endusermessaging/model/ListBrandProfileAttributesPaginationTraits.h>
 #include <aws/endusermessaging/model/ListBrandProfilesPaginationTraits.h>
 #include <aws/endusermessaging/model/ListJobsPaginationTraits.h>
@@ -15,6 +17,11 @@
 namespace Aws {
 namespace EndUserMessaging {
 
+using ListAgreementAcceptancesPaginator =
+    Aws::Utils::Pagination::Paginator<EndUserMessagingClient, Model::ListAgreementAcceptancesRequest,
+                                      Pagination::ListAgreementAcceptancesPaginationTraits<EndUserMessagingClient>>;
+using ListAgreementsPaginator = Aws::Utils::Pagination::Paginator<EndUserMessagingClient, Model::ListAgreementsRequest,
+                                                                  Pagination::ListAgreementsPaginationTraits<EndUserMessagingClient>>;
 using ListBrandProfileAttributesPaginator =
     Aws::Utils::Pagination::Paginator<EndUserMessagingClient, Model::ListBrandProfileAttributesRequest,
                                       Pagination::ListBrandProfileAttributesPaginationTraits<EndUserMessagingClient>>;

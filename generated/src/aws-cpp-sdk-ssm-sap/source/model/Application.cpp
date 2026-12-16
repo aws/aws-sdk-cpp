@@ -30,10 +30,6 @@ Application& Application::operator=(JsonView jsonValue) {
     m_arn = jsonValue.GetString("Arn");
     m_arnHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("AppRegistryArn")) {
-    m_appRegistryArn = jsonValue.GetString("AppRegistryArn");
-    m_appRegistryArnHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("Status")) {
     m_status = ApplicationStatusMapper::GetApplicationStatusForName(jsonValue.GetString("Status"));
     m_statusHasBeenSet = true;
@@ -81,10 +77,6 @@ JsonValue Application::Jsonize() const {
 
   if (m_arnHasBeenSet) {
     payload.WithString("Arn", m_arn);
-  }
-
-  if (m_appRegistryArnHasBeenSet) {
-    payload.WithString("AppRegistryArn", m_appRegistryArn);
   }
 
   if (m_statusHasBeenSet) {

@@ -104,7 +104,7 @@ class CreateStreamResult {
 
   ///@{
   /**
-   * <p>The time when created the stream.</p>
+   * <p>The time when Aurora DSQL created the stream.</p>
    */
   inline const Aws::Utils::DateTime& GetCreationTime() const { return m_creationTime; }
   template <typename CreationTimeT = Aws::Utils::DateTime>

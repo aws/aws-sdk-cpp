@@ -26,10 +26,6 @@ Template& Template::operator=(JsonView jsonValue) {
     m_connectorArn = jsonValue.GetString("ConnectorArn");
     m_connectorArnHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("CreatedAt")) {
-    m_createdAt = jsonValue.GetDouble("CreatedAt");
-    m_createdAtHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("Definition")) {
     m_definition = jsonValue.GetObject("Definition");
     m_definitionHasBeenSet = true;
@@ -46,13 +42,17 @@ Template& Template::operator=(JsonView jsonValue) {
     m_policySchema = jsonValue.GetInteger("PolicySchema");
     m_policySchemaHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Status")) {
+    m_status = TemplateStatusMapper::GetTemplateStatusForName(jsonValue.GetString("Status"));
+    m_statusHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("Revision")) {
     m_revision = jsonValue.GetObject("Revision");
     m_revisionHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("Status")) {
-    m_status = TemplateStatusMapper::GetTemplateStatusForName(jsonValue.GetString("Status"));
-    m_statusHasBeenSet = true;
+  if (jsonValue.ValueExists("CreatedAt")) {
+    m_createdAt = jsonValue.GetDouble("CreatedAt");
+    m_createdAtHasBeenSet = true;
   }
   if (jsonValue.ValueExists("UpdatedAt")) {
     m_updatedAt = jsonValue.GetDouble("UpdatedAt");
@@ -72,10 +72,6 @@ JsonValue Template::Jsonize() const {
     payload.WithString("ConnectorArn", m_connectorArn);
   }
 
-  if (m_createdAtHasBeenSet) {
-    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
-  }
-
   if (m_definitionHasBeenSet) {
     payload.WithObject("Definition", m_definition.Jsonize());
   }
@@ -92,12 +88,16 @@ JsonValue Template::Jsonize() const {
     payload.WithInteger("PolicySchema", m_policySchema);
   }
 
+  if (m_statusHasBeenSet) {
+    payload.WithString("Status", TemplateStatusMapper::GetNameForTemplateStatus(m_status));
+  }
+
   if (m_revisionHasBeenSet) {
     payload.WithObject("Revision", m_revision.Jsonize());
   }
 
-  if (m_statusHasBeenSet) {
-    payload.WithString("Status", TemplateStatusMapper::GetNameForTemplateStatus(m_status));
+  if (m_createdAtHasBeenSet) {
+    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
   }
 
   if (m_updatedAtHasBeenSet) {

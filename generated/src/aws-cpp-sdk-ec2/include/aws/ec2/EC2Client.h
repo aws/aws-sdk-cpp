@@ -24946,6 +24946,52 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
   }
 
   /**
+   * <p>Modifies an attribute of the specified security group. To modify the maximum
+   * number of inbound or outbound rules, specify <code>MaxRules</code>. If you don't
+   * specify an attribute, the request fails. Use <code>MaxRules</code> to set a
+   * limit for one security group that differs from your quota for inbound or
+   * outbound rules per security group. The value applies separately to IPv4 inbound,
+   * IPv4 outbound, IPv6 inbound, and IPv6 outbound rules.</p> <p>The update is
+   * asynchronous. The operation returns <code>maxRulesUpdate</code> with a status of
+   * <code>modify-in-progress</code>. To check the result, use
+   * <a>DescribeSecurityGroups</a>. The update fails if the security group has more
+   * rules than the new value, or if a network interface that uses the security group
+   * would exceed its quota for security group rules per network interface. If
+   * another update is in progress, the request fails with an
+   * <code>IncorrectState</code> error. To remove <code>MaxRules</code>, use
+   * <a>ResetSecurityGroupAttribute</a>.</p> <p>For more information about
+   * <code>MaxRules</code> and security group quotas, see <a
+   * href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+   * VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttribute">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ModifySecurityGroupAttributeOutcome ModifySecurityGroupAttribute(
+      const Model::ModifySecurityGroupAttributeRequest& request) const;
+
+  /**
+   * A Callable wrapper for ModifySecurityGroupAttribute that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ModifySecurityGroupAttributeRequestT = Model::ModifySecurityGroupAttributeRequest>
+  Model::ModifySecurityGroupAttributeOutcomeCallable ModifySecurityGroupAttributeCallable(
+      const ModifySecurityGroupAttributeRequestT& request) const {
+    return SubmitCallable(&EC2Client::ModifySecurityGroupAttribute, request);
+  }
+
+  /**
+   * An Async wrapper for ModifySecurityGroupAttribute that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ModifySecurityGroupAttributeRequestT = Model::ModifySecurityGroupAttributeRequest>
+  void ModifySecurityGroupAttributeAsync(const ModifySecurityGroupAttributeRequestT& request,
+                                         const ModifySecurityGroupAttributeResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::ModifySecurityGroupAttribute, request, handler, context);
+  }
+
+  /**
    * <p>Modifies the rules of a security group.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupRules">AWS
    * API Reference</a></p>
@@ -27969,6 +28015,47 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
                                            const ResetNetworkInterfaceAttributeResponseReceivedHandler& handler,
                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&EC2Client::ResetNetworkInterfaceAttribute, request, handler, context);
+  }
+
+  /**
+   * <p>Resets an attribute of the specified security group to its default value. To
+   * reset <code>MaxRules</code> and use your account-level quota for inbound or
+   * outbound rules per security group, specify <code>maxRules</code> for
+   * <code>Attribute</code>.</p> <p>The reset is asynchronous. To check the result,
+   * use <a>DescribeSecurityGroups</a>. The reset fails if the security group has
+   * more rules than that quota, or if a network interface that uses the security
+   * group would exceed one of its security group quotas. If another update is in
+   * progress, the request fails with an <code>IncorrectState</code> error.</p>
+   * <p>For more information about <code>MaxRules</code> and security group quotas,
+   * see <a
+   * href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+   * VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttribute">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ResetSecurityGroupAttributeOutcome ResetSecurityGroupAttribute(
+      const Model::ResetSecurityGroupAttributeRequest& request) const;
+
+  /**
+   * A Callable wrapper for ResetSecurityGroupAttribute that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ResetSecurityGroupAttributeRequestT = Model::ResetSecurityGroupAttributeRequest>
+  Model::ResetSecurityGroupAttributeOutcomeCallable ResetSecurityGroupAttributeCallable(
+      const ResetSecurityGroupAttributeRequestT& request) const {
+    return SubmitCallable(&EC2Client::ResetSecurityGroupAttribute, request);
+  }
+
+  /**
+   * An Async wrapper for ResetSecurityGroupAttribute that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ResetSecurityGroupAttributeRequestT = Model::ResetSecurityGroupAttributeRequest>
+  void ResetSecurityGroupAttributeAsync(const ResetSecurityGroupAttributeRequestT& request,
+                                        const ResetSecurityGroupAttributeResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&EC2Client::ResetSecurityGroupAttribute, request, handler, context);
   }
 
   /**

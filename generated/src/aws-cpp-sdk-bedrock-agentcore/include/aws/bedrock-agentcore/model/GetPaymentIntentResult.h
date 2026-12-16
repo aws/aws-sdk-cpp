@@ -23,7 +23,8 @@ class JsonValue;
 namespace BedrockAgentCore {
 namespace Model {
 /**
- * <p>Response structure for getting a payment intent</p><p><h3>See Also:</h3>   <a
+ * <p>Response structure for getting a payment intent.</p><p><h3>See Also:</h3>
+ * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntentResponse">AWS
  * API Reference</a></p>
  */

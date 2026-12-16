@@ -69,7 +69,7 @@ class SendEventRequest : public IvschatRequest {
   ///@{
   /**
    * <p>Application-defined metadata to attach to the event sent to clients. The
-   * maximum length of the metadata is 1 KB total.</p>
+   * maximum length of the metadata is 4 KB total.</p>
    */
   inline const Aws::Map<Aws::String, Aws::String>& GetAttributes() const { return m_attributes; }
   inline bool AttributesHasBeenSet() const { return m_attributesHasBeenSet; }

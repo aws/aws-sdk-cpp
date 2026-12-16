@@ -38,43 +38,6 @@ class ServicePrincipalNameSummary {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html">CreateConnector</a>.</p>
-   */
-  inline const Aws::String& GetConnectorArn() const { return m_connectorArn; }
-  inline bool ConnectorArnHasBeenSet() const { return m_connectorArnHasBeenSet; }
-  template <typename ConnectorArnT = Aws::String>
-  void SetConnectorArn(ConnectorArnT&& value) {
-    m_connectorArnHasBeenSet = true;
-    m_connectorArn = std::forward<ConnectorArnT>(value);
-  }
-  template <typename ConnectorArnT = Aws::String>
-  ServicePrincipalNameSummary& WithConnectorArn(ConnectorArnT&& value) {
-    SetConnectorArn(std::forward<ConnectorArnT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The date and time that the service principal name was created.</p>
-   */
-  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
-  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  void SetCreatedAt(CreatedAtT&& value) {
-    m_createdAtHasBeenSet = true;
-    m_createdAt = std::forward<CreatedAtT>(value);
-  }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  ServicePrincipalNameSummary& WithCreatedAt(CreatedAtT&& value) {
-    SetCreatedAt(std::forward<CreatedAtT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
    * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html">CreateDirectoryRegistration</a>.</p>
    */
   inline const Aws::String& GetDirectoryRegistrationArn() const { return m_directoryRegistrationArn; }
@@ -87,6 +50,25 @@ class ServicePrincipalNameSummary {
   template <typename DirectoryRegistrationArnT = Aws::String>
   ServicePrincipalNameSummary& WithDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
     SetDirectoryRegistrationArn(std::forward<DirectoryRegistrationArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html">CreateConnector</a>.</p>
+   */
+  inline const Aws::String& GetConnectorArn() const { return m_connectorArn; }
+  inline bool ConnectorArnHasBeenSet() const { return m_connectorArnHasBeenSet; }
+  template <typename ConnectorArnT = Aws::String>
+  void SetConnectorArn(ConnectorArnT&& value) {
+    m_connectorArnHasBeenSet = true;
+    m_connectorArn = std::forward<ConnectorArnT>(value);
+  }
+  template <typename ConnectorArnT = Aws::String>
+  ServicePrincipalNameSummary& WithConnectorArn(ConnectorArnT&& value) {
+    SetConnectorArn(std::forward<ConnectorArnT>(value));
     return *this;
   }
   ///@}
@@ -126,6 +108,24 @@ class ServicePrincipalNameSummary {
 
   ///@{
   /**
+   * <p>The date and time that the service principal name was created.</p>
+   */
+  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
+  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  void SetCreatedAt(CreatedAtT&& value) {
+    m_createdAtHasBeenSet = true;
+    m_createdAt = std::forward<CreatedAtT>(value);
+  }
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  ServicePrincipalNameSummary& WithCreatedAt(CreatedAtT&& value) {
+    SetCreatedAt(std::forward<CreatedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Time when the service principal name was updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
@@ -142,22 +142,22 @@ class ServicePrincipalNameSummary {
   }
   ///@}
  private:
-  Aws::String m_connectorArn;
-
-  Aws::Utils::DateTime m_createdAt{};
-
   Aws::String m_directoryRegistrationArn;
+
+  Aws::String m_connectorArn;
 
   ServicePrincipalNameStatus m_status{ServicePrincipalNameStatus::NOT_SET};
 
   ServicePrincipalNameStatusReason m_statusReason{ServicePrincipalNameStatusReason::NOT_SET};
 
+  Aws::Utils::DateTime m_createdAt{};
+
   Aws::Utils::DateTime m_updatedAt{};
-  bool m_connectorArnHasBeenSet = false;
-  bool m_createdAtHasBeenSet = false;
   bool m_directoryRegistrationArnHasBeenSet = false;
+  bool m_connectorArnHasBeenSet = false;
   bool m_statusHasBeenSet = false;
   bool m_statusReasonHasBeenSet = false;
+  bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
 };
 

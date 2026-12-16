@@ -4,34 +4,41 @@
  */
 
 #pragma once
-#include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/marketplace-discovery/MarketplaceDiscovery_EXPORTS.h>
 #include <aws/marketplace-discovery/model/OfferAssociatedEntity.h>
 #include <aws/marketplace-discovery/model/PricingModel.h>
 #include <aws/marketplace-discovery/model/PurchaseOptionBadge.h>
+#include <aws/marketplace-discovery/model/SellerComplianceDocument.h>
 #include <aws/marketplace-discovery/model/SellerInformation.h>
 
 #include <utility>
 
 namespace Aws {
-template <typename RESULT_TYPE>
-class AmazonWebServiceResult;
-
 namespace Utils {
 namespace Json {
 class JsonValue;
+class JsonView;
 }  // namespace Json
 }  // namespace Utils
 namespace MarketplaceDiscovery {
 namespace Model {
+
+/**
+ * <p>Information about an offer. It has the same fields as the
+ * <code>GetOffer</code> output.</p><p><h3>See Also:</h3>   <a
+ * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetOfferResult">AWS
+ * API Reference</a></p>
+ */
 class GetOfferResult {
  public:
   AWS_MARKETPLACEDISCOVERY_API GetOfferResult() = default;
-  AWS_MARKETPLACEDISCOVERY_API GetOfferResult(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
-  AWS_MARKETPLACEDISCOVERY_API GetOfferResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
+  AWS_MARKETPLACEDISCOVERY_API GetOfferResult(Aws::Utils::Json::JsonView jsonValue);
+  AWS_MARKETPLACEDISCOVERY_API GetOfferResult& operator=(Aws::Utils::Json::JsonView jsonValue);
+  AWS_MARKETPLACEDISCOVERY_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
   /**
@@ -40,6 +47,7 @@ class GetOfferResult {
    * <code>Locale</code> for details.</p>
    */
   inline const Aws::String& GetLocale() const { return m_locale; }
+  inline bool LocaleHasBeenSet() const { return m_localeHasBeenSet; }
   template <typename LocaleT = Aws::String>
   void SetLocale(LocaleT&& value) {
     m_localeHasBeenSet = true;
@@ -57,6 +65,7 @@ class GetOfferResult {
    * <p>The unique identifier of the offer.</p>
    */
   inline const Aws::String& GetOfferId() const { return m_offerId; }
+  inline bool OfferIdHasBeenSet() const { return m_offerIdHasBeenSet; }
   template <typename OfferIdT = Aws::String>
   void SetOfferId(OfferIdT&& value) {
     m_offerIdHasBeenSet = true;
@@ -74,6 +83,7 @@ class GetOfferResult {
    * <p>The name of the catalog that the offer belongs to.</p>
    */
   inline const Aws::String& GetCatalog() const { return m_catalog; }
+  inline bool CatalogHasBeenSet() const { return m_catalogHasBeenSet; }
   template <typename CatalogT = Aws::String>
   void SetCatalog(CatalogT&& value) {
     m_catalogHasBeenSet = true;
@@ -91,6 +101,7 @@ class GetOfferResult {
    * <p>The display name of the offer. The seller provides this free-form text.</p>
    */
   inline const Aws::String& GetOfferName() const { return m_offerName; }
+  inline bool OfferNameHasBeenSet() const { return m_offerNameHasBeenSet; }
   template <typename OfferNameT = Aws::String>
   void SetOfferName(OfferNameT&& value) {
     m_offerNameHasBeenSet = true;
@@ -109,6 +120,7 @@ class GetOfferResult {
    * for offers that never expire.</p>
    */
   inline const Aws::Utils::DateTime& GetExpirationTime() const { return m_expirationTime; }
+  inline bool ExpirationTimeHasBeenSet() const { return m_expirationTimeHasBeenSet; }
   template <typename ExpirationTimeT = Aws::Utils::DateTime>
   void SetExpirationTime(ExpirationTimeT&& value) {
     m_expirationTimeHasBeenSet = true;
@@ -126,6 +138,7 @@ class GetOfferResult {
    * <p>The date and time when the offer became available to you.</p>
    */
   inline const Aws::Utils::DateTime& GetAvailableFromTime() const { return m_availableFromTime; }
+  inline bool AvailableFromTimeHasBeenSet() const { return m_availableFromTimeHasBeenSet; }
   template <typename AvailableFromTimeT = Aws::Utils::DateTime>
   void SetAvailableFromTime(AvailableFromTimeT&& value) {
     m_availableFromTimeHasBeenSet = true;
@@ -143,6 +156,7 @@ class GetOfferResult {
    * <p>The entity responsible for selling the product under this offer.</p>
    */
   inline const SellerInformation& GetSellerOfRecord() const { return m_sellerOfRecord; }
+  inline bool SellerOfRecordHasBeenSet() const { return m_sellerOfRecordHasBeenSet; }
   template <typename SellerOfRecordT = SellerInformation>
   void SetSellerOfRecord(SellerOfRecordT&& value) {
     m_sellerOfRecordHasBeenSet = true;
@@ -160,6 +174,7 @@ class GetOfferResult {
    * <p>The products and offer sets associated with this offer.</p>
    */
   inline const Aws::Vector<OfferAssociatedEntity>& GetAssociatedEntities() const { return m_associatedEntities; }
+  inline bool AssociatedEntitiesHasBeenSet() const { return m_associatedEntitiesHasBeenSet; }
   template <typename AssociatedEntitiesT = Aws::Vector<OfferAssociatedEntity>>
   void SetAssociatedEntities(AssociatedEntitiesT&& value) {
     m_associatedEntitiesHasBeenSet = true;
@@ -184,6 +199,7 @@ class GetOfferResult {
    * agreement.</p>
    */
   inline const Aws::String& GetAgreementProposalId() const { return m_agreementProposalId; }
+  inline bool AgreementProposalIdHasBeenSet() const { return m_agreementProposalIdHasBeenSet; }
   template <typename AgreementProposalIdT = Aws::String>
   void SetAgreementProposalId(AgreementProposalIdT&& value) {
     m_agreementProposalIdHasBeenSet = true;
@@ -201,6 +217,7 @@ class GetOfferResult {
    * <p>The identifier of the existing agreement that this offer would replace.</p>
    */
   inline const Aws::String& GetReplacementAgreementId() const { return m_replacementAgreementId; }
+  inline bool ReplacementAgreementIdHasBeenSet() const { return m_replacementAgreementIdHasBeenSet; }
   template <typename ReplacementAgreementIdT = Aws::String>
   void SetReplacementAgreementId(ReplacementAgreementIdT&& value) {
     m_replacementAgreementIdHasBeenSet = true;
@@ -215,10 +232,29 @@ class GetOfferResult {
 
   ///@{
   /**
+   * <p>The identifier of the existing agreement that this offer would amend.</p>
+   */
+  inline const Aws::String& GetAmendmentAgreementId() const { return m_amendmentAgreementId; }
+  inline bool AmendmentAgreementIdHasBeenSet() const { return m_amendmentAgreementIdHasBeenSet; }
+  template <typename AmendmentAgreementIdT = Aws::String>
+  void SetAmendmentAgreementId(AmendmentAgreementIdT&& value) {
+    m_amendmentAgreementIdHasBeenSet = true;
+    m_amendmentAgreementId = std::forward<AmendmentAgreementIdT>(value);
+  }
+  template <typename AmendmentAgreementIdT = Aws::String>
+  GetOfferResult& WithAmendmentAgreementId(AmendmentAgreementIdT&& value) {
+    SetAmendmentAgreementId(std::forward<AmendmentAgreementIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The pricing model that determines how you are charged, such as usage-based,
    * contract, Bring Your Own License (BYOL), or free.</p>
    */
   inline const PricingModel& GetPricingModel() const { return m_pricingModel; }
+  inline bool PricingModelHasBeenSet() const { return m_pricingModelHasBeenSet; }
   template <typename PricingModelT = PricingModel>
   void SetPricingModel(PricingModelT&& value) {
     m_pricingModelHasBeenSet = true;
@@ -237,6 +273,7 @@ class GetOfferResult {
    * future-dated, or replacement offer.</p>
    */
   inline const Aws::Vector<PurchaseOptionBadge>& GetBadges() const { return m_badges; }
+  inline bool BadgesHasBeenSet() const { return m_badgesHasBeenSet; }
   template <typename BadgesT = Aws::Vector<PurchaseOptionBadge>>
   void SetBadges(BadgesT&& value) {
     m_badgesHasBeenSet = true;
@@ -256,21 +293,32 @@ class GetOfferResult {
   ///@}
 
   ///@{
-
-  inline const Aws::String& GetRequestId() const { return m_requestId; }
-  template <typename RequestIdT = Aws::String>
-  void SetRequestId(RequestIdT&& value) {
-    m_requestIdHasBeenSet = true;
-    m_requestId = std::forward<RequestIdT>(value);
+  /**
+   * <p>Compliance documents provided by the seller.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>>& GetSellerComplianceDocuments() const {
+    return m_sellerComplianceDocuments;
   }
-  template <typename RequestIdT = Aws::String>
-  GetOfferResult& WithRequestId(RequestIdT&& value) {
-    SetRequestId(std::forward<RequestIdT>(value));
+  inline bool SellerComplianceDocumentsHasBeenSet() const { return m_sellerComplianceDocumentsHasBeenSet; }
+  template <typename SellerComplianceDocumentsT = Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>>>
+  void SetSellerComplianceDocuments(SellerComplianceDocumentsT&& value) {
+    m_sellerComplianceDocumentsHasBeenSet = true;
+    m_sellerComplianceDocuments = std::forward<SellerComplianceDocumentsT>(value);
+  }
+  template <typename SellerComplianceDocumentsT = Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>>>
+  GetOfferResult& WithSellerComplianceDocuments(SellerComplianceDocumentsT&& value) {
+    SetSellerComplianceDocuments(std::forward<SellerComplianceDocumentsT>(value));
+    return *this;
+  }
+  template <typename SellerComplianceDocumentsKeyT = Aws::String,
+            typename SellerComplianceDocumentsValueT = Aws::Vector<SellerComplianceDocument>>
+  GetOfferResult& AddSellerComplianceDocuments(SellerComplianceDocumentsKeyT&& key, SellerComplianceDocumentsValueT&& value) {
+    m_sellerComplianceDocumentsHasBeenSet = true;
+    m_sellerComplianceDocuments.emplace(std::forward<SellerComplianceDocumentsKeyT>(key),
+                                        std::forward<SellerComplianceDocumentsValueT>(value));
     return *this;
   }
   ///@}
-  inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
-
  private:
   Aws::String m_locale;
 
@@ -292,12 +340,13 @@ class GetOfferResult {
 
   Aws::String m_replacementAgreementId;
 
+  Aws::String m_amendmentAgreementId;
+
   PricingModel m_pricingModel;
 
   Aws::Vector<PurchaseOptionBadge> m_badges;
 
-  Aws::String m_requestId;
-  Aws::Http::HttpResponseCode m_HttpResponseCode;
+  Aws::Map<Aws::String, Aws::Vector<SellerComplianceDocument>> m_sellerComplianceDocuments;
   bool m_localeHasBeenSet = false;
   bool m_offerIdHasBeenSet = false;
   bool m_catalogHasBeenSet = false;
@@ -308,9 +357,10 @@ class GetOfferResult {
   bool m_associatedEntitiesHasBeenSet = false;
   bool m_agreementProposalIdHasBeenSet = false;
   bool m_replacementAgreementIdHasBeenSet = false;
+  bool m_amendmentAgreementIdHasBeenSet = false;
   bool m_pricingModelHasBeenSet = false;
   bool m_badgesHasBeenSet = false;
-  bool m_requestIdHasBeenSet = false;
+  bool m_sellerComplianceDocumentsHasBeenSet = false;
 };
 
 }  // namespace Model

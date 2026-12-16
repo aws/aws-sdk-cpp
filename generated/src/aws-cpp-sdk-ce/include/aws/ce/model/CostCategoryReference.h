@@ -24,8 +24,8 @@ namespace Model {
 /**
  * <p>A reference to a cost category containing only enough information to identify
  * the Cost Category.</p> <p>You can use this information to retrieve the full cost
- * category information using <code>DescribeCostCategory</code>.</p><p><h3>See
- * Also:</h3>   <a
+ * category information using
+ * <code>DescribeCostCategoryDefinition</code>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/CostCategoryReference">AWS
  * API Reference</a></p>
  */

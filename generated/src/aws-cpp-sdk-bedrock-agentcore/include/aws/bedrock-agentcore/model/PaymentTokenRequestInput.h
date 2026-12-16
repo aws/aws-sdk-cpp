@@ -72,8 +72,8 @@ class PaymentTokenRequestInput {
 
   ///@{
   /**
-   * <p>Request for the Stripe restricted key that the credential provider
-   * stores.</p>
+   * <p>The Stripe token request. Returns the Stripe restricted key that the payment
+   * credential provider stores.</p>
    */
   inline const StripeTokenRequestInput& GetStripeTokenRequest() const { return m_stripeTokenRequest; }
   inline bool StripeTokenRequestHasBeenSet() const { return m_stripeTokenRequestHasBeenSet; }
@@ -91,7 +91,8 @@ class PaymentTokenRequestInput {
 
   ///@{
   /**
-   * <p>Request for a short-lived PayPal OAuth2 access token.</p>
+   * <p>The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access
+   * token.</p>
    */
   inline const PayPalTokenRequestInput& GetPayPalTokenRequest() const { return m_payPalTokenRequest; }
   inline bool PayPalTokenRequestHasBeenSet() const { return m_payPalTokenRequestHasBeenSet; }

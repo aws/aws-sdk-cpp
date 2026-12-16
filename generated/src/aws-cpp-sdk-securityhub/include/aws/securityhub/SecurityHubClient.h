@@ -809,8 +809,10 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Grants permission to create a connectorV2 based on input
-   * parameters.</p><p><h3>See Also:</h3>   <a
+   * <p>Grants permission to create a connectorV2 based on input parameters.</p>
+   * <p>To create an Azure connector, the Security Hub Essentials plan must be
+   * enabled for your account. Otherwise, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateConnectorV2">AWS
    * API Reference</a></p>
    */
@@ -1929,7 +1931,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Begins the recommended policy generation to remediate a Security Hub finding.
    * <code>GenerateRecommendedPolicyV2</code> only supports findings for unused
-   * permissions.</p><p><h3>See Also:</h3>   <a
+   * permissions.</p> <p>If the Security Hub Essentials plan isn't enabled for your
+   * account, or for the account that owns the finding, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GenerateRecommendedPolicyV2">AWS
    * API Reference</a></p>
    */
@@ -2538,7 +2542,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Retrieves the recommended policy to remediate a Security Hub finding.
    * <code>GetRecommendedPolicyV2</code> only supports findings for unused
-   * permissions.</p><p><h3>See Also:</h3>   <a
+   * permissions.</p> <p>If the Security Hub Essentials plan isn't enabled for your
+   * account, or for the account that owns the finding, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetRecommendedPolicyV2">AWS
    * API Reference</a></p>
    */
@@ -2568,8 +2574,13 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
    * <p>Retrieves remediation targets for the account, or for all member accounts if
    * the caller is the delegated administrator. Results are sorted by priority,
    * highest first, and are paginated. Use <code>TargetUid</code> or
-   * <code>MetadataUid</code> to scope the request to a single target or
-   * finding.</p><p><h3>See Also:</h3>   <a
+   * <code>MetadataUid</code> to scope the request to a single target or finding.</p>
+   * <p>If the Security Hub Essentials plan isn't enabled for your account, this
+   * operation returns an <code>AccessDeniedException</code>. It also returns an
+   * <code>AccessDeniedException</code> if you specify a <code>TargetUid</code> that
+   * belongs to an account without the Essentials plan. If you're the delegated
+   * administrator, the results don't include member accounts that don't have the
+   * Essentials plan enabled.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetRemediationsV2">AWS
    * API Reference</a></p>
    */
@@ -2608,7 +2619,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
    * <code>ResourceInfo.AIDetails.CanonicalId</code>, you must include a
    * <code>ResourceCategory</code> string filter with comparison set to
    * <code>EQUALS</code> and value <code>AI/ML</code> in the corresponding
-   * <code>ResourceGroupByRule</code>.</p><p><h3>See Also:</h3>   <a
+   * <code>ResourceGroupByRule</code>.</p> <p>If the Security Hub Essentials plan
+   * isn't enabled for your account, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetResourcesStatisticsV2">AWS
    * API Reference</a></p>
    */
@@ -2636,8 +2649,10 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Returns resource trend data based on the specified criteria. This operation
-   * helps you analyze patterns and changes in resource compliance over
-   * time.</p><p><h3>See Also:</h3>   <a
+   * helps you analyze patterns and changes in resource compliance over time.</p>
+   * <p>If the Security Hub Essentials plan isn't enabled for your account, this
+   * operation returns an <code>AccessDeniedException</code>.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetResourcesTrendsV2">AWS
    * API Reference</a></p>
    */
@@ -2682,8 +2697,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
    * <code>SelfHosted::AI::ExternalEndpoint</code>.</p> <p>If you filter by
    * <code>ResourceSubCategory</code>, you must also include a
    * <code>ResourceCategory</code> string filter with comparison set to
-   * <code>EQUALS</code> and value <code>AI/ML</code> in the same
-   * request.</p><p><h3>See Also:</h3>   <a
+   * <code>EQUALS</code> and value <code>AI/ML</code> in the same request.</p> <p>If
+   * the Security Hub Essentials plan isn't enabled for your account, this operation
+   * returns an <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetResourcesV2">AWS
    * API Reference</a></p>
    */
@@ -2752,8 +2768,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
    * <code>Filters</code> parameter to further refine results based on resource
    * attributes, such as <code>ResourceType</code> or <code>Region</code>.</p>
    * <p>This operation returns paginated results. To retrieve additional results, use
-   * the <code>NextToken</code> value from the previous response.</p><p><h3>See
-   * Also:</h3>   <a
+   * the <code>NextToken</code> value from the previous response.</p> <p>If the
+   * Security Hub Essentials plan isn't enabled for your account, this operation
+   * returns an <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetSoftwareResourcesV2">AWS
    * API Reference</a></p>
    */
@@ -2791,7 +2808,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
    * aggregate software from your entire organization or from specific organizational
    * units. Only the delegated administrator account can use <code>Scopes</code>.</p>
    * <p>This operation doesn't paginate. Use <code>MaxStatisticResults</code> to
-   * control how many grouping values are returned.</p><p><h3>See Also:</h3>   <a
+   * control how many grouping values are returned.</p> <p>If the Security Hub
+   * Essentials plan isn't enabled for your account, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetSoftwareStatisticsV2">AWS
    * API Reference</a></p>
    */
@@ -2834,8 +2853,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
    * use <code>GetSoftwareResourcesV2</code>. To get counts of software grouped by a
    * field, use <code>GetSoftwareStatisticsV2</code>.</p> <p>This operation returns
    * paginated results. To retrieve additional results, use the
-   * <code>NextToken</code> value from the previous response.</p><p><h3>See
-   * Also:</h3>   <a
+   * <code>NextToken</code> value from the previous response.</p> <p>If the Security
+   * Hub Essentials plan isn't enabled for your account, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetSoftwareV2">AWS
    * API Reference</a></p>
    */
@@ -3167,8 +3187,10 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Retrieves the exposure findings tied to a specific remediation target.
-   * Results are sorted by previous severity, highest first, and are
-   * paginated.</p><p><h3>See Also:</h3>   <a
+   * Results are sorted by previous severity, highest first, and are paginated.</p>
+   * <p>If the Security Hub Essentials plan isn't enabled for your account, or for
+   * the account that owns the remediation target, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListExposuresByRemediationV2">AWS
    * API Reference</a></p>
    */
@@ -3779,7 +3801,9 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Grants permission to update a connectorV2 based on its id and input
-   * parameters.</p><p><h3>See Also:</h3>   <a
+   * parameters.</p> <p>To update an Azure connector, the Security Hub Essentials
+   * plan must be enabled for your account. Otherwise, this operation returns an
+   * <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateConnectorV2">AWS
    * API Reference</a></p>
    */
@@ -3982,6 +4006,48 @@ class AWS_SECURITYHUB_API SecurityHubClient : public Aws::Client::AWSJsonClient,
                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                            const UpdateSecurityHubConfigurationRequestT& request = {}) const {
     return SubmitAsync(&SecurityHubClient::UpdateSecurityHubConfiguration, request, handler, context);
+  }
+
+  /**
+   * <p>Changes the Security Hub plan for your account in the current Amazon Web
+   * Services Region. To change the plan, you must first enable Security Hub by
+   * calling <code>EnableSecurityHubV2</code>.</p> <p>The operation is idempotent: if
+   * the account already uses the plan that you specify, no change is made. If
+   * another request changes the plan at the same time, the request fails with a
+   * <code>ConflictException</code>, and you can retry it. After a successful
+   * request, <code>DescribeSecurityHubV2</code> can take a short time to return the
+   * new plan.</p> <p>If an organization policy sets a plan for your account in the
+   * current Amazon Web Services Region, you must specify that same plan. To use a
+   * different plan, update the organization policy.</p> <p>Some opt-in features,
+   * such as <code>NETWORK_SCANNING</code>, are available only with the
+   * <code>SECURITYHUB_ESSENTIALS</code> plan. When you change the plan to
+   * <code>SECURITYHUB</code>, Security Hub disables these features first, which
+   * requires permission to call the <code>DisableSecurityHubFeatureV2</code>
+   * operation; if a feature can't be disabled, for example because an organization
+   * policy manages it, the request fails with a <code>ConflictException</code> and
+   * the plan doesn't change.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubV2">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateSecurityHubV2Outcome UpdateSecurityHubV2(const Model::UpdateSecurityHubV2Request& request) const;
+
+  /**
+   * A Callable wrapper for UpdateSecurityHubV2 that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateSecurityHubV2RequestT = Model::UpdateSecurityHubV2Request>
+  Model::UpdateSecurityHubV2OutcomeCallable UpdateSecurityHubV2Callable(const UpdateSecurityHubV2RequestT& request) const {
+    return SubmitCallable(&SecurityHubClient::UpdateSecurityHubV2, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateSecurityHubV2 that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateSecurityHubV2RequestT = Model::UpdateSecurityHubV2Request>
+  void UpdateSecurityHubV2Async(const UpdateSecurityHubV2RequestT& request, const UpdateSecurityHubV2ResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SecurityHubClient::UpdateSecurityHubV2, request, handler, context);
   }
 
   /**

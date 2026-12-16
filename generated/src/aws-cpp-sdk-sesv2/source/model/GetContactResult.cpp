@@ -61,6 +61,15 @@ GetContactResult& GetContactResult::operator=(const Aws::AmazonWebServiceResult<
     m_lastUpdatedTimestamp = jsonValue.GetDouble("LastUpdatedTimestamp");
     m_lastUpdatedTimestampHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ContactExpiryTime")) {
+    m_contactExpiryTime = jsonValue.GetDouble("ContactExpiryTime");
+    m_contactExpiryTimeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("DefaultSubscriptionStatus")) {
+    m_defaultSubscriptionStatus = DefaultContactSubscriptionStatusMapper::GetDefaultContactSubscriptionStatusForName(
+        jsonValue.GetString("DefaultSubscriptionStatus"));
+    m_defaultSubscriptionStatusHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

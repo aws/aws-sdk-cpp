@@ -17,6 +17,7 @@ namespace PaymentRequestApprovalStrategyMapper {
 
 static const int AUTO_APPROVE_ON_EXPIRATION_HASH = HashingUtils::HashString("AUTO_APPROVE_ON_EXPIRATION");
 static const int WAIT_FOR_APPROVAL_HASH = HashingUtils::HashString("WAIT_FOR_APPROVAL");
+static const int AUTO_APPROVE_ON_CREATION_HASH = HashingUtils::HashString("AUTO_APPROVE_ON_CREATION");
 
 PaymentRequestApprovalStrategy GetPaymentRequestApprovalStrategyForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ PaymentRequestApprovalStrategy GetPaymentRequestApprovalStrategyForName(const Aw
     return PaymentRequestApprovalStrategy::AUTO_APPROVE_ON_EXPIRATION;
   } else if (hashCode == WAIT_FOR_APPROVAL_HASH) {
     return PaymentRequestApprovalStrategy::WAIT_FOR_APPROVAL;
+  } else if (hashCode == AUTO_APPROVE_ON_CREATION_HASH) {
+    return PaymentRequestApprovalStrategy::AUTO_APPROVE_ON_CREATION;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForPaymentRequestApprovalStrategy(PaymentRequestApprovalStrat
       return "AUTO_APPROVE_ON_EXPIRATION";
     case PaymentRequestApprovalStrategy::WAIT_FOR_APPROVAL:
       return "WAIT_FOR_APPROVAL";
+    case PaymentRequestApprovalStrategy::AUTO_APPROVE_ON_CREATION:
+      return "AUTO_APPROVE_ON_CREATION";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

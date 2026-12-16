@@ -9,6 +9,7 @@
 #include <aws/continuum/model/CollectorType.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
@@ -37,7 +38,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>The unique identifier of the Collector.</p>
+   * <p>The identifier of the collector.</p>
    */
   inline const Aws::String& GetCollectorId() const { return m_collectorId; }
   template <typename CollectorIdT = Aws::String>
@@ -54,7 +55,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>The ARN of the Collector.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector.</p>
    */
   inline const Aws::String& GetCollectorArn() const { return m_collectorArn; }
   template <typename CollectorArnT = Aws::String>
@@ -71,7 +72,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>The source collected by this Collector.</p>
+   * <p>The type.</p>
    */
   inline CollectorType GetType() const { return m_type; }
   inline void SetType(CollectorType value) {
@@ -86,7 +87,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>The current lifecycle status.</p>
+   * <p>The current status of the resource.</p>
    */
   inline CollectorStatus GetStatus() const { return m_status; }
   inline void SetStatus(CollectorStatus value) {
@@ -101,7 +102,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>The ARN of the provisioned AWS Config Recorder.</p>
+   * <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
    */
   inline const Aws::String& GetConfigRecorderArn() const { return m_configRecorderArn; }
   template <typename ConfigRecorderArnT = Aws::String>
@@ -118,7 +119,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>IAM role used to collect Kubernetes cluster metadata.</p>
+   * <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
    */
   inline const Aws::String& GetKubernetesClusterRoleArn() const { return m_kubernetesClusterRoleArn; }
   template <typename KubernetesClusterRoleArnT = Aws::String>
@@ -135,7 +136,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>The timestamp when the Collector was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   template <typename CreatedAtT = Aws::Utils::DateTime>
@@ -152,8 +153,7 @@ class GetCollectorResult {
 
   ///@{
   /**
-   * <p>The time of the last successful UpdateCollector call, returned at
-   * whole-second precision in the same date-time format as createdAt.</p>
+   * <p>The timestamp when the resource was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   template <typename UpdatedAtT = Aws::Utils::DateTime>
@@ -164,6 +164,29 @@ class GetCollectorResult {
   template <typename UpdatedAtT = Aws::Utils::DateTime>
   GetCollectorResult& WithUpdatedAt(UpdatedAtT&& value) {
     SetUpdatedAt(std::forward<UpdatedAtT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The tags on the Collector.</p>
+   */
+  inline const Aws::Map<Aws::String, Aws::String>& GetTags() const { return m_tags; }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  void SetTags(TagsT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags = std::forward<TagsT>(value);
+  }
+  template <typename TagsT = Aws::Map<Aws::String, Aws::String>>
+  GetCollectorResult& WithTags(TagsT&& value) {
+    SetTags(std::forward<TagsT>(value));
+    return *this;
+  }
+  template <typename TagsKeyT = Aws::String, typename TagsValueT = Aws::String>
+  GetCollectorResult& AddTags(TagsKeyT&& key, TagsValueT&& value) {
+    m_tagsHasBeenSet = true;
+    m_tags.emplace(std::forward<TagsKeyT>(key), std::forward<TagsValueT>(value));
     return *this;
   }
   ///@}
@@ -201,6 +224,8 @@ class GetCollectorResult {
 
   Aws::Utils::DateTime m_updatedAt{};
 
+  Aws::Map<Aws::String, Aws::String> m_tags;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_collectorIdHasBeenSet = false;
@@ -211,6 +236,7 @@ class GetCollectorResult {
   bool m_kubernetesClusterRoleArnHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
+  bool m_tagsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

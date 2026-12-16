@@ -22,6 +22,10 @@ EnvironmentConfigurationDetails& EnvironmentConfigurationDetails::operator=(Json
     m_codeConfiguration = jsonValue.GetObject("codeConfiguration");
     m_codeConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("pentestConfiguration")) {
+    m_pentestConfiguration = jsonValue.GetObject("pentestConfiguration");
+    m_pentestConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue EnvironmentConfigurationDetails::Jsonize() const {
 
   if (m_codeConfigurationHasBeenSet) {
     payload.WithObject("codeConfiguration", m_codeConfiguration.Jsonize());
+  }
+
+  if (m_pentestConfigurationHasBeenSet) {
+    payload.WithObject("pentestConfiguration", m_pentestConfiguration.Jsonize());
   }
 
   return payload;

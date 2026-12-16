@@ -10,7 +10,7 @@
 namespace Aws {
 namespace AgreementService {
 namespace Model {
-enum class PaymentRequestApprovalStrategy { NOT_SET, AUTO_APPROVE_ON_EXPIRATION, WAIT_FOR_APPROVAL };
+enum class PaymentRequestApprovalStrategy { NOT_SET, AUTO_APPROVE_ON_EXPIRATION, WAIT_FOR_APPROVAL, AUTO_APPROVE_ON_CREATION };
 
 namespace PaymentRequestApprovalStrategyMapper {
 AWS_AGREEMENTSERVICE_API PaymentRequestApprovalStrategy GetPaymentRequestApprovalStrategyForName(const Aws::String& name);

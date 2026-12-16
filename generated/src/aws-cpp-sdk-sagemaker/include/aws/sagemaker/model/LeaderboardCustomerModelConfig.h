@@ -89,8 +89,9 @@ class LeaderboardCustomerModelConfig {
 
   ///@{
   /**
-   * <p>The dataset the candidate was evaluated on: the ARN of a SageMaker hub
-   * content DataSet, or the S3 URI of the dataset. Optional.</p>
+   * <p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of
+   * a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the
+   * dataset.</p>
    */
   inline const Aws::String& GetDatasetArn() const { return m_datasetArn; }
   inline bool DatasetArnHasBeenSet() const { return m_datasetArnHasBeenSet; }
@@ -151,7 +152,7 @@ class LeaderboardCustomerModelConfig {
   ///@{
   /**
    * <p>Additional key-value pairs that define the candidate, such as the
-   * retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and
+   * retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and
    * RAG number of results. Dimensions are part of the candidate's identity: two
    * candidates that differ only in their dimensions are distinct candidates. Each
    * key can appear at most once.</p>

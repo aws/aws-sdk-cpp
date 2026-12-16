@@ -16,8 +16,8 @@
 namespace Aws {
 namespace Interconnect {
 /**
- * <p>Provides managed connections between your AWS network resources and select
- * partner network resources.</p>
+ * <p>Provides managed connections between your Amazon Web Services network
+ * resources and select partner network resources.</p>
  */
 class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2CborClient,
                                                 public Aws::Client::ClientWithAsyncTemplateMethods<InterconnectClient>,
@@ -81,11 +81,12 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
 
   /**
    * <p>Accepts a connection proposal which was generated at a supported partner's
-   * portal.</p> <p>The proposal contains the Environment and bandwidth that were
-   * chosen on the partner's portal and cannot be modified.</p> <p>Upon accepting the
-   * proposal a connection will be made between the AWS network as accessed via the
-   * selected Attach Point and the network previously selected network on the
-   * partner's portal.</p><p><h3>See Also:</h3>   <a
+   * portal.</p> <p>The proposal contains the <a>Environment</a> and bandwidth that
+   * were chosen on the partner's portal and cannot be modified.</p> <p>Upon
+   * accepting the proposal a connection will be made between the Amazon Web Services
+   * network as accessed via the selected <a>AttachPoint</a> and the network
+   * previously selected network on the partner's portal.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/AcceptConnectionProposal">AWS
    * API Reference</a></p>
    */
@@ -115,13 +116,13 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
    * <p>Initiates the process to create a Connection across the specified
    * Environment. </p> <p>The Environment dictates the specified partner and location
    * to which the other end of the connection should attach. You can see a list of
-   * the available Environments by calling <a>ListEnvironments</a> </p> <p>The Attach
-   * Point specifies where within the AWS Network your connection will logically
-   * connect.</p> <p>After a successful call to this method, the resulting
-   * <a>Connection</a> will return an Activation Key which will need to be brought to
-   * the specific partner's portal to confirm the <a>Connection</a> on both sides.
-   * (See <a>Environment$activationPageUrl</a> for a direct link to the partner
-   * portal). </p><p><h3>See Also:</h3>   <a
+   * the available Environments by calling <a>ListEnvironments</a> </p> <p>The
+   * <a>AttachPoint</a> specifies where within the Amazon Web Services Network your
+   * connection will logically connect.</p> <p>After a successful call to this
+   * method, the resulting <a>Connection</a> will return an Activation Key which will
+   * need to be brought to the specific partner's portal to confirm the
+   * <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a
+   * direct link to the partner portal). </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/CreateConnection">AWS
    * API Reference</a></p>
    */
@@ -147,11 +148,11 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
   }
 
   /**
-   * <p>Deletes an existing Connection with the supplied identifier.</p> <p>This
-   * operation will also inform the remote partner of your intention to delete your
-   * connection. Note, the partner may still require you to delete to fully clean up
-   * resources, but the network connectivity provided by the <a>Connection</a> will
-   * cease to exist.</p><p><h3>See Also:</h3>   <a
+   * <p>Deletes an existing <a>Connection</a> with the supplied identifier.</p>
+   * <p>This operation will also inform the remote partner of your intention to
+   * delete your connection. Note, the partner may still require you to delete to
+   * fully clean up resources, but the network connectivity provided by the
+   * <a>Connection</a> will cease to exist.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/DeleteConnection">AWS
    * API Reference</a></p>
    */
@@ -178,7 +179,8 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
 
   /**
    * <p>Describes the details of a connection proposal generated at a partner's
-   * portal.</p><p><h3>See Also:</h3>   <a
+   * portal. This proposal is delivered in the form of an Activation
+   * Key.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/DescribeConnectionProposal">AWS
    * API Reference</a></p>
    */
@@ -258,8 +260,41 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
   }
 
   /**
-   * <p>Lists all Attach Points the caller has access to that are valid for the
-   * specified <a>Environment</a>.</p><p><h3>See Also:</h3>   <a
+   * <p>Retrieves the status and results of a partner availability search started
+   * with <a>StartPartnerAvailabilitySearch</a>.</p> <p>Partners add results as they
+   * respond. While the search is still running, the response contains the results
+   * received so far.</p> <p>The search and its results remain available for 24 hours
+   * after the search starts.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/GetPartnerAvailabilitySearch">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPartnerAvailabilitySearchOutcome GetPartnerAvailabilitySearch(
+      const Model::GetPartnerAvailabilitySearchRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPartnerAvailabilitySearch that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename GetPartnerAvailabilitySearchRequestT = Model::GetPartnerAvailabilitySearchRequest>
+  Model::GetPartnerAvailabilitySearchOutcomeCallable GetPartnerAvailabilitySearchCallable(
+      const GetPartnerAvailabilitySearchRequestT& request) const {
+    return SubmitCallable(&InterconnectClient::GetPartnerAvailabilitySearch, request);
+  }
+
+  /**
+   * An Async wrapper for GetPartnerAvailabilitySearch that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetPartnerAvailabilitySearchRequestT = Model::GetPartnerAvailabilitySearchRequest>
+  void GetPartnerAvailabilitySearchAsync(const GetPartnerAvailabilitySearchRequestT& request,
+                                         const GetPartnerAvailabilitySearchResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&InterconnectClient::GetPartnerAvailabilitySearch, request, handler, context);
+  }
+
+  /**
+   * <p>Lists all <a>AttachPoint</a> options the caller has access to that are valid
+   * for the specified <a>Environment</a>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListAttachPoints">AWS
    * API Reference</a></p>
    */
@@ -316,8 +351,10 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
   }
 
   /**
-   * <p>Lists all of the environments that can produce connections that will land in
-   * the called AWS region.</p><p><h3>See Also:</h3>   <a
+   * <p>Provides the list of all <a>Environment</a> objects known to the service.</p>
+   * <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to
+   * determine the partner and location the resulting connectivity provides access
+   * to.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListEnvironments">AWS
    * API Reference</a></p>
    */
@@ -344,8 +381,42 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
   }
 
   /**
-   * <p>List all current tags on the specified resource. Currently this supports
-   * <a>Connection</a> resources. </p><p><h3>See Also:</h3>   <a
+   * <p>Lists the partner availability searches that you started in the last 24
+   * hours. Each item is a summary that doesn't include the searched address. For
+   * more information about the address and the partner results, see
+   * <a>GetPartnerAvailabilitySearch</a>.</p> <p>We recommend using pagination to
+   * ensure that the operation returns quickly and successfully.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListPartnerAvailabilitySearches">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPartnerAvailabilitySearchesOutcome ListPartnerAvailabilitySearches(
+      const Model::ListPartnerAvailabilitySearchesRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListPartnerAvailabilitySearches that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListPartnerAvailabilitySearchesRequestT = Model::ListPartnerAvailabilitySearchesRequest>
+  Model::ListPartnerAvailabilitySearchesOutcomeCallable ListPartnerAvailabilitySearchesCallable(
+      const ListPartnerAvailabilitySearchesRequestT& request = {}) const {
+    return SubmitCallable(&InterconnectClient::ListPartnerAvailabilitySearches, request);
+  }
+
+  /**
+   * An Async wrapper for ListPartnerAvailabilitySearches that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListPartnerAvailabilitySearchesRequestT = Model::ListPartnerAvailabilitySearchesRequest>
+  void ListPartnerAvailabilitySearchesAsync(const ListPartnerAvailabilitySearchesResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                            const ListPartnerAvailabilitySearchesRequestT& request = {}) const {
+    return SubmitAsync(&InterconnectClient::ListPartnerAvailabilitySearches, request, handler, context);
+  }
+
+  /**
+   * <p>List all current tags on the specified resource.</p> <p>Currently this only
+   * supports <a>Connection</a> resources. </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListTagsForResource">AWS
    * API Reference</a></p>
    */
@@ -371,7 +442,46 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
   }
 
   /**
-   * <p>Add new tags to the specified resource.</p><p><h3>See Also:</h3>   <a
+   * <p>Starts a search for Last Mile partners that can provide connectivity at the
+   * specified address.</p> <p>The search runs in the background. Use
+   * <a>GetPartnerAvailabilitySearch</a> with the returned identifier to get the
+   * results.</p>  <p>By calling
+   * <code>StartPartnerAvailabilitySearch</code>, you authorize Amazon Web Services
+   * to share the address, Amazon Web Services Region, and bandwidth in your request
+   * with the partners that Amazon Web Services queries for availability. You certify
+   * that you have the authority to share this information. Providing the partner
+   * with your information might involve transferring it to another country or
+   * region.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/StartPartnerAvailabilitySearch">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartPartnerAvailabilitySearchOutcome StartPartnerAvailabilitySearch(
+      const Model::StartPartnerAvailabilitySearchRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartPartnerAvailabilitySearch that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StartPartnerAvailabilitySearchRequestT = Model::StartPartnerAvailabilitySearchRequest>
+  Model::StartPartnerAvailabilitySearchOutcomeCallable StartPartnerAvailabilitySearchCallable(
+      const StartPartnerAvailabilitySearchRequestT& request) const {
+    return SubmitCallable(&InterconnectClient::StartPartnerAvailabilitySearch, request);
+  }
+
+  /**
+   * An Async wrapper for StartPartnerAvailabilitySearch that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename StartPartnerAvailabilitySearchRequestT = Model::StartPartnerAvailabilitySearchRequest>
+  void StartPartnerAvailabilitySearchAsync(const StartPartnerAvailabilitySearchRequestT& request,
+                                           const StartPartnerAvailabilitySearchResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&InterconnectClient::StartPartnerAvailabilitySearch, request, handler, context);
+  }
+
+  /**
+   * <p>Add new tags to the specified resource.</p> <p>Currently this only supports
+   * <a>Connection</a> resources. </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/TagResource">AWS
    * API Reference</a></p>
    */
@@ -396,7 +506,8 @@ class AWS_INTERCONNECT_API InterconnectClient : public Aws::Client::AWSRpcV2Cbor
   }
 
   /**
-   * <p>Removes tags from the specified resource.</p><p><h3>See Also:</h3>   <a
+   * <p>Removes tags from the specified resource.</p> <p>Currently this only supports
+   * <a>Connection</a> resources. </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/UntagResource">AWS
    * API Reference</a></p>
    */

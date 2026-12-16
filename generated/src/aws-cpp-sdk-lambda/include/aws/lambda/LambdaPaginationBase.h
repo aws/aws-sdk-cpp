@@ -12,6 +12,7 @@
 #include <aws/lambda/model/ListAliasesPaginationTraits.h>
 #include <aws/lambda/model/ListCapacityProvidersPaginationTraits.h>
 #include <aws/lambda/model/ListCodeSigningConfigsPaginationTraits.h>
+#include <aws/lambda/model/ListDurableExecutionJobsPaginationTraits.h>
 #include <aws/lambda/model/ListDurableExecutionsByFunctionPaginationTraits.h>
 #include <aws/lambda/model/ListEventSourceMappingsPaginationTraits.h>
 #include <aws/lambda/model/ListFunctionEventInvokeConfigsPaginationTraits.h>
@@ -88,6 +89,18 @@ class LambdaPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListCodeSigningConfigsRequest,
                                              Pagination::ListCodeSigningConfigsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListDurableExecutionJobs operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDurableExecutionJobsRequest,
+                                    Pagination::ListDurableExecutionJobsPaginationTraits<DerivedClient>>
+  ListDurableExecutionJobsPaginator(const Model::ListDurableExecutionJobsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListDurableExecutionJobsRequest,
+                                             Pagination::ListDurableExecutionJobsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

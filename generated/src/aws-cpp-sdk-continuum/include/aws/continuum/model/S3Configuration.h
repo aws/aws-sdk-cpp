@@ -34,7 +34,7 @@ class S3Configuration {
 
   ///@{
   /**
-   * <p>Customer-managed source bucket name.</p>
+   * <p>The bucket.</p>
    */
   inline const Aws::String& GetBucket() const { return m_bucket; }
   inline bool BucketHasBeenSet() const { return m_bucketHasBeenSet; }
@@ -52,7 +52,7 @@ class S3Configuration {
 
   ///@{
   /**
-   * <p>IAM role Continuum assumes to read from the source bucket.</p>
+   * <p>The Amazon Resource Name (ARN) of the role.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
@@ -70,8 +70,7 @@ class S3Configuration {
 
   ///@{
   /**
-   * <p>Caller-provided external ID required by the role's trust policy. Sensitive;
-   * never returned on read operations.</p>
+   * <p>The identifier of the external.</p>
    */
   inline const Aws::String& GetExternalId() const { return m_externalId; }
   inline bool ExternalIdHasBeenSet() const { return m_externalIdHasBeenSet; }

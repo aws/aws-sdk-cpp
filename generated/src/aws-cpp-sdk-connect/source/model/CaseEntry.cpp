@@ -26,6 +26,10 @@ CaseEntry& CaseEntry::operator=(JsonView jsonValue) {
     m_caseReferenceNumber = jsonValue.GetString("CaseReferenceNumber");
     m_caseReferenceNumberHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("CaseReferenceId")) {
+    m_caseReferenceId = jsonValue.GetString("CaseReferenceId");
+    m_caseReferenceIdHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue CaseEntry::Jsonize() const {
 
   if (m_caseReferenceNumberHasBeenSet) {
     payload.WithString("CaseReferenceNumber", m_caseReferenceNumber);
+  }
+
+  if (m_caseReferenceIdHasBeenSet) {
+    payload.WithString("CaseReferenceId", m_caseReferenceId);
   }
 
   return payload;

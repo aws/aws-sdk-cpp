@@ -34,6 +34,10 @@ EntityTypeFilters& EntityTypeFilters::operator=(JsonView jsonValue) {
     m_offerFilters = jsonValue.GetObject("OfferFilters");
     m_offerFiltersHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("PrincipalOfferFilters")) {
+    m_principalOfferFilters = jsonValue.GetObject("PrincipalOfferFilters");
+    m_principalOfferFiltersHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("ContainerProductFilters")) {
     m_containerProductFilters = jsonValue.GetObject("ContainerProductFilters");
     m_containerProductFiltersHasBeenSet = true;
@@ -78,6 +82,10 @@ JsonValue EntityTypeFilters::Jsonize() const {
 
   if (m_offerFiltersHasBeenSet) {
     payload.WithObject("OfferFilters", m_offerFilters.Jsonize());
+  }
+
+  if (m_principalOfferFiltersHasBeenSet) {
+    payload.WithObject("PrincipalOfferFilters", m_principalOfferFilters.Jsonize());
   }
 
   if (m_containerProductFiltersHasBeenSet) {

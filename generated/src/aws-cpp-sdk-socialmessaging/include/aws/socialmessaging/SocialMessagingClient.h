@@ -386,6 +386,37 @@ class AWS_SOCIALMESSAGING_API SocialMessagingClient : public Aws::Client::AWSJso
   }
 
   /**
+   * <p>Deletes the business username of a WhatsApp business phone number. Other
+   * businesses can then claim the username.</p> <p>If your Amazon Web Services
+   * account hasn't accepted the WhatsApp username agreement, this operation returns
+   * <code>AccessDeniedException</code>. Accept the agreement, and then retry the
+   * request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/DeleteWhatsAppUsername">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteWhatsAppUsernameOutcome DeleteWhatsAppUsername(const Model::DeleteWhatsAppUsernameRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteWhatsAppUsername that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteWhatsAppUsernameRequestT = Model::DeleteWhatsAppUsernameRequest>
+  Model::DeleteWhatsAppUsernameOutcomeCallable DeleteWhatsAppUsernameCallable(const DeleteWhatsAppUsernameRequestT& request) const {
+    return SubmitCallable(&SocialMessagingClient::DeleteWhatsAppUsername, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteWhatsAppUsername that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteWhatsAppUsernameRequestT = Model::DeleteWhatsAppUsernameRequest>
+  void DeleteWhatsAppUsernameAsync(const DeleteWhatsAppUsernameRequestT& request,
+                                   const DeleteWhatsAppUsernameResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SocialMessagingClient::DeleteWhatsAppUsername, request, handler, context);
+  }
+
+  /**
    * <p>Deprecates a published WhatsApp Flow, marking it as no longer recommended for
    * use. The Flow must be in PUBLISHED status. This is an irreversible
    * operation.</p><p><h3>See Also:</h3>   <a
@@ -856,6 +887,42 @@ class AWS_SOCIALMESSAGING_API SocialMessagingClient : public Aws::Client::AWSJso
   }
 
   /**
+   * <p>Lists the usernames that Meta has reserved for the business portfolio of a
+   * WhatsApp business phone number. A reserved username is more likely to be
+   * approved. To adopt one, call <code>UpdateWhatsAppUsername</code>. If a Facebook
+   * Page or Instagram account already uses a suggested username, you must link your
+   * phone number to that account first.</p> <p>If your Amazon Web Services account
+   * hasn't accepted the WhatsApp username agreement, this operation returns
+   * <code>AccessDeniedException</code>. Accept the agreement, and then retry the
+   * request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/ListWhatsAppUsernameSuggestions">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListWhatsAppUsernameSuggestionsOutcome ListWhatsAppUsernameSuggestions(
+      const Model::ListWhatsAppUsernameSuggestionsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListWhatsAppUsernameSuggestions that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListWhatsAppUsernameSuggestionsRequestT = Model::ListWhatsAppUsernameSuggestionsRequest>
+  Model::ListWhatsAppUsernameSuggestionsOutcomeCallable ListWhatsAppUsernameSuggestionsCallable(
+      const ListWhatsAppUsernameSuggestionsRequestT& request) const {
+    return SubmitCallable(&SocialMessagingClient::ListWhatsAppUsernameSuggestions, request);
+  }
+
+  /**
+   * An Async wrapper for ListWhatsAppUsernameSuggestions that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListWhatsAppUsernameSuggestionsRequestT = Model::ListWhatsAppUsernameSuggestionsRequest>
+  void ListWhatsAppUsernameSuggestionsAsync(const ListWhatsAppUsernameSuggestionsRequestT& request,
+                                            const ListWhatsAppUsernameSuggestionsResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SocialMessagingClient::ListWhatsAppUsernameSuggestions, request, handler, context);
+  }
+
+  /**
    * <p>Upload a media file to the WhatsApp service. Only the specified
    * <code>originationPhoneNumberId</code> has the permissions to send the media file
    * when using <a
@@ -1239,6 +1306,38 @@ class AWS_SOCIALMESSAGING_API SocialMessagingClient : public Aws::Client::AWSJso
                                           const UpdateWhatsAppMessageTemplateResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&SocialMessagingClient::UpdateWhatsAppMessageTemplate, request, handler, context);
+  }
+
+  /**
+   * <p>Adopts or changes the business username of a WhatsApp business phone number.
+   * A phone number can have only one username, and usernames are unique across
+   * WhatsApp.</p> <p>If your Amazon Web Services account hasn't accepted the
+   * WhatsApp username agreement, this operation returns
+   * <code>AccessDeniedException</code>. Accept the agreement, and then retry the
+   * request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/UpdateWhatsAppUsername">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateWhatsAppUsernameOutcome UpdateWhatsAppUsername(const Model::UpdateWhatsAppUsernameRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateWhatsAppUsername that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateWhatsAppUsernameRequestT = Model::UpdateWhatsAppUsernameRequest>
+  Model::UpdateWhatsAppUsernameOutcomeCallable UpdateWhatsAppUsernameCallable(const UpdateWhatsAppUsernameRequestT& request) const {
+    return SubmitCallable(&SocialMessagingClient::UpdateWhatsAppUsername, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateWhatsAppUsername that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateWhatsAppUsernameRequestT = Model::UpdateWhatsAppUsernameRequest>
+  void UpdateWhatsAppUsernameAsync(const UpdateWhatsAppUsernameRequestT& request,
+                                   const UpdateWhatsAppUsernameResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&SocialMessagingClient::UpdateWhatsAppUsername, request, handler, context);
   }
 
   virtual void OverrideEndpoint(const Aws::String& endpoint);

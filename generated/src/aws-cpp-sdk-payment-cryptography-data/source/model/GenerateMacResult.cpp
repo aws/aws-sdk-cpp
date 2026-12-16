@@ -34,6 +34,10 @@ GenerateMacResult& GenerateMacResult::operator=(const Aws::AmazonWebServiceResul
     m_mac = jsonValue.GetString("Mac");
     m_macHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("RandomValue")) {
+    m_randomValue = jsonValue.GetString("RandomValue");
+    m_randomValueHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

@@ -46,6 +46,18 @@ Recommendation& Recommendation::operator=(JsonView jsonValue) {
     m_impact = RecommendationImpactMapper::GetRecommendationImpactForName(jsonValue.GetString("Impact"));
     m_impactHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("RecommendationId")) {
+    m_recommendationId = jsonValue.GetString("RecommendationId");
+    m_recommendationIdHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("Title")) {
+    m_title = jsonValue.GetString("Title");
+    m_titleHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("Vital")) {
+    m_vital = HealthVitalNameMapper::GetHealthVitalNameForName(jsonValue.GetString("Vital"));
+    m_vitalHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -78,6 +90,18 @@ JsonValue Recommendation::Jsonize() const {
 
   if (m_impactHasBeenSet) {
     payload.WithString("Impact", RecommendationImpactMapper::GetNameForRecommendationImpact(m_impact));
+  }
+
+  if (m_recommendationIdHasBeenSet) {
+    payload.WithString("RecommendationId", m_recommendationId);
+  }
+
+  if (m_titleHasBeenSet) {
+    payload.WithString("Title", m_title);
+  }
+
+  if (m_vitalHasBeenSet) {
+    payload.WithString("Vital", HealthVitalNameMapper::GetNameForHealthVitalName(m_vital));
   }
 
   return payload;

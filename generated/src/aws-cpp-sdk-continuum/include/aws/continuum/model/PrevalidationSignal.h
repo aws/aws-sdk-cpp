@@ -41,7 +41,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>What this signal is about, such as a finding or issue reference.</p>
+   * <p>The subject Ref.</p>
    */
   inline const Aws::String& GetSubjectRef() const { return m_subjectRef; }
   inline bool SubjectRefHasBeenSet() const { return m_subjectRefHasBeenSet; }
@@ -59,8 +59,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>The axis this signal speaks to. Absent when the producer reported a dimension
-   * with no mapping yet.</p>
+   * <p>The dimension.</p>
    */
   inline SignalDimension GetDimension() const { return m_dimension; }
   inline bool DimensionHasBeenSet() const { return m_dimensionHasBeenSet; }
@@ -76,8 +75,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>The signal's own rating. This is an input to scoring and is NOT the finding's
-   * severity.</p>
+   * <p>The signal Strength.</p>
    */
   inline SignalStrength GetSignalStrength() const { return m_signalStrength; }
   inline bool SignalStrengthHasBeenSet() const { return m_signalStrengthHasBeenSet; }
@@ -93,7 +91,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>The producer's conclusion.</p>
+   * <p>The conclusion.</p>
    */
   inline const Aws::String& GetConclusion() const { return m_conclusion; }
   inline bool ConclusionHasBeenSet() const { return m_conclusionHasBeenSet; }
@@ -111,7 +109,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>Stable name of the producer that emitted this signal.</p>
+   * <p>The identifier of the producer.</p>
    */
   inline const Aws::String& GetProducerId() const { return m_producerId; }
   inline bool ProducerIdHasBeenSet() const { return m_producerIdHasBeenSet; }
@@ -129,7 +127,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>Version of that producer.</p>
+   * <p>The producer Version.</p>
    */
   inline const Aws::String& GetProducerVersion() const { return m_producerVersion; }
   inline bool ProducerVersionHasBeenSet() const { return m_producerVersionHasBeenSet; }
@@ -147,8 +145,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>The producer's confidence in this conclusion, on its native 0-1 scale. Absent
-   * when the stored value falls outside 0-1.</p>
+   * <p>The confidence.</p>
    */
   inline double GetConfidence() const { return m_confidence; }
   inline bool ConfidenceHasBeenSet() const { return m_confidenceHasBeenSet; }
@@ -164,7 +161,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>Why the producer is or is not sure, kept structured rather than prose.</p>
+   * <p>A producer's structured rationale for a signal's confidence.</p>
    */
   inline const SignalConfidenceReasoning& GetConfidenceReasoning() const { return m_confidenceReasoning; }
   inline bool ConfidenceReasoningHasBeenSet() const { return m_confidenceReasoningHasBeenSet; }
@@ -182,7 +179,8 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>The deterministic values the producer computed from its assessment.</p>
+   * <p>Deterministic values the producer computed from its assessment, as distinct
+   * from the assessment itself.</p>
    */
   inline const SignalComputation& GetComputed() const { return m_computed; }
   inline bool ComputedHasBeenSet() const { return m_computedHasBeenSet; }
@@ -200,8 +198,7 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>The four exploit preconditions a likelihood signal assessed, each with the
-   * basis the producer had for it.</p>
+   * <p>The four preconditions a likelihood signal assessed.</p>
    */
   inline const SignalPreconditions& GetPreconditions() const { return m_preconditions; }
   inline bool PreconditionsHasBeenSet() const { return m_preconditionsHasBeenSet; }
@@ -219,9 +216,9 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>The three impact dimensions an impact signal assessed, each with the basis
-   * the producer had for it. These are what the computed impact band is derived
-   * from.</p>
+   * <p>The three impact dimensions an impact signal assessed. The computed impact
+   * band is derived from attackerGains and blastRadius, then shifted by
+   * targetValue.</p>
    */
   inline const SignalImpactDimensions& GetImpactDimensions() const { return m_impactDimensions; }
   inline bool ImpactDimensionsHasBeenSet() const { return m_impactDimensionsHasBeenSet; }
@@ -239,9 +236,8 @@ class PrevalidationSignal {
 
   ///@{
   /**
-   * <p>What validation established about exploitability, on an exploitability
-   * signal. This summarizes the verdict the signal was derived from; the proof
-   * itself is the VALIDATION_EVIDENCE artifact it cites.</p>
+   * <p>What validation established about exploitability, as summarized onto the
+   * scoring signal derived from it.</p>
    */
   inline const SignalExploitability& GetExploitability() const { return m_exploitability; }
   inline bool ExploitabilityHasBeenSet() const { return m_exploitabilityHasBeenSet; }

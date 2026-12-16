@@ -1,0 +1,154 @@
+/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#include <gtest/gtest.h>
+#include <aws/testing/AwsTestHelpers.h>
+
+#include <aws/coda/CODAClient.h>
+#include <aws/coda/CODAClientPagination.h>
+#include <aws/coda/CODAEndpointProvider.h>
+#include <aws/coda/CODAErrorMarshaller.h>
+#include <aws/coda/CODAErrors.h>
+#include <aws/coda/CODAPaginationBase.h>
+#include <aws/coda/CODARequest.h>
+#include <aws/coda/CODAServiceClientModel.h>
+#include <aws/coda/CODAWaiter.h>
+#include <aws/coda/CODA_EXPORTS.h>
+#include <aws/coda/internal/CODAEndpointRules.h>
+#include <aws/coda/model/AcceptDelegationRenewalRequest.h>
+#include <aws/coda/model/AcceptDelegationRenewalResult.h>
+#include <aws/coda/model/AcceptDelegationRequest.h>
+#include <aws/coda/model/AcceptDelegationResult.h>
+#include <aws/coda/model/AccessGroupDetail.h>
+#include <aws/coda/model/AccessGroupSummary.h>
+#include <aws/coda/model/AssociateCapabilityGrantRequest.h>
+#include <aws/coda/model/AssociateCapabilityGrantResult.h>
+#include <aws/coda/model/CancelDelegationRequest.h>
+#include <aws/coda/model/CancelDelegationResult.h>
+#include <aws/coda/model/CapabilityDetail.h>
+#include <aws/coda/model/CapabilityGrantDetail.h>
+#include <aws/coda/model/CapabilityGrantSummary.h>
+#include <aws/coda/model/CapabilityParameterDefinition.h>
+#include <aws/coda/model/CapabilitySummary.h>
+#include <aws/coda/model/CapabilityType.h>
+#include <aws/coda/model/CapabilityTypeFilter.h>
+#include <aws/coda/model/ConflictException.h>
+#include <aws/coda/model/CreateAccessGroupRequest.h>
+#include <aws/coda/model/CreateAccessGroupResult.h>
+#include <aws/coda/model/CreateCapabilityRequest.h>
+#include <aws/coda/model/CreateCapabilityResult.h>
+#include <aws/coda/model/CreateDelegationRenewalRequest.h>
+#include <aws/coda/model/CreateDelegationRenewalResult.h>
+#include <aws/coda/model/CreateDelegationRequest.h>
+#include <aws/coda/model/CreateDelegationResult.h>
+#include <aws/coda/model/CreatePackageRequest.h>
+#include <aws/coda/model/CreatePackageResult.h>
+#include <aws/coda/model/DelegationAcknowledgment.h>
+#include <aws/coda/model/DelegationCapability.h>
+#include <aws/coda/model/DelegationCapabilityParameter.h>
+#include <aws/coda/model/DelegationDetail.h>
+#include <aws/coda/model/DelegationDirection.h>
+#include <aws/coda/model/DelegationStatus.h>
+#include <aws/coda/model/DelegationStatusFilter.h>
+#include <aws/coda/model/DelegationSummary.h>
+#include <aws/coda/model/DelegationTarget.h>
+#include <aws/coda/model/DelegationTransition.h>
+#include <aws/coda/model/DeleteAccessGroupRequest.h>
+#include <aws/coda/model/DeleteAccessGroupResult.h>
+#include <aws/coda/model/DeleteCapabilityRequest.h>
+#include <aws/coda/model/DeleteCapabilityResult.h>
+#include <aws/coda/model/DeletePackageRequest.h>
+#include <aws/coda/model/DeletePackageResult.h>
+#include <aws/coda/model/DisassociateCapabilityGrantRequest.h>
+#include <aws/coda/model/DisassociateCapabilityGrantResult.h>
+#include <aws/coda/model/FilterComparison.h>
+#include <aws/coda/model/GetAccessGroupPolicyRequest.h>
+#include <aws/coda/model/GetAccessGroupPolicyResult.h>
+#include <aws/coda/model/GetAccessGroupRequest.h>
+#include <aws/coda/model/GetAccessGroupResult.h>
+#include <aws/coda/model/GetCapabilityGrantRequest.h>
+#include <aws/coda/model/GetCapabilityGrantResult.h>
+#include <aws/coda/model/GetCapabilityRequest.h>
+#include <aws/coda/model/GetCapabilityResult.h>
+#include <aws/coda/model/GetDelegationRequest.h>
+#include <aws/coda/model/GetDelegationResult.h>
+#include <aws/coda/model/GetLinkedAccountRequest.h>
+#include <aws/coda/model/GetLinkedAccountResult.h>
+#include <aws/coda/model/GetPackageRequest.h>
+#include <aws/coda/model/GetPackageResult.h>
+#include <aws/coda/model/GetSettingsRequest.h>
+#include <aws/coda/model/GetSettingsResult.h>
+#include <aws/coda/model/GrantStatus.h>
+#include <aws/coda/model/GrantStatusFilter.h>
+#include <aws/coda/model/GrantType.h>
+#include <aws/coda/model/GrantTypeFilter.h>
+#include <aws/coda/model/LinkedAccountDetail.h>
+#include <aws/coda/model/LinkedAccountSummary.h>
+#include <aws/coda/model/ListAccessGroupsPaginationTraits.h>
+#include <aws/coda/model/ListAccessGroupsRequest.h>
+#include <aws/coda/model/ListAccessGroupsResult.h>
+#include <aws/coda/model/ListCapabilitiesPaginationTraits.h>
+#include <aws/coda/model/ListCapabilitiesRequest.h>
+#include <aws/coda/model/ListCapabilitiesResult.h>
+#include <aws/coda/model/ListCapabilityGrantsPaginationTraits.h>
+#include <aws/coda/model/ListCapabilityGrantsRequest.h>
+#include <aws/coda/model/ListCapabilityGrantsResult.h>
+#include <aws/coda/model/ListDelegationsPaginationTraits.h>
+#include <aws/coda/model/ListDelegationsRequest.h>
+#include <aws/coda/model/ListDelegationsResult.h>
+#include <aws/coda/model/ListLinkedAccountsPaginationTraits.h>
+#include <aws/coda/model/ListLinkedAccountsRequest.h>
+#include <aws/coda/model/ListLinkedAccountsResult.h>
+#include <aws/coda/model/ListPackagesPaginationTraits.h>
+#include <aws/coda/model/ListPackagesRequest.h>
+#include <aws/coda/model/ListPackagesResult.h>
+#include <aws/coda/model/ListTagsForResourceRequest.h>
+#include <aws/coda/model/ListTagsForResourceResult.h>
+#include <aws/coda/model/OrganizationTarget.h>
+#include <aws/coda/model/OrganizationalUnitsTarget.h>
+#include <aws/coda/model/OwnerType.h>
+#include <aws/coda/model/PackageDetail.h>
+#include <aws/coda/model/PackageSummary.h>
+#include <aws/coda/model/ParameterSource.h>
+#include <aws/coda/model/ParameterType.h>
+#include <aws/coda/model/ParameterValue.h>
+#include <aws/coda/model/PutAccessGroupPolicyRequest.h>
+#include <aws/coda/model/PutAccessGroupPolicyResult.h>
+#include <aws/coda/model/RejectDelegationRenewalRequest.h>
+#include <aws/coda/model/RejectDelegationRenewalResult.h>
+#include <aws/coda/model/RejectDelegationRequest.h>
+#include <aws/coda/model/RejectDelegationResult.h>
+#include <aws/coda/model/RenewalStatus.h>
+#include <aws/coda/model/RenewalStatusFilter.h>
+#include <aws/coda/model/ResourceNotFoundException.h>
+#include <aws/coda/model/ResourceType.h>
+#include <aws/coda/model/RevokeDelegationRequest.h>
+#include <aws/coda/model/RevokeDelegationResult.h>
+#include <aws/coda/model/ServiceQuotaExceededException.h>
+#include <aws/coda/model/SessionContextMapping.h>
+#include <aws/coda/model/SettingsDetail.h>
+#include <aws/coda/model/StringFilter.h>
+#include <aws/coda/model/TagResourceRequest.h>
+#include <aws/coda/model/TagResourceResult.h>
+#include <aws/coda/model/UntagResourceRequest.h>
+#include <aws/coda/model/UntagResourceResult.h>
+#include <aws/coda/model/UpdateAccessGroupRequest.h>
+#include <aws/coda/model/UpdateAccessGroupResult.h>
+#include <aws/coda/model/UpdateLinkedAccountRequest.h>
+#include <aws/coda/model/UpdateLinkedAccountResult.h>
+#include <aws/coda/model/UpdateSettingsRequest.h>
+#include <aws/coda/model/UpdateSettingsResult.h>
+
+using CODAIncludeTest = ::testing::Test;
+
+TEST_F(CODAIncludeTest, TestClientCompiles)
+{
+  Aws::Client::ClientConfigurationInitValues cfgInit;
+  cfgInit.shouldDisableIMDS = true;
+  Aws::Client::ClientConfiguration config(cfgInit);
+  AWS_UNREFERENCED_PARAM(config);
+  // auto pClient = Aws::MakeUnique<Aws::CODA::CODAClient>("CODAIncludeTest", config);
+  // ASSERT_TRUE(pClient.get());
+}

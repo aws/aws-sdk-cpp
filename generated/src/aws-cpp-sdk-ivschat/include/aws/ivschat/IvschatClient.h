@@ -77,7 +77,7 @@ namespace ivschat {
  * has the <code>ivschat:DeleteMessage</code> permission.</p> <p>For more
  * information:</p> <ul> <li> <p>Authentication and generating signatures — See <a
  * href="https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html">Authenticating
- * Requests (Amazon Web Services Signature Version 4)</a> in the <i>Amazon Web
+ * Requests (Amazon Web Services Signature Version 4)</a> in the <i> Amazon Web
  * Services General Reference</i>.</p> </li> <li> <p>Managing Amazon IVS
  * permissions — See <a
  * href="https://docs.aws.amazon.com/ivs/latest/userguide/security-iam.html">Identity

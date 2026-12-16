@@ -23,8 +23,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>A summary of a Collector returned in list responses.</p><p><h3>See Also:</h3>
- * <a
+ * <p>The collector Summary.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CollectorSummary">AWS
  * API Reference</a></p>
  */
@@ -37,7 +36,7 @@ class CollectorSummary {
 
   ///@{
   /**
-   * <p>The unique identifier of the Collector.</p>
+   * <p>The identifier of the collector.</p>
    */
   inline const Aws::String& GetCollectorId() const { return m_collectorId; }
   inline bool CollectorIdHasBeenSet() const { return m_collectorIdHasBeenSet; }
@@ -55,7 +54,7 @@ class CollectorSummary {
 
   ///@{
   /**
-   * <p>The ARN of the Collector.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector.</p>
    */
   inline const Aws::String& GetCollectorArn() const { return m_collectorArn; }
   inline bool CollectorArnHasBeenSet() const { return m_collectorArnHasBeenSet; }
@@ -73,7 +72,7 @@ class CollectorSummary {
 
   ///@{
   /**
-   * <p>The source collected by this Collector.</p>
+   * <p>The type.</p>
    */
   inline CollectorType GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }
@@ -89,7 +88,7 @@ class CollectorSummary {
 
   ///@{
   /**
-   * <p>The current lifecycle status.</p>
+   * <p>The current status of the resource.</p>
    */
   inline CollectorStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -105,7 +104,7 @@ class CollectorSummary {
 
   ///@{
   /**
-   * <p>The timestamp when the Collector was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }

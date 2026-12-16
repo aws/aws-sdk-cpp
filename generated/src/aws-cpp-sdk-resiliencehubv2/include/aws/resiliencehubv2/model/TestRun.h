@@ -221,6 +221,23 @@ class TestRun {
 
   ///@{
   /**
+   * <p>The maximum duration of the test run, in minutes, when the run started.
+   * Present for test runs of tests created from custom test templates only.</p>
+   */
+  inline int GetMaxDurationInMinutes() const { return m_maxDurationInMinutes; }
+  inline bool MaxDurationInMinutesHasBeenSet() const { return m_maxDurationInMinutesHasBeenSet; }
+  inline void SetMaxDurationInMinutes(int value) {
+    m_maxDurationInMinutesHasBeenSet = true;
+    m_maxDurationInMinutes = value;
+  }
+  inline TestRun& WithMaxDurationInMinutes(int value) {
+    SetMaxDurationInMinutes(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A human-readable reason for test run failure. Only present when the status is
    * FAILED or ERROR.</p>
    */
@@ -331,6 +348,25 @@ class TestRun {
   template <typename TestTemplateArnT = Aws::String>
   TestRun& WithTestTemplateArn(TestTemplateArnT&& value) {
     SetTestTemplateArn(std::forward<TestTemplateArnT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The version of the test template that the test run used. This value is 1 for
+   * recommended test templates.</p>
+   */
+  inline const Aws::String& GetTestTemplateVersion() const { return m_testTemplateVersion; }
+  inline bool TestTemplateVersionHasBeenSet() const { return m_testTemplateVersionHasBeenSet; }
+  template <typename TestTemplateVersionT = Aws::String>
+  void SetTestTemplateVersion(TestTemplateVersionT&& value) {
+    m_testTemplateVersionHasBeenSet = true;
+    m_testTemplateVersion = std::forward<TestTemplateVersionT>(value);
+  }
+  template <typename TestTemplateVersionT = Aws::String>
+  TestRun& WithTestTemplateVersion(TestTemplateVersionT&& value) {
+    SetTestTemplateVersion(std::forward<TestTemplateVersionT>(value));
     return *this;
   }
   ///@}
@@ -545,6 +581,8 @@ class TestRun {
 
   Aws::Map<Aws::String, Aws::Vector<Aws::String>> m_parameters;
 
+  int m_maxDurationInMinutes{0};
+
   Aws::String m_errorMessage;
 
   TestRunReasonCode m_reasonCode{TestRunReasonCode::NOT_SET};
@@ -556,6 +594,8 @@ class TestRun {
   Aws::String m_roleName;
 
   Aws::String m_testTemplateArn;
+
+  Aws::String m_testTemplateVersion;
 
   TestRunReportConfiguration m_reportConfiguration;
 
@@ -585,12 +625,14 @@ class TestRun {
   bool m_experimentsHasBeenSet = false;
   bool m_eventCountHasBeenSet = false;
   bool m_parametersHasBeenSet = false;
+  bool m_maxDurationInMinutesHasBeenSet = false;
   bool m_errorMessageHasBeenSet = false;
   bool m_reasonCodeHasBeenSet = false;
   bool m_stopConditionsHasBeenSet = false;
   bool m_loggingConfigurationHasBeenSet = false;
   bool m_roleNameHasBeenSet = false;
   bool m_testTemplateArnHasBeenSet = false;
+  bool m_testTemplateVersionHasBeenSet = false;
   bool m_reportConfigurationHasBeenSet = false;
   bool m_policyHasBeenSet = false;
   bool m_effectivePolicyValuesHasBeenSet = false;

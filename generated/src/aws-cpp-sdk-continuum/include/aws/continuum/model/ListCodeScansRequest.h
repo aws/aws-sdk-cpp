@@ -35,7 +35,7 @@ class ListCodeScansRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Environment whose scans to list.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }

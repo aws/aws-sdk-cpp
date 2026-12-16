@@ -15,12 +15,12 @@ using namespace Aws::Utils;
 Aws::String UpdateTemplateGroupAccessControlEntryRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_accessRightsHasBeenSet) {
-    payload.WithObject("AccessRights", m_accessRights.Jsonize());
-  }
-
   if (m_groupDisplayNameHasBeenSet) {
     payload.WithString("GroupDisplayName", m_groupDisplayName);
+  }
+
+  if (m_accessRightsHasBeenSet) {
+    payload.WithObject("AccessRights", m_accessRights.Jsonize());
   }
 
   return payload.View().WriteReadable();

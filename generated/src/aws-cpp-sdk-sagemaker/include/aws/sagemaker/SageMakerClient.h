@@ -9879,7 +9879,7 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Lists the leaderboards in the caller's account and Region.</p><p><h3>See
+   * <p>Lists the leaderboards in your account in the current Region.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboards">AWS
    * API Reference</a></p>

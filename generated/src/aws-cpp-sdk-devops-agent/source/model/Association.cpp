@@ -53,6 +53,10 @@ Association& Association::operator=(JsonView jsonValue) {
     }
     m_capabilitiesHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("notificationPolicy")) {
+    m_notificationPolicy = jsonValue.GetObject("notificationPolicy");
+    m_notificationPolicyHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -94,6 +98,10 @@ JsonValue Association::Jsonize() const {
                                      capabilitiesItem.second.Jsonize());
     }
     payload.WithObject("capabilities", std::move(capabilitiesJsonMap));
+  }
+
+  if (m_notificationPolicyHasBeenSet) {
+    payload.WithObject("notificationPolicy", m_notificationPolicy.Jsonize());
   }
 
   return payload;

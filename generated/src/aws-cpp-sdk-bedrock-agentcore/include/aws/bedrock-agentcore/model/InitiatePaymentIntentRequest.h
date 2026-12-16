@@ -16,8 +16,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Request structure for initiating a payment intent with a
- * connector</p><p><h3>See Also:</h3>   <a
+ * <p>Request structure for initiating a payment intent.</p><p><h3>See Also:</h3>
+ * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntentRequest">AWS
  * API Reference</a></p>
  */
@@ -109,7 +109,8 @@ class InitiatePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>Idempotency token to ensure request uniqueness.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

@@ -22,9 +22,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>A summary of one Environment associated with a Collector. This shape
- * intentionally remains distinct from EnvironmentSummary so the two list
- * operations can evolve independently.</p><p><h3>See Also:</h3>   <a
+ * <p>The associated Environment.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociatedEnvironment">AWS
  * API Reference</a></p>
  */
@@ -37,7 +35,7 @@ class AssociatedEnvironment {
 
   ///@{
   /**
-   * <p>The unique identifier of the associated Environment.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -55,9 +53,7 @@ class AssociatedEnvironment {
 
   ///@{
   /**
-   * <p>The ARN of the associated Environment. The account encoded in this ARN
-   * identifies cross-account associations; association mutations require its Region
-   * to match the Collector's Region.</p>
+   * <p>The Amazon Resource Name (ARN) of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentArn() const { return m_environmentArn; }
   inline bool EnvironmentArnHasBeenSet() const { return m_environmentArnHasBeenSet; }
@@ -75,7 +71,7 @@ class AssociatedEnvironment {
 
   ///@{
   /**
-   * <p>The customer-visible name of the associated Environment.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
@@ -93,7 +89,7 @@ class AssociatedEnvironment {
 
   ///@{
   /**
-   * <p>The current operational status of the associated Environment.</p>
+   * <p>The current status of the resource.</p>
    */
   inline EnvironmentStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -109,7 +105,7 @@ class AssociatedEnvironment {
 
   ///@{
   /**
-   * <p>The timestamp when the associated Environment was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }

@@ -10,7 +10,7 @@
 namespace Aws {
 namespace SESV2 {
 namespace Model {
-enum class ListRecommendationsFilterKey { NOT_SET, TYPE, IMPACT, STATUS, RESOURCE_ARN };
+enum class ListRecommendationsFilterKey { NOT_SET, TYPE, IMPACT, STATUS, RESOURCE_ARN, VITAL };
 
 namespace ListRecommendationsFilterKeyMapper {
 AWS_SESV2_API ListRecommendationsFilterKey GetListRecommendationsFilterKeyForName(const Aws::String& name);

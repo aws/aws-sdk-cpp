@@ -7,6 +7,10 @@
 #include <aws/core/utils/Waiter.h>
 #include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/rds/RDSClient.h>
+#include <aws/rds/model/BranchStatus.h>
+#include <aws/rds/model/DataGroupStatus.h>
+#include <aws/rds/model/DescribeBranchesRequest.h>
+#include <aws/rds/model/DescribeBranchesResult.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotsRequest.h>
 #include <aws/rds/model/DescribeDBClusterSnapshotsResult.h>
 #include <aws/rds/model/DescribeDBClustersRequest.h>
@@ -15,6 +19,8 @@
 #include <aws/rds/model/DescribeDBInstancesResult.h>
 #include <aws/rds/model/DescribeDBSnapshotsRequest.h>
 #include <aws/rds/model/DescribeDBSnapshotsResult.h>
+#include <aws/rds/model/DescribeDataGroupsRequest.h>
+#include <aws/rds/model/DescribeDataGroupsResult.h>
 #include <aws/rds/model/DescribeTenantDatabasesRequest.h>
 #include <aws/rds/model/DescribeTenantDatabasesResult.h>
 
@@ -26,6 +32,145 @@ namespace RDS {
 template <typename DerivedClient = RDSClient>
 class RDSWaiter {
  public:
+  Aws::Utils::WaiterOutcome<Model::DescribeBranchesOutcome> WaitUntilBranchAvailable(const Model::DescribeBranchesRequest& request) {
+    using OutcomeT = Model::DescribeBranchesOutcome;
+    using RequestT = Model::DescribeBranchesRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "BranchAvailableWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("available"),
+        [](const Model::DescribeBranchesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetBranches().begin(), result.GetBranches().end(), [&](const Model::Branch& item) {
+            return Model::BranchStatusMapper::GetNameForBranchStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "BranchAvailableWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("deleting"),
+        [](const Model::DescribeBranchesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetBranches().begin(), result.GetBranches().end(), [&](const Model::Branch& item) {
+            return Model::BranchStatusMapper::GetNameForBranchStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "BranchAvailableWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("failed"),
+        [](const Model::DescribeBranchesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetBranches().begin(), result.GetBranches().end(), [&](const Model::Branch& item) {
+            return Model::BranchStatusMapper::GetNameForBranchStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "BranchAvailableWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("insufficient-capacity"),
+        [](const Model::DescribeBranchesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetBranches().begin(), result.GetBranches().end(), [&](const Model::Branch& item) {
+            return Model::BranchStatusMapper::GetNameForBranchStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "BranchAvailableWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("incompatible-network"),
+        [](const Model::DescribeBranchesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetBranches().begin(), result.GetBranches().end(), [&](const Model::Branch& item) {
+            return Model::BranchStatusMapper::GetNameForBranchStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeBranches(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(1, 60, std::move(acceptors), operation, "WaitUntilBranchAvailable");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeBranchesOutcome> WaitUntilBranchDeleted(const Model::DescribeBranchesRequest& request) {
+    using OutcomeT = Model::DescribeBranchesOutcome;
+    using RequestT = Model::DescribeBranchesRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "BranchDeletedWaiter", Aws::Utils::WaiterState::SUCCESS, true,
+        [](const Model::DescribeBranchesOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return (result.GetBranches().size() == 0) == expected.get<bool>();
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>("BranchDeletedWaiter", Aws::Utils::WaiterState::SUCCESS,
+                                                                                Aws::String("BranchNotFoundFault")));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeBranches(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(1, 60, std::move(acceptors), operation, "WaitUntilBranchDeleted");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeDataGroupsOutcome> WaitUntilDataGroupActive(const Model::DescribeDataGroupsRequest& request) {
+    using OutcomeT = Model::DescribeDataGroupsOutcome;
+    using RequestT = Model::DescribeDataGroupsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "DataGroupActiveWaiter", Aws::Utils::WaiterState::SUCCESS, Aws::String("active"),
+        [](const Model::DescribeDataGroupsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::all_of(result.GetDataGroups().begin(), result.GetDataGroups().end(), [&](const Model::DataGroup& item) {
+            return Model::DataGroupStatusMapper::GetNameForDataGroupStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "DataGroupActiveWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("create-failed"),
+        [](const Model::DescribeDataGroupsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetDataGroups().begin(), result.GetDataGroups().end(), [&](const Model::DataGroup& item) {
+            return Model::DataGroupStatusMapper::GetNameForDataGroupStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "DataGroupActiveWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("inaccessible-encryption-credentials"),
+        [](const Model::DescribeDataGroupsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetDataGroups().begin(), result.GetDataGroups().end(), [&](const Model::DataGroup& item) {
+            return Model::DataGroupStatusMapper::GetNameForDataGroupStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "DataGroupActiveWaiter", Aws::Utils::WaiterState::FAILURE, Aws::String("deleting"),
+        [](const Model::DescribeDataGroupsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return std::any_of(result.GetDataGroups().begin(), result.GetDataGroups().end(), [&](const Model::DataGroup& item) {
+            return Model::DataGroupStatusMapper::GetNameForDataGroupStatus(item.GetStatus()) == expected.get<Aws::String>();
+          });
+        }));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeDataGroups(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(15, 120, std::move(acceptors), operation, "WaitUntilDataGroupActive");
+    return waiter.Wait(request);
+  }
+
+  Aws::Utils::WaiterOutcome<Model::DescribeDataGroupsOutcome> WaitUntilDataGroupDeleted(const Model::DescribeDataGroupsRequest& request) {
+    using OutcomeT = Model::DescribeDataGroupsOutcome;
+    using RequestT = Model::DescribeDataGroupsRequest;
+    Aws::Vector<Aws::UniquePtr<Aws::Utils::Acceptor<OutcomeT>>> acceptors;
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::PathAcceptor<OutcomeT>>(
+        "DataGroupDeletedWaiter", Aws::Utils::WaiterState::SUCCESS, true,
+        [](const Model::DescribeDataGroupsOutcome& outcome, const Aws::Utils::ExpectedValue& expected) -> bool {
+          if (!outcome.IsSuccess()) return false;
+          const auto& result = outcome.GetResult();
+          return (result.GetDataGroups().size() == 0) == expected.get<bool>();
+        }));
+    acceptors.emplace_back(Aws::MakeUnique<Aws::Utils::ErrorAcceptor<OutcomeT>>("DataGroupDeletedWaiter", Aws::Utils::WaiterState::SUCCESS,
+                                                                                Aws::String("DataGroupNotFoundFault")));
+
+    auto operation = [this](const RequestT& req) { return static_cast<DerivedClient*>(this)->DescribeDataGroups(req); };
+    Aws::Utils::Waiter<RequestT, OutcomeT> waiter(15, 120, std::move(acceptors), operation, "WaitUntilDataGroupDeleted");
+    return waiter.Wait(request);
+  }
+
   Aws::Utils::WaiterOutcome<Model::DescribeDBClustersOutcome> WaitUntilDBClusterAvailable(const Model::DescribeDBClustersRequest& request) {
     using OutcomeT = Model::DescribeDBClustersOutcome;
     using RequestT = Model::DescribeDBClustersRequest;

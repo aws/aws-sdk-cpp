@@ -17,7 +17,8 @@ enum class ServicePrincipalNameStatusReason {
   DIRECTORY_RESOURCE_NOT_FOUND,
   SPN_EXISTS_ON_DIFFERENT_AD_OBJECT,
   SPN_LIMIT_EXCEEDED,
-  INTERNAL_FAILURE
+  INTERNAL_FAILURE,
+  DIRECTORY_NOT_ACTIVE
 };
 
 namespace ServicePrincipalNameStatusReasonMapper {

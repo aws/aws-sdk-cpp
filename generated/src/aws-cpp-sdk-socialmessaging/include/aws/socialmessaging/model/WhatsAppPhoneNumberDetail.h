@@ -176,6 +176,44 @@ class WhatsAppPhoneNumberDetail {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The business username of the phone number. Omitted when the phone number has
+   * no username.</p>
+   */
+  inline const Aws::String& GetUsername() const { return m_username; }
+  inline bool UsernameHasBeenSet() const { return m_usernameHasBeenSet; }
+  template <typename UsernameT = Aws::String>
+  void SetUsername(UsernameT&& value) {
+    m_usernameHasBeenSet = true;
+    m_username = std::forward<UsernameT>(value);
+  }
+  template <typename UsernameT = Aws::String>
+  WhatsAppPhoneNumberDetail& WithUsername(UsernameT&& value) {
+    SetUsername(std::forward<UsernameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The status of the phone number's username: <code>approved</code> or
+   * <code>reserved</code>. Omitted when the phone number has no username.</p>
+   */
+  inline const Aws::String& GetUsernameStatus() const { return m_usernameStatus; }
+  inline bool UsernameStatusHasBeenSet() const { return m_usernameStatusHasBeenSet; }
+  template <typename UsernameStatusT = Aws::String>
+  void SetUsernameStatus(UsernameStatusT&& value) {
+    m_usernameStatusHasBeenSet = true;
+    m_usernameStatus = std::forward<UsernameStatusT>(value);
+  }
+  template <typename UsernameStatusT = Aws::String>
+  WhatsAppPhoneNumberDetail& WithUsernameStatus(UsernameStatusT&& value) {
+    SetUsernameStatus(std::forward<UsernameStatusT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_arn;
 
@@ -192,6 +230,10 @@ class WhatsAppPhoneNumberDetail {
   Aws::String m_qualityRating;
 
   Aws::String m_dataLocalizationRegion;
+
+  Aws::String m_username;
+
+  Aws::String m_usernameStatus;
   bool m_arnHasBeenSet = false;
   bool m_phoneNumberHasBeenSet = false;
   bool m_phoneNumberIdHasBeenSet = false;
@@ -200,6 +242,8 @@ class WhatsAppPhoneNumberDetail {
   bool m_displayPhoneNumberHasBeenSet = false;
   bool m_qualityRatingHasBeenSet = false;
   bool m_dataLocalizationRegionHasBeenSet = false;
+  bool m_usernameHasBeenSet = false;
+  bool m_usernameStatusHasBeenSet = false;
 };
 
 }  // namespace Model

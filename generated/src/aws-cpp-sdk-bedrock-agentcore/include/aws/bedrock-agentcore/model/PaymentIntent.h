@@ -28,7 +28,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Represents a payment intent</p><p><h3>See Also:</h3>   <a
+ * <p>A payment intent, which represents a buyer's intention to pay a
+ * merchant.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentIntent">AWS
  * API Reference</a></p>
  */
@@ -41,7 +42,7 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The unique identifier for this payment intent.</p>
+   * <p>The ID of the payment intent.</p>
    */
   inline const Aws::String& GetPaymentIntentId() const { return m_paymentIntentId; }
   inline bool PaymentIntentIdHasBeenSet() const { return m_paymentIntentIdHasBeenSet; }
@@ -77,7 +78,8 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The immutable version represented by this response.</p>
+   * <p>The version of the payment intent that this response represents. Buyer
+   * approval applies to a specific version.</p>
    */
   inline int GetVersion() const { return m_version; }
   inline bool VersionHasBeenSet() const { return m_versionHasBeenSet; }
@@ -93,7 +95,16 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>Buyer Approval state for the current PaymentIntent version.</p>
+   * <p>The buyer approval status of the current version of the payment intent. Valid
+   * values:</p> <ul> <li> <p> <code>BUYER_APPROVAL_REQUIRED</code> - The buyer
+   * hasn't started approving the current version of the payment intent.</p> </li>
+   * <li> <p> <code>BUYER_APPROVAL_IN_PROGRESS</code> - The buyer opened the buyer
+   * approval URL and hasn't decided yet.</p> </li> <li> <p>
+   * <code>BUYER_APPROVAL_CONFIRMED</code> - The buyer approved the current version
+   * of the payment intent.</p> </li> <li> <p> <code>BUYER_APPROVAL_REJECTED</code> -
+   * The buyer declined the current version of the payment intent.</p> </li> <li> <p>
+   * <code>BUYER_APPROVAL_EXPIRED</code> - The buyer approval expired before the
+   * buyer decided.</p> </li> </ul>
    */
   inline BuyerApprovalStatus GetBuyerApprovalStatus() const { return m_buyerApprovalStatus; }
   inline bool BuyerApprovalStatusHasBeenSet() const { return m_buyerApprovalStatusHasBeenSet; }
@@ -109,7 +120,8 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The single connector selected when this payment intent was created.</p>
+   * <p>The ID of the payment connector that you specified when you created the
+   * payment intent.</p>
    */
   inline const Aws::String& GetPaymentConnectorId() const { return m_paymentConnectorId; }
   inline bool PaymentConnectorIdHasBeenSet() const { return m_paymentConnectorIdHasBeenSet; }
@@ -145,7 +157,35 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The current status of this payment intent.</p>
+   * <p>The status of the payment intent. Valid values:</p> <ul> <li> <p>
+   * <code>CREATED</code> - The payment intent was created.</p> </li> <li> <p>
+   * <code>INITIATED</code> - The payment intent was initiated with the payment
+   * provider.</p> </li> <li> <p> <code>AUTHORIZED</code> - The funds are authorized
+   * (held) but not yet captured. Applies to the <code>FUTURE</code> capture
+   * strategy.</p> </li> <li> <p> <code>PARTIALLY_CAPTURED</code> - Part of the
+   * authorized funds was captured, and more captures can follow. For the
+   * <code>SETUP</code> capture strategy, part of the total amount was charged
+   * off-session, and more charges can follow until the total amount is reached.</p>
+   * </li> <li> <p> <code>CAPTURED</code> - The funds were captured.</p> </li> <li>
+   * <p> <code>FAILED</code> - The payment failed, for example because it was
+   * declined, the authorization expired, or a terminal error occurred.</p> </li>
+   * <li> <p> <code>CANCELLED</code> - The payment intent was cancelled before
+   * authorization, or its authorization was voided.</p> </li> <li> <p>
+   * <code>SAVE_PENDING</code> - For the <code>SETUP</code> capture strategy, the
+   * Stripe-hosted setup Checkout Session was created and is waiting for the buyer to
+   * save a payment method.</p> </li> <li> <p> <code>SAVED</code> - For the
+   * <code>SETUP</code> capture strategy, a payment method was saved and can be
+   * charged off-session.</p> </li> <li> <p> <code>SAVE_FAILED</code> - For the
+   * <code>SETUP</code> capture strategy, the buyer abandoned or failed to save a
+   * payment method. This status is terminal.</p> </li> <li> <p>
+   * <code>REAUTH_REQUIRED</code> - For the <code>SETUP</code> capture strategy, the
+   * first off-session charge requires the buyer to authenticate again. This status
+   * is terminal. A later charge that requires authentication fails without changing
+   * a <code>PARTIALLY_CAPTURED</code> payment intent.</p> </li> <li> <p>
+   * <code>PAYMENT_DECLINED</code> - For the <code>SETUP</code> capture strategy, the
+   * first off-session charge against the saved payment method was declined. This
+   * status is terminal. A later declined charge fails without changing a
+   * <code>PARTIALLY_CAPTURED</code> payment intent.</p> </li> </ul>
    */
   inline PaymentIntentStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -161,8 +201,17 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The capture timing strategy for this intent (INSTANT | FUTURE). Set at
-   * CreatePaymentIntent.</p>
+   * <p>When the funds are captured. You set it when you create the payment intent.
+   * Valid values:</p> <ul> <li> <p> <code>INSTANT</code> - Captures the funds when
+   * the payment intent is authorized.</p> </li> <li> <p> <code>FUTURE</code> - Holds
+   * the funds when the payment intent is authorized, so that you can capture them
+   * later with <code>CapturePaymentIntent</code>.</p> </li> <li> <p>
+   * <code>SETUP</code> - Saves a payment method without charging it. The service
+   * starts a Stripe-hosted Checkout Session in setup mode. Later
+   * <code>CapturePaymentIntent</code> calls charge the saved payment method
+   * off-session, one or more times, until the charges reach the total amount. Use it
+   * with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors
+   * only.</p> </li> </ul>
    */
   inline CaptureStrategy GetCaptureStrategy() const { return m_captureStrategy; }
   inline bool CaptureStrategyHasBeenSet() const { return m_captureStrategyHasBeenSet; }
@@ -178,8 +227,8 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The amount held at Authorize (for FUTURE); normally equal to
-   * checkoutDetails.totalAmount.</p>
+   * <p>The amount held at authorization, for the <code>FUTURE</code> capture
+   * strategy. It is normally equal to <code>checkoutDetails.totalAmount</code>.</p>
    */
   inline const PaymentIntentAmount& GetAuthorizedAmount() const { return m_authorizedAmount; }
   inline bool AuthorizedAmountHasBeenSet() const { return m_authorizedAmountHasBeenSet; }
@@ -197,7 +246,7 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The cumulative amount captured across all captures (aggregate roll-up).</p>
+   * <p>The total amount captured across all captures.</p>
    */
   inline const PaymentIntentAmount& GetCapturedAmount() const { return m_capturedAmount; }
   inline bool CapturedAmountHasBeenSet() const { return m_capturedAmountHasBeenSet; }
@@ -215,7 +264,8 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The PSP session reference created by InitiatePaymentIntent.</p>
+   * <p>The payment provider's reference for the payment session that
+   * <code>InitiatePaymentIntent</code> created.</p>
    */
   inline const Aws::String& GetPartnerIntentReference() const { return m_partnerIntentReference; }
   inline bool PartnerIntentReferenceHasBeenSet() const { return m_partnerIntentReferenceHasBeenSet; }
@@ -233,9 +283,9 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The provider authorization reference produced at Authorize (Stripe pi_,
-   * PayPal authorization_id, Amazon Pay chargeId). Consumed by CapturePaymentIntent
-   * and CancelPaymentIntent.</p>
+   * <p>The payment provider's authorization reference, such as the Stripe
+   * PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge ID. It
+   * is used to capture or cancel the payment intent.</p>
    */
   inline const Aws::String& GetPartnerAuthorizationReference() const { return m_partnerAuthorizationReference; }
   inline bool PartnerAuthorizationReferenceHasBeenSet() const { return m_partnerAuthorizationReferenceHasBeenSet; }
@@ -253,8 +303,8 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The captures created against this intent (populated on Get). Empty until
-   * first capture.</p>
+   * <p>The captures of this payment intent, returned by
+   * <code>GetPaymentIntent</code>. The list is empty until the first capture.</p>
    */
   inline const Aws::Vector<Capture>& GetCaptures() const { return m_captures; }
   inline bool CapturesHasBeenSet() const { return m_capturesHasBeenSet; }
@@ -278,7 +328,7 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The timestamp when this payment intent was created.</p>
+   * <p>The time when the payment intent was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
@@ -296,7 +346,7 @@ class PaymentIntent {
 
   ///@{
   /**
-   * <p>The timestamp when this payment intent was last updated.</p>
+   * <p>The time when the payment intent was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   inline bool UpdatedAtHasBeenSet() const { return m_updatedAtHasBeenSet; }

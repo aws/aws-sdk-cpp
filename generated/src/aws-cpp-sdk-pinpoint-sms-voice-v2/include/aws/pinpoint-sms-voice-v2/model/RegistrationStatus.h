@@ -20,6 +20,7 @@ enum class RegistrationStatus {
   PROVISIONING,
   COMPLETE,
   REQUIRES_UPDATES,
+  ARCHIVED,
   CLOSED,
   DELETED
 };

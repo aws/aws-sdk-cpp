@@ -23,7 +23,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Summary of a Continuum integration returned in list responses.</p><p><h3>See
+ * <p>A summary of an integration returned in list responses.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IntegrationSummary">AWS
  * API Reference</a></p>
@@ -37,7 +37,7 @@ class IntegrationSummary {
 
   ///@{
   /**
-   * <p>The unique identifier of the integration.</p>
+   * <p>The identifier of the integration.</p>
    */
   inline const Aws::String& GetIntegrationId() const { return m_integrationId; }
   inline bool IntegrationIdHasBeenSet() const { return m_integrationIdHasBeenSet; }
@@ -55,7 +55,7 @@ class IntegrationSummary {
 
   ///@{
   /**
-   * <p>The ARN of the integration.</p>
+   * <p>The Amazon Resource Name (ARN) of the integration.</p>
    */
   inline const Aws::String& GetIntegrationArn() const { return m_integrationArn; }
   inline bool IntegrationArnHasBeenSet() const { return m_integrationArnHasBeenSet; }
@@ -73,7 +73,7 @@ class IntegrationSummary {
 
   ///@{
   /**
-   * <p>The name of the integration.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
@@ -107,7 +107,8 @@ class IntegrationSummary {
 
   ///@{
   /**
-   * <p>Provider-specific details for the integration.</p>
+   * <p>Provider-specific details for an integration. Only one member will be
+   * present.</p>
    */
   inline const ProviderDetails& GetProviderDetails() const { return m_providerDetails; }
   inline bool ProviderDetailsHasBeenSet() const { return m_providerDetailsHasBeenSet; }
@@ -125,7 +126,7 @@ class IntegrationSummary {
 
   ///@{
   /**
-   * <p>The timestamp when the integration was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
@@ -143,7 +144,7 @@ class IntegrationSummary {
 
   ///@{
   /**
-   * <p>The timestamp when the integration was last updated.</p>
+   * <p>The timestamp when the resource was last updated.</p>
    */
   inline const Aws::Utils::DateTime& GetUpdatedAt() const { return m_updatedAt; }
   inline bool UpdatedAtHasBeenSet() const { return m_updatedAtHasBeenSet; }

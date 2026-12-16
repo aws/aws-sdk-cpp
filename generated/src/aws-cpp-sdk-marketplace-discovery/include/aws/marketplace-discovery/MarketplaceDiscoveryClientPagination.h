@@ -7,6 +7,7 @@
 #include <aws/core/utils/pagination/Paginator.h>
 #include <aws/marketplace-discovery/MarketplaceDiscoveryClient.h>
 #include <aws/marketplace-discovery/model/GetOfferTermsPaginationTraits.h>
+#include <aws/marketplace-discovery/model/GetPrincipalOfferTermsPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListFulfillmentOptionsPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListListingAttributesPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListPurchaseOptionsPaginationTraits.h>
@@ -18,6 +19,9 @@ namespace MarketplaceDiscovery {
 
 using GetOfferTermsPaginator = Aws::Utils::Pagination::Paginator<MarketplaceDiscoveryClient, Model::GetOfferTermsRequest,
                                                                  Pagination::GetOfferTermsPaginationTraits<MarketplaceDiscoveryClient>>;
+using GetPrincipalOfferTermsPaginator =
+    Aws::Utils::Pagination::Paginator<MarketplaceDiscoveryClient, Model::GetPrincipalOfferTermsRequest,
+                                      Pagination::GetPrincipalOfferTermsPaginationTraits<MarketplaceDiscoveryClient>>;
 using ListFulfillmentOptionsPaginator =
     Aws::Utils::Pagination::Paginator<MarketplaceDiscoveryClient, Model::ListFulfillmentOptionsRequest,
                                       Pagination::ListFulfillmentOptionsPaginationTraits<MarketplaceDiscoveryClient>>;

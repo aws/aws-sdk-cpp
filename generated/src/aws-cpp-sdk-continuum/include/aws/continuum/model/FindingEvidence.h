@@ -34,7 +34,7 @@ class FindingEvidence {
 
   ///@{
   /**
-   * <p>The file the evidence was found in.</p>
+   * <p>The file.</p>
    */
   inline const Aws::String& GetFile() const { return m_file; }
   inline bool FileHasBeenSet() const { return m_fileHasBeenSet; }
@@ -52,7 +52,7 @@ class FindingEvidence {
 
   ///@{
   /**
-   * <p>The 1-indexed line, when known.</p>
+   * <p>The line.</p>
    */
   inline int GetLine() const { return m_line; }
   inline bool LineHasBeenSet() const { return m_lineHasBeenSet; }
@@ -68,7 +68,7 @@ class FindingEvidence {
 
   ///@{
   /**
-   * <p>The cited excerpt.</p>
+   * <p>The snippet.</p>
    */
   inline const Aws::String& GetSnippet() const { return m_snippet; }
   inline bool SnippetHasBeenSet() const { return m_snippetHasBeenSet; }

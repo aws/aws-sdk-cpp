@@ -151,6 +151,30 @@ class UpdateTestRequest : public Resiliencehubv2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The version of the custom test template to pin the test to. The test takes
+   * the actions, evaluation criteria, and duration of that version. Member accounts
+   * can use only the latest version of a shared test template. You can't change the
+   * version of a test that you created from a recommended test template.</p> <p>AWS
+   * Resilience Hub checks the test boundary and RTO again for the new version. If
+   * the version can't be used, the operation fails with the message <code>Version N
+   * can't be used for this test</code>, followed by the reason.</p>
+   */
+  inline const Aws::String& GetTestTemplateVersion() const { return m_testTemplateVersion; }
+  inline bool TestTemplateVersionHasBeenSet() const { return m_testTemplateVersionHasBeenSet; }
+  template <typename TestTemplateVersionT = Aws::String>
+  void SetTestTemplateVersion(TestTemplateVersionT&& value) {
+    m_testTemplateVersionHasBeenSet = true;
+    m_testTemplateVersion = std::forward<TestTemplateVersionT>(value);
+  }
+  template <typename TestTemplateVersionT = Aws::String>
+  UpdateTestRequest& WithTestTemplateVersion(TestTemplateVersionT&& value) {
+    SetTestTemplateVersion(std::forward<TestTemplateVersionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_testId;
 
@@ -163,12 +187,15 @@ class UpdateTestRequest : public Resiliencehubv2Request {
   Aws::String m_roleName;
 
   Aws::Map<Aws::String, Aws::Vector<Aws::String>> m_parameters;
+
+  Aws::String m_testTemplateVersion;
   bool m_testIdHasBeenSet = false;
   bool m_serviceArnHasBeenSet = false;
   bool m_loggingConfigurationHasBeenSet = false;
   bool m_stopConditionsHasBeenSet = false;
   bool m_roleNameHasBeenSet = false;
   bool m_parametersHasBeenSet = false;
+  bool m_testTemplateVersionHasBeenSet = false;
 };
 
 }  // namespace Model

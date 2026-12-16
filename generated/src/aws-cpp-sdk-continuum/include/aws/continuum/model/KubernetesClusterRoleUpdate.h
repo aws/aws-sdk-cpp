@@ -21,8 +21,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>One complete mutation of the Collector's Kubernetes IAM role
- * configuration.</p><p><h3>See Also:</h3>   <a
+ * <p>The kubernetes Cluster Role Update.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/KubernetesClusterRoleUpdate">AWS
  * API Reference</a></p>
  */
@@ -35,7 +34,7 @@ class KubernetesClusterRoleUpdate {
 
   ///@{
   /**
-   * <p>Replace the complete role configuration.</p>
+   * <p>The set.</p>
    */
   inline const KubernetesClusterRoleConfiguration& GetSet() const { return m_set; }
   inline bool SetHasBeenSet() const { return m_setHasBeenSet; }
@@ -53,7 +52,7 @@ class KubernetesClusterRoleUpdate {
 
   ///@{
   /**
-   * <p>Remove the configured role and external ID.</p>
+   * <p>The remove.</p>
    */
   inline const RemoveKubernetesClusterRole& GetRemove() const { return m_remove; }
   inline bool RemoveHasBeenSet() const { return m_removeHasBeenSet; }

@@ -71,6 +71,25 @@ class ChainedInvokeOptions {
 
   ///@{
   /**
+   * <p>Up to 3,583 bytes of base64-encoded data about the invoking durable function
+   * to pass to the invoked function in the context object.</p>
+   */
+  inline const Aws::String& GetClientContext() const { return m_clientContext; }
+  inline bool ClientContextHasBeenSet() const { return m_clientContextHasBeenSet; }
+  template <typename ClientContextT = Aws::String>
+  void SetClientContext(ClientContextT&& value) {
+    m_clientContextHasBeenSet = true;
+    m_clientContext = std::forward<ClientContextT>(value);
+  }
+  template <typename ClientContextT = Aws::String>
+  ChainedInvokeOptions& WithClientContext(ClientContextT&& value) {
+    SetClientContext(std::forward<ClientContextT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The X-Ray trace header to use when starting the chained invocation. This
    * parameter is optional. If you omit this value, the child invocation inherits the
    * parent durable execution's trace header.</p> <p>Specify this value on the
@@ -97,9 +116,12 @@ class ChainedInvokeOptions {
 
   Aws::String m_tenantId;
 
+  Aws::String m_clientContext;
+
   Aws::String m_xAmznTraceId;
   bool m_functionNameHasBeenSet = false;
   bool m_tenantIdHasBeenSet = false;
+  bool m_clientContextHasBeenSet = false;
   bool m_xAmznTraceIdHasBeenSet = false;
 };
 

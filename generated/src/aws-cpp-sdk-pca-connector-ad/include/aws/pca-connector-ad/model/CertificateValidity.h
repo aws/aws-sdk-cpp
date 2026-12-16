@@ -41,25 +41,6 @@ class CertificateValidity {
 
   ///@{
   /**
-   * <p>Renewal period is the period of time before certificate expiration when a new
-   * certificate will be requested.</p>
-   */
-  inline const ValidityPeriod& GetRenewalPeriod() const { return m_renewalPeriod; }
-  inline bool RenewalPeriodHasBeenSet() const { return m_renewalPeriodHasBeenSet; }
-  template <typename RenewalPeriodT = ValidityPeriod>
-  void SetRenewalPeriod(RenewalPeriodT&& value) {
-    m_renewalPeriodHasBeenSet = true;
-    m_renewalPeriod = std::forward<RenewalPeriodT>(value);
-  }
-  template <typename RenewalPeriodT = ValidityPeriod>
-  CertificateValidity& WithRenewalPeriod(RenewalPeriodT&& value) {
-    SetRenewalPeriod(std::forward<RenewalPeriodT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Information describing the end of the validity period of the certificate.
    * This parameter sets the “Not After” date for the certificate. Certificate
    * validity is the period of time during which a certificate is valid. Validity can
@@ -83,12 +64,31 @@ class CertificateValidity {
     return *this;
   }
   ///@}
- private:
-  ValidityPeriod m_renewalPeriod;
 
+  ///@{
+  /**
+   * <p>Renewal period is the period of time before certificate expiration when a new
+   * certificate will be requested.</p>
+   */
+  inline const ValidityPeriod& GetRenewalPeriod() const { return m_renewalPeriod; }
+  inline bool RenewalPeriodHasBeenSet() const { return m_renewalPeriodHasBeenSet; }
+  template <typename RenewalPeriodT = ValidityPeriod>
+  void SetRenewalPeriod(RenewalPeriodT&& value) {
+    m_renewalPeriodHasBeenSet = true;
+    m_renewalPeriod = std::forward<RenewalPeriodT>(value);
+  }
+  template <typename RenewalPeriodT = ValidityPeriod>
+  CertificateValidity& WithRenewalPeriod(RenewalPeriodT&& value) {
+    SetRenewalPeriod(std::forward<RenewalPeriodT>(value));
+    return *this;
+  }
+  ///@}
+ private:
   ValidityPeriod m_validityPeriod;
-  bool m_renewalPeriodHasBeenSet = false;
+
+  ValidityPeriod m_renewalPeriod;
   bool m_validityPeriodHasBeenSet = false;
+  bool m_renewalPeriodHasBeenSet = false;
 };
 
 }  // namespace Model

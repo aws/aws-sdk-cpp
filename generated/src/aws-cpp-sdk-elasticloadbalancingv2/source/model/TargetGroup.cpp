@@ -134,6 +134,11 @@ TargetGroup& TargetGroup::operator=(const XmlNode& xmlNode) {
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(targetControlPortNode.GetText()).c_str()).c_str());
       m_targetControlPortHasBeenSet = true;
     }
+    XmlNode quicCidEncryptionNode = resultNode.FirstChild("QuicCidEncryption");
+    if (!quicCidEncryptionNode.IsNull()) {
+      m_quicCidEncryption = quicCidEncryptionNode;
+      m_quicCidEncryptionHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -225,6 +230,12 @@ void TargetGroup::OutputToStream(Aws::OStream& oStream, const char* location, un
   if (m_targetControlPortHasBeenSet) {
     oStream << location << index << locationValue << ".TargetControlPort=" << m_targetControlPort << "&";
   }
+
+  if (m_quicCidEncryptionHasBeenSet) {
+    Aws::StringStream quicCidEncryptionLocationAndMemberSs;
+    quicCidEncryptionLocationAndMemberSs << location << index << locationValue << ".QuicCidEncryption";
+    m_quicCidEncryption.OutputToStream(oStream, quicCidEncryptionLocationAndMemberSs.str().c_str());
+  }
 }
 
 void TargetGroup::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -291,6 +302,11 @@ void TargetGroup::OutputToStream(Aws::OStream& oStream, const char* location) co
   }
   if (m_targetControlPortHasBeenSet) {
     oStream << location << ".TargetControlPort=" << m_targetControlPort << "&";
+  }
+  if (m_quicCidEncryptionHasBeenSet) {
+    Aws::String quicCidEncryptionLocationAndMember(location);
+    quicCidEncryptionLocationAndMember += ".QuicCidEncryption";
+    m_quicCidEncryption.OutputToStream(oStream, quicCidEncryptionLocationAndMember.c_str());
   }
 }
 

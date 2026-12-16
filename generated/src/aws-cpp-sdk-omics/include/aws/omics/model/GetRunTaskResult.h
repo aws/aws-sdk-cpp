@@ -8,7 +8,9 @@
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/omics/Omics_EXPORTS.h>
+#include <aws/omics/model/ConfigurationDetails.h>
 #include <aws/omics/model/ImageDetails.h>
+#include <aws/omics/model/NetworkingMode.h>
 #include <aws/omics/model/TaskStatus.h>
 
 #include <utility>
@@ -311,6 +313,39 @@ class GetRunTaskResult {
   ///@}
 
   ///@{
+  /**
+   * <p>Configuration for task networking behavior.</p>
+   */
+  inline NetworkingMode GetNetworkingMode() const { return m_networkingMode; }
+  inline void SetNetworkingMode(NetworkingMode value) {
+    m_networkingModeHasBeenSet = true;
+    m_networkingMode = value;
+  }
+  inline GetRunTaskResult& WithNetworkingMode(NetworkingMode value) {
+    SetNetworkingMode(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Configuration details for the task. Present only for tasks of runs that use
+   * VPC networking.</p>
+   */
+  inline const ConfigurationDetails& GetConfiguration() const { return m_configuration; }
+  template <typename ConfigurationT = ConfigurationDetails>
+  void SetConfiguration(ConfigurationT&& value) {
+    m_configurationHasBeenSet = true;
+    m_configuration = std::forward<ConfigurationT>(value);
+  }
+  template <typename ConfigurationT = ConfigurationDetails>
+  GetRunTaskResult& WithConfiguration(ConfigurationT&& value) {
+    SetConfiguration(std::forward<ConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -361,6 +396,10 @@ class GetRunTaskResult {
 
   Aws::String m_uuid;
 
+  NetworkingMode m_networkingMode{NetworkingMode::NOT_SET};
+
+  ConfigurationDetails m_configuration;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_taskIdHasBeenSet = false;
@@ -380,6 +419,8 @@ class GetRunTaskResult {
   bool m_failureReasonHasBeenSet = false;
   bool m_imageDetailsHasBeenSet = false;
   bool m_uuidHasBeenSet = false;
+  bool m_networkingModeHasBeenSet = false;
+  bool m_configurationHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

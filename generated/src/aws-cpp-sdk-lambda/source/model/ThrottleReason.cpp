@@ -22,6 +22,7 @@ static const int ReservedFunctionConcurrentInvocationLimitExceeded_HASH =
 static const int ReservedFunctionInvocationRateLimitExceeded_HASH = HashingUtils::HashString("ReservedFunctionInvocationRateLimitExceeded");
 static const int CallerRateLimitExceeded_HASH = HashingUtils::HashString("CallerRateLimitExceeded");
 static const int ConcurrentSnapshotCreateLimitExceeded_HASH = HashingUtils::HashString("ConcurrentSnapshotCreateLimitExceeded");
+static const int ConcurrentJobLimitExceeded_HASH = HashingUtils::HashString("ConcurrentJobLimitExceeded");
 
 ThrottleReason GetThrottleReasonForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -37,6 +38,8 @@ ThrottleReason GetThrottleReasonForName(const Aws::String& name) {
     return ThrottleReason::CallerRateLimitExceeded;
   } else if (hashCode == ConcurrentSnapshotCreateLimitExceeded_HASH) {
     return ThrottleReason::ConcurrentSnapshotCreateLimitExceeded;
+  } else if (hashCode == ConcurrentJobLimitExceeded_HASH) {
+    return ThrottleReason::ConcurrentJobLimitExceeded;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -63,6 +66,8 @@ Aws::String GetNameForThrottleReason(ThrottleReason enumValue) {
       return "CallerRateLimitExceeded";
     case ThrottleReason::ConcurrentSnapshotCreateLimitExceeded:
       return "ConcurrentSnapshotCreateLimitExceeded";
+    case ThrottleReason::ConcurrentJobLimitExceeded:
+      return "ConcurrentJobLimitExceeded";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

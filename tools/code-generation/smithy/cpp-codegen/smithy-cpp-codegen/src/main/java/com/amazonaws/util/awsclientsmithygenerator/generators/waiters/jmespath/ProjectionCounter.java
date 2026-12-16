@@ -4,6 +4,7 @@
  */
 package com.amazonaws.util.awsclientsmithygenerator.generators.waiters.jmespath;
 
+import software.amazon.smithy.jmespath.ast.FilterProjectionExpression;
 import software.amazon.smithy.jmespath.ast.FlattenExpression;
 import software.amazon.smithy.jmespath.ast.ObjectProjectionExpression;
 import software.amazon.smithy.jmespath.ast.ProjectionExpression;
@@ -22,6 +23,9 @@ public class ProjectionCounter extends UnsupportedExpressionVisitor<Integer> {
     }
     @Override public Integer visitObjectProjection(ObjectProjectionExpression e) {
         return visitProjection(e);
+    }
+    @Override public Integer visitFilterProjection(FilterProjectionExpression e) {
+        return 1 + e.getLeft().accept(this) + e.getRight().accept(this);
     }
     @Override public Integer visitFlatten(FlattenExpression e) { return e.getExpression().accept(this); }
     @Override public Integer visitSubexpression(Subexpression e) {

@@ -34,10 +34,7 @@ class CollectorDetails {
 
   ///@{
   /**
-   * <p>IAM role that Continuum assumes to authorize its access to associated
-   * Collector inventory. Required for nonempty Collector inventory resolution, in
-   * the same account or across accounts. This is independent from any S3 source
-   * role.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
    */
   inline const Aws::String& GetCollectorDataAccessRoleArn() const { return m_collectorDataAccessRoleArn; }
   inline bool CollectorDataAccessRoleArnHasBeenSet() const { return m_collectorDataAccessRoleArnHasBeenSet; }

@@ -82,7 +82,7 @@ class FindingsOutput {
    * paths (for example, <code>finding_info.title</code> or <code>severity</code>).
    * You can specify from 1 to 50 fields.</p> <p>Whether this parameter is required
    * depends on the value of <code>Format</code>:</p> <ul> <li> <p> <code>CSV</code>
-   * – Required. The field paths that you specify become the columns of the output,
+   * ��� Required. The field paths that you specify become the columns of the output,
    * in the order that you provide them. If you omit this parameter, the request
    * returns a <code>ValidationException</code>.</p> </li> <li> <p>
    * <code>OCSF_JSON</code> – Not supported. This format includes each finding in

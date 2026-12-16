@@ -5,8 +5,10 @@
 
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/marketplace-discovery/MarketplaceDiscovery_EXPORTS.h>
 #include <aws/marketplace-discovery/model/TermType.h>
+#include <aws/marketplace-discovery/model/VariablePaymentRequestApprovalStrategy.h>
 
 #include <utility>
 
@@ -102,6 +104,33 @@ class VariablePaymentTerm {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The payment request approval strategies that you can choose from when you
+   * accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the
+   * values.</p>
+   */
+  inline const Aws::Vector<VariablePaymentRequestApprovalStrategy>& GetPaymentRequestApprovalStrategies() const {
+    return m_paymentRequestApprovalStrategies;
+  }
+  inline bool PaymentRequestApprovalStrategiesHasBeenSet() const { return m_paymentRequestApprovalStrategiesHasBeenSet; }
+  template <typename PaymentRequestApprovalStrategiesT = Aws::Vector<VariablePaymentRequestApprovalStrategy>>
+  void SetPaymentRequestApprovalStrategies(PaymentRequestApprovalStrategiesT&& value) {
+    m_paymentRequestApprovalStrategiesHasBeenSet = true;
+    m_paymentRequestApprovalStrategies = std::forward<PaymentRequestApprovalStrategiesT>(value);
+  }
+  template <typename PaymentRequestApprovalStrategiesT = Aws::Vector<VariablePaymentRequestApprovalStrategy>>
+  VariablePaymentTerm& WithPaymentRequestApprovalStrategies(PaymentRequestApprovalStrategiesT&& value) {
+    SetPaymentRequestApprovalStrategies(std::forward<PaymentRequestApprovalStrategiesT>(value));
+    return *this;
+  }
+  inline VariablePaymentTerm& AddPaymentRequestApprovalStrategies(VariablePaymentRequestApprovalStrategy value) {
+    m_paymentRequestApprovalStrategiesHasBeenSet = true;
+    m_paymentRequestApprovalStrategies.push_back(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
@@ -110,10 +139,13 @@ class VariablePaymentTerm {
   Aws::String m_currencyCode;
 
   Aws::String m_maxTotalChargeAmount;
+
+  Aws::Vector<VariablePaymentRequestApprovalStrategy> m_paymentRequestApprovalStrategies;
   bool m_idHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_currencyCodeHasBeenSet = false;
   bool m_maxTotalChargeAmountHasBeenSet = false;
+  bool m_paymentRequestApprovalStrategiesHasBeenSet = false;
 };
 
 }  // namespace Model

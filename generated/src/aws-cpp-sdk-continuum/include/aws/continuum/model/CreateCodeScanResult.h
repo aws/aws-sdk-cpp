@@ -30,8 +30,7 @@ class CreateCodeScanResult {
 
   ///@{
   /**
-   * <p>The scan run this request created, or the scan run a previous request with
-   * the same clientToken already accepted.</p>
+   * <p>The scan.</p>
    */
   inline const CodeScanSummary& GetScan() const { return m_scan; }
   template <typename ScanT = CodeScanSummary>

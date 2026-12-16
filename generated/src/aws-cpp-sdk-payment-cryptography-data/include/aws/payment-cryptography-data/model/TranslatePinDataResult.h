@@ -84,6 +84,25 @@ class TranslatePinDataResult {
   ///@}
 
   ///@{
+  /**
+   * <p>This is the random value used to derive the outgoing PIN block session key.
+   * Amazon Web Services Payment Cryptography returns it only when the outgoing key
+   * is a DK (ZKA) key.</p>
+   */
+  inline const Aws::String& GetRandomValue() const { return m_randomValue; }
+  template <typename RandomValueT = Aws::String>
+  void SetRandomValue(RandomValueT&& value) {
+    m_randomValueHasBeenSet = true;
+    m_randomValue = std::forward<RandomValueT>(value);
+  }
+  template <typename RandomValueT = Aws::String>
+  TranslatePinDataResult& WithRandomValue(RandomValueT&& value) {
+    SetRandomValue(std::forward<RandomValueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -106,11 +125,14 @@ class TranslatePinDataResult {
 
   Aws::String m_keyCheckValue;
 
+  Aws::String m_randomValue;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_pinBlockHasBeenSet = false;
   bool m_keyArnHasBeenSet = false;
   bool m_keyCheckValueHasBeenSet = false;
+  bool m_randomValueHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

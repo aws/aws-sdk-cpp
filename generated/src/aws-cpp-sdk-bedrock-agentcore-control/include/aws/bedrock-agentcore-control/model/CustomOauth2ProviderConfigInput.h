@@ -14,6 +14,7 @@
 #include <aws/bedrock-agentcore-control/model/PrivateKeyJwtConfig.h>
 #include <aws/bedrock-agentcore-control/model/SecretReference.h>
 #include <aws/bedrock-agentcore-control/model/SecretSourceType.h>
+#include <aws/bedrock-agentcore-control/model/TokenRefreshConfigType.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 
@@ -157,6 +158,26 @@ class CustomOauth2ProviderConfigInput {
 
   ///@{
   /**
+   * <p>The configuration for access token refresh. This controls how long before an
+   * access token expires AgentCore Identity will attempt to obtain a new access
+   * token.</p>
+   */
+  inline const TokenRefreshConfigType& GetTokenRefreshConfig() const { return m_tokenRefreshConfig; }
+  inline bool TokenRefreshConfigHasBeenSet() const { return m_tokenRefreshConfigHasBeenSet; }
+  template <typename TokenRefreshConfigT = TokenRefreshConfigType>
+  void SetTokenRefreshConfig(TokenRefreshConfigT&& value) {
+    m_tokenRefreshConfigHasBeenSet = true;
+    m_tokenRefreshConfig = std::forward<TokenRefreshConfigT>(value);
+  }
+  template <typename TokenRefreshConfigT = TokenRefreshConfigType>
+  CustomOauth2ProviderConfigInput& WithTokenRefreshConfig(TokenRefreshConfigT&& value) {
+    SetTokenRefreshConfig(std::forward<TokenRefreshConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The client authentication method to use when authenticating with the token
    * endpoint.</p>
    */
@@ -278,6 +299,8 @@ class CustomOauth2ProviderConfigInput {
 
   OnBehalfOfTokenExchangeConfigType m_onBehalfOfTokenExchangeConfig;
 
+  TokenRefreshConfigType m_tokenRefreshConfig;
+
   ClientAuthenticationMethodType m_clientAuthenticationMethod{ClientAuthenticationMethodType::NOT_SET};
 
   PrivateKeyJwtConfig m_privateKeyJwtConfig;
@@ -293,6 +316,7 @@ class CustomOauth2ProviderConfigInput {
   bool m_clientSecretConfigHasBeenSet = false;
   bool m_clientSecretSourceHasBeenSet = false;
   bool m_onBehalfOfTokenExchangeConfigHasBeenSet = false;
+  bool m_tokenRefreshConfigHasBeenSet = false;
   bool m_clientAuthenticationMethodHasBeenSet = false;
   bool m_privateKeyJwtConfigHasBeenSet = false;
   bool m_privateEndpointHasBeenSet = false;

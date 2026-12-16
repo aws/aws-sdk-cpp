@@ -23,7 +23,8 @@ enum class EnvironmentType {
   LINUX_EC2,
   ARM_EC2,
   WINDOWS_EC2,
-  MAC_ARM
+  MAC_ARM,
+  ARM_LAMBDA_MICROVM
 };
 
 namespace EnvironmentTypeMapper {

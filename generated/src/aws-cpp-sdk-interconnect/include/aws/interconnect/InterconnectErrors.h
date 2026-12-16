@@ -44,7 +44,8 @@ enum class InterconnectErrors {
   UNKNOWN = 100,
   ///////////////////////////////////////////////////////////////////////////////////////////
 
-  INTERCONNECT_CLIENT = static_cast<int>(Aws::Client::CoreErrors::SERVICE_EXTENSION_START_RANGE) + 1,
+  CONFLICT = static_cast<int>(Aws::Client::CoreErrors::SERVICE_EXTENSION_START_RANGE) + 1,
+  INTERCONNECT_CLIENT,
   INTERCONNECT_SERVER,
   INTERCONNECT_VALIDATION,
   SERVICE_QUOTA_EXCEEDED

@@ -117,6 +117,11 @@ BuyerAgreementApprovalPlan& BuyerAgreementApprovalPlan::operator=(const std::sha
                   }
                 }
                 m_levelsHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "policySource") {
+                m_policySource = BuyerAgreementApprovalPolicySource(decoder);
+                m_policySourceHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -231,6 +236,11 @@ BuyerAgreementApprovalPlan& BuyerAgreementApprovalPlan::operator=(const std::sha
                 }
               }
               m_levelsHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "policySource") {
+              m_policySource = BuyerAgreementApprovalPolicySource(decoder);
+              m_policySourceHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -256,6 +266,9 @@ void BuyerAgreementApprovalPlan::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder
   if (m_levelsHasBeenSet) {
     mapSize++;
   }
+  if (m_policySourceHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -275,6 +288,11 @@ void BuyerAgreementApprovalPlan::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder
     for (const auto& item_0 : m_levels) {
       item_0.CborEncode(encoder);
     }
+  }
+
+  if (m_policySourceHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("policySource"));
+    m_policySource.CborEncode(encoder);
   }
 }
 

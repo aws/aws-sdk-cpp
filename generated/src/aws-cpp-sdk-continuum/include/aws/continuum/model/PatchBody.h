@@ -38,8 +38,7 @@ class PatchBody {
 
   ///@{
   /**
-   * <p>The patch exactly as stored, unmodified. Control Plane accepted it only as a
-   * text unified diff, so <code>git apply</code> applies it.</p>
+   * <p>The patch.</p>
    */
   inline const Aws::String& GetPatch() const { return m_patch; }
   inline bool PatchHasBeenSet() const { return m_patchHasBeenSet; }
@@ -57,9 +56,7 @@ class PatchBody {
 
   ///@{
   /**
-   * <p>The patch's wire format, read from the patch itself, which determines how to
-   * apply it. Absent when the patch starts with neither a git mailbox header nor a
-   * <code>diff --git</code> header.</p>
+   * <p>The format.</p>
    */
   inline PatchFormat GetFormat() const { return m_format; }
   inline bool FormatHasBeenSet() const { return m_formatHasBeenSet; }
@@ -75,8 +72,7 @@ class PatchBody {
 
   ///@{
   /**
-   * <p>The repository the patch applies to, as named in the source snapshot it was
-   * generated against.</p>
+   * <p>The repository Name.</p>
    */
   inline const Aws::String& GetRepositoryName() const { return m_repositoryName; }
   inline bool RepositoryNameHasBeenSet() const { return m_repositoryNameHasBeenSet; }
@@ -94,11 +90,7 @@ class PatchBody {
 
   ///@{
   /**
-   * <p>SHA-256 of the patch's UTF-8 bytes in lowercase hex, computed by Control
-   * Plane when it stored the patch.</p> <p>Lets a caller confirm the patch it
-   * applies is byte-for-byte the one that was reviewed. Computed over the patch
-   * bytes, so it is verifiable against <code>patch</code> without trusting this
-   * value.</p>
+   * <p>The patch Sha256.</p>
    */
   inline const Aws::String& GetPatchSha256() const { return m_patchSha256; }
   inline bool PatchSha256HasBeenSet() const { return m_patchSha256HasBeenSet; }
@@ -116,7 +108,7 @@ class PatchBody {
 
   ///@{
   /**
-   * <p>Size of the patch in UTF-8 bytes, the unit the digest is computed over.</p>
+   * <p>The size Bytes.</p>
    */
   inline long long GetSizeBytes() const { return m_sizeBytes; }
   inline bool SizeBytesHasBeenSet() const { return m_sizeBytesHasBeenSet; }
@@ -132,8 +124,8 @@ class PatchBody {
 
   ///@{
   /**
-   * <p>Delivery of the patch to the customer's bucket or repository. Absent when the
-   * artifact has no delivery destination.</p>
+   * <p>Delivery of a patch to a destination the customer owns: an object in the
+   * environment's source bucket or a pull request in the source repository.</p>
    */
   inline const PatchDelivery& GetDelivery() const { return m_delivery; }
   inline bool DeliveryHasBeenSet() const { return m_deliveryHasBeenSet; }

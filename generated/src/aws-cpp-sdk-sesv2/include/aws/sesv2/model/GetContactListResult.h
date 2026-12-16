@@ -6,9 +6,11 @@
 #pragma once
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/ContactAttributesSchemaDetail.h>
 #include <aws/sesv2/model/Tag.h>
 #include <aws/sesv2/model/Topic.h>
 
@@ -147,6 +149,32 @@ class GetContactListResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The contact attributes schema of the contact list. The map contains the type
+   * and the status of each attribute, keyed by attribute name.</p>
+   */
+  inline const Aws::Map<Aws::String, ContactAttributesSchemaDetail>& GetAttributesSchemaDetails() const {
+    return m_attributesSchemaDetails;
+  }
+  template <typename AttributesSchemaDetailsT = Aws::Map<Aws::String, ContactAttributesSchemaDetail>>
+  void SetAttributesSchemaDetails(AttributesSchemaDetailsT&& value) {
+    m_attributesSchemaDetailsHasBeenSet = true;
+    m_attributesSchemaDetails = std::forward<AttributesSchemaDetailsT>(value);
+  }
+  template <typename AttributesSchemaDetailsT = Aws::Map<Aws::String, ContactAttributesSchemaDetail>>
+  GetContactListResult& WithAttributesSchemaDetails(AttributesSchemaDetailsT&& value) {
+    SetAttributesSchemaDetails(std::forward<AttributesSchemaDetailsT>(value));
+    return *this;
+  }
+  template <typename AttributesSchemaDetailsKeyT = Aws::String, typename AttributesSchemaDetailsValueT = ContactAttributesSchemaDetail>
+  GetContactListResult& AddAttributesSchemaDetails(AttributesSchemaDetailsKeyT&& key, AttributesSchemaDetailsValueT&& value) {
+    m_attributesSchemaDetailsHasBeenSet = true;
+    m_attributesSchemaDetails.emplace(std::forward<AttributesSchemaDetailsKeyT>(key), std::forward<AttributesSchemaDetailsValueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -175,6 +203,8 @@ class GetContactListResult {
 
   Aws::Vector<Tag> m_tags;
 
+  Aws::Map<Aws::String, ContactAttributesSchemaDetail> m_attributesSchemaDetails;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_contactListNameHasBeenSet = false;
@@ -183,6 +213,7 @@ class GetContactListResult {
   bool m_createdTimestampHasBeenSet = false;
   bool m_lastUpdatedTimestampHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_attributesSchemaDetailsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

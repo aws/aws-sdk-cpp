@@ -13,6 +13,7 @@
 #include <aws/ec2/model/OperatorRequest.h>
 #include <aws/ec2/model/TagSpecification.h>
 #include <aws/ec2/model/TrimOnAttach.h>
+#include <aws/ec2/model/VolumePlacement.h>
 #include <aws/ec2/model/VolumeType.h>
 
 #include <utility>
@@ -342,6 +343,24 @@ class CreateVolumeRequest : public EC2Request {
 
   ///@{
   /**
+   * <p>Reserved for future use.</p>
+   */
+  inline const VolumePlacement& GetVolumePlacement() const { return m_volumePlacement; }
+  inline bool VolumePlacementHasBeenSet() const { return m_volumePlacementHasBeenSet; }
+  template <typename VolumePlacementT = VolumePlacement>
+  void SetVolumePlacement(VolumePlacementT&& value) {
+    m_volumePlacementHasBeenSet = true;
+    m_volumePlacement = std::forward<VolumePlacementT>(value);
+  }
+  template <typename VolumePlacementT = VolumePlacement>
+  CreateVolumeRequest& WithVolumePlacement(VolumePlacementT&& value) {
+    SetVolumePlacement(std::forward<VolumePlacementT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume
    * initialization rate), in MiB/s, at which to download the snapshot blocks from
    * Amazon S3 to the volume. This is also known as <i>volume initialization</i>.
@@ -487,6 +506,8 @@ class CreateVolumeRequest : public EC2Request {
 
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
+  VolumePlacement m_volumePlacement;
+
   int m_volumeInitializationRate{0};
 
   OperatorRequest m_operator;
@@ -509,6 +530,7 @@ class CreateVolumeRequest : public EC2Request {
   bool m_multiAttachEnabledHasBeenSet = false;
   bool m_throughputHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
+  bool m_volumePlacementHasBeenSet = false;
   bool m_volumeInitializationRateHasBeenSet = false;
   bool m_operatorHasBeenSet = false;
   bool m_multiAvailabilityZoneConfigurationHasBeenSet = false;

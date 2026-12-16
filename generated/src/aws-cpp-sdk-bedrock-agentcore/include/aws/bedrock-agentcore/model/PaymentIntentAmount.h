@@ -21,10 +21,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Money amount with currency for payment intents, captures, and the mandates
- * and buyer approvals that bind to them. Separate from <code>Amount</code>, which
- * payment sessions use, so the currencies supported for traditional commerce can
- * grow without widening session budgets.</p><p><h3>See Also:</h3>   <a
+ * <p>A monetary amount and its currency, for a payment intent or a
+ * capture.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentIntentAmount">AWS
  * API Reference</a></p>
  */
@@ -55,7 +53,8 @@ class PaymentIntentAmount {
 
   ///@{
   /**
-   * <p>The currency code for this amount.</p>
+   * <p>The currency of the amount. Valid values:</p> <ul> <li> <p> <code>USD</code>
+   * - US dollar.</p> </li> <li> <p> <code>EUR</code> - Euro.</p> </li> </ul>
    */
   inline PaymentIntentCurrency GetCurrency() const { return m_currency; }
   inline bool CurrencyHasBeenSet() const { return m_currencyHasBeenSet; }

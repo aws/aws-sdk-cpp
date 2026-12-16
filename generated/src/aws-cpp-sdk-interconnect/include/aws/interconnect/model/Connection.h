@@ -24,8 +24,8 @@ namespace Interconnect {
 namespace Model {
 
 /**
- * <p>The object describing the provided connectivity from the AWS region to the
- * partner location.</p><p><h3>See Also:</h3>   <a
+ * <p>The object describing the provided connectivity from the Amazon Web Services
+ * region to the partner location.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/Connection">AWS
  * API Reference</a></p>
  */
@@ -74,7 +74,7 @@ class Connection {
 
   ///@{
   /**
-   * <p>A descriptive name for the connection.</p>
+   * <p>A descriptive name for the <a>Connection</a>.</p>
    */
   inline const Aws::String& GetDescription() const { return m_description; }
   inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
@@ -92,7 +92,7 @@ class Connection {
 
   ///@{
   /**
-   * <p>The specific selected bandwidth of this connection.</p>
+   * <p>The specific selected bandwidth of this <a>Connection</a>.</p>
    */
   inline const Aws::String& GetBandwidth() const { return m_bandwidth; }
   inline bool BandwidthHasBeenSet() const { return m_bandwidthHasBeenSet; }
@@ -110,7 +110,7 @@ class Connection {
 
   ///@{
   /**
-   * <p>The Attach Point to which the connection should be associated."</p>
+   * <p>The Attach Point to which the <a>Connection</a> should be associated.</p>
    */
   inline const AttachPoint& GetAttachPoint() const { return m_attachPoint; }
   inline bool AttachPointHasBeenSet() const { return m_attachPointHasBeenSet; }
@@ -128,7 +128,7 @@ class Connection {
 
   ///@{
   /**
-   * <p>The specific <a>Environment</a> this connection is placed upon.</p>
+   * <p>The specific <a>Environment</a> this <a>Connection</a> is placed upon.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -204,13 +204,13 @@ class Connection {
    * <ul> <li> <p> <code>requested</code>: The initial state of a connection. The
    * state will remain here until the Connection is accepted on the Partner
    * portal.</p> </li> <li> <p> <code>pending</code>: The connection has been
-   * accepted and is being provisioned between AWS and the Partner.</p> </li> <li>
-   * <p> <code>available</code>: The connection has been fully provisioned between
-   * AWS and the Partner.</p> </li> <li> <p> <code>deleting</code>: The connection is
-   * being deleted.</p> </li> <li> <p> <code>deleted</code>: The connection has been
-   * deleted.</p> </li> <li> <p> <code>failed</code>: The connection has failed to be
-   * created.</p> </li> <li> <p> <code>updating</code>: The connection is being
-   * updated.</p> </li> </ul>
+   * accepted and is being provisioned between Amazon Web Services and the
+   * Partner.</p> </li> <li> <p> <code>available</code>: The connection has been
+   * fully provisioned between Amazon Web Services and the Partner.</p> </li> <li>
+   * <p> <code>deleting</code>: The connection is being deleted.</p> </li> <li> <p>
+   * <code>deleted</code>: The connection has been deleted.</p> </li> <li> <p>
+   * <code>failed</code>: The connection has failed to be created.</p> </li> <li> <p>
+   * <code>updating</code>: The connection is being updated.</p> </li> </ul>
    */
   inline ConnectionState GetState() const { return m_state; }
   inline bool StateHasBeenSet() const { return m_stateHasBeenSet; }
@@ -226,8 +226,8 @@ class Connection {
 
   ///@{
   /**
-   * <p>An identifier used by both AWS and the remote partner to identify the
-   * specific connection.</p>
+   * <p>An identifier used by both Amazon Web Services and the remote partner to
+   * identify the specific <a>Connection</a>.</p>
    */
   inline const Aws::String& GetSharedId() const { return m_sharedId; }
   inline bool SharedIdHasBeenSet() const { return m_sharedIdHasBeenSet; }
@@ -245,7 +245,7 @@ class Connection {
 
   ///@{
   /**
-   * <p>The billing tier this connection is currently assigned.</p>
+   * <p>The billing tier this <a>Connection</a> is currently assigned.</p>
    */
   inline int64_t GetBillingTier() const { return m_billingTier; }
   inline bool BillingTierHasBeenSet() const { return m_billingTierHasBeenSet; }
@@ -279,7 +279,7 @@ class Connection {
 
   ///@{
   /**
-   * <p>The Activation Key associated to this connection.</p>
+   * <p>The Activation Key associated to this <a>Connection</a>.</p>
    */
   inline const Aws::String& GetActivationKey() const { return m_activationKey; }
   inline bool ActivationKeyHasBeenSet() const { return m_activationKeyHasBeenSet; }

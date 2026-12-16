@@ -87,7 +87,8 @@ class ListListingAttributesRequest : public MarketplaceDiscoveryRequest {
    * trust center FAQ associated with the listing.</p> </dd>
    * <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the
    * listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates
-   * associated with the listing.</p> </dd> </dl>
+   * associated with the listing.</p> </dd> </dl> <p>The order of these values does
+   * not control the order of attribute types in the response.</p>
    */
   inline const Aws::Vector<ListingAttributeType>& GetAttributeTypes() const { return m_attributeTypes; }
   inline bool AttributeTypesHasBeenSet() const { return m_attributeTypesHasBeenSet; }

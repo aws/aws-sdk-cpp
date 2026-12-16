@@ -1082,8 +1082,8 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
   }
 
   /**
-   * <p> Retrieves a list of your historical cost allocation tag backfill requests.
-   * </p><p><h3>See Also:</h3>   <a
+   * <p> Retrieves a list of your historical cost allocation tag backfill requests,
+   * starting with the most recent request. </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/ListCostAllocationTagBackfillHistory">AWS
    * API Reference</a></p>
    */
@@ -1112,9 +1112,9 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
   }
 
   /**
-   * <p>Get a list of cost allocation tags. All inputs in the API are optional and
-   * serve as filters. By default, all cost allocation tags are returned.
-   * </p><p><h3>See Also:</h3>   <a
+   * <p>Lists cost allocation tags. All inputs in the API are optional and serve as
+   * filters. By default, the operation returns all cost allocation
+   * tags.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/ListCostAllocationTags">AWS
    * API Reference</a></p>
    */
@@ -1339,11 +1339,12 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
   }
 
   /**
-   * <p> Request a cost allocation tag backfill. This will backfill the activation
-   * status (either <code>active</code> or <code>inactive</code>) for all tag keys
-   * from <code>para:BackfillFrom</code> up to the time this request is made.</p>
-   * <p>You can request a backfill once every 24 hours. </p><p><h3>See Also:</h3>
-   * <a
+   * <p> Backfills the activation status (either <code>active</code> or
+   * <code>inactive</code>) of all tag keys from <code>BackfillFrom</code> up to the
+   * time that you make this request, so that cost data for those months uses each
+   * tag key's current status. You can request a backfill once every 24 hours, and
+   * only when no other backfill is in progress. Otherwise, the request fails with a
+   * <code>BackfillLimitExceededException</code>. </p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/StartCostAllocationTagBackfill">AWS
    * API Reference</a></p>
    */
@@ -1532,8 +1533,16 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
   /**
    * <p>Updates status for cost allocation tags in bulk, with maximum batch size of
    * 20. If the tag status that's updated is the same as the existing tag status, the
-   * request doesn't fail. Instead, it doesn't have any effect on the tag status (for
-   * example, activating the active tag). </p><p><h3>See Also:</h3>   <a
+   * request doesn't fail. Instead, it doesn't change the tag status (for example,
+   * activating the active tag). If some tag keys in the request don't exist, the
+   * operation updates the other tag keys and returns an entry in <code>Errors</code>
+   * for each missing key.</p> <p>If none of the tag keys exist, the request fails
+   * with a <code>ValidationException</code>. Check that the tag keys exist, then try
+   * again. If the update would take your account over its quota of active cost
+   * allocation tag keys, the request fails with a <code>ValidationException</code>.
+   * In that case, the request doesn't change the status of any tag key. You can't
+   * include the same tag key more than once in a request.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/UpdateCostAllocationTagsStatus">AWS
    * API Reference</a></p>
    */
@@ -1562,10 +1571,11 @@ class AWS_COSTEXPLORER_API CostExplorerClient : public Aws::Client::AWSJsonClien
   }
 
   /**
-   * <p>Updates an existing cost category. Changes made to the cost category rules
-   * will be used to categorize the current month’s expenses and future expenses.
-   * This won’t change categorization for the previous months.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Updates an existing cost category. Changes apply from
+   * <code>EffectiveStart</code>, or from the first day of the current month if you
+   * don't specify it. To apply changes to earlier months, set
+   * <code>EffectiveStart</code> to the first day of a month in the previous 12
+   * months.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/UpdateCostCategoryDefinition">AWS
    * API Reference</a></p>
    */

@@ -44,6 +44,8 @@
 #include <aws/network-firewall/model/ContainerAssociationStatus.h>
 #include <aws/network-firewall/model/ContainerAssociationSummary.h>
 #include <aws/network-firewall/model/ContainerAttribute.h>
+#include <aws/network-firewall/model/ContainerAttributeFilterGroup.h>
+#include <aws/network-firewall/model/ContainerAttributePredicate.h>
 #include <aws/network-firewall/model/ContainerMonitoringConfiguration.h>
 #include <aws/network-firewall/model/ContainerMonitoringType.h>
 #include <aws/network-firewall/model/ContextFilters.h>

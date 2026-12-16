@@ -60,6 +60,17 @@ SecurityGroup& SecurityGroup::operator=(const XmlNode& xmlNode) {
       m_securityGroupArn = Aws::Utils::Xml::DecodeEscapedXmlText(securityGroupArnNode.GetText());
       m_securityGroupArnHasBeenSet = true;
     }
+    XmlNode maxRulesNode = resultNode.FirstChild("maxRules");
+    if (!maxRulesNode.IsNull()) {
+      m_maxRules =
+          StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(maxRulesNode.GetText()).c_str()).c_str());
+      m_maxRulesHasBeenSet = true;
+    }
+    XmlNode maxRulesUpdateNode = resultNode.FirstChild("maxRulesUpdate");
+    if (!maxRulesUpdateNode.IsNull()) {
+      m_maxRulesUpdate = maxRulesUpdateNode;
+      m_maxRulesUpdateHasBeenSet = true;
+    }
     XmlNode ownerIdNode = resultNode.FirstChild("ownerId");
     if (!ownerIdNode.IsNull()) {
       m_ownerId = Aws::Utils::Xml::DecodeEscapedXmlText(ownerIdNode.GetText());
@@ -122,6 +133,16 @@ void SecurityGroup::OutputToStream(Aws::OStream& oStream, const char* location, 
     oStream << location << index << locationValue << ".SecurityGroupArn=" << StringUtils::URLEncode(m_securityGroupArn.c_str()) << "&";
   }
 
+  if (m_maxRulesHasBeenSet) {
+    oStream << location << index << locationValue << ".MaxRules=" << m_maxRules << "&";
+  }
+
+  if (m_maxRulesUpdateHasBeenSet) {
+    Aws::StringStream maxRulesUpdateLocationAndMemberSs;
+    maxRulesUpdateLocationAndMemberSs << location << index << locationValue << ".MaxRulesUpdate";
+    m_maxRulesUpdate.OutputToStream(oStream, maxRulesUpdateLocationAndMemberSs.str().c_str());
+  }
+
   if (m_ownerIdHasBeenSet) {
     oStream << location << index << locationValue << ".OwnerId=" << StringUtils::URLEncode(m_ownerId.c_str()) << "&";
   }
@@ -169,6 +190,14 @@ void SecurityGroup::OutputToStream(Aws::OStream& oStream, const char* location) 
   }
   if (m_securityGroupArnHasBeenSet) {
     oStream << location << ".SecurityGroupArn=" << StringUtils::URLEncode(m_securityGroupArn.c_str()) << "&";
+  }
+  if (m_maxRulesHasBeenSet) {
+    oStream << location << ".MaxRules=" << m_maxRules << "&";
+  }
+  if (m_maxRulesUpdateHasBeenSet) {
+    Aws::String maxRulesUpdateLocationAndMember(location);
+    maxRulesUpdateLocationAndMember += ".MaxRulesUpdate";
+    m_maxRulesUpdate.OutputToStream(oStream, maxRulesUpdateLocationAndMember.c_str());
   }
   if (m_ownerIdHasBeenSet) {
     oStream << location << ".OwnerId=" << StringUtils::URLEncode(m_ownerId.c_str()) << "&";

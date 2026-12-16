@@ -36,6 +36,14 @@ DistributionData& DistributionData::operator=(JsonView jsonValue) {
     m_dataType = jsonValue.GetString("DataType");
     m_dataTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("NullCount")) {
+    m_nullCount = jsonValue.GetInteger("NullCount");
+    m_nullCountHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("TailCount")) {
+    m_tailCount = jsonValue.GetInteger("TailCount");
+    m_tailCountHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -60,6 +68,14 @@ JsonValue DistributionData::Jsonize() const {
 
   if (m_dataTypeHasBeenSet) {
     payload.WithString("DataType", m_dataType);
+  }
+
+  if (m_nullCountHasBeenSet) {
+    payload.WithInteger("NullCount", m_nullCount);
+  }
+
+  if (m_tailCountHasBeenSet) {
+    payload.WithInteger("TailCount", m_tailCount);
   }
 
   return payload;

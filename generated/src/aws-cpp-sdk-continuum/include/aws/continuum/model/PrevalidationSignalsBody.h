@@ -36,7 +36,7 @@ class PrevalidationSignalsBody {
 
   ///@{
   /**
-   * <p>The agent that produced this signal set.</p>
+   * <p>The produced By.</p>
    */
   inline const Aws::String& GetProducedBy() const { return m_producedBy; }
   inline bool ProducedByHasBeenSet() const { return m_producedByHasBeenSet; }
@@ -54,7 +54,7 @@ class PrevalidationSignalsBody {
 
   ///@{
   /**
-   * <p>The signals backing the Issue's proposed severity.</p>
+   * <p>The signals.</p>
    */
   inline const Aws::Vector<PrevalidationSignal>& GetSignals() const { return m_signals; }
   inline bool SignalsHasBeenSet() const { return m_signalsHasBeenSet; }

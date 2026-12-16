@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.shapes.BlobShape;
 import software.amazon.smithy.model.shapes.BooleanShape;
+import software.amazon.smithy.model.shapes.ByteShape;
 import software.amazon.smithy.model.shapes.EnumShape;
 import software.amazon.smithy.model.shapes.IntegerShape;
 import software.amazon.smithy.model.shapes.ListShape;
@@ -260,6 +261,31 @@ class RequestHeaderSerializerTest {
         assertTrue(out.contains(
             "[](const Aws::String& acc, const int& item) -> Aws::String {"), out);
         assertTrue(out.contains("const auto headerValue = StringUtils::to_string(item);"), out);
+    }
+
+    @Test
+    void byteHeader_streamsAsInt() {
+        ByteShape by = ByteShape.builder().id("com.ex#By").build();
+        StructureShape req = StructureShape.builder().id("com.ex#R")
+            .addMember("X", by.getId(), b -> b.addTrait(new HttpHeaderTrait("x-h")))
+            .build();
+        Model m = Model.builder().addShapes(by, req).build();
+        String out = render(req, m);
+        assertTrue(out.contains("ss << static_cast<int>(m_x);"), out);
+        assertTrue(out.contains("headers.emplace(\"x-h\", ss.str());"), out);
+    }
+
+    @Test
+    void listHeader_byteElement_castsToInt() {
+        ByteShape by = ByteShape.builder().id("com.ex#By").build();
+        ListShape list = ListShape.builder().id("com.ex#L").member(by.getId()).build();
+        StructureShape req = StructureShape.builder().id("com.ex#R")
+            .addMember("X", list.getId(), b -> b.addTrait(new HttpHeaderTrait("x-h")))
+            .build();
+        Model m = Model.builder().addShapes(by, list, req).build();
+        String out = render(req, m);
+        assertTrue(out.contains(
+            "const auto headerValue = StringUtils::to_string(static_cast<int>(item));"), out);
     }
 
     @Test

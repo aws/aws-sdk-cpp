@@ -63,6 +63,7 @@
 #include <aws/ec2/model/ModifyPublicIpDnsNameOptionsRequest.h>
 #include <aws/ec2/model/ModifyReservedInstancesRequest.h>
 #include <aws/ec2/model/ModifyRouteServerRequest.h>
+#include <aws/ec2/model/ModifySecurityGroupAttributeRequest.h>
 #include <aws/ec2/model/ModifySecurityGroupRulesRequest.h>
 #include <aws/ec2/model/ModifySnapshotAttributeRequest.h>
 #include <aws/ec2/model/ModifySnapshotTierRequest.h>
@@ -119,7 +120,6 @@
 #include <aws/ec2/model/PurchaseScheduledInstancesRequest.h>
 #include <aws/ec2/model/RebootInstancesRequest.h>
 #include <aws/ec2/model/RegisterImageRequest.h>
-#include <aws/ec2/model/RegisterInstanceEventNotificationAttributesRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -396,6 +396,12 @@ ModifyRouteServerOutcome EC2Client::ModifyRouteServer(const ModifyRouteServerReq
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ModifyRouteServerOutcome(result.GetResultWithOwnership())
                             : ModifyRouteServerOutcome(std::move(result.GetError()));
+}
+
+ModifySecurityGroupAttributeOutcome EC2Client::ModifySecurityGroupAttribute(const ModifySecurityGroupAttributeRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ModifySecurityGroupAttributeOutcome(result.GetResultWithOwnership())
+                            : ModifySecurityGroupAttributeOutcome(std::move(result.GetError()));
 }
 
 ModifySecurityGroupRulesOutcome EC2Client::ModifySecurityGroupRules(const ModifySecurityGroupRulesRequest& request) const {
@@ -753,11 +759,4 @@ RebootInstancesOutcome EC2Client::RebootInstances(const RebootInstancesRequest& 
 RegisterImageOutcome EC2Client::RegisterImage(const RegisterImageRequest& request) const {
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? RegisterImageOutcome(result.GetResultWithOwnership()) : RegisterImageOutcome(std::move(result.GetError()));
-}
-
-RegisterInstanceEventNotificationAttributesOutcome EC2Client::RegisterInstanceEventNotificationAttributes(
-    const RegisterInstanceEventNotificationAttributesRequest& request) const {
-  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? RegisterInstanceEventNotificationAttributesOutcome(result.GetResultWithOwnership())
-                            : RegisterInstanceEventNotificationAttributesOutcome(std::move(result.GetError()));
 }

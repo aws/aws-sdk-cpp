@@ -22,12 +22,8 @@ namespace BedrockAgentCoreControl {
 namespace Model {
 
 /**
- * <p>Stripe configuration output with secret ARNs Stripe configuration output for
- * a MANUAL provider.</p> <p>Scoped to MANUAL on purpose. A QUICK_CREATE provider
- * holds an OAuth access and refresh token and no restricted key, so it needs its
- * own output shape rather than reusing this one — sharing it would leave a caller
- * unable to tell which credential members to expect, since neither shape carries a
- * mode discriminator.</p><p><h3>See Also:</h3>   <a
+ * <p>Stripe configuration output, with the ARN of the secret that holds the
+ * restricted key.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/StripeConfigurationOutput">AWS
  * API Reference</a></p>
  */
@@ -60,9 +56,8 @@ class StripeConfigurationOutput {
 
   ///@{
   /**
-   * <p>The key within the Secrets Manager secret's JSON payload that holds the
-   * restricted key. Present only when the secret stores the value under a named key
-   * rather than as the whole payload.</p>
+   * <p>The key in the secret's JSON value that holds the restricted key. Present
+   * only when the secret stores the restricted key under a named key.</p>
    */
   inline const Aws::String& GetRestrictedKeyJsonKey() const { return m_restrictedKeyJsonKey; }
   inline bool RestrictedKeyJsonKeyHasBeenSet() const { return m_restrictedKeyJsonKeyHasBeenSet; }
@@ -80,8 +75,10 @@ class StripeConfigurationOutput {
 
   ///@{
   /**
-   * <p>Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets
-   * Manager reference).</p>
+   * <p>Where the restricted key is stored.</p> <ul> <li> <p> <code>MANAGED</code> -
+   * AgentCore stores the restricted key.</p> </li> <li> <p> <code>EXTERNAL</code> -
+   * The restricted key is in your own Amazon Web Services Secrets Manager
+   * secret.</p> </li> </ul>
    */
   inline SecretSourceType GetRestrictedKeySource() const { return m_restrictedKeySource; }
   inline bool RestrictedKeySourceHasBeenSet() const { return m_restrictedKeySourceHasBeenSet; }
@@ -120,9 +117,7 @@ class StripeConfigurationOutput {
 
   ///@{
   /**
-   * <p>Stripe publishable key stored on the provider record. Present only when the
-   * merchant supplied one at create/update. Public by design, so it is echoed in
-   * plaintext, not as a secret ARN.</p>
+   * <p>The Stripe publishable key. Present only if you provided one.</p>
    */
   inline const Aws::String& GetPublishableKey() const { return m_publishableKey; }
   inline bool PublishableKeyHasBeenSet() const { return m_publishableKeyHasBeenSet; }

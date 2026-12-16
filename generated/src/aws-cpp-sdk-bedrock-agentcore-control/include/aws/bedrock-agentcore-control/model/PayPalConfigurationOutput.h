@@ -23,7 +23,8 @@ namespace BedrockAgentCoreControl {
 namespace Model {
 
 /**
- * <p>PayPal configuration output with secret ARNs</p><p><h3>See Also:</h3>   <a
+ * <p>PayPal configuration output, with the ARN of the secret that holds the client
+ * secret.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PayPalConfigurationOutput">AWS
  * API Reference</a></p>
  */
@@ -72,9 +73,8 @@ class PayPalConfigurationOutput {
 
   ///@{
   /**
-   * <p>The key within the Secrets Manager secret's JSON payload that holds the
-   * client secret. Present only when the secret stores the value under a named key
-   * rather than as the whole payload.</p>
+   * <p>The key in the secret's JSON value that holds the client secret. Present only
+   * when the secret stores the client secret under a named key.</p>
    */
   inline const Aws::String& GetClientSecretJsonKey() const { return m_clientSecretJsonKey; }
   inline bool ClientSecretJsonKeyHasBeenSet() const { return m_clientSecretJsonKeyHasBeenSet; }
@@ -92,8 +92,10 @@ class PayPalConfigurationOutput {
 
   ///@{
   /**
-   * <p>Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
-   * Manager reference).</p>
+   * <p>Where the client secret is stored.</p> <ul> <li> <p> <code>MANAGED</code> -
+   * AgentCore stores the client secret.</p> </li> <li> <p> <code>EXTERNAL</code> -
+   * The client secret is in your own Amazon Web Services Secrets Manager secret.</p>
+   * </li> </ul>
    */
   inline SecretSourceType GetClientSecretSource() const { return m_clientSecretSource; }
   inline bool ClientSecretSourceHasBeenSet() const { return m_clientSecretSourceHasBeenSet; }
@@ -109,7 +111,10 @@ class PayPalConfigurationOutput {
 
   ///@{
   /**
-   * <p>PayPal environment: LIVE or SANDBOX.</p>
+   * <p>The PayPal environment that the REST app belongs to.</p> <ul> <li> <p>
+   * <code>LIVE</code> - The PayPal production environment.</p> </li> <li> <p>
+   * <code>SANDBOX</code> - The PayPal sandbox environment, for testing.</p> </li>
+   * </ul>
    */
   inline PayPalEnvironmentType GetEnvironment() const { return m_environment; }
   inline bool EnvironmentHasBeenSet() const { return m_environmentHasBeenSet; }

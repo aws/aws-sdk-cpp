@@ -9,6 +9,7 @@
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/marketplace-agreement/AgreementService_EXPORTS.h>
 #include <aws/marketplace-agreement/model/BuyerAgreementApprovalPlanLevel.h>
+#include <aws/marketplace-agreement/model/BuyerAgreementApprovalPolicySource.h>
 
 #include <utility>
 
@@ -96,15 +97,37 @@ class BuyerAgreementApprovalPlan {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The approval policy that requires this approval plan, and the approval rules
+   * in it that matched the agreement request.</p>
+   */
+  inline const BuyerAgreementApprovalPolicySource& GetPolicySource() const { return m_policySource; }
+  inline bool PolicySourceHasBeenSet() const { return m_policySourceHasBeenSet; }
+  template <typename PolicySourceT = BuyerAgreementApprovalPolicySource>
+  void SetPolicySource(PolicySourceT&& value) {
+    m_policySourceHasBeenSet = true;
+    m_policySource = std::forward<PolicySourceT>(value);
+  }
+  template <typename PolicySourceT = BuyerAgreementApprovalPolicySource>
+  BuyerAgreementApprovalPlan& WithPolicySource(PolicySourceT&& value) {
+    SetPolicySource(std::forward<PolicySourceT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_planReference;
 
   Aws::String m_name;
 
   Aws::Vector<BuyerAgreementApprovalPlanLevel> m_levels;
+
+  BuyerAgreementApprovalPolicySource m_policySource;
   bool m_planReferenceHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_levelsHasBeenSet = false;
+  bool m_policySourceHasBeenSet = false;
 };
 
 }  // namespace Model

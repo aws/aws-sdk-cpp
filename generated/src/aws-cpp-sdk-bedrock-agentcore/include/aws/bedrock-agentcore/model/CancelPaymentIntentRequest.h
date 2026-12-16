@@ -16,7 +16,7 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Request structure for cancelling a payment intent</p><p><h3>See Also:</h3>
+ * <p>Request structure for cancelling a payment intent.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntentRequest">AWS
  * API Reference</a></p>
@@ -109,7 +109,8 @@ class CancelPaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>Idempotency token to ensure request uniqueness.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

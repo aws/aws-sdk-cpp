@@ -27,6 +27,7 @@ static const int CERTIFICATES_HASH = HashingUtils::HashString("CERTIFICATES");
 static const int SPECIALIZATION_HASH = HashingUtils::HashString("SPECIALIZATION");
 static const int SPECIALIZATION_CATEGORY_HASH = HashingUtils::HashString("SPECIALIZATION_CATEGORY");
 static const int SELLER_ENGAGEMENT_HASH = HashingUtils::HashString("SELLER_ENGAGEMENT");
+static const int PAYMENT_PROTOCOL_HASH = HashingUtils::HashString("PAYMENT_PROTOCOL");
 static const int TRUST_CENTER_HASH = HashingUtils::HashString("TRUST_CENTER");
 
 SearchFacetType GetSearchFacetTypeForName(const Aws::String& name) {
@@ -55,6 +56,8 @@ SearchFacetType GetSearchFacetTypeForName(const Aws::String& name) {
     return SearchFacetType::SPECIALIZATION_CATEGORY;
   } else if (hashCode == SELLER_ENGAGEMENT_HASH) {
     return SearchFacetType::SELLER_ENGAGEMENT;
+  } else if (hashCode == PAYMENT_PROTOCOL_HASH) {
+    return SearchFacetType::PAYMENT_PROTOCOL;
   } else if (hashCode == TRUST_CENTER_HASH) {
     return SearchFacetType::TRUST_CENTER;
   }
@@ -95,6 +98,8 @@ Aws::String GetNameForSearchFacetType(SearchFacetType enumValue) {
       return "SPECIALIZATION_CATEGORY";
     case SearchFacetType::SELLER_ENGAGEMENT:
       return "SELLER_ENGAGEMENT";
+    case SearchFacetType::PAYMENT_PROTOCOL:
+      return "PAYMENT_PROTOCOL";
     case SearchFacetType::TRUST_CENTER:
       return "TRUST_CENTER";
     default:

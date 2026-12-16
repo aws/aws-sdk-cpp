@@ -50,6 +50,14 @@ WhatsAppPhoneNumberDetail& WhatsAppPhoneNumberDetail::operator=(JsonView jsonVal
     m_dataLocalizationRegion = jsonValue.GetString("dataLocalizationRegion");
     m_dataLocalizationRegionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("username")) {
+    m_username = jsonValue.GetString("username");
+    m_usernameHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("usernameStatus")) {
+    m_usernameStatus = jsonValue.GetString("usernameStatus");
+    m_usernameStatusHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -86,6 +94,14 @@ JsonValue WhatsAppPhoneNumberDetail::Jsonize() const {
 
   if (m_dataLocalizationRegionHasBeenSet) {
     payload.WithString("dataLocalizationRegion", m_dataLocalizationRegion);
+  }
+
+  if (m_usernameHasBeenSet) {
+    payload.WithString("username", m_username);
+  }
+
+  if (m_usernameStatusHasBeenSet) {
+    payload.WithString("usernameStatus", m_usernameStatus);
   }
 
   return payload;

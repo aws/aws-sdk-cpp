@@ -22,6 +22,18 @@ ManagedInstancesStorageConfiguration& ManagedInstancesStorageConfiguration::oper
     m_storageSizeGiB = jsonValue.GetInteger("storageSizeGiB");
     m_storageSizeGiBHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("volumeType")) {
+    m_volumeType = jsonValue.GetString("volumeType");
+    m_volumeTypeHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("iops")) {
+    m_iops = jsonValue.GetInteger("iops");
+    m_iopsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("throughputMiBps")) {
+    m_throughputMiBps = jsonValue.GetInteger("throughputMiBps");
+    m_throughputMiBpsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +42,18 @@ JsonValue ManagedInstancesStorageConfiguration::Jsonize() const {
 
   if (m_storageSizeGiBHasBeenSet) {
     payload.WithInteger("storageSizeGiB", m_storageSizeGiB);
+  }
+
+  if (m_volumeTypeHasBeenSet) {
+    payload.WithString("volumeType", m_volumeType);
+  }
+
+  if (m_iopsHasBeenSet) {
+    payload.WithInteger("iops", m_iops);
+  }
+
+  if (m_throughputMiBpsHasBeenSet) {
+    payload.WithInteger("throughputMiBps", m_throughputMiBps);
   }
 
   return payload;

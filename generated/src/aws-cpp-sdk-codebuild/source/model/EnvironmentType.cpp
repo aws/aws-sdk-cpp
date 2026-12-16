@@ -27,6 +27,7 @@ static const int LINUX_EC2_HASH = HashingUtils::HashString("LINUX_EC2");
 static const int ARM_EC2_HASH = HashingUtils::HashString("ARM_EC2");
 static const int WINDOWS_EC2_HASH = HashingUtils::HashString("WINDOWS_EC2");
 static const int MAC_ARM_HASH = HashingUtils::HashString("MAC_ARM");
+static const int ARM_LAMBDA_MICROVM_HASH = HashingUtils::HashString("ARM_LAMBDA_MICROVM");
 
 EnvironmentType GetEnvironmentTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -54,6 +55,8 @@ EnvironmentType GetEnvironmentTypeForName(const Aws::String& name) {
     return EnvironmentType::WINDOWS_EC2;
   } else if (hashCode == MAC_ARM_HASH) {
     return EnvironmentType::MAC_ARM;
+  } else if (hashCode == ARM_LAMBDA_MICROVM_HASH) {
+    return EnvironmentType::ARM_LAMBDA_MICROVM;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -92,6 +95,8 @@ Aws::String GetNameForEnvironmentType(EnvironmentType enumValue) {
       return "WINDOWS_EC2";
     case EnvironmentType::MAC_ARM:
       return "MAC_ARM";
+    case EnvironmentType::ARM_LAMBDA_MICROVM:
+      return "ARM_LAMBDA_MICROVM";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -10,6 +10,7 @@
 #include <aws/interconnect/model/ListAttachPointsPaginationTraits.h>
 #include <aws/interconnect/model/ListConnectionsPaginationTraits.h>
 #include <aws/interconnect/model/ListEnvironmentsPaginationTraits.h>
+#include <aws/interconnect/model/ListPartnerAvailabilitySearchesPaginationTraits.h>
 
 #include <memory>
 
@@ -53,6 +54,18 @@ class InterconnectPaginationBase {
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListEnvironmentsRequest,
                                              Pagination::ListEnvironmentsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
                                                                                                           request};
+  }
+
+  /**
+   * Create a paginator for ListPartnerAvailabilitySearches operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPartnerAvailabilitySearchesRequest,
+                                    Pagination::ListPartnerAvailabilitySearchesPaginationTraits<DerivedClient>>
+  ListPartnerAvailabilitySearchesPaginator(const Model::ListPartnerAvailabilitySearchesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPartnerAvailabilitySearchesRequest,
+                                             Pagination::ListPartnerAvailabilitySearchesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
   }
 };
 }  // namespace Interconnect

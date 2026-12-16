@@ -65,6 +65,10 @@ GetConfigurationSetResult& GetConfigurationSetResult::operator=(const Aws::Amazo
     m_messageSecurityOptions = jsonValue.GetObject("MessageSecurityOptions");
     m_messageSecurityOptionsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ContactListOptions")) {
+    m_contactListOptions = jsonValue.GetObject("ContactListOptions");
+    m_contactListOptionsHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

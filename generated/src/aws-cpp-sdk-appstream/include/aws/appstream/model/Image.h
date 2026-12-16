@@ -17,6 +17,7 @@
 #include <aws/appstream/model/PlatformType.h>
 #include <aws/appstream/model/ResourceError.h>
 #include <aws/appstream/model/VisibilityType.h>
+#include <aws/appstream/model/VolumeConfig.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -340,6 +341,25 @@ class Image {
 
   ///@{
   /**
+   * <p>The configuration of the root volume for the image, including the storage
+   * size in GB.</p>
+   */
+  inline const VolumeConfig& GetRootVolumeConfig() const { return m_rootVolumeConfig; }
+  inline bool RootVolumeConfigHasBeenSet() const { return m_rootVolumeConfigHasBeenSet; }
+  template <typename RootVolumeConfigT = VolumeConfig>
+  void SetRootVolumeConfig(RootVolumeConfigT&& value) {
+    m_rootVolumeConfigHasBeenSet = true;
+    m_rootVolumeConfig = std::forward<RootVolumeConfigT>(value);
+  }
+  template <typename RootVolumeConfigT = VolumeConfig>
+  Image& WithRootVolumeConfig(RootVolumeConfigT&& value) {
+    SetRootVolumeConfig(std::forward<RootVolumeConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Describes the errors that are returned when a new image can't be created.</p>
    */
   inline const Aws::Vector<ResourceError>& GetImageErrors() const { return m_imageErrors; }
@@ -443,22 +463,6 @@ class Image {
 
   ///@{
   /**
-   * <p>Indicates whether the image includes license-included applications.</p>
-   */
-  inline bool GetManagedSoftwareIncluded() const { return m_managedSoftwareIncluded; }
-  inline bool ManagedSoftwareIncludedHasBeenSet() const { return m_managedSoftwareIncludedHasBeenSet; }
-  inline void SetManagedSoftwareIncluded(bool value) {
-    m_managedSoftwareIncludedHasBeenSet = true;
-    m_managedSoftwareIncluded = value;
-  }
-  inline Image& WithManagedSoftwareIncluded(bool value) {
-    SetManagedSoftwareIncluded(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The type of the image. Images created through AMI import have type "custom",
    * while WorkSpaces Applications provided images have type "native". Custom images
    * support additional instance types including GeneralPurpose, MemoryOptimized,
@@ -490,6 +494,22 @@ class Image {
   template <typename ImageSoftwareMetadataT = ImageSoftwareMetadata>
   Image& WithImageSoftwareMetadata(ImageSoftwareMetadataT&& value) {
     SetImageSoftwareMetadata(std::forward<ImageSoftwareMetadataT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Indicates whether the image includes license-included applications.</p>
+   */
+  inline bool GetManagedSoftwareIncluded() const { return m_managedSoftwareIncluded; }
+  inline bool ManagedSoftwareIncludedHasBeenSet() const { return m_managedSoftwareIncludedHasBeenSet; }
+  inline void SetManagedSoftwareIncluded(bool value) {
+    m_managedSoftwareIncludedHasBeenSet = true;
+    m_managedSoftwareIncluded = value;
+  }
+  inline Image& WithManagedSoftwareIncluded(bool value) {
+    SetManagedSoftwareIncluded(value);
     return *this;
   }
   ///@}
@@ -526,6 +546,8 @@ class Image {
 
   ImagePermissions m_imagePermissions;
 
+  VolumeConfig m_rootVolumeConfig;
+
   Aws::Vector<ResourceError> m_imageErrors;
 
   LatestAppstreamAgentVersion m_latestAppstreamAgentVersion{LatestAppstreamAgentVersion::NOT_SET};
@@ -536,11 +558,11 @@ class Image {
 
   ImageSharedWithOthers m_imageSharedWithOthers{ImageSharedWithOthers::NOT_SET};
 
-  bool m_managedSoftwareIncluded{false};
-
   ImageType m_imageType{ImageType::NOT_SET};
 
   ImageSoftwareMetadata m_imageSoftwareMetadata;
+
+  bool m_managedSoftwareIncluded{false};
   bool m_nameHasBeenSet = false;
   bool m_arnHasBeenSet = false;
   bool m_baseImageArnHasBeenSet = false;
@@ -557,14 +579,15 @@ class Image {
   bool m_publicBaseImageReleasedDateHasBeenSet = false;
   bool m_appstreamAgentVersionHasBeenSet = false;
   bool m_imagePermissionsHasBeenSet = false;
+  bool m_rootVolumeConfigHasBeenSet = false;
   bool m_imageErrorsHasBeenSet = false;
   bool m_latestAppstreamAgentVersionHasBeenSet = false;
   bool m_supportedInstanceFamiliesHasBeenSet = false;
   bool m_dynamicAppProvidersEnabledHasBeenSet = false;
   bool m_imageSharedWithOthersHasBeenSet = false;
-  bool m_managedSoftwareIncludedHasBeenSet = false;
   bool m_imageTypeHasBeenSet = false;
   bool m_imageSoftwareMetadataHasBeenSet = false;
+  bool m_managedSoftwareIncludedHasBeenSet = false;
 };
 
 }  // namespace Model

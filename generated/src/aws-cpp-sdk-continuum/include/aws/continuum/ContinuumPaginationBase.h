@@ -15,8 +15,18 @@
 #include <aws/continuum/model/ListEnvironmentsPaginationTraits.h>
 #include <aws/continuum/model/ListIntegrationsPaginationTraits.h>
 #include <aws/continuum/model/ListPackageDecisionsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestActorMessagesPaginationTraits.h>
+#include <aws/continuum/model/ListPentestDiscoveredEndpointsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestFindingsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestIntegratedResourcesPaginationTraits.h>
+#include <aws/continuum/model/ListPentestJobTasksPaginationTraits.h>
+#include <aws/continuum/model/ListPentestJobsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestThreatModelRunsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestThreatsPaginationTraits.h>
+#include <aws/continuum/model/ListPentestsPaginationTraits.h>
 #include <aws/continuum/model/ListSupplyChainPoliciesPaginationTraits.h>
 #include <aws/continuum/model/ListSupplyChainPolicyExceptionsPaginationTraits.h>
+#include <aws/continuum/model/ListTargetDomainsPaginationTraits.h>
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/utils/pagination/Paginator.h>
 
@@ -147,6 +157,113 @@ class ContinuumPaginationBase {
   }
 
   /**
+   * Create a paginator for ListPentestActorMessages operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestActorMessagesRequest,
+                                    Pagination::ListPentestActorMessagesPaginationTraits<DerivedClient>>
+  ListPentestActorMessagesPaginator(const Model::ListPentestActorMessagesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestActorMessagesRequest,
+                                             Pagination::ListPentestActorMessagesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListPentestDiscoveredEndpoints operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestDiscoveredEndpointsRequest,
+                                    Pagination::ListPentestDiscoveredEndpointsPaginationTraits<DerivedClient>>
+  ListPentestDiscoveredEndpointsPaginator(const Model::ListPentestDiscoveredEndpointsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestDiscoveredEndpointsRequest,
+                                             Pagination::ListPentestDiscoveredEndpointsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListPentestFindings operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestFindingsRequest,
+                                    Pagination::ListPentestFindingsPaginationTraits<DerivedClient>>
+  ListPentestFindingsPaginator(const Model::ListPentestFindingsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestFindingsRequest,
+                                             Pagination::ListPentestFindingsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListPentestIntegratedResources operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestIntegratedResourcesRequest,
+                                    Pagination::ListPentestIntegratedResourcesPaginationTraits<DerivedClient>>
+  ListPentestIntegratedResourcesPaginator(const Model::ListPentestIntegratedResourcesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestIntegratedResourcesRequest,
+                                             Pagination::ListPentestIntegratedResourcesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListPentestJobs operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestJobsRequest,
+                                    Pagination::ListPentestJobsPaginationTraits<DerivedClient>>
+  ListPentestJobsPaginator(const Model::ListPentestJobsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestJobsRequest,
+                                             Pagination::ListPentestJobsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                         request};
+  }
+
+  /**
+   * Create a paginator for ListPentestJobTasks operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestJobTasksRequest,
+                                    Pagination::ListPentestJobTasksPaginationTraits<DerivedClient>>
+  ListPentestJobTasksPaginator(const Model::ListPentestJobTasksRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestJobTasksRequest,
+                                             Pagination::ListPentestJobTasksPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListPentests operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestsRequest, Pagination::ListPentestsPaginationTraits<DerivedClient>>
+  ListPentestsPaginator(const Model::ListPentestsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestsRequest,
+                                             Pagination::ListPentestsPaginationTraits<DerivedClient>>{static_cast<DerivedClient*>(this),
+                                                                                                      request};
+  }
+
+  /**
+   * Create a paginator for ListPentestThreatModelRuns operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestThreatModelRunsRequest,
+                                    Pagination::ListPentestThreatModelRunsPaginationTraits<DerivedClient>>
+  ListPentestThreatModelRunsPaginator(const Model::ListPentestThreatModelRunsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestThreatModelRunsRequest,
+                                             Pagination::ListPentestThreatModelRunsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListPentestThreats operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestThreatsRequest,
+                                    Pagination::ListPentestThreatsPaginationTraits<DerivedClient>>
+  ListPentestThreatsPaginator(const Model::ListPentestThreatsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListPentestThreatsRequest,
+                                             Pagination::ListPentestThreatsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
    * Create a paginator for ListSupplyChainPolicies operation
    */
   Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupplyChainPoliciesRequest,
@@ -167,6 +284,18 @@ class ContinuumPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListSupplyChainPolicyExceptionsRequest,
                                              Pagination::ListSupplyChainPolicyExceptionsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListTargetDomains operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListTargetDomainsRequest,
+                                    Pagination::ListTargetDomainsPaginationTraits<DerivedClient>>
+  ListTargetDomainsPaginator(const Model::ListTargetDomainsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListTargetDomainsRequest,
+                                             Pagination::ListTargetDomainsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 };

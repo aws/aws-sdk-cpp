@@ -17,17 +17,10 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Stripe token request. Intentionally empty: the vend takes no parameters.</p>
- * <p>The member exists because paymentTokenRequest is @required and a union needs
- * exactly one member set, so a Stripe caller has to select this one. Nothing about
- * the request varies the result.</p> <p>No requestPath: unlike Coinbase and Privy,
- * Stripe is a bearer partner, so the declared path cannot constrain anything. A
- * signature is valid only over the call it was computed for; a restricted key is
- * not, and the caller can send it to any path Stripe accepts. What limits a
- * restricted key is the scope the merchant set on it in the Stripe Dashboard.</p>
- * <p>No requestHost: there is a single Stripe host, api.stripe.com, in live and
- * test mode alike, and the mode comes from the key rather than from the
- * caller.</p><p><h3>See Also:</h3>   <a
+ * <p>Stripe token request parameters. This structure has no members. Set it to
+ * request the Stripe restricted key that the payment credential provider
+ * stores.</p> <p>A Stripe restricted key can access only the resources that the
+ * merchant granted it in the Stripe Dashboard.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/StripeTokenRequestInput">AWS
  * API Reference</a></p>
  */

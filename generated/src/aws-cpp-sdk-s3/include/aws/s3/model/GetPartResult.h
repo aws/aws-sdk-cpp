@@ -407,8 +407,8 @@ class GetPartResult {
    * <p>For in-progress multipart uploads, this header can return any of the valid
    * values listed for this header.</p>  <p>For completed multipart uploads,
    * <code>GetPart</code> doesn't support the <code>GLACIER</code>,
-   * <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage
-   * classes.</p>
+   * <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive
+   * Access tier of the <code>INTELLIGENT_TIERING</code> storage classes.</p>
    */
   inline StorageClass GetStorageClass() const { return m_storageClass; }
   inline void SetStorageClass(StorageClass value) {

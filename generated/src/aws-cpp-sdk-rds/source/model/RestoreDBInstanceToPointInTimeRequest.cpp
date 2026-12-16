@@ -274,6 +274,10 @@ Aws::String RestoreDBInstanceToPointInTimeRequest::SerializePayload() const {
     }
   }
 
+  if (m_kmsKeyIdHasBeenSet) {
+    ss << "KmsKeyId=" << StringUtils::URLEncode(m_kmsKeyId.c_str()) << "&";
+  }
+
   if (m_manageMasterUserPasswordHasBeenSet) {
     ss << "ManageMasterUserPassword=" << std::boolalpha << m_manageMasterUserPassword << "&";
   }

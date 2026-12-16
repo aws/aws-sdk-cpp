@@ -28,6 +28,8 @@
 #include <aws/resiliencehubv2/model/CreateServiceResult.h>
 #include <aws/resiliencehubv2/model/CreateSystemResult.h>
 #include <aws/resiliencehubv2/model/CreateTestResult.h>
+#include <aws/resiliencehubv2/model/CreateTestTemplateResult.h>
+#include <aws/resiliencehubv2/model/CreateTestTemplateVersionResult.h>
 #include <aws/resiliencehubv2/model/CreateUserJourneyResult.h>
 #include <aws/resiliencehubv2/model/DeleteAssertionResult.h>
 #include <aws/resiliencehubv2/model/DeleteInputSourceResult.h>
@@ -38,6 +40,7 @@
 #include <aws/resiliencehubv2/model/DeleteSystemResult.h>
 #include <aws/resiliencehubv2/model/DeleteTestResult.h>
 #include <aws/resiliencehubv2/model/DeleteTestSourcesResult.h>
+#include <aws/resiliencehubv2/model/DeleteTestTemplateResult.h>
 #include <aws/resiliencehubv2/model/DeleteUserJourneyResult.h>
 #include <aws/resiliencehubv2/model/GetDependencyInsightsResult.h>
 #include <aws/resiliencehubv2/model/GetFailureModeFindingResult.h>
@@ -82,6 +85,7 @@
 #include <aws/resiliencehubv2/model/ListTestRunSourcesResult.h>
 #include <aws/resiliencehubv2/model/ListTestRunsResult.h>
 #include <aws/resiliencehubv2/model/ListTestSourcesResult.h>
+#include <aws/resiliencehubv2/model/ListTestTemplateVersionsResult.h>
 #include <aws/resiliencehubv2/model/ListTestTemplatesRequest.h>
 #include <aws/resiliencehubv2/model/ListTestTemplatesResult.h>
 #include <aws/resiliencehubv2/model/ListTestsResult.h>
@@ -102,6 +106,7 @@
 #include <aws/resiliencehubv2/model/UpdateServiceResult.h>
 #include <aws/resiliencehubv2/model/UpdateSystemResult.h>
 #include <aws/resiliencehubv2/model/UpdateTestResult.h>
+#include <aws/resiliencehubv2/model/UpdateTestTemplateResult.h>
 #include <aws/resiliencehubv2/model/UpdateUserJourneyResult.h>
 /* End of service model headers required in Resiliencehubv2Client header */
 
@@ -145,6 +150,8 @@ class CreateServiceFunctionRequest;
 class CreateServiceFunctionResourcesRequest;
 class CreateSystemRequest;
 class CreateTestRequest;
+class CreateTestTemplateRequest;
+class CreateTestTemplateVersionRequest;
 class CreateUserJourneyRequest;
 class DeleteAssertionRequest;
 class DeleteInputSourceRequest;
@@ -155,6 +162,7 @@ class DeleteServiceFunctionResourcesRequest;
 class DeleteSystemRequest;
 class DeleteTestRequest;
 class DeleteTestSourcesRequest;
+class DeleteTestTemplateRequest;
 class DeleteUserJourneyRequest;
 class GetDependencyInsightsRequest;
 class GetFailureModeFindingRequest;
@@ -193,6 +201,7 @@ class ListTestRunSourceEventsRequest;
 class ListTestRunSourcesRequest;
 class ListTestRunsRequest;
 class ListTestSourcesRequest;
+class ListTestTemplateVersionsRequest;
 class ListTestTemplatesRequest;
 class ListTestsRequest;
 class ListUserJourneysRequest;
@@ -212,6 +221,7 @@ class UpdateServiceRequest;
 class UpdateServiceFunctionRequest;
 class UpdateSystemRequest;
 class UpdateTestRequest;
+class UpdateTestTemplateRequest;
 class UpdateUserJourneyRequest;
 /* End of service model forward declarations required in Resiliencehubv2Client header */
 
@@ -225,6 +235,8 @@ typedef Aws::Utils::Outcome<CreateServiceFunctionResult, Resiliencehubv2Error> C
 typedef Aws::Utils::Outcome<CreateServiceFunctionResourcesResult, Resiliencehubv2Error> CreateServiceFunctionResourcesOutcome;
 typedef Aws::Utils::Outcome<CreateSystemResult, Resiliencehubv2Error> CreateSystemOutcome;
 typedef Aws::Utils::Outcome<CreateTestResult, Resiliencehubv2Error> CreateTestOutcome;
+typedef Aws::Utils::Outcome<CreateTestTemplateResult, Resiliencehubv2Error> CreateTestTemplateOutcome;
+typedef Aws::Utils::Outcome<CreateTestTemplateVersionResult, Resiliencehubv2Error> CreateTestTemplateVersionOutcome;
 typedef Aws::Utils::Outcome<CreateUserJourneyResult, Resiliencehubv2Error> CreateUserJourneyOutcome;
 typedef Aws::Utils::Outcome<DeleteAssertionResult, Resiliencehubv2Error> DeleteAssertionOutcome;
 typedef Aws::Utils::Outcome<DeleteInputSourceResult, Resiliencehubv2Error> DeleteInputSourceOutcome;
@@ -235,6 +247,7 @@ typedef Aws::Utils::Outcome<DeleteServiceFunctionResourcesResult, Resiliencehubv
 typedef Aws::Utils::Outcome<DeleteSystemResult, Resiliencehubv2Error> DeleteSystemOutcome;
 typedef Aws::Utils::Outcome<DeleteTestResult, Resiliencehubv2Error> DeleteTestOutcome;
 typedef Aws::Utils::Outcome<DeleteTestSourcesResult, Resiliencehubv2Error> DeleteTestSourcesOutcome;
+typedef Aws::Utils::Outcome<DeleteTestTemplateResult, Resiliencehubv2Error> DeleteTestTemplateOutcome;
 typedef Aws::Utils::Outcome<DeleteUserJourneyResult, Resiliencehubv2Error> DeleteUserJourneyOutcome;
 typedef Aws::Utils::Outcome<GetDependencyInsightsResult, Resiliencehubv2Error> GetDependencyInsightsOutcome;
 typedef Aws::Utils::Outcome<GetFailureModeFindingResult, Resiliencehubv2Error> GetFailureModeFindingOutcome;
@@ -273,6 +286,7 @@ typedef Aws::Utils::Outcome<ListTestRunSourceEventsResult, Resiliencehubv2Error>
 typedef Aws::Utils::Outcome<ListTestRunSourcesResult, Resiliencehubv2Error> ListTestRunSourcesOutcome;
 typedef Aws::Utils::Outcome<ListTestRunsResult, Resiliencehubv2Error> ListTestRunsOutcome;
 typedef Aws::Utils::Outcome<ListTestSourcesResult, Resiliencehubv2Error> ListTestSourcesOutcome;
+typedef Aws::Utils::Outcome<ListTestTemplateVersionsResult, Resiliencehubv2Error> ListTestTemplateVersionsOutcome;
 typedef Aws::Utils::Outcome<ListTestTemplatesResult, Resiliencehubv2Error> ListTestTemplatesOutcome;
 typedef Aws::Utils::Outcome<ListTestsResult, Resiliencehubv2Error> ListTestsOutcome;
 typedef Aws::Utils::Outcome<ListUserJourneysResult, Resiliencehubv2Error> ListUserJourneysOutcome;
@@ -292,6 +306,7 @@ typedef Aws::Utils::Outcome<UpdateServiceResult, Resiliencehubv2Error> UpdateSer
 typedef Aws::Utils::Outcome<UpdateServiceFunctionResult, Resiliencehubv2Error> UpdateServiceFunctionOutcome;
 typedef Aws::Utils::Outcome<UpdateSystemResult, Resiliencehubv2Error> UpdateSystemOutcome;
 typedef Aws::Utils::Outcome<UpdateTestResult, Resiliencehubv2Error> UpdateTestOutcome;
+typedef Aws::Utils::Outcome<UpdateTestTemplateResult, Resiliencehubv2Error> UpdateTestTemplateOutcome;
 typedef Aws::Utils::Outcome<UpdateUserJourneyResult, Resiliencehubv2Error> UpdateUserJourneyOutcome;
 /* End of service model Outcome class definitions */
 
@@ -305,6 +320,8 @@ typedef std::future<CreateServiceFunctionOutcome> CreateServiceFunctionOutcomeCa
 typedef std::future<CreateServiceFunctionResourcesOutcome> CreateServiceFunctionResourcesOutcomeCallable;
 typedef std::future<CreateSystemOutcome> CreateSystemOutcomeCallable;
 typedef std::future<CreateTestOutcome> CreateTestOutcomeCallable;
+typedef std::future<CreateTestTemplateOutcome> CreateTestTemplateOutcomeCallable;
+typedef std::future<CreateTestTemplateVersionOutcome> CreateTestTemplateVersionOutcomeCallable;
 typedef std::future<CreateUserJourneyOutcome> CreateUserJourneyOutcomeCallable;
 typedef std::future<DeleteAssertionOutcome> DeleteAssertionOutcomeCallable;
 typedef std::future<DeleteInputSourceOutcome> DeleteInputSourceOutcomeCallable;
@@ -315,6 +332,7 @@ typedef std::future<DeleteServiceFunctionResourcesOutcome> DeleteServiceFunction
 typedef std::future<DeleteSystemOutcome> DeleteSystemOutcomeCallable;
 typedef std::future<DeleteTestOutcome> DeleteTestOutcomeCallable;
 typedef std::future<DeleteTestSourcesOutcome> DeleteTestSourcesOutcomeCallable;
+typedef std::future<DeleteTestTemplateOutcome> DeleteTestTemplateOutcomeCallable;
 typedef std::future<DeleteUserJourneyOutcome> DeleteUserJourneyOutcomeCallable;
 typedef std::future<GetDependencyInsightsOutcome> GetDependencyInsightsOutcomeCallable;
 typedef std::future<GetFailureModeFindingOutcome> GetFailureModeFindingOutcomeCallable;
@@ -353,6 +371,7 @@ typedef std::future<ListTestRunSourceEventsOutcome> ListTestRunSourceEventsOutco
 typedef std::future<ListTestRunSourcesOutcome> ListTestRunSourcesOutcomeCallable;
 typedef std::future<ListTestRunsOutcome> ListTestRunsOutcomeCallable;
 typedef std::future<ListTestSourcesOutcome> ListTestSourcesOutcomeCallable;
+typedef std::future<ListTestTemplateVersionsOutcome> ListTestTemplateVersionsOutcomeCallable;
 typedef std::future<ListTestTemplatesOutcome> ListTestTemplatesOutcomeCallable;
 typedef std::future<ListTestsOutcome> ListTestsOutcomeCallable;
 typedef std::future<ListUserJourneysOutcome> ListUserJourneysOutcomeCallable;
@@ -372,6 +391,7 @@ typedef std::future<UpdateServiceOutcome> UpdateServiceOutcomeCallable;
 typedef std::future<UpdateServiceFunctionOutcome> UpdateServiceFunctionOutcomeCallable;
 typedef std::future<UpdateSystemOutcome> UpdateSystemOutcomeCallable;
 typedef std::future<UpdateTestOutcome> UpdateTestOutcomeCallable;
+typedef std::future<UpdateTestTemplateOutcome> UpdateTestTemplateOutcomeCallable;
 typedef std::future<UpdateUserJourneyOutcome> UpdateUserJourneyOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
@@ -407,6 +427,12 @@ typedef std::function<void(const Resiliencehubv2Client*, const Model::CreateSyst
 typedef std::function<void(const Resiliencehubv2Client*, const Model::CreateTestRequest&, const Model::CreateTestOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateTestResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::CreateTestTemplateRequest&, const Model::CreateTestTemplateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateTestTemplateResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::CreateTestTemplateVersionRequest&,
+                           const Model::CreateTestTemplateVersionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateTestTemplateVersionResponseReceivedHandler;
 typedef std::function<void(const Resiliencehubv2Client*, const Model::CreateUserJourneyRequest&, const Model::CreateUserJourneyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateUserJourneyResponseReceivedHandler;
@@ -438,6 +464,9 @@ typedef std::function<void(const Resiliencehubv2Client*, const Model::DeleteTest
 typedef std::function<void(const Resiliencehubv2Client*, const Model::DeleteTestSourcesRequest&, const Model::DeleteTestSourcesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteTestSourcesResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::DeleteTestTemplateRequest&, const Model::DeleteTestTemplateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteTestTemplateResponseReceivedHandler;
 typedef std::function<void(const Resiliencehubv2Client*, const Model::DeleteUserJourneyRequest&, const Model::DeleteUserJourneyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteUserJourneyResponseReceivedHandler;
@@ -553,6 +582,9 @@ typedef std::function<void(const Resiliencehubv2Client*, const Model::ListTestRu
 typedef std::function<void(const Resiliencehubv2Client*, const Model::ListTestSourcesRequest&, const Model::ListTestSourcesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTestSourcesResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::ListTestTemplateVersionsRequest&,
+                           const Model::ListTestTemplateVersionsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListTestTemplateVersionsResponseReceivedHandler;
 typedef std::function<void(const Resiliencehubv2Client*, const Model::ListTestTemplatesRequest&, const Model::ListTestTemplatesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTestTemplatesResponseReceivedHandler;
@@ -610,6 +642,9 @@ typedef std::function<void(const Resiliencehubv2Client*, const Model::UpdateSyst
 typedef std::function<void(const Resiliencehubv2Client*, const Model::UpdateTestRequest&, const Model::UpdateTestOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateTestResponseReceivedHandler;
+typedef std::function<void(const Resiliencehubv2Client*, const Model::UpdateTestTemplateRequest&, const Model::UpdateTestTemplateOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateTestTemplateResponseReceivedHandler;
 typedef std::function<void(const Resiliencehubv2Client*, const Model::UpdateUserJourneyRequest&, const Model::UpdateUserJourneyOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateUserJourneyResponseReceivedHandler;

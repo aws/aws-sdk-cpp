@@ -87,7 +87,7 @@ class AffectedPackage {
 
   ///@{
   /**
-   * <p>The ecosystem supplying the package.</p>
+   * <p>The package Manager.</p>
    */
   inline const Aws::String& GetPackageManager() const { return m_packageManager; }
   inline bool PackageManagerHasBeenSet() const { return m_packageManagerHasBeenSet; }

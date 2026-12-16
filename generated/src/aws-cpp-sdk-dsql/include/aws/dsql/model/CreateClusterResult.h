@@ -9,10 +9,12 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/dsql/DSQL_EXPORTS.h>
+#include <aws/dsql/model/ClusterSourceDetails.h>
 #include <aws/dsql/model/ClusterStatus.h>
 #include <aws/dsql/model/EncryptionDetails.h>
 #include <aws/dsql/model/MetricGroupResponse.h>
 #include <aws/dsql/model/MultiRegionProperties.h>
+#include <aws/dsql/model/RecoveryDetails.h>
 
 #include <utility>
 
@@ -89,7 +91,7 @@ class CreateClusterResult {
 
   ///@{
   /**
-   * <p>The time of when created the cluster.</p>
+   * <p>The time when Aurora DSQL created the cluster.</p>
    */
   inline const Aws::Utils::DateTime& GetCreationTime() const { return m_creationTime; }
   template <typename CreationTimeT = Aws::Utils::DateTime>
@@ -174,6 +176,41 @@ class CreateClusterResult {
 
   ///@{
   /**
+   * <p>The point-in-time recovery settings of the created cluster.</p>
+   */
+  inline const RecoveryDetails& GetRecoveryDetails() const { return m_recoveryDetails; }
+  template <typename RecoveryDetailsT = RecoveryDetails>
+  void SetRecoveryDetails(RecoveryDetailsT&& value) {
+    m_recoveryDetailsHasBeenSet = true;
+    m_recoveryDetails = std::forward<RecoveryDetailsT>(value);
+  }
+  template <typename RecoveryDetailsT = RecoveryDetails>
+  CreateClusterResult& WithRecoveryDetails(RecoveryDetailsT&& value) {
+    SetRecoveryDetails(std::forward<RecoveryDetailsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The source cluster that you created the cluster from. Absent if you created
+   * an empty cluster.</p>
+   */
+  inline const ClusterSourceDetails& GetSource() const { return m_source; }
+  template <typename SourceT = ClusterSourceDetails>
+  void SetSource(SourceT&& value) {
+    m_sourceHasBeenSet = true;
+    m_source = std::forward<SourceT>(value);
+  }
+  template <typename SourceT = ClusterSourceDetails>
+  CreateClusterResult& WithSource(SourceT&& value) {
+    SetSource(std::forward<SourceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The metric groups that you enabled for advanced monitoring on the created
    * cluster.</p>
    */
@@ -229,6 +266,10 @@ class CreateClusterResult {
 
   Aws::String m_endpoint;
 
+  RecoveryDetails m_recoveryDetails;
+
+  ClusterSourceDetails m_source;
+
   Aws::Vector<MetricGroupResponse> m_metricGroups;
 
   Aws::String m_requestId;
@@ -241,6 +282,8 @@ class CreateClusterResult {
   bool m_encryptionDetailsHasBeenSet = false;
   bool m_deletionProtectionEnabledHasBeenSet = false;
   bool m_endpointHasBeenSet = false;
+  bool m_recoveryDetailsHasBeenSet = false;
+  bool m_sourceHasBeenSet = false;
   bool m_metricGroupsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

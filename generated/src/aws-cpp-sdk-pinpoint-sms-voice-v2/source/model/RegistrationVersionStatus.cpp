@@ -26,6 +26,7 @@ static const int DENIED_HASH = HashingUtils::HashString("DENIED");
 static const int REVOKED_HASH = HashingUtils::HashString("REVOKED");
 static const int ARCHIVED_HASH = HashingUtils::HashString("ARCHIVED");
 static const int REQUIRES_OFFLINE_REVIEW_HASH = HashingUtils::HashString("REQUIRES_OFFLINE_REVIEW");
+static const int PARTIALLY_APPROVED_HASH = HashingUtils::HashString("PARTIALLY_APPROVED");
 
 RegistrationVersionStatus GetRegistrationVersionStatusForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -51,6 +52,8 @@ RegistrationVersionStatus GetRegistrationVersionStatusForName(const Aws::String&
     return RegistrationVersionStatus::ARCHIVED;
   } else if (hashCode == REQUIRES_OFFLINE_REVIEW_HASH) {
     return RegistrationVersionStatus::REQUIRES_OFFLINE_REVIEW;
+  } else if (hashCode == PARTIALLY_APPROVED_HASH) {
+    return RegistrationVersionStatus::PARTIALLY_APPROVED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -87,6 +90,8 @@ Aws::String GetNameForRegistrationVersionStatus(RegistrationVersionStatus enumVa
       return "ARCHIVED";
     case RegistrationVersionStatus::REQUIRES_OFFLINE_REVIEW:
       return "REQUIRES_OFFLINE_REVIEW";
+    case RegistrationVersionStatus::PARTIALLY_APPROVED:
+      return "PARTIALLY_APPROVED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

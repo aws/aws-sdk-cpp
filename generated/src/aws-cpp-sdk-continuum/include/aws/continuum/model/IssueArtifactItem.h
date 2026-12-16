@@ -37,7 +37,7 @@ class IssueArtifactItem {
 
   ///@{
   /**
-   * <p>The unique identifier of the artifact.</p>
+   * <p>The identifier of the artifact.</p>
    */
   inline const Aws::String& GetArtifactId() const { return m_artifactId; }
   inline bool ArtifactIdHasBeenSet() const { return m_artifactIdHasBeenSet; }
@@ -55,7 +55,7 @@ class IssueArtifactItem {
 
   ///@{
   /**
-   * <p>Semantic category of the artifact.</p>
+   * <p>The artifact Type.</p>
    */
   inline IssueArtifactType GetArtifactType() const { return m_artifactType; }
   inline bool ArtifactTypeHasBeenSet() const { return m_artifactTypeHasBeenSet; }
@@ -71,7 +71,7 @@ class IssueArtifactItem {
 
   ///@{
   /**
-   * <p>MIME type of the artifact content.</p>
+   * <p>The media Type.</p>
    */
   inline const Aws::String& GetMediaType() const { return m_mediaType; }
   inline bool MediaTypeHasBeenSet() const { return m_mediaTypeHasBeenSet; }
@@ -89,7 +89,7 @@ class IssueArtifactItem {
 
   ///@{
   /**
-   * <p>The agent that produced the artifact.</p>
+   * <p>The producer.</p>
    */
   inline const IssueArtifactProducerSummary& GetProducer() const { return m_producer; }
   inline bool ProducerHasBeenSet() const { return m_producerHasBeenSet; }
@@ -107,8 +107,7 @@ class IssueArtifactItem {
 
   ///@{
   /**
-   * <p>Size of the artifact content in bytes. The content itself is returned by
-   * GetCodeIssueArtifact.</p>
+   * <p>The content Size Bytes.</p>
    */
   inline long long GetContentSizeBytes() const { return m_contentSizeBytes; }
   inline bool ContentSizeBytesHasBeenSet() const { return m_contentSizeBytesHasBeenSet; }
@@ -124,7 +123,7 @@ class IssueArtifactItem {
 
   ///@{
   /**
-   * <p>The timestamp when the artifact was created.</p>
+   * <p>The timestamp when the resource was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
   inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }

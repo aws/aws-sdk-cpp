@@ -22,10 +22,6 @@ DirectoryRegistrationSummary& DirectoryRegistrationSummary::operator=(JsonView j
     m_arn = jsonValue.GetString("Arn");
     m_arnHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("CreatedAt")) {
-    m_createdAt = jsonValue.GetDouble("CreatedAt");
-    m_createdAtHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("DirectoryId")) {
     m_directoryId = jsonValue.GetString("DirectoryId");
     m_directoryIdHasBeenSet = true;
@@ -38,6 +34,10 @@ DirectoryRegistrationSummary& DirectoryRegistrationSummary::operator=(JsonView j
     m_statusReason =
         DirectoryRegistrationStatusReasonMapper::GetDirectoryRegistrationStatusReasonForName(jsonValue.GetString("StatusReason"));
     m_statusReasonHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreatedAt")) {
+    m_createdAt = jsonValue.GetDouble("CreatedAt");
+    m_createdAtHasBeenSet = true;
   }
   if (jsonValue.ValueExists("UpdatedAt")) {
     m_updatedAt = jsonValue.GetDouble("UpdatedAt");
@@ -53,10 +53,6 @@ JsonValue DirectoryRegistrationSummary::Jsonize() const {
     payload.WithString("Arn", m_arn);
   }
 
-  if (m_createdAtHasBeenSet) {
-    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
-  }
-
   if (m_directoryIdHasBeenSet) {
     payload.WithString("DirectoryId", m_directoryId);
   }
@@ -68,6 +64,10 @@ JsonValue DirectoryRegistrationSummary::Jsonize() const {
   if (m_statusReasonHasBeenSet) {
     payload.WithString("StatusReason",
                        DirectoryRegistrationStatusReasonMapper::GetNameForDirectoryRegistrationStatusReason(m_statusReason));
+  }
+
+  if (m_createdAtHasBeenSet) {
+    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
   }
 
   if (m_updatedAtHasBeenSet) {

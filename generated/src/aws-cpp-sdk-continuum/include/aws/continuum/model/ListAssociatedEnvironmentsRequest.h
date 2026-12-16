@@ -39,7 +39,7 @@ class ListAssociatedEnvironmentsRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the Collector whose associations to list.</p>
+   * <p>The identifier of the collector.</p>
    */
   inline const Aws::String& GetCollectorId() const { return m_collectorId; }
   inline bool CollectorIdHasBeenSet() const { return m_collectorIdHasBeenSet; }

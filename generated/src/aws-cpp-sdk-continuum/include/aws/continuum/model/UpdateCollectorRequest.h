@@ -36,7 +36,7 @@ class UpdateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the Collector to update.</p>
+   * <p>The identifier of the collector.</p>
    */
   inline const Aws::String& GetCollectorId() const { return m_collectorId; }
   inline bool CollectorIdHasBeenSet() const { return m_collectorIdHasBeenSet; }
@@ -54,7 +54,7 @@ class UpdateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The new customer-visible name.</p>
+   * <p>The name of the resource.</p>
    */
   inline const Aws::String& GetName() const { return m_name; }
   inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
@@ -72,10 +72,7 @@ class UpdateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Atomic update to the IAM role configuration used to collect Kubernetes
-   * cluster metadata. The set variant requires a complete configuration; the
-   * authenticated caller must be allowed to pass its exact roleArn to Continuum. The
-   * remove variant clears both the role and external ID.</p>
+   * <p>The kubernetes Cluster Role.</p>
    */
   inline const KubernetesClusterRoleUpdate& GetKubernetesClusterRole() const { return m_kubernetesClusterRole; }
   inline bool KubernetesClusterRoleHasBeenSet() const { return m_kubernetesClusterRoleHasBeenSet; }

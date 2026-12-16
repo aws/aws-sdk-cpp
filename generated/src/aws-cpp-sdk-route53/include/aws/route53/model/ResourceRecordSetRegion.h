@@ -50,7 +50,8 @@ enum class ResourceRecordSetRegion {
   us_gov_west_1,
   ap_east_2,
   ap_southeast_6,
-  eusc_de_east_1
+  eusc_de_east_1,
+  sa_west_1
 };
 
 namespace ResourceRecordSetRegionMapper {

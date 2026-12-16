@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/AgentConfig.h>
+#include <aws/connect/model/ChannelsConfig.h>
 #include <aws/connect/model/SignInConfig.h>
 #include <aws/connect/model/TelephonyConfig.h>
 #include <aws/core/http/HttpResponse.h>
@@ -122,6 +123,24 @@ class GetTrafficDistributionResult {
 
   ///@{
   /**
+   * <p>The Amazon Web Services Regions that are enabled for all channels, including
+   * queued callbacks.</p>
+   */
+  inline const ChannelsConfig& GetChannelsConfig() const { return m_channelsConfig; }
+  template <typename ChannelsConfigT = ChannelsConfig>
+  void SetChannelsConfig(ChannelsConfigT&& value) {
+    m_channelsConfigHasBeenSet = true;
+    m_channelsConfig = std::forward<ChannelsConfigT>(value);
+  }
+  template <typename ChannelsConfigT = ChannelsConfig>
+  GetTrafficDistributionResult& WithChannelsConfig(ChannelsConfigT&& value) {
+    SetChannelsConfig(std::forward<ChannelsConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The timestamp of the most recent failover for the traffic distribution group.
    * This value is updated each time <code>UpdateTrafficDistribution</code> is called
    * to change the traffic distribution.</p>
@@ -166,6 +185,8 @@ class GetTrafficDistributionResult {
 
   AgentConfig m_agentConfig;
 
+  ChannelsConfig m_channelsConfig;
+
   Aws::Utils::DateTime m_lastFailoverTime{};
 
   Aws::String m_requestId;
@@ -175,6 +196,7 @@ class GetTrafficDistributionResult {
   bool m_arnHasBeenSet = false;
   bool m_signInConfigHasBeenSet = false;
   bool m_agentConfigHasBeenSet = false;
+  bool m_channelsConfigHasBeenSet = false;
   bool m_lastFailoverTimeHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CleanRooms {
 namespace Model {
-enum class ProtectedJobWorkerComputeType { NOT_SET, CR_1X, CR_4X };
+enum class ProtectedJobWorkerComputeType { NOT_SET, CR_1X, CR_4X, CR_8X };
 
 namespace ProtectedJobWorkerComputeTypeMapper {
 AWS_CLEANROOMS_API ProtectedJobWorkerComputeType GetProtectedJobWorkerComputeTypeForName(const Aws::String& name);

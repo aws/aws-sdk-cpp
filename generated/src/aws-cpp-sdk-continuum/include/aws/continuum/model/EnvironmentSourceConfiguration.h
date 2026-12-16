@@ -36,7 +36,7 @@ class EnvironmentSourceConfiguration {
 
   ///@{
   /**
-   * <p>S3 sources backed by previously-created S3 integrations.</p>
+   * <p>The s3 Sources.</p>
    */
   inline const Aws::Vector<EnvironmentS3IntegrationSource>& GetS3Sources() const { return m_s3Sources; }
   inline bool S3SourcesHasBeenSet() const { return m_s3SourcesHasBeenSet; }
@@ -60,7 +60,7 @@ class EnvironmentSourceConfiguration {
 
   ///@{
   /**
-   * <p>Explicit repository selections from previously-created integrations.</p>
+   * <p>The repository Sources.</p>
    */
   inline const Aws::Vector<EnvironmentRepositorySource>& GetRepositorySources() const { return m_repositorySources; }
   inline bool RepositorySourcesHasBeenSet() const { return m_repositorySourcesHasBeenSet; }

@@ -10,6 +10,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/dsql/DSQLRequest.h>
 #include <aws/dsql/DSQL_EXPORTS.h>
+#include <aws/dsql/model/ClusterSource.h>
 #include <aws/dsql/model/MetricGroupRequest.h>
 #include <aws/dsql/model/MultiRegionProperties.h>
 
@@ -158,9 +159,57 @@ class CreateClusterRequest : public DSQLRequest {
 
   ///@{
   /**
+   * <p>The number of days that you can recover the cluster to an earlier point in
+   * time. To opt the cluster out of point-in-time recovery, specify 0.</p> <p>If you
+   * don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it
+   * defaults to 0. If you create a cluster from a source and don't specify it, the
+   * new cluster copies the source cluster's recovery period.</p>
+   */
+  inline int GetRecoveryPeriodInDays() const { return m_recoveryPeriodInDays; }
+  inline bool RecoveryPeriodInDaysHasBeenSet() const { return m_recoveryPeriodInDaysHasBeenSet; }
+  inline void SetRecoveryPeriodInDays(int value) {
+    m_recoveryPeriodInDaysHasBeenSet = true;
+    m_recoveryPeriodInDays = value;
+  }
+  inline CreateClusterRequest& WithRecoveryPeriodInDays(int value) {
+    SetRecoveryPeriodInDays(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The data to create the cluster from. To create a cluster from a source
+   * cluster's data at a point in time, specify <code>pointInTime</code>. If you omit
+   * this parameter, the cluster is created empty.</p> <p>Creating a cluster from a
+   * source doesn't change the source cluster. The new cluster is
+   * <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i>
+   * returns its progress in <code>creationProgressPercent</code>.</p> <p>To create a
+   * multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in
+   * each Region with that Region's source cluster and the same point in time, then
+   * peer the new clusters. If the Regions don't agree on the source, the clusters
+   * fail when they peer, and <i>GetCluster</i> returns the reason in
+   * <code>statusReason</code>.</p>
+   */
+  inline const ClusterSource& GetSource() const { return m_source; }
+  inline bool SourceHasBeenSet() const { return m_sourceHasBeenSet; }
+  template <typename SourceT = ClusterSource>
+  void SetSource(SourceT&& value) {
+    m_sourceHasBeenSet = true;
+    m_source = std::forward<SourceT>(value);
+  }
+  template <typename SourceT = ClusterSource>
+  CreateClusterRequest& WithSource(SourceT&& value) {
+    SetSource(std::forward<SourceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The metric groups to enable for advanced monitoring on the cluster. Advanced
-   * monitoring collects detailed, query-level database metrics to help you analyze
-   * and resolve performance issues. If you omit this parameter, no metric groups are
+   * monitoring collects detailed database metrics and logs to help you analyze and
+   * resolve performance issues. If you omit this parameter, no metric groups are
    * enabled.</p>
    */
   inline const Aws::Vector<MetricGroupRequest>& GetMetricGroups() const { return m_metricGroups; }
@@ -213,6 +262,10 @@ class CreateClusterRequest : public DSQLRequest {
 
   Aws::String m_policy;
 
+  int m_recoveryPeriodInDays{0};
+
+  ClusterSource m_source;
+
   Aws::Vector<MetricGroupRequest> m_metricGroups;
 
   bool m_bypassPolicyLockoutSafetyCheck{false};
@@ -222,6 +275,8 @@ class CreateClusterRequest : public DSQLRequest {
   bool m_clientTokenHasBeenSet = true;
   bool m_multiRegionPropertiesHasBeenSet = false;
   bool m_policyHasBeenSet = false;
+  bool m_recoveryPeriodInDaysHasBeenSet = false;
+  bool m_sourceHasBeenSet = false;
   bool m_metricGroupsHasBeenSet = false;
   bool m_bypassPolicyLockoutSafetyCheckHasBeenSet = false;
 };

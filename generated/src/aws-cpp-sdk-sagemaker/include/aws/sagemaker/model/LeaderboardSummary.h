@@ -21,7 +21,8 @@ namespace SageMaker {
 namespace Model {
 
 /**
- * <p>A leaderboard in a ListLeaderboards response.</p><p><h3>See Also:</h3>   <a
+ * <p>A leaderboard in a <code>ListLeaderboards</code> response.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardSummary">AWS
  * API Reference</a></p>
  */
@@ -34,7 +35,7 @@ class LeaderboardSummary {
 
   ///@{
   /**
-   * <p>The ARN of the leaderboard.</p>
+   * <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
    */
   inline const Aws::String& GetArn() const { return m_arn; }
   inline bool ArnHasBeenSet() const { return m_arnHasBeenSet; }
@@ -70,7 +71,7 @@ class LeaderboardSummary {
 
   ///@{
   /**
-   * <p>When the leaderboard was created.</p>
+   * <p>The time when the leaderboard was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreationTime() const { return m_creationTime; }
   inline bool CreationTimeHasBeenSet() const { return m_creationTimeHasBeenSet; }
@@ -88,7 +89,7 @@ class LeaderboardSummary {
 
   ///@{
   /**
-   * <p>When the leaderboard was last modified.</p>
+   * <p>The time when the leaderboard was last modified.</p>
    */
   inline const Aws::Utils::DateTime& GetLastModifiedTime() const { return m_lastModifiedTime; }
   inline bool LastModifiedTimeHasBeenSet() const { return m_lastModifiedTimeHasBeenSet; }

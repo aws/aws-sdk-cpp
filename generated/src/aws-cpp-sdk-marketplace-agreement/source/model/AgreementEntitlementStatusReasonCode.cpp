@@ -24,6 +24,7 @@ static const int UNSUPPORTED_OPERATION_HASH = HashingUtils::HashString("UNSUPPOR
 static const int AGREEMENT_INACTIVE_HASH = HashingUtils::HashString("AGREEMENT_INACTIVE");
 static const int AGREEMENT_ACTIVE_HASH = HashingUtils::HashString("AGREEMENT_ACTIVE");
 static const int PRODUCT_RESTRICTED_HASH = HashingUtils::HashString("PRODUCT_RESTRICTED");
+static const int DEPROVISIONING_IN_PROGRESS_HASH = HashingUtils::HashString("DEPROVISIONING_IN_PROGRESS");
 
 AgreementEntitlementStatusReasonCode GetAgreementEntitlementStatusReasonCodeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -45,6 +46,8 @@ AgreementEntitlementStatusReasonCode GetAgreementEntitlementStatusReasonCodeForN
     return AgreementEntitlementStatusReasonCode::AGREEMENT_ACTIVE;
   } else if (hashCode == PRODUCT_RESTRICTED_HASH) {
     return AgreementEntitlementStatusReasonCode::PRODUCT_RESTRICTED;
+  } else if (hashCode == DEPROVISIONING_IN_PROGRESS_HASH) {
+    return AgreementEntitlementStatusReasonCode::DEPROVISIONING_IN_PROGRESS;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -77,6 +80,8 @@ Aws::String GetNameForAgreementEntitlementStatusReasonCode(AgreementEntitlementS
       return "AGREEMENT_ACTIVE";
     case AgreementEntitlementStatusReasonCode::PRODUCT_RESTRICTED:
       return "PRODUCT_RESTRICTED";
+    case AgreementEntitlementStatusReasonCode::DEPROVISIONING_IN_PROGRESS:
+      return "DEPROVISIONING_IN_PROGRESS";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -18,10 +18,6 @@ namespace Model {
 PrivateKeyFlagsV2::PrivateKeyFlagsV2(JsonView jsonValue) { *this = jsonValue; }
 
 PrivateKeyFlagsV2& PrivateKeyFlagsV2::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("ClientVersion")) {
-    m_clientVersion = ClientCompatibilityV2Mapper::GetClientCompatibilityV2ForName(jsonValue.GetString("ClientVersion"));
-    m_clientVersionHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("ExportableKey")) {
     m_exportableKey = jsonValue.GetBool("ExportableKey");
     m_exportableKeyHasBeenSet = true;
@@ -30,15 +26,15 @@ PrivateKeyFlagsV2& PrivateKeyFlagsV2::operator=(JsonView jsonValue) {
     m_strongKeyProtectionRequired = jsonValue.GetBool("StrongKeyProtectionRequired");
     m_strongKeyProtectionRequiredHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ClientVersion")) {
+    m_clientVersion = ClientCompatibilityV2Mapper::GetClientCompatibilityV2ForName(jsonValue.GetString("ClientVersion"));
+    m_clientVersionHasBeenSet = true;
+  }
   return *this;
 }
 
 JsonValue PrivateKeyFlagsV2::Jsonize() const {
   JsonValue payload;
-
-  if (m_clientVersionHasBeenSet) {
-    payload.WithString("ClientVersion", ClientCompatibilityV2Mapper::GetNameForClientCompatibilityV2(m_clientVersion));
-  }
 
   if (m_exportableKeyHasBeenSet) {
     payload.WithBool("ExportableKey", m_exportableKey);
@@ -46,6 +42,10 @@ JsonValue PrivateKeyFlagsV2::Jsonize() const {
 
   if (m_strongKeyProtectionRequiredHasBeenSet) {
     payload.WithBool("StrongKeyProtectionRequired", m_strongKeyProtectionRequired);
+  }
+
+  if (m_clientVersionHasBeenSet) {
+    payload.WithString("ClientVersion", ClientCompatibilityV2Mapper::GetNameForClientCompatibilityV2(m_clientVersion));
   }
 
   return payload;

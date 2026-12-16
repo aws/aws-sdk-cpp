@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/sesv2/SESV2_EXPORTS.h>
 #include <aws/sesv2/model/FeatureStatus.h>
+#include <aws/sesv2/model/RecommendationActionMode.h>
 
 #include <utility>
 
@@ -50,9 +51,31 @@ class GuardianAttributes {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Eligible accounts can set the action mode for recommendations.</p> <ul> <li>
+   * <p> <code>MANUAL</code> – Every change waits for you to accept it.</p> </li>
+   * <li> <p> <code>AUTO</code> – Amazon SES applies eligible changes itself.</p>
+   * </li> </ul> <p>The default for eligible accounts is <code>MANUAL</code>.</p>
+   */
+  inline RecommendationActionMode GetActionMode() const { return m_actionMode; }
+  inline bool ActionModeHasBeenSet() const { return m_actionModeHasBeenSet; }
+  inline void SetActionMode(RecommendationActionMode value) {
+    m_actionModeHasBeenSet = true;
+    m_actionMode = value;
+  }
+  inline GuardianAttributes& WithActionMode(RecommendationActionMode value) {
+    SetActionMode(value);
+    return *this;
+  }
+  ///@}
  private:
   FeatureStatus m_optimizedSharedDelivery{FeatureStatus::NOT_SET};
+
+  RecommendationActionMode m_actionMode{RecommendationActionMode::NOT_SET};
   bool m_optimizedSharedDeliveryHasBeenSet = false;
+  bool m_actionModeHasBeenSet = false;
 };
 
 }  // namespace Model

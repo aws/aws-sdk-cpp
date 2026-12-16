@@ -30,6 +30,24 @@ TestAction& TestAction::operator=(JsonView jsonValue) {
     m_resourceType = jsonValue.GetString("resourceType");
     m_resourceTypeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("actionName")) {
+    m_actionName = jsonValue.GetString("actionName");
+    m_actionNameHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("parameters")) {
+    Aws::Map<Aws::String, JsonView> parametersJsonMap = jsonValue.GetObject("parameters").GetAllObjects();
+    for (auto& parametersItem : parametersJsonMap) {
+      m_parameters[parametersItem.first] = parametersItem.second.AsString();
+    }
+    m_parametersHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("startAfter")) {
+    Aws::Utils::Array<JsonView> startAfterJsonList = jsonValue.GetArray("startAfter");
+    for (unsigned startAfterIndex = 0; startAfterIndex < startAfterJsonList.GetLength(); ++startAfterIndex) {
+      m_startAfter.push_back(startAfterJsonList[startAfterIndex].AsString());
+    }
+    m_startAfterHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +64,26 @@ JsonValue TestAction::Jsonize() const {
 
   if (m_resourceTypeHasBeenSet) {
     payload.WithString("resourceType", m_resourceType);
+  }
+
+  if (m_actionNameHasBeenSet) {
+    payload.WithString("actionName", m_actionName);
+  }
+
+  if (m_parametersHasBeenSet) {
+    JsonValue parametersJsonMap;
+    for (auto& parametersItem : m_parameters) {
+      parametersJsonMap.WithString(parametersItem.first, parametersItem.second);
+    }
+    payload.WithObject("parameters", std::move(parametersJsonMap));
+  }
+
+  if (m_startAfterHasBeenSet) {
+    Aws::Utils::Array<JsonValue> startAfterJsonList(m_startAfter.size());
+    for (unsigned startAfterIndex = 0; startAfterIndex < startAfterJsonList.GetLength(); ++startAfterIndex) {
+      startAfterJsonList[startAfterIndex].AsString(m_startAfter[startAfterIndex]);
+    }
+    payload.WithArray("startAfter", std::move(startAfterJsonList));
   }
 
   return payload;

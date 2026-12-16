@@ -3,18 +3,24 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-
 #include <aws/core/auth/GeneralHTTPCredentialsProvider.h>
-
-#include <aws/crt/Api.h>
+#include <aws/core/internal/CredentialsCachingProvider.h>
 #include <aws/core/platform/Environment.h>
-#include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/core/utils/logging/LogMacros.h>
+#include <aws/crt/Api.h>
+
 #include <fstream>
 
 using namespace Aws::Auth;
 
 static const char GEN_HTTP_LOG_TAG[] = "GeneralHTTPCredentialsProvider";
+
+AWSCredentials GeneralHTTPCredentialsProvider::RetrieveForCache() {
+  m_credentials = AWSCredentials();
+  Reload();
+  return m_credentials;
+}
 
 const char GeneralHTTPCredentialsProvider::AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE[] = "AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE";
 const char GeneralHTTPCredentialsProvider::AWS_CONTAINER_CREDENTIALS_RELATIVE_URI[] = "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI";
@@ -25,6 +31,15 @@ const char GeneralHTTPCredentialsProvider::AWS_ECS_CONTAINER_HOST[]      = "169.
 const char GeneralHTTPCredentialsProvider::AWS_EKS_CONTAINER_HOST[]      = "169.254.170.23";
 const char GeneralHTTPCredentialsProvider::AWS_EKS_CONTAINER_HOST_IPV6[] = "fd00:ec2::23";
 
+namespace {
+// Shared with the host resolver callback, which can run after the caller stopped waiting.
+struct HostResolveState {
+  std::mutex mutex;
+  std::condition_variable condition;
+  bool resolved{false};
+  bool shouldAllow{false};
+};
+}  // namespace
 
 bool IsAllowedIp(const Aws::String& authority)
 {
@@ -101,41 +116,36 @@ bool GeneralHTTPCredentialsProvider::ShouldCreateGeneralHTTPProvider(const Aws::
         Aws::Crt::Io::HostResolver* pHostResolver = Aws::Crt::ApiHandle::GetOrCreateStaticDefaultHostResolver();
         if (pHostResolver)
         {
-          bool shouldAllow = false;
-          bool hostResolved = false;
-          std::mutex hostResolverMutex;
-          std::condition_variable hostResolverCV;
-          auto onHostResolved = [&shouldAllow, &hostResolved, &hostResolverCV, &hostResolverMutex](Aws::Crt::Io::HostResolver &resolver, const Aws::Crt::Vector<Aws::Crt::Io::HostAddress> &addresses, int errorCode)
+          auto state = Aws::MakeShared<HostResolveState>(GEN_HTTP_LOG_TAG);
+          auto onHostResolved = [state](Aws::Crt::Io::HostResolver &resolver, const Aws::Crt::Vector<Aws::Crt::Io::HostAddress> &addresses, int errorCode)
             {
               AWS_UNREFERENCED_PARAM(resolver);
+              bool shouldAllow = false;
               if (AWS_ERROR_SUCCESS == errorCode)
               {
+                shouldAllow = !addresses.empty();
                 for(const auto& address : addresses)
                 {
                   if (!IsAllowedIp(Aws::String((const char*) address.address->bytes, address.address->len)))
                   {
-                    return;
+                    shouldAllow = false;
+                    break;
                   }
                 }
-                std::unique_lock<std::mutex> lock(hostResolverMutex);
-                shouldAllow = !addresses.empty();
-                hostResolved = true;
-                hostResolverCV.notify_one();
               }
-              else
-              {
-                std::unique_lock<std::mutex> lock(hostResolverMutex);
-                hostResolverCV.notify_one();
-              }
+              std::unique_lock<std::mutex> lock(state->mutex);
+              state->shouldAllow = shouldAllow;
+              state->resolved = true;
+              state->condition.notify_one();
             };
-          pHostResolver->ResolveHost(authority.c_str(), onHostResolved);
-          std::unique_lock<std::mutex> lock(hostResolverMutex);
-          if (!hostResolved) {
-            hostResolverCV.wait_for(lock, std::chrono::milliseconds(1000));
-          }
-          if (shouldAllow)
+          if (pHostResolver->ResolveHost(authority.c_str(), onHostResolved))
           {
-            return true;
+            std::unique_lock<std::mutex> lock(state->mutex);
+            state->condition.wait_for(lock, std::chrono::milliseconds(1000), [&state]() { return state->resolved; });
+            if (state->shouldAllow)
+            {
+              return true;
+            }
           }
         }
 
@@ -147,45 +157,35 @@ bool GeneralHTTPCredentialsProvider::ShouldCreateGeneralHTTPProvider(const Aws::
     return false;
 }
 
-GeneralHTTPCredentialsProvider::GeneralHTTPCredentialsProvider(const Aws::String& relativeUri,
-                                                               const Aws::String& absoluteUri,
-                                                               const Aws::String& authToken,
-                                                               const Aws::String& authTokenFilePath,
-                                                               long refreshRateMs,
-                                                               ShouldCreateFunc shouldCreateFunc) :
-    m_authTokenFilePath(authTokenFilePath),
-    m_loadFrequencyMs(refreshRateMs)
-{
-    if (shouldCreateFunc(relativeUri, absoluteUri, authToken))
-    {
-        AWS_LOGSTREAM_INFO(GEN_HTTP_LOG_TAG, "Creating GeneralHTTPCredentialsProvider with refresh rate " << refreshRateMs);
-        if (!relativeUri.empty()) {
-            m_ecsCredentialsClient = Aws::MakeShared<Aws::Internal::ECSCredentialsClient>(GEN_HTTP_LOG_TAG, relativeUri.c_str(), AWS_ECS_CONTAINER_HOST, authToken.c_str());
-        } else if (!absoluteUri.empty()) {
-            m_ecsCredentialsClient = Aws::MakeShared<Aws::Internal::ECSCredentialsClient>(GEN_HTTP_LOG_TAG, "", absoluteUri.c_str(), authToken.c_str());
-        }
+GeneralHTTPCredentialsProvider::GeneralHTTPCredentialsProvider(const Aws::String& relativeUri, const Aws::String& absoluteUri,
+                                                               const Aws::String& authToken, const Aws::String& authTokenFilePath,
+                                                               long refreshRateMs, const ShouldCreateFunc& shouldCreateFunc)
+    : m_authTokenFilePath(authTokenFilePath),
+      m_cachingProvider(
+          Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(GEN_HTTP_LOG_TAG, [this]() { return RetrieveForCache(); })) {
+  if (shouldCreateFunc(relativeUri, absoluteUri, authToken)) {
+    AWS_LOGSTREAM_INFO(GEN_HTTP_LOG_TAG, "Creating GeneralHTTPCredentialsProvider with refresh rate " << refreshRateMs);
+    if (!relativeUri.empty()) {
+      m_ecsCredentialsClient = Aws::MakeShared<Aws::Internal::ECSCredentialsClient>(GEN_HTTP_LOG_TAG, relativeUri.c_str(),
+                                                                                    AWS_ECS_CONTAINER_HOST, authToken.c_str());
+    } else if (!absoluteUri.empty()) {
+      m_ecsCredentialsClient =
+          Aws::MakeShared<Aws::Internal::ECSCredentialsClient>(GEN_HTTP_LOG_TAG, "", absoluteUri.c_str(), authToken.c_str());
     }
+  }
 }
 
-GeneralHTTPCredentialsProvider::GeneralHTTPCredentialsProvider(
-        const std::shared_ptr<Aws::Internal::ECSCredentialsClient>& client, long refreshRateMs) :
-    m_ecsCredentialsClient(client),
-    m_loadFrequencyMs(refreshRateMs)
-{
-    AWS_LOGSTREAM_INFO(GEN_HTTP_LOG_TAG, "Creating GeneralHTTPCredentialsProvider with a pre-allocated client " << refreshRateMs);
+GeneralHTTPCredentialsProvider::GeneralHTTPCredentialsProvider(const std::shared_ptr<Aws::Internal::ECSCredentialsClient>& client,
+                                                               long refreshRateMs)
+    : m_ecsCredentialsClient(client),
+      m_cachingProvider(
+          Aws::MakeShared<Aws::Internal::CredentialsCachingProvider>(GEN_HTTP_LOG_TAG, [this]() { return RetrieveForCache(); })) {
+  AWS_LOGSTREAM_INFO(GEN_HTTP_LOG_TAG, "Creating GeneralHTTPCredentialsProvider with a pre-allocated client " << refreshRateMs);
 }
 
-AWSCredentials GeneralHTTPCredentialsProvider::GetAWSCredentials()
-{
-    RefreshIfExpired();
-    Aws::Utils::Threading::ReaderLockGuard guard(m_reloadLock);
-    return m_credentials;
-}
+AWSCredentials GeneralHTTPCredentialsProvider::GetAWSCredentials() { return m_cachingProvider->GetAWSCredentials(); }
 
-bool GeneralHTTPCredentialsProvider::ExpiresSoon() const
-{
-    return ((m_credentials.GetExpiration() - Aws::Utils::DateTime::Now()).count() < AWS_CREDENTIAL_PROVIDER_EXPIRATION_GRACE_PERIOD);
-}
+void GeneralHTTPCredentialsProvider::Invalidate(const Aws::String& accessKeyId) { m_cachingProvider->Invalidate(accessKeyId); }
 
 Aws::String GeneralHTTPCredentialsProvider::LoadTokenFromFile() const
 {
@@ -249,23 +249,4 @@ void GeneralHTTPCredentialsProvider::Reload()
         m_credentials.AddUserAgentFeature(Aws::Client::UserAgentFeature::CREDENTIALS_HTTP);
     }
     AWSCredentialsProvider::Reload();
-}
-
-void GeneralHTTPCredentialsProvider::RefreshIfExpired()
-{
-    AWS_LOGSTREAM_DEBUG(GEN_HTTP_LOG_TAG, "Checking if latest credential pull has expired.");
-    Aws::Utils::Threading::ReaderLockGuard guard(m_reloadLock);
-    if (!m_credentials.IsEmpty() && !IsTimeToRefresh(m_loadFrequencyMs) && !ExpiresSoon())
-    {
-        return;
-    }
-
-    guard.UpgradeToWriterLock();
-
-    if (!m_credentials.IsEmpty() && !IsTimeToRefresh(m_loadFrequencyMs) && !ExpiresSoon())
-    {
-        return;
-    }
-
-    Reload();
 }

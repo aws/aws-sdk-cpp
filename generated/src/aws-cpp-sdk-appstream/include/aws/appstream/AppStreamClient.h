@@ -2513,9 +2513,9 @@ class AWS_APPSTREAM_API AppStreamClient : public Aws::Client::AWSRpcV2CborClient
    * the following based on the fleet type:</p> <ul> <li> <p>Always-On and On-Demand
    * fleet types</p> <p>You can update the <code>DisplayName</code>,
    * <code>ComputeCapacity</code>, <code>ImageARN</code>, <code>ImageName</code>,
-   * <code>IdleDisconnectTimeoutInSeconds</code>, and
-   * <code>DisconnectTimeoutInSeconds</code> attributes.</p> </li> <li> <p>Elastic
-   * fleet type</p> <p>You can update the <code>DisplayName</code>,
+   * <code>IdleDisconnectTimeoutInSeconds</code>, and <code>RootVolumeConfig</code>,
+   * and <code>DisconnectTimeoutInSeconds</code> attributes.</p> </li> <li>
+   * <p>Elastic fleet type</p> <p>You can update the <code>DisplayName</code>,
    * <code>IdleDisconnectTimeoutInSeconds</code>,
    * <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>,
    * <code>SessionScriptS3Location</code> and <code>UsbDeviceFilterStrings</code>

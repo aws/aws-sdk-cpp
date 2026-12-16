@@ -24,15 +24,9 @@ namespace BedrockAgentCoreControl {
 namespace Model {
 
 /**
- * <p>Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The
- * merchant grants SP access in Seller Central out of band, then shares merchantId,
- * storeId, and authorizationToken: either the MWSAuthToken (amzn.mws.) from the
- * grant, or the delegated token from the V2 authorization-token exchange. The vend
- * exchanges an MWSAuthToken with the AgentCore Payments live SP key, signs each
- * call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request, and
- * sends the delegated token in the X-Amz-Pay-AuthToken header.
- * https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html</p><p><h3>See
- * Also:</h3>   <a
+ * <p>Amazon Pay configuration. The merchant grants AgentCore access to its Amazon
+ * Pay account in Seller Central, and then provides its merchant ID, store ID, and
+ * authorization token.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AmazonPayConfigurationInput">AWS
  * API Reference</a></p>
  */
@@ -45,7 +39,7 @@ class AmazonPayConfigurationInput {
 
   ///@{
   /**
-   * <p>Amazon Pay merchant ID (Seller ID) of the merchant account.</p>
+   * <p>The Amazon Pay merchant ID (Seller ID) of the merchant account.</p>
    */
   inline const Aws::String& GetMerchantId() const { return m_merchantId; }
   inline bool MerchantIdHasBeenSet() const { return m_merchantIdHasBeenSet; }
@@ -63,7 +57,7 @@ class AmazonPayConfigurationInput {
 
   ///@{
   /**
-   * <p>Amazon Pay client store ID of the merchant's store.</p>
+   * <p>The Amazon Pay client store ID of the merchant's store.</p>
    */
   inline const Aws::String& GetStoreId() const { return m_storeId; }
   inline bool StoreIdHasBeenSet() const { return m_storeIdHasBeenSet; }
@@ -81,9 +75,10 @@ class AmazonPayConfigurationInput {
 
   ///@{
   /**
-   * <p>Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
-   * exclusive with authorizationTokenConfig. AgentCore stores it as given and
-   * exchanges an MWSAuthToken at vend.</p>
+   * <p>The authorization token, provided inline: either the MWS authorization token
+   * from the Seller Central grant or a delegated authorization token. AgentCore
+   * stores it for you. Mutually exclusive with
+   * <code>authorizationTokenConfig</code>.</p>
    */
   inline const Aws::String& GetAuthorizationToken() const { return m_authorizationToken; }
   inline bool AuthorizationTokenHasBeenSet() const { return m_authorizationTokenHasBeenSet; }
@@ -101,8 +96,13 @@ class AmazonPayConfigurationInput {
 
   ///@{
   /**
-   * <p>Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in
-   * your Secrets Manager secret.</p>
+   * <p>Where the authorization token is stored. If you provide
+   * <code>authorizationToken</code> and omit this field, <code>MANAGED</code> is
+   * used.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the
+   * authorization token that you provide in <code>authorizationToken</code>.</p>
+   * </li> <li> <p> <code>EXTERNAL</code> - The authorization token is in your own
+   * Amazon Web Services Secrets Manager secret, referenced by
+   * <code>authorizationTokenConfig</code>.</p> </li> </ul>
    */
   inline SecretSourceType GetAuthorizationTokenSource() const { return m_authorizationTokenSource; }
   inline bool AuthorizationTokenSourceHasBeenSet() const { return m_authorizationTokenSourceHasBeenSet; }
@@ -137,7 +137,10 @@ class AmazonPayConfigurationInput {
 
   ///@{
   /**
-   * <p>Amazon Pay environment: LIVE or SANDBOX.</p>
+   * <p>The Amazon Pay environment of the merchant account.</p> <ul> <li> <p>
+   * <code>LIVE</code> - The Amazon Pay production environment.</p> </li> <li> <p>
+   * <code>SANDBOX</code> - The Amazon Pay sandbox environment, for testing.</p>
+   * </li> </ul>
    */
   inline AmazonPayEnvironmentType GetEnvironment() const { return m_environment; }
   inline bool EnvironmentHasBeenSet() const { return m_environmentHasBeenSet; }
@@ -153,9 +156,10 @@ class AmazonPayConfigurationInput {
 
   ///@{
   /**
-   * <p>The Amazon Pay region the merchant's authorization token belongs to (NA or
-   * EU). AgentCore uses it to pick the Amazon Pay API host and the x-amz-pay-region
-   * value.</p>
+   * <p>The Amazon Pay region that the merchant's authorization token belongs to.
+   * AgentCore uses it to select the Amazon Pay API endpoint.</p> <ul> <li> <p>
+   * <code>NA</code> - North America.</p> </li> <li> <p> <code>EU</code> -
+   * Europe.</p> </li> </ul>
    */
   inline AmazonPayRegionType GetAmazonPayRegion() const { return m_amazonPayRegion; }
   inline bool AmazonPayRegionHasBeenSet() const { return m_amazonPayRegionHasBeenSet; }

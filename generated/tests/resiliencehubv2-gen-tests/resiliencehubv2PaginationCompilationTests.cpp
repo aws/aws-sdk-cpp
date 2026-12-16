@@ -20,6 +20,7 @@
 #include <aws/resiliencehubv2/model/ListTestRunSourceEventsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListPoliciesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListInputSourcesPaginationTraits.h>
+#include <aws/resiliencehubv2/model/ListTestTemplateVersionsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestRunEventsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestTemplatesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListDependenciesPaginationTraits.h>

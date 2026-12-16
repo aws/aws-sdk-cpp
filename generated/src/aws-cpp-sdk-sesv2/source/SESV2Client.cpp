@@ -30,6 +30,7 @@
 #include <aws/sesv2/model/CreateCustomVerificationEmailTemplateRequest.h>
 #include <aws/sesv2/model/CreateDedicatedIpPoolRequest.h>
 #include <aws/sesv2/model/CreateDeliverabilityTestReportRequest.h>
+#include <aws/sesv2/model/CreateDnsSetupUrlRequest.h>
 #include <aws/sesv2/model/CreateEmailIdentityPolicyRequest.h>
 #include <aws/sesv2/model/CreateEmailIdentityRequest.h>
 #include <aws/sesv2/model/CreateEmailTemplateRequest.h>
@@ -71,9 +72,11 @@
 #include <aws/sesv2/model/GetEmailIdentityRequest.h>
 #include <aws/sesv2/model/GetEmailTemplateRequest.h>
 #include <aws/sesv2/model/GetExportJobRequest.h>
+#include <aws/sesv2/model/GetHealthRequest.h>
 #include <aws/sesv2/model/GetImportJobRequest.h>
 #include <aws/sesv2/model/GetMessageInsightsRequest.h>
 #include <aws/sesv2/model/GetMultiRegionEndpointRequest.h>
+#include <aws/sesv2/model/GetRecommendationRequest.h>
 #include <aws/sesv2/model/GetReputationEntityRequest.h>
 #include <aws/sesv2/model/GetSuppressedDestinationRequest.h>
 #include <aws/sesv2/model/GetTenantRequest.h>
@@ -90,6 +93,7 @@
 #include <aws/sesv2/model/ListExportJobsRequest.h>
 #include <aws/sesv2/model/ListImportJobsRequest.h>
 #include <aws/sesv2/model/ListMultiRegionEndpointsRequest.h>
+#include <aws/sesv2/model/ListRecommendationEventsRequest.h>
 #include <aws/sesv2/model/ListRecommendationsRequest.h>
 #include <aws/sesv2/model/ListReputationEntitiesRequest.h>
 #include <aws/sesv2/model/ListResourceTenantsRequest.h>
@@ -135,6 +139,7 @@
 #include <aws/sesv2/model/UpdateCustomVerificationEmailTemplateRequest.h>
 #include <aws/sesv2/model/UpdateEmailIdentityPolicyRequest.h>
 #include <aws/sesv2/model/UpdateEmailTemplateRequest.h>
+#include <aws/sesv2/model/UpdateRecommendationRequest.h>
 #include <aws/sesv2/model/UpdateReputationEntityCustomerManagedStatusRequest.h>
 #include <aws/sesv2/model/UpdateReputationEntityPolicyRequest.h>
 #include <smithy/tracing/TracingUtils.h>
@@ -431,6 +436,25 @@ CreateDeliverabilityTestReportOutcome SESV2Client::CreateDeliverabilityTestRepor
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? CreateDeliverabilityTestReportOutcome(result.GetResultWithOwnership())
                             : CreateDeliverabilityTestReportOutcome(std::move(result.GetError()));
+}
+
+CreateDnsSetupUrlOutcome SESV2Client::CreateDnsSetupUrl(const CreateDnsSetupUrlRequest& request) const {
+  if (!request.EmailIdentityHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateDnsSetupUrl", "Required field: EmailIdentity, is not set");
+    return CreateDnsSetupUrlOutcome(Aws::Client::AWSError<SESV2Errors>(SESV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [EmailIdentity]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/email/identities/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetEmailIdentity());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/dns-setup-url");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateDnsSetupUrlOutcome(result.GetResultWithOwnership())
+                            : CreateDnsSetupUrlOutcome(std::move(result.GetError()));
 }
 
 CreateEmailIdentityOutcome SESV2Client::CreateEmailIdentity(const CreateEmailIdentityRequest& request) const {
@@ -1120,6 +1144,16 @@ GetExportJobOutcome SESV2Client::GetExportJob(const GetExportJobRequest& request
   return result.IsSuccess() ? GetExportJobOutcome(result.GetResultWithOwnership()) : GetExportJobOutcome(std::move(result.GetError()));
 }
 
+GetHealthOutcome SESV2Client::GetHealth(const GetHealthRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/email/vdm/health");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetHealthOutcome(result.GetResultWithOwnership()) : GetHealthOutcome(std::move(result.GetError()));
+}
+
 GetImportJobOutcome SESV2Client::GetImportJob(const GetImportJobRequest& request) const {
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetImportJob", "Required field: JobId, is not set");
@@ -1171,6 +1205,24 @@ GetMultiRegionEndpointOutcome SESV2Client::GetMultiRegionEndpoint(const GetMulti
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetMultiRegionEndpointOutcome(result.GetResultWithOwnership())
                             : GetMultiRegionEndpointOutcome(std::move(result.GetError()));
+}
+
+GetRecommendationOutcome SESV2Client::GetRecommendation(const GetRecommendationRequest& request) const {
+  if (!request.RecommendationIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetRecommendation", "Required field: RecommendationId, is not set");
+    return GetRecommendationOutcome(Aws::Client::AWSError<SESV2Errors>(SESV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                       "Missing required field [RecommendationId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/email/vdm/recommendations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRecommendationId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetRecommendationOutcome(result.GetResultWithOwnership())
+                            : GetRecommendationOutcome(std::move(result.GetError()));
 }
 
 GetReputationEntityOutcome SESV2Client::GetReputationEntity(const GetReputationEntityRequest& request) const {
@@ -1392,6 +1444,25 @@ ListMultiRegionEndpointsOutcome SESV2Client::ListMultiRegionEndpoints(const List
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? ListMultiRegionEndpointsOutcome(result.GetResultWithOwnership())
                             : ListMultiRegionEndpointsOutcome(std::move(result.GetError()));
+}
+
+ListRecommendationEventsOutcome SESV2Client::ListRecommendationEvents(const ListRecommendationEventsRequest& request) const {
+  if (!request.RecommendationIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendationEvents", "Required field: RecommendationId, is not set");
+    return ListRecommendationEventsOutcome(Aws::Client::AWSError<SESV2Errors>(SESV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [RecommendationId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/email/vdm/recommendations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRecommendationId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/events/list");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListRecommendationEventsOutcome(result.GetResultWithOwnership())
+                            : ListRecommendationEventsOutcome(std::move(result.GetError()));
 }
 
 ListRecommendationsOutcome SESV2Client::ListRecommendations(const ListRecommendationsRequest& request) const {
@@ -2108,6 +2179,24 @@ UpdateEmailTemplateOutcome SESV2Client::UpdateEmailTemplate(const UpdateEmailTem
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? UpdateEmailTemplateOutcome(result.GetResultWithOwnership())
                             : UpdateEmailTemplateOutcome(std::move(result.GetError()));
+}
+
+UpdateRecommendationOutcome SESV2Client::UpdateRecommendation(const UpdateRecommendationRequest& request) const {
+  if (!request.RecommendationIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecommendation", "Required field: RecommendationId, is not set");
+    return UpdateRecommendationOutcome(Aws::Client::AWSError<SESV2Errors>(SESV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                          "Missing required field [RecommendationId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v2/email/vdm/recommendations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRecommendationId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? UpdateRecommendationOutcome(result.GetResultWithOwnership())
+                            : UpdateRecommendationOutcome(std::move(result.GetError()));
 }
 
 UpdateReputationEntityCustomerManagedStatusOutcome SESV2Client::UpdateReputationEntityCustomerManagedStatus(

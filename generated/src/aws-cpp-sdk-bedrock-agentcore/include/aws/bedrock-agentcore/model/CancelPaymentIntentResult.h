@@ -23,7 +23,7 @@ class JsonValue;
 namespace BedrockAgentCore {
 namespace Model {
 /**
- * <p>Response structure for cancelling a payment intent</p><p><h3>See Also:</h3>
+ * <p>Response structure for cancelling a payment intent.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntentResponse">AWS
  * API Reference</a></p>
@@ -36,7 +36,7 @@ class CancelPaymentIntentResult {
 
   ///@{
   /**
-   * <p>The updated payment intent (status CANCELLED).</p>
+   * <p>The updated payment intent, with the status <code>CANCELLED</code>.</p>
    */
   inline const PaymentIntent& GetPaymentIntent() const { return m_paymentIntent; }
   template <typename PaymentIntentT = PaymentIntent>

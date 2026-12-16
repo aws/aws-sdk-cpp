@@ -47,8 +47,8 @@ class DeleteCostCategoryDefinitionResult {
 
   ///@{
   /**
-   * <p>The effective end date of the cost category as a result of deleting it. No
-   * costs after this date is categorized by the deleted cost category. </p>
+   * <p>The effective end date of the cost category after you delete it. The deleted
+   * cost category doesn't categorize costs after this date.</p>
    */
   inline const Aws::String& GetEffectiveEnd() const { return m_effectiveEnd; }
   template <typename EffectiveEndT = Aws::String>

@@ -219,6 +219,36 @@ PaymentRequestSummary& PaymentRequestSummary::operator=(const std::shared_ptr<Aw
                 m_currencyCodeHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "invoiceId") {
+                auto peekType = decoder->PeekType();
+                if (peekType.has_value()) {
+                  if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      m_invoiceId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  } else {
+                    decoder->ConsumeNextSingleElement();
+                    Aws::StringStream ss;
+                    while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                      auto nextType = decoder->PeekType();
+                      if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                        if (nextType.has_value()) {
+                          decoder->ConsumeNextSingleElement();  // consume the Break
+                        }
+                        break;
+                      }
+                      auto val = decoder->PopNextTextVal();
+                      if (val.has_value()) {
+                        ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                      }
+                    }
+                    m_invoiceId = ss.str();
+                  }
+                }
+                m_invoiceIdHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "createdAt") {
                 auto tag = decoder->PopNextTagVal();
                 if (tag.has_value() &&
@@ -479,6 +509,36 @@ PaymentRequestSummary& PaymentRequestSummary::operator=(const std::shared_ptr<Aw
               m_currencyCodeHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "invoiceId") {
+              auto peekType = decoder->PeekType();
+              if (peekType.has_value()) {
+                if (peekType.value() == Aws::Crt::Cbor::CborType::Text) {
+                  auto val = decoder->PopNextTextVal();
+                  if (val.has_value()) {
+                    m_invoiceId = Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                  }
+                } else {
+                  decoder->ConsumeNextSingleElement();
+                  Aws::StringStream ss;
+                  while (decoder->LastError() == AWS_ERROR_UNKNOWN) {
+                    auto nextType = decoder->PeekType();
+                    if (!nextType.has_value() || nextType.value() == CborType::Break) {
+                      if (nextType.has_value()) {
+                        decoder->ConsumeNextSingleElement();  // consume the Break
+                      }
+                      break;
+                    }
+                    auto val = decoder->PopNextTextVal();
+                    if (val.has_value()) {
+                      ss << Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len);
+                    }
+                  }
+                  m_invoiceId = ss.str();
+                }
+              }
+              m_invoiceIdHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "createdAt") {
               auto tag = decoder->PopNextTagVal();
               if (tag.has_value() &&
@@ -560,6 +620,9 @@ void PaymentRequestSummary::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) con
   if (m_currencyCodeHasBeenSet) {
     mapSize++;
   }
+  if (m_invoiceIdHasBeenSet) {
+    mapSize++;
+  }
   if (m_createdAtHasBeenSet) {
     mapSize++;
   }
@@ -602,6 +665,11 @@ void PaymentRequestSummary::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) con
   if (m_currencyCodeHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("currencyCode"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_currencyCode.c_str()));
+  }
+
+  if (m_invoiceIdHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("invoiceId"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_invoiceId.c_str()));
   }
 
   if (m_createdAtHasBeenSet) {

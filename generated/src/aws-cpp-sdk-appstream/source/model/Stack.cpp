@@ -462,6 +462,11 @@ Stack& Stack::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
                       Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
                 }
                 m_storageConnectorAuthenticationHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "NetworkOptimizerConfiguration") {
+                m_networkOptimizerConfiguration = NetworkOptimizerConfiguration(decoder);
+                m_networkOptimizerConfigurationHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -921,6 +926,11 @@ Stack& Stack::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>& deco
                     Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
               }
               m_storageConnectorAuthenticationHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "NetworkOptimizerConfiguration") {
+              m_networkOptimizerConfiguration = NetworkOptimizerConfiguration(decoder);
+              m_networkOptimizerConfigurationHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -989,6 +999,9 @@ void Stack::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_storageConnectorAuthenticationHasBeenSet) {
+    mapSize++;
+  }
+  if (m_networkOptimizerConfigurationHasBeenSet) {
     mapSize++;
   }
 
@@ -1099,6 +1112,11 @@ void Stack::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("StorageConnectorAuthentication"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(
         StorageConnectorAuthenticationMapper::GetNameForStorageConnectorAuthentication(m_storageConnectorAuthentication).c_str()));
+  }
+
+  if (m_networkOptimizerConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("NetworkOptimizerConfiguration"));
+    m_networkOptimizerConfiguration.CborEncode(encoder);
   }
 }
 

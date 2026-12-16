@@ -18,7 +18,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Request structure for creating a payment intent</p><p><h3>See Also:</h3>   <a
+ * <p>Request structure for creating a payment intent.</p><p><h3>See Also:</h3>
+ * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntentRequest">AWS
  * API Reference</a></p>
  */
@@ -92,7 +93,7 @@ class CreatePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The connector used for this payment intent.</p>
+   * <p>The ID of the payment connector that processes this payment intent.</p>
    */
   inline const Aws::String& GetPaymentConnectorId() const { return m_paymentConnectorId; }
   inline bool PaymentConnectorIdHasBeenSet() const { return m_paymentConnectorIdHasBeenSet; }
@@ -110,8 +111,8 @@ class CreatePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The checkout details for this payment intent including line items and total
-   * amount.</p>
+   * <p>The checkout details for this payment intent, including the line items and
+   * the total amount.</p>
    */
   inline const PaymentIntentCheckoutDetails& GetCheckoutDetails() const { return m_checkoutDetails; }
   inline bool CheckoutDetailsHasBeenSet() const { return m_checkoutDetailsHasBeenSet; }
@@ -129,7 +130,16 @@ class CreatePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>The capture timing strategy (INSTANT | FUTURE).</p>
+   * <p>When the funds are captured. Valid values:</p> <ul> <li> <p>
+   * <code>INSTANT</code> - Captures the funds when the payment intent is
+   * authorized.</p> </li> <li> <p> <code>FUTURE</code> - Holds the funds when the
+   * payment intent is authorized, so that you can capture them later with
+   * <code>CapturePaymentIntent</code>.</p> </li> <li> <p> <code>SETUP</code> - Saves
+   * a payment method without charging it. The service starts a Stripe-hosted
+   * Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls
+   * charge the saved payment method off-session, one or more times, until the
+   * charges reach the total amount. Use it with the <code>UPTO</code> amount mode.
+   * Supported for Stripe payment connectors only.</p> </li> </ul>
    */
   inline CaptureStrategy GetCaptureStrategy() const { return m_captureStrategy; }
   inline bool CaptureStrategyHasBeenSet() const { return m_captureStrategyHasBeenSet; }
@@ -145,7 +155,8 @@ class CreatePaymentIntentRequest : public BedrockAgentCoreRequest {
 
   ///@{
   /**
-   * <p>Idempotency token to ensure request uniqueness.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

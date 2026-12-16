@@ -164,6 +164,22 @@ class CreateServiceResult {
 
   ///@{
   /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can
+   * take before VPC Lattice ends it.</p>
+   */
+  inline int GetMaxRequestDurationSeconds() const { return m_maxRequestDurationSeconds; }
+  inline void SetMaxRequestDurationSeconds(int value) {
+    m_maxRequestDurationSecondsHasBeenSet = true;
+    m_maxRequestDurationSeconds = value;
+  }
+  inline CreateServiceResult& WithMaxRequestDurationSeconds(int value) {
+    SetMaxRequestDurationSeconds(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The public DNS name of the service.</p>
    */
   inline const DnsEntry& GetDnsEntry() const { return m_dnsEntry; }
@@ -212,6 +228,8 @@ class CreateServiceResult {
 
   int m_idleTimeoutSeconds{0};
 
+  int m_maxRequestDurationSeconds{0};
+
   DnsEntry m_dnsEntry;
 
   Aws::String m_requestId;
@@ -224,6 +242,7 @@ class CreateServiceResult {
   bool m_statusHasBeenSet = false;
   bool m_authTypeHasBeenSet = false;
   bool m_idleTimeoutSecondsHasBeenSet = false;
+  bool m_maxRequestDurationSecondsHasBeenSet = false;
   bool m_dnsEntryHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };

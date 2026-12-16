@@ -34,6 +34,14 @@ EncryptionDecryptionAttributes& EncryptionDecryptionAttributes::operator=(JsonVi
     m_emv = jsonValue.GetObject("Emv");
     m_emvHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ZkaEncrypt")) {
+    m_zkaEncrypt = jsonValue.GetObject("ZkaEncrypt");
+    m_zkaEncryptHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ZkaDecrypt")) {
+    m_zkaDecrypt = jsonValue.GetObject("ZkaDecrypt");
+    m_zkaDecryptHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +62,14 @@ JsonValue EncryptionDecryptionAttributes::Jsonize() const {
 
   if (m_emvHasBeenSet) {
     payload.WithObject("Emv", m_emv.Jsonize());
+  }
+
+  if (m_zkaEncryptHasBeenSet) {
+    payload.WithObject("ZkaEncrypt", m_zkaEncrypt.Jsonize());
+  }
+
+  if (m_zkaDecryptHasBeenSet) {
+    payload.WithObject("ZkaDecrypt", m_zkaDecrypt.Jsonize());
   }
 
   return payload;

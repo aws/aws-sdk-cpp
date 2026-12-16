@@ -77,24 +77,6 @@ class Template {
 
   ///@{
   /**
-   * <p>The date and time that the template was created.</p>
-   */
-  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
-  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  void SetCreatedAt(CreatedAtT&& value) {
-    m_createdAtHasBeenSet = true;
-    m_createdAt = std::forward<CreatedAtT>(value);
-  }
-  template <typename CreatedAtT = Aws::Utils::DateTime>
-  Template& WithCreatedAt(CreatedAtT&& value) {
-    SetCreatedAt(std::forward<CreatedAtT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Template configuration to define the information included in certificates.
    * Define certificate validity and renewal periods, certificate request handling
    * and enrollment options, key usage extensions, application policies, and
@@ -170,6 +152,23 @@ class Template {
 
   ///@{
   /**
+   * <p>Status of the template. Status can be creating, active, deleting, or
+   * failed.</p>
+   */
+  inline TemplateStatus GetStatus() const { return m_status; }
+  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
+  inline void SetStatus(TemplateStatus value) {
+    m_statusHasBeenSet = true;
+    m_status = value;
+  }
+  inline Template& WithStatus(TemplateStatus value) {
+    SetStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The version of the template. Template updates will increment the minor
    * revision. Re-enrolling all certificate holders will increment the major
    * revision.</p>
@@ -190,17 +189,18 @@ class Template {
 
   ///@{
   /**
-   * <p>Status of the template. Status can be creating, active, deleting, or
-   * failed.</p>
+   * <p>The date and time that the template was created.</p>
    */
-  inline TemplateStatus GetStatus() const { return m_status; }
-  inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
-  inline void SetStatus(TemplateStatus value) {
-    m_statusHasBeenSet = true;
-    m_status = value;
+  inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
+  inline bool CreatedAtHasBeenSet() const { return m_createdAtHasBeenSet; }
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  void SetCreatedAt(CreatedAtT&& value) {
+    m_createdAtHasBeenSet = true;
+    m_createdAt = std::forward<CreatedAtT>(value);
   }
-  inline Template& WithStatus(TemplateStatus value) {
-    SetStatus(value);
+  template <typename CreatedAtT = Aws::Utils::DateTime>
+  Template& WithCreatedAt(CreatedAtT&& value) {
+    SetCreatedAt(std::forward<CreatedAtT>(value));
     return *this;
   }
   ///@}
@@ -227,8 +227,6 @@ class Template {
 
   Aws::String m_connectorArn;
 
-  Aws::Utils::DateTime m_createdAt{};
-
   TemplateDefinition m_definition;
 
   Aws::String m_name;
@@ -237,20 +235,22 @@ class Template {
 
   int m_policySchema{0};
 
+  TemplateStatus m_status{TemplateStatus::NOT_SET};
+
   TemplateRevision m_revision;
 
-  TemplateStatus m_status{TemplateStatus::NOT_SET};
+  Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
   bool m_arnHasBeenSet = false;
   bool m_connectorArnHasBeenSet = false;
-  bool m_createdAtHasBeenSet = false;
   bool m_definitionHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_objectIdentifierHasBeenSet = false;
   bool m_policySchemaHasBeenSet = false;
-  bool m_revisionHasBeenSet = false;
   bool m_statusHasBeenSet = false;
+  bool m_revisionHasBeenSet = false;
+  bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
 };
 

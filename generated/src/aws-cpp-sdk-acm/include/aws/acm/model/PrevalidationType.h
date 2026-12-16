@@ -10,7 +10,7 @@
 namespace Aws {
 namespace ACM {
 namespace Model {
-enum class PrevalidationType { NOT_SET, DNS_PREVALIDATION };
+enum class PrevalidationType { NOT_SET, DNS_PREVALIDATION, DNS };
 
 namespace PrevalidationTypeMapper {
 AWS_ACM_API PrevalidationType GetPrevalidationTypeForName(const Aws::String& name);

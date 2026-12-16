@@ -164,7 +164,7 @@ class Instance {
   /**
    * <p>The product code for the instance. For more information, see <a
    * href="https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html">Usage
-   * operation values</a> in the <i>License Manager User Guide</i> .</p>
+   * operation values</a> in the <i> License Manager User Guide</i> .</p>
    */
   inline const Aws::Vector<Aws::String>& GetProductCode() const { return m_productCode; }
   inline bool ProductCodeHasBeenSet() const { return m_productCodeHasBeenSet; }
@@ -303,7 +303,7 @@ class Instance {
    * <p>The usage operation of the instance. For more information, see For more
    * information, see <a
    * href="https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html">Usage
-   * operation values</a> in the <i>License Manager User Guide</i>.</p>
+   * operation values</a> in the <i> License Manager User Guide</i>.</p>
    */
   inline const Aws::String& GetUsageOperation() const { return m_usageOperation; }
   inline bool UsageOperationHasBeenSet() const { return m_usageOperationHasBeenSet; }

@@ -9,9 +9,11 @@
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/AIRecommendationAdapterDetails.h>
 #include <aws/sagemaker/model/AIRecommendationDeploymentConfiguration.h>
+#include <aws/sagemaker/model/AIRecommendationEstimatedCost.h>
 #include <aws/sagemaker/model/AIRecommendationModelDetails.h>
 #include <aws/sagemaker/model/AIRecommendationOptimizationDetail.h>
 #include <aws/sagemaker/model/AIRecommendationPerformanceMetric.h>
+#include <aws/sagemaker/model/AIRecommendationTargetEvaluation.h>
 
 #include <utility>
 
@@ -40,7 +42,18 @@ class AIRecommendation {
 
   ///@{
   /**
-   * <p>A description of the recommendation.</p>
+   * <p>A description of the recommendation. When an <code>AcceleratorLimits</code>
+   * cap keeps the deployment from carrying the workload's concurrency, it names the
+   * accelerator devices the instance type needs and the cap. Such a deployment
+   * carries less than the workload needs. On a job with a numeric performance
+   * target, its <code>concurrency</code> target evaluation is <code>NOT_MET</code>
+   * and the service doesn't publish it. On a job without one, the service returns
+   * and publishes it like the other recommendations. On a job with a numeric
+   * performance target that names its instance types, the first recommendation's
+   * description also says, for each named instance type with no recommendation, what
+   * happened to it. For example, the instance type was benchmarked and its best
+   * values were further from the target, no capacity was available, or the model
+   * doesn't fit on it.</p>
    */
   inline const Aws::String& GetRecommendationDescription() const { return m_recommendationDescription; }
   inline bool RecommendationDescriptionHasBeenSet() const { return m_recommendationDescriptionHasBeenSet; }
@@ -138,7 +151,13 @@ class AIRecommendation {
 
   ///@{
   /**
-   * <p>The expected performance metrics for this recommendation.</p>
+   * <p>The expected performance metrics for this recommendation, measured on one
+   * model copy at the load for each copy in its <code>ClientSideConcurrency</code>
+   * entry. Rates are for each copy. The deployment's rates at full capacity are
+   * these values times <code>InstanceCount</code> times
+   * <code>CopyCountPerInstance</code>, a projection. A deployment of several copies
+   * holds the measured latency when it routes requests as
+   * <code>DeploymentConfiguration</code> <code>RoutingConfig</code> says.</p>
    */
   inline const Aws::Vector<AIRecommendationPerformanceMetric>& GetExpectedPerformance() const { return m_expectedPerformance; }
   inline bool ExpectedPerformanceHasBeenSet() const { return m_expectedPerformanceHasBeenSet; }
@@ -180,6 +199,64 @@ class AIRecommendation {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>How this recommendation did against each numeric target, one entry per
+   * constraint, plus, when the <code>AIWorkloadConfig</code> states a
+   * <code>concurrency</code>, or a <code>concurrency_min</code> above 1 without a
+   * <code>search_recipe</code>, a last <code>concurrency</code> entry for the
+   * concurrency the deployment must carry. It meets the targets when the list is
+   * non-empty and every <code>Result</code> is <code>MET</code>. Recommendations
+   * that meet every target are listed first, so the job met its targets exactly when
+   * the first item does. Present only for jobs with numeric performance targets. A
+   * job whose recommendations all fall short of the targets still completes, with no
+   * <code>FailureReason</code>. When an <code>AcceleratorLimits</code> cap is why a
+   * deployment can't carry the workload's concurrency, its
+   * <code>RecommendationDescription</code> names the accelerator devices it needs
+   * and the cap.</p>
+   */
+  inline const Aws::Vector<AIRecommendationTargetEvaluation>& GetTargetEvaluations() const { return m_targetEvaluations; }
+  inline bool TargetEvaluationsHasBeenSet() const { return m_targetEvaluationsHasBeenSet; }
+  template <typename TargetEvaluationsT = Aws::Vector<AIRecommendationTargetEvaluation>>
+  void SetTargetEvaluations(TargetEvaluationsT&& value) {
+    m_targetEvaluationsHasBeenSet = true;
+    m_targetEvaluations = std::forward<TargetEvaluationsT>(value);
+  }
+  template <typename TargetEvaluationsT = Aws::Vector<AIRecommendationTargetEvaluation>>
+  AIRecommendation& WithTargetEvaluations(TargetEvaluationsT&& value) {
+    SetTargetEvaluations(std::forward<TargetEvaluationsT>(value));
+    return *this;
+  }
+  template <typename TargetEvaluationsT = AIRecommendationTargetEvaluation>
+  AIRecommendation& AddTargetEvaluations(TargetEvaluationsT&& value) {
+    m_targetEvaluationsHasBeenSet = true;
+    m_targetEvaluations.emplace_back(std::forward<TargetEvaluationsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>What the whole deployment costs at the public on-demand price when the job
+   * ran. Present only for jobs with numeric performance targets, and only when the
+   * Amazon Web Services Price List returned the instance's price: a price from any
+   * other source is never reported, so an instance the Price List doesn't price in
+   * the job's Region has no <code>EstimatedCost</code>.</p>
+   */
+  inline const AIRecommendationEstimatedCost& GetEstimatedCost() const { return m_estimatedCost; }
+  inline bool EstimatedCostHasBeenSet() const { return m_estimatedCostHasBeenSet; }
+  template <typename EstimatedCostT = AIRecommendationEstimatedCost>
+  void SetEstimatedCost(EstimatedCostT&& value) {
+    m_estimatedCostHasBeenSet = true;
+    m_estimatedCost = std::forward<EstimatedCostT>(value);
+  }
+  template <typename EstimatedCostT = AIRecommendationEstimatedCost>
+  AIRecommendation& WithEstimatedCost(EstimatedCostT&& value) {
+    SetEstimatedCost(std::forward<EstimatedCostT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_recommendationDescription;
 
@@ -194,6 +271,10 @@ class AIRecommendation {
   Aws::Vector<AIRecommendationPerformanceMetric> m_expectedPerformance;
 
   AIRecommendationAdapterDetails m_adapterDetails;
+
+  Aws::Vector<AIRecommendationTargetEvaluation> m_targetEvaluations;
+
+  AIRecommendationEstimatedCost m_estimatedCost;
   bool m_recommendationDescriptionHasBeenSet = false;
   bool m_optimizationDetailsHasBeenSet = false;
   bool m_modelDetailsHasBeenSet = false;
@@ -201,6 +282,8 @@ class AIRecommendation {
   bool m_aIBenchmarkJobArnHasBeenSet = false;
   bool m_expectedPerformanceHasBeenSet = false;
   bool m_adapterDetailsHasBeenSet = false;
+  bool m_targetEvaluationsHasBeenSet = false;
+  bool m_estimatedCostHasBeenSet = false;
 };
 
 }  // namespace Model

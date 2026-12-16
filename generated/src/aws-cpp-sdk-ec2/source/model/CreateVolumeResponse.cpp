@@ -100,6 +100,11 @@ CreateVolumeResponse& CreateVolumeResponse::operator=(const Aws::AmazonWebServic
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(volumeInitializationRateNode.GetText()).c_str()).c_str());
       m_volumeInitializationRateHasBeenSet = true;
     }
+    XmlNode volumePlacementNode = resultNode.FirstChild("volumePlacement");
+    if (!volumePlacementNode.IsNull()) {
+      m_volumePlacement = volumePlacementNode;
+      m_volumePlacementHasBeenSet = true;
+    }
     XmlNode volumeArnNode = resultNode.FirstChild("volumeArn");
     if (!volumeArnNode.IsNull()) {
       m_volumeArn = Aws::Utils::Xml::DecodeEscapedXmlText(volumeArnNode.GetText());

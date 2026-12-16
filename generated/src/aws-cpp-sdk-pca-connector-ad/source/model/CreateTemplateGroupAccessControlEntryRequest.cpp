@@ -15,20 +15,20 @@ using namespace Aws::Utils;
 Aws::String CreateTemplateGroupAccessControlEntryRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_accessRightsHasBeenSet) {
-    payload.WithObject("AccessRights", m_accessRights.Jsonize());
-  }
-
-  if (m_clientTokenHasBeenSet) {
-    payload.WithString("ClientToken", m_clientToken);
+  if (m_groupSecurityIdentifierHasBeenSet) {
+    payload.WithString("GroupSecurityIdentifier", m_groupSecurityIdentifier);
   }
 
   if (m_groupDisplayNameHasBeenSet) {
     payload.WithString("GroupDisplayName", m_groupDisplayName);
   }
 
-  if (m_groupSecurityIdentifierHasBeenSet) {
-    payload.WithString("GroupSecurityIdentifier", m_groupSecurityIdentifier);
+  if (m_accessRightsHasBeenSet) {
+    payload.WithObject("AccessRights", m_accessRights.Jsonize());
+  }
+
+  if (m_clientTokenHasBeenSet) {
+    payload.WithString("ClientToken", m_clientToken);
   }
 
   return payload.View().WriteReadable();

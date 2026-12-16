@@ -37,7 +37,7 @@ class ListCodeFindingsResult {
 
   ///@{
   /**
-   * <p>The findings in the environment, ordered by findingId descending.</p>
+   * <p>The items.</p>
    */
   inline const Aws::Vector<FindingSummary>& GetItems() const { return m_items; }
   template <typename ItemsT = Aws::Vector<FindingSummary>>

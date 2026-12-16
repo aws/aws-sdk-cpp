@@ -26,6 +26,10 @@ ChainedInvokeOptions& ChainedInvokeOptions::operator=(JsonView jsonValue) {
     m_tenantId = jsonValue.GetString("TenantId");
     m_tenantIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ClientContext")) {
+    m_clientContext = jsonValue.GetString("ClientContext");
+    m_clientContextHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("XAmznTraceId")) {
     m_xAmznTraceId = jsonValue.GetString("XAmznTraceId");
     m_xAmznTraceIdHasBeenSet = true;
@@ -42,6 +46,10 @@ JsonValue ChainedInvokeOptions::Jsonize() const {
 
   if (m_tenantIdHasBeenSet) {
     payload.WithString("TenantId", m_tenantId);
+  }
+
+  if (m_clientContextHasBeenSet) {
+    payload.WithString("ClientContext", m_clientContext);
   }
 
   if (m_xAmznTraceIdHasBeenSet) {

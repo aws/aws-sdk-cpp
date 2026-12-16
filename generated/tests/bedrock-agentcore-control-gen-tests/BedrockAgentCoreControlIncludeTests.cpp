@@ -647,6 +647,7 @@
 #include <aws/bedrock-agentcore-control/model/ListWorkloadIdentitiesPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListWorkloadIdentitiesRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListWorkloadIdentitiesResult.h>
+#include <aws/bedrock-agentcore-control/model/ListingFailureMode.h>
 #include <aws/bedrock-agentcore-control/model/ListingMode.h>
 #include <aws/bedrock-agentcore-control/model/LlmAsAJudgeEvaluatorConfig.h>
 #include <aws/bedrock-agentcore-control/model/LlmExtractionConfig.h>
@@ -891,6 +892,7 @@
 #include <aws/bedrock-agentcore-control/model/TokenBasedTrigger.h>
 #include <aws/bedrock-agentcore-control/model/TokenBasedTriggerInput.h>
 #include <aws/bedrock-agentcore-control/model/TokenExchangeGrantTypeConfigType.h>
+#include <aws/bedrock-agentcore-control/model/TokenRefreshConfigType.h>
 #include <aws/bedrock-agentcore-control/model/ToolDefinition.h>
 #include <aws/bedrock-agentcore-control/model/ToolSchema.h>
 #include <aws/bedrock-agentcore-control/model/ToolsDefinition.h>

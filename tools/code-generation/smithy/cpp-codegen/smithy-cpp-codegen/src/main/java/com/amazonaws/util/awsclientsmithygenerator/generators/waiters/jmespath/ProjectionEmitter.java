@@ -7,6 +7,7 @@ package com.amazonaws.util.awsclientsmithygenerator.generators.waiters.jmespath;
 import software.amazon.smithy.jmespath.JmespathExpression;
 import software.amazon.smithy.jmespath.ast.CurrentExpression;
 import software.amazon.smithy.jmespath.ast.FieldExpression;
+import software.amazon.smithy.jmespath.ast.FilterProjectionExpression;
 import software.amazon.smithy.jmespath.ast.FlattenExpression;
 import software.amazon.smithy.jmespath.ast.ObjectProjectionExpression;
 import software.amazon.smithy.jmespath.ast.ProjectionExpression;
@@ -26,6 +27,8 @@ import software.amazon.smithy.model.shapes.Shape;
  * .second to get the value from each std::pair.
  */
 public class ProjectionEmitter extends UnsupportedExpressionVisitor<String> {
+    private static final String ALL_OF = "std::all_of";
+
     private final String algo;
     private final int totalLevels;
     private final EnumInfo enumInfo;
@@ -84,6 +87,49 @@ public class ProjectionEmitter extends UnsupportedExpressionVisitor<String> {
         }
 
         sb.append(indent).append("    });\n");
+        return sb.toString();
+    }
+
+    @Override
+    public String visitFilterProjection(FilterProjectionExpression expression) {
+        if (depth != 0) {
+            throw new UnsupportedOperationException("Filter projections are only supported as the outermost projection");
+        }
+        if (expression.getRight() instanceof CurrentExpression || expression.getRight().accept(new ProjectionCounter()) > 0) {
+            throw new UnsupportedOperationException("Filter projections must project a single member to compare");
+        }
+        if (expression.getLeft().accept(new ProjectionCounter()) > 0) {
+            throw new UnsupportedOperationException("Filter projections cannot filter the result of another projection");
+        }
+        String collection = "result" + expression.getLeft().accept(new CollectionGetterEmitter());
+        Shape elementShape = model == null || operation == null
+                ? null
+                : CollectionElementTypeResolver.resolveElementShape(
+                        expression, model.expectShape(operation.getOutputShape()), model).orElse(null);
+        if (elementShape == null || !elementShape.isStructureShape()) {
+            throw new UnsupportedOperationException("Filter projections must filter a modeled list of structures");
+        }
+        String elementType = CollectionElementTypeResolver.shapeToTypeName(elementShape, smithyServiceName);
+        String itemName = itemVar(depth);
+        String predicate = expression.getComparison().accept(
+                new FilterPredicateEmitter(itemName, model, elementShape, smithyServiceName));
+        String comparison = expression.getRight().accept(
+                new ProjectionRightEmitter(algo, totalLevels, enumInfo, depth, model, operation, smithyServiceName));
+        String range = "(" + collection + ".begin(), " + collection + ".end(),\n";
+        String lambda = "        [&](const " + elementType + "& " + itemName + ") {\n";
+        boolean isAllOf = ALL_OF.equals(algo);
+
+        StringBuilder sb = new StringBuilder("    return ");
+        if (isAllOf) {
+            // allStringEquals does not match an empty list, so at least one item must pass the filter.
+            sb.append("std::any_of").append(range).append(lambda);
+            sb.append("        return ").append(predicate).append(";\n");
+            sb.append("        }) &&\n    ");
+        }
+        sb.append(algo).append(range).append(lambda);
+        sb.append("        if (!").append(predicate).append(") return ").append(isAllOf ? "true" : "false").append(";\n");
+        sb.append(comparison);
+        sb.append("        });\n");
         return sb.toString();
     }
 

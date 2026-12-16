@@ -42,6 +42,10 @@ ServiceManagedEc2FleetConfiguration& ServiceManagedEc2FleetConfiguration::operat
     m_autoScalingConfiguration = jsonValue.GetObject("autoScalingConfiguration");
     m_autoScalingConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("multiRegionConfiguration")) {
+    m_multiRegionConfiguration = jsonValue.GetObject("multiRegionConfiguration");
+    m_multiRegionConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -70,6 +74,10 @@ JsonValue ServiceManagedEc2FleetConfiguration::Jsonize() const {
 
   if (m_autoScalingConfigurationHasBeenSet) {
     payload.WithObject("autoScalingConfiguration", m_autoScalingConfiguration.Jsonize());
+  }
+
+  if (m_multiRegionConfigurationHasBeenSet) {
+    payload.WithObject("multiRegionConfiguration", m_multiRegionConfiguration.Jsonize());
   }
 
   return payload;

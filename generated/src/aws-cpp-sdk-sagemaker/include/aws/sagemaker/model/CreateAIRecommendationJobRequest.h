@@ -117,9 +117,12 @@ class CreateAIRecommendationJobRequest : public SageMakerRequest {
 
   ///@{
   /**
-   * <p>The performance targets for the recommendation job. Specify constraints on
-   * metrics such as time to first token (<code>ttft-ms</code>),
-   * <code>throughput</code>, or <code>cost</code>.</p>
+   * <p>The performance targets for the recommendation job. Specify a constraint on a
+   * metric such as time to first token (<code>ttft-ms</code>),
+   * <code>throughput</code>, or <code>cost</code>. Where numeric performance targets
+   * are enabled, you can also set a <code>Target</code> on the constraint, such as a
+   * p90 <code>ttft-ms</code> of at most 300 milliseconds, and the service lists the
+   * recommendations that meet it first.</p>
    */
   inline const AIRecommendationPerformanceTarget& GetPerformanceTarget() const { return m_performanceTarget; }
   inline bool PerformanceTargetHasBeenSet() const { return m_performanceTargetHasBeenSet; }
@@ -176,7 +179,13 @@ class CreateAIRecommendationJobRequest : public SageMakerRequest {
   ///@{
   /**
    * <p>Whether to allow model optimization techniques such as quantization,
-   * speculative decoding, and kernel tuning. The default is <code>true</code>.</p>
+   * speculative decoding, and kernel tuning. The default is <code>true</code>. For a
+   * numeric performance target on <code>requests-per-second</code>, model
+   * optimization can use your dataset to train a speculative-decoding draft model.
+   * Before you set <code>OptimizeModel</code> to <code>true</code> with such a
+   * target, create the AIWorkloadConfig with a <code>DatasetConfig</code>.
+   * Otherwise, the service rejects the request or the job fails. To run without a
+   * dataset, set <code>OptimizeModel</code> to <code>false</code>.</p>
    */
   inline bool GetOptimizeModel() const { return m_optimizeModel; }
   inline bool OptimizeModelHasBeenSet() const { return m_optimizeModelHasBeenSet; }
@@ -194,7 +203,9 @@ class CreateAIRecommendationJobRequest : public SageMakerRequest {
   /**
    * <p>The compute resource specification for the recommendation job. You can
    * specify up to 3 instance types to consider, and optionally provide capacity
-   * reservation configuration.</p>
+   * reservation configuration. Use <code>ResourceLimits</code> to cap the
+   * accelerator devices that a recommended deployment can use on each instance
+   * type.</p>
    */
   inline const AIRecommendationComputeSpec& GetComputeSpec() const { return m_computeSpec; }
   inline bool ComputeSpecHasBeenSet() const { return m_computeSpecHasBeenSet; }
@@ -214,7 +225,10 @@ class CreateAIRecommendationJobRequest : public SageMakerRequest {
   /**
    * <p>The LoRA adapter source for the recommendation job. Specify either a list of
    * model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter
-   * is absent, the recommendation job runs without LoRA adapter support.</p>
+   * is absent, the recommendation job runs without LoRA adapter support. With LoRA
+   * adapters, a <code>Target</code> on <code>ttft-ms</code>,
+   * <code>throughput</code>, or <code>cost</code> isn't applied, and a
+   * <code>Target</code> on any other metric is rejected.</p>
    */
   inline const AIAdapterSource& GetAdapterSource() const { return m_adapterSource; }
   inline bool AdapterSourceHasBeenSet() const { return m_adapterSourceHasBeenSet; }

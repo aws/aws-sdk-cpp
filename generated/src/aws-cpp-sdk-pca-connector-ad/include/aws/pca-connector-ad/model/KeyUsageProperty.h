@@ -36,6 +36,23 @@ class KeyUsageProperty {
 
   ///@{
   /**
+   * <p>You can specify all key usages using property type ALL. You can use property
+   * type or property flags but not both. </p>
+   */
+  inline KeyUsagePropertyType GetPropertyType() const { return m_propertyType; }
+  inline bool PropertyTypeHasBeenSet() const { return m_propertyTypeHasBeenSet; }
+  inline void SetPropertyType(KeyUsagePropertyType value) {
+    m_propertyTypeHasBeenSet = true;
+    m_propertyType = value;
+  }
+  inline KeyUsageProperty& WithPropertyType(KeyUsagePropertyType value) {
+    SetPropertyType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>You can specify key usage for encryption, key agreement, and signature. You
    * can use property flags or property type but not both. </p>
    */
@@ -52,29 +69,12 @@ class KeyUsageProperty {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>You can specify all key usages using property type ALL. You can use property
-   * type or property flags but not both. </p>
-   */
-  inline KeyUsagePropertyType GetPropertyType() const { return m_propertyType; }
-  inline bool PropertyTypeHasBeenSet() const { return m_propertyTypeHasBeenSet; }
-  inline void SetPropertyType(KeyUsagePropertyType value) {
-    m_propertyTypeHasBeenSet = true;
-    m_propertyType = value;
-  }
-  inline KeyUsageProperty& WithPropertyType(KeyUsagePropertyType value) {
-    SetPropertyType(value);
-    return *this;
-  }
-  ///@}
  private:
-  KeyUsagePropertyFlags m_propertyFlags;
-
   KeyUsagePropertyType m_propertyType{KeyUsagePropertyType::NOT_SET};
-  bool m_propertyFlagsHasBeenSet = false;
+
+  KeyUsagePropertyFlags m_propertyFlags;
   bool m_propertyTypeHasBeenSet = false;
+  bool m_propertyFlagsHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -33,7 +33,7 @@ class GetCodeIssueRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The environment that owns the issue.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -51,7 +51,7 @@ class GetCodeIssueRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the issue to retrieve.</p>
+   * <p>The identifier of the issue.</p>
    */
   inline const Aws::String& GetIssueId() const { return m_issueId; }
   inline bool IssueIdHasBeenSet() const { return m_issueIdHasBeenSet; }

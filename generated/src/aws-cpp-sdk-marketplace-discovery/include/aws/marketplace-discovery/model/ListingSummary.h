@@ -12,6 +12,7 @@
 #include <aws/marketplace-discovery/model/FulfillmentOptionSummary.h>
 #include <aws/marketplace-discovery/model/ListingBadge.h>
 #include <aws/marketplace-discovery/model/ListingSummaryAssociatedEntity.h>
+#include <aws/marketplace-discovery/model/PaymentProtocol.h>
 #include <aws/marketplace-discovery/model/PricingModel.h>
 #include <aws/marketplace-discovery/model/PricingUnit.h>
 #include <aws/marketplace-discovery/model/ReviewSummary.h>
@@ -399,6 +400,30 @@ class ListingSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The payment protocols that the listing supports.</p>
+   */
+  inline const Aws::Vector<PaymentProtocol>& GetPaymentProtocols() const { return m_paymentProtocols; }
+  inline bool PaymentProtocolsHasBeenSet() const { return m_paymentProtocolsHasBeenSet; }
+  template <typename PaymentProtocolsT = Aws::Vector<PaymentProtocol>>
+  void SetPaymentProtocols(PaymentProtocolsT&& value) {
+    m_paymentProtocolsHasBeenSet = true;
+    m_paymentProtocols = std::forward<PaymentProtocolsT>(value);
+  }
+  template <typename PaymentProtocolsT = Aws::Vector<PaymentProtocol>>
+  ListingSummary& WithPaymentProtocols(PaymentProtocolsT&& value) {
+    SetPaymentProtocols(std::forward<PaymentProtocolsT>(value));
+    return *this;
+  }
+  template <typename PaymentProtocolsT = PaymentProtocol>
+  ListingSummary& AddPaymentProtocols(PaymentProtocolsT&& value) {
+    m_paymentProtocolsHasBeenSet = true;
+    m_paymentProtocols.emplace_back(std::forward<PaymentProtocolsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_listingId;
 
@@ -433,6 +458,8 @@ class ListingSummary {
   UseCaseSummary m_useCaseSummary;
 
   Aws::Vector<SellerEngagement> m_sellerEngagements;
+
+  Aws::Vector<PaymentProtocol> m_paymentProtocols;
   bool m_listingIdHasBeenSet = false;
   bool m_listingNameHasBeenSet = false;
   bool m_publisherHasBeenSet = false;
@@ -450,6 +477,7 @@ class ListingSummary {
   bool m_caseStudiesSummaryHasBeenSet = false;
   bool m_useCaseSummaryHasBeenSet = false;
   bool m_sellerEngagementsHasBeenSet = false;
+  bool m_paymentProtocolsHasBeenSet = false;
 };
 
 }  // namespace Model

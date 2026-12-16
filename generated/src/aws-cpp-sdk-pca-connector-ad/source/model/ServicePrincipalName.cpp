@@ -18,17 +18,13 @@ namespace Model {
 ServicePrincipalName::ServicePrincipalName(JsonView jsonValue) { *this = jsonValue; }
 
 ServicePrincipalName& ServicePrincipalName::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("ConnectorArn")) {
-    m_connectorArn = jsonValue.GetString("ConnectorArn");
-    m_connectorArnHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("CreatedAt")) {
-    m_createdAt = jsonValue.GetDouble("CreatedAt");
-    m_createdAtHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("DirectoryRegistrationArn")) {
     m_directoryRegistrationArn = jsonValue.GetString("DirectoryRegistrationArn");
     m_directoryRegistrationArnHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ConnectorArn")) {
+    m_connectorArn = jsonValue.GetString("ConnectorArn");
+    m_connectorArnHasBeenSet = true;
   }
   if (jsonValue.ValueExists("Status")) {
     m_status = ServicePrincipalNameStatusMapper::GetServicePrincipalNameStatusForName(jsonValue.GetString("Status"));
@@ -38,6 +34,10 @@ ServicePrincipalName& ServicePrincipalName::operator=(JsonView jsonValue) {
     m_statusReason =
         ServicePrincipalNameStatusReasonMapper::GetServicePrincipalNameStatusReasonForName(jsonValue.GetString("StatusReason"));
     m_statusReasonHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("CreatedAt")) {
+    m_createdAt = jsonValue.GetDouble("CreatedAt");
+    m_createdAtHasBeenSet = true;
   }
   if (jsonValue.ValueExists("UpdatedAt")) {
     m_updatedAt = jsonValue.GetDouble("UpdatedAt");
@@ -49,16 +49,12 @@ ServicePrincipalName& ServicePrincipalName::operator=(JsonView jsonValue) {
 JsonValue ServicePrincipalName::Jsonize() const {
   JsonValue payload;
 
-  if (m_connectorArnHasBeenSet) {
-    payload.WithString("ConnectorArn", m_connectorArn);
-  }
-
-  if (m_createdAtHasBeenSet) {
-    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
-  }
-
   if (m_directoryRegistrationArnHasBeenSet) {
     payload.WithString("DirectoryRegistrationArn", m_directoryRegistrationArn);
+  }
+
+  if (m_connectorArnHasBeenSet) {
+    payload.WithString("ConnectorArn", m_connectorArn);
   }
 
   if (m_statusHasBeenSet) {
@@ -67,6 +63,10 @@ JsonValue ServicePrincipalName::Jsonize() const {
 
   if (m_statusReasonHasBeenSet) {
     payload.WithString("StatusReason", ServicePrincipalNameStatusReasonMapper::GetNameForServicePrincipalNameStatusReason(m_statusReason));
+  }
+
+  if (m_createdAtHasBeenSet) {
+    payload.WithDouble("CreatedAt", m_createdAt.SecondsWithMSPrecision());
   }
 
   if (m_updatedAtHasBeenSet) {

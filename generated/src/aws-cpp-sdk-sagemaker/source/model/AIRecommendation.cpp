@@ -54,6 +54,17 @@ AIRecommendation& AIRecommendation::operator=(JsonView jsonValue) {
     m_adapterDetails = jsonValue.GetObject("AdapterDetails");
     m_adapterDetailsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("TargetEvaluations")) {
+    Aws::Utils::Array<JsonView> targetEvaluationsJsonList = jsonValue.GetArray("TargetEvaluations");
+    for (unsigned targetEvaluationsIndex = 0; targetEvaluationsIndex < targetEvaluationsJsonList.GetLength(); ++targetEvaluationsIndex) {
+      m_targetEvaluations.push_back(targetEvaluationsJsonList[targetEvaluationsIndex].AsObject());
+    }
+    m_targetEvaluationsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("EstimatedCost")) {
+    m_estimatedCost = jsonValue.GetObject("EstimatedCost");
+    m_estimatedCostHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -96,6 +107,18 @@ JsonValue AIRecommendation::Jsonize() const {
 
   if (m_adapterDetailsHasBeenSet) {
     payload.WithObject("AdapterDetails", m_adapterDetails.Jsonize());
+  }
+
+  if (m_targetEvaluationsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> targetEvaluationsJsonList(m_targetEvaluations.size());
+    for (unsigned targetEvaluationsIndex = 0; targetEvaluationsIndex < targetEvaluationsJsonList.GetLength(); ++targetEvaluationsIndex) {
+      targetEvaluationsJsonList[targetEvaluationsIndex].AsObject(m_targetEvaluations[targetEvaluationsIndex].Jsonize());
+    }
+    payload.WithArray("TargetEvaluations", std::move(targetEvaluationsJsonList));
+  }
+
+  if (m_estimatedCostHasBeenSet) {
+    payload.WithObject("EstimatedCost", m_estimatedCost.Jsonize());
   }
 
   return payload;

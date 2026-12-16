@@ -25,5 +25,17 @@ Aws::String ScanSbomRequest::SerializePayload() const {
     payload.WithString("outputFormat", OutputFormatMapper::GetNameForOutputFormat(m_outputFormat));
   }
 
+  if (m_truncatedHasBeenSet) {
+    payload.WithBool("truncated", m_truncated);
+  }
+
+  if (m_scanDuplicatesHasBeenSet) {
+    payload.WithBool("scanDuplicates", m_scanDuplicates);
+  }
+
+  if (m_useVendorAdvisoriesHasBeenSet) {
+    payload.WithBool("useVendorAdvisories", m_useVendorAdvisories);
+  }
+
   return payload.View().WriteReadable();
 }

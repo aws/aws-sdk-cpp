@@ -65,6 +65,9 @@ Aws::String UpdateStackRequest::SerializePayload() const {
   if (m_storageConnectorAuthenticationHasBeenSet) {
     mapSize++;
   }
+  if (m_networkOptimizerConfigurationHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -162,6 +165,11 @@ Aws::String UpdateStackRequest::SerializePayload() const {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("StorageConnectorAuthentication"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(
         StorageConnectorAuthenticationMapper::GetNameForStorageConnectorAuthentication(m_storageConnectorAuthentication).c_str()));
+  }
+
+  if (m_networkOptimizerConfigurationHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("NetworkOptimizerConfiguration"));
+    m_networkOptimizerConfiguration.CborEncode(encoder);
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

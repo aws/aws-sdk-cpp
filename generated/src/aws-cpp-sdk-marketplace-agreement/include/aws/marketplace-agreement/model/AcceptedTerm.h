@@ -7,7 +7,9 @@
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/marketplace-agreement/AgreementService_EXPORTS.h>
 #include <aws/marketplace-agreement/model/ByolPricingTerm.h>
+#include <aws/marketplace-agreement/model/CommitmentTerm.h>
 #include <aws/marketplace-agreement/model/ConfigurableUpfrontPricingTerm.h>
+#include <aws/marketplace-agreement/model/DiscountPricingTerm.h>
 #include <aws/marketplace-agreement/model/FixedUpfrontPricingTerm.h>
 #include <aws/marketplace-agreement/model/FreeTrialPricingTerm.h>
 #include <aws/marketplace-agreement/model/LegalTerm.h>
@@ -302,6 +304,47 @@ class AcceptedTerm {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The percentage discounts that a <code>PrincipalPurchaseAgreement</code>
+   * applies to the buyer's base-offer prices for the covered products and
+   * dimensions.</p>
+   */
+  inline const DiscountPricingTerm& GetDiscountPricingTerm() const { return m_discountPricingTerm; }
+  inline bool DiscountPricingTermHasBeenSet() const { return m_discountPricingTermHasBeenSet; }
+  template <typename DiscountPricingTermT = DiscountPricingTerm>
+  void SetDiscountPricingTerm(DiscountPricingTermT&& value) {
+    m_discountPricingTermHasBeenSet = true;
+    m_discountPricingTerm = std::forward<DiscountPricingTermT>(value);
+  }
+  template <typename DiscountPricingTermT = DiscountPricingTerm>
+  AcceptedTerm& WithDiscountPricingTerm(DiscountPricingTermT&& value) {
+    SetDiscountPricingTerm(std::forward<DiscountPricingTermT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Defines the total pre-tax amount that the acceptor commits to spend over the
+   * duration of the agreement. Charges under the other accepted terms count toward
+   * the commitment. If those charges' total is less than the commitment by the end
+   * of the agreement, the acceptor is billed for the difference.</p>
+   */
+  inline const CommitmentTerm& GetCommitmentTerm() const { return m_commitmentTerm; }
+  inline bool CommitmentTermHasBeenSet() const { return m_commitmentTermHasBeenSet; }
+  template <typename CommitmentTermT = CommitmentTerm>
+  void SetCommitmentTerm(CommitmentTermT&& value) {
+    m_commitmentTermHasBeenSet = true;
+    m_commitmentTerm = std::forward<CommitmentTermT>(value);
+  }
+  template <typename CommitmentTermT = CommitmentTerm>
+  AcceptedTerm& WithCommitmentTerm(CommitmentTermT&& value) {
+    SetCommitmentTerm(std::forward<CommitmentTermT>(value));
+    return *this;
+  }
+  ///@}
  private:
   LegalTerm m_legalTerm;
 
@@ -328,6 +371,10 @@ class AcceptedTerm {
   VariablePaymentTerm m_variablePaymentTerm;
 
   NetPaymentTerm m_netPaymentTerm;
+
+  DiscountPricingTerm m_discountPricingTerm;
+
+  CommitmentTerm m_commitmentTerm;
   bool m_legalTermHasBeenSet = false;
   bool m_supportTermHasBeenSet = false;
   bool m_renewalTermHasBeenSet = false;
@@ -341,6 +388,8 @@ class AcceptedTerm {
   bool m_fixedUpfrontPricingTermHasBeenSet = false;
   bool m_variablePaymentTermHasBeenSet = false;
   bool m_netPaymentTermHasBeenSet = false;
+  bool m_discountPricingTermHasBeenSet = false;
+  bool m_commitmentTermHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -35,6 +35,8 @@
 #include <aws/socialmessaging/model/DeleteWhatsAppMessageMediaResult.h>
 #include <aws/socialmessaging/model/DeleteWhatsAppMessageTemplateRequest.h>
 #include <aws/socialmessaging/model/DeleteWhatsAppMessageTemplateResult.h>
+#include <aws/socialmessaging/model/DeleteWhatsAppUsernameRequest.h>
+#include <aws/socialmessaging/model/DeleteWhatsAppUsernameResult.h>
 #include <aws/socialmessaging/model/DeprecateWhatsAppFlowRequest.h>
 #include <aws/socialmessaging/model/DeprecateWhatsAppFlowResult.h>
 #include <aws/socialmessaging/model/DisassociateWhatsAppBusinessAccountRequest.h>
@@ -78,6 +80,8 @@
 #include <aws/socialmessaging/model/ListWhatsAppTemplateLibraryPaginationTraits.h>
 #include <aws/socialmessaging/model/ListWhatsAppTemplateLibraryRequest.h>
 #include <aws/socialmessaging/model/ListWhatsAppTemplateLibraryResult.h>
+#include <aws/socialmessaging/model/ListWhatsAppUsernameSuggestionsRequest.h>
+#include <aws/socialmessaging/model/ListWhatsAppUsernameSuggestionsResult.h>
 #include <aws/socialmessaging/model/MetaFlowApplicationInfo.h>
 #include <aws/socialmessaging/model/MetaFlowAsset.h>
 #include <aws/socialmessaging/model/MetaFlowCategory.h>
@@ -119,6 +123,8 @@
 #include <aws/socialmessaging/model/UpdateWhatsAppFlowResult.h>
 #include <aws/socialmessaging/model/UpdateWhatsAppMessageTemplateRequest.h>
 #include <aws/socialmessaging/model/UpdateWhatsAppMessageTemplateResult.h>
+#include <aws/socialmessaging/model/UpdateWhatsAppUsernameRequest.h>
+#include <aws/socialmessaging/model/UpdateWhatsAppUsernameResult.h>
 #include <aws/socialmessaging/model/WabaPhoneNumberSetupFinalization.h>
 #include <aws/socialmessaging/model/WabaSetupFinalization.h>
 #include <aws/socialmessaging/model/WhatsAppBusinessAccountEventDestination.h>

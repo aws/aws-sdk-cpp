@@ -63,7 +63,7 @@ class AddApplicationInputResult {
 
   ///@{
   /**
-   * <p>Describes the application input configuration. </p>
+   * <p>Describes the application input configuration. <p></p></p>
    */
   inline const Aws::Vector<InputDescription>& GetInputDescriptions() const { return m_inputDescriptions; }
   template <typename InputDescriptionsT = Aws::Vector<InputDescription>>

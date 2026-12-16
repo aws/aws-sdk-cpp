@@ -22,6 +22,10 @@ GuardianAttributes& GuardianAttributes::operator=(JsonView jsonValue) {
     m_optimizedSharedDelivery = FeatureStatusMapper::GetFeatureStatusForName(jsonValue.GetString("OptimizedSharedDelivery"));
     m_optimizedSharedDeliveryHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ActionMode")) {
+    m_actionMode = RecommendationActionModeMapper::GetRecommendationActionModeForName(jsonValue.GetString("ActionMode"));
+    m_actionModeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue GuardianAttributes::Jsonize() const {
 
   if (m_optimizedSharedDeliveryHasBeenSet) {
     payload.WithString("OptimizedSharedDelivery", FeatureStatusMapper::GetNameForFeatureStatus(m_optimizedSharedDelivery));
+  }
+
+  if (m_actionModeHasBeenSet) {
+    payload.WithString("ActionMode", RecommendationActionModeMapper::GetNameForRecommendationActionMode(m_actionMode));
   }
 
   return payload;

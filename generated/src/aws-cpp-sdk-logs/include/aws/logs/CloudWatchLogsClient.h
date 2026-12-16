@@ -2972,7 +2972,7 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * sensitive term specified in either the account-level or the log-group-level
    * policy is masked.</p> </li> <li> <p> <i>Subscription filters</i> — Account-level
    * and log-group-level subscription filters are additive. A log group can have up
-   * to 1 account-level and up to 2 log-group-level subscription filters.</p> </li>
+   * to 1 account-level and up to 5 log-group-level subscription filters.</p> </li>
    * <li> <p> <i>Transformers</i> — A log-group-level transformer overrides the
    * account-level transformer. If a log group has its own transformer, it ignores
    * the account-level transformer policy.</p> </li> <li> <p> <i>Field index
@@ -3081,7 +3081,7 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * each processor applies one type of transformation to the log events ingested
    * into this log group. For more information about the available processors to use
    * in a transformer, see <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
    * Processors that you can use</a>.</p> <p>Having log events in standardized format
    * enables visibility across your applications for your log analysis, reporting,
    * and alarming needs. CloudWatch Logs provides transformation for common log types
@@ -4023,8 +4023,10 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * log group. With subscription filters, you can subscribe to a real-time stream of
    * log events ingested through <a
    * href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html">PutLogEvents</a>
-   * and have them delivered to a specific destination. When log events are sent to
-   * the receiving service, they are Base64 encoded and compressed with the GZIP
+   * and have them delivered to a specific destination. CloudWatch Logs Base64
+   * encodes log events and compresses them with the GZIP format before it sends them
+   * to an Amazon Web Services destination. For an OpenTelemetry Protocol (OTLP)
+   * endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP
    * format.</p> <p>The following destinations are supported for subscription
    * filters:</p> <ul> <li> <p>An Amazon Kinesis data stream belonging to the same
    * account as the subscription filter, for same-account delivery.</p> </li> <li>
@@ -4035,20 +4037,26 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * <li> <p>An Amazon Kinesis Data Firehose delivery stream that belongs to the same
    * account as the subscription filter, for same-account delivery.</p> </li> <li>
    * <p>An Lambda function that belongs to the same account as the subscription
-   * filter, for same-account delivery.</p> </li> </ul> <p>Each log group can have up
-   * to two subscription filters associated with it. If you are updating an existing
+   * filter, for same-account delivery.</p> </li> <li> <p>An HTTPS endpoint that
+   * accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability
+   * platform. Specify it with <code>otlpDestination</code> instead of
+   * <code>destinationArn</code>.</p> </li> </ul> <p>Each log group can have up to
+   * five subscription filters associated with it. If you are updating an existing
    * filter, you must specify the correct name in <code>filterName</code>. </p>
    * <p>Using regular expressions in filter patterns is supported. For these filters,
-   * there is a quotas of quota of two regular expression patterns within a single
-   * filter pattern. There is also a quota of five regular expression patterns per
-   * log group. For more information about using regular expressions in filter
-   * patterns, see <a
+   * there is a quota of two regular expression patterns within a single filter
+   * pattern. There is also a quota of five regular expression patterns per log
+   * group. For more information about using regular expressions in filter patterns,
+   * see <a
    * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html">
    * Filter pattern syntax for metric filters, subscription filters, filter log
    * events, and Live Tail</a>.</p> <p>To perform a
    * <code>PutSubscriptionFilter</code> operation for any destination except a Lambda
-   * function, you must also have the <code>iam:PassRole</code>
-   * permission.</p><p><h3>See Also:</h3>   <a
+   * function or an OTLP endpoint, you must also have the <code>iam:PassRole</code>
+   * permission. For an OTLP endpoint, you don't need <code>iam:PassRole</code>.
+   * Instead, you must also have permission to read the secret referenced in
+   * <code>otlpDestination</code>: <code>secretsmanager:GetSecretValue</code> on the
+   * secret and <code>kms:Decrypt</code> on its key.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutSubscriptionFilter">AWS
    * API Reference</a></p>
    */
@@ -4118,7 +4126,7 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * transformation to the log events ingested into this log group. The processors
    * work one after another, in the order that you list them, like a pipeline. For
    * more information about the available processors to use in a transformer, see <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
    * Processors that you can use</a>.</p> <p>Having log events in standardized format
    * enables visibility across your applications for your log analysis, reporting,
    * and alarming needs. CloudWatch Logs provides transformation for common log types

@@ -15,6 +15,7 @@ namespace Aws {
 namespace Interconnect {
 namespace InterconnectErrorMapper {
 
+static const int CONFLICT_HASH = HashingUtils::HashString("ConflictException");
 static const int SERVICE_QUOTA_EXCEEDED_HASH = HashingUtils::HashString("ServiceQuotaExceededException");
 static const int INTERCONNECT_CLIENT_HASH = HashingUtils::HashString("InterconnectClientException");
 static const int INTERCONNECT_VALIDATION_HASH = HashingUtils::HashString("InterconnectValidationException");
@@ -23,7 +24,9 @@ static const int INTERCONNECT_SERVER_HASH = HashingUtils::HashString("Interconne
 AWSError<CoreErrors> GetErrorForName(const char* errorName) {
   int hashCode = HashingUtils::HashString(errorName);
 
-  if (hashCode == SERVICE_QUOTA_EXCEEDED_HASH) {
+  if (hashCode == CONFLICT_HASH) {
+    return AWSError<CoreErrors>(static_cast<CoreErrors>(InterconnectErrors::CONFLICT), RetryableType::NOT_RETRYABLE);
+  } else if (hashCode == SERVICE_QUOTA_EXCEEDED_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(InterconnectErrors::SERVICE_QUOTA_EXCEEDED), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == INTERCONNECT_CLIENT_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(InterconnectErrors::INTERCONNECT_CLIENT), RetryableType::NOT_RETRYABLE);

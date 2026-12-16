@@ -8,6 +8,7 @@
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/AICapacityReservationConfig.h>
 #include <aws/sagemaker/model/AIRecommendationInstanceType.h>
+#include <aws/sagemaker/model/AIRecommendationResourceLimits.h>
 
 #include <utility>
 
@@ -37,7 +38,7 @@ class AIRecommendationComputeSpec {
   ///@{
   /**
    * <p>The list of instance types to consider for recommendations. You can specify
-   * up to 3 instance types.</p>
+   * up to 3 instance types, each at most once.</p>
    */
   inline const Aws::Vector<AIRecommendationInstanceType>& GetInstanceTypes() const { return m_instanceTypes; }
   inline bool InstanceTypesHasBeenSet() const { return m_instanceTypesHasBeenSet; }
@@ -75,12 +76,36 @@ class AIRecommendationComputeSpec {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Limits on the resources a recommended deployment may use. The service chooses
+   * each candidate's layout within them. Available where numeric performance targets
+   * are enabled. Absent means no limit. These limits cap the recommended
+   * deployment.</p>
+   */
+  inline const AIRecommendationResourceLimits& GetResourceLimits() const { return m_resourceLimits; }
+  inline bool ResourceLimitsHasBeenSet() const { return m_resourceLimitsHasBeenSet; }
+  template <typename ResourceLimitsT = AIRecommendationResourceLimits>
+  void SetResourceLimits(ResourceLimitsT&& value) {
+    m_resourceLimitsHasBeenSet = true;
+    m_resourceLimits = std::forward<ResourceLimitsT>(value);
+  }
+  template <typename ResourceLimitsT = AIRecommendationResourceLimits>
+  AIRecommendationComputeSpec& WithResourceLimits(ResourceLimitsT&& value) {
+    SetResourceLimits(std::forward<ResourceLimitsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<AIRecommendationInstanceType> m_instanceTypes;
 
   AICapacityReservationConfig m_capacityReservationConfig;
+
+  AIRecommendationResourceLimits m_resourceLimits;
   bool m_instanceTypesHasBeenSet = false;
   bool m_capacityReservationConfigHasBeenSet = false;
+  bool m_resourceLimitsHasBeenSet = false;
 };
 
 }  // namespace Model

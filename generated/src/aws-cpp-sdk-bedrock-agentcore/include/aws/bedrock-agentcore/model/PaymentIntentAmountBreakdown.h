@@ -20,8 +20,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>The non-item parts of a payment intent's total. Each amount is optional, must
- * be zero or more, and must be in the same currency as
+ * <p>The parts of a payment intent's total that aren't line items. Each amount is
+ * optional, must be zero or more, and must be in the same currency as
  * <code>totalAmount</code>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentIntentAmountBreakdown">AWS
  * API Reference</a></p>

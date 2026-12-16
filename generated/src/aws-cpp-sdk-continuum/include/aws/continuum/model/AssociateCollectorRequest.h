@@ -35,7 +35,7 @@ class AssociateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the Environment making the association.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -53,14 +53,8 @@ class AssociateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>Caller-provided token that makes retried association requests idempotent. The
-   * first successful request binds the token to the complete Collector ARN, supplied
-   * role, and result for at least 24 hours. During that retry window, reusing it
-   * with a different request fails with ConflictException. A matching replay still
-   * requires the supplied role to have current Collector access. Once authorized, a
-   * matching replay returns the stored result without changing association state.
-   * Revocation can deny a replay; it does not remove the stored association or its
-   * original result.</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure the
+   * idempotency of the request.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
@@ -78,7 +72,7 @@ class AssociateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The ARN of the Collector to associate with this Environment.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector.</p>
    */
   inline const Aws::String& GetCollectorArn() const { return m_collectorArn; }
   inline bool CollectorArnHasBeenSet() const { return m_collectorArnHasBeenSet; }
@@ -96,11 +90,7 @@ class AssociateCollectorRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>IAM role in the Environment account that Continuum assumes before authorizing
-   * access to associated Collector inventory. Every association, including a
-   * same-account association, requires this role. The supplied ARN replaces the
-   * Environment's previously stored role. The customer is responsible for granting
-   * the role access to every Collector that should contribute data.</p>
+   * <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
    */
   inline const Aws::String& GetCollectorDataAccessRoleArn() const { return m_collectorDataAccessRoleArn; }
   inline bool CollectorDataAccessRoleArnHasBeenSet() const { return m_collectorDataAccessRoleArnHasBeenSet; }

@@ -27,6 +27,10 @@ static const int PROFESSIONAL_SERVICES_HASH = HashingUtils::HashString("PROFESSI
 static const int SAAS_HASH = HashingUtils::HashString("SAAS");
 static const int SAGEMAKER_ALGORITHM_HASH = HashingUtils::HashString("SAGEMAKER_ALGORITHM");
 static const int SAGEMAKER_MODEL_HASH = HashingUtils::HashString("SAGEMAKER_MODEL");
+static const int RTB_MODULE_HASH = HashingUtils::HashString("RTB_MODULE");
+static const int ECR_PUBLIC_HASH = HashingUtils::HashString("ECR_PUBLIC");
+static const int DATA_AS_A_SERVICE_HASH = HashingUtils::HashString("DATA_AS_A_SERVICE");
+static const int AWS_VPC_SSE_CONNECT_HASH = HashingUtils::HashString("AWS_VPC_SSE_CONNECT");
 
 FulfillmentOptionType GetFulfillmentOptionTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -54,6 +58,14 @@ FulfillmentOptionType GetFulfillmentOptionTypeForName(const Aws::String& name) {
     return FulfillmentOptionType::SAGEMAKER_ALGORITHM;
   } else if (hashCode == SAGEMAKER_MODEL_HASH) {
     return FulfillmentOptionType::SAGEMAKER_MODEL;
+  } else if (hashCode == RTB_MODULE_HASH) {
+    return FulfillmentOptionType::RTB_MODULE;
+  } else if (hashCode == ECR_PUBLIC_HASH) {
+    return FulfillmentOptionType::ECR_PUBLIC;
+  } else if (hashCode == DATA_AS_A_SERVICE_HASH) {
+    return FulfillmentOptionType::DATA_AS_A_SERVICE;
+  } else if (hashCode == AWS_VPC_SSE_CONNECT_HASH) {
+    return FulfillmentOptionType::AWS_VPC_SSE_CONNECT;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -92,6 +104,14 @@ Aws::String GetNameForFulfillmentOptionType(FulfillmentOptionType enumValue) {
       return "SAGEMAKER_ALGORITHM";
     case FulfillmentOptionType::SAGEMAKER_MODEL:
       return "SAGEMAKER_MODEL";
+    case FulfillmentOptionType::RTB_MODULE:
+      return "RTB_MODULE";
+    case FulfillmentOptionType::ECR_PUBLIC:
+      return "ECR_PUBLIC";
+    case FulfillmentOptionType::DATA_AS_A_SERVICE:
+      return "DATA_AS_A_SERVICE";
+    case FulfillmentOptionType::AWS_VPC_SSE_CONNECT:
+      return "AWS_VPC_SSE_CONNECT";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -7,6 +7,7 @@
 #include <aws/connect/ConnectRequest.h>
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/AgentConfig.h>
+#include <aws/connect/model/ChannelsConfig.h>
 #include <aws/connect/model/SignInConfig.h>
 #include <aws/connect/model/TelephonyConfig.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -106,6 +107,33 @@ class UpdateTrafficDistributionRequest : public ConnectRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies the distribution of every channel, including queued callbacks, in
+   * one request. If you also include <code>TelephonyConfig</code>,
+   * <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that
+   * distribution for its channel and applies <code>ChannelsConfig</code> to the
+   * remaining channels.</p> <p>Use <code>ChannelsConfig</code> to shift customer
+   * first callbacks between Regions. It doesn't affect agent first callbacks. You
+   * can use it only on a default <code>TrafficDistributionGroup</code>. If you call
+   * <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a
+   * non-default <code>TrafficDistributionGroup</code>, you get an
+   * <code>InvalidRequestException</code>.</p>
+   */
+  inline const ChannelsConfig& GetChannelsConfig() const { return m_channelsConfig; }
+  inline bool ChannelsConfigHasBeenSet() const { return m_channelsConfigHasBeenSet; }
+  template <typename ChannelsConfigT = ChannelsConfig>
+  void SetChannelsConfig(ChannelsConfigT&& value) {
+    m_channelsConfigHasBeenSet = true;
+    m_channelsConfig = std::forward<ChannelsConfigT>(value);
+  }
+  template <typename ChannelsConfigT = ChannelsConfig>
+  UpdateTrafficDistributionRequest& WithChannelsConfig(ChannelsConfigT&& value) {
+    SetChannelsConfig(std::forward<ChannelsConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
 
@@ -114,10 +142,13 @@ class UpdateTrafficDistributionRequest : public ConnectRequest {
   SignInConfig m_signInConfig;
 
   AgentConfig m_agentConfig;
+
+  ChannelsConfig m_channelsConfig;
   bool m_idHasBeenSet = false;
   bool m_telephonyConfigHasBeenSet = false;
   bool m_signInConfigHasBeenSet = false;
   bool m_agentConfigHasBeenSet = false;
+  bool m_channelsConfigHasBeenSet = false;
 };
 
 }  // namespace Model

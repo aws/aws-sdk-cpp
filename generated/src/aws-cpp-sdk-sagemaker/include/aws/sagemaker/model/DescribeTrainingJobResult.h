@@ -16,6 +16,7 @@
 #include <aws/sagemaker/model/DebugHookConfig.h>
 #include <aws/sagemaker/model/DebugRuleConfiguration.h>
 #include <aws/sagemaker/model/DebugRuleEvaluationStatus.h>
+#include <aws/sagemaker/model/DetailedObservabilityConfig.h>
 #include <aws/sagemaker/model/ExperimentConfig.h>
 #include <aws/sagemaker/model/InfraCheckConfig.h>
 #include <aws/sagemaker/model/MetricData.h>
@@ -1043,6 +1044,23 @@ class DescribeTrainingJobResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The detailed metrics configuration of the training job.</p>
+   */
+  inline const DetailedObservabilityConfig& GetDetailedObservabilityConfig() const { return m_detailedObservabilityConfig; }
+  template <typename DetailedObservabilityConfigT = DetailedObservabilityConfig>
+  void SetDetailedObservabilityConfig(DetailedObservabilityConfigT&& value) {
+    m_detailedObservabilityConfigHasBeenSet = true;
+    m_detailedObservabilityConfig = std::forward<DetailedObservabilityConfigT>(value);
+  }
+  template <typename DetailedObservabilityConfigT = DetailedObservabilityConfig>
+  DescribeTrainingJobResult& WithDetailedObservabilityConfig(DetailedObservabilityConfigT&& value) {
+    SetDetailedObservabilityConfig(std::forward<DetailedObservabilityConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -1159,6 +1177,8 @@ class DescribeTrainingJobResult {
 
   Aws::String m_outputModelPackageArn;
 
+  DetailedObservabilityConfig m_detailedObservabilityConfig;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_trainingJobNameHasBeenSet = false;
@@ -1211,6 +1231,7 @@ class DescribeTrainingJobResult {
   bool m_mlflowDetailsHasBeenSet = false;
   bool m_progressInfoHasBeenSet = false;
   bool m_outputModelPackageArnHasBeenSet = false;
+  bool m_detailedObservabilityConfigHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

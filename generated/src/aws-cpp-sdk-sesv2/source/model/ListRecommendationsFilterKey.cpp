@@ -19,6 +19,7 @@ static const int TYPE_HASH = HashingUtils::HashString("TYPE");
 static const int IMPACT_HASH = HashingUtils::HashString("IMPACT");
 static const int STATUS_HASH = HashingUtils::HashString("STATUS");
 static const int RESOURCE_ARN_HASH = HashingUtils::HashString("RESOURCE_ARN");
+static const int VITAL_HASH = HashingUtils::HashString("VITAL");
 
 ListRecommendationsFilterKey GetListRecommendationsFilterKeyForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ ListRecommendationsFilterKey GetListRecommendationsFilterKeyForName(const Aws::S
     return ListRecommendationsFilterKey::STATUS;
   } else if (hashCode == RESOURCE_ARN_HASH) {
     return ListRecommendationsFilterKey::RESOURCE_ARN;
+  } else if (hashCode == VITAL_HASH) {
+    return ListRecommendationsFilterKey::VITAL;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForListRecommendationsFilterKey(ListRecommendationsFilterKey 
       return "STATUS";
     case ListRecommendationsFilterKey::RESOURCE_ARN:
       return "RESOURCE_ARN";
+    case ListRecommendationsFilterKey::VITAL:
+      return "VITAL";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

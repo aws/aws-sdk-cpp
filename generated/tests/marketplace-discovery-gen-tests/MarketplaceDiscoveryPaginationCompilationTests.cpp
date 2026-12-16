@@ -9,6 +9,7 @@
 #include <aws/marketplace-discovery/MarketplaceDiscoveryClientPagination.h>
 #include <aws/marketplace-discovery/MarketplaceDiscoveryPaginationBase.h>
 #include <aws/marketplace-discovery/model/GetOfferTermsPaginationTraits.h>
+#include <aws/marketplace-discovery/model/GetPrincipalOfferTermsPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListPurchaseOptionsPaginationTraits.h>
 #include <aws/marketplace-discovery/model/SearchListingsPaginationTraits.h>
 #include <aws/marketplace-discovery/model/ListFulfillmentOptionsPaginationTraits.h>

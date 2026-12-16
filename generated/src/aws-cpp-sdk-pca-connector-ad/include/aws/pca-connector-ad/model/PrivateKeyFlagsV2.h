@@ -35,22 +35,6 @@ class PrivateKeyFlagsV2 {
 
   ///@{
   /**
-   * <p>Defines the minimum client compatibility.</p>
-   */
-  inline ClientCompatibilityV2 GetClientVersion() const { return m_clientVersion; }
-  inline bool ClientVersionHasBeenSet() const { return m_clientVersionHasBeenSet; }
-  inline void SetClientVersion(ClientCompatibilityV2 value) {
-    m_clientVersionHasBeenSet = true;
-    m_clientVersion = value;
-  }
-  inline PrivateKeyFlagsV2& WithClientVersion(ClientCompatibilityV2 value) {
-    SetClientVersion(value);
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Allows the private key to be exported.</p>
    */
   inline bool GetExportableKey() const { return m_exportableKey; }
@@ -80,15 +64,31 @@ class PrivateKeyFlagsV2 {
     return *this;
   }
   ///@}
- private:
-  ClientCompatibilityV2 m_clientVersion{ClientCompatibilityV2::NOT_SET};
 
+  ///@{
+  /**
+   * <p>Defines the minimum client compatibility.</p>
+   */
+  inline ClientCompatibilityV2 GetClientVersion() const { return m_clientVersion; }
+  inline bool ClientVersionHasBeenSet() const { return m_clientVersionHasBeenSet; }
+  inline void SetClientVersion(ClientCompatibilityV2 value) {
+    m_clientVersionHasBeenSet = true;
+    m_clientVersion = value;
+  }
+  inline PrivateKeyFlagsV2& WithClientVersion(ClientCompatibilityV2 value) {
+    SetClientVersion(value);
+    return *this;
+  }
+  ///@}
+ private:
   bool m_exportableKey{false};
 
   bool m_strongKeyProtectionRequired{false};
-  bool m_clientVersionHasBeenSet = false;
+
+  ClientCompatibilityV2 m_clientVersion{ClientCompatibilityV2::NOT_SET};
   bool m_exportableKeyHasBeenSet = false;
   bool m_strongKeyProtectionRequiredHasBeenSet = false;
+  bool m_clientVersionHasBeenSet = false;
 };
 
 }  // namespace Model

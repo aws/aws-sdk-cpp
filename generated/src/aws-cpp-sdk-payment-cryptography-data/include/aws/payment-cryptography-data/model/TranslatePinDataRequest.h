@@ -9,6 +9,8 @@
 #include <aws/payment-cryptography-data/PaymentCryptographyData_EXPORTS.h>
 #include <aws/payment-cryptography-data/model/As2805PekDerivationAttributes.h>
 #include <aws/payment-cryptography-data/model/DukptDerivationAttributes.h>
+#include <aws/payment-cryptography-data/model/IncomingZkaPekDerivationAttributes.h>
+#include <aws/payment-cryptography-data/model/OutgoingZkaPekDerivationAttributes.h>
 #include <aws/payment-cryptography-data/model/TranslationIsoFormats.h>
 #include <aws/payment-cryptography-data/model/WrappedKey.h>
 
@@ -35,9 +37,9 @@ class TranslatePinDataRequest : public PaymentCryptographyDataRequest {
   ///@{
   /**
    * <p>The <code>keyARN</code> of the encryption key under which incoming PIN block
-   * data is encrypted. This key type can be PEK or BDK.</p> <p>For dynamic keys, it
-   * is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the
-   * <code>keyARN</code> of the asymmetric ECC key.</p>
+   * data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.</p> <p>For
+   * dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For
+   * ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
    */
   inline const Aws::String& GetIncomingKeyIdentifier() const { return m_incomingKeyIdentifier; }
   inline bool IncomingKeyIdentifierHasBeenSet() const { return m_incomingKeyIdentifierHasBeenSet; }
@@ -56,8 +58,8 @@ class TranslatePinDataRequest : public PaymentCryptographyDataRequest {
   ///@{
   /**
    * <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN
-   * block data. This key type can be PEK or BDK.</p> <p>For ECDH, it is the
-   * <code>keyARN</code> of the asymmetric ECC key.</p>
+   * block data. This key type can be PEK, BDK, or DK (ZKA) key.</p> <p>For ECDH, it
+   * is the <code>keyARN</code> of the asymmetric ECC key.</p>
    */
   inline const Aws::String& GetOutgoingKeyIdentifier() const { return m_outgoingKeyIdentifier; }
   inline bool OutgoingKeyIdentifierHasBeenSet() const { return m_outgoingKeyIdentifierHasBeenSet; }
@@ -224,6 +226,46 @@ class TranslatePinDataRequest : public PaymentCryptographyDataRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The attributes and values to use for incoming DK (ZKA) key for PIN block
+   * translation. These attributes are required when the incoming key is a DK (ZKA)
+   * key, and you can't use them with any other incoming key.</p>
+   */
+  inline const IncomingZkaPekDerivationAttributes& GetIncomingZkaAttributes() const { return m_incomingZkaAttributes; }
+  inline bool IncomingZkaAttributesHasBeenSet() const { return m_incomingZkaAttributesHasBeenSet; }
+  template <typename IncomingZkaAttributesT = IncomingZkaPekDerivationAttributes>
+  void SetIncomingZkaAttributes(IncomingZkaAttributesT&& value) {
+    m_incomingZkaAttributesHasBeenSet = true;
+    m_incomingZkaAttributes = std::forward<IncomingZkaAttributesT>(value);
+  }
+  template <typename IncomingZkaAttributesT = IncomingZkaPekDerivationAttributes>
+  TranslatePinDataRequest& WithIncomingZkaAttributes(IncomingZkaAttributesT&& value) {
+    SetIncomingZkaAttributes(std::forward<IncomingZkaAttributesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The attributes and values to use for outgoing DK (ZKA) key after PIN block
+   * translation. These attributes are optional, and you can use them only when the
+   * outgoing key is a DK (ZKA) key.</p>
+   */
+  inline const OutgoingZkaPekDerivationAttributes& GetOutgoingZkaAttributes() const { return m_outgoingZkaAttributes; }
+  inline bool OutgoingZkaAttributesHasBeenSet() const { return m_outgoingZkaAttributesHasBeenSet; }
+  template <typename OutgoingZkaAttributesT = OutgoingZkaPekDerivationAttributes>
+  void SetOutgoingZkaAttributes(OutgoingZkaAttributesT&& value) {
+    m_outgoingZkaAttributesHasBeenSet = true;
+    m_outgoingZkaAttributes = std::forward<OutgoingZkaAttributesT>(value);
+  }
+  template <typename OutgoingZkaAttributesT = OutgoingZkaPekDerivationAttributes>
+  TranslatePinDataRequest& WithOutgoingZkaAttributes(OutgoingZkaAttributesT&& value) {
+    SetOutgoingZkaAttributes(std::forward<OutgoingZkaAttributesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_incomingKeyIdentifier;
 
@@ -244,6 +286,10 @@ class TranslatePinDataRequest : public PaymentCryptographyDataRequest {
   WrappedKey m_outgoingWrappedKey;
 
   As2805PekDerivationAttributes m_incomingAs2805Attributes;
+
+  IncomingZkaPekDerivationAttributes m_incomingZkaAttributes;
+
+  OutgoingZkaPekDerivationAttributes m_outgoingZkaAttributes;
   bool m_incomingKeyIdentifierHasBeenSet = false;
   bool m_outgoingKeyIdentifierHasBeenSet = false;
   bool m_incomingTranslationAttributesHasBeenSet = false;
@@ -254,6 +300,8 @@ class TranslatePinDataRequest : public PaymentCryptographyDataRequest {
   bool m_incomingWrappedKeyHasBeenSet = false;
   bool m_outgoingWrappedKeyHasBeenSet = false;
   bool m_incomingAs2805AttributesHasBeenSet = false;
+  bool m_incomingZkaAttributesHasBeenSet = false;
+  bool m_outgoingZkaAttributesHasBeenSet = false;
 };
 
 }  // namespace Model

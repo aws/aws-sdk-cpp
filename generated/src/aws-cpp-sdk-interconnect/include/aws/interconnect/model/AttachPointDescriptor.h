@@ -35,9 +35,9 @@ class AttachPointDescriptor {
 
   ///@{
   /**
-   * <p>The type of this AttachPoint, which will dictate the syntax of the
-   * identifier.</p> <p>Current types include:</p> <ul> <li> <p>ARN</p> </li> <li>
-   * <p>DirectConnect Gateway</p> </li> </ul>
+   * <p>The type of identifier for the AttachPoint, which will dictate the syntax of
+   * the identifier.</p> <p>Current types include:</p> <ul> <li> <p>ARN</p> </li>
+   * <li> <p>DirectConnect Gateway</p> </li> </ul>
    */
   inline AttachPointType GetType() const { return m_type; }
   inline bool TypeHasBeenSet() const { return m_typeHasBeenSet; }

@@ -20,8 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Complete configuration for the IAM role Continuum assumes to collect
- * Kubernetes cluster metadata.</p><p><h3>See Also:</h3>   <a
+ * <p>The kubernetes Cluster Role Configuration.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/KubernetesClusterRoleConfiguration">AWS
  * API Reference</a></p>
  */
@@ -34,7 +33,7 @@ class KubernetesClusterRoleConfiguration {
 
   ///@{
   /**
-   * <p>IAM role the authenticated caller passes to Continuum.</p>
+   * <p>The Amazon Resource Name (ARN) of the role.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
@@ -52,9 +51,7 @@ class KubernetesClusterRoleConfiguration {
 
   ///@{
   /**
-   * <p>Optional external ID Continuum supplies when assuming roleArn. This must
-   * match the role trust policy when configured and does not replace the caller's
-   * iam:PassRole permission.</p>
+   * <p>The identifier of the external.</p>
    */
   inline const Aws::String& GetExternalId() const { return m_externalId; }
   inline bool ExternalIdHasBeenSet() const { return m_externalIdHasBeenSet; }

@@ -40,6 +40,7 @@ static const int AWS_Bedrock_KnowledgeBase_HASH = HashingUtils::HashString("AWS:
 static const int AWS_XRay_TransactionSearchConfig_HASH = HashingUtils::HashString("AWS::XRay::TransactionSearchConfig");
 static const int AWS_CloudWatchOmni_HASH = HashingUtils::HashString("AWS::CloudWatchOmni");
 static const int AWS_NetworkFirewall_Firewall_HASH = HashingUtils::HashString("AWS::NetworkFirewall::Firewall");
+static const int AWS_Config_ConfigurationRecorder_HASH = HashingUtils::HashString("AWS::Config::ConfigurationRecorder");
 
 ResourceType GetResourceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -93,6 +94,8 @@ ResourceType GetResourceTypeForName(const Aws::String& name) {
     return ResourceType::AWS_CloudWatchOmni;
   } else if (hashCode == AWS_NetworkFirewall_Firewall_HASH) {
     return ResourceType::AWS_NetworkFirewall_Firewall;
+  } else if (hashCode == AWS_Config_ConfigurationRecorder_HASH) {
+    return ResourceType::AWS_Config_ConfigurationRecorder;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -157,6 +160,8 @@ Aws::String GetNameForResourceType(ResourceType enumValue) {
       return "AWS::CloudWatchOmni";
     case ResourceType::AWS_NetworkFirewall_Firewall:
       return "AWS::NetworkFirewall::Firewall";
+    case ResourceType::AWS_Config_ConfigurationRecorder:
+      return "AWS::Config::ConfigurationRecorder";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -90,7 +90,7 @@ public:
         ss << Aws::Auth::GetConfigProfileFilename() + "_blah" << std::this_thread::get_id();
         m_configFilename = ss.str();
 
-        SaveEnvironmentVariable("AWS_CONFIG");
+        SaveEnvironmentVariable("AWS_CONFIG_FILE");
         Aws::Environment::SetEnv("AWS_CONFIG_FILE", m_configFilename.c_str(), 1);
     }
 
@@ -695,5 +695,50 @@ TEST_F(STSProfileCredentialsProviderTest, ShouldRefreshCredentialsNearExpiry)
     ASSERT_EQ(expiryTime, actualCredentials.GetExpiration());
     //should have called refresh
     ASSERT_EQ(2, stsCallCounter);
+}
+
+// A failed refresh must keep serving the cached credentials under a backoff (static stability), instead of
+// overwriting them with empty credentials and sending unsigned requests.
+TEST_F(STSProfileCredentialsProviderTest, FailedRefreshServesCachedCredentials) {
+  Aws::OFStream configFile{m_configFilename.c_str(), Aws::OFStream::out | Aws::OFStream::trunc};
+  configFile << std::endl;
+  configFile << "[default]" << std::endl;
+  configFile << "source_profile = other" << std::endl;
+  configFile << "role_arn = " << ROLE_ARN_1 << std::endl;
+  configFile << std::endl;
+  configFile << " [profile other]" << std::endl;
+  configFile << "aws_access_key_id = " << ACCESS_KEY_ID_1 << std::endl;
+  configFile << "aws_secret_access_key = " << SECRET_ACCESS_KEY_ID_1 << std::endl;
+  configFile.close();
+  Aws::Config::ReloadCachedConfigFile();
+
+  // Short-lived credentials so the second call falls in the refresh window and attempts a refresh.
+  const DateTime expiryTime{DateTime::Now() + std::chrono::seconds(5)};
+  Model::Credentials stsCredentials;
+  stsCredentials.WithAccessKeyId(ACCESS_KEY_ID_2)
+      .WithSecretAccessKey(SECRET_ACCESS_KEY_ID_2)
+      .WithSessionToken(SESSION_TOKEN)
+      .WithExpiration(expiryTime);
+  Model::AssumeRoleResult mockResult;
+  mockResult.SetCredentials(stsCredentials);
+
+  Aws::UniquePtr<MockSTSClient> stsClient;
+  std::once_flag stsClientInitialized;
+  STSProfileCredentialsProvider credsProvider("default", std::chrono::minutes(60), [&](const AWSCredentials& creds) {
+    std::call_once(stsClientInitialized, [&] {
+      stsClient = Aws::MakeUnique<MockSTSClient>(CLASS_TAG, creds);
+      stsClient->MockAssumeRole(mockResult);  // first AssumeRole succeeds; later ones return an STS error
+    });
+    return stsClient.get();
+  });
+
+  const auto first = credsProvider.GetAWSCredentials();
+  ASSERT_STREQ(ACCESS_KEY_ID_2, first.GetAWSAccessKeyId().c_str());
+
+  // The refresh now fails (the mock has no more successful outcomes). Static stability keeps serving the
+  // cached credentials rather than returning empty ones.
+  const auto second = credsProvider.GetAWSCredentials();
+  ASSERT_FALSE(second.IsEmpty());
+  ASSERT_STREQ(ACCESS_KEY_ID_2, second.GetAWSAccessKeyId().c_str());
 }
 } // namespace

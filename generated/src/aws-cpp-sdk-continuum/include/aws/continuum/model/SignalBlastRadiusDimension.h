@@ -36,8 +36,7 @@ class SignalBlastRadiusDimension {
 
   ///@{
   /**
-   * <p>How far the consequences reach. Absent when the producer reported a value
-   * with no mapping yet.</p>
+   * <p>The value.</p>
    */
   inline SignalBlastRadius GetValue() const { return m_value; }
   inline bool ValueHasBeenSet() const { return m_valueHasBeenSet; }
@@ -53,7 +52,7 @@ class SignalBlastRadiusDimension {
 
   ///@{
   /**
-   * <p>Where the producer's determination came from.</p>
+   * <p>The basis.</p>
    */
   inline SignalBasis GetBasis() const { return m_basis; }
   inline bool BasisHasBeenSet() const { return m_basisHasBeenSet; }
@@ -69,7 +68,7 @@ class SignalBlastRadiusDimension {
 
   ///@{
   /**
-   * <p>The producer's explanation.</p>
+   * <p>The reason.</p>
    */
   inline const Aws::String& GetReason() const { return m_reason; }
   inline bool ReasonHasBeenSet() const { return m_reasonHasBeenSet; }
@@ -87,7 +86,7 @@ class SignalBlastRadiusDimension {
 
   ///@{
   /**
-   * <p>What the producer could not determine, when anything was missing.</p>
+   * <p>The missing Info.</p>
    */
   inline const Aws::String& GetMissingInfo() const { return m_missingInfo; }
   inline bool MissingInfoHasBeenSet() const { return m_missingInfoHasBeenSet; }

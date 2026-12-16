@@ -215,6 +215,22 @@ class GetServiceResult {
 
   ///@{
   /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can
+   * take before VPC Lattice ends it.</p>
+   */
+  inline int GetMaxRequestDurationSeconds() const { return m_maxRequestDurationSeconds; }
+  inline void SetMaxRequestDurationSeconds(int value) {
+    m_maxRequestDurationSecondsHasBeenSet = true;
+    m_maxRequestDurationSeconds = value;
+  }
+  inline GetServiceResult& WithMaxRequestDurationSeconds(int value) {
+    SetMaxRequestDurationSeconds(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The failure code.</p>
    */
   inline const Aws::String& GetFailureCode() const { return m_failureCode; }
@@ -286,6 +302,8 @@ class GetServiceResult {
 
   int m_idleTimeoutSeconds{0};
 
+  int m_maxRequestDurationSeconds{0};
+
   Aws::String m_failureCode;
 
   Aws::String m_failureMessage;
@@ -303,6 +321,7 @@ class GetServiceResult {
   bool m_statusHasBeenSet = false;
   bool m_authTypeHasBeenSet = false;
   bool m_idleTimeoutSecondsHasBeenSet = false;
+  bool m_maxRequestDurationSecondsHasBeenSet = false;
   bool m_failureCodeHasBeenSet = false;
   bool m_failureMessageHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;

@@ -18,7 +18,25 @@ namespace Continuum {
 /**
  * <p>AWS Continuum finds, validates, prioritizes, and remediates code
  * vulnerabilities across the source repositories and AWS resources in your
- * environments.</p>
+ * environments. Continuum ingests security findings, confirms which ones are
+ * genuinely exploitable, ranks them by risk, and produces patches you can review
+ * and apply.</p> <p>An <i>environment</i> is the unit of analysis in AWS
+ * Continuum. It brings together the code sources you select from your
+ * integrations, an operating policy that governs scanning and patch creation, and
+ * the state of the work Continuum performs. An <i>integration</i> connects an
+ * environment to an external source provider, such as GitHub or Amazon S3. A
+ * <i>collector</i> registers AWS Config in your account and forwards
+ * infrastructure state to the environments it is associated with.</p> <p>As
+ * Continuum processes an environment, it records <i>scans</i>, <i>findings</i>,
+ * and <i>issues</i>. A scan builds the selected source and analyzes it. A finding
+ * is a single reported vulnerability, which Continuum validates for
+ * exploitability. A confirmed finding is promoted into an issue, a remediation
+ * work item that carries severity, validation evidence, and the patches Continuum
+ * produces to resolve it.</p> <p>This API reference describes the operations and
+ * data types for AWS Continuum.</p> <p>For more information, see the <a
+ * href="https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html">AWS
+ * Continuum User Guide</a>. For information about service quotas, see <a
+ * href="https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html">Quotas</a>.</p>
  */
 class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
                                           public Aws::Client::ClientWithAsyncTemplateMethods<ContinuumClient>,
@@ -109,6 +127,227 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void AssociateCollectorAsync(const AssociateCollectorRequestT& request, const AssociateCollectorResponseReceivedHandler& handler,
                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::AssociateCollector, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes multiple penetration tests in a single request.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchDeletePentests">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchDeletePentestsOutcome BatchDeletePentests(const Model::BatchDeletePentestsRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchDeletePentests that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchDeletePentestsRequestT = Model::BatchDeletePentestsRequest>
+  Model::BatchDeletePentestsOutcomeCallable BatchDeletePentestsCallable(const BatchDeletePentestsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchDeletePentests, request);
+  }
+
+  /**
+   * An Async wrapper for BatchDeletePentests that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename BatchDeletePentestsRequestT = Model::BatchDeletePentestsRequest>
+  void BatchDeletePentestsAsync(const BatchDeletePentestsRequestT& request, const BatchDeletePentestsResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchDeletePentests, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves multiple security testing findings in a single
+   * request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestFindings">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetPentestFindingsOutcome BatchGetPentestFindings(const Model::BatchGetPentestFindingsRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetPentestFindings that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetPentestFindingsRequestT = Model::BatchGetPentestFindingsRequest>
+  Model::BatchGetPentestFindingsOutcomeCallable BatchGetPentestFindingsCallable(const BatchGetPentestFindingsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchGetPentestFindings, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetPentestFindings that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetPentestFindingsRequestT = Model::BatchGetPentestFindingsRequest>
+  void BatchGetPentestFindingsAsync(const BatchGetPentestFindingsRequestT& request,
+                                    const BatchGetPentestFindingsResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchGetPentestFindings, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves multiple security testing tasks for a pentest job in a single
+   * request.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobTasks">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetPentestJobTasksOutcome BatchGetPentestJobTasks(const Model::BatchGetPentestJobTasksRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetPentestJobTasks that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetPentestJobTasksRequestT = Model::BatchGetPentestJobTasksRequest>
+  Model::BatchGetPentestJobTasksOutcomeCallable BatchGetPentestJobTasksCallable(const BatchGetPentestJobTasksRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchGetPentestJobTasks, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetPentestJobTasks that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetPentestJobTasksRequestT = Model::BatchGetPentestJobTasksRequest>
+  void BatchGetPentestJobTasksAsync(const BatchGetPentestJobTasksRequestT& request,
+                                    const BatchGetPentestJobTasksResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchGetPentestJobTasks, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves multiple security testing jobs in a single request.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobs">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetPentestJobsOutcome BatchGetPentestJobs(const Model::BatchGetPentestJobsRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetPentestJobs that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetPentestJobsRequestT = Model::BatchGetPentestJobsRequest>
+  Model::BatchGetPentestJobsOutcomeCallable BatchGetPentestJobsCallable(const BatchGetPentestJobsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchGetPentestJobs, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetPentestJobs that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename BatchGetPentestJobsRequestT = Model::BatchGetPentestJobsRequest>
+  void BatchGetPentestJobsAsync(const BatchGetPentestJobsRequestT& request, const BatchGetPentestJobsResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchGetPentestJobs, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves details for one or more pentest threat model runs.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreatModelRuns">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetPentestThreatModelRunsOutcome BatchGetPentestThreatModelRuns(
+      const Model::BatchGetPentestThreatModelRunsRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetPentestThreatModelRuns that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename BatchGetPentestThreatModelRunsRequestT = Model::BatchGetPentestThreatModelRunsRequest>
+  Model::BatchGetPentestThreatModelRunsOutcomeCallable BatchGetPentestThreatModelRunsCallable(
+      const BatchGetPentestThreatModelRunsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchGetPentestThreatModelRuns, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetPentestThreatModelRuns that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename BatchGetPentestThreatModelRunsRequestT = Model::BatchGetPentestThreatModelRunsRequest>
+  void BatchGetPentestThreatModelRunsAsync(const BatchGetPentestThreatModelRunsRequestT& request,
+                                           const BatchGetPentestThreatModelRunsResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchGetPentestThreatModelRuns, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves details for one or more threats.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreats">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetPentestThreatsOutcome BatchGetPentestThreats(const Model::BatchGetPentestThreatsRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetPentestThreats that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetPentestThreatsRequestT = Model::BatchGetPentestThreatsRequest>
+  Model::BatchGetPentestThreatsOutcomeCallable BatchGetPentestThreatsCallable(const BatchGetPentestThreatsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchGetPentestThreats, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetPentestThreats that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetPentestThreatsRequestT = Model::BatchGetPentestThreatsRequest>
+  void BatchGetPentestThreatsAsync(const BatchGetPentestThreatsRequestT& request,
+                                   const BatchGetPentestThreatsResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchGetPentestThreats, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves multiple penetration tests in a single request.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentests">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetPentestsOutcome BatchGetPentests(const Model::BatchGetPentestsRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetPentests that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetPentestsRequestT = Model::BatchGetPentestsRequest>
+  Model::BatchGetPentestsOutcomeCallable BatchGetPentestsCallable(const BatchGetPentestsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchGetPentests, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetPentests that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename BatchGetPentestsRequestT = Model::BatchGetPentestsRequest>
+  void BatchGetPentestsAsync(const BatchGetPentestsRequestT& request, const BatchGetPentestsResponseReceivedHandler& handler,
+                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchGetPentests, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves multiple target domains in a single request.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetTargetDomains">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetTargetDomainsOutcome BatchGetTargetDomains(const Model::BatchGetTargetDomainsRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetTargetDomains that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename BatchGetTargetDomainsRequestT = Model::BatchGetTargetDomainsRequest>
+  Model::BatchGetTargetDomainsOutcomeCallable BatchGetTargetDomainsCallable(const BatchGetTargetDomainsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::BatchGetTargetDomains, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetTargetDomains that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename BatchGetTargetDomainsRequestT = Model::BatchGetTargetDomainsRequest>
+  void BatchGetTargetDomainsAsync(const BatchGetTargetDomainsRequestT& request, const BatchGetTargetDomainsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::BatchGetTargetDomains, request, handler, context);
   }
 
   /**
@@ -241,9 +480,23 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda
-   * forwards the API Gateway event (customer identity + FAS) to HoFES, which
-   * executes this operation.</p><p><h3>See Also:</h3>   <a
+   * <p>Creates a new integration with an external source provider. Repeating an
+   * identical request with the same clientToken returns the original integrationId,
+   * integrationArn, and createdAt. Token records are retained for eight hours after
+   * success or terminal failure, including after the integration is deleted;
+   * replaying a deleted integration's token does not recreate it. An identical
+   * request with a retained terminal failure returns the recorded error.</p>
+   * <p>Reusing a token with different parameters returns ValidationException. A
+   * fresh token starts a new create attempt; if the name is already owned by another
+   * integration, ConflictException includes that integration's identifier. An
+   * attempt still in progress may return ThrottlingException with retryAfterSeconds
+   * set to 1; retry with the same token and identical parameters.</p> <p>GitHub
+   * authorization codes are single use. Retry an unresolved attempt with its
+   * original token and unchanged parameters first. If the service reports a terminal
+   * failure, an expired attempt, or a successful token exchange whose integration
+   * could not be saved, restart GitHub authorization with a fresh token and
+   * authorization code. The service does not checkpoint provider results for
+   * recovery by another request.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegration">AWS
    * API Reference</a></p>
    */
@@ -295,6 +548,31 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void CreatePackageDecisionAsync(const CreatePackageDecisionRequestT& request, const CreatePackageDecisionResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::CreatePackageDecision, request, handler, context);
+  }
+
+  /**
+   * <p>Creates a new penetration test configuration.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePentest">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreatePentestOutcome CreatePentest(const Model::CreatePentestRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreatePentest that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename CreatePentestRequestT = Model::CreatePentestRequest>
+  Model::CreatePentestOutcomeCallable CreatePentestCallable(const CreatePentestRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::CreatePentest, request);
+  }
+
+  /**
+   * An Async wrapper for CreatePentest that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename CreatePentestRequestT = Model::CreatePentestRequest>
+  void CreatePentestAsync(const CreatePentestRequestT& request, const CreatePentestResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::CreatePentest, request, handler, context);
   }
 
   /**
@@ -359,6 +637,32 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates a target domain.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateTargetDomain">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateTargetDomainOutcome CreateTargetDomain(const Model::CreateTargetDomainRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateTargetDomain that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateTargetDomainRequestT = Model::CreateTargetDomainRequest>
+  Model::CreateTargetDomainOutcomeCallable CreateTargetDomainCallable(const CreateTargetDomainRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::CreateTargetDomain, request);
+  }
+
+  /**
+   * An Async wrapper for CreateTargetDomain that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateTargetDomainRequestT = Model::CreateTargetDomainRequest>
+  void CreateTargetDomainAsync(const CreateTargetDomainRequestT& request, const CreateTargetDomainResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::CreateTargetDomain, request, handler, context);
+  }
+
+  /**
    * <p>Deletes the Collector for the caller's account. The Collector first enters
    * PENDING_DELETION, then the service removes its schedule, AWS Config
    * service-linked recorder, versioned S3 bucket, KMS key, and persisted
@@ -414,8 +718,12 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Deletes a Continuum integration owned by the forwarded customer
-   * account.</p><p><h3>See Also:</h3>   <a
+   * <p>Deletes an integration and releases its name and account quota. Its retained
+   * CreateIntegration token receipt can still replay the original result without
+   * recreating the integration. Shared provider registrations are retained: deleting
+   * one integration does not remove provider access used by another integration. A
+   * fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code
+   * and a new clientToken.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteIntegration">AWS
    * API Reference</a></p>
    */
@@ -496,6 +804,32 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
                                              const DeleteSupplyChainPolicyExceptionResponseReceivedHandler& handler,
                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::DeleteSupplyChainPolicyException, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes a target domain record.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteTargetDomain">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteTargetDomainOutcome DeleteTargetDomain(const Model::DeleteTargetDomainRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteTargetDomain that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteTargetDomainRequestT = Model::DeleteTargetDomainRequest>
+  Model::DeleteTargetDomainOutcomeCallable DeleteTargetDomainCallable(const DeleteTargetDomainRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::DeleteTargetDomain, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteTargetDomain that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DeleteTargetDomainRequestT = Model::DeleteTargetDomainRequest>
+  void DeleteTargetDomainAsync(const DeleteTargetDomainRequestT& request, const DeleteTargetDomainResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::DeleteTargetDomain, request, handler, context);
   }
 
   /**
@@ -727,8 +1061,7 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Reads a Continuum integration owned by the forwarded customer
-   * account.</p><p><h3>See Also:</h3>   <a
+   * <p>Retrieves information about an integration.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetIntegration">AWS
    * API Reference</a></p>
    */
@@ -1153,10 +1486,8 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Lists all environments in your account in descending environmentId order.
-   * This complete-inventory operation intentionally has no response filters; see the
-   * input documentation for the API standards justification.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Lists all environments in your account in descending environmentId
+   * order.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListEnvironments">AWS
    * API Reference</a></p>
    */
@@ -1183,8 +1514,8 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Lists Continuum integrations owned by the forwarded customer
-   * account.</p><p><h3>See Also:</h3>   <a
+   * <p>Lists the integrations in your account in descending integrationId
+   * order.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrations">AWS
    * API Reference</a></p>
    */
@@ -1236,6 +1567,256 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                  const ListPackageDecisionsRequestT& request = {}) const {
     return SubmitAsync(&ContinuumClient::ListPackageDecisions, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the MFA messages received for an actor at its server-generated
+   * address.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestActorMessages">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestActorMessagesOutcome ListPentestActorMessages(const Model::ListPentestActorMessagesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestActorMessages that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPentestActorMessagesRequestT = Model::ListPentestActorMessagesRequest>
+  Model::ListPentestActorMessagesOutcomeCallable ListPentestActorMessagesCallable(const ListPentestActorMessagesRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestActorMessages, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestActorMessages that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListPentestActorMessagesRequestT = Model::ListPentestActorMessagesRequest>
+  void ListPentestActorMessagesAsync(const ListPentestActorMessagesRequestT& request,
+                                     const ListPentestActorMessagesResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestActorMessages, request, handler, context);
+  }
+
+  /**
+   * <p>Lists discovered endpoints associated with a pentest job with optional URI
+   * prefix filtering.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestDiscoveredEndpoints">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestDiscoveredEndpointsOutcome ListPentestDiscoveredEndpoints(
+      const Model::ListPentestDiscoveredEndpointsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestDiscoveredEndpoints that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListPentestDiscoveredEndpointsRequestT = Model::ListPentestDiscoveredEndpointsRequest>
+  Model::ListPentestDiscoveredEndpointsOutcomeCallable ListPentestDiscoveredEndpointsCallable(
+      const ListPentestDiscoveredEndpointsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestDiscoveredEndpoints, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestDiscoveredEndpoints that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListPentestDiscoveredEndpointsRequestT = Model::ListPentestDiscoveredEndpointsRequest>
+  void ListPentestDiscoveredEndpointsAsync(const ListPentestDiscoveredEndpointsRequestT& request,
+                                           const ListPentestDiscoveredEndpointsResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestDiscoveredEndpoints, request, handler, context);
+  }
+
+  /**
+   * <p>Lists findings with filtering and pagination support. When filters are
+   * applied, the actual number of results returned may be less than the specified
+   * limit.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestFindings">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestFindingsOutcome ListPentestFindings(const Model::ListPentestFindingsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestFindings that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPentestFindingsRequestT = Model::ListPentestFindingsRequest>
+  Model::ListPentestFindingsOutcomeCallable ListPentestFindingsCallable(const ListPentestFindingsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestFindings, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestFindings that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListPentestFindingsRequestT = Model::ListPentestFindingsRequest>
+  void ListPentestFindingsAsync(const ListPentestFindingsRequestT& request, const ListPentestFindingsResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestFindings, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the integrated resources for an Environment.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestIntegratedResources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestIntegratedResourcesOutcome ListPentestIntegratedResources(
+      const Model::ListPentestIntegratedResourcesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestIntegratedResources that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListPentestIntegratedResourcesRequestT = Model::ListPentestIntegratedResourcesRequest>
+  Model::ListPentestIntegratedResourcesOutcomeCallable ListPentestIntegratedResourcesCallable(
+      const ListPentestIntegratedResourcesRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestIntegratedResources, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestIntegratedResources that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename ListPentestIntegratedResourcesRequestT = Model::ListPentestIntegratedResourcesRequest>
+  void ListPentestIntegratedResourcesAsync(const ListPentestIntegratedResourcesRequestT& request,
+                                           const ListPentestIntegratedResourcesResponseReceivedHandler& handler,
+                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestIntegratedResources, request, handler, context);
+  }
+
+  /**
+   * <p>Lists tasks associated with a specific pentest job.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobTasks">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestJobTasksOutcome ListPentestJobTasks(const Model::ListPentestJobTasksRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestJobTasks that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPentestJobTasksRequestT = Model::ListPentestJobTasksRequest>
+  Model::ListPentestJobTasksOutcomeCallable ListPentestJobTasksCallable(const ListPentestJobTasksRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestJobTasks, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestJobTasks that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListPentestJobTasksRequestT = Model::ListPentestJobTasksRequest>
+  void ListPentestJobTasksAsync(const ListPentestJobTasksRequestT& request, const ListPentestJobTasksResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestJobTasks, request, handler, context);
+  }
+
+  /**
+   * <p>Lists penetration test jobs associated with a penetration test.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobs">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestJobsOutcome ListPentestJobs(const Model::ListPentestJobsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestJobs that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListPentestJobsRequestT = Model::ListPentestJobsRequest>
+  Model::ListPentestJobsOutcomeCallable ListPentestJobsCallable(const ListPentestJobsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestJobs, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestJobs that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListPentestJobsRequestT = Model::ListPentestJobsRequest>
+  void ListPentestJobsAsync(const ListPentestJobsRequestT& request, const ListPentestJobsResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestJobs, request, handler, context);
+  }
+
+  /**
+   * <p>Lists pentest threat model runs for a pentest.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreatModelRuns">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestThreatModelRunsOutcome ListPentestThreatModelRuns(
+      const Model::ListPentestThreatModelRunsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestThreatModelRuns that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ListPentestThreatModelRunsRequestT = Model::ListPentestThreatModelRunsRequest>
+  Model::ListPentestThreatModelRunsOutcomeCallable ListPentestThreatModelRunsCallable(
+      const ListPentestThreatModelRunsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestThreatModelRuns, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestThreatModelRuns that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListPentestThreatModelRunsRequestT = Model::ListPentestThreatModelRunsRequest>
+  void ListPentestThreatModelRunsAsync(const ListPentestThreatModelRunsRequestT& request,
+                                       const ListPentestThreatModelRunsResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestThreatModelRuns, request, handler, context);
+  }
+
+  /**
+   * <p>Lists the threats from a pentest threat model run.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreats">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestThreatsOutcome ListPentestThreats(const Model::ListPentestThreatsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentestThreats that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListPentestThreatsRequestT = Model::ListPentestThreatsRequest>
+  Model::ListPentestThreatsOutcomeCallable ListPentestThreatsCallable(const ListPentestThreatsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentestThreats, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentestThreats that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListPentestThreatsRequestT = Model::ListPentestThreatsRequest>
+  void ListPentestThreatsAsync(const ListPentestThreatsRequestT& request, const ListPentestThreatsResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentestThreats, request, handler, context);
+  }
+
+  /**
+   * <p>Lists penetration tests in an Environment.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentests">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListPentestsOutcome ListPentests(const Model::ListPentestsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListPentests that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename ListPentestsRequestT = Model::ListPentestsRequest>
+  Model::ListPentestsOutcomeCallable ListPentestsCallable(const ListPentestsRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::ListPentests, request);
+  }
+
+  /**
+   * An Async wrapper for ListPentests that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename ListPentestsRequestT = Model::ListPentestsRequest>
+  void ListPentestsAsync(const ListPentestsRequestT& request, const ListPentestsResponseReceivedHandler& handler,
+                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::ListPentests, request, handler, context);
   }
 
   /**
@@ -1323,6 +1904,33 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Lists target domains.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTargetDomains">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListTargetDomainsOutcome ListTargetDomains(const Model::ListTargetDomainsRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for ListTargetDomains that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListTargetDomainsRequestT = Model::ListTargetDomainsRequest>
+  Model::ListTargetDomainsOutcomeCallable ListTargetDomainsCallable(const ListTargetDomainsRequestT& request = {}) const {
+    return SubmitCallable(&ContinuumClient::ListTargetDomains, request);
+  }
+
+  /**
+   * An Async wrapper for ListTargetDomains that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListTargetDomainsRequestT = Model::ListTargetDomainsRequest>
+  void ListTargetDomainsAsync(const ListTargetDomainsResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                              const ListTargetDomainsRequestT& request = {}) const {
+    return SubmitAsync(&ContinuumClient::ListTargetDomains, request, handler, context);
+  }
+
+  /**
    * <p>Creates or replaces the resource policy attached to a Continuum
    * resource.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PutResourcePolicy">AWS
@@ -1350,11 +1958,11 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Starts an OAuth authorization for a new Continuum integration. Returns a
-   * server-stored OAuth <code>state</code> nonce and the PKCE code challenge for the
-   * matching code verifier HoFES retains. The caller sends the state and code
-   * challenge to the provider's authorize endpoint; CreateIntegration redeems the
-   * authorization code with the matching state.</p><p><h3>See Also:</h3>   <a
+   * <p>Starts an OAuth authorization for a new integration and returns the values
+   * the caller sends to the provider's authorization endpoint. The authorization
+   * belongs to the calling AWS account, can be redeemed once by CreateIntegration
+   * from that same account, and expires after ten minutes.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartIntegrationAuthorization">AWS
    * API Reference</a></p>
    */
@@ -1380,6 +1988,143 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
                                           const StartIntegrationAuthorizationResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::StartIntegrationAuthorization, request, handler, context);
+  }
+
+  /**
+   * <p>Start code remediation for the findings.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestCodeRemediation">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartPentestCodeRemediationOutcome StartPentestCodeRemediation(
+      const Model::StartPentestCodeRemediationRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartPentestCodeRemediation that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StartPentestCodeRemediationRequestT = Model::StartPentestCodeRemediationRequest>
+  Model::StartPentestCodeRemediationOutcomeCallable StartPentestCodeRemediationCallable(
+      const StartPentestCodeRemediationRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::StartPentestCodeRemediation, request);
+  }
+
+  /**
+   * An Async wrapper for StartPentestCodeRemediation that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartPentestCodeRemediationRequestT = Model::StartPentestCodeRemediationRequest>
+  void StartPentestCodeRemediationAsync(const StartPentestCodeRemediationRequestT& request,
+                                        const StartPentestCodeRemediationResponseReceivedHandler& handler,
+                                        const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::StartPentestCodeRemediation, request, handler, context);
+  }
+
+  /**
+   * <p>Initiates the execution of a penetration test.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartPentestJobOutcome StartPentestJob(const Model::StartPentestJobRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartPentestJob that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename StartPentestJobRequestT = Model::StartPentestJobRequest>
+  Model::StartPentestJobOutcomeCallable StartPentestJobCallable(const StartPentestJobRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::StartPentestJob, request);
+  }
+
+  /**
+   * An Async wrapper for StartPentestJob that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename StartPentestJobRequestT = Model::StartPentestJobRequest>
+  void StartPentestJobAsync(const StartPentestJobRequestT& request, const StartPentestJobResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::StartPentestJob, request, handler, context);
+  }
+
+  /**
+   * <p>Starts a threat model run for a pentest.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestThreatModelRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StartPentestThreatModelRunOutcome StartPentestThreatModelRun(
+      const Model::StartPentestThreatModelRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for StartPentestThreatModelRun that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename StartPentestThreatModelRunRequestT = Model::StartPentestThreatModelRunRequest>
+  Model::StartPentestThreatModelRunOutcomeCallable StartPentestThreatModelRunCallable(
+      const StartPentestThreatModelRunRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::StartPentestThreatModelRun, request);
+  }
+
+  /**
+   * An Async wrapper for StartPentestThreatModelRun that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StartPentestThreatModelRunRequestT = Model::StartPentestThreatModelRunRequest>
+  void StartPentestThreatModelRunAsync(const StartPentestThreatModelRunRequestT& request,
+                                       const StartPentestThreatModelRunResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::StartPentestThreatModelRun, request, handler, context);
+  }
+
+  /**
+   * <p>Stops the execution of a running penetration test.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StopPentestJobOutcome StopPentestJob(const Model::StopPentestJobRequest& request) const;
+
+  /**
+   * A Callable wrapper for StopPentestJob that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename StopPentestJobRequestT = Model::StopPentestJobRequest>
+  Model::StopPentestJobOutcomeCallable StopPentestJobCallable(const StopPentestJobRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::StopPentestJob, request);
+  }
+
+  /**
+   * An Async wrapper for StopPentestJob that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename StopPentestJobRequestT = Model::StopPentestJobRequest>
+  void StopPentestJobAsync(const StopPentestJobRequestT& request, const StopPentestJobResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::StopPentestJob, request, handler, context);
+  }
+
+  /**
+   * <p>Stops a running pentest threat model run.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestThreatModelRun">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::StopPentestThreatModelRunOutcome StopPentestThreatModelRun(const Model::StopPentestThreatModelRunRequest& request) const;
+
+  /**
+   * A Callable wrapper for StopPentestThreatModelRun that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename StopPentestThreatModelRunRequestT = Model::StopPentestThreatModelRunRequest>
+  Model::StopPentestThreatModelRunOutcomeCallable StopPentestThreatModelRunCallable(
+      const StopPentestThreatModelRunRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::StopPentestThreatModelRun, request);
+  }
+
+  /**
+   * An Async wrapper for StopPentestThreatModelRun that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename StopPentestThreatModelRunRequestT = Model::StopPentestThreatModelRunRequest>
+  void StopPentestThreatModelRunAsync(const StopPentestThreatModelRunRequestT& request,
+                                      const StopPentestThreatModelRunResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::StopPentestThreatModelRun, request, handler, context);
   }
 
   /**
@@ -1465,8 +2210,8 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Updates the customer-controlled mutable properties of an environment. Only
    * the name, the environment's S3 integration source and repository selections, its
-   * scan frequency, its network policy, its patch creation policy, its focus mode,
-   * and its pentest configuration can be changed.</p><p><h3>See Also:</h3>   <a
+   * scan frequency, its network policy, and its patch creation policy can be
+   * changed.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironment">AWS
    * API Reference</a></p>
    */
@@ -1492,9 +2237,15 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Updates a Continuum integration. Only S3 integrations can be updated today;
-   * GitHub integrations cannot be modified. The integration's name, provider type,
-   * and bucket remain fixed.</p><p><h3>See Also:</h3>   <a
+   * <p>Rotates the credentials used by an Amazon S3 integration. Only S3
+   * integrations can be updated; GitHub integrations cannot be modified. The
+   * integration's name, provider type, and bucket remain fixed.</p> <p>The caller
+   * must have iam:PassRole permission for the supplied role, including when only the
+   * external ID changes. Continuum verifies that the role can be assumed with the
+   * requested external ID and can access the existing bucket before saving both
+   * credentials atomically. Omitting externalId preserves its current value.
+   * Repeating both current credentials leaves updatedAt unchanged, but still
+   * requires authorization and access validation.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateIntegration">AWS
    * API Reference</a></p>
    */
@@ -1517,6 +2268,89 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
   void UpdateIntegrationAsync(const UpdateIntegrationRequestT& request, const UpdateIntegrationResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::UpdateIntegration, request, handler, context);
+  }
+
+  /**
+   * <p>Updates an existing penetration test with new configuration or
+   * settings.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentest">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdatePentestOutcome UpdatePentest(const Model::UpdatePentestRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdatePentest that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename UpdatePentestRequestT = Model::UpdatePentestRequest>
+  Model::UpdatePentestOutcomeCallable UpdatePentestCallable(const UpdatePentestRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::UpdatePentest, request);
+  }
+
+  /**
+   * An Async wrapper for UpdatePentest that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename UpdatePentestRequestT = Model::UpdatePentestRequest>
+  void UpdatePentestAsync(const UpdatePentestRequestT& request, const UpdatePentestResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::UpdatePentest, request, handler, context);
+  }
+
+  /**
+   * <p>Updates an existing security finding with new details or
+   * status.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestFinding">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdatePentestFindingOutcome UpdatePentestFinding(const Model::UpdatePentestFindingRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdatePentestFinding that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdatePentestFindingRequestT = Model::UpdatePentestFindingRequest>
+  Model::UpdatePentestFindingOutcomeCallable UpdatePentestFindingCallable(const UpdatePentestFindingRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::UpdatePentestFinding, request);
+  }
+
+  /**
+   * An Async wrapper for UpdatePentestFinding that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdatePentestFindingRequestT = Model::UpdatePentestFindingRequest>
+  void UpdatePentestFindingAsync(const UpdatePentestFindingRequestT& request, const UpdatePentestFindingResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::UpdatePentestFinding, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the integrated resources for an Environment.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestIntegratedResources">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdatePentestIntegratedResourcesOutcome UpdatePentestIntegratedResources(
+      const Model::UpdatePentestIntegratedResourcesRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdatePentestIntegratedResources that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename UpdatePentestIntegratedResourcesRequestT = Model::UpdatePentestIntegratedResourcesRequest>
+  Model::UpdatePentestIntegratedResourcesOutcomeCallable UpdatePentestIntegratedResourcesCallable(
+      const UpdatePentestIntegratedResourcesRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::UpdatePentestIntegratedResources, request);
+  }
+
+  /**
+   * An Async wrapper for UpdatePentestIntegratedResources that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdatePentestIntegratedResourcesRequestT = Model::UpdatePentestIntegratedResourcesRequest>
+  void UpdatePentestIntegratedResourcesAsync(const UpdatePentestIntegratedResourcesRequestT& request,
+                                             const UpdatePentestIntegratedResourcesResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::UpdatePentestIntegratedResources, request, handler, context);
   }
 
   /**
@@ -1581,6 +2415,59 @@ class AWS_CONTINUUM_API ContinuumClient : public Aws::Client::AWSJsonClient,
                                              const UpdateSupplyChainPolicyExceptionResponseReceivedHandler& handler,
                                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ContinuumClient::UpdateSupplyChainPolicyException, request, handler, context);
+  }
+
+  /**
+   * <p>Updates a target domain record.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateTargetDomain">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateTargetDomainOutcome UpdateTargetDomain(const Model::UpdateTargetDomainRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateTargetDomain that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename UpdateTargetDomainRequestT = Model::UpdateTargetDomainRequest>
+  Model::UpdateTargetDomainOutcomeCallable UpdateTargetDomainCallable(const UpdateTargetDomainRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::UpdateTargetDomain, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateTargetDomain that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename UpdateTargetDomainRequestT = Model::UpdateTargetDomainRequest>
+  void UpdateTargetDomainAsync(const UpdateTargetDomainRequestT& request, const UpdateTargetDomainResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::UpdateTargetDomain, request, handler, context);
+  }
+
+  /**
+   * <p>Verify ownership for a registered target domain.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/VerifyTargetDomain">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::VerifyTargetDomainOutcome VerifyTargetDomain(const Model::VerifyTargetDomainRequest& request) const;
+
+  /**
+   * A Callable wrapper for VerifyTargetDomain that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename VerifyTargetDomainRequestT = Model::VerifyTargetDomainRequest>
+  Model::VerifyTargetDomainOutcomeCallable VerifyTargetDomainCallable(const VerifyTargetDomainRequestT& request) const {
+    return SubmitCallable(&ContinuumClient::VerifyTargetDomain, request);
+  }
+
+  /**
+   * An Async wrapper for VerifyTargetDomain that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename VerifyTargetDomainRequestT = Model::VerifyTargetDomainRequest>
+  void VerifyTargetDomainAsync(const VerifyTargetDomainRequestT& request, const VerifyTargetDomainResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ContinuumClient::VerifyTargetDomain, request, handler, context);
   }
 
   virtual void OverrideEndpoint(const Aws::String& endpoint);

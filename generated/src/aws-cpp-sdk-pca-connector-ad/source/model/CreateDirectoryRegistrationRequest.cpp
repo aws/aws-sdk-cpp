@@ -15,12 +15,12 @@ using namespace Aws::Utils;
 Aws::String CreateDirectoryRegistrationRequest::SerializePayload() const {
   JsonValue payload;
 
-  if (m_clientTokenHasBeenSet) {
-    payload.WithString("ClientToken", m_clientToken);
-  }
-
   if (m_directoryIdHasBeenSet) {
     payload.WithString("DirectoryId", m_directoryId);
+  }
+
+  if (m_clientTokenHasBeenSet) {
+    payload.WithString("ClientToken", m_clientToken);
   }
 
   if (m_tagsHasBeenSet) {

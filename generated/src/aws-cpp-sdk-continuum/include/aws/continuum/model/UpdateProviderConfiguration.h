@@ -20,8 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>Provider-specific changes for updating a Continuum integration. Only S3 is
- * supported.</p><p><h3>See Also:</h3>   <a
+ * <p>The update Provider Configuration.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateProviderConfiguration">AWS
  * API Reference</a></p>
  */
@@ -34,7 +33,8 @@ class UpdateProviderConfiguration {
 
   ///@{
   /**
-   * <p>Replacement credentials for a customer-managed S3 integration.</p>
+   * <p>Replacement credentials for a customer-managed S3 integration. The bucket
+   * cannot be changed.</p>
    */
   inline const UpdateS3Configuration& GetS3() const { return m_s3; }
   inline bool S3HasBeenSet() const { return m_s3HasBeenSet; }

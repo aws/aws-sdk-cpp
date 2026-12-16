@@ -30,6 +30,7 @@
 #include <aws/resiliencehubv2/model/ListTestRunSourcesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestRunsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestSourcesPaginationTraits.h>
+#include <aws/resiliencehubv2/model/ListTestTemplateVersionsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestTemplatesPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListTestsPaginationTraits.h>
 #include <aws/resiliencehubv2/model/ListUserJourneysPaginationTraits.h>
@@ -330,6 +331,18 @@ class Resiliencehubv2PaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListTestTemplatesRequest,
                                              Pagination::ListTestTemplatesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListTestTemplateVersions operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListTestTemplateVersionsRequest,
+                                    Pagination::ListTestTemplateVersionsPaginationTraits<DerivedClient>>
+  ListTestTemplateVersionsPaginator(const Model::ListTestTemplateVersionsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListTestTemplateVersionsRequest,
+                                             Pagination::ListTestTemplateVersionsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

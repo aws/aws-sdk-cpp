@@ -21,8 +21,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>PayPal token response carrying the short-lived OAuth2 bearer and the
- * environment it is valid in.</p><p><h3>See Also:</h3>   <a
+ * <p>PayPal token response, containing a short-lived OAuth 2.0 access token and
+ * the PayPal environment that the token is valid in.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PayPalTokenResponseOutput">AWS
  * API Reference</a></p>
  */
@@ -35,9 +35,9 @@ class PayPalTokenResponseOutput {
 
   ///@{
   /**
-   * <p>Bearer credential for the Authorization header. A short-lived OAuth2 access
-   * token minted from the merchant's clientId/clientSecret. The caller applies it as
-   * <code>Authorization: Bearer &lt;bearerToken&gt;</code>.</p>
+   * <p>A short-lived PayPal OAuth 2.0 access token, created from the client ID and
+   * client secret that the payment credential provider stores. Send it in the
+   * <code>Authorization</code> header of PayPal API requests as a bearer token.</p>
    */
   inline const Aws::String& GetBearerToken() const { return m_bearerToken; }
   inline bool BearerTokenHasBeenSet() const { return m_bearerTokenHasBeenSet; }
@@ -55,7 +55,7 @@ class PayPalTokenResponseOutput {
 
   ///@{
   /**
-   * <p>Unix timestamp (seconds) when the bearer token expires.</p>
+   * <p>The time when the access token expires, as a Unix timestamp in seconds.</p>
    */
   inline long long GetTokenExpiry() const { return m_tokenExpiry; }
   inline bool TokenExpiryHasBeenSet() const { return m_tokenExpiryHasBeenSet; }
@@ -71,8 +71,8 @@ class PayPalTokenResponseOutput {
 
   ///@{
   /**
-   * <p>Space-delimited OAuth2 scopes granted to the token, when PayPal returns
-   * them.</p>
+   * <p>The OAuth 2.0 scopes granted to the access token, separated by spaces.
+   * Returned when PayPal provides them.</p>
    */
   inline const Aws::String& GetScope() const { return m_scope; }
   inline bool ScopeHasBeenSet() const { return m_scopeHasBeenSet; }
@@ -90,9 +90,11 @@ class PayPalTokenResponseOutput {
 
   ///@{
   /**
-   * <p>The provider's PayPal environment. The bearer is valid only against this
-   * environment's API: https://api-m.paypal.com for LIVE,
-   * https://api-m.sandbox.paypal.com for SANDBOX.</p>
+   * <p>The PayPal environment that the access token is valid in. Use the token only
+   * with that environment's API. Valid values:</p> <ul> <li> <p> <code>LIVE</code> -
+   * The PayPal live environment (<code>https://api-m.paypal.com</code>).</p> </li>
+   * <li> <p> <code>SANDBOX</code> - The PayPal sandbox environment
+   * (<code>https://api-m.sandbox.paypal.com</code>).</p> </li> </ul>
    */
   inline PayPalEnvironmentType GetEnvironment() const { return m_environment; }
   inline bool EnvironmentHasBeenSet() const { return m_environmentHasBeenSet; }

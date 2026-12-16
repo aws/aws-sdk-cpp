@@ -61,6 +61,10 @@ SubscriptionFilter& SubscriptionFilter::operator=(JsonView jsonValue) {
     }
     m_emitSystemFieldsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("otlpDestination")) {
+    m_otlpDestination = jsonValue.GetObject("otlpDestination");
+    m_otlpDestinationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -109,6 +113,10 @@ JsonValue SubscriptionFilter::Jsonize() const {
       emitSystemFieldsJsonList[emitSystemFieldsIndex].AsString(m_emitSystemFields[emitSystemFieldsIndex]);
     }
     payload.WithArray("emitSystemFields", std::move(emitSystemFieldsJsonList));
+  }
+
+  if (m_otlpDestinationHasBeenSet) {
+    payload.WithObject("otlpDestination", m_otlpDestination.Jsonize());
   }
 
   return payload;

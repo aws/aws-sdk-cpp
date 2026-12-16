@@ -103,6 +103,26 @@ class HostPropertiesResponse {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Web Services Region (for example, <code>us-west-2</code>) in which
+   * the host is running. For a worker in a multi-Region fleet, this can differ from
+   * the Region of the fleet's farm.</p>
+   */
+  inline const Aws::String& GetRegion() const { return m_region; }
+  inline bool RegionHasBeenSet() const { return m_regionHasBeenSet; }
+  template <typename RegionT = Aws::String>
+  void SetRegion(RegionT&& value) {
+    m_regionHasBeenSet = true;
+    m_region = std::forward<RegionT>(value);
+  }
+  template <typename RegionT = Aws::String>
+  HostPropertiesResponse& WithRegion(RegionT&& value) {
+    SetRegion(std::forward<RegionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   IpAddresses m_ipAddresses;
 
@@ -111,10 +131,13 @@ class HostPropertiesResponse {
   Aws::String m_ec2InstanceArn;
 
   Aws::String m_ec2InstanceType;
+
+  Aws::String m_region;
   bool m_ipAddressesHasBeenSet = false;
   bool m_hostNameHasBeenSet = false;
   bool m_ec2InstanceArnHasBeenSet = false;
   bool m_ec2InstanceTypeHasBeenSet = false;
+  bool m_regionHasBeenSet = false;
 };
 
 }  // namespace Model

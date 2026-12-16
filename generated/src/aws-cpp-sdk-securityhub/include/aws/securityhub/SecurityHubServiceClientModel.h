@@ -179,6 +179,7 @@
 #include <aws/securityhub/model/UpdateSecurityControlResult.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationRequest.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationResult.h>
+#include <aws/securityhub/model/UpdateSecurityHubV2Result.h>
 #include <aws/securityhub/model/UpdateStandardsControlResult.h>
 /* End of service model headers required in SecurityHubClient header */
 
@@ -335,6 +336,7 @@ class UpdateInsightRequest;
 class UpdateOrganizationConfigurationRequest;
 class UpdateSecurityControlRequest;
 class UpdateSecurityHubConfigurationRequest;
+class UpdateSecurityHubV2Request;
 class UpdateStandardsControlRequest;
 /* End of service model forward declarations required in SecurityHubClient header */
 
@@ -461,6 +463,7 @@ typedef Aws::Utils::Outcome<UpdateInsightResult, SecurityHubError> UpdateInsight
 typedef Aws::Utils::Outcome<UpdateOrganizationConfigurationResult, SecurityHubError> UpdateOrganizationConfigurationOutcome;
 typedef Aws::Utils::Outcome<UpdateSecurityControlResult, SecurityHubError> UpdateSecurityControlOutcome;
 typedef Aws::Utils::Outcome<UpdateSecurityHubConfigurationResult, SecurityHubError> UpdateSecurityHubConfigurationOutcome;
+typedef Aws::Utils::Outcome<UpdateSecurityHubV2Result, SecurityHubError> UpdateSecurityHubV2Outcome;
 typedef Aws::Utils::Outcome<UpdateStandardsControlResult, SecurityHubError> UpdateStandardsControlOutcome;
 /* End of service model Outcome class definitions */
 
@@ -587,6 +590,7 @@ typedef std::future<UpdateInsightOutcome> UpdateInsightOutcomeCallable;
 typedef std::future<UpdateOrganizationConfigurationOutcome> UpdateOrganizationConfigurationOutcomeCallable;
 typedef std::future<UpdateSecurityControlOutcome> UpdateSecurityControlOutcomeCallable;
 typedef std::future<UpdateSecurityHubConfigurationOutcome> UpdateSecurityHubConfigurationOutcomeCallable;
+typedef std::future<UpdateSecurityHubV2Outcome> UpdateSecurityHubV2OutcomeCallable;
 typedef std::future<UpdateStandardsControlOutcome> UpdateStandardsControlOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
@@ -982,6 +986,9 @@ typedef std::function<void(const SecurityHubClient*, const Model::UpdateSecurity
                            const Model::UpdateSecurityHubConfigurationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSecurityHubConfigurationResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::UpdateSecurityHubV2Request&, const Model::UpdateSecurityHubV2Outcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateSecurityHubV2ResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::UpdateStandardsControlRequest&,
                            const Model::UpdateStandardsControlOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateStandardsControlResponseReceivedHandler;

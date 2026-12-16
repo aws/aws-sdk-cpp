@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/securityhub/SecurityHub_EXPORTS.h>
 #include <aws/securityhub/model/FeatureDetail.h>
+#include <aws/securityhub/model/SecurityHubPlan.h>
 
 #include <utility>
 
@@ -88,6 +89,29 @@ class DescribeSecurityHubV2Result {
   ///@}
 
   ///@{
+  /**
+   * <p>The Security Hub plan for the account in the current Amazon Web Services
+   * Region. Valid values are the following:</p> <ul> <li> <p>
+   * <code>SECURITYHUB</code> - The standard Security Hub plan.</p> </li> <li> <p>
+   * <code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which
+   * includes opt-in capabilities you can use, such as network scanning
+   * (<code>NETWORK_SCANNING</code>), that aren't available with the
+   * <code>SECURITYHUB</code> plan.</p> </li> </ul> <p>After a call to
+   * <code>UpdateSecurityHubV2</code>, this value can take a short time to show the
+   * new plan.</p>
+   */
+  inline SecurityHubPlan GetSecurityHubPlan() const { return m_securityHubPlan; }
+  inline void SetSecurityHubPlan(SecurityHubPlan value) {
+    m_securityHubPlanHasBeenSet = true;
+    m_securityHubPlan = value;
+  }
+  inline DescribeSecurityHubV2Result& WithSecurityHubPlan(SecurityHubPlan value) {
+    SetSecurityHubPlan(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -110,11 +134,14 @@ class DescribeSecurityHubV2Result {
 
   Aws::Map<Aws::String, FeatureDetail> m_features;
 
+  SecurityHubPlan m_securityHubPlan{SecurityHubPlan::NOT_SET};
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_hubV2ArnHasBeenSet = false;
   bool m_subscribedAtHasBeenSet = false;
   bool m_featuresHasBeenSet = false;
+  bool m_securityHubPlanHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

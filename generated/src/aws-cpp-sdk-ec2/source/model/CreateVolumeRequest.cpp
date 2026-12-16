@@ -69,6 +69,10 @@ Aws::String CreateVolumeRequest::SerializePayload() const {
     ss << "ClientToken=" << StringUtils::URLEncode(m_clientToken.c_str()) << "&";
   }
 
+  if (m_volumePlacementHasBeenSet) {
+    m_volumePlacement.OutputToStream(ss, "VolumePlacement");
+  }
+
   if (m_volumeInitializationRateHasBeenSet) {
     ss << "VolumeInitializationRate=" << m_volumeInitializationRate << "&";
   }

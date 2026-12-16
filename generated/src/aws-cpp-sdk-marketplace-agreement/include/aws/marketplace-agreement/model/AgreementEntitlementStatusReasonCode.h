@@ -20,7 +20,8 @@ enum class AgreementEntitlementStatusReasonCode {
   UNSUPPORTED_OPERATION,
   AGREEMENT_INACTIVE,
   AGREEMENT_ACTIVE,
-  PRODUCT_RESTRICTED
+  PRODUCT_RESTRICTED,
+  DEPROVISIONING_IN_PROGRESS
 };
 
 namespace AgreementEntitlementStatusReasonCodeMapper {

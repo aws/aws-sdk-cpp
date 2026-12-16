@@ -31,18 +31,19 @@ class CreateServicePrincipalNameRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>Idempotency token.</p>
+   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
+   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html">CreateDirectoryRegistration</a>.</p>
    */
-  inline const Aws::String& GetClientToken() const { return m_clientToken; }
-  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
-  template <typename ClientTokenT = Aws::String>
-  void SetClientToken(ClientTokenT&& value) {
-    m_clientTokenHasBeenSet = true;
-    m_clientToken = std::forward<ClientTokenT>(value);
+  inline const Aws::String& GetDirectoryRegistrationArn() const { return m_directoryRegistrationArn; }
+  inline bool DirectoryRegistrationArnHasBeenSet() const { return m_directoryRegistrationArnHasBeenSet; }
+  template <typename DirectoryRegistrationArnT = Aws::String>
+  void SetDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
+    m_directoryRegistrationArnHasBeenSet = true;
+    m_directoryRegistrationArn = std::forward<DirectoryRegistrationArnT>(value);
   }
-  template <typename ClientTokenT = Aws::String>
-  CreateServicePrincipalNameRequest& WithClientToken(ClientTokenT&& value) {
-    SetClientToken(std::forward<ClientTokenT>(value));
+  template <typename DirectoryRegistrationArnT = Aws::String>
+  CreateServicePrincipalNameRequest& WithDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
+    SetDirectoryRegistrationArn(std::forward<DirectoryRegistrationArnT>(value));
     return *this;
   }
   ///@}
@@ -68,31 +69,30 @@ class CreateServicePrincipalNameRequest : public PcaConnectorAdRequest {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called <a
-   * href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html">CreateDirectoryRegistration</a>.</p>
+   * <p>Idempotency token.</p>
    */
-  inline const Aws::String& GetDirectoryRegistrationArn() const { return m_directoryRegistrationArn; }
-  inline bool DirectoryRegistrationArnHasBeenSet() const { return m_directoryRegistrationArnHasBeenSet; }
-  template <typename DirectoryRegistrationArnT = Aws::String>
-  void SetDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
-    m_directoryRegistrationArnHasBeenSet = true;
-    m_directoryRegistrationArn = std::forward<DirectoryRegistrationArnT>(value);
+  inline const Aws::String& GetClientToken() const { return m_clientToken; }
+  inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }
+  template <typename ClientTokenT = Aws::String>
+  void SetClientToken(ClientTokenT&& value) {
+    m_clientTokenHasBeenSet = true;
+    m_clientToken = std::forward<ClientTokenT>(value);
   }
-  template <typename DirectoryRegistrationArnT = Aws::String>
-  CreateServicePrincipalNameRequest& WithDirectoryRegistrationArn(DirectoryRegistrationArnT&& value) {
-    SetDirectoryRegistrationArn(std::forward<DirectoryRegistrationArnT>(value));
+  template <typename ClientTokenT = Aws::String>
+  CreateServicePrincipalNameRequest& WithClientToken(ClientTokenT&& value) {
+    SetClientToken(std::forward<ClientTokenT>(value));
     return *this;
   }
   ///@}
  private:
-  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
+  Aws::String m_directoryRegistrationArn;
 
   Aws::String m_connectorArn;
 
-  Aws::String m_directoryRegistrationArn;
-  bool m_clientTokenHasBeenSet = true;
-  bool m_connectorArnHasBeenSet = false;
+  Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
   bool m_directoryRegistrationArnHasBeenSet = false;
+  bool m_connectorArnHasBeenSet = false;
+  bool m_clientTokenHasBeenSet = true;
 };
 
 }  // namespace Model

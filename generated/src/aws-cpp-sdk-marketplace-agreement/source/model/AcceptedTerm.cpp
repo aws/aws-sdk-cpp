@@ -93,6 +93,16 @@ AcceptedTerm& AcceptedTerm::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
               else if (initialKeyStr == "netPaymentTerm") {
                 m_netPaymentTerm = NetPaymentTerm(decoder);
                 m_netPaymentTermHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "discountPricingTerm") {
+                m_discountPricingTerm = DiscountPricingTerm(decoder);
+                m_discountPricingTermHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "commitmentTerm") {
+                m_commitmentTerm = CommitmentTerm(decoder);
+                m_commitmentTermHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -183,6 +193,16 @@ AcceptedTerm& AcceptedTerm::operator=(const std::shared_ptr<Aws::Crt::Cbor::Cbor
             else if (initialKeyStr == "netPaymentTerm") {
               m_netPaymentTerm = NetPaymentTerm(decoder);
               m_netPaymentTermHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "discountPricingTerm") {
+              m_discountPricingTerm = DiscountPricingTerm(decoder);
+              m_discountPricingTermHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "commitmentTerm") {
+              m_commitmentTerm = CommitmentTerm(decoder);
+              m_commitmentTermHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -236,6 +256,12 @@ void AcceptedTerm::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_netPaymentTermHasBeenSet) {
+    mapSize++;
+  }
+  if (m_discountPricingTermHasBeenSet) {
+    mapSize++;
+  }
+  if (m_commitmentTermHasBeenSet) {
     mapSize++;
   }
 
@@ -304,6 +330,16 @@ void AcceptedTerm::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_netPaymentTermHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("netPaymentTerm"));
     m_netPaymentTerm.CborEncode(encoder);
+  }
+
+  if (m_discountPricingTermHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("discountPricingTerm"));
+    m_discountPricingTerm.CborEncode(encoder);
+  }
+
+  if (m_commitmentTermHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("commitmentTerm"));
+    m_commitmentTerm.CborEncode(encoder);
   }
 }
 

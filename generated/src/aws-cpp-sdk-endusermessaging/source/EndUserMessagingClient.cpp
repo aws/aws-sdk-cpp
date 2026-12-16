@@ -20,18 +20,24 @@
 #include <aws/endusermessaging/EndUserMessagingClient.h>
 #include <aws/endusermessaging/EndUserMessagingEndpointProvider.h>
 #include <aws/endusermessaging/EndUserMessagingErrorMarshaller.h>
+#include <aws/endusermessaging/model/CreateAgreementAcceptanceRequest.h>
 #include <aws/endusermessaging/model/CreateBrandProfileAttributesRequest.h>
 #include <aws/endusermessaging/model/CreateBrandProfileFromRegistrationRequest.h>
 #include <aws/endusermessaging/model/CreateBrandProfileRequest.h>
 #include <aws/endusermessaging/model/CreateNotifyCodeConfigurationRequest.h>
 #include <aws/endusermessaging/model/CreateRegistrationsFromBrandProfileRequest.h>
+#include <aws/endusermessaging/model/DeleteAgreementAcceptanceRequest.h>
 #include <aws/endusermessaging/model/DeleteBrandProfileAttributeRequest.h>
 #include <aws/endusermessaging/model/DeleteBrandProfileRequest.h>
 #include <aws/endusermessaging/model/DeleteNotifyCodeConfigurationRequest.h>
+#include <aws/endusermessaging/model/GetAgreementAcceptanceRequest.h>
+#include <aws/endusermessaging/model/GetAgreementRequest.h>
 #include <aws/endusermessaging/model/GetBrandProfileAttributeRequest.h>
 #include <aws/endusermessaging/model/GetBrandProfileRequest.h>
 #include <aws/endusermessaging/model/GetJobRequest.h>
 #include <aws/endusermessaging/model/GetNotifyCodeConfigurationRequest.h>
+#include <aws/endusermessaging/model/ListAgreementAcceptancesRequest.h>
+#include <aws/endusermessaging/model/ListAgreementsRequest.h>
 #include <aws/endusermessaging/model/ListBrandProfileAttributesRequest.h>
 #include <aws/endusermessaging/model/ListBrandProfilesRequest.h>
 #include <aws/endusermessaging/model/ListJobsRequest.h>
@@ -41,6 +47,7 @@
 #include <aws/endusermessaging/model/SendNotifyCodeVerificationRequest.h>
 #include <aws/endusermessaging/model/TagResourceRequest.h>
 #include <aws/endusermessaging/model/UntagResourceRequest.h>
+#include <aws/endusermessaging/model/UpdateAgreementAcceptanceRequest.h>
 #include <aws/endusermessaging/model/UpdateBrandProfileAttributeRequest.h>
 #include <aws/endusermessaging/model/UpdateBrandProfileFromRegistrationRequest.h>
 #include <aws/endusermessaging/model/UpdateBrandProfileRequest.h>
@@ -207,6 +214,17 @@ EndUserMessagingClient::InvokeOperationOutcome EndUserMessagingClient::InvokeSer
       {{TracingUtils::SMITHY_METHOD_DIMENSION, operationName}, {TracingUtils::SMITHY_SERVICE_DIMENSION, serviceName}});
 }
 
+CreateAgreementAcceptanceOutcome EndUserMessagingClient::CreateAgreementAcceptance(const CreateAgreementAcceptanceRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/agreement-acceptances");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateAgreementAcceptanceOutcome(result.GetResultWithOwnership())
+                            : CreateAgreementAcceptanceOutcome(std::move(result.GetError()));
+}
+
 CreateBrandProfileOutcome EndUserMessagingClient::CreateBrandProfile(const CreateBrandProfileRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -282,6 +300,24 @@ CreateRegistrationsFromBrandProfileOutcome EndUserMessagingClient::CreateRegistr
                             : CreateRegistrationsFromBrandProfileOutcome(std::move(result.GetError()));
 }
 
+DeleteAgreementAcceptanceOutcome EndUserMessagingClient::DeleteAgreementAcceptance(const DeleteAgreementAcceptanceRequest& request) const {
+  if (!request.AcceptanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgreementAcceptance", "Required field: AcceptanceId, is not set");
+    return DeleteAgreementAcceptanceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
+        EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AcceptanceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/agreement-acceptances/");
+    endpointResolutionOutcome.GetResult().AddPathSegments(request.GetAcceptanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteAgreementAcceptanceOutcome(result.GetResultWithOwnership())
+                            : DeleteAgreementAcceptanceOutcome(std::move(result.GetError()));
+}
+
 DeleteBrandProfileOutcome EndUserMessagingClient::DeleteBrandProfile(const DeleteBrandProfileRequest& request) const {
   if (!request.BrandProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBrandProfile", "Required field: BrandProfileId, is not set");
@@ -343,6 +379,41 @@ DeleteNotifyCodeConfigurationOutcome EndUserMessagingClient::DeleteNotifyCodeCon
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteNotifyCodeConfigurationOutcome(result.GetResultWithOwnership())
                             : DeleteNotifyCodeConfigurationOutcome(std::move(result.GetError()));
+}
+
+GetAgreementOutcome EndUserMessagingClient::GetAgreement(const GetAgreementRequest& request) const {
+  if (!request.AgreementNameHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetAgreement", "Required field: AgreementName, is not set");
+    return GetAgreementOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [AgreementName]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/agreements/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetAgreementName());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetAgreementOutcome(result.GetResultWithOwnership()) : GetAgreementOutcome(std::move(result.GetError()));
+}
+
+GetAgreementAcceptanceOutcome EndUserMessagingClient::GetAgreementAcceptance(const GetAgreementAcceptanceRequest& request) const {
+  if (!request.AcceptanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetAgreementAcceptance", "Required field: AcceptanceId, is not set");
+    return GetAgreementAcceptanceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
+        EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AcceptanceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/agreement-acceptances/");
+    endpointResolutionOutcome.GetResult().AddPathSegments(request.GetAcceptanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetAgreementAcceptanceOutcome(result.GetResultWithOwnership())
+                            : GetAgreementAcceptanceOutcome(std::move(result.GetError()));
 }
 
 GetBrandProfileOutcome EndUserMessagingClient::GetBrandProfile(const GetBrandProfileRequest& request) const {
@@ -422,6 +493,27 @@ GetNotifyCodeConfigurationOutcome EndUserMessagingClient::GetNotifyCodeConfigura
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetNotifyCodeConfigurationOutcome(result.GetResultWithOwnership())
                             : GetNotifyCodeConfigurationOutcome(std::move(result.GetError()));
+}
+
+ListAgreementAcceptancesOutcome EndUserMessagingClient::ListAgreementAcceptances(const ListAgreementAcceptancesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/agreement-acceptances/list");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAgreementAcceptancesOutcome(result.GetResultWithOwnership())
+                            : ListAgreementAcceptancesOutcome(std::move(result.GetError()));
+}
+
+ListAgreementsOutcome EndUserMessagingClient::ListAgreements(const ListAgreementsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/agreements/list");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ListAgreementsOutcome(result.GetResultWithOwnership()) : ListAgreementsOutcome(std::move(result.GetError()));
 }
 
 ListBrandProfileAttributesOutcome EndUserMessagingClient::ListBrandProfileAttributes(
@@ -564,6 +656,24 @@ UntagResourceOutcome EndUserMessagingClient::UntagResource(const UntagResourceRe
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? UntagResourceOutcome(result.GetResultWithOwnership()) : UntagResourceOutcome(std::move(result.GetError()));
+}
+
+UpdateAgreementAcceptanceOutcome EndUserMessagingClient::UpdateAgreementAcceptance(const UpdateAgreementAcceptanceRequest& request) const {
+  if (!request.AcceptanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgreementAcceptance", "Required field: AcceptanceId, is not set");
+    return UpdateAgreementAcceptanceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
+        EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AcceptanceId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/v1/agreement-acceptances/");
+    endpointResolutionOutcome.GetResult().AddPathSegments(request.GetAcceptanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? UpdateAgreementAcceptanceOutcome(result.GetResultWithOwnership())
+                            : UpdateAgreementAcceptanceOutcome(std::move(result.GetError()));
 }
 
 UpdateBrandProfileOutcome EndUserMessagingClient::UpdateBrandProfile(const UpdateBrandProfileRequest& request) const {

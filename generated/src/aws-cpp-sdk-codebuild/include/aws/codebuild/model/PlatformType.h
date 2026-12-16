@@ -10,7 +10,7 @@
 namespace Aws {
 namespace CodeBuild {
 namespace Model {
-enum class PlatformType { NOT_SET, DEBIAN, AMAZON_LINUX, UBUNTU, WINDOWS_SERVER };
+enum class PlatformType { NOT_SET, DEBIAN, AMAZON_LINUX, UBUNTU, WINDOWS_SERVER, ARM_LAMBDA_MICROVM };
 
 namespace PlatformTypeMapper {
 AWS_CODEBUILD_API PlatformType GetPlatformTypeForName(const Aws::String& name);

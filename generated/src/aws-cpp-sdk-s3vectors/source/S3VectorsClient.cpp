@@ -27,6 +27,7 @@
 #include <aws/s3vectors/model/DeleteVectorBucketRequest.h>
 #include <aws/s3vectors/model/DeleteVectorsRequest.h>
 #include <aws/s3vectors/model/GetIndexRequest.h>
+#include <aws/s3vectors/model/GetVectorBucketLoggingRequest.h>
 #include <aws/s3vectors/model/GetVectorBucketPolicyRequest.h>
 #include <aws/s3vectors/model/GetVectorBucketRequest.h>
 #include <aws/s3vectors/model/GetVectorsRequest.h>
@@ -35,6 +36,7 @@
 #include <aws/s3vectors/model/ListVectorBucketsRequest.h>
 #include <aws/s3vectors/model/ListVectorsRequest.h>
 #include <aws/s3vectors/model/PutVectorBucketDefaultIndexModeRequest.h>
+#include <aws/s3vectors/model/PutVectorBucketLoggingRequest.h>
 #include <aws/s3vectors/model/PutVectorBucketPolicyRequest.h>
 #include <aws/s3vectors/model/PutVectorsRequest.h>
 #include <aws/s3vectors/model/QueryVectorsRequest.h>
@@ -281,6 +283,17 @@ GetVectorBucketOutcome S3VectorsClient::GetVectorBucket(const GetVectorBucketReq
                             : GetVectorBucketOutcome(std::move(result.GetError()));
 }
 
+GetVectorBucketLoggingOutcome S3VectorsClient::GetVectorBucketLogging(const GetVectorBucketLoggingRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/GetVectorBucketLogging");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetVectorBucketLoggingOutcome(result.GetResultWithOwnership())
+                            : GetVectorBucketLoggingOutcome(std::move(result.GetError()));
+}
+
 GetVectorBucketPolicyOutcome S3VectorsClient::GetVectorBucketPolicy(const GetVectorBucketPolicyRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -361,6 +374,17 @@ PutVectorBucketDefaultIndexModeOutcome S3VectorsClient::PutVectorBucketDefaultIn
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PutVectorBucketDefaultIndexModeOutcome(result.GetResultWithOwnership())
                             : PutVectorBucketDefaultIndexModeOutcome(std::move(result.GetError()));
+}
+
+PutVectorBucketLoggingOutcome S3VectorsClient::PutVectorBucketLogging(const PutVectorBucketLoggingRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/PutVectorBucketLogging");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutVectorBucketLoggingOutcome(result.GetResultWithOwnership())
+                            : PutVectorBucketLoggingOutcome(std::move(result.GetError()));
 }
 
 PutVectorBucketPolicyOutcome S3VectorsClient::PutVectorBucketPolicy(const PutVectorBucketPolicyRequest& request) const {

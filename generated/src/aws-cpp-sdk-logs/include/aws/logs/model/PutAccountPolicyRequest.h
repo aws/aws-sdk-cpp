@@ -107,7 +107,7 @@ class PutAccountPolicyRequest : public CloudWatchLogsRequest {
    * </p> <p>A transformer policy must include one JSON block with the array of
    * processors and their configurations. For more information about available
    * processors, see <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
    * Processors that you can use</a>. </p> <p> <b>Field index policy</b> </p> <p>A
    * field index filter policy can include the following attribute in a JSON
    * block:</p> <ul> <li> <p> <b>Fields</b> The array of field indexes to create.</p>

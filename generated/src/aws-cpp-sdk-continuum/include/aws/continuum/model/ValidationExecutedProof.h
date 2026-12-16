@@ -40,8 +40,7 @@ class ValidationExecutedProof {
 
   ///@{
   /**
-   * <p>The code that was run. Not a request payload: it imports the repository's own
-   * modules and drives the vulnerable code path directly.</p>
+   * <p>The code.</p>
    */
   inline const ValidationProofCode& GetCode() const { return m_code; }
   inline bool CodeHasBeenSet() const { return m_codeHasBeenSet; }
@@ -59,8 +58,7 @@ class ValidationExecutedProof {
 
   ///@{
   /**
-   * <p>What the execution printed, including the agent's own PASS/FAIL assertions.
-   * Absent when the run printed nothing retained.</p>
+   * <p>The output.</p>
    */
   inline const ValidationProofOutput& GetOutput() const { return m_output; }
   inline bool OutputHasBeenSet() const { return m_outputHasBeenSet; }
@@ -78,10 +76,7 @@ class ValidationExecutedProof {
 
   ///@{
   /**
-   * <p>Effect the execution actually produced. <code>observedEffect</code> rather
-   * than <code>effect</code>: this one was witnessed, and the name has to stay
-   * distinguishable from <code>ValidationSourceAnalysis.inferredEffect</code>, which
-   * was not.</p>
+   * <p>The observed Effect.</p>
    */
   inline ExploitEffect GetObservedEffect() const { return m_observedEffect; }
   inline bool ObservedEffectHasBeenSet() const { return m_observedEffectHasBeenSet; }

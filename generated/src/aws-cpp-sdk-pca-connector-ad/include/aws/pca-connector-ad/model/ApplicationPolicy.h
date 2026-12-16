@@ -35,6 +35,22 @@ class ApplicationPolicy {
 
   ///@{
   /**
+   * <p>The type of application policy</p>
+   */
+  inline ApplicationPolicyType GetPolicyType() const { return m_policyType; }
+  inline bool PolicyTypeHasBeenSet() const { return m_policyTypeHasBeenSet; }
+  inline void SetPolicyType(ApplicationPolicyType value) {
+    m_policyTypeHasBeenSet = true;
+    m_policyType = value;
+  }
+  inline ApplicationPolicy& WithPolicyType(ApplicationPolicyType value) {
+    SetPolicyType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The object identifier (OID) of an application policy.</p>
    */
   inline const Aws::String& GetPolicyObjectIdentifier() const { return m_policyObjectIdentifier; }
@@ -50,28 +66,12 @@ class ApplicationPolicy {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The type of application policy</p>
-   */
-  inline ApplicationPolicyType GetPolicyType() const { return m_policyType; }
-  inline bool PolicyTypeHasBeenSet() const { return m_policyTypeHasBeenSet; }
-  inline void SetPolicyType(ApplicationPolicyType value) {
-    m_policyTypeHasBeenSet = true;
-    m_policyType = value;
-  }
-  inline ApplicationPolicy& WithPolicyType(ApplicationPolicyType value) {
-    SetPolicyType(value);
-    return *this;
-  }
-  ///@}
  private:
-  Aws::String m_policyObjectIdentifier;
-
   ApplicationPolicyType m_policyType{ApplicationPolicyType::NOT_SET};
-  bool m_policyObjectIdentifierHasBeenSet = false;
+
+  Aws::String m_policyObjectIdentifier;
   bool m_policyTypeHasBeenSet = false;
+  bool m_policyObjectIdentifierHasBeenSet = false;
 };
 
 }  // namespace Model

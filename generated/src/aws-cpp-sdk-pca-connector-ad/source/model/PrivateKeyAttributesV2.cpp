@@ -18,6 +18,14 @@ namespace Model {
 PrivateKeyAttributesV2::PrivateKeyAttributesV2(JsonView jsonValue) { *this = jsonValue; }
 
 PrivateKeyAttributesV2& PrivateKeyAttributesV2::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("MinimalKeyLength")) {
+    m_minimalKeyLength = jsonValue.GetInteger("MinimalKeyLength");
+    m_minimalKeyLengthHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("KeySpec")) {
+    m_keySpec = KeySpecMapper::GetKeySpecForName(jsonValue.GetString("KeySpec"));
+    m_keySpecHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("CryptoProviders")) {
     Aws::Utils::Array<JsonView> cryptoProvidersJsonList = jsonValue.GetArray("CryptoProviders");
     for (unsigned cryptoProvidersIndex = 0; cryptoProvidersIndex < cryptoProvidersJsonList.GetLength(); ++cryptoProvidersIndex) {
@@ -25,19 +33,19 @@ PrivateKeyAttributesV2& PrivateKeyAttributesV2::operator=(JsonView jsonValue) {
     }
     m_cryptoProvidersHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("KeySpec")) {
-    m_keySpec = KeySpecMapper::GetKeySpecForName(jsonValue.GetString("KeySpec"));
-    m_keySpecHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("MinimalKeyLength")) {
-    m_minimalKeyLength = jsonValue.GetInteger("MinimalKeyLength");
-    m_minimalKeyLengthHasBeenSet = true;
-  }
   return *this;
 }
 
 JsonValue PrivateKeyAttributesV2::Jsonize() const {
   JsonValue payload;
+
+  if (m_minimalKeyLengthHasBeenSet) {
+    payload.WithInteger("MinimalKeyLength", m_minimalKeyLength);
+  }
+
+  if (m_keySpecHasBeenSet) {
+    payload.WithString("KeySpec", KeySpecMapper::GetNameForKeySpec(m_keySpec));
+  }
 
   if (m_cryptoProvidersHasBeenSet) {
     Aws::Utils::Array<JsonValue> cryptoProvidersJsonList(m_cryptoProviders.size());
@@ -45,14 +53,6 @@ JsonValue PrivateKeyAttributesV2::Jsonize() const {
       cryptoProvidersJsonList[cryptoProvidersIndex].AsString(m_cryptoProviders[cryptoProvidersIndex]);
     }
     payload.WithArray("CryptoProviders", std::move(cryptoProvidersJsonList));
-  }
-
-  if (m_keySpecHasBeenSet) {
-    payload.WithString("KeySpec", KeySpecMapper::GetNameForKeySpec(m_keySpec));
-  }
-
-  if (m_minimalKeyLengthHasBeenSet) {
-    payload.WithInteger("MinimalKeyLength", m_minimalKeyLength);
   }
 
   return payload;

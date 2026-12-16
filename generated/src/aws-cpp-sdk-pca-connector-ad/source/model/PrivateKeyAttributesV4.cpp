@@ -18,9 +18,13 @@ namespace Model {
 PrivateKeyAttributesV4::PrivateKeyAttributesV4(JsonView jsonValue) { *this = jsonValue; }
 
 PrivateKeyAttributesV4& PrivateKeyAttributesV4::operator=(JsonView jsonValue) {
-  if (jsonValue.ValueExists("Algorithm")) {
-    m_algorithm = PrivateKeyAlgorithmMapper::GetPrivateKeyAlgorithmForName(jsonValue.GetString("Algorithm"));
-    m_algorithmHasBeenSet = true;
+  if (jsonValue.ValueExists("MinimalKeyLength")) {
+    m_minimalKeyLength = jsonValue.GetInteger("MinimalKeyLength");
+    m_minimalKeyLengthHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("KeySpec")) {
+    m_keySpec = KeySpecMapper::GetKeySpecForName(jsonValue.GetString("KeySpec"));
+    m_keySpecHasBeenSet = true;
   }
   if (jsonValue.ValueExists("CryptoProviders")) {
     Aws::Utils::Array<JsonView> cryptoProvidersJsonList = jsonValue.GetArray("CryptoProviders");
@@ -29,17 +33,13 @@ PrivateKeyAttributesV4& PrivateKeyAttributesV4::operator=(JsonView jsonValue) {
     }
     m_cryptoProvidersHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("KeySpec")) {
-    m_keySpec = KeySpecMapper::GetKeySpecForName(jsonValue.GetString("KeySpec"));
-    m_keySpecHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("KeyUsageProperty")) {
     m_keyUsageProperty = jsonValue.GetObject("KeyUsageProperty");
     m_keyUsagePropertyHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("MinimalKeyLength")) {
-    m_minimalKeyLength = jsonValue.GetInteger("MinimalKeyLength");
-    m_minimalKeyLengthHasBeenSet = true;
+  if (jsonValue.ValueExists("Algorithm")) {
+    m_algorithm = PrivateKeyAlgorithmMapper::GetPrivateKeyAlgorithmForName(jsonValue.GetString("Algorithm"));
+    m_algorithmHasBeenSet = true;
   }
   return *this;
 }
@@ -47,8 +47,12 @@ PrivateKeyAttributesV4& PrivateKeyAttributesV4::operator=(JsonView jsonValue) {
 JsonValue PrivateKeyAttributesV4::Jsonize() const {
   JsonValue payload;
 
-  if (m_algorithmHasBeenSet) {
-    payload.WithString("Algorithm", PrivateKeyAlgorithmMapper::GetNameForPrivateKeyAlgorithm(m_algorithm));
+  if (m_minimalKeyLengthHasBeenSet) {
+    payload.WithInteger("MinimalKeyLength", m_minimalKeyLength);
+  }
+
+  if (m_keySpecHasBeenSet) {
+    payload.WithString("KeySpec", KeySpecMapper::GetNameForKeySpec(m_keySpec));
   }
 
   if (m_cryptoProvidersHasBeenSet) {
@@ -59,16 +63,12 @@ JsonValue PrivateKeyAttributesV4::Jsonize() const {
     payload.WithArray("CryptoProviders", std::move(cryptoProvidersJsonList));
   }
 
-  if (m_keySpecHasBeenSet) {
-    payload.WithString("KeySpec", KeySpecMapper::GetNameForKeySpec(m_keySpec));
-  }
-
   if (m_keyUsagePropertyHasBeenSet) {
     payload.WithObject("KeyUsageProperty", m_keyUsageProperty.Jsonize());
   }
 
-  if (m_minimalKeyLengthHasBeenSet) {
-    payload.WithInteger("MinimalKeyLength", m_minimalKeyLength);
+  if (m_algorithmHasBeenSet) {
+    payload.WithString("Algorithm", PrivateKeyAlgorithmMapper::GetNameForPrivateKeyAlgorithm(m_algorithm));
   }
 
   return payload;

@@ -20,11 +20,8 @@ namespace BedrockAgentCore {
 namespace Model {
 
 /**
- * <p>Stripe token response carrying the bearer credential for the Authorization
- * header.</p> <p>One member, because that is all a bearer partner needs. A MANUAL
- * restricted key does not expire and only the merchant can revoke it, so there is
- * no expiry to report. Task 06's QUICK_CREATE tokens do expire; adding an optional
- * expiry member then is additive and breaks no client.</p><p><h3>See Also:</h3>
+ * <p>Stripe token response, containing the restricted key and, when the payment
+ * credential provider stores one, the publishable key.</p><p><h3>See Also:</h3>
  * <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/StripeTokenResponseOutput">AWS
  * API Reference</a></p>
@@ -38,9 +35,9 @@ class StripeTokenResponseOutput {
 
   ///@{
   /**
-   * <p>Bearer credential for the Authorization header. A merchant-created restricted
-   * key (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as
-   * <code>Authorization: Bearer &lt;bearerToken&gt;</code>.</p>
+   * <p>The Stripe restricted key that the payment credential provider stores, with
+   * the <code>rk_live_</code> or <code>rk_test_</code> prefix. Send it in the
+   * <code>Authorization</code> header of Stripe API requests as a bearer token.</p>
    */
   inline const Aws::String& GetBearerToken() const { return m_bearerToken; }
   inline bool BearerTokenHasBeenSet() const { return m_bearerTokenHasBeenSet; }
@@ -58,9 +55,10 @@ class StripeTokenResponseOutput {
 
   ///@{
   /**
-   * <p>Stripe publishable key (pk_live_* or pk_test_*). Present only when one is
-   * stored on the provider. Public by design, so the caller returns it to the
-   * browser for the Payment Element.</p>
+   * <p>The Stripe publishable key, with the <code>pk_live_</code> or
+   * <code>pk_test_</code> prefix. Returned only when the payment credential provider
+   * stores one. A publishable key is meant for browser code, such as the Stripe
+   * Payment Element.</p>
    */
   inline const Aws::String& GetPublishableKey() const { return m_publishableKey; }
   inline bool PublishableKeyHasBeenSet() const { return m_publishableKeyHasBeenSet; }

@@ -31,25 +31,6 @@ class ListTemplatesResult {
 
   ///@{
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you
-   * receive a response with truncated results. Set it to the value of the
-   * <code>NextToken</code> parameter from the response you just received.</p>
-   */
-  inline const Aws::String& GetNextToken() const { return m_nextToken; }
-  template <typename NextTokenT = Aws::String>
-  void SetNextToken(NextTokenT&& value) {
-    m_nextTokenHasBeenSet = true;
-    m_nextToken = std::forward<NextTokenT>(value);
-  }
-  template <typename NextTokenT = Aws::String>
-  ListTemplatesResult& WithNextToken(NextTokenT&& value) {
-    SetNextToken(std::forward<NextTokenT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>Custom configuration templates used when issuing a certificate. </p>
    */
   inline const Aws::Vector<TemplateSummary>& GetTemplates() const { return m_templates; }
@@ -72,6 +53,25 @@ class ListTemplatesResult {
   ///@}
 
   ///@{
+  /**
+   * <p>Use this parameter when paginating results in a subsequent request after you
+   * receive a response with truncated results. Set it to the value of the
+   * <code>NextToken</code> parameter from the response you just received.</p>
+   */
+  inline const Aws::String& GetNextToken() const { return m_nextToken; }
+  template <typename NextTokenT = Aws::String>
+  void SetNextToken(NextTokenT&& value) {
+    m_nextTokenHasBeenSet = true;
+    m_nextToken = std::forward<NextTokenT>(value);
+  }
+  template <typename NextTokenT = Aws::String>
+  ListTemplatesResult& WithNextToken(NextTokenT&& value) {
+    SetNextToken(std::forward<NextTokenT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -88,14 +88,14 @@ class ListTemplatesResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
-  Aws::String m_nextToken;
-
   Aws::Vector<TemplateSummary> m_templates;
+
+  Aws::String m_nextToken;
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
-  bool m_nextTokenHasBeenSet = false;
   bool m_templatesHasBeenSet = false;
+  bool m_nextTokenHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

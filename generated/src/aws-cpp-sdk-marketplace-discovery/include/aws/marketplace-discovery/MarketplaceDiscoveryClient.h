@@ -87,6 +87,64 @@ class AWS_MARKETPLACEDISCOVERY_API MarketplaceDiscoveryClient
   virtual ~MarketplaceDiscoveryClient();
 
   /**
+   * <p>Retrieves multiple offers in one call. The operation returns partial results:
+   * the offers that were found are in <code>offers</code>, and failures for
+   * individual offer IDs are in <code>errors</code>. An empty <code>errors</code>
+   * list means that every requested offer was returned.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetOffer">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetOfferOutcome BatchGetOffer(const Model::BatchGetOfferRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetOffer that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename BatchGetOfferRequestT = Model::BatchGetOfferRequest>
+  Model::BatchGetOfferOutcomeCallable BatchGetOfferCallable(const BatchGetOfferRequestT& request) const {
+    return SubmitCallable(&MarketplaceDiscoveryClient::BatchGetOffer, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetOffer that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename BatchGetOfferRequestT = Model::BatchGetOfferRequest>
+  void BatchGetOfferAsync(const BatchGetOfferRequestT& request, const BatchGetOfferResponseReceivedHandler& handler,
+                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceDiscoveryClient::BatchGetOffer, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves multiple products in one call. The operation returns partial
+   * results: the products that were found are in <code>products</code>, and failures
+   * for individual product IDs are in <code>errors</code>. An empty
+   * <code>errors</code> list means that every requested product was
+   * returned.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetProduct">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::BatchGetProductOutcome BatchGetProduct(const Model::BatchGetProductRequest& request) const;
+
+  /**
+   * A Callable wrapper for BatchGetProduct that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename BatchGetProductRequestT = Model::BatchGetProductRequest>
+  Model::BatchGetProductOutcomeCallable BatchGetProductCallable(const BatchGetProductRequestT& request) const {
+    return SubmitCallable(&MarketplaceDiscoveryClient::BatchGetProduct, request);
+  }
+
+  /**
+   * An Async wrapper for BatchGetProduct that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename BatchGetProductRequestT = Model::BatchGetProductRequest>
+  void BatchGetProductAsync(const BatchGetProductRequestT& request, const BatchGetProductResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceDiscoveryClient::BatchGetProduct, request, handler, context);
+  }
+
+  /**
    * <p>Provides details about a listing, such as descriptions, badges, categories,
    * pricing model summaries, reviews, and associated products and
    * offers.</p><p><h3>See Also:</h3>   <a
@@ -197,6 +255,63 @@ class AWS_MARKETPLACEDISCOVERY_API MarketplaceDiscoveryClient
   }
 
   /**
+   * <p>Provides details about a principal offer, such as the seller of record,
+   * availability dates, and badges.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOffer">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPrincipalOfferOutcome GetPrincipalOffer(const Model::GetPrincipalOfferRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPrincipalOffer that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetPrincipalOfferRequestT = Model::GetPrincipalOfferRequest>
+  Model::GetPrincipalOfferOutcomeCallable GetPrincipalOfferCallable(const GetPrincipalOfferRequestT& request) const {
+    return SubmitCallable(&MarketplaceDiscoveryClient::GetPrincipalOffer, request);
+  }
+
+  /**
+   * An Async wrapper for GetPrincipalOffer that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetPrincipalOfferRequestT = Model::GetPrincipalOfferRequest>
+  void GetPrincipalOfferAsync(const GetPrincipalOfferRequestT& request, const GetPrincipalOfferResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceDiscoveryClient::GetPrincipalOffer, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the terms attached to a principal offer, such as discount pricing
+   * terms, validity terms, and legal terms. The operation returns results in pages.
+   * Use <code>nextToken</code> to retrieve the next page.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferTerms">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetPrincipalOfferTermsOutcome GetPrincipalOfferTerms(const Model::GetPrincipalOfferTermsRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetPrincipalOfferTerms that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetPrincipalOfferTermsRequestT = Model::GetPrincipalOfferTermsRequest>
+  Model::GetPrincipalOfferTermsOutcomeCallable GetPrincipalOfferTermsCallable(const GetPrincipalOfferTermsRequestT& request) const {
+    return SubmitCallable(&MarketplaceDiscoveryClient::GetPrincipalOfferTerms, request);
+  }
+
+  /**
+   * An Async wrapper for GetPrincipalOfferTerms that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename GetPrincipalOfferTermsRequestT = Model::GetPrincipalOfferTermsRequest>
+  void GetPrincipalOfferTermsAsync(const GetPrincipalOfferTermsRequestT& request,
+                                   const GetPrincipalOfferTermsResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&MarketplaceDiscoveryClient::GetPrincipalOfferTerms, request, handler, context);
+  }
+
+  /**
    * <p>Provides details about a product, such as descriptions, highlights,
    * categories, fulfillment option summaries, promotional media, and seller
    * engagement options.</p><p><h3>See Also:</h3>   <a
@@ -256,7 +371,13 @@ class AWS_MARKETPLACEDISCOVERY_API MarketplaceDiscoveryClient
   /**
    * <p>Retrieves the requested attributes for a listing, including case studies and
    * trust center information. The operation returns results in pages. Use
-   * <code>nextToken</code> to retrieve the next page.</p><p><h3>See Also:</h3>   <a
+   * <code>nextToken</code> to retrieve the next page.</p>  <p> <b>Do not
+   * depend on the order of attribute types in the response.</b> The order does not
+   * follow the order of the values in <code>attributeTypes</code>. The service does
+   * not guarantee any order between attribute types, and the order can change
+   * without notice. You should identify each entry by the attribute type it contains
+   * instead of relying on its position in the list.</p> <p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ListListingAttributes">AWS
    * API Reference</a></p>
    */
@@ -282,14 +403,14 @@ class AWS_MARKETPLACEDISCOVERY_API MarketplaceDiscoveryClient
   }
 
   /**
-   * <p>Retrieves the purchase options (offers and offer sets) available to you. You
-   * can filter results by product, seller, purchase option type, visibility scope,
-   * and availability status. The operation returns results in pages. Use
-   * <code>nextToken</code> to retrieve the next page.</p>  <p>You must include
-   * at least one of the following filters in the request: a <code>PRODUCT_ID</code>
-   * filter to specify the product for which to retrieve purchase options, or a
-   * <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by
-   * visibility.</p> <p><h3>See Also:</h3>   <a
+   * <p>Retrieves the purchase options (offers, offer sets, and principal offers)
+   * available to you. You can filter results by product, seller, purchase option
+   * type, visibility scope, and availability status. The operation returns results
+   * in pages. Use <code>nextToken</code> to retrieve the next page.</p>
+   * <p>You must include at least one of the following filters in the request: a
+   * <code>PRODUCT_ID</code> filter to specify the product for which to retrieve
+   * purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase
+   * options by visibility.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ListPurchaseOptions">AWS
    * API Reference</a></p>
    */

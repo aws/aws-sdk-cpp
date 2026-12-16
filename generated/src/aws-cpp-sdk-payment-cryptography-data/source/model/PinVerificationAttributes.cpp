@@ -26,6 +26,10 @@ PinVerificationAttributes& PinVerificationAttributes::operator=(JsonView jsonVal
     m_ibm3624Pin = jsonValue.GetObject("Ibm3624Pin");
     m_ibm3624PinHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("StoredPinBlock")) {
+    m_storedPinBlock = jsonValue.GetObject("StoredPinBlock");
+    m_storedPinBlockHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue PinVerificationAttributes::Jsonize() const {
 
   if (m_ibm3624PinHasBeenSet) {
     payload.WithObject("Ibm3624Pin", m_ibm3624Pin.Jsonize());
+  }
+
+  if (m_storedPinBlockHasBeenSet) {
+    payload.WithObject("StoredPinBlock", m_storedPinBlock.Jsonize());
   }
 
   return payload;

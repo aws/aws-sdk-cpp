@@ -4,9 +4,14 @@
  */
 
 #pragma once
+#include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/marketplace-discovery/MarketplaceDiscovery_EXPORTS.h>
+#include <aws/marketplace-discovery/model/ApiAccessConfiguration.h>
+#include <aws/marketplace-discovery/model/ApiEndpoint.h>
+#include <aws/marketplace-discovery/model/ApiQuickLaunchStatus.h>
+#include <aws/marketplace-discovery/model/ApiType.h>
 #include <aws/marketplace-discovery/model/AwsSupportedService.h>
 #include <aws/marketplace-discovery/model/FulfillmentOptionType.h>
 
@@ -128,6 +133,104 @@ class ApiFulfillmentOption {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The date and time when the fulfillment option became available.</p>
+   */
+  inline const Aws::Utils::DateTime& GetAvailableFromTime() const { return m_availableFromTime; }
+  inline bool AvailableFromTimeHasBeenSet() const { return m_availableFromTimeHasBeenSet; }
+  template <typename AvailableFromTimeT = Aws::Utils::DateTime>
+  void SetAvailableFromTime(AvailableFromTimeT&& value) {
+    m_availableFromTimeHasBeenSet = true;
+    m_availableFromTime = std::forward<AvailableFromTimeT>(value);
+  }
+  template <typename AvailableFromTimeT = Aws::Utils::DateTime>
+  ApiFulfillmentOption& WithAvailableFromTime(AvailableFromTimeT&& value) {
+    SetAvailableFromTime(std::forward<AvailableFromTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>
+   */
+  inline ApiType GetApiType() const { return m_apiType; }
+  inline bool ApiTypeHasBeenSet() const { return m_apiTypeHasBeenSet; }
+  inline void SetApiType(ApiType value) {
+    m_apiTypeHasBeenSet = true;
+    m_apiType = value;
+  }
+  inline ApiFulfillmentOption& WithApiType(ApiType value) {
+    SetApiType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether the fulfillment option supports Quick Launch.</p>
+   */
+  inline ApiQuickLaunchStatus GetQuickLaunch() const { return m_quickLaunch; }
+  inline bool QuickLaunchHasBeenSet() const { return m_quickLaunchHasBeenSet; }
+  inline void SetQuickLaunch(ApiQuickLaunchStatus value) {
+    m_quickLaunchHasBeenSet = true;
+    m_quickLaunch = value;
+  }
+  inline ApiFulfillmentOption& WithQuickLaunch(ApiQuickLaunchStatus value) {
+    SetQuickLaunch(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The endpoints for this API fulfillment option.</p>
+   */
+  inline const Aws::Vector<ApiEndpoint>& GetEndpoints() const { return m_endpoints; }
+  inline bool EndpointsHasBeenSet() const { return m_endpointsHasBeenSet; }
+  template <typename EndpointsT = Aws::Vector<ApiEndpoint>>
+  void SetEndpoints(EndpointsT&& value) {
+    m_endpointsHasBeenSet = true;
+    m_endpoints = std::forward<EndpointsT>(value);
+  }
+  template <typename EndpointsT = Aws::Vector<ApiEndpoint>>
+  ApiFulfillmentOption& WithEndpoints(EndpointsT&& value) {
+    SetEndpoints(std::forward<EndpointsT>(value));
+    return *this;
+  }
+  template <typename EndpointsT = ApiEndpoint>
+  ApiFulfillmentOption& AddEndpoints(EndpointsT&& value) {
+    m_endpointsHasBeenSet = true;
+    m_endpoints.emplace_back(std::forward<EndpointsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ways that you can access this fulfillment option.</p>
+   */
+  inline const Aws::Vector<ApiAccessConfiguration>& GetAccessModels() const { return m_accessModels; }
+  inline bool AccessModelsHasBeenSet() const { return m_accessModelsHasBeenSet; }
+  template <typename AccessModelsT = Aws::Vector<ApiAccessConfiguration>>
+  void SetAccessModels(AccessModelsT&& value) {
+    m_accessModelsHasBeenSet = true;
+    m_accessModels = std::forward<AccessModelsT>(value);
+  }
+  template <typename AccessModelsT = Aws::Vector<ApiAccessConfiguration>>
+  ApiFulfillmentOption& WithAccessModels(AccessModelsT&& value) {
+    SetAccessModels(std::forward<AccessModelsT>(value));
+    return *this;
+  }
+  template <typename AccessModelsT = ApiAccessConfiguration>
+  ApiFulfillmentOption& AddAccessModels(AccessModelsT&& value) {
+    m_accessModelsHasBeenSet = true;
+    m_accessModels.emplace_back(std::forward<AccessModelsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_fulfillmentOptionId;
 
@@ -138,11 +241,26 @@ class ApiFulfillmentOption {
   Aws::String m_usageInstructions;
 
   Aws::Vector<AwsSupportedService> m_awsSupportedServices;
+
+  Aws::Utils::DateTime m_availableFromTime{};
+
+  ApiType m_apiType{ApiType::NOT_SET};
+
+  ApiQuickLaunchStatus m_quickLaunch{ApiQuickLaunchStatus::NOT_SET};
+
+  Aws::Vector<ApiEndpoint> m_endpoints;
+
+  Aws::Vector<ApiAccessConfiguration> m_accessModels;
   bool m_fulfillmentOptionIdHasBeenSet = false;
   bool m_fulfillmentOptionTypeHasBeenSet = false;
   bool m_fulfillmentOptionDisplayNameHasBeenSet = false;
   bool m_usageInstructionsHasBeenSet = false;
   bool m_awsSupportedServicesHasBeenSet = false;
+  bool m_availableFromTimeHasBeenSet = false;
+  bool m_apiTypeHasBeenSet = false;
+  bool m_quickLaunchHasBeenSet = false;
+  bool m_endpointsHasBeenSet = false;
+  bool m_accessModelsHasBeenSet = false;
 };
 
 }  // namespace Model

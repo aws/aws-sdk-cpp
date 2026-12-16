@@ -74,7 +74,7 @@ protected:
 };
 
 Aws::UniquePtrSafeDeleted<Aws::Vector<ACMEndpointProviderEndpointTestCase>> ACMEndpointProviderTests::TEST_CASES;
-const size_t ACMEndpointProviderTests::TEST_CASES_SZ = 61;
+const size_t ACMEndpointProviderTests::TEST_CASES_SZ = 65;
 
 Aws::Vector<ACMEndpointProviderEndpointTestCase> ACMEndpointProviderTests::getTestCase() {
 
@@ -500,16 +500,22 @@ Aws::Vector<ACMEndpointProviderEndpointTestCase> ACMEndpointProviderTests::getTe
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 47*/
-  {"ACM-ACME in cn-north-1 returns partition error", // documentation
+  {"ACM-ACME standard endpoint for cn-north-1", // documentation
     {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-ACME"), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*No endpoint expected*/}, /*error*/"ACME operations are only available in the aws and aws-us-gov partitions"} // expect
+    {{/*epUrl*/"https://acm-acme.cn-north-1.api.amazonwebservices.com.cn",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 48*/
-  {"ACM-ACME in cn-northwest-1 returns partition error", // documentation
+  {"ACM-ACME standard endpoint for cn-northwest-1", // documentation
     {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-ACME"), EpParam("Region", "cn-northwest-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
-    {{/*No endpoint expected*/}, /*error*/"ACME operations are only available in the aws and aws-us-gov partitions"} // expect
+    {{/*epUrl*/"https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 49*/
   {"ACM-ACME with DualStack enabled for us-gov-west-1", // documentation
@@ -599,6 +605,21 @@ Aws::Vector<ACMEndpointProviderEndpointTestCase> ACMEndpointProviderTests::getTe
        {/*headers*/}}, {/*No error*/}} // expect
   },
   /*TEST CASE 59*/
+  {"ACM-ACME FIPS in cn-north-1 returns error", // documentation
+    {EpParam("UseFIPS", true), EpParam("ServiceType", "ACM-ACME"), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*No endpoint expected*/}, /*error*/"FIPS endpoints are not available for ACME operations"} // expect
+  },
+  /*TEST CASE 60*/
+  {"ACM-ACME with DualStack enabled for cn-north-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-ACME"), EpParam("Region", "cn-north-1"), EpParam("UseDualStack", true)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-acme.cn-north-1.api.amazonwebservices.com.cn",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 61*/
   {"ACM-INVENTORY FIPS endpoint for us-gov-west-1", // documentation
     {EpParam("UseFIPS", true), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-gov-west-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
@@ -607,11 +628,29 @@ Aws::Vector<ACMEndpointProviderEndpointTestCase> ACMEndpointProviderTests::getTe
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect
   },
-  /*TEST CASE 60*/
+  /*TEST CASE 62*/
   {"ACM-INVENTORY standard endpoint for us-iso-east-1", // documentation
     {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-INVENTORY"), EpParam("Region", "us-iso-east-1"), EpParam("UseDualStack", false)}, // params
     {}, // tags
     {{/*epUrl*/"https://acm-inventory.us-iso-east-1.api.aws.ic.gov",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 63*/
+  {"ACM-ACME standard endpoint for eusc-de-east-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-ACME"), EpParam("Region", "eusc-de-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu",
+       {/*authScheme*/}, 
+       {/*properties*/},
+       {/*headers*/}}, {/*No error*/}} // expect
+  },
+  /*TEST CASE 64*/
+  {"ACM-ACME standard endpoint for us-iso-east-1", // documentation
+    {EpParam("UseFIPS", false), EpParam("ServiceType", "ACM-ACME"), EpParam("Region", "us-iso-east-1"), EpParam("UseDualStack", false)}, // params
+    {}, // tags
+    {{/*epUrl*/"https://acm-acme.us-iso-east-1.api.aws.ic.gov",
        {/*authScheme*/}, 
        {/*properties*/},
        {/*headers*/}}, {/*No error*/}} // expect

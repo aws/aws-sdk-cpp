@@ -975,6 +975,7 @@
 #include <aws/ec2/model/ModifyPublicIpDnsNameOptionsResponse.h>
 #include <aws/ec2/model/ModifyReservedInstancesResponse.h>
 #include <aws/ec2/model/ModifyRouteServerResponse.h>
+#include <aws/ec2/model/ModifySecurityGroupAttributeResponse.h>
 #include <aws/ec2/model/ModifySecurityGroupRulesResponse.h>
 #include <aws/ec2/model/ModifySnapshotTierResponse.h>
 #include <aws/ec2/model/ModifySpotFleetRequestResponse.h>
@@ -1056,6 +1057,7 @@
 #include <aws/ec2/model/ResetEbsDefaultKmsKeyIdRequest.h>
 #include <aws/ec2/model/ResetEbsDefaultKmsKeyIdResponse.h>
 #include <aws/ec2/model/ResetFpgaImageAttributeResponse.h>
+#include <aws/ec2/model/ResetSecurityGroupAttributeResponse.h>
 #include <aws/ec2/model/RestoreAddressToClassicResponse.h>
 #include <aws/ec2/model/RestoreImageFromRecycleBinResponse.h>
 #include <aws/ec2/model/RestoreManagedPrefixListVersionResponse.h>
@@ -1869,6 +1871,7 @@ class ModifyPrivateDnsNameOptionsRequest;
 class ModifyPublicIpDnsNameOptionsRequest;
 class ModifyReservedInstancesRequest;
 class ModifyRouteServerRequest;
+class ModifySecurityGroupAttributeRequest;
 class ModifySecurityGroupRulesRequest;
 class ModifySnapshotAttributeRequest;
 class ModifySnapshotTierRequest;
@@ -1957,6 +1960,7 @@ class ResetFpgaImageAttributeRequest;
 class ResetImageAttributeRequest;
 class ResetInstanceAttributeRequest;
 class ResetNetworkInterfaceAttributeRequest;
+class ResetSecurityGroupAttributeRequest;
 class ResetSnapshotAttributeRequest;
 class RestoreAddressToClassicRequest;
 class RestoreImageFromRecycleBinRequest;
@@ -2788,6 +2792,7 @@ typedef Aws::Utils::Outcome<ModifyPrivateDnsNameOptionsResponse, EC2Error> Modif
 typedef Aws::Utils::Outcome<ModifyPublicIpDnsNameOptionsResponse, EC2Error> ModifyPublicIpDnsNameOptionsOutcome;
 typedef Aws::Utils::Outcome<ModifyReservedInstancesResponse, EC2Error> ModifyReservedInstancesOutcome;
 typedef Aws::Utils::Outcome<ModifyRouteServerResponse, EC2Error> ModifyRouteServerOutcome;
+typedef Aws::Utils::Outcome<ModifySecurityGroupAttributeResponse, EC2Error> ModifySecurityGroupAttributeOutcome;
 typedef Aws::Utils::Outcome<ModifySecurityGroupRulesResponse, EC2Error> ModifySecurityGroupRulesOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> ModifySnapshotAttributeOutcome;
 typedef Aws::Utils::Outcome<ModifySnapshotTierResponse, EC2Error> ModifySnapshotTierOutcome;
@@ -2885,6 +2890,7 @@ typedef Aws::Utils::Outcome<ResetFpgaImageAttributeResponse, EC2Error> ResetFpga
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> ResetImageAttributeOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> ResetInstanceAttributeOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> ResetNetworkInterfaceAttributeOutcome;
+typedef Aws::Utils::Outcome<ResetSecurityGroupAttributeResponse, EC2Error> ResetSecurityGroupAttributeOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, EC2Error> ResetSnapshotAttributeOutcome;
 typedef Aws::Utils::Outcome<RestoreAddressToClassicResponse, EC2Error> RestoreAddressToClassicOutcome;
 typedef Aws::Utils::Outcome<RestoreImageFromRecycleBinResponse, EC2Error> RestoreImageFromRecycleBinOutcome;
@@ -3684,6 +3690,7 @@ typedef std::future<ModifyPrivateDnsNameOptionsOutcome> ModifyPrivateDnsNameOpti
 typedef std::future<ModifyPublicIpDnsNameOptionsOutcome> ModifyPublicIpDnsNameOptionsOutcomeCallable;
 typedef std::future<ModifyReservedInstancesOutcome> ModifyReservedInstancesOutcomeCallable;
 typedef std::future<ModifyRouteServerOutcome> ModifyRouteServerOutcomeCallable;
+typedef std::future<ModifySecurityGroupAttributeOutcome> ModifySecurityGroupAttributeOutcomeCallable;
 typedef std::future<ModifySecurityGroupRulesOutcome> ModifySecurityGroupRulesOutcomeCallable;
 typedef std::future<ModifySnapshotAttributeOutcome> ModifySnapshotAttributeOutcomeCallable;
 typedef std::future<ModifySnapshotTierOutcome> ModifySnapshotTierOutcomeCallable;
@@ -3773,6 +3780,7 @@ typedef std::future<ResetFpgaImageAttributeOutcome> ResetFpgaImageAttributeOutco
 typedef std::future<ResetImageAttributeOutcome> ResetImageAttributeOutcomeCallable;
 typedef std::future<ResetInstanceAttributeOutcome> ResetInstanceAttributeOutcomeCallable;
 typedef std::future<ResetNetworkInterfaceAttributeOutcome> ResetNetworkInterfaceAttributeOutcomeCallable;
+typedef std::future<ResetSecurityGroupAttributeOutcome> ResetSecurityGroupAttributeOutcomeCallable;
 typedef std::future<ResetSnapshotAttributeOutcome> ResetSnapshotAttributeOutcomeCallable;
 typedef std::future<RestoreAddressToClassicOutcome> RestoreAddressToClassicOutcomeCallable;
 typedef std::future<RestoreImageFromRecycleBinOutcome> RestoreImageFromRecycleBinOutcomeCallable;
@@ -6408,6 +6416,10 @@ typedef std::function<void(const EC2Client*, const Model::ModifyReservedInstance
 typedef std::function<void(const EC2Client*, const Model::ModifyRouteServerRequest&, const Model::ModifyRouteServerOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyRouteServerResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::ModifySecurityGroupAttributeRequest&,
+                           const Model::ModifySecurityGroupAttributeOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ModifySecurityGroupAttributeResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::ModifySecurityGroupRulesRequest&, const Model::ModifySecurityGroupRulesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifySecurityGroupRulesResponseReceivedHandler;
@@ -6714,6 +6726,9 @@ typedef std::function<void(const EC2Client*, const Model::ResetNetworkInterfaceA
                            const Model::ResetNetworkInterfaceAttributeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ResetNetworkInterfaceAttributeResponseReceivedHandler;
+typedef std::function<void(const EC2Client*, const Model::ResetSecurityGroupAttributeRequest&,
+                           const Model::ResetSecurityGroupAttributeOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ResetSecurityGroupAttributeResponseReceivedHandler;
 typedef std::function<void(const EC2Client*, const Model::ResetSnapshotAttributeRequest&, const Model::ResetSnapshotAttributeOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ResetSnapshotAttributeResponseReceivedHandler;

@@ -151,6 +151,27 @@ class CreateTestRequest : public Resiliencehubv2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The version of a custom test template to create the test from. If you don't
+   * specify a version, the test uses the latest version. Member accounts can use
+   * only the latest version of a shared test template, and recommended test
+   * templates have only version 1.</p>
+   */
+  inline const Aws::String& GetTestTemplateVersion() const { return m_testTemplateVersion; }
+  inline bool TestTemplateVersionHasBeenSet() const { return m_testTemplateVersionHasBeenSet; }
+  template <typename TestTemplateVersionT = Aws::String>
+  void SetTestTemplateVersion(TestTemplateVersionT&& value) {
+    m_testTemplateVersionHasBeenSet = true;
+    m_testTemplateVersion = std::forward<TestTemplateVersionT>(value);
+  }
+  template <typename TestTemplateVersionT = Aws::String>
+  CreateTestRequest& WithTestTemplateVersion(TestTemplateVersionT&& value) {
+    SetTestTemplateVersion(std::forward<TestTemplateVersionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_serviceArn;
 
@@ -163,12 +184,15 @@ class CreateTestRequest : public Resiliencehubv2Request {
   Aws::String m_roleName;
 
   Aws::Map<Aws::String, Aws::Vector<Aws::String>> m_parameters;
+
+  Aws::String m_testTemplateVersion;
   bool m_serviceArnHasBeenSet = false;
   bool m_testTemplateArnHasBeenSet = false;
   bool m_loggingConfigurationHasBeenSet = false;
   bool m_stopConditionsHasBeenSet = false;
   bool m_roleNameHasBeenSet = false;
   bool m_parametersHasBeenSet = false;
+  bool m_testTemplateVersionHasBeenSet = false;
 };
 
 }  // namespace Model

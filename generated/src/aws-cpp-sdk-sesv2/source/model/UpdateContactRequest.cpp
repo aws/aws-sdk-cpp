@@ -31,5 +31,10 @@ Aws::String UpdateContactRequest::SerializePayload() const {
     payload.WithString("AttributesData", m_attributesData);
   }
 
+  if (m_defaultSubscriptionStatusHasBeenSet) {
+    payload.WithString("DefaultSubscriptionStatus",
+                       DefaultContactSubscriptionStatusMapper::GetNameForDefaultContactSubscriptionStatus(m_defaultSubscriptionStatus));
+  }
+
   return payload.View().WriteReadable();
 }

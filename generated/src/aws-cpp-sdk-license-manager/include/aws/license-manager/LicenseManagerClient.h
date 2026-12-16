@@ -16,7 +16,7 @@
 namespace Aws {
 namespace LicenseManager {
 /**
- * <p>License Manager makes it easier to manage licenses from software vendors
+ * <p> License Manager makes it easier to manage licenses from software vendors
  * across multiple Amazon Web Services accounts and on-premises servers.</p>
  */
 class AWS_LICENSEMANAGER_API LicenseManagerClient : public Aws::Client::AWSJsonClient,
@@ -190,7 +190,7 @@ class AWS_LICENSEMANAGER_API LicenseManagerClient : public Aws::Client::AWSJsonC
    * entitlements with a specific Amazon Web Services account, an organization, or an
    * organizational unit (OU). For more information, see <a
    * href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-   * licenses in License Manager</a> in the <i>License Manager User Guide</i>.</p>
+   * licenses in License Manager </a> in the <i> License Manager User Guide</i>.</p>
    * <p>Set the type of grant with the <code>GrantType</code> field:</p> <ul> <li>
    * <p> <code>BuyerGrant</code> - The default grant type, created by the seller when
    * a customer subscribes to a product. The seller creates a license for the
@@ -231,7 +231,7 @@ class AWS_LICENSEMANAGER_API LicenseManagerClient : public Aws::Client::AWSJsonC
   /**
    * <p>Creates a new version of the specified grant. For more information, see <a
    * href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-   * licenses in License Manager</a> in the <i>License Manager User
+   * licenses in License Manager </a> in the <i> License Manager User
    * Guide</i>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/license-manager-2018-08-01/CreateGrantVersion">AWS
    * API Reference</a></p>

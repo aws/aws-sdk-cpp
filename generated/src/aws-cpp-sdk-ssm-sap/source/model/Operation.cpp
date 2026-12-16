@@ -37,6 +37,10 @@ Operation& Operation::operator=(JsonView jsonValue) {
   if (jsonValue.ValueExists("Properties")) {
     Aws::Map<Aws::String, JsonView> propertiesJsonMap = jsonValue.GetObject("Properties").GetAllObjects();
     for (auto& propertiesItem : propertiesJsonMap) {
+      if (propertiesItem.second.IsNull()) {
+        m_properties[propertiesItem.first];
+        continue;
+      }
       m_properties[propertiesItem.first] = propertiesItem.second.AsString();
     }
     m_propertiesHasBeenSet = true;
@@ -90,7 +94,11 @@ JsonValue Operation::Jsonize() const {
   if (m_propertiesHasBeenSet) {
     JsonValue propertiesJsonMap;
     for (auto& propertiesItem : m_properties) {
-      propertiesJsonMap.WithString(propertiesItem.first, propertiesItem.second);
+      if (!propertiesItem.second.has_value()) {
+        propertiesJsonMap.WithNull(propertiesItem.first);
+        continue;
+      }
+      propertiesJsonMap.WithString(propertiesItem.first, *propertiesItem.second);
     }
     payload.WithObject("Properties", std::move(propertiesJsonMap));
   }

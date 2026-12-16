@@ -33,7 +33,7 @@ class GetCodeIssueArtifactRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The environment that owns the issue.</p>
+   * <p>The identifier of the environment.</p>
    */
   inline const Aws::String& GetEnvironmentId() const { return m_environmentId; }
   inline bool EnvironmentIdHasBeenSet() const { return m_environmentIdHasBeenSet; }
@@ -51,7 +51,7 @@ class GetCodeIssueArtifactRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The issue the artifact is attached to.</p>
+   * <p>The identifier of the issue.</p>
    */
   inline const Aws::String& GetIssueId() const { return m_issueId; }
   inline bool IssueIdHasBeenSet() const { return m_issueIdHasBeenSet; }
@@ -69,7 +69,7 @@ class GetCodeIssueArtifactRequest : public ContinuumRequest {
 
   ///@{
   /**
-   * <p>The unique identifier of the artifact to retrieve.</p>
+   * <p>The identifier of the artifact.</p>
    */
   inline const Aws::String& GetArtifactId() const { return m_artifactId; }
   inline bool ArtifactIdHasBeenSet() const { return m_artifactIdHasBeenSet; }

@@ -28,6 +28,8 @@ static const int SupportTerm_HASH = HashingUtils::HashString("SupportTerm");
 static const int ValidityTerm_HASH = HashingUtils::HashString("ValidityTerm");
 static const int VariablePaymentTerm_HASH = HashingUtils::HashString("VariablePaymentTerm");
 static const int NetPaymentTerm_HASH = HashingUtils::HashString("NetPaymentTerm");
+static const int DiscountPricingTerm_HASH = HashingUtils::HashString("DiscountPricingTerm");
+static const int CommitmentTerm_HASH = HashingUtils::HashString("CommitmentTerm");
 
 TermType GetTermTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -57,6 +59,10 @@ TermType GetTermTypeForName(const Aws::String& name) {
     return TermType::VariablePaymentTerm;
   } else if (hashCode == NetPaymentTerm_HASH) {
     return TermType::NetPaymentTerm;
+  } else if (hashCode == DiscountPricingTerm_HASH) {
+    return TermType::DiscountPricingTerm;
+  } else if (hashCode == CommitmentTerm_HASH) {
+    return TermType::CommitmentTerm;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -97,6 +103,10 @@ Aws::String GetNameForTermType(TermType enumValue) {
       return "VariablePaymentTerm";
     case TermType::NetPaymentTerm:
       return "NetPaymentTerm";
+    case TermType::DiscountPricingTerm:
+      return "DiscountPricingTerm";
+    case TermType::CommitmentTerm:
+      return "CommitmentTerm";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

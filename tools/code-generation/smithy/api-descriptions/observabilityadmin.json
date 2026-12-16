@@ -5495,7 +5495,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The configuration parameters for log delivery, including <code>logType</code> settings. Applies to resource types that support configurable log delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, and Elastic Load Balancing Application Load Balancers.</p>"
+                "smithy.api#documentation": "<p>The configuration parameters for log delivery, including <code>logType</code> settings. Applies to resource types that support configurable log delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, Amazon Web Services Config configuration recorders, and Elastic Load Balancing Application Load Balancers.</p>"
             }
         },
         "com.amazonaws.observabilityadmin#LogGroupNameConfiguration": {
@@ -5598,10 +5598,16 @@
                     "traits": {
                         "smithy.api#enumValue": "TLS_LOGS"
                     }
+                },
+                "AWS_CONFIG_CONFIGURATION_ITEM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_CONFIG_CONFIGURATION_ITEM_LOGS"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The following log types are supported for log delivery configuration:</p> <ul> <li> <p>APPLICATION_LOGS – Application-level logs.</p> </li> <li> <p>USAGE_LOGS – Resource usage logs.</p> </li> <li> <p>SECURITY_FINDING_LOGS – Security finding logs.</p> </li> <li> <p>ACCESS_LOGS – Access logs (such as Elastic Load Balancing access logs).</p> </li> <li> <p>CONNECTION_LOGS – Connection logs.</p> </li> <li> <p>S3_SERVER_ACCESS_LOGS – Amazon S3 server access logs.</p> </li> <li> <p>FLOW_LOGS – Amazon Web Services Network Firewall flow logs.</p> </li> <li> <p>ALERT_LOGS – Amazon Web Services Network Firewall alert logs.</p> </li> <li> <p>TLS_LOGS – Amazon Web Services Network Firewall TLS logs.</p> </li> </ul>"
+                "smithy.api#documentation": "<p>The following log types are supported for log delivery configuration:</p> <ul> <li> <p>APPLICATION_LOGS – Application-level logs.</p> </li> <li> <p>USAGE_LOGS – Resource usage logs.</p> </li> <li> <p>SECURITY_FINDING_LOGS – Security finding logs.</p> </li> <li> <p>ACCESS_LOGS – Access logs (such as Elastic Load Balancing access logs).</p> </li> <li> <p>CONNECTION_LOGS – Connection logs.</p> </li> <li> <p>S3_SERVER_ACCESS_LOGS – Amazon S3 server access logs.</p> </li> <li> <p>FLOW_LOGS – Amazon Web Services Network Firewall flow logs.</p> </li> <li> <p>ALERT_LOGS – Amazon Web Services Network Firewall alert logs.</p> </li> <li> <p>TLS_LOGS – Amazon Web Services Network Firewall TLS logs.</p> </li> <li> <p>AWS_CONFIG_CONFIGURATION_ITEM_LOGS – Amazon Web Services Config configuration item logs from customer-managed configuration recorders.</p> </li> </ul>"
             }
         },
         "com.amazonaws.observabilityadmin#LogTypes": {
@@ -7291,6 +7297,12 @@
                     "traits": {
                         "smithy.api#enumValue": "AWS::NetworkFirewall::Firewall"
                     }
+                },
+                "AWS_CONFIG_CONFIGURATION_RECORDER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS::Config::ConfigurationRecorder"
+                    }
                 }
             }
         },
@@ -8638,7 +8650,7 @@
                 "LogDeliveryParameters": {
                     "target": "com.amazonaws.observabilityadmin#LogDeliveryParameters",
                     "traits": {
-                        "smithy.api#documentation": "<p>The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, or Elastic Load Balancing Application Load Balancers.</p>"
+                        "smithy.api#documentation": "<p>The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, Amazon Web Services Config configuration recorders, or Elastic Load Balancing Application Load Balancers.</p>"
                     }
                 },
                 "MskMonitoringParameters": {
@@ -9022,7 +9034,7 @@
                 "ResourceType": {
                     "target": "com.amazonaws.observabilityadmin#ResourceType",
                     "traits": {
-                        "smithy.api#documentation": "<p> The type of Amazon Web Services resource to configure telemetry for (for example, <code>AWS::EC2::VPC</code>, <code>AWS::EKS::Cluster</code>, <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code>, <code>AWS::Bedrock::KnowledgeBase</code>, <code>AWS::BedrockAgentCore::PaymentManager</code>, <code>AWS::XRay::TransactionSearchConfig</code>, <code>AWS::CloudWatchOmni</code>, or <code>AWS::NetworkFirewall::Firewall</code>). </p>"
+                        "smithy.api#documentation": "<p> The type of Amazon Web Services resource to configure telemetry for (for example, <code>AWS::EC2::VPC</code>, <code>AWS::EKS::Cluster</code>, <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code>, <code>AWS::Bedrock::KnowledgeBase</code>, <code>AWS::BedrockAgentCore::PaymentManager</code>, <code>AWS::XRay::TransactionSearchConfig</code>, <code>AWS::CloudWatchOmni</code>, <code>AWS::NetworkFirewall::Firewall</code>, or <code>AWS::Config::ConfigurationRecorder</code>). </p>"
                     }
                 },
                 "TelemetryType": {
@@ -9940,10 +9952,97 @@
                     "traits": {
                         "smithy.api#documentation": "<p> The maximum interval in seconds between the capture of flow log records. </p>"
                     }
+                },
+                "TagFieldSpecifications": {
+                    "target": "com.amazonaws.observabilityadmin#VPCFlowLogTagFieldSpecifications",
+                    "traits": {
+                        "smithy.api#documentation": "<p> The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>${interface-tag}</code>, <code>${interface-tag-2}</code>, <code>${instance-tag}</code>, <code>${instance-tag-2}</code>, <code>${asg-tag}</code>, or <code>${asg-tag-2}</code>. </p> <p> Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used. </p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p> Configuration parameters specific to VPC Flow Logs. </p>"
+            }
+        },
+        "com.amazonaws.observabilityadmin#VPCFlowLogTagFieldResourceType": {
+            "type": "enum",
+            "members": {
+                "NETWORK_INTERFACE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "network-interface"
+                    }
+                },
+                "INSTANCE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "instance"
+                    }
+                },
+                "AUTO_SCALING_GROUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "auto-scaling-group"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p> Specifies the resource types whose tags can be included in flow log records. Valid values are <code>network-interface</code>, <code>instance</code>, and <code>auto-scaling-group</code>. </p>"
+            }
+        },
+        "com.amazonaws.observabilityadmin#VPCFlowLogTagFieldSpecification": {
+            "type": "structure",
+            "members": {
+                "ResourceType": {
+                    "target": "com.amazonaws.observabilityadmin#VPCFlowLogTagFieldResourceType",
+                    "traits": {
+                        "smithy.api#documentation": "<p> Specify the resource type whose tags are included in the flow log records. Each resource type can appear only once. Valid values are the following: </p> <ul> <li> <p> <code>network-interface</code> - Used for <code>${interface-tag}</code> and <code>${interface-tag-2}</code>. </p> </li> <li> <p> <code>instance</code> - Used for <code>${instance-tag}</code> and <code>${instance-tag-2}</code>. </p> </li> <li> <p> <code>auto-scaling-group</code> - Used for <code>${asg-tag}</code> and <code>${asg-tag-2}</code>. </p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TagKeys": {
+                    "target": "com.amazonaws.observabilityadmin#VPCFlowLogTagKeys",
+                    "traits": {
+                        "smithy.api#documentation": "<p> Specify one or two tag keys whose values are included in the flow log records. The first key populates the first tag field of the resource type, for example <code>${instance-tag}</code>. The second key populates the second tag field, for example <code>${instance-tag-2}</code>. </p> <p> The number of keys must equal the number of tag fields for the resource type in <code>LogFormat</code>. You can use the second tag field only together with the first. Each key must be unique within the entry. </p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p> Specifies the tag keys to include in the flow log records for one resource type. The <code>ResourceType</code> field identifies the resource type, and the <code>TagKeys</code> field lists the tag keys whose values are included. </p>"
+            }
+        },
+        "com.amazonaws.observabilityadmin#VPCFlowLogTagFieldSpecifications": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.observabilityadmin#VPCFlowLogTagFieldSpecification"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 3
+                }
+            }
+        },
+        "com.amazonaws.observabilityadmin#VPCFlowLogTagKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.observabilityadmin#VPCFlowLogTagKeys": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.observabilityadmin#VPCFlowLogTagKey"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                }
             }
         },
         "com.amazonaws.observabilityadmin#ValidateTelemetryPipelineConfiguration": {

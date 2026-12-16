@@ -94,6 +94,11 @@ Volume& Volume::operator=(const XmlNode& xmlNode) {
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(volumeInitializationRateNode.GetText()).c_str()).c_str());
       m_volumeInitializationRateHasBeenSet = true;
     }
+    XmlNode volumePlacementNode = resultNode.FirstChild("volumePlacement");
+    if (!volumePlacementNode.IsNull()) {
+      m_volumePlacement = volumePlacementNode;
+      m_volumePlacementHasBeenSet = true;
+    }
     XmlNode volumeArnNode = resultNode.FirstChild("volumeArn");
     if (!volumeArnNode.IsNull()) {
       m_volumeArn = Aws::Utils::Xml::DecodeEscapedXmlText(volumeArnNode.GetText());
@@ -232,6 +237,12 @@ void Volume::OutputToStream(Aws::OStream& oStream, const char* location, unsigne
     oStream << location << index << locationValue << ".VolumeInitializationRate=" << m_volumeInitializationRate << "&";
   }
 
+  if (m_volumePlacementHasBeenSet) {
+    Aws::StringStream volumePlacementLocationAndMemberSs;
+    volumePlacementLocationAndMemberSs << location << index << locationValue << ".VolumePlacement";
+    m_volumePlacement.OutputToStream(oStream, volumePlacementLocationAndMemberSs.str().c_str());
+  }
+
   if (m_volumeArnHasBeenSet) {
     oStream << location << index << locationValue << ".VolumeArn=" << StringUtils::URLEncode(m_volumeArn.c_str()) << "&";
   }
@@ -342,6 +353,11 @@ void Volume::OutputToStream(Aws::OStream& oStream, const char* location) const {
   }
   if (m_volumeInitializationRateHasBeenSet) {
     oStream << location << ".VolumeInitializationRate=" << m_volumeInitializationRate << "&";
+  }
+  if (m_volumePlacementHasBeenSet) {
+    Aws::String volumePlacementLocationAndMember(location);
+    volumePlacementLocationAndMember += ".VolumePlacement";
+    m_volumePlacement.OutputToStream(oStream, volumePlacementLocationAndMember.c_str());
   }
   if (m_volumeArnHasBeenSet) {
     oStream << location << ".VolumeArn=" << StringUtils::URLEncode(m_volumeArn.c_str()) << "&";

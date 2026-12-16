@@ -83,11 +83,11 @@ class CostCategorySplitChargeRule {
   ///@{
   /**
    * <p>The method that's used to define how to split your source costs across your
-   * targets. </p> <p> <code>Proportional</code> - Allocates charges across your
+   * targets. </p> <p> <code>Proportional</code> – Allocates charges across your
    * targets based on the proportional weighted cost of each target.</p> <p>
-   * <code>Fixed</code> - Allocates charges across your targets based on your defined
-   * allocation percentage.</p> <p>&gt;<code>Even</code> - Allocates costs evenly
-   * across all targets.</p>
+   * <code>Fixed</code> – Allocates charges across your targets based on your defined
+   * allocation percentage.</p> <p> <code>Even</code> – Allocates costs evenly across
+   * all targets.</p>
    */
   inline CostCategorySplitChargeMethod GetMethod() const { return m_method; }
   inline bool MethodHasBeenSet() const { return m_methodHasBeenSet; }
@@ -104,7 +104,11 @@ class CostCategorySplitChargeRule {
   ///@{
   /**
    * <p>The parameters for a split charge method. This is only required for the
-   * <code>FIXED</code> method. </p>
+   * <code>FIXED</code> method. </p> <p>For the <code>FIXED</code> method, specify
+   * one <code>ALLOCATION_PERCENTAGES</code> parameter with one value for each
+   * target, in the same order as <code>Targets</code>. Each value must be a positive
+   * number, and the values must add up to 100. Use
+   * <code>ALLOCATION_PERCENTAGES</code> only with the <code>FIXED</code> method.</p>
    */
   inline const Aws::Vector<CostCategorySplitChargeRuleParameter>& GetParameters() const { return m_parameters; }
   inline bool ParametersHasBeenSet() const { return m_parametersHasBeenSet; }

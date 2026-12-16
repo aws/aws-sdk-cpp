@@ -20,7 +20,7 @@ namespace Continuum {
 namespace Model {
 
 /**
- * <p>The S3 object a patch is delivered to.</p><p><h3>See Also:</h3>   <a
+ * <p>The s3 Target.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/S3Target">AWS
  * API Reference</a></p>
  */
@@ -32,7 +32,9 @@ class S3Target {
   AWS_CONTINUUM_API Aws::Utils::Json::JsonValue Jsonize() const;
 
   ///@{
-
+  /**
+   * <p>The bucket.</p>
+   */
   inline const Aws::String& GetBucket() const { return m_bucket; }
   inline bool BucketHasBeenSet() const { return m_bucketHasBeenSet; }
   template <typename BucketT = Aws::String>
@@ -49,7 +51,7 @@ class S3Target {
 
   ///@{
   /**
-   * <p>The object key of the delivered patch.</p>
+   * <p>The key.</p>
    */
   inline const Aws::String& GetKey() const { return m_key; }
   inline bool KeyHasBeenSet() const { return m_keyHasBeenSet; }
@@ -67,7 +69,7 @@ class S3Target {
 
   ///@{
   /**
-   * <p>The S3 version ID of the delivered object, when the bucket is versioned.</p>
+   * <p>The version.</p>
    */
   inline const Aws::String& GetVersion() const { return m_version; }
   inline bool VersionHasBeenSet() const { return m_versionHasBeenSet; }

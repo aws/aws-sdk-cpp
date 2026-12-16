@@ -382,6 +382,33 @@ class AWS_OPENSEARCHSERVICE_API OpenSearchServiceClient : public Aws::Client::AW
   }
 
   /**
+   * <p>Cancels an in-progress ingestion job. Documents that were already indexed
+   * before the cancellation remain in the index.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CancelIngestionJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CancelIngestionJobOutcome CancelIngestionJob(const Model::CancelIngestionJobRequest& request) const;
+
+  /**
+   * A Callable wrapper for CancelIngestionJob that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CancelIngestionJobRequestT = Model::CancelIngestionJobRequest>
+  Model::CancelIngestionJobOutcomeCallable CancelIngestionJobCallable(const CancelIngestionJobRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::CancelIngestionJob, request);
+  }
+
+  /**
+   * An Async wrapper for CancelIngestionJob that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CancelIngestionJobRequestT = Model::CancelIngestionJobRequest>
+  void CancelIngestionJobAsync(const CancelIngestionJobRequestT& request, const CancelIngestionJobResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::CancelIngestionJob, request, handler, context);
+  }
+
+  /**
    * <p>Cancels a scheduled service software update for an Amazon OpenSearch Service
    * domain. You can only perform this operation before the
    * <code>AutomatedUpdateDate</code> and when the domain's <code>UpdateStatus</code>
@@ -538,6 +565,67 @@ class AWS_OPENSEARCHSERVICE_API OpenSearchServiceClient : public Aws::Client::AW
   void CreateIndexAsync(const CreateIndexRequestT& request, const CreateIndexResponseReceivedHandler& handler,
                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&OpenSearchServiceClient::CreateIndex, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an ingestion job that performs a one-time bulk ingestion of data from
+   * an Amazon S3 bucket into an index in an OpenSearch Service domain. An ingestion
+   * job scans the source bucket, indexes the documents it finds, and then completes.
+   * To continuously ingest new data as it arrives, use
+   * <code>CreateIngestionStream</code> instead.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateIngestionJobOutcome CreateIngestionJob(const Model::CreateIngestionJobRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateIngestionJob that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateIngestionJobRequestT = Model::CreateIngestionJobRequest>
+  Model::CreateIngestionJobOutcomeCallable CreateIngestionJobCallable(const CreateIngestionJobRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::CreateIngestionJob, request);
+  }
+
+  /**
+   * An Async wrapper for CreateIngestionJob that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename CreateIngestionJobRequestT = Model::CreateIngestionJobRequest>
+  void CreateIngestionJobAsync(const CreateIngestionJobRequestT& request, const CreateIngestionJobResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::CreateIngestionJob, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an ingestion stream that continuously ingests data from Amazon S3
+   * buckets into an index in an OpenSearch Service domain. An ingestion stream
+   * processes Amazon S3 event notifications delivered to an Amazon SQS queue and
+   * ingests new objects as they arrive. The stream continues to ingest data until
+   * you delete it. To perform a one-time bulk ingestion instead, use
+   * <code>CreateIngestionJob</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionStream">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateIngestionStreamOutcome CreateIngestionStream(const Model::CreateIngestionStreamRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateIngestionStream that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateIngestionStreamRequestT = Model::CreateIngestionStreamRequest>
+  Model::CreateIngestionStreamOutcomeCallable CreateIngestionStreamCallable(const CreateIngestionStreamRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::CreateIngestionStream, request);
+  }
+
+  /**
+   * An Async wrapper for CreateIngestionStream that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateIngestionStreamRequestT = Model::CreateIngestionStreamRequest>
+  void CreateIngestionStreamAsync(const CreateIngestionStreamRequestT& request, const CreateIngestionStreamResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::CreateIngestionStream, request, handler, context);
   }
 
   /**
@@ -790,6 +878,33 @@ class AWS_OPENSEARCHSERVICE_API OpenSearchServiceClient : public Aws::Client::AW
   void DeleteIndexAsync(const DeleteIndexRequestT& request, const DeleteIndexResponseReceivedHandler& handler,
                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&OpenSearchServiceClient::DeleteIndex, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an ingestion stream. Documents that were already indexed by the
+   * stream remain in the index.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/DeleteIngestionStream">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteIngestionStreamOutcome DeleteIngestionStream(const Model::DeleteIngestionStreamRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteIngestionStream that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteIngestionStreamRequestT = Model::DeleteIngestionStreamRequest>
+  Model::DeleteIngestionStreamOutcomeCallable DeleteIngestionStreamCallable(const DeleteIngestionStreamRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::DeleteIngestionStream, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteIngestionStream that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteIngestionStreamRequestT = Model::DeleteIngestionStreamRequest>
+  void DeleteIngestionStreamAsync(const DeleteIngestionStreamRequestT& request, const DeleteIngestionStreamResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::DeleteIngestionStream, request, handler, context);
   }
 
   /**
@@ -1789,6 +1904,59 @@ class AWS_OPENSEARCHSERVICE_API OpenSearchServiceClient : public Aws::Client::AW
   }
 
   /**
+   * <p>Returns information about an ingestion job, including its configuration,
+   * status, and processing state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionJob">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetIngestionJobOutcome GetIngestionJob(const Model::GetIngestionJobRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetIngestionJob that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename GetIngestionJobRequestT = Model::GetIngestionJobRequest>
+  Model::GetIngestionJobOutcomeCallable GetIngestionJobCallable(const GetIngestionJobRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::GetIngestionJob, request);
+  }
+
+  /**
+   * An Async wrapper for GetIngestionJob that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename GetIngestionJobRequestT = Model::GetIngestionJobRequest>
+  void GetIngestionJobAsync(const GetIngestionJobRequestT& request, const GetIngestionJobResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::GetIngestionJob, request, handler, context);
+  }
+
+  /**
+   * <p>Returns information about an ingestion stream, including its configuration,
+   * status, and processing state.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionStream">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetIngestionStreamOutcome GetIngestionStream(const Model::GetIngestionStreamRequest& request) const;
+
+  /**
+   * A Callable wrapper for GetIngestionStream that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetIngestionStreamRequestT = Model::GetIngestionStreamRequest>
+  Model::GetIngestionStreamOutcomeCallable GetIngestionStreamCallable(const GetIngestionStreamRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::GetIngestionStream, request);
+  }
+
+  /**
+   * An Async wrapper for GetIngestionStream that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetIngestionStreamRequestT = Model::GetIngestionStreamRequest>
+  void GetIngestionStreamAsync(const GetIngestionStreamRequestT& request, const GetIngestionStreamResponseReceivedHandler& handler,
+                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::GetIngestionStream, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves the current status and progress of a migration job, including the
    * number of exported and imported objects and error details if the migration
    * failed.</p><p><h3>See Also:</h3>   <a
@@ -2126,6 +2294,59 @@ class AWS_OPENSEARCHSERVICE_API OpenSearchServiceClient : public Aws::Client::AW
   void ListDomainsForPackageAsync(const ListDomainsForPackageRequestT& request, const ListDomainsForPackageResponseReceivedHandler& handler,
                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&OpenSearchServiceClient::ListDomainsForPackage, request, handler, context);
+  }
+
+  /**
+   * <p>Returns a list of ingestion jobs in a domain.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionJobs">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListIngestionJobsOutcome ListIngestionJobs(const Model::ListIngestionJobsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListIngestionJobs that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListIngestionJobsRequestT = Model::ListIngestionJobsRequest>
+  Model::ListIngestionJobsOutcomeCallable ListIngestionJobsCallable(const ListIngestionJobsRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::ListIngestionJobs, request);
+  }
+
+  /**
+   * An Async wrapper for ListIngestionJobs that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename ListIngestionJobsRequestT = Model::ListIngestionJobsRequest>
+  void ListIngestionJobsAsync(const ListIngestionJobsRequestT& request, const ListIngestionJobsResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::ListIngestionJobs, request, handler, context);
+  }
+
+  /**
+   * <p>Returns a list of ingestion streams in a domain.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionStreams">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListIngestionStreamsOutcome ListIngestionStreams(const Model::ListIngestionStreamsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListIngestionStreams that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListIngestionStreamsRequestT = Model::ListIngestionStreamsRequest>
+  Model::ListIngestionStreamsOutcomeCallable ListIngestionStreamsCallable(const ListIngestionStreamsRequestT& request) const {
+    return SubmitCallable(&OpenSearchServiceClient::ListIngestionStreams, request);
+  }
+
+  /**
+   * An Async wrapper for ListIngestionStreams that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListIngestionStreamsRequestT = Model::ListIngestionStreamsRequest>
+  void ListIngestionStreamsAsync(const ListIngestionStreamsRequestT& request, const ListIngestionStreamsResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&OpenSearchServiceClient::ListIngestionStreams, request, handler, context);
   }
 
   /**
