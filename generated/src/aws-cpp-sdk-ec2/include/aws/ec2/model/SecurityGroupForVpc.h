@@ -149,6 +149,22 @@ class SecurityGroupForVpc {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The maximum number of inbound or outbound rules for the security group.</p>
+   */
+  inline int GetMaxRules() const { return m_maxRules; }
+  inline bool MaxRulesHasBeenSet() const { return m_maxRulesHasBeenSet; }
+  inline void SetMaxRules(int value) {
+    m_maxRulesHasBeenSet = true;
+    m_maxRules = value;
+  }
+  inline SecurityGroupForVpc& WithMaxRules(int value) {
+    SetMaxRules(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_description;
 
@@ -161,12 +177,15 @@ class SecurityGroupForVpc {
   Aws::Vector<Tag> m_tags;
 
   Aws::String m_primaryVpcId;
+
+  int m_maxRules{0};
   bool m_descriptionHasBeenSet = false;
   bool m_groupNameHasBeenSet = false;
   bool m_ownerIdHasBeenSet = false;
   bool m_groupIdHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_primaryVpcIdHasBeenSet = false;
+  bool m_maxRulesHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -22,8 +22,9 @@ namespace SESV2 {
 namespace Model {
 
 /**
- * <p>Used to associate a configuration set with a dedicated IP pool.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>The delivery options that apply to email that you send with a configuration
+ * set. They include the dedicated IP pool, the TLS policy, the maximum delivery
+ * time, and the shared pool delivery mode.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DeliveryOptions">AWS
  * API Reference</a></p>
  */

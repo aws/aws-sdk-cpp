@@ -34,6 +34,10 @@ Topic& Topic::operator=(JsonView jsonValue) {
     m_defaultSubscriptionStatus = SubscriptionStatusMapper::GetSubscriptionStatusForName(jsonValue.GetString("DefaultSubscriptionStatus"));
     m_defaultSubscriptionStatusHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("SubscriptionManagement")) {
+    m_subscriptionManagement = FeatureStatusMapper::GetFeatureStatusForName(jsonValue.GetString("SubscriptionManagement"));
+    m_subscriptionManagementHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +58,10 @@ JsonValue Topic::Jsonize() const {
 
   if (m_defaultSubscriptionStatusHasBeenSet) {
     payload.WithString("DefaultSubscriptionStatus", SubscriptionStatusMapper::GetNameForSubscriptionStatus(m_defaultSubscriptionStatus));
+  }
+
+  if (m_subscriptionManagementHasBeenSet) {
+    payload.WithString("SubscriptionManagement", FeatureStatusMapper::GetNameForFeatureStatus(m_subscriptionManagement));
   }
 
   return payload;

@@ -37,13 +37,14 @@ namespace Model {
  * the metrics, and the training job continues.</p> <p>For the Regions where
  * detailed metrics are available, see <a
  * href="https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions">Supported
- * AWS Regions</a>. Detailed metrics aren't supported for serverless training jobs,
- * Amazon Nova training jobs, or training jobs that use a built-in algorithm or an
- * AWS Marketplace algorithm. They also aren't supported for training jobs that
- * another job or platform creates, such as hyperparameter tuning jobs.</p> <p>If a
- * training job uses more than one instance type, at least one of them must meet a
- * metric group's instance type requirement. Only the instances that meet it
- * collect that metric group.</p> <p>For more information, see <a
+ * Amazon Web Services Regions</a>. Detailed metrics aren't supported for
+ * serverless training jobs, Amazon Nova training jobs, or training jobs that use a
+ * built-in algorithm or an Amazon Web Services Marketplace algorithm. They also
+ * aren't supported for training jobs that another job or platform creates, such as
+ * hyperparameter tuning jobs.</p> <p>If a training job uses more than one instance
+ * type, at least one of them must meet a metric group's instance type requirement.
+ * Only the instances that meet it collect that metric group.</p> <p>For more
+ * information, see <a
  * href="https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html">Amazon
  * SageMaker AI detailed observability for training jobs</a>.</p><p><h3>See
  * Also:</h3>   <a

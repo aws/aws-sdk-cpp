@@ -1,6 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "tools",
-  "contributor": "lucix-aws",
-  "description": "Add a notify.yml workflow that sends GitHub issue and pull request events to the native SDKs team notifier."
-}

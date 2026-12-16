@@ -16,11 +16,14 @@ namespace Model {
 namespace PrevalidationTypeMapper {
 
 static const int DNS_PREVALIDATION_HASH = HashingUtils::HashString("DNS_PREVALIDATION");
+static const int DNS_HASH = HashingUtils::HashString("DNS");
 
 PrevalidationType GetPrevalidationTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
   if (hashCode == DNS_PREVALIDATION_HASH) {
     return PrevalidationType::DNS_PREVALIDATION;
+  } else if (hashCode == DNS_HASH) {
+    return PrevalidationType::DNS;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -37,6 +40,8 @@ Aws::String GetNameForPrevalidationType(PrevalidationType enumValue) {
       return {};
     case PrevalidationType::DNS_PREVALIDATION:
       return "DNS_PREVALIDATION";
+    case PrevalidationType::DNS:
+      return "DNS";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

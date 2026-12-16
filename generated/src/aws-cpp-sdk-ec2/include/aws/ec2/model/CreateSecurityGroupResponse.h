@@ -88,6 +88,21 @@ class CreateSecurityGroupResponse {
   ///@}
 
   ///@{
+  /**
+   * <p>The maximum number of inbound or outbound rules for the security group.</p>
+   */
+  inline int GetMaxRules() const { return m_maxRules; }
+  inline void SetMaxRules(int value) {
+    m_maxRulesHasBeenSet = true;
+    m_maxRules = value;
+  }
+  inline CreateSecurityGroupResponse& WithMaxRules(int value) {
+    SetMaxRules(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const ResponseMetadata& GetResponseMetadata() const { return m_responseMetadata; }
   template <typename ResponseMetadataT = ResponseMetadata>
@@ -110,11 +125,14 @@ class CreateSecurityGroupResponse {
 
   Aws::String m_securityGroupArn;
 
+  int m_maxRules{0};
+
   ResponseMetadata m_responseMetadata;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_groupIdHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_securityGroupArnHasBeenSet = false;
+  bool m_maxRulesHasBeenSet = false;
   bool m_responseMetadataHasBeenSet = false;
 };
 

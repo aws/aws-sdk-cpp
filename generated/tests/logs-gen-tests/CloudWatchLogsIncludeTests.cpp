@@ -25,9 +25,11 @@
 #include <aws/logs/model/Anomaly.h>
 #include <aws/logs/model/AnomalyDetector.h>
 #include <aws/logs/model/AnomalyDetectorStatus.h>
+#include <aws/logs/model/ApiKeyAuthentication.h>
 #include <aws/logs/model/AssociateKmsKeyRequest.h>
 #include <aws/logs/model/AssociateSourceToS3TableIntegrationRequest.h>
 #include <aws/logs/model/AssociateSourceToS3TableIntegrationResult.h>
+#include <aws/logs/model/BearerTokenAuthentication.h>
 #include <aws/logs/model/CSV.h>
 #include <aws/logs/model/CancelExportTaskRequest.h>
 #include <aws/logs/model/CancelImportTaskRequest.h>
@@ -203,6 +205,8 @@
 #include <aws/logs/model/GetTransformerResult.h>
 #include <aws/logs/model/Grok.h>
 #include <aws/logs/model/GroupingIdentifier.h>
+#include <aws/logs/model/HttpAuthentication.h>
+#include <aws/logs/model/HttpBasicAuthentication.h>
 #include <aws/logs/model/Import.h>
 #include <aws/logs/model/ImportBatch.h>
 #include <aws/logs/model/ImportFilter.h>
@@ -283,6 +287,7 @@
 #include <aws/logs/model/OpenSearchResourceStatusType.h>
 #include <aws/logs/model/OpenSearchWorkspace.h>
 #include <aws/logs/model/OrderBy.h>
+#include <aws/logs/model/OtlpDestinationConfiguration.h>
 #include <aws/logs/model/OutputFormat.h>
 #include <aws/logs/model/OutputLogEvent.h>
 #include <aws/logs/model/ParseCloudfront.h>

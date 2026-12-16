@@ -33,6 +33,10 @@ Aws::String CreateSecurityGroupRequest::SerializePayload() const {
     }
   }
 
+  if (m_maxRulesHasBeenSet) {
+    ss << "MaxRules=" << m_maxRules << "&";
+  }
+
   if (m_dryRunHasBeenSet) {
     ss << "DryRun=" << std::boolalpha << m_dryRun << "&";
   }

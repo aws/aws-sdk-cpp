@@ -293,7 +293,9 @@ class SendEmailRequest : public SESV2Request {
   ///@{
   /**
    * <p>An object used to specify a list or topic to which an email belongs, which
-   * will be used when a contact chooses to unsubscribe.</p>
+   * will be used when a contact chooses to unsubscribe. If the configuration set
+   * that the email uses specifies <code>ContactListOptions</code>, this value
+   * overrides it for this email.</p>
    */
   inline const ListManagementOptions& GetListManagementOptions() const { return m_listManagementOptions; }
   inline bool ListManagementOptionsHasBeenSet() const { return m_listManagementOptionsHasBeenSet; }

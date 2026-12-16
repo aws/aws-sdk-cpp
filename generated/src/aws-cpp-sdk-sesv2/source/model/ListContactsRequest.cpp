@@ -27,5 +27,13 @@ Aws::String ListContactsRequest::SerializePayload() const {
     payload.WithString("NextToken", m_nextToken);
   }
 
+  if (m_attributesToGetHasBeenSet) {
+    Aws::Utils::Array<JsonValue> attributesToGetJsonList(m_attributesToGet.size());
+    for (unsigned attributesToGetIndex = 0; attributesToGetIndex < attributesToGetJsonList.GetLength(); ++attributesToGetIndex) {
+      attributesToGetJsonList[attributesToGetIndex].AsString(m_attributesToGet[attributesToGetIndex]);
+    }
+    payload.WithArray("AttributesToGet", std::move(attributesToGetJsonList));
+  }
+
   return payload.View().WriteReadable();
 }

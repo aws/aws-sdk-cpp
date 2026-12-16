@@ -11,6 +11,7 @@
 #include <aws/lambda/model/ListAliasesPaginationTraits.h>
 #include <aws/lambda/model/ListCapacityProvidersPaginationTraits.h>
 #include <aws/lambda/model/ListCodeSigningConfigsPaginationTraits.h>
+#include <aws/lambda/model/ListDurableExecutionJobsPaginationTraits.h>
 #include <aws/lambda/model/ListDurableExecutionsByFunctionPaginationTraits.h>
 #include <aws/lambda/model/ListEventSourceMappingsPaginationTraits.h>
 #include <aws/lambda/model/ListFunctionEventInvokeConfigsPaginationTraits.h>
@@ -38,6 +39,9 @@ using ListCapacityProvidersPaginator = Aws::Utils::Pagination::Paginator<LambdaC
                                                                          Pagination::ListCapacityProvidersPaginationTraits<LambdaClient>>;
 using ListCodeSigningConfigsPaginator = Aws::Utils::Pagination::Paginator<LambdaClient, Model::ListCodeSigningConfigsRequest,
                                                                           Pagination::ListCodeSigningConfigsPaginationTraits<LambdaClient>>;
+using ListDurableExecutionJobsPaginator =
+    Aws::Utils::Pagination::Paginator<LambdaClient, Model::ListDurableExecutionJobsRequest,
+                                      Pagination::ListDurableExecutionJobsPaginationTraits<LambdaClient>>;
 using ListDurableExecutionsByFunctionPaginator =
     Aws::Utils::Pagination::Paginator<LambdaClient, Model::ListDurableExecutionsByFunctionRequest,
                                       Pagination::ListDurableExecutionsByFunctionPaginationTraits<LambdaClient>>;

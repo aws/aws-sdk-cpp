@@ -17,7 +17,8 @@ enum class ThrottleReason {
   ReservedFunctionConcurrentInvocationLimitExceeded,
   ReservedFunctionInvocationRateLimitExceeded,
   CallerRateLimitExceeded,
-  ConcurrentSnapshotCreateLimitExceeded
+  ConcurrentSnapshotCreateLimitExceeded,
+  ConcurrentJobLimitExceeded
 };
 
 namespace ThrottleReasonMapper {

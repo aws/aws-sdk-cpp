@@ -10,7 +10,7 @@
 namespace Aws {
 namespace SESV2 {
 namespace Model {
-enum class RecommendationImpact { NOT_SET, LOW, HIGH };
+enum class RecommendationImpact { NOT_SET, LOW, HIGH, NONE, MEDIUM, CRITICAL };
 
 namespace RecommendationImpactMapper {
 AWS_SESV2_API RecommendationImpact GetRecommendationImpactForName(const Aws::String& name);

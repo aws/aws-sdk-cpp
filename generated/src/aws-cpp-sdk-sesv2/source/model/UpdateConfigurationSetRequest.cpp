@@ -27,5 +27,9 @@ Aws::String UpdateConfigurationSetRequest::SerializePayload() const {
     payload.WithObject("TrackingOptions", m_trackingOptions.Jsonize());
   }
 
+  if (m_contactListOptionsHasBeenSet) {
+    payload.WithObject("ContactListOptions", m_contactListOptions.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

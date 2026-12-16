@@ -107,7 +107,11 @@ class GeneratePinDataRequest : public PaymentCryptographyDataRequest {
   ///@{
   /**
    * <p>The Primary Account Number (PAN), a unique identifier for a payment credit or
-   * debit card that associates the card with a specific account holder.</p>
+   * debit card that associates the card with a specific account holder.</p> <p>For
+   * the PAN field of <code>ISO_FORMAT_0</code> and <code>ISO_FORMAT_3</code> PIN
+   * blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly
+   * 12 digits does not include a check digit, and uses all 12 digits.
+   * <code>ISO_FORMAT_4</code> PIN blocks use the full PAN.</p>
    */
   inline const Aws::String& GetPrimaryAccountNumber() const { return m_primaryAccountNumber; }
   inline bool PrimaryAccountNumberHasBeenSet() const { return m_primaryAccountNumberHasBeenSet; }

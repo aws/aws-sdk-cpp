@@ -100,13 +100,17 @@ class PutDeliverySourceRequest : public CloudWatchLogsRequest {
    * values are <code>APPLICATION_LOGS</code> and <code>EVENT_LOGS</code>.</p> </li>
    * <li> <p>For Amazon Bedrock Knowledge Bases, the valid values are
    * <code>APPLICATION_LOGS</code> and <code>TRACES</code>.</p> </li> <li> <p>For
-   * CloudFront, the valid value is <code>ACCESS_LOGS</code>.</p> </li> <li> <p>For
-   * query execution logs from CloudWatch Logs Insights, the valid value is
+   * Claude Managed Agents for Amazon Bedrock, the valid value is
+   * <code>TRACES</code>.</p> </li> <li> <p>For CloudFront, the valid value is
+   * <code>ACCESS_LOGS</code>.</p> </li> <li> <p>For query execution logs from
+   * CloudWatch Logs Insights, the valid value is
    * <code>INSIGHTS_QUERY_LOGS</code>.</p> </li> <li> <p>For Amazon CodeWhisperer,
-   * the valid value is <code>EVENT_LOGS</code>.</p> </li> <li> <p>For DevOps Agent,
-   * the valid value is <code>APPLICATION_LOGS</code>.</p> </li> <li> <p>For Amazon
-   * EKS Auto Mode, the valid values are <code>AUTO_MODE_BLOCK_STORAGE_LOGS</code>,
-   * <code>AUTO_MODE_COMPUTE_LOGS</code>, <code>AUTO_MODE_IPAM_LOGS</code>, and
+   * the valid value is <code>EVENT_LOGS</code>.</p> </li> <li> <p>For Config, the
+   * valid value is <code>AWS_CONFIG_CONFIGURATION_ITEM_LOGS</code>.</p> </li> <li>
+   * <p>For DevOps Agent, the valid value is <code>APPLICATION_LOGS</code>.</p> </li>
+   * <li> <p>For Amazon EKS Auto Mode, the valid values are
+   * <code>AUTO_MODE_BLOCK_STORAGE_LOGS</code>, <code>AUTO_MODE_COMPUTE_LOGS</code>,
+   * <code>AUTO_MODE_IPAM_LOGS</code>, and
    * <code>AUTO_MODE_LOAD_BALANCING_LOGS</code>.</p> </li> <li> <p>For Amazon EKS
    * Capability Logs, the valid values are <code>EKS_CAPABILITY_ACK_LOGS</code>,
    * <code>EKS_CAPABILITY_ARGOCD_APPLICATION_LOGS</code>,
@@ -124,18 +128,20 @@ class PutDeliverySourceRequest : public CloudWatchLogsRequest {
    * is <code>ACTION_LOGS</code>.</p> </li> <li> <p>For Entity Resolution, the valid
    * value is <code>WORKFLOW_LOGS</code>.</p> </li> <li> <p>For Amazon EventBridge
    * Event Bus (Custom), the valid values are <code>INFO_LOGS</code> and
-   * <code>ERROR_LOGS</code>.</p> </li> <li> <p>For IAM Identity Center, the valid
-   * value is <code>ERROR_LOGS</code>.</p> </li> <li> <p>For Network Firewall Proxy,
-   * the valid values are <code>ALERT_LOGS</code>, <code>ALLOW_LOGS</code>, and
-   * <code>DENY_LOGS</code>.</p> </li> <li> <p>For Network Load Balancer, the valid
-   * value is <code>NLB_ACCESS_LOGS</code>.</p> </li> <li> <p>For PCS, the valid
-   * values are <code>PCS_SCHEDULER_LOGS</code>, <code>PCS_JOBCOMP_LOGS</code>,
-   * <code>PCS_SCHEDULER_AUDIT_LOGS</code>, and <code>PCS_SCALING_LOGS</code>.</p>
-   * </li> <li> <p>For Amazon Q, the valid values are <code>EVENT_LOGS</code> and
-   * <code>SYNC_JOB_LOGS</code>.</p> </li> <li> <p>For Amazon Q in Connect AI agents,
-   * the valid value is <code>EVENT_LOGS</code>.</p> </li> <li> <p>For Quick, the
-   * valid values are <code>AGENT_HOURS_LOGS</code>,
-   * <code>AGENT_METADATA_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>,
+   * <code>ERROR_LOGS</code>.</p> </li> <li> <p>For Amazon GameLift Servers, the
+   * valid value is <code>QUEUE_PLACEMENT_LOGS</code>.</p> </li> <li> <p>For IAM
+   * Identity Center, the valid value is <code>ERROR_LOGS</code>.</p> </li> <li>
+   * <p>For Network Firewall Proxy, the valid values are <code>ALERT_LOGS</code>,
+   * <code>ALLOW_LOGS</code>, and <code>DENY_LOGS</code>.</p> </li> <li> <p>For
+   * Network Load Balancer, the valid value is <code>NLB_ACCESS_LOGS</code>.</p>
+   * </li> <li> <p>For PCS, the valid values are <code>PCS_SCHEDULER_LOGS</code>,
+   * <code>PCS_JOBCOMP_LOGS</code>, <code>PCS_SCHEDULER_AUDIT_LOGS</code>, and
+   * <code>PCS_SCALING_LOGS</code>.</p> </li> <li> <p>For Amazon Q, the valid values
+   * are <code>EVENT_LOGS</code> and <code>SYNC_JOB_LOGS</code>.</p> </li> <li>
+   * <p>For Amazon Q in Connect AI agents, the valid value is
+   * <code>EVENT_LOGS</code>.</p> </li> <li> <p>For Quick, the valid values are
+   * <code>AGENT_HOURS_LOGS</code>, <code>AGENT_METADATA_LOGS</code>,
+   * <code>APPS_LOGS</code>, <code>CHAT_LOGS</code>, <code>DLP_LOGS</code>,
    * <code>FEEDBACK_LOGS</code>, <code>INDEX_USAGE_LOGS</code>, and
    * <code>KB_FILE_SYNC_LOGS</code>.</p> </li> <li> <p>For Route 53 Global Resolver,
    * the valid value is <code>GLOBAL_RESOLVER_LOGS</code>.</p> </li> <li> <p>For
@@ -153,7 +159,9 @@ class PutDeliverySourceRequest : public CloudWatchLogsRequest {
    * are <code>ACCESS_CONTROL_LOGS</code>, <code>AUTHENTICATION_LOGS</code>,
    * <code>WORKMAIL_AVAILABILITY_PROVIDER_LOGS</code>,
    * <code>WORKMAIL_MAILBOX_ACCESS_LOGS</code>, and
-   * <code>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</code>.</p> </li> </ul>
+   * <code>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</code>.</p> </li> <li> <p>For Amazon
+   * WorkSpaces, the valid value is <code>AGENTIC_WS_USAGE_LOGS</code>.</p> </li>
+   * </ul>
    */
   inline const Aws::String& GetLogType() const { return m_logType; }
   inline bool LogTypeHasBeenSet() const { return m_logTypeHasBeenSet; }

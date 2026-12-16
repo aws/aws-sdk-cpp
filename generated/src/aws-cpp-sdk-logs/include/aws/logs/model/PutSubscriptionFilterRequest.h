@@ -9,6 +9,7 @@
 #include <aws/logs/CloudWatchLogsRequest.h>
 #include <aws/logs/CloudWatchLogs_EXPORTS.h>
 #include <aws/logs/model/Distribution.h>
+#include <aws/logs/model/OtlpDestinationConfiguration.h>
 
 #include <utility>
 
@@ -91,14 +92,16 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
 
   ///@{
   /**
-   * <p>The ARN of the destination to deliver matching log events to. Currently, the
-   * supported destinations are:</p> <ul> <li> <p>An Amazon Kinesis stream belonging
-   * to the same account as the subscription filter, for same-account delivery.</p>
-   * </li> <li> <p>A logical destination (specified using an ARN) belonging to a
-   * different account, for cross-account delivery.</p> <p>If you're setting up a
-   * cross-account subscription, the destination must have an IAM policy associated
-   * with it. The IAM policy must allow the sender to send logs to the destination.
-   * For more information, see <a
+   * <p>The ARN of the destination to deliver matching log events to. You must
+   * specify exactly one of <code>destinationArn</code> and
+   * <code>otlpDestination</code>. The supported destinations for
+   * <code>destinationArn</code> are:</p> <ul> <li> <p>An Amazon Kinesis stream
+   * belonging to the same account as the subscription filter, for same-account
+   * delivery.</p> </li> <li> <p>A logical destination (specified using an ARN)
+   * belonging to a different account, for cross-account delivery.</p> <p>If you're
+   * setting up a cross-account subscription, the destination must have an IAM policy
+   * associated with it. The IAM policy must allow the sender to send logs to the
+   * destination. For more information, see <a
    * href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestinationPolicy.html">PutDestinationPolicy</a>.</p>
    * </li> <li> <p>A Kinesis Data Firehose delivery stream belonging to the same
    * account as the subscription filter, for same-account delivery.</p> </li> <li>
@@ -123,7 +126,8 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
   /**
    * <p>The ARN of an IAM role that grants CloudWatch Logs permissions to deliver
    * ingested log events to the destination stream. You don't need to provide the ARN
-   * when you are working with a logical destination for cross-account delivery.</p>
+   * when you are working with a logical destination for cross-account delivery.
+   * Don't specify <code>roleArn</code> with <code>otlpDestination</code>.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
@@ -144,7 +148,8 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
    * <p>The method used to distribute log data to the destination. By default, log
    * data is grouped by log stream, but the grouping can be set to random for a more
    * even distribution. This property is only applicable when the destination is an
-   * Amazon Kinesis data stream. </p>
+   * Amazon Kinesis data stream. It is ignored with <code>otlpDestination</code>.
+   * </p>
    */
   inline Distribution GetDistribution() const { return m_distribution; }
   inline bool DistributionHasBeenSet() const { return m_distributionHasBeenSet; }
@@ -188,7 +193,12 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
    * <code>=</code>, <code>!=</code>, <code>AND</code>, <code>OR</code>,
    * <code>IN</code>, <code>NOT IN</code>. Example: <code>@aws.region NOT IN
    * ["cn-north-1"]</code> or <code>@aws.account = "123456789012" AND @aws.region =
-   * "us-east-1"</code>. Maximum length: 2000 characters.</p>
+   * "us-east-1"</code>. Maximum length: 2000 characters.</p> <p>With
+   * <code>otlpDestination</code>, you can also select on <code>@data_format</code>.
+   * For example, <code>@data_format = "AWS-OTEL-TRACE-V1"</code> delivers only
+   * spans, and <code>@data_format != "AWS-OTEL-TRACE-V1"</code> delivers only log
+   * events. You can't use <code>@data_format</code> with
+   * <code>destinationArn</code>.</p>
    */
   inline const Aws::String& GetFieldSelectionCriteria() const { return m_fieldSelectionCriteria; }
   inline bool FieldSelectionCriteriaHasBeenSet() const { return m_fieldSelectionCriteriaHasBeenSet; }
@@ -209,7 +219,8 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
    * <p>A list of system fields to include in the log events sent to the subscription
    * destination. Valid values are <code>@aws.account</code>,
    * <code>@aws.region</code>, and <code>@source.log</code>. These fields provide
-   * source information for centralized log data in the forwarded payload.</p>
+   * source information for centralized log data in the forwarded payload. Don't
+   * specify <code>emitSystemFields</code> with <code>otlpDestination</code>.</p>
    */
   inline const Aws::Vector<Aws::String>& GetEmitSystemFields() const { return m_emitSystemFields; }
   inline bool EmitSystemFieldsHasBeenSet() const { return m_emitSystemFieldsHasBeenSet; }
@@ -227,6 +238,36 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
   PutSubscriptionFilterRequest& AddEmitSystemFields(EmitSystemFieldsT&& value) {
     m_emitSystemFieldsHasBeenSet = true;
     m_emitSystemFields.emplace_back(std::forward<EmitSystemFieldsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The configuration for delivering matching log events to an HTTPS endpoint
+   * that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party
+   * observability platform. You must specify exactly one of
+   * <code>destinationArn</code> and <code>otlpDestination</code>.</p> <p>When you
+   * specify <code>otlpDestination</code>, don't specify <code>roleArn</code> or
+   * <code>emitSystemFields</code>. The request fails if you do.
+   * <code>distribution</code> doesn't apply.</p> <p>Each time you create or update
+   * the subscription filter, CloudWatch Logs validates the configuration. It checks
+   * that both you and CloudWatch Logs can read the secret referenced in
+   * <code>authentication</code>. It then sends a small test record to the URL of
+   * each signal that the filter delivers. Each URL must respond with a 2xx status.
+   * The request succeeds only if all of these checks succeed. The test record might
+   * appear in your observability platform.</p>
+   */
+  inline const OtlpDestinationConfiguration& GetOtlpDestination() const { return m_otlpDestination; }
+  inline bool OtlpDestinationHasBeenSet() const { return m_otlpDestinationHasBeenSet; }
+  template <typename OtlpDestinationT = OtlpDestinationConfiguration>
+  void SetOtlpDestination(OtlpDestinationT&& value) {
+    m_otlpDestinationHasBeenSet = true;
+    m_otlpDestination = std::forward<OtlpDestinationT>(value);
+  }
+  template <typename OtlpDestinationT = OtlpDestinationConfiguration>
+  PutSubscriptionFilterRequest& WithOtlpDestination(OtlpDestinationT&& value) {
+    SetOtlpDestination(std::forward<OtlpDestinationT>(value));
     return *this;
   }
   ///@}
@@ -248,6 +289,8 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
   Aws::String m_fieldSelectionCriteria;
 
   Aws::Vector<Aws::String> m_emitSystemFields;
+
+  OtlpDestinationConfiguration m_otlpDestination;
   bool m_logGroupNameHasBeenSet = false;
   bool m_filterNameHasBeenSet = false;
   bool m_filterPatternHasBeenSet = false;
@@ -257,6 +300,7 @@ class PutSubscriptionFilterRequest : public CloudWatchLogsRequest {
   bool m_applyOnTransformedLogsHasBeenSet = false;
   bool m_fieldSelectionCriteriaHasBeenSet = false;
   bool m_emitSystemFieldsHasBeenSet = false;
+  bool m_otlpDestinationHasBeenSet = false;
 };
 
 }  // namespace Model

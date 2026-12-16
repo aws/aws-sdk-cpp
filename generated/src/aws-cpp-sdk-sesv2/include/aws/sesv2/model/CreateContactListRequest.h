@@ -4,10 +4,12 @@
  */
 
 #pragma once
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sesv2/SESV2Request.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/ContactAttributeType.h>
 #include <aws/sesv2/model/Tag.h>
 #include <aws/sesv2/model/Topic.h>
 
@@ -115,6 +117,48 @@ class CreateContactListRequest : public SESV2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The contact attributes schema of the contact list. The schema maps each
+   * attribute name to its type. If you don't specify a schema, or you specify an
+   * empty map, the contact list has no schema. Each attribute that you declare is
+   * <code>ACTIVE</code> as soon as the contact list is created.</p> <p>The schema
+   * can have a maximum of 20 attributes. An attribute name can have from 1 to 64
+   * characters. It can't contain spaces or other separator characters, control or
+   * format characters, private-use or unassigned characters, or a dollar sign ($).
+   * It can't start with <code>ses:</code>. An attribute can't be named
+   * <code>*</code>, because <code>ListContacts</code> reserves that name in
+   * <code>AttributesToGet</code>. Each type must be <code>STRING</code>,
+   * <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API
+   * v2 rejects a schema that doesn't meet these requirements with a
+   * <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.)
+   * separates nesting levels. For example, <code>address.city</code> names the
+   * <code>city</code> value inside <code>address</code>, written as
+   * <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a
+   * level can't be empty or contain <code>[</code>, <code>]</code>, or
+   * <code>\</code>, and a level can't have whitespace at its start or end. In a
+   * schema, a name can't also be the parent of another name, such as
+   * <code>address</code> together with <code>address.city</code>.</p>
+   */
+  inline const Aws::Map<Aws::String, ContactAttributeType>& GetAttributesSchema() const { return m_attributesSchema; }
+  inline bool AttributesSchemaHasBeenSet() const { return m_attributesSchemaHasBeenSet; }
+  template <typename AttributesSchemaT = Aws::Map<Aws::String, ContactAttributeType>>
+  void SetAttributesSchema(AttributesSchemaT&& value) {
+    m_attributesSchemaHasBeenSet = true;
+    m_attributesSchema = std::forward<AttributesSchemaT>(value);
+  }
+  template <typename AttributesSchemaT = Aws::Map<Aws::String, ContactAttributeType>>
+  CreateContactListRequest& WithAttributesSchema(AttributesSchemaT&& value) {
+    SetAttributesSchema(std::forward<AttributesSchemaT>(value));
+    return *this;
+  }
+  inline CreateContactListRequest& AddAttributesSchema(Aws::String key, ContactAttributeType value) {
+    m_attributesSchemaHasBeenSet = true;
+    m_attributesSchema.emplace(key, value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_contactListName;
 
@@ -123,10 +167,13 @@ class CreateContactListRequest : public SESV2Request {
   Aws::String m_description;
 
   Aws::Vector<Tag> m_tags;
+
+  Aws::Map<Aws::String, ContactAttributeType> m_attributesSchema;
   bool m_contactListNameHasBeenSet = false;
   bool m_topicsHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
+  bool m_attributesSchemaHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -26,6 +26,10 @@ ListContactsFilter& ListContactsFilter::operator=(JsonView jsonValue) {
     m_topicFilter = jsonValue.GetObject("TopicFilter");
     m_topicFilterHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AttributeFilter")) {
+    m_attributeFilter = jsonValue.GetObject("AttributeFilter");
+    m_attributeFilterHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue ListContactsFilter::Jsonize() const {
 
   if (m_topicFilterHasBeenSet) {
     payload.WithObject("TopicFilter", m_topicFilter.Jsonize());
+  }
+
+  if (m_attributeFilterHasBeenSet) {
+    payload.WithObject("AttributeFilter", m_attributeFilter.Jsonize());
   }
 
   return payload;

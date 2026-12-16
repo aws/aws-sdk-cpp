@@ -23,7 +23,7 @@ namespace Model {
 /**
  * <p>This processor converts a datetime string into a format that you specify.
  * </p> <p>For more information about this processor including examples, see <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter">
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter">
  * datetimeConverter</a> in the <i>CloudWatch Logs User Guide</i>.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/DateTimeConverter">AWS

@@ -58,7 +58,7 @@ namespace Route53 {
  * reachable, available, and functional.</p> </dd> <dt>Domain Registrations</dt>
  * <dd> <p>When you want to get a new domain name, such as example.com, you can
  * register it with Route 53. You can also transfer the registration for existing
- * domains from other registrars to Route 53.</p> </dd> <dt>DNS–DNSSEC</dt> <dd>
+ * domains from other registrars to Route 53.</p> </dd> <dt>DNS��DNSSEC</dt> <dd>
  * <p>You can protect your domain from DNS spoofing or a man-in-the-middle attack,
  * by configuring Domain Name System Security Extensions (DNSSEC).</p> </dd>
  * <dt>Query Logs</dt> <dd> <p>You can configure Route 53 to log information about

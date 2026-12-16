@@ -7,6 +7,7 @@
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/HealthVitalName.h>
 #include <aws/sesv2/model/RecommendationImpact.h>
 #include <aws/sesv2/model/RecommendationStatus.h>
 #include <aws/sesv2/model/RecommendationType.h>
@@ -24,7 +25,9 @@ namespace SESV2 {
 namespace Model {
 
 /**
- * <p>A recommendation generated for your account.</p><p><h3>See Also:</h3>   <a
+ * <p>A recommendation generated for your account.</p> <p>
+ * <code>RecommendationId</code>, <code>Title</code>, and <code>Vital</code> are
+ * optional fields.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/Recommendation">AWS
  * API Reference</a></p>
  */
@@ -37,7 +40,8 @@ class Recommendation {
 
   ///@{
   /**
-   * <p>The resource affected by the recommendation, with values like
+   * <p>The optional <code>ARN</code> of the resource affected by the recommendation,
+   * for example
    * <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>
    */
   inline const Aws::String& GetResourceArn() const { return m_resourceArn; }
@@ -74,8 +78,8 @@ class Recommendation {
 
   ///@{
   /**
-   * <p>The recommendation description / disambiguator - e.g. <code>DKIM1</code> and
-   * <code>DKIM2</code> are different recommendations about your DKIM setup.</p>
+   * <p>A description of the problem or a code identifying the specific issue, such
+   * as <code>DKIM1</code> or <code>DKIM2</code>.</p>
    */
   inline const Aws::String& GetDescription() const { return m_description; }
   inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
@@ -93,8 +97,8 @@ class Recommendation {
 
   ///@{
   /**
-   * <p>The recommendation status, with values like <code>OPEN</code> or
-   * <code>FIXED</code>.</p>
+   * <p>The status of the recommendation. See <code>RecommendationStatus</code> for
+   * possible values.</p>
    */
   inline RecommendationStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -147,8 +151,9 @@ class Recommendation {
 
   ///@{
   /**
-   * <p>The recommendation impact, with values like <code>HIGH</code> or
-   * <code>LOW</code>.</p>
+   * <p>How much the recommendation affects your sending. Possible values are
+   * <code>NONE</code>, <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>, and
+   * <code>CRITICAL</code>.</p>
    */
   inline RecommendationImpact GetImpact() const { return m_impact; }
   inline bool ImpactHasBeenSet() const { return m_impactHasBeenSet; }
@@ -158,6 +163,63 @@ class Recommendation {
   }
   inline Recommendation& WithImpact(RecommendationImpact value) {
     SetImpact(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The ID of the recommendation, when available. Use an ID returned by Amazon
+   * SES to call <code>GetRecommendation</code>, <code>UpdateRecommendation</code>,
+   * and <code>ListRecommendationEvents</code>. <code>GetHealth</code> also returns
+   * IDs for recommendations associated with a health issue. The recommendation ID is
+   * the only identifier these operations accept.</p>
+   */
+  inline const Aws::String& GetRecommendationId() const { return m_recommendationId; }
+  inline bool RecommendationIdHasBeenSet() const { return m_recommendationIdHasBeenSet; }
+  template <typename RecommendationIdT = Aws::String>
+  void SetRecommendationId(RecommendationIdT&& value) {
+    m_recommendationIdHasBeenSet = true;
+    m_recommendationId = std::forward<RecommendationIdT>(value);
+  }
+  template <typename RecommendationIdT = Aws::String>
+  Recommendation& WithRecommendationId(RecommendationIdT&& value) {
+    SetRecommendationId(std::forward<RecommendationIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A one-line summary of the recommendation.</p>
+   */
+  inline const Aws::String& GetTitle() const { return m_title; }
+  inline bool TitleHasBeenSet() const { return m_titleHasBeenSet; }
+  template <typename TitleT = Aws::String>
+  void SetTitle(TitleT&& value) {
+    m_titleHasBeenSet = true;
+    m_title = std::forward<TitleT>(value);
+  }
+  template <typename TitleT = Aws::String>
+  Recommendation& WithTitle(TitleT&& value) {
+    SetTitle(std::forward<TitleT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The aspect of email deliverability that the recommendation concerns:
+   * <code>READINESS</code>, <code>DELIVERY</code>, or <code>ENGAGEMENT</code>.</p>
+   */
+  inline HealthVitalName GetVital() const { return m_vital; }
+  inline bool VitalHasBeenSet() const { return m_vitalHasBeenSet; }
+  inline void SetVital(HealthVitalName value) {
+    m_vitalHasBeenSet = true;
+    m_vital = value;
+  }
+  inline Recommendation& WithVital(HealthVitalName value) {
+    SetVital(value);
     return *this;
   }
   ///@}
@@ -175,6 +237,12 @@ class Recommendation {
   Aws::Utils::DateTime m_lastUpdatedTimestamp{};
 
   RecommendationImpact m_impact{RecommendationImpact::NOT_SET};
+
+  Aws::String m_recommendationId;
+
+  Aws::String m_title;
+
+  HealthVitalName m_vital{HealthVitalName::NOT_SET};
   bool m_resourceArnHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
@@ -182,6 +250,9 @@ class Recommendation {
   bool m_createdTimestampHasBeenSet = false;
   bool m_lastUpdatedTimestampHasBeenSet = false;
   bool m_impactHasBeenSet = false;
+  bool m_recommendationIdHasBeenSet = false;
+  bool m_titleHasBeenSet = false;
+  bool m_vitalHasBeenSet = false;
 };
 
 }  // namespace Model

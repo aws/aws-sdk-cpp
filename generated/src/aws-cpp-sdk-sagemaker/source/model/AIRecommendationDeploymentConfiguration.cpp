@@ -52,6 +52,10 @@ AIRecommendationDeploymentConfiguration& AIRecommendationDeploymentConfiguration
     m_minCpuMemoryRequiredInMb = jsonValue.GetInteger("MinCpuMemoryRequiredInMb");
     m_minCpuMemoryRequiredInMbHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("RoutingConfig")) {
+    m_routingConfig = jsonValue.GetObject("RoutingConfig");
+    m_routingConfigHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -92,6 +96,10 @@ JsonValue AIRecommendationDeploymentConfiguration::Jsonize() const {
 
   if (m_minCpuMemoryRequiredInMbHasBeenSet) {
     payload.WithInteger("MinCpuMemoryRequiredInMb", m_minCpuMemoryRequiredInMb);
+  }
+
+  if (m_routingConfigHasBeenSet) {
+    payload.WithObject("RoutingConfig", m_routingConfig.Jsonize());
   }
 
   return payload;

@@ -17,8 +17,8 @@ namespace SESV2 {
 namespace Model {
 
 /**
- * <p>A request to associate a configuration set with a dedicated IP
- * pool.</p><p><h3>See Also:</h3>   <a
+ * <p>A request to change the delivery options for a configuration
+ * set.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/PutConfigurationSetDeliveryOptionsRequest">AWS
  * API Reference</a></p>
  */
@@ -36,7 +36,7 @@ class PutConfigurationSetDeliveryOptionsRequest : public SESV2Request {
 
   ///@{
   /**
-   * <p>The name of the configuration set to associate with a dedicated IP pool.</p>
+   * <p>The name of the configuration set to change the delivery options for.</p>
    */
   inline const Aws::String& GetConfigurationSetName() const { return m_configurationSetName; }
   inline bool ConfigurationSetNameHasBeenSet() const { return m_configurationSetNameHasBeenSet; }

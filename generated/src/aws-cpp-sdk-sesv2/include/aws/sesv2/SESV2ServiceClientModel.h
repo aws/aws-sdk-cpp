@@ -29,6 +29,7 @@
 #include <aws/sesv2/model/CreateCustomVerificationEmailTemplateResult.h>
 #include <aws/sesv2/model/CreateDedicatedIpPoolResult.h>
 #include <aws/sesv2/model/CreateDeliverabilityTestReportResult.h>
+#include <aws/sesv2/model/CreateDnsSetupUrlResult.h>
 #include <aws/sesv2/model/CreateEmailIdentityPolicyResult.h>
 #include <aws/sesv2/model/CreateEmailIdentityResult.h>
 #include <aws/sesv2/model/CreateEmailTemplateResult.h>
@@ -73,9 +74,12 @@
 #include <aws/sesv2/model/GetEmailIdentityResult.h>
 #include <aws/sesv2/model/GetEmailTemplateResult.h>
 #include <aws/sesv2/model/GetExportJobResult.h>
+#include <aws/sesv2/model/GetHealthRequest.h>
+#include <aws/sesv2/model/GetHealthResult.h>
 #include <aws/sesv2/model/GetImportJobResult.h>
 #include <aws/sesv2/model/GetMessageInsightsResult.h>
 #include <aws/sesv2/model/GetMultiRegionEndpointResult.h>
+#include <aws/sesv2/model/GetRecommendationResult.h>
 #include <aws/sesv2/model/GetReputationEntityResult.h>
 #include <aws/sesv2/model/GetSuppressedDestinationResult.h>
 #include <aws/sesv2/model/GetTenantResult.h>
@@ -102,6 +106,7 @@
 #include <aws/sesv2/model/ListImportJobsResult.h>
 #include <aws/sesv2/model/ListMultiRegionEndpointsRequest.h>
 #include <aws/sesv2/model/ListMultiRegionEndpointsResult.h>
+#include <aws/sesv2/model/ListRecommendationEventsResult.h>
 #include <aws/sesv2/model/ListRecommendationsRequest.h>
 #include <aws/sesv2/model/ListRecommendationsResult.h>
 #include <aws/sesv2/model/ListReputationEntitiesRequest.h>
@@ -154,6 +159,7 @@
 #include <aws/sesv2/model/UpdateCustomVerificationEmailTemplateResult.h>
 #include <aws/sesv2/model/UpdateEmailIdentityPolicyResult.h>
 #include <aws/sesv2/model/UpdateEmailTemplateResult.h>
+#include <aws/sesv2/model/UpdateRecommendationResult.h>
 #include <aws/sesv2/model/UpdateReputationEntityCustomerManagedStatusResult.h>
 #include <aws/sesv2/model/UpdateReputationEntityPolicyResult.h>
 /* End of service model headers required in SESV2Client header */
@@ -199,6 +205,7 @@ class CreateContactListRequest;
 class CreateCustomVerificationEmailTemplateRequest;
 class CreateDedicatedIpPoolRequest;
 class CreateDeliverabilityTestReportRequest;
+class CreateDnsSetupUrlRequest;
 class CreateEmailIdentityRequest;
 class CreateEmailIdentityPolicyRequest;
 class CreateEmailTemplateRequest;
@@ -240,9 +247,11 @@ class GetEmailIdentityRequest;
 class GetEmailIdentityPoliciesRequest;
 class GetEmailTemplateRequest;
 class GetExportJobRequest;
+class GetHealthRequest;
 class GetImportJobRequest;
 class GetMessageInsightsRequest;
 class GetMultiRegionEndpointRequest;
+class GetRecommendationRequest;
 class GetReputationEntityRequest;
 class GetSuppressedDestinationRequest;
 class GetTenantRequest;
@@ -259,6 +268,7 @@ class ListEmailTemplatesRequest;
 class ListExportJobsRequest;
 class ListImportJobsRequest;
 class ListMultiRegionEndpointsRequest;
+class ListRecommendationEventsRequest;
 class ListRecommendationsRequest;
 class ListReputationEntitiesRequest;
 class ListResourceTenantsRequest;
@@ -304,6 +314,7 @@ class UpdateContactListRequest;
 class UpdateCustomVerificationEmailTemplateRequest;
 class UpdateEmailIdentityPolicyRequest;
 class UpdateEmailTemplateRequest;
+class UpdateRecommendationRequest;
 class UpdateReputationEntityCustomerManagedStatusRequest;
 class UpdateReputationEntityPolicyRequest;
 /* End of service model forward declarations required in SESV2Client header */
@@ -319,6 +330,7 @@ typedef Aws::Utils::Outcome<CreateContactListResult, SESV2Error> CreateContactLi
 typedef Aws::Utils::Outcome<CreateCustomVerificationEmailTemplateResult, SESV2Error> CreateCustomVerificationEmailTemplateOutcome;
 typedef Aws::Utils::Outcome<CreateDedicatedIpPoolResult, SESV2Error> CreateDedicatedIpPoolOutcome;
 typedef Aws::Utils::Outcome<CreateDeliverabilityTestReportResult, SESV2Error> CreateDeliverabilityTestReportOutcome;
+typedef Aws::Utils::Outcome<CreateDnsSetupUrlResult, SESV2Error> CreateDnsSetupUrlOutcome;
 typedef Aws::Utils::Outcome<CreateEmailIdentityResult, SESV2Error> CreateEmailIdentityOutcome;
 typedef Aws::Utils::Outcome<CreateEmailIdentityPolicyResult, SESV2Error> CreateEmailIdentityPolicyOutcome;
 typedef Aws::Utils::Outcome<CreateEmailTemplateResult, SESV2Error> CreateEmailTemplateOutcome;
@@ -360,9 +372,11 @@ typedef Aws::Utils::Outcome<GetEmailIdentityResult, SESV2Error> GetEmailIdentity
 typedef Aws::Utils::Outcome<GetEmailIdentityPoliciesResult, SESV2Error> GetEmailIdentityPoliciesOutcome;
 typedef Aws::Utils::Outcome<GetEmailTemplateResult, SESV2Error> GetEmailTemplateOutcome;
 typedef Aws::Utils::Outcome<GetExportJobResult, SESV2Error> GetExportJobOutcome;
+typedef Aws::Utils::Outcome<GetHealthResult, SESV2Error> GetHealthOutcome;
 typedef Aws::Utils::Outcome<GetImportJobResult, SESV2Error> GetImportJobOutcome;
 typedef Aws::Utils::Outcome<GetMessageInsightsResult, SESV2Error> GetMessageInsightsOutcome;
 typedef Aws::Utils::Outcome<GetMultiRegionEndpointResult, SESV2Error> GetMultiRegionEndpointOutcome;
+typedef Aws::Utils::Outcome<GetRecommendationResult, SESV2Error> GetRecommendationOutcome;
 typedef Aws::Utils::Outcome<GetReputationEntityResult, SESV2Error> GetReputationEntityOutcome;
 typedef Aws::Utils::Outcome<GetSuppressedDestinationResult, SESV2Error> GetSuppressedDestinationOutcome;
 typedef Aws::Utils::Outcome<GetTenantResult, SESV2Error> GetTenantOutcome;
@@ -379,6 +393,7 @@ typedef Aws::Utils::Outcome<ListEmailTemplatesResult, SESV2Error> ListEmailTempl
 typedef Aws::Utils::Outcome<ListExportJobsResult, SESV2Error> ListExportJobsOutcome;
 typedef Aws::Utils::Outcome<ListImportJobsResult, SESV2Error> ListImportJobsOutcome;
 typedef Aws::Utils::Outcome<ListMultiRegionEndpointsResult, SESV2Error> ListMultiRegionEndpointsOutcome;
+typedef Aws::Utils::Outcome<ListRecommendationEventsResult, SESV2Error> ListRecommendationEventsOutcome;
 typedef Aws::Utils::Outcome<ListRecommendationsResult, SESV2Error> ListRecommendationsOutcome;
 typedef Aws::Utils::Outcome<ListReputationEntitiesResult, SESV2Error> ListReputationEntitiesOutcome;
 typedef Aws::Utils::Outcome<ListResourceTenantsResult, SESV2Error> ListResourceTenantsOutcome;
@@ -424,6 +439,7 @@ typedef Aws::Utils::Outcome<UpdateContactListResult, SESV2Error> UpdateContactLi
 typedef Aws::Utils::Outcome<UpdateCustomVerificationEmailTemplateResult, SESV2Error> UpdateCustomVerificationEmailTemplateOutcome;
 typedef Aws::Utils::Outcome<UpdateEmailIdentityPolicyResult, SESV2Error> UpdateEmailIdentityPolicyOutcome;
 typedef Aws::Utils::Outcome<UpdateEmailTemplateResult, SESV2Error> UpdateEmailTemplateOutcome;
+typedef Aws::Utils::Outcome<UpdateRecommendationResult, SESV2Error> UpdateRecommendationOutcome;
 typedef Aws::Utils::Outcome<UpdateReputationEntityCustomerManagedStatusResult, SESV2Error>
     UpdateReputationEntityCustomerManagedStatusOutcome;
 typedef Aws::Utils::Outcome<UpdateReputationEntityPolicyResult, SESV2Error> UpdateReputationEntityPolicyOutcome;
@@ -440,6 +456,7 @@ typedef std::future<CreateContactListOutcome> CreateContactListOutcomeCallable;
 typedef std::future<CreateCustomVerificationEmailTemplateOutcome> CreateCustomVerificationEmailTemplateOutcomeCallable;
 typedef std::future<CreateDedicatedIpPoolOutcome> CreateDedicatedIpPoolOutcomeCallable;
 typedef std::future<CreateDeliverabilityTestReportOutcome> CreateDeliverabilityTestReportOutcomeCallable;
+typedef std::future<CreateDnsSetupUrlOutcome> CreateDnsSetupUrlOutcomeCallable;
 typedef std::future<CreateEmailIdentityOutcome> CreateEmailIdentityOutcomeCallable;
 typedef std::future<CreateEmailIdentityPolicyOutcome> CreateEmailIdentityPolicyOutcomeCallable;
 typedef std::future<CreateEmailTemplateOutcome> CreateEmailTemplateOutcomeCallable;
@@ -481,9 +498,11 @@ typedef std::future<GetEmailIdentityOutcome> GetEmailIdentityOutcomeCallable;
 typedef std::future<GetEmailIdentityPoliciesOutcome> GetEmailIdentityPoliciesOutcomeCallable;
 typedef std::future<GetEmailTemplateOutcome> GetEmailTemplateOutcomeCallable;
 typedef std::future<GetExportJobOutcome> GetExportJobOutcomeCallable;
+typedef std::future<GetHealthOutcome> GetHealthOutcomeCallable;
 typedef std::future<GetImportJobOutcome> GetImportJobOutcomeCallable;
 typedef std::future<GetMessageInsightsOutcome> GetMessageInsightsOutcomeCallable;
 typedef std::future<GetMultiRegionEndpointOutcome> GetMultiRegionEndpointOutcomeCallable;
+typedef std::future<GetRecommendationOutcome> GetRecommendationOutcomeCallable;
 typedef std::future<GetReputationEntityOutcome> GetReputationEntityOutcomeCallable;
 typedef std::future<GetSuppressedDestinationOutcome> GetSuppressedDestinationOutcomeCallable;
 typedef std::future<GetTenantOutcome> GetTenantOutcomeCallable;
@@ -500,6 +519,7 @@ typedef std::future<ListEmailTemplatesOutcome> ListEmailTemplatesOutcomeCallable
 typedef std::future<ListExportJobsOutcome> ListExportJobsOutcomeCallable;
 typedef std::future<ListImportJobsOutcome> ListImportJobsOutcomeCallable;
 typedef std::future<ListMultiRegionEndpointsOutcome> ListMultiRegionEndpointsOutcomeCallable;
+typedef std::future<ListRecommendationEventsOutcome> ListRecommendationEventsOutcomeCallable;
 typedef std::future<ListRecommendationsOutcome> ListRecommendationsOutcomeCallable;
 typedef std::future<ListReputationEntitiesOutcome> ListReputationEntitiesOutcomeCallable;
 typedef std::future<ListResourceTenantsOutcome> ListResourceTenantsOutcomeCallable;
@@ -545,6 +565,7 @@ typedef std::future<UpdateContactListOutcome> UpdateContactListOutcomeCallable;
 typedef std::future<UpdateCustomVerificationEmailTemplateOutcome> UpdateCustomVerificationEmailTemplateOutcomeCallable;
 typedef std::future<UpdateEmailIdentityPolicyOutcome> UpdateEmailIdentityPolicyOutcomeCallable;
 typedef std::future<UpdateEmailTemplateOutcome> UpdateEmailTemplateOutcomeCallable;
+typedef std::future<UpdateRecommendationOutcome> UpdateRecommendationOutcomeCallable;
 typedef std::future<UpdateReputationEntityCustomerManagedStatusOutcome> UpdateReputationEntityCustomerManagedStatusOutcomeCallable;
 typedef std::future<UpdateReputationEntityPolicyOutcome> UpdateReputationEntityPolicyOutcomeCallable;
 /* End of service model Outcome callable definitions */
@@ -587,6 +608,9 @@ typedef std::function<void(const SESV2Client*, const Model::CreateDeliverability
                            const Model::CreateDeliverabilityTestReportOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateDeliverabilityTestReportResponseReceivedHandler;
+typedef std::function<void(const SESV2Client*, const Model::CreateDnsSetupUrlRequest&, const Model::CreateDnsSetupUrlOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateDnsSetupUrlResponseReceivedHandler;
 typedef std::function<void(const SESV2Client*, const Model::CreateEmailIdentityRequest&, const Model::CreateEmailIdentityOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateEmailIdentityResponseReceivedHandler;
@@ -719,6 +743,9 @@ typedef std::function<void(const SESV2Client*, const Model::GetEmailTemplateRequ
 typedef std::function<void(const SESV2Client*, const Model::GetExportJobRequest&, const Model::GetExportJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetExportJobResponseReceivedHandler;
+typedef std::function<void(const SESV2Client*, const Model::GetHealthRequest&, const Model::GetHealthOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetHealthResponseReceivedHandler;
 typedef std::function<void(const SESV2Client*, const Model::GetImportJobRequest&, const Model::GetImportJobOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetImportJobResponseReceivedHandler;
@@ -728,6 +755,9 @@ typedef std::function<void(const SESV2Client*, const Model::GetMessageInsightsRe
 typedef std::function<void(const SESV2Client*, const Model::GetMultiRegionEndpointRequest&, const Model::GetMultiRegionEndpointOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetMultiRegionEndpointResponseReceivedHandler;
+typedef std::function<void(const SESV2Client*, const Model::GetRecommendationRequest&, const Model::GetRecommendationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetRecommendationResponseReceivedHandler;
 typedef std::function<void(const SESV2Client*, const Model::GetReputationEntityRequest&, const Model::GetReputationEntityOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetReputationEntityResponseReceivedHandler;
@@ -780,6 +810,9 @@ typedef std::function<void(const SESV2Client*, const Model::ListImportJobsReques
 typedef std::function<void(const SESV2Client*, const Model::ListMultiRegionEndpointsRequest&, const Model::ListMultiRegionEndpointsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListMultiRegionEndpointsResponseReceivedHandler;
+typedef std::function<void(const SESV2Client*, const Model::ListRecommendationEventsRequest&, const Model::ListRecommendationEventsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListRecommendationEventsResponseReceivedHandler;
 typedef std::function<void(const SESV2Client*, const Model::ListRecommendationsRequest&, const Model::ListRecommendationsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListRecommendationsResponseReceivedHandler;
@@ -936,6 +969,9 @@ typedef std::function<void(const SESV2Client*, const Model::UpdateEmailIdentityP
 typedef std::function<void(const SESV2Client*, const Model::UpdateEmailTemplateRequest&, const Model::UpdateEmailTemplateOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateEmailTemplateResponseReceivedHandler;
+typedef std::function<void(const SESV2Client*, const Model::UpdateRecommendationRequest&, const Model::UpdateRecommendationOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateRecommendationResponseReceivedHandler;
 typedef std::function<void(const SESV2Client*, const Model::UpdateReputationEntityCustomerManagedStatusRequest&,
                            const Model::UpdateReputationEntityCustomerManagedStatusOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

@@ -24,7 +24,7 @@ namespace Model {
  * <p>This processor matches a key’s value against a regular expression and
  * replaces all matches with a replacement string.</p> <p>For more information
  * about this processor including examples, see <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString">
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString">
  * substituteString</a> in the <i>CloudWatch Logs User Guide</i>.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/SubstituteString">AWS

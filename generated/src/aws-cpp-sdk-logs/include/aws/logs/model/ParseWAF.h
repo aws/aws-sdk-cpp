@@ -23,7 +23,7 @@ namespace Model {
  * <p>Use this processor to parse WAF vended logs, extract fields, and and convert
  * them into a JSON format. This processor always processes the entire log event
  * message. For more information about this processor including examples, see <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres">
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF">
  * parseWAF</a>.</p> <p>For more information about WAF log format, see <a
  * href="https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html">
  * Log examples for web ACL traffic</a>.</p>  <p>If you use this

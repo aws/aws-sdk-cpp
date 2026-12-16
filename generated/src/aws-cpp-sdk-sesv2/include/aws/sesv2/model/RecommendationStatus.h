@@ -10,7 +10,7 @@
 namespace Aws {
 namespace SESV2 {
 namespace Model {
-enum class RecommendationStatus { NOT_SET, OPEN, FIXED };
+enum class RecommendationStatus { NOT_SET, OPEN, FIXED, PENDING_REVIEW, ACCEPTED, REJECTED, MONITORING, REVERTED };
 
 namespace RecommendationStatusMapper {
 AWS_SESV2_API RecommendationStatus GetRecommendationStatusForName(const Aws::String& name);

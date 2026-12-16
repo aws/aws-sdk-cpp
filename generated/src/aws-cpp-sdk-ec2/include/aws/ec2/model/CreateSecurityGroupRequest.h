@@ -119,6 +119,27 @@ class CreateSecurityGroupRequest : public EC2Request {
 
   ///@{
   /**
+   * <p>The maximum number of inbound or outbound rules for the security group. Use
+   * this parameter to set a limit that differs from your quota for inbound or
+   * outbound rules per security group. The value applies separately to IPv4 inbound,
+   * IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least
+   * 1 and can't exceed your quota for security group rules per network
+   * interface.</p>
+   */
+  inline int GetMaxRules() const { return m_maxRules; }
+  inline bool MaxRulesHasBeenSet() const { return m_maxRulesHasBeenSet; }
+  inline void SetMaxRules(int value) {
+    m_maxRulesHasBeenSet = true;
+    m_maxRules = value;
+  }
+  inline CreateSecurityGroupRequest& WithMaxRules(int value) {
+    SetMaxRules(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Checks whether you have the required permissions for the action, without
    * actually making the request, and provides an error response. If you have the
    * required permissions, the error response is <code>DryRunOperation</code>.
@@ -144,11 +165,14 @@ class CreateSecurityGroupRequest : public EC2Request {
 
   Aws::Vector<TagSpecification> m_tagSpecifications;
 
+  int m_maxRules{0};
+
   bool m_dryRun{false};
   bool m_descriptionHasBeenSet = false;
   bool m_groupNameHasBeenSet = false;
   bool m_vpcIdHasBeenSet = false;
   bool m_tagSpecificationsHasBeenSet = false;
+  bool m_maxRulesHasBeenSet = false;
   bool m_dryRunHasBeenSet = false;
 };
 

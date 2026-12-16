@@ -855,7 +855,10 @@ class FunctionConfiguration {
 
   ///@{
   /**
-   * <p>The accelerator resource settings for a Lambda execution environment.</p>
+   * <p>The accelerator resource settings for a Lambda execution environment,
+   * including the amount of accelerator memory to allocate. To use an accelerator,
+   * the function must also have a capacity provider configuration
+   * (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
    */
   inline const AcceleratorConfig& GetAcceleratorConfig() const { return m_acceleratorConfig; }
   inline bool AcceleratorConfigHasBeenSet() const { return m_acceleratorConfigHasBeenSet; }

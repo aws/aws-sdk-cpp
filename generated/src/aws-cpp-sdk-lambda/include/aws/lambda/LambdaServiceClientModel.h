@@ -22,6 +22,7 @@
 #include <aws/core/NoResult.h>
 #include <aws/lambda/model/AddLayerVersionPermissionResult.h>
 #include <aws/lambda/model/AddPermissionResult.h>
+#include <aws/lambda/model/CancelDurableExecutionJobResult.h>
 #include <aws/lambda/model/CheckpointDurableExecutionResult.h>
 #include <aws/lambda/model/CreateAliasResult.h>
 #include <aws/lambda/model/CreateCapacityProviderResult.h>
@@ -42,6 +43,7 @@
 #include <aws/lambda/model/GetCapacityProviderResult.h>
 #include <aws/lambda/model/GetCodeSigningConfigResult.h>
 #include <aws/lambda/model/GetDurableExecutionHistoryResult.h>
+#include <aws/lambda/model/GetDurableExecutionJobResult.h>
 #include <aws/lambda/model/GetDurableExecutionResult.h>
 #include <aws/lambda/model/GetDurableExecutionStateResult.h>
 #include <aws/lambda/model/GetEventSourceMappingResult.h>
@@ -67,6 +69,7 @@
 #include <aws/lambda/model/ListCapacityProvidersResult.h>
 #include <aws/lambda/model/ListCodeSigningConfigsRequest.h>
 #include <aws/lambda/model/ListCodeSigningConfigsResult.h>
+#include <aws/lambda/model/ListDurableExecutionJobsResult.h>
 #include <aws/lambda/model/ListDurableExecutionsByFunctionResult.h>
 #include <aws/lambda/model/ListEventSourceMappingsRequest.h>
 #include <aws/lambda/model/ListEventSourceMappingsResult.h>
@@ -98,6 +101,7 @@
 #include <aws/lambda/model/SendDurableExecutionCallbackHeartbeatResult.h>
 #include <aws/lambda/model/SendDurableExecutionCallbackSuccessResult.h>
 #include <aws/lambda/model/StopDurableExecutionResult.h>
+#include <aws/lambda/model/StopDurableExecutionsByFunctionResult.h>
 #include <aws/lambda/model/UpdateAliasResult.h>
 #include <aws/lambda/model/UpdateCapacityProviderResult.h>
 #include <aws/lambda/model/UpdateCodeSigningConfigResult.h>
@@ -142,6 +146,7 @@ namespace Model {
 /* Service model forward declarations required in LambdaClient header */
 class AddLayerVersionPermissionRequest;
 class AddPermissionRequest;
+class CancelDurableExecutionJobRequest;
 class CheckpointDurableExecutionRequest;
 class CreateAliasRequest;
 class CreateCapacityProviderRequest;
@@ -170,6 +175,7 @@ class GetCapacityProviderRequest;
 class GetCodeSigningConfigRequest;
 class GetDurableExecutionRequest;
 class GetDurableExecutionHistoryRequest;
+class GetDurableExecutionJobRequest;
 class GetDurableExecutionStateRequest;
 class GetEventSourceMappingRequest;
 class GetFunctionRequest;
@@ -193,6 +199,7 @@ class InvokeWithResponseStreamRequest;
 class ListAliasesRequest;
 class ListCapacityProvidersRequest;
 class ListCodeSigningConfigsRequest;
+class ListDurableExecutionJobsRequest;
 class ListDurableExecutionsByFunctionRequest;
 class ListEventSourceMappingsRequest;
 class ListFunctionEventInvokeConfigsRequest;
@@ -223,6 +230,7 @@ class SendDurableExecutionCallbackFailureRequest;
 class SendDurableExecutionCallbackHeartbeatRequest;
 class SendDurableExecutionCallbackSuccessRequest;
 class StopDurableExecutionRequest;
+class StopDurableExecutionsByFunctionRequest;
 class TagResourceRequest;
 class UntagResourceRequest;
 class UpdateAliasRequest;
@@ -239,6 +247,7 @@ class UpdateLayerRequest;
 /* Service model Outcome class definitions */
 typedef Aws::Utils::Outcome<AddLayerVersionPermissionResult, LambdaError> AddLayerVersionPermissionOutcome;
 typedef Aws::Utils::Outcome<AddPermissionResult, LambdaError> AddPermissionOutcome;
+typedef Aws::Utils::Outcome<CancelDurableExecutionJobResult, LambdaError> CancelDurableExecutionJobOutcome;
 typedef Aws::Utils::Outcome<CheckpointDurableExecutionResult, LambdaError> CheckpointDurableExecutionOutcome;
 typedef Aws::Utils::Outcome<CreateAliasResult, LambdaError> CreateAliasOutcome;
 typedef Aws::Utils::Outcome<CreateCapacityProviderResult, LambdaError> CreateCapacityProviderOutcome;
@@ -267,6 +276,7 @@ typedef Aws::Utils::Outcome<GetCapacityProviderResult, LambdaError> GetCapacityP
 typedef Aws::Utils::Outcome<GetCodeSigningConfigResult, LambdaError> GetCodeSigningConfigOutcome;
 typedef Aws::Utils::Outcome<GetDurableExecutionResult, LambdaError> GetDurableExecutionOutcome;
 typedef Aws::Utils::Outcome<GetDurableExecutionHistoryResult, LambdaError> GetDurableExecutionHistoryOutcome;
+typedef Aws::Utils::Outcome<GetDurableExecutionJobResult, LambdaError> GetDurableExecutionJobOutcome;
 typedef Aws::Utils::Outcome<GetDurableExecutionStateResult, LambdaError> GetDurableExecutionStateOutcome;
 typedef Aws::Utils::Outcome<GetEventSourceMappingResult, LambdaError> GetEventSourceMappingOutcome;
 typedef Aws::Utils::Outcome<GetFunctionResult, LambdaError> GetFunctionOutcome;
@@ -290,6 +300,7 @@ typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> InvokeWithResponseStream
 typedef Aws::Utils::Outcome<ListAliasesResult, LambdaError> ListAliasesOutcome;
 typedef Aws::Utils::Outcome<ListCapacityProvidersResult, LambdaError> ListCapacityProvidersOutcome;
 typedef Aws::Utils::Outcome<ListCodeSigningConfigsResult, LambdaError> ListCodeSigningConfigsOutcome;
+typedef Aws::Utils::Outcome<ListDurableExecutionJobsResult, LambdaError> ListDurableExecutionJobsOutcome;
 typedef Aws::Utils::Outcome<ListDurableExecutionsByFunctionResult, LambdaError> ListDurableExecutionsByFunctionOutcome;
 typedef Aws::Utils::Outcome<ListEventSourceMappingsResult, LambdaError> ListEventSourceMappingsOutcome;
 typedef Aws::Utils::Outcome<ListFunctionEventInvokeConfigsResult, LambdaError> ListFunctionEventInvokeConfigsOutcome;
@@ -320,6 +331,7 @@ typedef Aws::Utils::Outcome<SendDurableExecutionCallbackFailureResult, LambdaErr
 typedef Aws::Utils::Outcome<SendDurableExecutionCallbackHeartbeatResult, LambdaError> SendDurableExecutionCallbackHeartbeatOutcome;
 typedef Aws::Utils::Outcome<SendDurableExecutionCallbackSuccessResult, LambdaError> SendDurableExecutionCallbackSuccessOutcome;
 typedef Aws::Utils::Outcome<StopDurableExecutionResult, LambdaError> StopDurableExecutionOutcome;
+typedef Aws::Utils::Outcome<StopDurableExecutionsByFunctionResult, LambdaError> StopDurableExecutionsByFunctionOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> TagResourceOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, LambdaError> UntagResourceOutcome;
 typedef Aws::Utils::Outcome<UpdateAliasResult, LambdaError> UpdateAliasOutcome;
@@ -336,6 +348,7 @@ typedef Aws::Utils::Outcome<UpdateLayerResult, LambdaError> UpdateLayerOutcome;
 /* Service model Outcome callable definitions */
 typedef std::future<AddLayerVersionPermissionOutcome> AddLayerVersionPermissionOutcomeCallable;
 typedef std::future<AddPermissionOutcome> AddPermissionOutcomeCallable;
+typedef std::future<CancelDurableExecutionJobOutcome> CancelDurableExecutionJobOutcomeCallable;
 typedef std::future<CheckpointDurableExecutionOutcome> CheckpointDurableExecutionOutcomeCallable;
 typedef std::future<CreateAliasOutcome> CreateAliasOutcomeCallable;
 typedef std::future<CreateCapacityProviderOutcome> CreateCapacityProviderOutcomeCallable;
@@ -364,6 +377,7 @@ typedef std::future<GetCapacityProviderOutcome> GetCapacityProviderOutcomeCallab
 typedef std::future<GetCodeSigningConfigOutcome> GetCodeSigningConfigOutcomeCallable;
 typedef std::future<GetDurableExecutionOutcome> GetDurableExecutionOutcomeCallable;
 typedef std::future<GetDurableExecutionHistoryOutcome> GetDurableExecutionHistoryOutcomeCallable;
+typedef std::future<GetDurableExecutionJobOutcome> GetDurableExecutionJobOutcomeCallable;
 typedef std::future<GetDurableExecutionStateOutcome> GetDurableExecutionStateOutcomeCallable;
 typedef std::future<GetEventSourceMappingOutcome> GetEventSourceMappingOutcomeCallable;
 typedef std::future<GetFunctionOutcome> GetFunctionOutcomeCallable;
@@ -387,6 +401,7 @@ typedef std::future<InvokeWithResponseStreamOutcome> InvokeWithResponseStreamOut
 typedef std::future<ListAliasesOutcome> ListAliasesOutcomeCallable;
 typedef std::future<ListCapacityProvidersOutcome> ListCapacityProvidersOutcomeCallable;
 typedef std::future<ListCodeSigningConfigsOutcome> ListCodeSigningConfigsOutcomeCallable;
+typedef std::future<ListDurableExecutionJobsOutcome> ListDurableExecutionJobsOutcomeCallable;
 typedef std::future<ListDurableExecutionsByFunctionOutcome> ListDurableExecutionsByFunctionOutcomeCallable;
 typedef std::future<ListEventSourceMappingsOutcome> ListEventSourceMappingsOutcomeCallable;
 typedef std::future<ListFunctionEventInvokeConfigsOutcome> ListFunctionEventInvokeConfigsOutcomeCallable;
@@ -417,6 +432,7 @@ typedef std::future<SendDurableExecutionCallbackFailureOutcome> SendDurableExecu
 typedef std::future<SendDurableExecutionCallbackHeartbeatOutcome> SendDurableExecutionCallbackHeartbeatOutcomeCallable;
 typedef std::future<SendDurableExecutionCallbackSuccessOutcome> SendDurableExecutionCallbackSuccessOutcomeCallable;
 typedef std::future<StopDurableExecutionOutcome> StopDurableExecutionOutcomeCallable;
+typedef std::future<StopDurableExecutionsByFunctionOutcome> StopDurableExecutionsByFunctionOutcomeCallable;
 typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdateAliasOutcome> UpdateAliasOutcomeCallable;
@@ -440,6 +456,9 @@ typedef std::function<void(const LambdaClient*, const Model::AddLayerVersionPerm
 typedef std::function<void(const LambdaClient*, const Model::AddPermissionRequest&, const Model::AddPermissionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AddPermissionResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::CancelDurableExecutionJobRequest&,
+                           const Model::CancelDurableExecutionJobOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CancelDurableExecutionJobResponseReceivedHandler;
 typedef std::function<void(const LambdaClient*, const Model::CheckpointDurableExecutionRequest&,
                            const Model::CheckpointDurableExecutionOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CheckpointDurableExecutionResponseReceivedHandler;
@@ -527,6 +546,9 @@ typedef std::function<void(const LambdaClient*, const Model::GetDurableExecution
 typedef std::function<void(const LambdaClient*, const Model::GetDurableExecutionHistoryRequest&,
                            const Model::GetDurableExecutionHistoryOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetDurableExecutionHistoryResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::GetDurableExecutionJobRequest&, const Model::GetDurableExecutionJobOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetDurableExecutionJobResponseReceivedHandler;
 typedef std::function<void(const LambdaClient*, const Model::GetDurableExecutionStateRequest&,
                            const Model::GetDurableExecutionStateOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetDurableExecutionStateResponseReceivedHandler;
@@ -599,6 +621,9 @@ typedef std::function<void(const LambdaClient*, const Model::ListCapacityProvide
 typedef std::function<void(const LambdaClient*, const Model::ListCodeSigningConfigsRequest&, const Model::ListCodeSigningConfigsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListCodeSigningConfigsResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::ListDurableExecutionJobsRequest&,
+                           const Model::ListDurableExecutionJobsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListDurableExecutionJobsResponseReceivedHandler;
 typedef std::function<void(const LambdaClient*, const Model::ListDurableExecutionsByFunctionRequest&,
                            const Model::ListDurableExecutionsByFunctionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -701,6 +726,10 @@ typedef std::function<void(const LambdaClient*, const Model::SendDurableExecutio
 typedef std::function<void(const LambdaClient*, const Model::StopDurableExecutionRequest&, const Model::StopDurableExecutionOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     StopDurableExecutionResponseReceivedHandler;
+typedef std::function<void(const LambdaClient*, const Model::StopDurableExecutionsByFunctionRequest&,
+                           const Model::StopDurableExecutionsByFunctionOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StopDurableExecutionsByFunctionResponseReceivedHandler;
 typedef std::function<void(const LambdaClient*, const Model::TagResourceRequest&, const Model::TagResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     TagResourceResponseReceivedHandler;

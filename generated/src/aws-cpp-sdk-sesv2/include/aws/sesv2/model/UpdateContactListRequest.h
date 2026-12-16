@@ -4,10 +4,12 @@
  */
 
 #pragma once
+#include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sesv2/SESV2Request.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/ContactAttributeType.h>
 #include <aws/sesv2/model/Topic.h>
 
 #include <utility>
@@ -90,15 +92,69 @@ class UpdateContactListRequest : public SESV2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The contact attributes schema of the contact list. The schema maps each
+   * attribute name to its type.</p> <ul> <li> <p>If you don't specify this value,
+   * Amazon SES API v2 doesn't change the schema.</p> </li> <li> <p>If you specify a
+   * map, it replaces the schema of the contact list. A map with the same names and
+   * types as the current schema doesn't change the schema.</p> </li> <li> <p>If you
+   * specify an empty map, Amazon SES API v2 removes the schema from the contact
+   * list.</p> </li> </ul> <p>An attribute that you add, or whose type you change, is
+   * <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of
+   * the contact list. You can't use a <code>PENDING</code> attribute in a
+   * <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a
+   * request that changes the schema fails with a
+   * <code>ConcurrentModificationException</code>.</p> <p>Adding a schema to a
+   * contact list that already has contacts doesn't change those contacts.</p> <p>The
+   * schema can have a maximum of 20 attributes. An attribute name can have from 1 to
+   * 64 characters. It can't contain spaces or other separator characters, control or
+   * format characters, private-use or unassigned characters, or a dollar sign ($).
+   * It can't start with <code>ses:</code>. An attribute can't be named
+   * <code>*</code>, because <code>ListContacts</code> reserves that name in
+   * <code>AttributesToGet</code>. Each type must be <code>STRING</code>,
+   * <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API
+   * v2 rejects a schema that doesn't meet these requirements with a
+   * <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.)
+   * separates nesting levels. For example, <code>address.city</code> names the
+   * <code>city</code> value inside <code>address</code>, written as
+   * <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a
+   * level can't be empty or contain <code>[</code>, <code>]</code>, or
+   * <code>\</code>, and a level can't have whitespace at its start or end. In a
+   * schema, a name can't also be the parent of another name, such as
+   * <code>address</code> together with <code>address.city</code>.</p>
+   */
+  inline const Aws::Map<Aws::String, ContactAttributeType>& GetAttributesSchema() const { return m_attributesSchema; }
+  inline bool AttributesSchemaHasBeenSet() const { return m_attributesSchemaHasBeenSet; }
+  template <typename AttributesSchemaT = Aws::Map<Aws::String, ContactAttributeType>>
+  void SetAttributesSchema(AttributesSchemaT&& value) {
+    m_attributesSchemaHasBeenSet = true;
+    m_attributesSchema = std::forward<AttributesSchemaT>(value);
+  }
+  template <typename AttributesSchemaT = Aws::Map<Aws::String, ContactAttributeType>>
+  UpdateContactListRequest& WithAttributesSchema(AttributesSchemaT&& value) {
+    SetAttributesSchema(std::forward<AttributesSchemaT>(value));
+    return *this;
+  }
+  inline UpdateContactListRequest& AddAttributesSchema(Aws::String key, ContactAttributeType value) {
+    m_attributesSchemaHasBeenSet = true;
+    m_attributesSchema.emplace(key, value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_contactListName;
 
   Aws::Vector<Topic> m_topics;
 
   Aws::String m_description;
+
+  Aws::Map<Aws::String, ContactAttributeType> m_attributesSchema;
   bool m_contactListNameHasBeenSet = false;
   bool m_topicsHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
+  bool m_attributesSchemaHasBeenSet = false;
 };
 
 }  // namespace Model

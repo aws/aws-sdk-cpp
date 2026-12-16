@@ -59,5 +59,9 @@ Aws::String CreateConfigurationSetRequest::SerializePayload() const {
     payload.WithObject("MessageSecurityOptions", m_messageSecurityOptions.Jsonize());
   }
 
+  if (m_contactListOptionsHasBeenSet) {
+    payload.WithObject("ContactListOptions", m_contactListOptions.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

@@ -27,5 +27,14 @@ Aws::String UpdateContactListRequest::SerializePayload() const {
     payload.WithString("Description", m_description);
   }
 
+  if (m_attributesSchemaHasBeenSet) {
+    JsonValue attributesSchemaJsonMap;
+    for (auto& attributesSchemaItem : m_attributesSchema) {
+      attributesSchemaJsonMap.WithString(attributesSchemaItem.first,
+                                         ContactAttributeTypeMapper::GetNameForContactAttributeType(attributesSchemaItem.second));
+    }
+    payload.WithObject("AttributesSchema", std::move(attributesSchemaJsonMap));
+  }
+
   return payload.View().WriteReadable();
 }

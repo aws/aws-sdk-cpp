@@ -19,6 +19,7 @@ static const int DEBIAN_HASH = HashingUtils::HashString("DEBIAN");
 static const int AMAZON_LINUX_HASH = HashingUtils::HashString("AMAZON_LINUX");
 static const int UBUNTU_HASH = HashingUtils::HashString("UBUNTU");
 static const int WINDOWS_SERVER_HASH = HashingUtils::HashString("WINDOWS_SERVER");
+static const int ARM_LAMBDA_MICROVM_HASH = HashingUtils::HashString("ARM_LAMBDA_MICROVM");
 
 PlatformType GetPlatformTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ PlatformType GetPlatformTypeForName(const Aws::String& name) {
     return PlatformType::UBUNTU;
   } else if (hashCode == WINDOWS_SERVER_HASH) {
     return PlatformType::WINDOWS_SERVER;
+  } else if (hashCode == ARM_LAMBDA_MICROVM_HASH) {
+    return PlatformType::ARM_LAMBDA_MICROVM;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForPlatformType(PlatformType enumValue) {
       return "UBUNTU";
     case PlatformType::WINDOWS_SERVER:
       return "WINDOWS_SERVER";
+    case PlatformType::ARM_LAMBDA_MICROVM:
+      return "ARM_LAMBDA_MICROVM";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -2423,6 +2423,8 @@
 #include <aws/ec2/model/ManagedResourceDefaultVisibility.h>
 #include <aws/ec2/model/ManagedResourceVisibilitySettings.h>
 #include <aws/ec2/model/MarketType.h>
+#include <aws/ec2/model/MaxRulesUpdate.h>
+#include <aws/ec2/model/MaxRulesUpdateStatusCode.h>
 #include <aws/ec2/model/MediaAcceleratorInfo.h>
 #include <aws/ec2/model/MediaDeviceInfo.h>
 #include <aws/ec2/model/MediaDeviceMemoryInfo.h>
@@ -2536,6 +2538,8 @@
 #include <aws/ec2/model/ModifyReservedInstancesResponse.h>
 #include <aws/ec2/model/ModifyRouteServerRequest.h>
 #include <aws/ec2/model/ModifyRouteServerResponse.h>
+#include <aws/ec2/model/ModifySecurityGroupAttributeRequest.h>
+#include <aws/ec2/model/ModifySecurityGroupAttributeResponse.h>
 #include <aws/ec2/model/ModifySecurityGroupRulesRequest.h>
 #include <aws/ec2/model/ModifySecurityGroupRulesResponse.h>
 #include <aws/ec2/model/ModifySnapshotAttributeRequest.h>
@@ -2912,6 +2916,8 @@
 #include <aws/ec2/model/ResetImageAttributeRequest.h>
 #include <aws/ec2/model/ResetInstanceAttributeRequest.h>
 #include <aws/ec2/model/ResetNetworkInterfaceAttributeRequest.h>
+#include <aws/ec2/model/ResetSecurityGroupAttributeRequest.h>
+#include <aws/ec2/model/ResetSecurityGroupAttributeResponse.h>
 #include <aws/ec2/model/ResetSnapshotAttributeRequest.h>
 #include <aws/ec2/model/ResourceStatement.h>
 #include <aws/ec2/model/ResourceStatementRequest.h>
@@ -3047,6 +3053,7 @@
 #include <aws/ec2/model/SecondarySubnetState.h>
 #include <aws/ec2/model/SecureBlobAttributeValue.h>
 #include <aws/ec2/model/SecurityGroup.h>
+#include <aws/ec2/model/SecurityGroupAttributeName.h>
 #include <aws/ec2/model/SecurityGroupForVpc.h>
 #include <aws/ec2/model/SecurityGroupIdentifier.h>
 #include <aws/ec2/model/SecurityGroupReference.h>

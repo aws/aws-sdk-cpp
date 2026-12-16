@@ -9,6 +9,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/ec2/EC2_EXPORTS.h>
 #include <aws/ec2/model/IpPermission.h>
+#include <aws/ec2/model/MaxRulesUpdate.h>
 #include <aws/ec2/model/Tag.h>
 
 #include <utility>
@@ -140,6 +141,44 @@ class SecurityGroup {
 
   ///@{
   /**
+   * <p>The maximum number of inbound or outbound rules for the security group.</p>
+   */
+  inline int GetMaxRules() const { return m_maxRules; }
+  inline bool MaxRulesHasBeenSet() const { return m_maxRulesHasBeenSet; }
+  inline void SetMaxRules(int value) {
+    m_maxRulesHasBeenSet = true;
+    m_maxRules = value;
+  }
+  inline SecurityGroup& WithMaxRules(int value) {
+    SetMaxRules(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The status of the most recent update to <code>MaxRules</code> for the
+   * security group. This information is present while an update is in progress and
+   * for a limited time after it completes or fails. Setting <code>MaxRules</code>
+   * when you create a security group also counts as an update. To find the current
+   * value, check <code>maxRules</code>.</p>
+   */
+  inline const MaxRulesUpdate& GetMaxRulesUpdate() const { return m_maxRulesUpdate; }
+  inline bool MaxRulesUpdateHasBeenSet() const { return m_maxRulesUpdateHasBeenSet; }
+  template <typename MaxRulesUpdateT = MaxRulesUpdate>
+  void SetMaxRulesUpdate(MaxRulesUpdateT&& value) {
+    m_maxRulesUpdateHasBeenSet = true;
+    m_maxRulesUpdate = std::forward<MaxRulesUpdateT>(value);
+  }
+  template <typename MaxRulesUpdateT = MaxRulesUpdate>
+  SecurityGroup& WithMaxRulesUpdate(MaxRulesUpdateT&& value) {
+    SetMaxRulesUpdate(std::forward<MaxRulesUpdateT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The Amazon Web Services account ID of the owner of the security group.</p>
    */
   inline const Aws::String& GetOwnerId() const { return m_ownerId; }
@@ -226,6 +265,10 @@ class SecurityGroup {
 
   Aws::String m_securityGroupArn;
 
+  int m_maxRules{0};
+
+  MaxRulesUpdate m_maxRulesUpdate;
+
   Aws::String m_ownerId;
 
   Aws::String m_groupName;
@@ -238,6 +281,8 @@ class SecurityGroup {
   bool m_tagsHasBeenSet = false;
   bool m_vpcIdHasBeenSet = false;
   bool m_securityGroupArnHasBeenSet = false;
+  bool m_maxRulesHasBeenSet = false;
+  bool m_maxRulesUpdateHasBeenSet = false;
   bool m_ownerIdHasBeenSet = false;
   bool m_groupNameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;

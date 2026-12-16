@@ -18,6 +18,9 @@ namespace AIRecommendationMetricMapper {
 static const int ttft_ms_HASH = HashingUtils::HashString("ttft-ms");
 static const int throughput_HASH = HashingUtils::HashString("throughput");
 static const int cost_HASH = HashingUtils::HashString("cost");
+static const int request_latency_ms_HASH = HashingUtils::HashString("request-latency-ms");
+static const int requests_per_second_HASH = HashingUtils::HashString("requests-per-second");
+static const int cost_per_million_tokens_HASH = HashingUtils::HashString("cost-per-million-tokens");
 
 AIRecommendationMetric GetAIRecommendationMetricForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +30,12 @@ AIRecommendationMetric GetAIRecommendationMetricForName(const Aws::String& name)
     return AIRecommendationMetric::throughput;
   } else if (hashCode == cost_HASH) {
     return AIRecommendationMetric::cost;
+  } else if (hashCode == request_latency_ms_HASH) {
+    return AIRecommendationMetric::request_latency_ms;
+  } else if (hashCode == requests_per_second_HASH) {
+    return AIRecommendationMetric::requests_per_second;
+  } else if (hashCode == cost_per_million_tokens_HASH) {
+    return AIRecommendationMetric::cost_per_million_tokens;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +56,12 @@ Aws::String GetNameForAIRecommendationMetric(AIRecommendationMetric enumValue) {
       return "throughput";
     case AIRecommendationMetric::cost:
       return "cost";
+    case AIRecommendationMetric::request_latency_ms:
+      return "request-latency-ms";
+    case AIRecommendationMetric::requests_per_second:
+      return "requests-per-second";
+    case AIRecommendationMetric::cost_per_million_tokens:
+      return "cost-per-million-tokens";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

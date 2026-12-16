@@ -124,7 +124,19 @@ class ProjectEnvironment {
    * <code>ARM_LAMBDA_CONTAINER</code>.</p> </li> <li> <p>
    * <code>BUILD_LAMBDA_10GB</code>: Use up to 10 GiB memory for builds. Only
    * available for environment type <code>LINUX_LAMBDA_CONTAINER</code> and
-   * <code>ARM_LAMBDA_CONTAINER</code>.</p> </li> </ul> <p> If you use
+   * <code>ARM_LAMBDA_CONTAINER</code>.</p> </li> <li> <p>
+   * <code>BUILD_MICROVM_BASE_512MB</code>: Use a baseline of 512 MiB memory for
+   * builds. Only available for environment type <code>ARM_LAMBDA_MICROVM</code>.</p>
+   * </li> <li> <p> <code>BUILD_MICROVM_BASE_1GB</code>: Use a baseline of 1 GiB
+   * memory for builds. Only available for environment type
+   * <code>ARM_LAMBDA_MICROVM</code>.</p> </li> <li> <p>
+   * <code>BUILD_MICROVM_BASE_2GB</code>: Use a baseline of 2 GiB memory for builds.
+   * Only available for environment type <code>ARM_LAMBDA_MICROVM</code>.</p> </li>
+   * <li> <p> <code>BUILD_MICROVM_BASE_4GB</code>: Use a baseline of 4 GiB memory for
+   * builds. Only available for environment type <code>ARM_LAMBDA_MICROVM</code>.</p>
+   * </li> <li> <p> <code>BUILD_MICROVM_BASE_8GB</code>: Use a baseline of 8 GiB
+   * memory for builds. Only available for environment type
+   * <code>ARM_LAMBDA_MICROVM</code>.</p> </li> </ul> <p> If you use
    * <code>BUILD_GENERAL1_SMALL</code>: </p> <ul> <li> <p> For environment type
    * <code>LINUX_CONTAINER</code>, you can use up to 4 GiB memory and 2 vCPUs for
    * builds. </p> </li> <li> <p> For environment type

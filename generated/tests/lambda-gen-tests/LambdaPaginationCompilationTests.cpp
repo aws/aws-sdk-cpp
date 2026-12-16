@@ -21,6 +21,7 @@
 #include <aws/lambda/model/ListDurableExecutionsByFunctionPaginationTraits.h>
 #include <aws/lambda/model/ListAliasesPaginationTraits.h>
 #include <aws/lambda/model/GetDurableExecutionStatePaginationTraits.h>
+#include <aws/lambda/model/ListDurableExecutionJobsPaginationTraits.h>
 #include <aws/lambda/model/ListFunctionsByCodeSigningConfigPaginationTraits.h>
 #include <aws/lambda/model/ListFunctionUrlConfigsPaginationTraits.h>
 #include <aws/lambda/model/ListEventSourceMappingsPaginationTraits.h>

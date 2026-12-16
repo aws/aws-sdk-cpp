@@ -113,6 +113,7 @@
 #include <aws/payment-cryptography-data/model/SessionKeyMastercard.h>
 #include <aws/payment-cryptography-data/model/SessionKeyUnionPay.h>
 #include <aws/payment-cryptography-data/model/SessionKeyVisa.h>
+#include <aws/payment-cryptography-data/model/StoredPinBlockVerification.h>
 #include <aws/payment-cryptography-data/model/SymmetricEncryptionAttributes.h>
 #include <aws/payment-cryptography-data/model/SymmetricKeyAlgorithm.h>
 #include <aws/payment-cryptography-data/model/TranslateKeyMaterialRequest.h>

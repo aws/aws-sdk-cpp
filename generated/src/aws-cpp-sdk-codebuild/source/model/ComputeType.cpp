@@ -27,6 +27,11 @@ static const int BUILD_LAMBDA_8GB_HASH = HashingUtils::HashString("BUILD_LAMBDA_
 static const int BUILD_LAMBDA_10GB_HASH = HashingUtils::HashString("BUILD_LAMBDA_10GB");
 static const int ATTRIBUTE_BASED_COMPUTE_HASH = HashingUtils::HashString("ATTRIBUTE_BASED_COMPUTE");
 static const int CUSTOM_INSTANCE_TYPE_HASH = HashingUtils::HashString("CUSTOM_INSTANCE_TYPE");
+static const int BUILD_MICROVM_BASE_512MB_HASH = HashingUtils::HashString("BUILD_MICROVM_BASE_512MB");
+static const int BUILD_MICROVM_BASE_1GB_HASH = HashingUtils::HashString("BUILD_MICROVM_BASE_1GB");
+static const int BUILD_MICROVM_BASE_2GB_HASH = HashingUtils::HashString("BUILD_MICROVM_BASE_2GB");
+static const int BUILD_MICROVM_BASE_4GB_HASH = HashingUtils::HashString("BUILD_MICROVM_BASE_4GB");
+static const int BUILD_MICROVM_BASE_8GB_HASH = HashingUtils::HashString("BUILD_MICROVM_BASE_8GB");
 
 ComputeType GetComputeTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -54,6 +59,16 @@ ComputeType GetComputeTypeForName(const Aws::String& name) {
     return ComputeType::ATTRIBUTE_BASED_COMPUTE;
   } else if (hashCode == CUSTOM_INSTANCE_TYPE_HASH) {
     return ComputeType::CUSTOM_INSTANCE_TYPE;
+  } else if (hashCode == BUILD_MICROVM_BASE_512MB_HASH) {
+    return ComputeType::BUILD_MICROVM_BASE_512MB;
+  } else if (hashCode == BUILD_MICROVM_BASE_1GB_HASH) {
+    return ComputeType::BUILD_MICROVM_BASE_1GB;
+  } else if (hashCode == BUILD_MICROVM_BASE_2GB_HASH) {
+    return ComputeType::BUILD_MICROVM_BASE_2GB;
+  } else if (hashCode == BUILD_MICROVM_BASE_4GB_HASH) {
+    return ComputeType::BUILD_MICROVM_BASE_4GB;
+  } else if (hashCode == BUILD_MICROVM_BASE_8GB_HASH) {
+    return ComputeType::BUILD_MICROVM_BASE_8GB;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -92,6 +107,16 @@ Aws::String GetNameForComputeType(ComputeType enumValue) {
       return "ATTRIBUTE_BASED_COMPUTE";
     case ComputeType::CUSTOM_INSTANCE_TYPE:
       return "CUSTOM_INSTANCE_TYPE";
+    case ComputeType::BUILD_MICROVM_BASE_512MB:
+      return "BUILD_MICROVM_BASE_512MB";
+    case ComputeType::BUILD_MICROVM_BASE_1GB:
+      return "BUILD_MICROVM_BASE_1GB";
+    case ComputeType::BUILD_MICROVM_BASE_2GB:
+      return "BUILD_MICROVM_BASE_2GB";
+    case ComputeType::BUILD_MICROVM_BASE_4GB:
+      return "BUILD_MICROVM_BASE_4GB";
+    case ComputeType::BUILD_MICROVM_BASE_8GB:
+      return "BUILD_MICROVM_BASE_8GB";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

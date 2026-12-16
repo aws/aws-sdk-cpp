@@ -55,6 +55,10 @@ Aws::String PutSubscriptionFilterRequest::SerializePayload() const {
     payload.WithArray("emitSystemFields", std::move(emitSystemFieldsJsonList));
   }
 
+  if (m_otlpDestinationHasBeenSet) {
+    payload.WithObject("otlpDestination", m_otlpDestination.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }
 

@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/FeatureStatus.h>
 #include <aws/sesv2/model/SubscriptionStatus.h>
 
 #include <utility>
@@ -103,6 +104,33 @@ class Topic {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies whether Amazon SES manages subscriptions for the topic. If the
+   * value is <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or
+   * unsubscribe headers for the topic to your emails, and doesn't check
+   * subscriptions to the topic before it sends. If you don't specify a value, the
+   * topic uses <code>ENABLED</code>.</p> <p>You set this value when you create the
+   * topic. An <code>UpdateContactList</code> request that specifies a different
+   * value for an existing topic fails. If you don't specify a value, or you specify
+   * the stored value, the stored value doesn't change.</p> <p>A topic whose value is
+   * <code>DISABLED</code> isn't in <code>TopicDefaultPreferences</code>, and isn't
+   * in the <code>TopicPreferences</code> of a <code>GetContact</code> or
+   * <code>ListContacts</code> response, even when the contact has an explicit
+   * preference for it. Amazon SES still stores that preference.</p>
+   */
+  inline FeatureStatus GetSubscriptionManagement() const { return m_subscriptionManagement; }
+  inline bool SubscriptionManagementHasBeenSet() const { return m_subscriptionManagementHasBeenSet; }
+  inline void SetSubscriptionManagement(FeatureStatus value) {
+    m_subscriptionManagementHasBeenSet = true;
+    m_subscriptionManagement = value;
+  }
+  inline Topic& WithSubscriptionManagement(FeatureStatus value) {
+    SetSubscriptionManagement(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_topicName;
 
@@ -111,10 +139,13 @@ class Topic {
   Aws::String m_description;
 
   SubscriptionStatus m_defaultSubscriptionStatus{SubscriptionStatus::NOT_SET};
+
+  FeatureStatus m_subscriptionManagement{FeatureStatus::NOT_SET};
   bool m_topicNameHasBeenSet = false;
   bool m_displayNameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_defaultSubscriptionStatusHasBeenSet = false;
+  bool m_subscriptionManagementHasBeenSet = false;
 };
 
 }  // namespace Model

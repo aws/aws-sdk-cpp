@@ -60,8 +60,10 @@ class InstanceRequirements {
 
   ///@{
   /**
-   * <p>A list of EC2 instance types that the capacity provider is allowed to use. If
-   * not specified, all compatible instance types are allowed.</p>
+   * <p>A list of EC2 instance types that the capacity provider is allowed to use.
+   * You can use wildcards to specify an instance family, for example
+   * <code>g6.*</code>. If not specified, all compatible instance types are
+   * allowed.</p>
    */
   inline const Aws::Vector<Aws::String>& GetAllowedInstanceTypes() const { return m_allowedInstanceTypes; }
   inline bool AllowedInstanceTypesHasBeenSet() const { return m_allowedInstanceTypesHasBeenSet; }
@@ -86,7 +88,8 @@ class InstanceRequirements {
   ///@{
   /**
    * <p>A list of EC2 instance types that the capacity provider should not use, even
-   * if they meet other requirements.</p>
+   * if they meet other requirements. You can use wildcards to specify an instance
+   * family, for example <code>g6.*</code>.</p>
    */
   inline const Aws::Vector<Aws::String>& GetExcludedInstanceTypes() const { return m_excludedInstanceTypes; }
   inline bool ExcludedInstanceTypesHasBeenSet() const { return m_excludedInstanceTypesHasBeenSet; }

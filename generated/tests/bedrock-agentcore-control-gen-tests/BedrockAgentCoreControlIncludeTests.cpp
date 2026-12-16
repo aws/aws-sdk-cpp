@@ -892,6 +892,7 @@
 #include <aws/bedrock-agentcore-control/model/TokenBasedTrigger.h>
 #include <aws/bedrock-agentcore-control/model/TokenBasedTriggerInput.h>
 #include <aws/bedrock-agentcore-control/model/TokenExchangeGrantTypeConfigType.h>
+#include <aws/bedrock-agentcore-control/model/TokenRefreshConfigType.h>
 #include <aws/bedrock-agentcore-control/model/ToolDefinition.h>
 #include <aws/bedrock-agentcore-control/model/ToolSchema.h>
 #include <aws/bedrock-agentcore-control/model/ToolsDefinition.h>

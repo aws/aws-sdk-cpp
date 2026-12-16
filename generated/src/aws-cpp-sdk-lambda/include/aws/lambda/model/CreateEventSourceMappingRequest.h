@@ -123,7 +123,8 @@ class CreateEventSourceMappingRequest : public LambdaRequest {
    * synchronous invocation (6 MB).</p> <ul> <li> <p> <b>Amazon Kinesis</b> – Default
    * 100. Max 10,000.</p> </li> <li> <p> <b>Amazon DynamoDB Streams</b> – Default
    * 100. Max 10,000.</p> </li> <li> <p> <b>Amazon Simple Queue Service</b> – Default
-   * 10. For standard queues the max is 10,000. For FIFO queues the max is 10.</p>
+   * 10. For standard queues the max is 10,000. For FIFO queues, the max is 10,000 if
+   * the event source mapping uses provisioned mode. Otherwise, the max is 10.</p>
    * </li> <li> <p> <b>Amazon Managed Streaming for Apache Kafka</b> – Default 100.
    * Max 10,000.</p> </li> <li> <p> <b>Self-managed Apache Kafka</b> – Default 100.
    * Max 10,000.</p> </li> <li> <p> <b>Amazon MQ (ActiveMQ and RabbitMQ)</b> –
@@ -261,8 +262,10 @@ class CreateEventSourceMappingRequest : public LambdaRequest {
    * restore the default batching window, you must create a new event source
    * mapping.</p> <p>Related setting: For Kinesis, DynamoDB, and Amazon SQS event
    * sources, when you set <code>BatchSize</code> to a value greater than 10, you
-   * must set <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p> <p>Not
-   * supported for Kafka event source mappings when <code>ConsumptionMode</code> is
+   * must set <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p> <p>For
+   * Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds
+   * only if the event source mapping uses provisioned mode.</p> <p>Not supported for
+   * Kafka event source mappings when <code>ConsumptionMode</code> is
    * <code>Queue</code>.</p>
    */
   inline int GetMaximumBatchingWindowInSeconds() const { return m_maximumBatchingWindowInSeconds; }

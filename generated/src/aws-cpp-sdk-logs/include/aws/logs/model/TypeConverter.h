@@ -27,8 +27,8 @@ namespace Model {
  * <code>integer</code>, <code>double</code>, <code>string</code> and
  * <code>boolean</code>. </p> <p>For more information about this processor
  * including examples, see <a
- * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString">
- * trimString</a> in the <i>CloudWatch Logs User Guide</i>.</p><p><h3>See
+ * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter">
+ * typeConverter</a> in the <i>CloudWatch Logs User Guide</i>.</p><p><h3>See
  * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/TypeConverter">AWS
  * API Reference</a></p>

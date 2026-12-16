@@ -35,7 +35,11 @@ class TargetTrackingScalingPolicy {
 
   ///@{
   /**
-   * <p>The predefined metric type to track for scaling decisions.</p>
+   * <p>The predefined metric type to track for scaling decisions. Use
+   * <code>LambdaCapacityProviderAverageCPUUtilization</code> to scale on the average
+   * CPU utilization of compute instances, or
+   * <code>LambdaCapacityProviderAverageGPUUtilization</code> to scale on the average
+   * GPU utilization of GPU instances.</p>
    */
   inline CapacityProviderPredefinedMetricType GetPredefinedMetricType() const { return m_predefinedMetricType; }
   inline bool PredefinedMetricTypeHasBeenSet() const { return m_predefinedMetricTypeHasBeenSet; }

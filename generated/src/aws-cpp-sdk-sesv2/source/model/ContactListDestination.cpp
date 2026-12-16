@@ -27,6 +27,10 @@ ContactListDestination& ContactListDestination::operator=(JsonView jsonValue) {
         ContactListImportActionMapper::GetContactListImportActionForName(jsonValue.GetString("ContactListImportAction"));
     m_contactListImportActionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("EmailAddressValidation")) {
+    m_emailAddressValidation = jsonValue.GetObject("EmailAddressValidation");
+    m_emailAddressValidationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -40,6 +44,10 @@ JsonValue ContactListDestination::Jsonize() const {
   if (m_contactListImportActionHasBeenSet) {
     payload.WithString("ContactListImportAction",
                        ContactListImportActionMapper::GetNameForContactListImportAction(m_contactListImportAction));
+  }
+
+  if (m_emailAddressValidationHasBeenSet) {
+    payload.WithObject("EmailAddressValidation", m_emailAddressValidation.Jsonize());
   }
 
   return payload;

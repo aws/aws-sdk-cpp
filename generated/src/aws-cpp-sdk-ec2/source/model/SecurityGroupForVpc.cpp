@@ -59,6 +59,12 @@ SecurityGroupForVpc& SecurityGroupForVpc::operator=(const XmlNode& xmlNode) {
       m_primaryVpcId = Aws::Utils::Xml::DecodeEscapedXmlText(primaryVpcIdNode.GetText());
       m_primaryVpcIdHasBeenSet = true;
     }
+    XmlNode maxRulesNode = resultNode.FirstChild("maxRules");
+    if (!maxRulesNode.IsNull()) {
+      m_maxRules =
+          StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(maxRulesNode.GetText()).c_str()).c_str());
+      m_maxRulesHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -93,6 +99,10 @@ void SecurityGroupForVpc::OutputToStream(Aws::OStream& oStream, const char* loca
   if (m_primaryVpcIdHasBeenSet) {
     oStream << location << index << locationValue << ".PrimaryVpcId=" << StringUtils::URLEncode(m_primaryVpcId.c_str()) << "&";
   }
+
+  if (m_maxRulesHasBeenSet) {
+    oStream << location << index << locationValue << ".MaxRules=" << m_maxRules << "&";
+  }
 }
 
 void SecurityGroupForVpc::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -118,6 +128,9 @@ void SecurityGroupForVpc::OutputToStream(Aws::OStream& oStream, const char* loca
   }
   if (m_primaryVpcIdHasBeenSet) {
     oStream << location << ".PrimaryVpcId=" << StringUtils::URLEncode(m_primaryVpcId.c_str()) << "&";
+  }
+  if (m_maxRulesHasBeenSet) {
+    oStream << location << ".MaxRules=" << m_maxRules << "&";
   }
 }
 

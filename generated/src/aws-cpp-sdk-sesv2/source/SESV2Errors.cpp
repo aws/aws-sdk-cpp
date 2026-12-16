@@ -25,6 +25,7 @@ static const int NOT_FOUND_HASH = HashingUtils::HashString("NotFoundException");
 static const int MESSAGE_REJECTED_HASH = HashingUtils::HashString("MessageRejected");
 static const int MAIL_FROM_DOMAIN_NOT_VERIFIED_HASH = HashingUtils::HashString("MailFromDomainNotVerifiedException");
 static const int TOO_MANY_REQUESTS_HASH = HashingUtils::HashString("TooManyRequestsException");
+static const int DNS_SETUP_NOT_SUPPORTED_HASH = HashingUtils::HashString("DnsSetupNotSupportedException");
 static const int BAD_REQUEST_HASH = HashingUtils::HashString("BadRequestException");
 static const int INTERNAL_SERVICE_ERROR_HASH = HashingUtils::HashString("InternalServiceErrorException");
 static const int ACCOUNT_SUSPENDED_HASH = HashingUtils::HashString("AccountSuspendedException");
@@ -52,6 +53,8 @@ AWSError<CoreErrors> GetErrorForName(const char* errorName) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(SESV2Errors::MAIL_FROM_DOMAIN_NOT_VERIFIED), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == TOO_MANY_REQUESTS_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(SESV2Errors::TOO_MANY_REQUESTS), RetryableType::RETRYABLE_THROTTLING);
+  } else if (hashCode == DNS_SETUP_NOT_SUPPORTED_HASH) {
+    return AWSError<CoreErrors>(static_cast<CoreErrors>(SESV2Errors::DNS_SETUP_NOT_SUPPORTED), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == BAD_REQUEST_HASH) {
     return AWSError<CoreErrors>(static_cast<CoreErrors>(SESV2Errors::BAD_REQUEST), RetryableType::NOT_RETRYABLE);
   } else if (hashCode == INTERNAL_SERVICE_ERROR_HASH) {

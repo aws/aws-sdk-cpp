@@ -50,6 +50,12 @@ CreateSecurityGroupResponse& CreateSecurityGroupResponse::operator=(const Aws::A
       m_securityGroupArn = Aws::Utils::Xml::DecodeEscapedXmlText(securityGroupArnNode.GetText());
       m_securityGroupArnHasBeenSet = true;
     }
+    XmlNode maxRulesNode = resultNode.FirstChild("maxRules");
+    if (!maxRulesNode.IsNull()) {
+      m_maxRules =
+          StringUtils::ConvertToInt32(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(maxRulesNode.GetText()).c_str()).c_str());
+      m_maxRulesHasBeenSet = true;
+    }
   }
 
   if (!rootNode.IsNull()) {

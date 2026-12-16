@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/payment-cryptography-data/PaymentCryptographyData_EXPORTS.h>
 #include <aws/payment-cryptography-data/model/Ibm3624PinVerification.h>
+#include <aws/payment-cryptography-data/model/StoredPinBlockVerification.h>
 #include <aws/payment-cryptography-data/model/VisaPinVerification.h>
 
 #include <utility>
@@ -68,12 +69,35 @@ class PinVerificationAttributes {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Parameters that are required to verify a PIN by comparing two encrypted PIN
+   * blocks. To use this method, you must also specify a
+   * <code>PrimaryAccountNumber</code> of 12 to 19 digits.</p>
+   */
+  inline const StoredPinBlockVerification& GetStoredPinBlock() const { return m_storedPinBlock; }
+  inline bool StoredPinBlockHasBeenSet() const { return m_storedPinBlockHasBeenSet; }
+  template <typename StoredPinBlockT = StoredPinBlockVerification>
+  void SetStoredPinBlock(StoredPinBlockT&& value) {
+    m_storedPinBlockHasBeenSet = true;
+    m_storedPinBlock = std::forward<StoredPinBlockT>(value);
+  }
+  template <typename StoredPinBlockT = StoredPinBlockVerification>
+  PinVerificationAttributes& WithStoredPinBlock(StoredPinBlockT&& value) {
+    SetStoredPinBlock(std::forward<StoredPinBlockT>(value));
+    return *this;
+  }
+  ///@}
  private:
   VisaPinVerification m_visaPin;
 
   Ibm3624PinVerification m_ibm3624Pin;
+
+  StoredPinBlockVerification m_storedPinBlock;
   bool m_visaPinHasBeenSet = false;
   bool m_ibm3624PinHasBeenSet = false;
+  bool m_storedPinBlockHasBeenSet = false;
 };
 
 }  // namespace Model

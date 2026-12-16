@@ -10,6 +10,7 @@
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/AIRecommendationDeploymentS3Channel.h>
 #include <aws/sagemaker/model/AIRecommendationInstanceType.h>
+#include <aws/sagemaker/model/AIRecommendationRoutingConfig.h>
 
 #include <utility>
 
@@ -168,6 +169,33 @@ class AIRecommendationDeploymentConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>How to route requests across the deployment's model copies. On a SageMaker AI
+   * endpoint, set it as the production variant's <code>RoutingConfig</code> when you
+   * create the endpoint configuration. The service recommends
+   * <code>LEAST_OUTSTANDING_REQUESTS</code>. <code>ExpectedPerformance</code> is
+   * measured on one model copy, and least-outstanding-requests routing keeps the
+   * load on each copy even, so each copy runs at about the load measured. With
+   * random routing, SageMaker AI's default, some copies get more requests than
+   * others, and a deployment of several copies can have a tail latency many times
+   * the measured one. Absent on recommendations from jobs that finished before the
+   * service returned it.</p>
+   */
+  inline const AIRecommendationRoutingConfig& GetRoutingConfig() const { return m_routingConfig; }
+  inline bool RoutingConfigHasBeenSet() const { return m_routingConfigHasBeenSet; }
+  template <typename RoutingConfigT = AIRecommendationRoutingConfig>
+  void SetRoutingConfig(RoutingConfigT&& value) {
+    m_routingConfigHasBeenSet = true;
+    m_routingConfig = std::forward<RoutingConfigT>(value);
+  }
+  template <typename RoutingConfigT = AIRecommendationRoutingConfig>
+  AIRecommendationDeploymentConfiguration& WithRoutingConfig(RoutingConfigT&& value) {
+    SetRoutingConfig(std::forward<RoutingConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<AIRecommendationDeploymentS3Channel> m_s3;
 
@@ -182,6 +210,8 @@ class AIRecommendationDeploymentConfiguration {
   Aws::Map<Aws::String, Aws::String> m_environmentVariables;
 
   int m_minCpuMemoryRequiredInMb{0};
+
+  AIRecommendationRoutingConfig m_routingConfig;
   bool m_s3HasBeenSet = false;
   bool m_imageUriHasBeenSet = false;
   bool m_instanceTypeHasBeenSet = false;
@@ -189,6 +219,7 @@ class AIRecommendationDeploymentConfiguration {
   bool m_copyCountPerInstanceHasBeenSet = false;
   bool m_environmentVariablesHasBeenSet = false;
   bool m_minCpuMemoryRequiredInMbHasBeenSet = false;
+  bool m_routingConfigHasBeenSet = false;
 };
 
 }  // namespace Model

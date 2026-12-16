@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sesv2/SESV2Request.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/DefaultContactSubscriptionStatus.h>
 #include <aws/sesv2/model/TopicPreference.h>
 
 #include <utility>
@@ -109,7 +110,19 @@ class CreateContactRequest : public SESV2Request {
 
   ///@{
   /**
-   * <p>The attribute data attached to a contact.</p>
+   * <p>The attribute data attached to a contact. The value can have a maximum of
+   * 1,000 characters.</p> <p>If the contact list has a non-empty contact attributes
+   * schema, Amazon SES API v2 rejects the request with a
+   * <code>BadRequestException</code> and doesn't create the contact in any of the
+   * following cases:</p> <ul> <li> <p>The attribute data isn't a single JSON object.
+   * Amazon SES API v2 rejects duplicate keys.</p> </li> <li> <p>The attribute data
+   * has a key, at any nesting level, that isn't in the schema.</p> </li> <li> <p>A
+   * schema attribute's value isn't of its declared type. Attribute values can't be
+   * arrays. To store several values, use separate attributes.</p> </li> <li> <p>A
+   * nested schema attribute is sent as one dotted key, such as
+   * <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city":
+   * "Seattle"}}</code>.</p> </li> </ul> <p>Schema attributes are optional, and a
+   * null value counts as an absent attribute.</p>
    */
   inline const Aws::String& GetAttributesData() const { return m_attributesData; }
   inline bool AttributesDataHasBeenSet() const { return m_attributesDataHasBeenSet; }
@@ -124,6 +137,23 @@ class CreateContactRequest : public SESV2Request {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The default subscription status of the contact. If you don't specify a value,
+   * the contact uses <code>INHERIT</code>.</p>
+   */
+  inline DefaultContactSubscriptionStatus GetDefaultSubscriptionStatus() const { return m_defaultSubscriptionStatus; }
+  inline bool DefaultSubscriptionStatusHasBeenSet() const { return m_defaultSubscriptionStatusHasBeenSet; }
+  inline void SetDefaultSubscriptionStatus(DefaultContactSubscriptionStatus value) {
+    m_defaultSubscriptionStatusHasBeenSet = true;
+    m_defaultSubscriptionStatus = value;
+  }
+  inline CreateContactRequest& WithDefaultSubscriptionStatus(DefaultContactSubscriptionStatus value) {
+    SetDefaultSubscriptionStatus(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_contactListName;
 
@@ -134,11 +164,14 @@ class CreateContactRequest : public SESV2Request {
   bool m_unsubscribeAll{false};
 
   Aws::String m_attributesData;
+
+  DefaultContactSubscriptionStatus m_defaultSubscriptionStatus{DefaultContactSubscriptionStatus::NOT_SET};
   bool m_contactListNameHasBeenSet = false;
   bool m_emailAddressHasBeenSet = false;
   bool m_topicPreferencesHasBeenSet = false;
   bool m_unsubscribeAllHasBeenSet = false;
   bool m_attributesDataHasBeenSet = false;
+  bool m_defaultSubscriptionStatusHasBeenSet = false;
 };
 
 }  // namespace Model

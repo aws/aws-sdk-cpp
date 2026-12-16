@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/sesv2/SESV2_EXPORTS.h>
 #include <aws/sesv2/model/ContactListImportAction.h>
+#include <aws/sesv2/model/EmailAddressValidation.h>
 
 #include <utility>
 
@@ -69,12 +70,37 @@ class ContactListDestination {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The email address validation options for the import job. Use these options to
+   * import only the contacts whose email addresses meet a confidence threshold. You
+   * can specify these options only when <code>ContactListImportAction</code> is
+   * <code>PUT</code>. Otherwise, Amazon SES API v2 rejects the request with a
+   * <code>BadRequestException</code>.</p>
+   */
+  inline const EmailAddressValidation& GetEmailAddressValidation() const { return m_emailAddressValidation; }
+  inline bool EmailAddressValidationHasBeenSet() const { return m_emailAddressValidationHasBeenSet; }
+  template <typename EmailAddressValidationT = EmailAddressValidation>
+  void SetEmailAddressValidation(EmailAddressValidationT&& value) {
+    m_emailAddressValidationHasBeenSet = true;
+    m_emailAddressValidation = std::forward<EmailAddressValidationT>(value);
+  }
+  template <typename EmailAddressValidationT = EmailAddressValidation>
+  ContactListDestination& WithEmailAddressValidation(EmailAddressValidationT&& value) {
+    SetEmailAddressValidation(std::forward<EmailAddressValidationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_contactListName;
 
   ContactListImportAction m_contactListImportAction{ContactListImportAction::NOT_SET};
+
+  EmailAddressValidation m_emailAddressValidation;
   bool m_contactListNameHasBeenSet = false;
   bool m_contactListImportActionHasBeenSet = false;
+  bool m_emailAddressValidationHasBeenSet = false;
 };
 
 }  // namespace Model

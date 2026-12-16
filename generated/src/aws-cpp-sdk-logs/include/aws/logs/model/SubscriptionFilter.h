@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/logs/CloudWatchLogs_EXPORTS.h>
 #include <aws/logs/model/Distribution.h>
+#include <aws/logs/model/OtlpDestinationConfiguration.h>
 
 #include <utility>
 
@@ -87,7 +88,9 @@ class SubscriptionFilter {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the destination.</p>
+   * <p>The Amazon Resource Name (ARN) of the destination. This is absent for
+   * subscription filters that deliver to an OTLP endpoint. For those, see
+   * <code>otlpDestination</code>.</p>
    */
   inline const Aws::String& GetDestinationArn() const { return m_destinationArn; }
   inline bool DestinationArnHasBeenSet() const { return m_destinationArnHasBeenSet; }
@@ -219,6 +222,28 @@ class SubscriptionFilter {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The configuration of the OTLP endpoint that this subscription filter delivers
+   * log events to. This is present only for subscription filters created with
+   * <code>otlpDestination</code>. For these filters, <code>destinationArn</code>,
+   * <code>roleArn</code>, and <code>distribution</code> are absent. Secret values
+   * are never returned, only the ARNs of the secrets.</p>
+   */
+  inline const OtlpDestinationConfiguration& GetOtlpDestination() const { return m_otlpDestination; }
+  inline bool OtlpDestinationHasBeenSet() const { return m_otlpDestinationHasBeenSet; }
+  template <typename OtlpDestinationT = OtlpDestinationConfiguration>
+  void SetOtlpDestination(OtlpDestinationT&& value) {
+    m_otlpDestinationHasBeenSet = true;
+    m_otlpDestination = std::forward<OtlpDestinationT>(value);
+  }
+  template <typename OtlpDestinationT = OtlpDestinationConfiguration>
+  SubscriptionFilter& WithOtlpDestination(OtlpDestinationT&& value) {
+    SetOtlpDestination(std::forward<OtlpDestinationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_filterName;
 
@@ -239,6 +264,8 @@ class SubscriptionFilter {
   Aws::String m_fieldSelectionCriteria;
 
   Aws::Vector<Aws::String> m_emitSystemFields;
+
+  OtlpDestinationConfiguration m_otlpDestination;
   bool m_filterNameHasBeenSet = false;
   bool m_logGroupNameHasBeenSet = false;
   bool m_filterPatternHasBeenSet = false;
@@ -249,6 +276,7 @@ class SubscriptionFilter {
   bool m_creationTimeHasBeenSet = false;
   bool m_fieldSelectionCriteriaHasBeenSet = false;
   bool m_emitSystemFieldsHasBeenSet = false;
+  bool m_otlpDestinationHasBeenSet = false;
 };
 
 }  // namespace Model

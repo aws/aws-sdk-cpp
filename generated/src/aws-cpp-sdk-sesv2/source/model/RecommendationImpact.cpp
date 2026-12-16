@@ -17,6 +17,9 @@ namespace RecommendationImpactMapper {
 
 static const int LOW_HASH = HashingUtils::HashString("LOW");
 static const int HIGH_HASH = HashingUtils::HashString("HIGH");
+static const int NONE_HASH = HashingUtils::HashString("NONE");
+static const int MEDIUM_HASH = HashingUtils::HashString("MEDIUM");
+static const int CRITICAL_HASH = HashingUtils::HashString("CRITICAL");
 
 RecommendationImpact GetRecommendationImpactForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +27,12 @@ RecommendationImpact GetRecommendationImpactForName(const Aws::String& name) {
     return RecommendationImpact::LOW;
   } else if (hashCode == HIGH_HASH) {
     return RecommendationImpact::HIGH;
+  } else if (hashCode == NONE_HASH) {
+    return RecommendationImpact::NONE;
+  } else if (hashCode == MEDIUM_HASH) {
+    return RecommendationImpact::MEDIUM;
+  } else if (hashCode == CRITICAL_HASH) {
+    return RecommendationImpact::CRITICAL;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +51,12 @@ Aws::String GetNameForRecommendationImpact(RecommendationImpact enumValue) {
       return "LOW";
     case RecommendationImpact::HIGH:
       return "HIGH";
+    case RecommendationImpact::NONE:
+      return "NONE";
+    case RecommendationImpact::MEDIUM:
+      return "MEDIUM";
+    case RecommendationImpact::CRITICAL:
+      return "CRITICAL";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

@@ -18,6 +18,7 @@ namespace UsageTypeMapper {
 static const int COMPUTE_HASH = HashingUtils::HashString("COMPUTE");
 static const int LICENSE_HASH = HashingUtils::HashString("LICENSE");
 static const int PERSISTENT_VOLUME_HASH = HashingUtils::HashString("PERSISTENT_VOLUME");
+static const int COMPUTE_IDLE_HASH = HashingUtils::HashString("COMPUTE_IDLE");
 
 UsageType GetUsageTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ UsageType GetUsageTypeForName(const Aws::String& name) {
     return UsageType::LICENSE;
   } else if (hashCode == PERSISTENT_VOLUME_HASH) {
     return UsageType::PERSISTENT_VOLUME;
+  } else if (hashCode == COMPUTE_IDLE_HASH) {
+    return UsageType::COMPUTE_IDLE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForUsageType(UsageType enumValue) {
       return "LICENSE";
     case UsageType::PERSISTENT_VOLUME:
       return "PERSISTENT_VOLUME";
+    case UsageType::COMPUTE_IDLE:
+      return "COMPUTE_IDLE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

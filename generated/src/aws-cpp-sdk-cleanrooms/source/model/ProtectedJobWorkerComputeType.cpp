@@ -17,6 +17,7 @@ namespace ProtectedJobWorkerComputeTypeMapper {
 
 static const int CR_1X_HASH = HashingUtils::HashString("CR.1X");
 static const int CR_4X_HASH = HashingUtils::HashString("CR.4X");
+static const int CR_8X_HASH = HashingUtils::HashString("CR.8X");
 
 ProtectedJobWorkerComputeType GetProtectedJobWorkerComputeTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -24,6 +25,8 @@ ProtectedJobWorkerComputeType GetProtectedJobWorkerComputeTypeForName(const Aws:
     return ProtectedJobWorkerComputeType::CR_1X;
   } else if (hashCode == CR_4X_HASH) {
     return ProtectedJobWorkerComputeType::CR_4X;
+  } else if (hashCode == CR_8X_HASH) {
+    return ProtectedJobWorkerComputeType::CR_8X;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -42,6 +45,8 @@ Aws::String GetNameForProtectedJobWorkerComputeType(ProtectedJobWorkerComputeTyp
       return "CR.1X";
     case ProtectedJobWorkerComputeType::CR_4X:
       return "CR.4X";
+    case ProtectedJobWorkerComputeType::CR_8X:
+      return "CR.8X";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

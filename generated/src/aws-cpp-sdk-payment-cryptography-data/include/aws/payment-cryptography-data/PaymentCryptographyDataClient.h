@@ -956,14 +956,19 @@ class AWS_PAYMENTCRYPTOGRAPHYDATA_API PaymentCryptographyDataClient
 
   /**
    * <p>Verifies pin-related data such as PIN and PIN Offset using algorithms
-   * including VISA PVV and IBM3624. For more information, see <a
+   * including VISA PVV, IBM3624, and stored PIN block comparison. For more
+   * information, see <a
    * href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
    * PIN data</a> in the <i>Amazon Web Services Payment Cryptography User
    * Guide</i>.</p> <p>A card holder PIN data is never transmitted in clear to or
-   * from Amazon Web Services Payment Cryptography. This operation uses a PIN
-   * Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption
-   * Key (PEK) to decrypt the incoming <code>EncryptedPinBlock</code>.</p> <p>For
-   * information about valid keys for this operation, see <a
+   * from Amazon Web Services Payment Cryptography. For VISA PVV and IBM3624 methods,
+   * this operation uses a PIN Verification Key (PVK) for PIN or PIN Offset
+   * verification and a PIN Encryption Key (PEK) to decrypt the incoming
+   * <code>EncryptedPinBlock</code>. For the stored PIN block comparison method, both
+   * keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment
+   * Cryptography compares the PIN in the incoming <code>EncryptedPinBlock</code>
+   * with the PIN in the stored encrypted PIN block.</p> <p>For information about
+   * valid keys for this operation, see <a
    * href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
    * key attributes</a> and <a
    * href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key

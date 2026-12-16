@@ -36,9 +36,13 @@ class ListRecommendationsRequest : public SESV2Request {
 
   ///@{
   /**
-   * <p>Filters applied when retrieving recommendations. Can eiter be an individual
-   * filter, or combinations of <code>STATUS</code> and <code>IMPACT</code> or
-   * <code>STATUS</code> and <code>TYPE</code> </p>
+   * <p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code>
+   * or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the
+   * filter keys and their values.</p> <p>Eligible accounts can combine the listed
+   * filter keys and use comma-separated <code>STATUS</code> values to match any of
+   * the specified statuses. The filter
+   * <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches
+   * delivery recommendations with either status.</p>
    */
   inline const Aws::Map<ListRecommendationsFilterKey, Aws::String>& GetFilter() const { return m_filter; }
   inline bool FilterHasBeenSet() const { return m_filterHasBeenSet; }

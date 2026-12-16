@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/sesv2/SESV2_EXPORTS.h>
+#include <aws/sesv2/model/ContactAttributeFilter.h>
 #include <aws/sesv2/model/SubscriptionStatus.h>
 #include <aws/sesv2/model/TopicFilter.h>
 
@@ -67,12 +68,43 @@ class ListContactsFilter {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The filter that selects contacts by the values of their contact attributes.
+   * You can't use this filter together with <code>FilteredStatus</code> or
+   * <code>TopicFilter</code>. If you do, Amazon SES API v2 rejects the request with
+   * a <code>BadRequestException</code>.</p> <p>This filter selects contacts by their
+   * attribute values, so the contacts that it returns reveal those values. A
+   * <code>ListContacts</code> request that contains this filter therefore also
+   * requires permission for <code>ses:GetContact</code> on the contact list, in
+   * addition to <code>ses:ListContacts</code>. Without that permission, the request
+   * fails with an <code>AccessDeniedException</code>.</p> <p>This filter doesn't
+   * return attribute data. To return attributes, use
+   * <code>AttributesToGet</code>.</p>
+   */
+  inline const ContactAttributeFilter& GetAttributeFilter() const { return m_attributeFilter; }
+  inline bool AttributeFilterHasBeenSet() const { return m_attributeFilterHasBeenSet; }
+  template <typename AttributeFilterT = ContactAttributeFilter>
+  void SetAttributeFilter(AttributeFilterT&& value) {
+    m_attributeFilterHasBeenSet = true;
+    m_attributeFilter = std::forward<AttributeFilterT>(value);
+  }
+  template <typename AttributeFilterT = ContactAttributeFilter>
+  ListContactsFilter& WithAttributeFilter(AttributeFilterT&& value) {
+    SetAttributeFilter(std::forward<AttributeFilterT>(value));
+    return *this;
+  }
+  ///@}
  private:
   SubscriptionStatus m_filteredStatus{SubscriptionStatus::NOT_SET};
 
   TopicFilter m_topicFilter;
+
+  ContactAttributeFilter m_attributeFilter;
   bool m_filteredStatusHasBeenSet = false;
   bool m_topicFilterHasBeenSet = false;
+  bool m_attributeFilterHasBeenSet = false;
 };
 
 }  // namespace Model

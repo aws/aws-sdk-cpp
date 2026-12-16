@@ -57,7 +57,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys">
    * addKeys</a> processor in your transformer.</p>
    */
   inline const AddKeys& GetAddKeys() const { return m_addKeys; }
@@ -77,7 +77,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue">
    * copyValue</a> processor in your transformer.</p>
    */
   inline const CopyValue& GetCopyValue() const { return m_copyValue; }
@@ -97,7 +97,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-CSV">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv">
    * CSV</a> processor in your transformer.</p>
    */
   inline const CSV& GetCsv() const { return m_csv; }
@@ -117,7 +117,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter">
    * datetimeConverter</a> processor in your transformer.</p>
    */
   inline const DateTimeConverter& GetDateTimeConverter() const { return m_dateTimeConverter; }
@@ -137,7 +137,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys">
    * deleteKeys</a> processor in your transformer.</p>
    */
   inline const DeleteKeys& GetDeleteKeys() const { return m_deleteKeys; }
@@ -157,7 +157,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-grok">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok">
    * grok</a> processor in your transformer.</p>
    */
   inline const Grok& GetGrok() const { return m_grok; }
@@ -177,7 +177,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-listToMap">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap">
    * listToMap</a> processor in your transformer.</p>
    */
   inline const ListToMap& GetListToMap() const { return m_listToMap; }
@@ -197,7 +197,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString">
    * lowerCaseString</a> processor in your transformer.</p>
    */
   inline const LowerCaseString& GetLowerCaseString() const { return m_lowerCaseString; }
@@ -217,7 +217,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys">
    * moveKeys</a> processor in your transformer.</p>
    */
   inline const MoveKeys& GetMoveKeys() const { return m_moveKeys; }
@@ -237,7 +237,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront">
    * parseCloudfront</a> processor in your transformer.</p> <p>If you use this
    * processor, it must be the first processor in your transformer.</p>
    */
@@ -258,7 +258,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON">
    * parseJSON</a> processor in your transformer.</p>
    */
   inline const ParseJSON& GetParseJSON() const { return m_parseJSON; }
@@ -278,7 +278,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue">
    * parseKeyValue</a> processor in your transformer.</p>
    */
   inline const ParseKeyValue& GetParseKeyValue() const { return m_parseKeyValue; }
@@ -298,7 +298,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53">
    * parseRoute53</a> processor in your transformer.</p> <p>If you use this
    * processor, it must be the first processor in your transformer.</p>
    */
@@ -338,7 +338,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres">
    * parsePostGres</a> processor in your transformer.</p> <p>If you use this
    * processor, it must be the first processor in your transformer.</p>
    */
@@ -359,7 +359,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC">
    * parseVPC</a> processor in your transformer.</p> <p>If you use this processor, it
    * must be the first processor in your transformer.</p>
    */
@@ -380,7 +380,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseWAF">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF">
    * parseWAF</a> processor in your transformer.</p> <p>If you use this processor, it
    * must be the first processor in your transformer.</p>
    */
@@ -401,7 +401,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys">
    * renameKeys</a> processor in your transformer.</p>
    */
   inline const RenameKeys& GetRenameKeys() const { return m_renameKeys; }
@@ -421,7 +421,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString">
    * splitString</a> processor in your transformer.</p>
    */
   inline const SplitString& GetSplitString() const { return m_splitString; }
@@ -441,7 +441,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString">
    * substituteString</a> processor in your transformer.</p>
    */
   inline const SubstituteString& GetSubstituteString() const { return m_substituteString; }
@@ -461,7 +461,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString">
    * trimString</a> processor in your transformer.</p>
    */
   inline const TrimString& GetTrimString() const { return m_trimString; }
@@ -481,7 +481,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter">
    * typeConverter</a> processor in your transformer.</p>
    */
   inline const TypeConverter& GetTypeConverter() const { return m_typeConverter; }
@@ -501,7 +501,7 @@ class Processor {
   ///@{
   /**
    * <p>Use this parameter to include the <a
-   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString">
+   * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString">
    * upperCaseString</a> processor in your transformer.</p>
    */
   inline const UpperCaseString& GetUpperCaseString() const { return m_upperCaseString; }

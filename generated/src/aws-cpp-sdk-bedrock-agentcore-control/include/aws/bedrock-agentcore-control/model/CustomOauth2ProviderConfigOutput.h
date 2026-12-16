@@ -12,6 +12,7 @@
 #include <aws/bedrock-agentcore-control/model/PrivateEndpoint.h>
 #include <aws/bedrock-agentcore-control/model/PrivateEndpointOverride.h>
 #include <aws/bedrock-agentcore-control/model/PrivateKeyJwtConfig.h>
+#include <aws/bedrock-agentcore-control/model/TokenRefreshConfigType.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 
@@ -90,6 +91,26 @@ class CustomOauth2ProviderConfigOutput {
   template <typename OnBehalfOfTokenExchangeConfigT = OnBehalfOfTokenExchangeConfigType>
   CustomOauth2ProviderConfigOutput& WithOnBehalfOfTokenExchangeConfig(OnBehalfOfTokenExchangeConfigT&& value) {
     SetOnBehalfOfTokenExchangeConfig(std::forward<OnBehalfOfTokenExchangeConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The configuration for access token refresh. This controls how long before an
+   * access token expires AgentCore Identity will attempt to obtain a new access
+   * token.</p>
+   */
+  inline const TokenRefreshConfigType& GetTokenRefreshConfig() const { return m_tokenRefreshConfig; }
+  inline bool TokenRefreshConfigHasBeenSet() const { return m_tokenRefreshConfigHasBeenSet; }
+  template <typename TokenRefreshConfigT = TokenRefreshConfigType>
+  void SetTokenRefreshConfig(TokenRefreshConfigT&& value) {
+    m_tokenRefreshConfigHasBeenSet = true;
+    m_tokenRefreshConfig = std::forward<TokenRefreshConfigT>(value);
+  }
+  template <typename TokenRefreshConfigT = TokenRefreshConfigType>
+  CustomOauth2ProviderConfigOutput& WithTokenRefreshConfig(TokenRefreshConfigT&& value) {
+    SetTokenRefreshConfig(std::forward<TokenRefreshConfigT>(value));
     return *this;
   }
   ///@}
@@ -210,6 +231,8 @@ class CustomOauth2ProviderConfigOutput {
 
   OnBehalfOfTokenExchangeConfigType m_onBehalfOfTokenExchangeConfig;
 
+  TokenRefreshConfigType m_tokenRefreshConfig;
+
   ClientAuthenticationMethodType m_clientAuthenticationMethod{ClientAuthenticationMethodType::NOT_SET};
 
   PrivateEndpoint m_privateEndpoint;
@@ -222,6 +245,7 @@ class CustomOauth2ProviderConfigOutput {
   bool m_oauthDiscoveryHasBeenSet = false;
   bool m_clientIdHasBeenSet = false;
   bool m_onBehalfOfTokenExchangeConfigHasBeenSet = false;
+  bool m_tokenRefreshConfigHasBeenSet = false;
   bool m_clientAuthenticationMethodHasBeenSet = false;
   bool m_privateEndpointHasBeenSet = false;
   bool m_privateEndpointOverridesHasBeenSet = false;

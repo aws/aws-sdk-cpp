@@ -30,6 +30,10 @@ CustomOauth2ProviderConfigOutput& CustomOauth2ProviderConfigOutput::operator=(Js
     m_onBehalfOfTokenExchangeConfig = jsonValue.GetObject("onBehalfOfTokenExchangeConfig");
     m_onBehalfOfTokenExchangeConfigHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("tokenRefreshConfig")) {
+    m_tokenRefreshConfig = jsonValue.GetObject("tokenRefreshConfig");
+    m_tokenRefreshConfigHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("clientAuthenticationMethod")) {
     m_clientAuthenticationMethod =
         ClientAuthenticationMethodTypeMapper::GetClientAuthenticationMethodTypeForName(jsonValue.GetString("clientAuthenticationMethod"));
@@ -75,6 +79,10 @@ JsonValue CustomOauth2ProviderConfigOutput::Jsonize() const {
 
   if (m_onBehalfOfTokenExchangeConfigHasBeenSet) {
     payload.WithObject("onBehalfOfTokenExchangeConfig", m_onBehalfOfTokenExchangeConfig.Jsonize());
+  }
+
+  if (m_tokenRefreshConfigHasBeenSet) {
+    payload.WithObject("tokenRefreshConfig", m_tokenRefreshConfig.Jsonize());
   }
 
   if (m_clientAuthenticationMethodHasBeenSet) {

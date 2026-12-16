@@ -20,6 +20,7 @@
 #include <aws/sesv2/model/ListExportJobsPaginationTraits.h>
 #include <aws/sesv2/model/ListImportJobsPaginationTraits.h>
 #include <aws/sesv2/model/ListMultiRegionEndpointsPaginationTraits.h>
+#include <aws/sesv2/model/ListRecommendationEventsPaginationTraits.h>
 #include <aws/sesv2/model/ListRecommendationsPaginationTraits.h>
 #include <aws/sesv2/model/ListReputationEntitiesPaginationTraits.h>
 #include <aws/sesv2/model/ListResourceTenantsPaginationTraits.h>
@@ -63,6 +64,9 @@ using ListImportJobsPaginator =
 using ListMultiRegionEndpointsPaginator =
     Aws::Utils::Pagination::Paginator<SESV2Client, Model::ListMultiRegionEndpointsRequest,
                                       Pagination::ListMultiRegionEndpointsPaginationTraits<SESV2Client>>;
+using ListRecommendationEventsPaginator =
+    Aws::Utils::Pagination::Paginator<SESV2Client, Model::ListRecommendationEventsRequest,
+                                      Pagination::ListRecommendationEventsPaginationTraits<SESV2Client>>;
 using ListRecommendationsPaginator = Aws::Utils::Pagination::Paginator<SESV2Client, Model::ListRecommendationsRequest,
                                                                        Pagination::ListRecommendationsPaginationTraits<SESV2Client>>;
 using ListReputationEntitiesPaginator = Aws::Utils::Pagination::Paginator<SESV2Client, Model::ListReputationEntitiesRequest,
