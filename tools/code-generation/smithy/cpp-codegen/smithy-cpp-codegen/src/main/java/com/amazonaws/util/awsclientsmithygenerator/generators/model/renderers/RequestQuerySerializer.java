@@ -173,6 +173,9 @@ public final class RequestQuerySerializer {
             String dateFormat = format.equals("http-date") ? "RFC822" : "ISO_8601";
             return var + ".ToGmtString(Aws::Utils::DateFormat::" + dateFormat + ")";
         }
+        if (target.isByteShape()) {
+            return "static_cast<int>(" + var + ")";
+        }
         return var;
     }
 }
