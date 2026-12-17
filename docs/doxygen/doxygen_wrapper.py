@@ -49,18 +49,11 @@ class DoxygenWrapper(object):
 
     @staticmethod
     def _read_sdk_version(sdk_root: str) -> str:
-        """Returns current SDK version from a VersionConfig.h
+        """Returns current SDK version from the VERSION file
         :param sdk_root (str): filepath (absolute or relative) to the sdk root dir
         """
-        with open(sdk_root + "/src/aws-cpp-sdk-core/include/aws/core/VersionConfig.h") as version_config_file:
-            version_config = version_config_file.read()
-            m_major = re.search("#define AWS_SDK_VERSION_MAJOR (?P<version_major>\d+)", version_config)
-            m_minor = re.search("#define AWS_SDK_VERSION_MINOR (?P<version_minor>\d+)", version_config)
-            m_patch = re.search("#define AWS_SDK_VERSION_PATCH (?P<version_patch>\d+)", version_config)
-
-            return f"{m_major}.{m_minor}.{m_patch}"
-
-        return "UNKNOWN_VERSION"
+        with open(sdk_root + "/VERSION") as version_file:
+            return version_file.read().strip()
 
     @staticmethod
     def _call_doxygen(command: str, env: dict = None, cwd: str = os.getcwd(), timeout: int = 240):

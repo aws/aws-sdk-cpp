@@ -120,13 +120,11 @@ namespace Aws
             */
             virtual Aws::String GetResource(const char* resourcePath) const;
 
-#if !defined(DISABLE_IMDSV1)
             /**
              * Connects to the Amazon EC2 Instance Metadata Service to retrieve the
              * default credential information (if any).
              */
             virtual Aws::String GetDefaultCredentials() const;
-#endif
             /**
              * Connects to the Amazon EC2 Instance Metadata Service to retrieve the
              * credential information (if any) in a more secure way.

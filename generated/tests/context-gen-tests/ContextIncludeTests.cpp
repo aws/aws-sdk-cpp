@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/context/ContextClient.h>
+#include <aws/context/ContextClientConfiguration.h>
 #include <aws/context/ContextClientPagination.h>
 #include <aws/context/ContextEndpointProvider.h>
 #include <aws/context/ContextErrorMarshaller.h>

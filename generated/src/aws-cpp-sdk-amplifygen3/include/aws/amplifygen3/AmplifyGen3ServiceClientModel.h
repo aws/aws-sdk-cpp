@@ -136,7 +136,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace AmplifyGen3 {
-using AmplifyGen3ClientConfiguration = Aws::Client::GenericClientConfiguration;
 using AmplifyGen3EndpointProviderBase = Aws::AmplifyGen3::Endpoint::AmplifyGen3EndpointProviderBase;
 using AmplifyGen3EndpointProvider = Aws::AmplifyGen3::Endpoint::AmplifyGen3EndpointProvider;
 

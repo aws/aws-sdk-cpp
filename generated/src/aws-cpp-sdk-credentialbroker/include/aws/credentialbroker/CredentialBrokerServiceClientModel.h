@@ -50,7 +50,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace CredentialBroker {
-using CredentialBrokerClientConfiguration = Aws::Client::GenericClientConfiguration;
 using CredentialBrokerEndpointProviderBase = Aws::CredentialBroker::Endpoint::CredentialBrokerEndpointProviderBase;
 using CredentialBrokerEndpointProvider = Aws::CredentialBroker::Endpoint::CredentialBrokerEndpointProvider;
 

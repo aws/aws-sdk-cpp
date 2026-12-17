@@ -17,6 +17,9 @@ namespace Testing
     AWS_TESTING_API void RedirectHomeToTempIfAppropriate();
     AWS_TESTING_API void SetAwsResourcePrefix(const char* resourcePrefix);
     AWS_TESTING_API const Aws::String GetAwsResourcePrefix();
+    /**
+     * Reads --aws_resource_prefix=<prefix>. Without it, the resource prefix is random.
+     */
     AWS_TESTING_API void ParseArgs(int argc, char** argv);
     AWS_TESTING_API void SaveEnvironmentVariable(const char* variableName);
     AWS_TESTING_API void RestoreEnvironmentVariables();

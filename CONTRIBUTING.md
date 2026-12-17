@@ -76,7 +76,6 @@ Pull requests run `clang-tidy` on the lines they add or modify, and fail on any 
 
 ```bash
 pip install clang-tidy                 # or a system clang-tidy: apt install clang-tidy, brew install llvm
-git submodule update --init --recursive
 git fetch origin
 python3 tools/scripts/run_clang_tidy.py
 ```

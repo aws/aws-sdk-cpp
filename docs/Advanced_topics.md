@@ -15,13 +15,10 @@ To uninstall these libraries:
 ```sh
 make uninstall
 ```
-You may define a custom uninstall target when you are using SDK as a sub-project, but make sure it comes before the default definition in `CMakeLists.txt`, and you can uninstall SDK related libraries by:
-```sh
-make uninstall-awssdk
-```
+The SDK adds the uninstall target only when it's the top-level project, not when it's a sub-project.
 
 ### Overriding your Http Client
-The default HTTP client for Windows is WinHTTP. The default HTTP client for all other platforms is Curl. If needed, you can create a custom HttpClientFactory, add it to the SDKOptions object which you pass to Aws::InitAPI().
+The default HTTP client on every platform is the CRT's. A build with `-DUSE_CRT_HTTP_CLIENT=OFF` uses WinHTTP on Windows and libcurl elsewhere. If needed, you can create a custom HttpClientFactory, add it to the SDKOptions object which you pass to Aws::InitAPI().
 
 ### Error Handling
 We do not use exceptions; however, you can use exceptions in your code. Every service client returns an outcome object that includes the result and an error code.

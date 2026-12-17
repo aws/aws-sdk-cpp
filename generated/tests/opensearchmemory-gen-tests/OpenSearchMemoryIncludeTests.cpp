@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/opensearchmemory/OpenSearchMemoryClient.h>
+#include <aws/opensearchmemory/OpenSearchMemoryClientConfiguration.h>
 #include <aws/opensearchmemory/OpenSearchMemoryClientPagination.h>
 #include <aws/opensearchmemory/OpenSearchMemoryEndpointProvider.h>
 #include <aws/opensearchmemory/OpenSearchMemoryErrorMarshaller.h>

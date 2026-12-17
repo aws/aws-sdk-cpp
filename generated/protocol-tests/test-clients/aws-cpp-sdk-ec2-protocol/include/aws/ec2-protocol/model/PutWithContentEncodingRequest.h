@@ -28,9 +28,7 @@ class PutWithContentEncodingRequest : public EC2ProtocolRequest {
 
   AWS_EC2PROTOCOL_API Aws::String SerializePayload() const override;
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
   virtual Aws::Client::CompressionAlgorithm GetSelectedCompressionAlgorithm(Aws::Client::RequestCompressionConfig config) const override;
-#endif
 
  protected:
   AWS_EC2PROTOCOL_API void DumpBodyToUrl(Aws::Http::URI& uri) const override;

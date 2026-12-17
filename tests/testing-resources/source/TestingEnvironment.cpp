@@ -14,6 +14,7 @@
 #include <signal.h>
 #endif
 
+#include <random>
 #include <sstream>
 
 namespace Aws
@@ -55,8 +56,26 @@ const Aws::String GetAwsResourcePrefix()
     return Aws::String(s_resourcePrefix.c_str());
 }
 
+/**
+ * Returns eight random lowercase letters and digits, so test runs that share an account don't share resource names.
+ */
+static std::string RandomResourcePrefix()
+{
+    static const char alphabet[] = "abcdefghijklmnopqrstuvwxyz0123456789";
+    std::random_device device;
+    std::mt19937 generator(device());
+    std::uniform_int_distribution<size_t> pick(0, sizeof(alphabet) - 2);
+    std::string prefix;
+    for (int i = 0; i < 8; i++)
+    {
+        prefix += alphabet[pick(generator)];
+    }
+    return prefix;
+}
+
 void ParseArgs(int argc, char** argv)
 {
+    Aws::Testing::SetAwsResourcePrefix(RandomResourcePrefix().c_str());
     // std::string rather than Aws::String since this happens before the memory manager is initialized
     const std::string resourcePrefixOption = "--aws_resource_prefix=";
     // list other options here

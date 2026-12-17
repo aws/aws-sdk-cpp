@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/sagemaker-gateway-runtime/SageMakerGatewayRuntimeClient.h>
+#include <aws/sagemaker-gateway-runtime/SageMakerGatewayRuntimeClientConfiguration.h>
 #include <aws/sagemaker-gateway-runtime/SageMakerGatewayRuntimeEndpointProvider.h>
 #include <aws/sagemaker-gateway-runtime/SageMakerGatewayRuntimeErrorMarshaller.h>
 #include <aws/sagemaker-gateway-runtime/SageMakerGatewayRuntimeErrors.h>

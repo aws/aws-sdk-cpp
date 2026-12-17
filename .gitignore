@@ -69,14 +69,8 @@ _build_*
 *.out
 *.app
 
-# Android Junk
-AndroidTestOutput.txt
-curl
-external
-openssl
-zlib
+# AWS credentials
 credentials
-toolchains/android/
 
 # codegen
 tools/code-generation/generator/target/

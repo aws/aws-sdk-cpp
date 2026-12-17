@@ -18,7 +18,7 @@ PREFIX_DIR="$1"
 OUTPUT_DIR="${PREFIX_DIR}/$2"
 SRC_DIR="${PREFIX_DIR}/aws-sdk-cpp"
 
-export VERSION_NUM=$(grep AWS_SDK_VERSION_STRING "${SRC_DIR}/src/aws-cpp-sdk-core/include/aws/core/VersionConfig.h" | cut -d '"' -f2)
+export VERSION_NUM=$(cat "${SRC_DIR}/VERSION")
 echo "AWS_SDK_VERSION: ${VERSION_NUM}"
 
 echo "Running doc generation"

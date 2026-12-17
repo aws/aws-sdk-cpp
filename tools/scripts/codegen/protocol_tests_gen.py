@@ -307,8 +307,6 @@ class ProtocolTestsGen(object):
         done = set()
         sys.stdout.flush()
         for test_def_group, test_suites in test_models.items():
-            os.makedirs(test_def_group, exist_ok=True)
-
             for protocol, test_models in test_suites.items():
                 while len(pending) >= max_workers:
                     new_done, pending = wait(pending, return_when=FIRST_COMPLETED)

@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/appmonetization/AppMonetizationClient.h>
+#include <aws/appmonetization/AppMonetizationClientConfiguration.h>
 #include <aws/appmonetization/AppMonetizationClientPagination.h>
 #include <aws/appmonetization/AppMonetizationEndpointProvider.h>
 #include <aws/appmonetization/AppMonetizationErrorMarshaller.h>

@@ -1,0 +1,6 @@
+{
+  "type": "breaking-change",
+  "category": "cmake",
+  "contributor": "sbiscigl",
+  "description": "The SDK now has one standard CMake build, and it builds static libraries by default. Options CMake already covers are replaced by CMake's own variables, such as `BUILD_SHARED_LIBS`, `BUILD_TESTING` and `CMAKE_UNITY_BUILD`, and a removed option fails the configure step with its replacement named. The CRT and zlib come from an installed copy when CMake finds one. Otherwise they download while configuring, so a clone needs no submodules. Pass `-DBUILD_DEPS=OFF` to use only installed dependencies, or run `cmake -P prefetch_crt_dependency.cmake <dir>` to download the CRT ahead of a build with no network. Use the installed SDK with `find_package(AWSSDK CONFIG REQUIRED COMPONENTS s3)` and `target_link_libraries(app PRIVATE AWS::s3)`, or add it to your build with `FetchContent`. 1.11's `find_package(aws-cpp-sdk-s3)` still works, and each library also installs a pkg-config file. Tests build with `-DBUILD_TESTING=ON`, and `ctest -L unit` runs the ones that need nothing else."
+}

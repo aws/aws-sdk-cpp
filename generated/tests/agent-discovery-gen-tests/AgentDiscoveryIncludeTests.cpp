@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/agent-discovery/AgentDiscoveryClient.h>
+#include <aws/agent-discovery/AgentDiscoveryClientConfiguration.h>
 #include <aws/agent-discovery/AgentDiscoveryClientPagination.h>
 #include <aws/agent-discovery/AgentDiscoveryEndpointProvider.h>
 #include <aws/agent-discovery/AgentDiscoveryErrorMarshaller.h>

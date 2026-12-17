@@ -2,34 +2,44 @@
 # SPDX-License-Identifier: Apache-2.0.
 #
 
-function(add_protocol_tests)
-    set(PROTOCOL_TESTS_LOG "")
-    # Add test clients, which are just like a regular SDK client, but must not be installed.
-    file(GLOB subdirs LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/generated/protocol-tests/test-clients/*")
-    foreach(subdir ${subdirs})
-        if(EXISTS "${subdir}/CMakeLists.txt")
-            add_subdirectory(${subdir} EXCLUDE_FROM_ALL)
-        endif()
-    endforeach()
+#[[
+Adds every test directory. Each test builds only when the SDK components it links are in the build, so tests never add
+components to the build.
+]]
+function(add_sdk_tests)
+    aws_sdk_find_or_fetch_gtest()
+    aws_sdk_find_or_fetch_tinyxml2()
+    _aws_sdk_add_test_dir("${AWSSDK_SOURCE_DIR}/tests/testing-resources")
 
-    # Add tests
-    file(GLOB protoTestTypes LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/generated/protocol-tests/tests/*")
-    foreach(protoTestType ${protoTestTypes})
-        file(GLOB subdirs LIST_DIRECTORIES true ${protoTestType}/*)
-        foreach(subdir ${subdirs})
-            if(EXISTS "${subdir}/CMakeLists.txt")
-                add_subdirectory(${subdir})
+    file(GLOB test_dirs LIST_DIRECTORIES true "${AWSSDK_SOURCE_DIR}/tests/*")
+    list(FILTER test_dirs EXCLUDE REGEX "/tests/(testing-resources|fuzz)$")
+    foreach (test_dir IN LISTS test_dirs)
+        _aws_sdk_add_test_dir("${test_dir}")
+    endforeach ()
 
-                get_filename_component(testGroup ${protoTestType} NAME)
-                get_filename_component(testName ${subdir} NAME)
-                list(APPEND PROTOCOL_TESTS_LOG "${testGroup}/${testName}")
-            endif()
-        endforeach()
-    endforeach()
+    foreach (sdk IN LISTS SDK_BUILD_LIST)
+        _aws_sdk_add_test_dir("${AWSSDK_SOURCE_DIR}/generated/tests/${sdk}-gen-tests")
+        _aws_sdk_add_test_dir("${AWSSDK_SOURCE_DIR}/generated/smoke-tests/${sdk}")
+    endforeach ()
 
-    message(STATUS "Protocol tests: ${PROTOCOL_TESTS_LOG}")
+    set(AWSSDK_INSTALL OFF)
+    file(GLOB protocol_clients LIST_DIRECTORIES true "${AWSSDK_SOURCE_DIR}/generated/protocol-tests/test-clients/*")
+    foreach (protocol_client IN LISTS protocol_clients)
+        _aws_sdk_add_test_dir("${protocol_client}" EXCLUDE_FROM_ALL)
+    endforeach ()
+    file(GLOB protocol_test_dirs LIST_DIRECTORIES true "${AWSSDK_SOURCE_DIR}/generated/protocol-tests/tests/*/*")
+    foreach (protocol_test_dir IN LISTS protocol_test_dirs)
+        _aws_sdk_add_test_dir("${protocol_test_dir}")
+    endforeach ()
 endfunction()
 
-if (ENABLE_PROTOCOL_TESTS)
-    add_protocol_tests()
-endif ()
+#[[
+Adds <dir> when it has a CMakeLists.txt, building it at the same path under the build tree. Extra arguments go to
+add_subdirectory.
+]]
+function(_aws_sdk_add_test_dir dir)
+    if (EXISTS "${dir}/CMakeLists.txt")
+        file(RELATIVE_PATH relative_dir "${AWSSDK_SOURCE_DIR}" "${dir}")
+        add_subdirectory("${dir}" "${AWSSDK_BINARY_DIR}/${relative_dir}" ${ARGN})
+    endif ()
+endfunction()

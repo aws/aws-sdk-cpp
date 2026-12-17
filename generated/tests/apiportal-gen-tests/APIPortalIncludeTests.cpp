@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/apiportal/APIPortalClient.h>
+#include <aws/apiportal/APIPortalClientConfiguration.h>
 #include <aws/apiportal/APIPortalClientPagination.h>
 #include <aws/apiportal/APIPortalEndpointProvider.h>
 #include <aws/apiportal/APIPortalErrorMarshaller.h>

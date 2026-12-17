@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/assurance/AssuranceClient.h>
+#include <aws/assurance/AssuranceClientConfiguration.h>
 #include <aws/assurance/AssuranceClientPagination.h>
 #include <aws/assurance/AssuranceEndpointProvider.h>
 #include <aws/assurance/AssuranceErrorMarshaller.h>

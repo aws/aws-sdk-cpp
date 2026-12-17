@@ -27,7 +27,6 @@ Aws::String PutWithContentEncodingRequest::SerializePayload() const {
 
 void PutWithContentEncodingRequest::DumpBodyToUrl(Aws::Http::URI& uri) const { uri.SetQueryString(SerializePayload()); }
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 Aws::Client::CompressionAlgorithm PutWithContentEncodingRequest::GetSelectedCompressionAlgorithm(
     Aws::Client::RequestCompressionConfig config) const {
   if (config.useRequestCompression == Aws::Client::UseRequestCompression::DISABLE) {
@@ -44,4 +43,3 @@ Aws::Client::CompressionAlgorithm PutWithContentEncodingRequest::GetSelectedComp
     return Aws::Client::CompressionAlgorithm::GZIP;
   }
 }
-#endif

@@ -4,8 +4,8 @@
  */
 
 #pragma once
+#include <aws/assurance/AssuranceClientConfiguration.h>
 #include <aws/assurance/Assurance_EXPORTS.h>
-#include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/core/endpoint/BDDEndpointProvider.h>
 #include <aws/core/endpoint/EndpointParameter.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -14,14 +14,23 @@
 namespace Aws {
 namespace Assurance {
 namespace Endpoint {
+using AssuranceClientConfiguration = Aws::Assurance::AssuranceClientConfiguration;
 using EndpointParameters = Aws::Endpoint::EndpointParameters;
 using Aws::Endpoint::BDDEndpointProvider;
 using Aws::Endpoint::EndpointProviderBase;
 
 using AssuranceClientContextParameters = Aws::Endpoint::ClientContextParameters;
 
-using AssuranceClientConfiguration = Aws::Client::GenericClientConfiguration;
-using AssuranceBuiltInParameters = Aws::Endpoint::BuiltInParameters;
+class AWS_ASSURANCE_API AssuranceBuiltInParameters : public Aws::Endpoint::BuiltInParameters {
+ public:
+  virtual ~AssuranceBuiltInParameters() {};
+  using Aws::Endpoint::BuiltInParameters::SetFromClientConfiguration;
+  virtual void SetFromClientConfiguration(const AssuranceClientConfiguration& config);
+  virtual void SetFromClientConfiguration(const AssuranceClientConfiguration& config, const Aws::String& serviceName);
+
+ private:
+  void SetServiceSpecificParameters(const AssuranceClientConfiguration& config);
+};
 
 /**
  * The type for the Assurance Client Endpoint Provider.
@@ -34,6 +43,24 @@ using AssuranceEndpointProviderBase =
 using AssuranceDefaultEpProviderBase =
     BDDEndpointProvider<AssuranceClientConfiguration, AssuranceBuiltInParameters, AssuranceClientContextParameters>;
 
+}  // namespace Endpoint
+}  // namespace Assurance
+
+namespace Endpoint {
+/**
+ * Export endpoint provider symbols for Windows DLL, otherwise declare as extern
+ */
+AWS_ASSURANCE_EXTERN template class AWS_ASSURANCE_API
+    Aws::Endpoint::EndpointProviderBase<Assurance::Endpoint::AssuranceClientConfiguration, Assurance::Endpoint::AssuranceBuiltInParameters,
+                                        Assurance::Endpoint::AssuranceClientContextParameters>;
+
+AWS_ASSURANCE_EXTERN template class AWS_ASSURANCE_API
+    Aws::Endpoint::BDDEndpointProvider<Assurance::Endpoint::AssuranceClientConfiguration, Assurance::Endpoint::AssuranceBuiltInParameters,
+                                       Assurance::Endpoint::AssuranceClientContextParameters>;
+}  // namespace Endpoint
+
+namespace Assurance {
+namespace Endpoint {
 /**
  * Default endpoint provider used for this service
  */

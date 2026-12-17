@@ -49,6 +49,28 @@ struct AWS_DYNAMODBSTREAMS_API DynamoDBStreamsClientConfiguration : public Aws::
    */
   bool useDualStack = false;
 
+  /**
+   * The AWS account ID. Used for account-based endpoint routing. An AWS account ID has a format like 111122223333.
+   * Account-based endpoint routing provides better request performance for some services.
+   *
+   * https://docs.aws.amazon.com/sdkref/latest/guide/feature-account-endpoints.html
+   */
+  Aws::String accountId;
+
+  /**
+   * This setting is used to turn off account-based endpoint routing if necessary, and bypass account-based rules.
+   * Can be the case sensitive string values "required", "disabled", or "preferred". Defaults to "preferred".
+   *
+   * https://docs.aws.amazon.com/sdkref/latest/guide/feature-account-endpoints.html
+   */
+  Aws::String accountIdEndpointMode = "preferred";
+
+  /**
+   * Creates the interceptors this service's options need. Called once, when a client is created.
+   */
+  Aws::Vector<std::shared_ptr<smithy::interceptor::Interceptor>> CreateInterceptors(
+      const Aws::Client::CreateInterceptorsRequest& request) const override;
+
  private:
   void LoadDynamoDBStreamsSpecificConfig(const Aws::String& profileName);
 };

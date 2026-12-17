@@ -42,14 +42,6 @@ class AWS_ACCOUNTACCESSRUNTIME_API AccountAccessRuntimeClient
                              const Aws::AccountAccessRuntime::AccountAccessRuntimeClientConfiguration& clientConfiguration =
                                  Aws::AccountAccessRuntime::AccountAccessRuntimeClientConfiguration());
 
-  /* Legacy constructors due deprecation */
-  /**
-   * Initializes client to use BearerTokenAuthSignerProvider, with default http client factory, and optional client config.
-   */
-  AccountAccessRuntimeClient(const Aws::Auth::BearerTokenAuthSignerProvider& bearerTokenProvider,
-                             const Aws::Client::ClientConfiguration& clientConfiguration);
-
-  /* End of legacy constructors due deprecation */
   virtual ~AccountAccessRuntimeClient();
 
   /**
@@ -109,7 +101,6 @@ class AWS_ACCOUNTACCESSRUNTIME_API AccountAccessRuntimeClient
     return SubmitAsync(&AccountAccessRuntimeClient::ListRoles, request, handler, context);
   }
 
-  virtual void OverrideEndpoint(const Aws::String& endpoint);
   virtual std::shared_ptr<AccountAccessRuntimeEndpointProviderBase>& accessEndpointProvider();
 
  private:
