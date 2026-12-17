@@ -2,14 +2,22 @@
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0.
  */
+#include <aws/core/client/ClientConfiguration.h>
+#include <aws/core/client/UserAgent.h>
+#include <aws/core/http/HttpTypes.h>
 #include <aws/core/http/standard/StandardHttpRequest.h>
 #include <aws/core/platform/Environment.h>
 #include <aws/core/utils/FileSystemUtils.h>
 #include <aws/core/utils/StringUtils.h>
+#include <aws/core/utils/memory/stl/AWSAllocator.h>
+#include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/testing/AwsCppSdkGTestSuite.h>
 #include <aws/testing/mocks/aws/client/MockAWSClient.h>
 #include <smithy/client/features/UserAgentInterceptor.h>
+#include <smithy/interceptor/InterceptorContext.h>
 
+#include <algorithm>
 #include <utility>
 
 using namespace smithy::interceptor;
@@ -25,6 +33,25 @@ const char* LOG_TAG = "UserAgentInterceptorTest";
 const char* CONFIG_FILE_ENV_VAR = "AWS_CONFIG_FILE";
 const char* EXECUTION_ENV_VAR = "AWS_EXECUTION_ENV";
 const char* APP_ID_ENV_VAR = "AWS_SDK_UA_APP_ID";
+
+Aws::Vector<Aws::String> GetBusinessMetrics(UserAgentInterceptor& userAgentInterceptor) {
+  const AmazonWebServiceRequestMock request{};
+  InterceptorContext context{request};
+  const auto wireRequest = Aws::MakeShared<StandardHttpRequest>(LOG_TAG, URI{"example.com/metrics"}, HttpMethod::HTTP_POST);
+  context.SetTransmitRequest(wireRequest);
+  userAgentInterceptor.ModifyBeforeSigning(context);
+  EXPECT_TRUE(wireRequest->HasHeader("user-agent"));
+  for (const auto& part : Utils::StringUtils::Split(wireRequest->GetHeaderValue("user-agent"), ' ')) {
+    if (part.find("m/") == 0) {
+      return Utils::StringUtils::Split(part.substr(2), ',');
+    }
+  }
+  return {};
+}
+
+bool HasBusinessMetric(const Aws::Vector<Aws::String>& metrics, const Aws::String& metric) {
+  return std::find(metrics.begin(), metrics.end(), metric) != metrics.end();
+}
 }  // namespace
 
 class UserAgentInterceptorTest : public AwsCppSdkGTestSuite {
@@ -296,4 +323,31 @@ TEST_F(UserAgentInterceptorTest, AppIdEnvVarHasInvalidCharacters) {
   EXPECT_TRUE(langMetadata < crtMetadata);
   EXPECT_TRUE(crtMetadata < appMetadata);
   EXPECT_TRUE(appMetadata < businessMetrics);
+}
+
+TEST_F(UserAgentInterceptorTest, EndpointOverrideFromClientConfiguration) {
+  Client::ClientConfiguration configuration;
+  configuration.endpointOverride = "http://localhost:8080";
+  UserAgentInterceptor userAgentInterceptor{configuration, "standard", "TestService"};
+  EXPECT_TRUE(HasBusinessMetric(GetBusinessMetrics(userAgentInterceptor), "N"));
+}
+
+TEST_F(UserAgentInterceptorTest, NoEndpointOverride) {
+  const Client::ClientConfiguration configuration;
+  UserAgentInterceptor userAgentInterceptor{configuration, "standard", "TestService"};
+  EXPECT_FALSE(HasBusinessMetric(GetBusinessMetrics(userAgentInterceptor), "N"));
+}
+
+TEST_F(UserAgentInterceptorTest, BusinessMetricOnClientAndRequestIsSerializedOnce) {
+  Client::ClientConfiguration configuration;
+  configuration.endpointOverride = "http://localhost:8080";
+  const Client::UserAgent userAgent{configuration, "standard", "TestService"};
+  const auto serialized = userAgent.SerializeWithFeatures({Client::UserAgentFeature::ENDPOINT_OVERRIDE});
+  Aws::Vector<Aws::String> metrics;
+  for (const auto& part : Utils::StringUtils::Split(serialized, ' ')) {
+    if (part.find("m/") == 0) {
+      metrics = Utils::StringUtils::Split(part.substr(2), ',');
+    }
+  }
+  EXPECT_EQ(1, std::count(metrics.begin(), metrics.end(), "N"));
 }
