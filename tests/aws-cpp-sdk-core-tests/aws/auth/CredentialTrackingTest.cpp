@@ -12,13 +12,19 @@
 #include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/auth/GeneralHTTPCredentialsProvider.h>
+#include <aws/core/auth/ProfileCredentialsProvider.h>
 #include <aws/core/client/AWSClient.h>
+#include <aws/core/internal/ProfileCredentialProcess.h>
 #include <aws/core/utils/StringUtils.h>
 #include <aws/core/utils/HashingUtils.h>
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/utils/FileSystemUtils.h>
+#include <aws/core/utils/memory/stl/AWSAllocator.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
+#include <algorithm>
 #include <fstream>
 #include <sys/stat.h>
+#include <utility>
 
 using namespace Aws::Client;
 using namespace Aws::Auth;
@@ -150,6 +156,42 @@ protected:
 
       EXPECT_TRUE(businessMetrics != userAgentParsed.end());
     }
+
+    void RunTestWithCredentialsProvider(const std::shared_ptr<AWSCredentialsProvider>& credentialsProvider,
+                                        const Aws::Vector<Aws::String>& expectedMetrics,
+                                        const Aws::Vector<Aws::String>& unexpectedMetrics) {
+      const std::shared_ptr<HttpRequest> requestTmp =
+          CreateHttpRequest(Aws::Http::URI("dummy"), Aws::Http::HttpMethod::HTTP_POST,
+                          Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+      const auto successResponse = Aws::MakeShared<Standard::StandardHttpResponse>(TEST_LOG_TAG, requestTmp);
+      successResponse->SetResponseCode(HttpResponseCode::OK);
+      successResponse->GetResponseBody() << "{}";
+      mockHttpClient->AddResponseToReturn(successResponse);
+
+      Aws::Client::ClientConfigurationInitValues cfgInit;
+      cfgInit.shouldDisableIMDS = true;
+      Aws::Client::ClientConfiguration clientConfig(cfgInit);
+      clientConfig.region = Aws::Region::US_EAST_1;
+      CredentialTestingClient client(clientConfig, credentialsProvider);
+      const AmazonWebServiceRequestMock mockRequest;
+      const auto outcome = client.MakeRequest(mockRequest);
+      ASSERT_TRUE(outcome.IsSuccess());
+
+      const auto lastRequest = mockHttpClient->GetMostRecentHttpRequest();
+      ASSERT_TRUE(lastRequest.HasHeader(Aws::Http::USER_AGENT_HEADER));
+      Aws::Vector<Aws::String> metrics;
+      for (const auto& part : Aws::Utils::StringUtils::Split(lastRequest.GetHeaderValue(Aws::Http::USER_AGENT_HEADER), ' ')) {
+        if (part.find("m/") == 0) {
+          metrics = Aws::Utils::StringUtils::Split(part.substr(2), ',');
+        }
+      }
+      for (const auto& metric : expectedMetrics) {
+        EXPECT_TRUE(std::find(metrics.begin(), metrics.end(), metric) != metrics.end()) << "missing business metric " << metric;
+      }
+      for (const auto& metric : unexpectedMetrics) {
+        EXPECT_TRUE(std::find(metrics.begin(), metrics.end(), metric) == metrics.end()) << "unexpected business metric " << metric;
+      }
+    }
 };
 
 TEST_F(CredentialTrackingTest, TestEnvironmentCredentialsTracking)
@@ -200,7 +242,114 @@ TEST_F(CredentialTrackingTest, TestProfileProcessCredentialsTracking)
     Aws::Config::ReloadCachedConfigFile();
 
     auto credsProvider = Aws::MakeShared<Aws::Auth::ProcessCredentialsProvider>(TEST_LOG_TAG);
-    RunTestWithCredentialsProvider(std::move(credsProvider), "v");
+    RunTestWithCredentialsProvider(std::move(credsProvider), {"v", "w"}, {});
+}
+
+TEST_F(CredentialTrackingTest, TestProfileCredentialsProviderProcessTracking)
+{
+    // Credentials from credential_process resolved by the (CRT based) profile provider used in the default chain
+    Aws::Utils::TempFile configFile(std::ios_base::out | std::ios_base::trunc);
+    ASSERT_TRUE(configFile.good());
+    configFile << "[profile processcreds]" << '\n';
+    configFile << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell(R"({"Version": 1, "AccessKeyId": "test-process-key", "SecretAccessKey": "test-process-secret"})") << '\n';
+    configFile.close();
+    Aws::Utils::TempFile credentialsFile(std::ios_base::out | std::ios_base::trunc);
+    ASSERT_TRUE(credentialsFile.good());
+    credentialsFile.close();
+
+    const Aws::Environment::EnvironmentRAII testEnvironment{{
+        {"AWS_CONFIG_FILE", configFile.GetFileName().c_str()},
+        {"AWS_SHARED_CREDENTIALS_FILE", credentialsFile.GetFileName().c_str()},
+    }};
+    Aws::Config::ReloadCachedConfigFile();
+    Aws::Config::ReloadCachedCredentialsFile();
+
+    auto credsProvider = Aws::MakeShared<Aws::Auth::ProfileCredentialsProvider>(TEST_LOG_TAG, "processcreds");
+    RunTestWithCredentialsProvider(std::move(credsProvider), {"v", "w"}, {});
+}
+
+TEST_F(CredentialTrackingTest, TestProfileCredentialsProviderStaticCredentialsTracking)
+{
+    // Static credentials take precedence over credential_process, so no process metrics are reported
+    Aws::Utils::TempFile configFile(std::ios_base::out | std::ios_base::trunc);
+    ASSERT_TRUE(configFile.good());
+    configFile << "[profile staticcreds]" << '\n';
+    configFile << "aws_access_key_id = test-profile-access-key" << '\n';
+    configFile << "aws_secret_access_key = test-profile-secret-key" << '\n';
+    configFile << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell(R"({"Version": 1, "AccessKeyId": "test-process-key", "SecretAccessKey": "test-process-secret"})") << '\n';
+    configFile.close();
+    Aws::Utils::TempFile credentialsFile(std::ios_base::out | std::ios_base::trunc);
+    ASSERT_TRUE(credentialsFile.good());
+    credentialsFile.close();
+
+    const Aws::Environment::EnvironmentRAII testEnvironment{{
+        {"AWS_CONFIG_FILE", configFile.GetFileName().c_str()},
+        {"AWS_SHARED_CREDENTIALS_FILE", credentialsFile.GetFileName().c_str()},
+    }};
+    Aws::Config::ReloadCachedConfigFile();
+    Aws::Config::ReloadCachedCredentialsFile();
+
+    auto credsProvider = Aws::MakeShared<Aws::Auth::ProfileCredentialsProvider>(TEST_LOG_TAG, "staticcreds");
+    RunTestWithCredentialsProvider(std::move(credsProvider), {"n"}, {"v", "w"});
+}
+
+TEST_F(CredentialTrackingTest, TestProfileCredentialProcessDetectionFollowsSourceProfileChain)
+{
+    // Assuming a role calls STS, so the profile selection is checked directly rather than through a request
+    Aws::Utils::TempFile configFile(std::ios_base::out | std::ios_base::trunc);
+    ASSERT_TRUE(configFile.good());
+    configFile << "[profile process]" << '\n';
+    configFile << "credential_process = echo creds" << '\n';
+    configFile << "[profile static]" << '\n';
+    configFile << "aws_access_key_id = test-profile-access-key" << '\n';
+    configFile << "aws_secret_access_key = test-profile-secret-key" << '\n';
+    configFile << "credential_process = echo creds" << '\n';
+    configFile << "[profile role-from-process]" << '\n';
+    configFile << "role_arn = arn:aws:iam::123456789012:role/test" << '\n';
+    configFile << "source_profile = process" << '\n';
+    configFile << "[profile role-chain-from-process]" << '\n';
+    configFile << "role_arn = arn:aws:iam::123456789012:role/test" << '\n';
+    configFile << "source_profile = role-from-process" << '\n';
+    configFile << "[profile role-from-static]" << '\n';
+    configFile << "role_arn = arn:aws:iam::123456789012:role/test" << '\n';
+    configFile << "source_profile = static" << '\n';
+    configFile << "[profile role-from-environment]" << '\n';
+    configFile << "role_arn = arn:aws:iam::123456789012:role/test" << '\n';
+    configFile << "credential_source = Environment" << '\n';
+    configFile << "credential_process = echo creds" << '\n';
+    configFile << "[profile role-self-reference]" << '\n';
+    configFile << "role_arn = arn:aws:iam::123456789012:role/test" << '\n';
+    configFile << "source_profile = role-self-reference" << '\n';
+    configFile << "aws_access_key_id = test-profile-access-key" << '\n';
+    configFile << "aws_secret_access_key = test-profile-secret-key" << '\n';
+    configFile << "[profile role-cycle-a]" << '\n';
+    configFile << "role_arn = arn:aws:iam::123456789012:role/test" << '\n';
+    configFile << "source_profile = role-cycle-b" << '\n';
+    configFile << "[profile role-cycle-b]" << '\n';
+    configFile << "role_arn = arn:aws:iam::123456789012:role/test" << '\n';
+    configFile << "source_profile = role-cycle-a" << '\n';
+    configFile << "credential_process = echo creds" << '\n';
+    configFile.close();
+    Aws::Utils::TempFile credentialsFile(std::ios_base::out | std::ios_base::trunc);
+    ASSERT_TRUE(credentialsFile.good());
+    credentialsFile.close();
+
+    const Aws::Environment::EnvironmentRAII testEnvironment{{
+        {"AWS_CONFIG_FILE", configFile.GetFileName().c_str()},
+        {"AWS_SHARED_CREDENTIALS_FILE", credentialsFile.GetFileName().c_str()},
+    }};
+    Aws::Config::ReloadCachedConfigFile();
+    Aws::Config::ReloadCachedCredentialsFile();
+
+    EXPECT_TRUE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("process"));
+    EXPECT_FALSE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("static"));
+    EXPECT_TRUE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("role-from-process"));
+    EXPECT_TRUE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("role-chain-from-process"));
+    EXPECT_FALSE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("role-from-static"));
+    EXPECT_FALSE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("role-from-environment"));
+    EXPECT_FALSE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("role-self-reference"));
+    EXPECT_FALSE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("role-cycle-a"));
+    EXPECT_FALSE(Aws::Auth::Internal::ProfileResolvesWithCredentialProcess("missing"));
 }
 
 TEST_F(CredentialTrackingTest, TestInstanceProfileCredentialsTracking)

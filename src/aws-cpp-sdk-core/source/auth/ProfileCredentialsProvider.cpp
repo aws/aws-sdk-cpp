@@ -3,18 +3,24 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 #include <aws/core/Globals.h>
+#include <aws/core/auth/AWSCredentials.h>
+#include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/auth/CrtCredentialsProvider.h>
 #include <aws/core/auth/ProfileCredentialsProvider.h>
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/config/ConfigAndCredentialsCacheManager.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
+#include <aws/core/internal/ProfileCredentialProcess.h>
 #include <aws/core/platform/Environment.h>
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/utils/logging/LogMacros.h>
+#include <aws/core/utils/memory/stl/AWSSet.h>
+#include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/auth/Credentials.h>
 #include <aws/crt/http/HttpConnection.h>
 
 #include <chrono>
+#include <utility>
 
 using namespace Aws::Auth;
 using namespace Aws::Client;
@@ -79,13 +85,24 @@ class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCred
               return CredentialsProvider::CreateCredentialsProviderProfile(config);
             },
             std::chrono::milliseconds(PROVIDER_FUTURES_TIMEOUT_MS), UserAgentFeature::CREDENTIALS_PROFILE, "ProfileCredentialsProvider",
-            FailurePolicyFor(GetConfigProfileName())) {}
+            FailurePolicyFor(GetConfigProfileName())),
+        m_usesCredentialProcess{Internal::ProfileResolvesWithCredentialProcess(Aws::String{})} {}
 
   ProfileCredentialsProviderImp(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialsConfig)
       : CrtCredentialsProvider(
             [credentialsConfig]() -> std::shared_ptr<ICredentialsProvider> { return GetProfileCrtProvider(credentialsConfig); },
             std::chrono::milliseconds(PROVIDER_FUTURES_TIMEOUT_MS), UserAgentFeature::CREDENTIALS_PROFILE, "ProfileCredentialsProvider",
-            FailurePolicyFor(credentialsConfig.profile.empty() ? GetConfigProfileName() : credentialsConfig.profile)) {}
+            FailurePolicyFor(credentialsConfig.profile.empty() ? GetConfigProfileName() : credentialsConfig.profile)),
+        m_usesCredentialProcess{Internal::ProfileResolvesWithCredentialProcess(credentialsConfig.profile)} {}
+
+  AWSCredentials GetAWSCredentials() override {
+    auto credentials = CrtCredentialsProvider::GetAWSCredentials();
+    if (m_usesCredentialProcess && !credentials.IsEmpty()) {
+      credentials.AddUserAgentFeature(UserAgentFeature::CREDENTIALS_PROFILE_PROCESS);
+      credentials.AddUserAgentFeature(UserAgentFeature::CREDENTIALS_PROCESS);
+    }
+    return credentials;
+  }
 
   static Aws::String GetCredentialsProfileFilename() {
     auto credentialsFileNameFromVar = Aws::Environment::GetEnv(PROFILE_AWS_CREDENTIALS_FILE);
@@ -105,6 +122,9 @@ class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCred
       return {};
     }
   }
+
+ private:
+  const bool m_usesCredentialProcess;
 };
 
 ProfileCredentialsProvider::ProfileCredentialsProvider() : m_impl(std::make_shared<ProfileCredentialsProviderImp>()) {}
@@ -149,3 +169,34 @@ Aws::String ProfileCredentialsProvider::GetProfileDirectory() { return ProfileCr
 AWSCredentials ProfileCredentialsProvider::GetAWSCredentials() { return m_impl->GetAWSCredentials(); }
 
 void ProfileCredentialsProvider::Invalidate(const Aws::String& accessKeyId) { m_impl->Invalidate(accessKeyId); }
+
+bool Aws::Auth::Internal::ProfileResolvesWithCredentialProcess(const Aws::String& profileName) {
+  // Mirrors the selection order of the CRT profile provider: in the first profile a role_arn takes precedence,
+  // further down a role_arn/source_profile chain a role_arn applies only without static credentials, and
+  // credential_process is used only when the profile has no static credentials.
+  Aws::String currentProfile = profileName.empty() ? Aws::Auth::GetConfigProfileName() : profileName;
+  Aws::Set<Aws::String> visitedProfiles;
+  bool firstProfileInChain = true;
+  while (visitedProfiles.insert(currentProfile).second) {
+    const auto configProfile = Aws::Config::GetCachedConfigProfile(currentProfile);
+    const auto credentialsProfile = Aws::Config::GetCachedCredentialsProfile(currentProfile);
+    const auto getValue = [&configProfile, &credentialsProfile](const char* key) -> Aws::String {
+      const auto value = configProfile.GetValue(key);
+      return value.empty() ? credentialsProfile.GetValue(key) : value;
+    };
+    const bool hasStaticCredentials = !getValue("aws_access_key_id").empty() || !getValue("aws_secret_access_key").empty();
+    if (!getValue("role_arn").empty() && (firstProfileInChain || !hasStaticCredentials)) {
+      // credential_source and web identity chains don't use credential_process.
+      auto sourceProfile = getValue("source_profile");
+      if (sourceProfile.empty()) {
+        return false;
+      }
+      currentProfile = std::move(sourceProfile);
+      firstProfileInChain = false;
+      continue;
+    }
+    return !hasStaticCredentials && !getValue("credential_process").empty();
+  }
+  // A circular role_arn/source_profile chain, or a self-referencing profile resolved with static credentials.
+  return false;
+}
