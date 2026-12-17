@@ -142,7 +142,7 @@ class CustomOriginConfig {
   ///@{
   /**
    * <p>Specifies how long, in seconds, CloudFront persists its connection to the
-   * origin. The minimum timeout is 1 second, the maximum is 120 seconds, and the
+   * origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the
    * default (if you don't specify otherwise) is 5 seconds.</p> <p>For more
    * information, see <a
    * href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout">Keep-alive
@@ -200,18 +200,12 @@ class CustomOriginConfig {
 
   ///@{
   /**
-   * <p>The HTTP version that CloudFront uses for requests to your custom origin.
-   * Valid values are <code>http1.1</code> and <code>http2</code>. If you don't
-   * specify a value, CloudFront uses HTTP/1.1.</p> <p>When you specify
-   * <code>http2</code>, CloudFront offers HTTP/2 to the origin by using ALPN. If the
-   * origin doesn't negotiate HTTP/2, CloudFront uses HTTP/1.1. CloudFront uses
-   * HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it uses
-   * HTTP/1.1.</p> <p>If you use a version of an AWS SDK or the AWS CLI that doesn't
-   * support this field, an update that sends back a configuration you got from
-   * CloudFront removes the value, and CloudFront then uses HTTP/1.1.</p> <p>For more
-   * information, see <a
-   * href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion">Origin
-   * HTTP version</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+   * <p>The HTTP version that CloudFront uses for connections to your custom origin.
+   * Valid values are <code>http1.1</code> and <code>http2</code>. With
+   * <code>http2</code>, CloudFront negotiates HTTP/2 with the origin and falls back
+   * to HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses HTTP/2 only
+   * over TLS 1.2 or later. If you don't specify a value, CloudFront uses
+   * HTTP/1.1.</p>
    */
   inline OriginHttpVersion GetOriginHttpVersion() const { return m_originHttpVersion; }
   inline bool OriginHttpVersionHasBeenSet() const { return m_originHttpVersionHasBeenSet; }

@@ -72,7 +72,7 @@ class RegisteredAzureIdentityDetails {
 
   ///@{
   /**
-   * <p>The role ARN to be assumed by DevOps Agent for requesting Web Identity
+   * <p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity
    * Token.</p>
    */
   inline const Aws::String& GetWebIdentityRoleArn() const { return m_webIdentityRoleArn; }

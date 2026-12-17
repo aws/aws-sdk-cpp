@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connectcases/ConnectCasesRequest.h>
 #include <aws/connectcases/ConnectCases_EXPORTS.h>
+#include <aws/connectcases/model/IdentifierType.h>
 #include <aws/connectcases/model/LayoutConfiguration.h>
 #include <aws/connectcases/model/RequiredField.h>
 #include <aws/connectcases/model/TagPropagationConfiguration.h>
@@ -17,6 +18,9 @@
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace ConnectCases {
 namespace Model {
 
@@ -33,6 +37,8 @@ class UpdateTemplateRequest : public ConnectCasesRequest {
   inline virtual const char* GetServiceRequestName() const override { return "UpdateTemplate"; }
 
   AWS_CONNECTCASES_API Aws::String SerializePayload() const override;
+
+  AWS_CONNECTCASES_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**
@@ -219,6 +225,23 @@ class UpdateTemplateRequest : public ConnectCasesRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies how to read <code>templateId</code>. To identify the template by
+   * its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+   */
+  inline IdentifierType GetIdentifierType() const { return m_identifierType; }
+  inline bool IdentifierTypeHasBeenSet() const { return m_identifierTypeHasBeenSet; }
+  inline void SetIdentifierType(IdentifierType value) {
+    m_identifierTypeHasBeenSet = true;
+    m_identifierType = value;
+  }
+  inline UpdateTemplateRequest& WithIdentifierType(IdentifierType value) {
+    SetIdentifierType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_domainId;
 
@@ -237,6 +260,8 @@ class UpdateTemplateRequest : public ConnectCasesRequest {
   Aws::Vector<TemplateRule> m_rules;
 
   Aws::Vector<TagPropagationConfiguration> m_tagPropagationConfigurations;
+
+  IdentifierType m_identifierType{IdentifierType::NOT_SET};
   bool m_domainIdHasBeenSet = false;
   bool m_templateIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
@@ -246,6 +271,7 @@ class UpdateTemplateRequest : public ConnectCasesRequest {
   bool m_statusHasBeenSet = false;
   bool m_rulesHasBeenSet = false;
   bool m_tagPropagationConfigurationsHasBeenSet = false;
+  bool m_identifierTypeHasBeenSet = false;
 };
 
 }  // namespace Model

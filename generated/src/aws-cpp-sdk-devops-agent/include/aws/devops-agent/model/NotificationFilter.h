@@ -38,7 +38,7 @@ class NotificationFilter {
 
   ///@{
   /**
-   * <p>The investigation priorities that post to the integration. AWS DevOps Agent
+   * <p>The investigation priorities that post to the integration. AWS Ops Agent
    * doesn't post updates about an investigation whose priority isn't in this
    * list.</p>
    */
@@ -90,7 +90,7 @@ class NotificationFilter {
 
   ///@{
   /**
-   * <p>The triage outcomes whose notices AWS DevOps Agent leaves out.
+   * <p>The triage outcomes whose notices AWS Ops Agent leaves out.
    * <code>LINKED</code> leaves out notices that triage linked an incident to another
    * investigation, and <code>SKIPPED</code> leaves out notices that triage skipped
    * one. A left-out outcome also leaves out the later notice when the incident is

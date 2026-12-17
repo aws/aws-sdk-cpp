@@ -34,8 +34,8 @@ class RegisteredAgentSpaceServiceDetails {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes
-   * as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+   * <p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as
+   * this AgentSpace's identity when it calls linked AgentSpaces.</p>
    */
   inline const Aws::String& GetAssumableRoleArn() const { return m_assumableRoleArn; }
   inline bool AssumableRoleArnHasBeenSet() const { return m_assumableRoleArnHasBeenSet; }

@@ -30,6 +30,10 @@ SlaInputConfiguration& SlaInputConfiguration::operator=(JsonView jsonValue) {
     m_fieldId = jsonValue.GetString("fieldId");
     m_fieldIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("fieldName")) {
+    m_fieldName = jsonValue.GetString("fieldName");
+    m_fieldNameHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("targetFieldValues")) {
     Aws::Utils::Array<JsonView> targetFieldValuesJsonList = jsonValue.GetArray("targetFieldValues");
     for (unsigned targetFieldValuesIndex = 0; targetFieldValuesIndex < targetFieldValuesJsonList.GetLength(); ++targetFieldValuesIndex) {
@@ -57,6 +61,10 @@ JsonValue SlaInputConfiguration::Jsonize() const {
 
   if (m_fieldIdHasBeenSet) {
     payload.WithString("fieldId", m_fieldId);
+  }
+
+  if (m_fieldNameHasBeenSet) {
+    payload.WithString("fieldName", m_fieldName);
   }
 
   if (m_targetFieldValuesHasBeenSet) {

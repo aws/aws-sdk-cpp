@@ -34,6 +34,17 @@ DomainResult& DomainResult::operator=(const XmlNode& xmlNode) {
           StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(statusNode.GetText()).c_str()));
       m_statusHasBeenSet = true;
     }
+    XmlNode statusReasonCodeNode = resultNode.FirstChild("StatusReasonCode");
+    if (!statusReasonCodeNode.IsNull()) {
+      m_statusReasonCode = StatusReasonCodeMapper::GetStatusReasonCodeForName(
+          StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(statusReasonCodeNode.GetText()).c_str()));
+      m_statusReasonCodeHasBeenSet = true;
+    }
+    XmlNode statusReasonNode = resultNode.FirstChild("StatusReason");
+    if (!statusReasonNode.IsNull()) {
+      m_statusReason = Aws::Utils::Xml::DecodeEscapedXmlText(statusReasonNode.GetText());
+      m_statusReasonHasBeenSet = true;
+    }
     XmlNode serveOnNode = resultNode.FirstChild("ServeOn");
     if (!serveOnNode.IsNull()) {
       m_serveOn = ServeOnMapper::GetServeOnForName(StringUtils::Trim(Aws::Utils::Xml::DecodeEscapedXmlText(serveOnNode.GetText()).c_str()));
@@ -54,6 +65,16 @@ void DomainResult::AddToNode(XmlNode& parentNode) const {
   if (m_statusHasBeenSet) {
     XmlNode statusNode = parentNode.CreateChildElement("Status");
     statusNode.SetText(DomainStatusMapper::GetNameForDomainStatus(m_status));
+  }
+
+  if (m_statusReasonCodeHasBeenSet) {
+    XmlNode statusReasonCodeNode = parentNode.CreateChildElement("StatusReasonCode");
+    statusReasonCodeNode.SetText(StatusReasonCodeMapper::GetNameForStatusReasonCode(m_statusReasonCode));
+  }
+
+  if (m_statusReasonHasBeenSet) {
+    XmlNode statusReasonNode = parentNode.CreateChildElement("StatusReason");
+    statusReasonNode.SetText(m_statusReason);
   }
 
   if (m_serveOnHasBeenSet) {

@@ -36,7 +36,8 @@ class FunctionConfig {
 
   ///@{
   /**
-   * <p>A comment to describe the function.</p>
+   * <p>A comment to describe the function. The comment cannot be longer than 128
+   * characters.</p>
    */
   inline const Aws::String& GetComment() const { return m_comment; }
   inline bool CommentHasBeenSet() const { return m_commentHasBeenSet; }

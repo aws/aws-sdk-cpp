@@ -34,7 +34,8 @@ class LayoutConfiguration {
 
   ///@{
   /**
-   * <p> Unique identifier of a layout. </p>
+   * <p> Unique identifier of a layout. In a request, provide
+   * <code>defaultLayout</code> or <code>defaultLayoutName</code>, not both.</p>
    */
   inline const Aws::String& GetDefaultLayout() const { return m_defaultLayout; }
   inline bool DefaultLayoutHasBeenSet() const { return m_defaultLayoutHasBeenSet; }
@@ -49,9 +50,31 @@ class LayoutConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The name of the default layout. In a request, you can provide
+   * <code>defaultLayoutName</code> instead of <code>defaultLayout</code>.</p>
+   */
+  inline const Aws::String& GetDefaultLayoutName() const { return m_defaultLayoutName; }
+  inline bool DefaultLayoutNameHasBeenSet() const { return m_defaultLayoutNameHasBeenSet; }
+  template <typename DefaultLayoutNameT = Aws::String>
+  void SetDefaultLayoutName(DefaultLayoutNameT&& value) {
+    m_defaultLayoutNameHasBeenSet = true;
+    m_defaultLayoutName = std::forward<DefaultLayoutNameT>(value);
+  }
+  template <typename DefaultLayoutNameT = Aws::String>
+  LayoutConfiguration& WithDefaultLayoutName(DefaultLayoutNameT&& value) {
+    SetDefaultLayoutName(std::forward<DefaultLayoutNameT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_defaultLayout;
+
+  Aws::String m_defaultLayoutName;
   bool m_defaultLayoutHasBeenSet = false;
+  bool m_defaultLayoutNameHasBeenSet = false;
 };
 
 }  // namespace Model

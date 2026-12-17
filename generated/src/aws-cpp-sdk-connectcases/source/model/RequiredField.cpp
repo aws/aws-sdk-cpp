@@ -22,6 +22,10 @@ RequiredField& RequiredField::operator=(JsonView jsonValue) {
     m_fieldId = jsonValue.GetString("fieldId");
     m_fieldIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("name")) {
+    m_name = jsonValue.GetString("name");
+    m_nameHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue RequiredField::Jsonize() const {
 
   if (m_fieldIdHasBeenSet) {
     payload.WithString("fieldId", m_fieldId);
+  }
+
+  if (m_nameHasBeenSet) {
+    payload.WithString("name", m_name);
   }
 
   return payload;

@@ -30,7 +30,8 @@ class AcquireRoleResult {
 
   ///@{
   /**
-   * <p>A structure that contains details about the IAM role that was created.</p>
+   * <p>A structure that contains details about the IAM role that
+   * <code>AcquireRole</code> created or returned.</p>
    */
   inline const Role& GetRole() const { return m_role; }
   template <typename RoleT = Role>

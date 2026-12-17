@@ -21,7 +21,7 @@ namespace Model {
 
 /**
  * <p>Contains the service details for an AgentSpace integration, including the
- * role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls
+ * role that AWS Ops Agent assumes as this AgentSpace's identity when it calls
  * linked AgentSpaces.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/AgentSpaceServiceDetails">AWS
  * API Reference</a></p>
@@ -35,8 +35,8 @@ class AgentSpaceServiceDetails {
 
   ///@{
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes
-   * as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+   * <p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as
+   * this AgentSpace's identity when it calls linked AgentSpaces.</p>
    */
   inline const Aws::String& GetAssumableRoleArn() const { return m_assumableRoleArn; }
   inline bool AssumableRoleArnHasBeenSet() const { return m_assumableRoleArnHasBeenSet; }

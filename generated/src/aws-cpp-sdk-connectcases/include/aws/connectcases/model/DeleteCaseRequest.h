@@ -6,11 +6,15 @@
 #pragma once
 #include <aws/connectcases/ConnectCasesRequest.h>
 #include <aws/connectcases/ConnectCases_EXPORTS.h>
+#include <aws/connectcases/model/IdentifierType.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace ConnectCases {
 namespace Model {
 
@@ -27,6 +31,8 @@ class DeleteCaseRequest : public ConnectCasesRequest {
   inline virtual const char* GetServiceRequestName() const override { return "DeleteCase"; }
 
   AWS_CONNECTCASES_API Aws::String SerializePayload() const override;
+
+  AWS_CONNECTCASES_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**
@@ -63,12 +69,32 @@ class DeleteCaseRequest : public ConnectCasesRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies how to read <code>caseId</code>. To identify the case by its
+   * reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+   */
+  inline IdentifierType GetIdentifierType() const { return m_identifierType; }
+  inline bool IdentifierTypeHasBeenSet() const { return m_identifierTypeHasBeenSet; }
+  inline void SetIdentifierType(IdentifierType value) {
+    m_identifierTypeHasBeenSet = true;
+    m_identifierType = value;
+  }
+  inline DeleteCaseRequest& WithIdentifierType(IdentifierType value) {
+    SetIdentifierType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_domainId;
 
   Aws::String m_caseId;
+
+  IdentifierType m_identifierType{IdentifierType::NOT_SET};
   bool m_domainIdHasBeenSet = false;
   bool m_caseIdHasBeenSet = false;
+  bool m_identifierTypeHasBeenSet = false;
 };
 
 }  // namespace Model

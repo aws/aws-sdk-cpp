@@ -12,8 +12,10 @@
 #include <aws/codedeploy/model/DeploymentCreator.h>
 #include <aws/codedeploy/model/DeploymentMode.h>
 #include <aws/codedeploy/model/DeploymentOverview.h>
+#include <aws/codedeploy/model/DeploymentPriority.h>
 #include <aws/codedeploy/model/DeploymentStatus.h>
 #include <aws/codedeploy/model/DeploymentStyle.h>
+#include <aws/codedeploy/model/DeploymentWaitInfo.h>
 #include <aws/codedeploy/model/EC2DeploymentOptions.h>
 #include <aws/codedeploy/model/ErrorInformation.h>
 #include <aws/codedeploy/model/FileExistsBehavior.h>
@@ -666,6 +668,49 @@ class DeploymentInfo {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Information about why the deployment has not started yet and which deployment
+   * it is waiting behind. Present only while the deployment's status is
+   * <code>Queued</code> and it is waiting to start. It can also be absent for a
+   * waiting deployment, when its wait details could not be read.</p>
+   */
+  inline const DeploymentWaitInfo& GetWaitInfo() const { return m_waitInfo; }
+  inline bool WaitInfoHasBeenSet() const { return m_waitInfoHasBeenSet; }
+  template <typename WaitInfoT = DeploymentWaitInfo>
+  void SetWaitInfo(WaitInfoT&& value) {
+    m_waitInfoHasBeenSet = true;
+    m_waitInfo = std::forward<WaitInfoT>(value);
+  }
+  template <typename WaitInfoT = DeploymentWaitInfo>
+  DeploymentInfo& WithWaitInfo(WaitInfoT&& value) {
+    SetWaitInfo(std::forward<WaitInfoT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The priority from the <code>CreateDeployment</code> request. Valid values are
+   * <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a
+   * priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks,
+   * for 'auto-update outdated instances' deployments, for deployments that Amazon
+   * EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation
+   * creates. It also isn't set for deployments that were created before CodeDeploy
+   * started recording the priority.</p>
+   */
+  inline DeploymentPriority GetPriority() const { return m_priority; }
+  inline bool PriorityHasBeenSet() const { return m_priorityHasBeenSet; }
+  inline void SetPriority(DeploymentPriority value) {
+    m_priorityHasBeenSet = true;
+    m_priority = value;
+  }
+  inline DeploymentInfo& WithPriority(DeploymentPriority value) {
+    SetPriority(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_applicationName;
 
@@ -730,6 +775,10 @@ class DeploymentInfo {
   AlarmConfiguration m_overrideAlarmConfiguration;
 
   EC2DeploymentOptions m_ec2DeploymentOptions;
+
+  DeploymentWaitInfo m_waitInfo;
+
+  DeploymentPriority m_priority{DeploymentPriority::NOT_SET};
   bool m_applicationNameHasBeenSet = false;
   bool m_deploymentGroupNameHasBeenSet = false;
   bool m_deploymentConfigNameHasBeenSet = false;
@@ -762,6 +811,8 @@ class DeploymentInfo {
   bool m_relatedDeploymentsHasBeenSet = false;
   bool m_overrideAlarmConfigurationHasBeenSet = false;
   bool m_ec2DeploymentOptionsHasBeenSet = false;
+  bool m_waitInfoHasBeenSet = false;
+  bool m_priorityHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -34,8 +34,8 @@ class SlackBidirectionalConfiguration {
 
   ///@{
   /**
-   * <p>IAM role ARN that AWS DevOps Agent assumes to exchange messages with your
-   * Slack workspace on behalf of this association.</p>
+   * <p>IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack
+   * workspace on behalf of this association.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }

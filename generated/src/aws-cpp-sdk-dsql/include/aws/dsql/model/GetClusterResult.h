@@ -144,8 +144,8 @@ class GetClusterResult {
 
   ///@{
   /**
-   * <p>Returns the current multi-Region cluster configuration, including witness
-   * region and linked cluster information.</p>
+   * <p>The current multi-Region cluster configuration, which includes the linked
+   * clusters and, for a cluster that has a witness Region, the witness Region.</p>
    */
   inline const MultiRegionProperties& GetMultiRegionProperties() const { return m_multiRegionProperties; }
   template <typename MultiRegionPropertiesT = MultiRegionProperties>

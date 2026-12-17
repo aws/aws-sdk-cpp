@@ -17,6 +17,7 @@ namespace ProcurementPortalNameMapper {
 
 static const int SAP_BUSINESS_NETWORK_HASH = HashingUtils::HashString("SAP_BUSINESS_NETWORK");
 static const int COUPA_HASH = HashingUtils::HashString("COUPA");
+static const int JAGGAER_HASH = HashingUtils::HashString("JAGGAER");
 static const int ZIP_HASH = HashingUtils::HashString("ZIP");
 static const int CUSTOM_HASH = HashingUtils::HashString("CUSTOM");
 
@@ -26,6 +27,8 @@ ProcurementPortalName GetProcurementPortalNameForName(const Aws::String& name) {
     return ProcurementPortalName::SAP_BUSINESS_NETWORK;
   } else if (hashCode == COUPA_HASH) {
     return ProcurementPortalName::COUPA;
+  } else if (hashCode == JAGGAER_HASH) {
+    return ProcurementPortalName::JAGGAER;
   } else if (hashCode == ZIP_HASH) {
     return ProcurementPortalName::ZIP;
   } else if (hashCode == CUSTOM_HASH) {
@@ -48,6 +51,8 @@ Aws::String GetNameForProcurementPortalName(ProcurementPortalName enumValue) {
       return "SAP_BUSINESS_NETWORK";
     case ProcurementPortalName::COUPA:
       return "COUPA";
+    case ProcurementPortalName::JAGGAER:
+      return "JAGGAER";
     case ProcurementPortalName::ZIP:
       return "ZIP";
     case ProcurementPortalName::CUSTOM:

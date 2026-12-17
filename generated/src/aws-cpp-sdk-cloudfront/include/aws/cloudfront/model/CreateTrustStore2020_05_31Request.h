@@ -68,8 +68,8 @@ class CreateTrustStore2020_05_31Request : public CloudFrontRequest {
 
   ///@{
   /**
-   * <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint
-   * to check certificate revocation status.</p>
+   * <p>A boolean. When true, performs real-time certificate revocation checks by
+   * querying the OCSP endpoint specified within the client certificate.</p>
    */
   inline bool GetUseClientCertificateOCSPEndpoint() const { return m_useClientCertificateOCSPEndpoint; }
   inline bool UseClientCertificateOCSPEndpointHasBeenSet() const { return m_useClientCertificateOCSPEndpointHasBeenSet; }

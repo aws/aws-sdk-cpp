@@ -53,7 +53,7 @@ class PrivateNetworkAccess {
 
   ///@{
   /**
-   * <p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>
+   * <p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>
    */
   inline const Aws::String& GetRuntimeRoleArn() const { return m_runtimeRoleArn; }
   inline bool RuntimeRoleArnHasBeenSet() const { return m_runtimeRoleArnHasBeenSet; }

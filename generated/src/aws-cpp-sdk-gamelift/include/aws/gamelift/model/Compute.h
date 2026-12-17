@@ -31,7 +31,8 @@ namespace Model {
  * compute type property as follows: </p> <ul> <li> <p>For managed EC2 fleets, a
  * compute is an EC2 instance.</p> </li> <li> <p>For Anywhere fleets, a compute is
  * a computing resource that you provide and is registered to the fleet.</p> </li>
- * </ul><p><h3>See Also:</h3>   <a
+ * <li> <p>For managed container fleets, a compute is a container group in the
+ * fleet. </p> </li> </ul><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/gamelift-2015-10-01/Compute">AWS
  * API Reference</a></p>
  */

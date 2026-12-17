@@ -21,8 +21,7 @@ namespace DevOpsAgent {
 namespace Model {
 
 /**
- * <p>Capability configuration for the AWS DevOps Agent.</p><p><h3>See Also:</h3>
- * <a
+ * <p>Capability configuration for the AWS Ops Agent.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/CapabilityConfiguration">AWS
  * API Reference</a></p>
  */

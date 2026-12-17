@@ -20,7 +20,8 @@ namespace ConnectCases {
 namespace Model {
 
 /**
- * <p>Object for field related information.</p><p><h3>See Also:</h3>   <a
+ * <p>Object for field related information. In a request, identify the field by
+ * <code>id</code> or <code>name</code>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/FieldItem">AWS
  * API Reference</a></p>
  */
@@ -33,7 +34,8 @@ class FieldItem {
 
   ///@{
   /**
-   * <p>Unique identifier of a field.</p>
+   * <p>Unique identifier of a field. In a request, provide <code>id</code> or
+   * <code>name</code>, not both.</p>
    */
   inline const Aws::String& GetId() const { return m_id; }
   inline bool IdHasBeenSet() const { return m_idHasBeenSet; }
@@ -48,9 +50,31 @@ class FieldItem {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The name of the field. In a request, you can provide <code>name</code>
+   * instead of <code>id</code>.</p>
+   */
+  inline const Aws::String& GetName() const { return m_name; }
+  inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
+  template <typename NameT = Aws::String>
+  void SetName(NameT&& value) {
+    m_nameHasBeenSet = true;
+    m_name = std::forward<NameT>(value);
+  }
+  template <typename NameT = Aws::String>
+  FieldItem& WithName(NameT&& value) {
+    SetName(std::forward<NameT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
+
+  Aws::String m_name;
   bool m_idHasBeenSet = false;
+  bool m_nameHasBeenSet = false;
 };
 
 }  // namespace Model

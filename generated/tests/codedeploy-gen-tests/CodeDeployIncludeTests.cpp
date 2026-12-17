@@ -68,6 +68,9 @@
 #include <aws/codedeploy/model/DeploymentMode.h>
 #include <aws/codedeploy/model/DeploymentOption.h>
 #include <aws/codedeploy/model/DeploymentOverview.h>
+#include <aws/codedeploy/model/DeploymentPriority.h>
+#include <aws/codedeploy/model/DeploymentQueue.h>
+#include <aws/codedeploy/model/DeploymentQueueStatus.h>
 #include <aws/codedeploy/model/DeploymentReadyAction.h>
 #include <aws/codedeploy/model/DeploymentReadyOption.h>
 #include <aws/codedeploy/model/DeploymentStatus.h>
@@ -75,6 +78,8 @@
 #include <aws/codedeploy/model/DeploymentTarget.h>
 #include <aws/codedeploy/model/DeploymentTargetType.h>
 #include <aws/codedeploy/model/DeploymentType.h>
+#include <aws/codedeploy/model/DeploymentWaitInfo.h>
+#include <aws/codedeploy/model/DeploymentWaitReason.h>
 #include <aws/codedeploy/model/DeploymentWaitType.h>
 #include <aws/codedeploy/model/DeregisterOnPremisesInstanceRequest.h>
 #include <aws/codedeploy/model/Diagnostics.h>

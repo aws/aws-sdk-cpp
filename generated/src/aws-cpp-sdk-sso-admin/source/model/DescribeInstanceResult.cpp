@@ -77,6 +77,14 @@ DescribeInstanceResult& DescribeInstanceResult::operator=(const Aws::AmazonWebSe
     m_permissionSetsEnabled = jsonValue.GetBool("PermissionSetsEnabled");
     m_permissionSetsEnabledHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("DelegatedAdministrators")) {
+    Aws::Utils::Array<JsonView> delegatedAdministratorsJsonList = jsonValue.GetArray("DelegatedAdministrators");
+    for (unsigned delegatedAdministratorsIndex = 0; delegatedAdministratorsIndex < delegatedAdministratorsJsonList.GetLength();
+         ++delegatedAdministratorsIndex) {
+      m_delegatedAdministrators.push_back(delegatedAdministratorsJsonList[delegatedAdministratorsIndex].AsString());
+    }
+    m_delegatedAdministratorsHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

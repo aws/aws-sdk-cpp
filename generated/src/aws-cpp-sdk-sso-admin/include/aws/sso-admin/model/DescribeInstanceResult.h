@@ -276,6 +276,34 @@ class DescribeInstanceResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The Amazon Web Services account ID of the member account that is registered
+   * as the delegated administrator for the IAM Identity Center instance. Identity
+   * Center supports one delegated administrator at a time. This field is returned
+   * only for an organization instance that has a registered delegated administrator,
+   * and only when the caller is the management account or the delegated
+   * administrator account.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetDelegatedAdministrators() const { return m_delegatedAdministrators; }
+  template <typename DelegatedAdministratorsT = Aws::Vector<Aws::String>>
+  void SetDelegatedAdministrators(DelegatedAdministratorsT&& value) {
+    m_delegatedAdministratorsHasBeenSet = true;
+    m_delegatedAdministrators = std::forward<DelegatedAdministratorsT>(value);
+  }
+  template <typename DelegatedAdministratorsT = Aws::Vector<Aws::String>>
+  DescribeInstanceResult& WithDelegatedAdministrators(DelegatedAdministratorsT&& value) {
+    SetDelegatedAdministrators(std::forward<DelegatedAdministratorsT>(value));
+    return *this;
+  }
+  template <typename DelegatedAdministratorsT = Aws::String>
+  DescribeInstanceResult& AddDelegatedAdministrators(DelegatedAdministratorsT&& value) {
+    m_delegatedAdministratorsHasBeenSet = true;
+    m_delegatedAdministrators.emplace_back(std::forward<DelegatedAdministratorsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -318,6 +346,8 @@ class DescribeInstanceResult {
 
   bool m_permissionSetsEnabled{false};
 
+  Aws::Vector<Aws::String> m_delegatedAdministrators;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_instanceArnHasBeenSet = false;
@@ -333,6 +363,7 @@ class DescribeInstanceResult {
   bool m_encryptionConfigurationDetailsHasBeenSet = false;
   bool m_networkConfigurationDetailsHasBeenSet = false;
   bool m_permissionSetsEnabledHasBeenSet = false;
+  bool m_delegatedAdministratorsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

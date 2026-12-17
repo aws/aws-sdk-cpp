@@ -31,8 +31,11 @@
 #include <aws/iam-toolbox/model/MatchedPolicy.h>
 #include <aws/iam-toolbox/model/MatchedStatement.h>
 #include <aws/iam-toolbox/model/PolicyInfo.h>
+#include <aws/iam-toolbox/model/PolicyOverride.h>
 #include <aws/iam-toolbox/model/PolicyType.h>
 #include <aws/iam-toolbox/model/StatementEffect.h>
+#include <aws/iam-toolbox/model/TestRequestAuthorizationPoliciesRequest.h>
+#include <aws/iam-toolbox/model/TestRequestAuthorizationPoliciesResult.h>
 
 using IAMToolboxIncludeTest = ::testing::Test;
 

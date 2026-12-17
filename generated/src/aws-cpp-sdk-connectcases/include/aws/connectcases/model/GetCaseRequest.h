@@ -7,12 +7,16 @@
 #include <aws/connectcases/ConnectCasesRequest.h>
 #include <aws/connectcases/ConnectCases_EXPORTS.h>
 #include <aws/connectcases/model/FieldIdentifier.h>
+#include <aws/connectcases/model/IdentifierType.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace ConnectCases {
 namespace Model {
 
@@ -29,6 +33,8 @@ class GetCaseRequest : public ConnectCasesRequest {
   inline virtual const char* GetServiceRequestName() const override { return "GetCase"; }
 
   AWS_CONNECTCASES_API Aws::String SerializePayload() const override;
+
+  AWS_CONNECTCASES_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**
@@ -68,7 +74,9 @@ class GetCaseRequest : public ConnectCasesRequest {
 
   ///@{
   /**
-   * <p>A list of unique field identifiers. </p>
+   * <p>A list of unique field identifiers. To return all fields on the case, omit
+   * this list or provide an empty list. To return all fields, you must have
+   * permission to access every field on the case.</p>
    */
   inline const Aws::Vector<FieldIdentifier>& GetFields() const { return m_fields; }
   inline bool FieldsHasBeenSet() const { return m_fieldsHasBeenSet; }
@@ -108,6 +116,23 @@ class GetCaseRequest : public ConnectCasesRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies how to read <code>caseId</code>. To identify the case by its
+   * reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+   */
+  inline IdentifierType GetIdentifierType() const { return m_identifierType; }
+  inline bool IdentifierTypeHasBeenSet() const { return m_identifierTypeHasBeenSet; }
+  inline void SetIdentifierType(IdentifierType value) {
+    m_identifierTypeHasBeenSet = true;
+    m_identifierType = value;
+  }
+  inline GetCaseRequest& WithIdentifierType(IdentifierType value) {
+    SetIdentifierType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_caseId;
 
@@ -116,10 +141,13 @@ class GetCaseRequest : public ConnectCasesRequest {
   Aws::Vector<FieldIdentifier> m_fields;
 
   Aws::String m_nextToken;
+
+  IdentifierType m_identifierType{IdentifierType::NOT_SET};
   bool m_caseIdHasBeenSet = false;
   bool m_domainIdHasBeenSet = false;
   bool m_fieldsHasBeenSet = false;
   bool m_nextTokenHasBeenSet = false;
+  bool m_identifierTypeHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -20,8 +20,8 @@ namespace ConnectCases {
 namespace Model {
 
 /**
- * <p>Represents the updated content of an SLA related item.</p><p><h3>See
- * Also:</h3>   <a
+ * <p>Contains the updated configuration, such as the new target duration, for an
+ * SLA related item on a case.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/SlaUpdateContent">AWS
  * API Reference</a></p>
  */

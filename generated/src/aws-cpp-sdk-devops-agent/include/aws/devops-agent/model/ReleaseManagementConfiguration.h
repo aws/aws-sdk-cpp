@@ -53,7 +53,7 @@ class ReleaseManagementConfiguration {
 
   ///@{
   /**
-   * <p>Specifies how AWS DevOps Agent reaches your application using a Release
+   * <p>Specifies how AWS Ops Agent reaches your application using a Release
    * Management Environment</p>
    */
   inline const NetworkAccessConfiguration& GetNetworkAccess() const { return m_networkAccess; }

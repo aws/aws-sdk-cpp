@@ -515,6 +515,7 @@
 #include <aws/cloudfront/model/SslProtocol.h>
 #include <aws/cloudfront/model/StagingDistributionDnsNames.h>
 #include <aws/cloudfront/model/StatusCodes.h>
+#include <aws/cloudfront/model/StatusReasonCode.h>
 #include <aws/cloudfront/model/StreamingDistribution.h>
 #include <aws/cloudfront/model/StreamingDistributionConfig.h>
 #include <aws/cloudfront/model/StreamingDistributionConfigWithTags.h>

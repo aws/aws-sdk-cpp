@@ -20,7 +20,7 @@ namespace DevOpsAgent {
 namespace Model {
 
 /**
- * <p>Specifies how AWS DevOps Agent reaches your application using a Release
+ * <p>Specifies how AWS Ops Agent reaches your application using a Release
  * Management Environment</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/NetworkAccessConfiguration">AWS
  * API Reference</a></p>

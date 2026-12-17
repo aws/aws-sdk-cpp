@@ -21,7 +21,7 @@ namespace DevOpsAgent {
 namespace Model {
 
 /**
- * <p>Controls the notifications that AWS DevOps Agent posts to an integration:
+ * <p>Controls the notifications that AWS Ops Agent posts to an integration:
  * whether it posts, and which investigations it posts. An association without a
  * notification policy receives every notification.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/NotificationPolicy">AWS
@@ -36,7 +36,7 @@ class NotificationPolicy {
 
   ///@{
   /**
-   * <p>Whether AWS DevOps Agent posts notifications to the integration.
+   * <p>Whether AWS Ops Agent posts notifications to the integration.
    * <code>DISABLED</code> stops investigation updates, mitigation updates, custom
    * agent notifications and triage notices. If you omit this field, notifications
    * are on.</p>

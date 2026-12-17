@@ -74,6 +74,9 @@ Aws::String UpdateDeploymentGroupRequest::SerializePayload() const {
   if (m_ec2DeploymentOptionsHasBeenSet) {
     mapSize++;
   }
+  if (m_deploymentQueueHasBeenSet) {
+    mapSize++;
+  }
   if (m_terminationHookEnabledHasBeenSet) {
     mapSize++;
   }
@@ -189,6 +192,11 @@ Aws::String UpdateDeploymentGroupRequest::SerializePayload() const {
   if (m_ec2DeploymentOptionsHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ec2DeploymentOptions"));
     m_ec2DeploymentOptions.CborEncode(encoder);
+  }
+
+  if (m_deploymentQueueHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("deploymentQueue"));
+    m_deploymentQueue.CborEncode(encoder);
   }
 
   if (m_terminationHookEnabledHasBeenSet) {

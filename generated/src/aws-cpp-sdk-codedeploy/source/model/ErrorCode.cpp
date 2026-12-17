@@ -49,6 +49,7 @@ static const int REVISION_MISSING_HASH = HashingUtils::HashString("REVISION_MISS
 static const int THROTTLED_HASH = HashingUtils::HashString("THROTTLED");
 static const int TIMEOUT_HASH = HashingUtils::HashString("TIMEOUT");
 static const int CLOUDFORMATION_STACK_FAILURE_HASH = HashingUtils::HashString("CLOUDFORMATION_STACK_FAILURE");
+static const int DEPLOYMENT_PREEMPTED_HASH = HashingUtils::HashString("DEPLOYMENT_PREEMPTED");
 
 ErrorCode GetErrorCodeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -120,6 +121,8 @@ ErrorCode GetErrorCodeForName(const Aws::String& name) {
     return ErrorCode::TIMEOUT;
   } else if (hashCode == CLOUDFORMATION_STACK_FAILURE_HASH) {
     return ErrorCode::CLOUDFORMATION_STACK_FAILURE;
+  } else if (hashCode == DEPLOYMENT_PREEMPTED_HASH) {
+    return ErrorCode::DEPLOYMENT_PREEMPTED;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -202,6 +205,8 @@ Aws::String GetNameForErrorCode(ErrorCode enumValue) {
       return "TIMEOUT";
     case ErrorCode::CLOUDFORMATION_STACK_FAILURE:
       return "CLOUDFORMATION_STACK_FAILURE";
+    case ErrorCode::DEPLOYMENT_PREEMPTED:
+      return "DEPLOYMENT_PREEMPTED";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

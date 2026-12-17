@@ -524,6 +524,20 @@ DeploymentInfo& DeploymentInfo::operator=(const std::shared_ptr<Aws::Crt::Cbor::
               else if (initialKeyStr == "ec2DeploymentOptions") {
                 m_ec2DeploymentOptions = EC2DeploymentOptions(decoder);
                 m_ec2DeploymentOptionsHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "waitInfo") {
+                m_waitInfo = DeploymentWaitInfo(decoder);
+                m_waitInfoHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "priority") {
+                auto val = decoder->PopNextTextVal();
+                if (val.has_value()) {
+                  m_priority = DeploymentPriorityMapper::GetDeploymentPriorityForName(
+                      Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+                }
+                m_priorityHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -1045,6 +1059,20 @@ DeploymentInfo& DeploymentInfo::operator=(const std::shared_ptr<Aws::Crt::Cbor::
             else if (initialKeyStr == "ec2DeploymentOptions") {
               m_ec2DeploymentOptions = EC2DeploymentOptions(decoder);
               m_ec2DeploymentOptionsHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "waitInfo") {
+              m_waitInfo = DeploymentWaitInfo(decoder);
+              m_waitInfoHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "priority") {
+              auto val = decoder->PopNextTextVal();
+              if (val.has_value()) {
+                m_priority = DeploymentPriorityMapper::GetDeploymentPriorityForName(
+                    Aws::String(reinterpret_cast<const char*>(val.value().ptr), val.value().len));
+              }
+              m_priorityHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -1155,6 +1183,12 @@ void DeploymentInfo::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_ec2DeploymentOptionsHasBeenSet) {
+    mapSize++;
+  }
+  if (m_waitInfoHasBeenSet) {
+    mapSize++;
+  }
+  if (m_priorityHasBeenSet) {
     mapSize++;
   }
 
@@ -1325,6 +1359,16 @@ void DeploymentInfo::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_ec2DeploymentOptionsHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ec2DeploymentOptions"));
     m_ec2DeploymentOptions.CborEncode(encoder);
+  }
+
+  if (m_waitInfoHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("waitInfo"));
+    m_waitInfo.CborEncode(encoder);
+  }
+
+  if (m_priorityHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("priority"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(DeploymentPriorityMapper::GetNameForDeploymentPriority(m_priority).c_str()));
   }
 }
 

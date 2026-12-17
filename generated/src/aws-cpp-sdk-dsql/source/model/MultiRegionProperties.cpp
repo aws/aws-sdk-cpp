@@ -29,6 +29,10 @@ MultiRegionProperties& MultiRegionProperties::operator=(JsonView jsonValue) {
     }
     m_clustersHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("multiRegionEnabled")) {
+    m_multiRegionEnabled = jsonValue.GetBool("multiRegionEnabled");
+    m_multiRegionEnabledHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -45,6 +49,10 @@ JsonValue MultiRegionProperties::Jsonize() const {
       clustersJsonList[clustersIndex].AsString(m_clusters[clustersIndex]);
     }
     payload.WithArray("clusters", std::move(clustersJsonList));
+  }
+
+  if (m_multiRegionEnabledHasBeenSet) {
+    payload.WithBool("multiRegionEnabled", m_multiRegionEnabled);
   }
 
   return payload;

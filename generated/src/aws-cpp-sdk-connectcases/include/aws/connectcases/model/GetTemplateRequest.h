@@ -6,11 +6,15 @@
 #pragma once
 #include <aws/connectcases/ConnectCasesRequest.h>
 #include <aws/connectcases/ConnectCases_EXPORTS.h>
+#include <aws/connectcases/model/IdentifierType.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace ConnectCases {
 namespace Model {
 
@@ -27,6 +31,8 @@ class GetTemplateRequest : public ConnectCasesRequest {
   inline virtual const char* GetServiceRequestName() const override { return "GetTemplate"; }
 
   AWS_CONNECTCASES_API Aws::String SerializePayload() const override;
+
+  AWS_CONNECTCASES_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**
@@ -63,12 +69,32 @@ class GetTemplateRequest : public ConnectCasesRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies how to read <code>templateId</code>. To identify the template by
+   * its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+   */
+  inline IdentifierType GetIdentifierType() const { return m_identifierType; }
+  inline bool IdentifierTypeHasBeenSet() const { return m_identifierTypeHasBeenSet; }
+  inline void SetIdentifierType(IdentifierType value) {
+    m_identifierTypeHasBeenSet = true;
+    m_identifierType = value;
+  }
+  inline GetTemplateRequest& WithIdentifierType(IdentifierType value) {
+    SetIdentifierType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_domainId;
 
   Aws::String m_templateId;
+
+  IdentifierType m_identifierType{IdentifierType::NOT_SET};
   bool m_domainIdHasBeenSet = false;
   bool m_templateIdHasBeenSet = false;
+  bool m_identifierTypeHasBeenSet = false;
 };
 
 }  // namespace Model

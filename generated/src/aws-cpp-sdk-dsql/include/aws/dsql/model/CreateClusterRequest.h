@@ -121,8 +121,9 @@ class CreateClusterRequest : public DSQLRequest {
 
   ///@{
   /**
-   * <p>The configuration settings when creating a multi-Region cluster, including
-   * the witness region and linked cluster properties.</p>
+   * <p>Specifies the multi-Region cluster configuration for the new cluster, such as
+   * the <code>multiRegionEnabled</code> setting, a witness Region, or a set of
+   * linked clusters. The members you provide depend on the cluster's topology.</p>
    */
   inline const MultiRegionProperties& GetMultiRegionProperties() const { return m_multiRegionProperties; }
   inline bool MultiRegionPropertiesHasBeenSet() const { return m_multiRegionPropertiesHasBeenSet; }

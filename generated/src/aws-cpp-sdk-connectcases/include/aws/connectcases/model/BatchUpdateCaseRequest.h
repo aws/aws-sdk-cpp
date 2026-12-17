@@ -78,10 +78,9 @@ class BatchUpdateCaseRequest : public ConnectCasesRequest {
   ///@{
   /**
    * <p>An array of objects, each with a <code>fieldIdentifier</code> and a
-   * <code>value</code>. You can identify each field by its ID or by its name;
-   * identifying a field by name is supported only in <code>BatchUpdateCase</code>.
-   * The same field values are applied to every case in the request. This field must
-   * be present, but can be an empty list when you provide the top-level
+   * <code>value</code>. You can identify each field by its ID or by its name. The
+   * same field values are applied to every case in the request. This field must be
+   * present, but can be an empty list when you provide the top-level
    * <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.
    * Do not include <code>title</code>, <code>status</code>, or
    * <code>customerId</code> in this list; set those values only through their

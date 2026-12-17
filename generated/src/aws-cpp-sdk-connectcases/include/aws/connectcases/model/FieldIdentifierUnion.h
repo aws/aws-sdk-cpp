@@ -20,9 +20,8 @@ namespace ConnectCases {
 namespace Model {
 
 /**
- * <p>Identifies a field by its ID or by its name. Specify only one member.
- * Identifying a field by name is supported only in
- * <code>BatchUpdateCase</code>.</p><p><h3>See Also:</h3>   <a
+ * <p>Identifies a field by its ID or by its name. Specify only one
+ * member.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/FieldIdentifierUnion">AWS
  * API Reference</a></p>
  */

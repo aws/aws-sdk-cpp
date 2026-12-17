@@ -9,6 +9,7 @@
 #include <aws/codedeploy/model/AlarmConfiguration.h>
 #include <aws/codedeploy/model/AutoRollbackConfiguration.h>
 #include <aws/codedeploy/model/BlueGreenDeploymentConfiguration.h>
+#include <aws/codedeploy/model/DeploymentQueue.h>
 #include <aws/codedeploy/model/DeploymentStyle.h>
 #include <aws/codedeploy/model/EC2DeploymentOptions.h>
 #include <aws/codedeploy/model/EC2TagFilter.h>
@@ -463,6 +464,24 @@ class CreateDeploymentGroupRequest : public CodeDeployRequest {
 
   ///@{
   /**
+   * <p>Information about deployment queuing for the deployment group.</p>
+   */
+  inline const DeploymentQueue& GetDeploymentQueue() const { return m_deploymentQueue; }
+  inline bool DeploymentQueueHasBeenSet() const { return m_deploymentQueueHasBeenSet; }
+  template <typename DeploymentQueueT = DeploymentQueue>
+  void SetDeploymentQueue(DeploymentQueueT&& value) {
+    m_deploymentQueueHasBeenSet = true;
+    m_deploymentQueue = std::forward<DeploymentQueueT>(value);
+  }
+  template <typename DeploymentQueueT = DeploymentQueue>
+  CreateDeploymentGroupRequest& WithDeploymentQueue(DeploymentQueueT&& value) {
+    SetDeploymentQueue(std::forward<DeploymentQueueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>This parameter only applies if you are using CodeDeploy with Amazon EC2 Auto
    * Scaling. For more information, see <a
    * href="https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html">Integrating
@@ -529,6 +548,8 @@ class CreateDeploymentGroupRequest : public CodeDeployRequest {
 
   EC2DeploymentOptions m_ec2DeploymentOptions;
 
+  DeploymentQueue m_deploymentQueue;
+
   bool m_terminationHookEnabled{false};
   bool m_applicationNameHasBeenSet = false;
   bool m_deploymentGroupNameHasBeenSet = false;
@@ -549,6 +570,7 @@ class CreateDeploymentGroupRequest : public CodeDeployRequest {
   bool m_onPremisesTagSetHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_ec2DeploymentOptionsHasBeenSet = false;
+  bool m_deploymentQueueHasBeenSet = false;
   bool m_terminationHookEnabledHasBeenSet = false;
 };
 

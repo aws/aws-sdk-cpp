@@ -1228,7 +1228,8 @@ class AWS_CODEDEPLOY_API CodeDeployClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
-   * <p>Attempts to stop an ongoing deployment.</p><p><h3>See Also:</h3>   <a
+   * <p>Attempts to stop an ongoing deployment, or a deployment that is waiting to
+   * start.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/codedeploy-2014-10-06/StopDeployment">AWS
    * API Reference</a></p>
    */

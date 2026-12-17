@@ -7,11 +7,15 @@
 #include <aws/connectcases/ConnectCasesRequest.h>
 #include <aws/connectcases/ConnectCases_EXPORTS.h>
 #include <aws/connectcases/model/FieldAttributes.h>
+#include <aws/connectcases/model/IdentifierType.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
 #include <utility>
 
 namespace Aws {
+namespace Http {
+class URI;
+}  // namespace Http
 namespace ConnectCases {
 namespace Model {
 
@@ -28,6 +32,8 @@ class UpdateFieldRequest : public ConnectCasesRequest {
   inline virtual const char* GetServiceRequestName() const override { return "UpdateField"; }
 
   AWS_CONNECTCASES_API Aws::String SerializePayload() const override;
+
+  AWS_CONNECTCASES_API void AddQueryStringParameters(Aws::Http::URI& uri) const override;
 
   ///@{
   /**
@@ -118,6 +124,23 @@ class UpdateFieldRequest : public ConnectCasesRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Specifies how to read <code>fieldId</code>. To identify the field by its
+   * name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+   */
+  inline IdentifierType GetIdentifierType() const { return m_identifierType; }
+  inline bool IdentifierTypeHasBeenSet() const { return m_identifierTypeHasBeenSet; }
+  inline void SetIdentifierType(IdentifierType value) {
+    m_identifierTypeHasBeenSet = true;
+    m_identifierType = value;
+  }
+  inline UpdateFieldRequest& WithIdentifierType(IdentifierType value) {
+    SetIdentifierType(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_domainId;
 
@@ -128,11 +151,14 @@ class UpdateFieldRequest : public ConnectCasesRequest {
   Aws::String m_description;
 
   FieldAttributes m_attributes;
+
+  IdentifierType m_identifierType{IdentifierType::NOT_SET};
   bool m_domainIdHasBeenSet = false;
   bool m_fieldIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_attributesHasBeenSet = false;
+  bool m_identifierTypeHasBeenSet = false;
 };
 
 }  // namespace Model

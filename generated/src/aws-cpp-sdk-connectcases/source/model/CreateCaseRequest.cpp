@@ -43,5 +43,21 @@ Aws::String CreateCaseRequest::SerializePayload() const {
     payload.WithObject("tags", std::move(tagsJsonMap));
   }
 
+  if (m_customerIdHasBeenSet) {
+    payload.WithString("customerId", m_customerId);
+  }
+
+  if (m_titleHasBeenSet) {
+    payload.WithString("title", m_title);
+  }
+
+  if (m_statusHasBeenSet) {
+    payload.WithString("status", m_status);
+  }
+
+  if (m_templateNameHasBeenSet) {
+    payload.WithString("templateName", m_templateName);
+  }
+
   return payload.View().WriteReadable();
 }

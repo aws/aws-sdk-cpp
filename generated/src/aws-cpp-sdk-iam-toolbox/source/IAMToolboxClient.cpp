@@ -22,6 +22,7 @@
 #include <aws/iam-toolbox/IAMToolboxErrorMarshaller.h>
 #include <aws/iam-toolbox/model/GetRequestAuthorizationDetailsRequest.h>
 #include <aws/iam-toolbox/model/GetRequestAuthorizationPolicyRequest.h>
+#include <aws/iam-toolbox/model/TestRequestAuthorizationPoliciesRequest.h>
 #include <smithy/tracing/TracingUtils.h>
 
 using namespace Aws;
@@ -219,4 +220,24 @@ GetRequestAuthorizationPolicyOutcome IAMToolboxClient::GetRequestAuthorizationPo
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
   return result.IsSuccess() ? GetRequestAuthorizationPolicyOutcome(result.GetResultWithOwnership())
                             : GetRequestAuthorizationPolicyOutcome(std::move(result.GetError()));
+}
+
+TestRequestAuthorizationPoliciesOutcome IAMToolboxClient::TestRequestAuthorizationPolicies(
+    const TestRequestAuthorizationPoliciesRequest& request) const {
+  if (!request.AuthorizationIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("TestRequestAuthorizationPolicies", "Required field: AuthorizationId, is not set");
+    return TestRequestAuthorizationPoliciesOutcome(Aws::Client::AWSError<IAMToolboxErrors>(
+        IAMToolboxErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AuthorizationId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/authorization-details/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetAuthorizationId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/test");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? TestRequestAuthorizationPoliciesOutcome(result.GetResultWithOwnership())
+                            : TestRequestAuthorizationPoliciesOutcome(std::move(result.GetError()));
 }

@@ -106,8 +106,8 @@ class SlaConfiguration {
 
   ///@{
   /**
-   * <p>Represents a list of target field values for the fieldId specified in
-   * SlaConfiguration.</p>
+   * <p>The target field values of the SLA, in the order they were provided. The SLA
+   * is met when the field reaches any one of these values.</p>
    */
   inline const Aws::Vector<FieldValueUnion>& GetTargetFieldValues() const { return m_targetFieldValues; }
   inline bool TargetFieldValuesHasBeenSet() const { return m_targetFieldValuesHasBeenSet; }

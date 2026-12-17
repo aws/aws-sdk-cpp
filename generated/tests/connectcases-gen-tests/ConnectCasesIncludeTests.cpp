@@ -140,6 +140,7 @@
 #include <aws/connectcases/model/GetTemplateRequest.h>
 #include <aws/connectcases/model/GetTemplateResult.h>
 #include <aws/connectcases/model/HiddenCaseRule.h>
+#include <aws/connectcases/model/IdentifierType.h>
 #include <aws/connectcases/model/InternalServerException.h>
 #include <aws/connectcases/model/LayoutConfiguration.h>
 #include <aws/connectcases/model/LayoutContent.h>

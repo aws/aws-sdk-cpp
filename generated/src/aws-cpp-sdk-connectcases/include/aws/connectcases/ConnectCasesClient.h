@@ -27,6 +27,12 @@ namespace ConnectCases {
  * the outcome. For more information, see <a
  * href="https://docs.aws.amazon.com/connect/latest/adminguide/cases.html">Connect
  * Customer Cases</a> in the <i>Connect Customer Administrator Guide</i>.</p>
+ * <p>Some operations accept a name in place of an ID. You can use the name of a
+ * field, template, layout, or case rule, or the reference ID of a case. Cases
+ * finds the ID for the name before it checks permissions.</p> <p>Cases checks
+ * permissions on the resource ID, not on the name. Your IAM policies and tag
+ * conditions apply the same way as when you send the ID. For example, to use a
+ * field by its name, you need permission on that field's ID.</p>
  */
 class AWS_CONNECTCASES_API ConnectCasesClient : public Aws::Client::AWSJsonClient,
                                                 public Aws::Client::ClientWithAsyncTemplateMethods<ConnectCasesClient>,
@@ -279,14 +285,19 @@ class AWS_CONNECTCASES_API ConnectCasesClient : public Aws::Client::AWSJsonClien
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a>
    * permission on the user ARN that you provide.</p>  <p>Creates a case in
    * the specified Cases domain. Case system and custom fields are taken as an array
-   * id/value pairs with a declared data types.</p> <p>When creating a case from a
-   * template that has tag propagation configurations, the specified tags are
-   * automatically applied to the case.</p> <p>The following field is always required
-   * when creating a case:</p> <ul> <li> <p> <code>title</code> </p> </li> </ul>
-   * <p>The following field may be required depending on the template
-   * configuration:</p> <ul> <li> <p> <code>customer_id</code> - Required only if the
-   * template's <code>requiredFields</code> list includes <code>customer_id</code>.
-   * When required, provide the full customer profile ARN in this format:
+   * id/value pairs with a declared data types.</p> <p>You can also set the title,
+   * status, and customer profile of the case through the top-level
+   * <code>title</code>, <code>status</code>, and <code>customerId</code> parameters.
+   * Don't set the same value both at the top level and in <code>fields</code>.</p>
+   * <p>When creating a case from a template that has tag propagation configurations,
+   * the specified tags are automatically applied to the case.</p> <p>The following
+   * field is always required when creating a case:</p> <ul> <li> <p>
+   * <code>title</code> - Provide it in <code>fields</code> or through the top-level
+   * <code>title</code> parameter.</p> </li> </ul> <p>The following field may be
+   * required depending on the template configuration:</p> <ul> <li> <p>
+   * <code>customer_id</code> - Required only if the template's
+   * <code>requiredFields</code> list includes <code>customer_id</code>. When
+   * required, provide the full customer profile ARN in this format:
    * <code>arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID</code>.
    * When not required, the field is optional and can be omitted, added, changed, or
    * removed after case creation.</p> </li> </ul></p><p><h3>See Also:</h3>   <a
@@ -434,11 +445,9 @@ class AWS_CONNECTCASES_API ConnectCasesClient : public Aws::Client::AWSJsonClien
 
   /**
    * <p>Creates a related item (comments, tasks, and contacts) and associates it with
-   * a case.</p> <p>There's a quota for the number of fields allowed in a Custom type
-   * related item. See <a
-   * href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
-   * Customer Cases quotas</a>.</p> <p>There's a quota for the number of SLAs that
-   * can be attached to a case. See <a
+   * a case.</p> <p>There are quotas for the number of fields that you can add to a
+   * Custom type related item and for the number of service level agreements (SLAs)
+   * that you can attach to a case. See <a
    * href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
    * Customer Cases quotas</a>.</p> <p> <b>Use cases</b> </p> <p>Following are
    * examples of related items that you may want to associate with a case:</p> <ul>
@@ -769,8 +778,10 @@ class AWS_CONNECTCASES_API ConnectCasesClient : public Aws::Client::AWSJsonClien
   }
 
   /**
-   * <p>Returns information about a specific case if it exists. </p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Returns information about a specific case if it exists. </p> <p>To return all
+   * fields on the case, omit <code>fields</code> or provide an empty list. For a
+   * case with many fields, the response can be large. If you need only some fields,
+   * list them in <code>fields</code>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/GetCase">AWS
    * API Reference</a></p>
    */
@@ -1446,9 +1457,12 @@ class AWS_CONNECTCASES_API ConnectCasesClient : public Aws::Client::AWSJsonClien
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a>
    * permission on the user ARN that you provide.</p>  <p>Updates the values
    * of fields on a case. Fields to be updated are received as an array of id/value
-   * pairs identical to the <code>CreateCase</code> input.</p> <p>If the case is the
-   * secondary case of a merge that is running, the request fails with a
-   * <code>ConflictException</code>. For more information, see <a
+   * pairs identical to the <code>CreateCase</code> input.</p> <p>You can also update
+   * the title, status, and customer profile of the case through the top-level
+   * <code>title</code>, <code>status</code>, and <code>customerId</code> parameters.
+   * Don't set the same value both at the top level and in <code>fields</code>.</p>
+   * <p>If the case is the secondary case of a merge that is running, the request
+   * fails with a <code>ConflictException</code>. For more information, see <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p>
    * <p>If the action is successful, the service sends back an HTTP 200 response with
    * an empty HTTP body.</p></p><p><h3>See Also:</h3>   <a
@@ -1568,13 +1582,14 @@ class AWS_CONNECTCASES_API ConnectCasesClient : public Aws::Client::AWSJsonClien
    * Custom type related item. See <a
    * href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
    * Customer Cases quotas</a>.</p> </li> <li> <p> <b>Sla</b> - Update the target
-   * duration (<code>targetSlaMinutes</code>) of an SLA. The new deadline is counted
-   * from when the SLA was created. The SLA status is recalculated against the new
-   * deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met
-   * or NotMet.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li>
-   * <p>When updating a Custom related item, all existing and new fields, and their
-   * associated values should be included in the request. Fields not included as part
-   * of this request will be removed.</p> </li> <li> <p>If you provide a value for
+   * duration (<code>targetSlaMinutes</code>) of an SLA. The new deadline counts from
+   * the SLA's creation time, not from when you make the update. When you update the
+   * SLA, Cases recalculates its status against the new deadline: an open SLA becomes
+   * Active or Overdue, and a completed SLA becomes Met or NotMet.</p> </li> </ul>
+   * <p> <b>Important things to know</b> </p> <ul> <li> <p>When updating a Custom
+   * related item, all existing and new fields, and their associated values should be
+   * included in the request. Fields not included as part of this request will be
+   * removed.</p> </li> <li> <p>If you provide a value for
    * <code>performedBy.userArn</code>, you must also have <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a>
    * permission on the ARN of the user that you provide.</p> </li> <li> <p> <a

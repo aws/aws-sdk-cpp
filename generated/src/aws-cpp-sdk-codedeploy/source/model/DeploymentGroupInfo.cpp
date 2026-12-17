@@ -398,6 +398,11 @@ DeploymentGroupInfo& DeploymentGroupInfo::operator=(const std::shared_ptr<Aws::C
                 m_ec2DeploymentOptionsHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "deploymentQueue") {
+                m_deploymentQueue = DeploymentQueue(decoder);
+                m_deploymentQueueHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "terminationHookEnabled") {
                 auto val = decoder->PopNextBooleanVal();
                 if (val.has_value()) {
@@ -799,6 +804,11 @@ DeploymentGroupInfo& DeploymentGroupInfo::operator=(const std::shared_ptr<Aws::C
               m_ec2DeploymentOptionsHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "deploymentQueue") {
+              m_deploymentQueue = DeploymentQueue(decoder);
+              m_deploymentQueueHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "terminationHookEnabled") {
               auto val = decoder->PopNextBooleanVal();
               if (val.has_value()) {
@@ -888,6 +898,9 @@ void DeploymentGroupInfo::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const
     mapSize++;
   }
   if (m_ec2DeploymentOptionsHasBeenSet) {
+    mapSize++;
+  }
+  if (m_deploymentQueueHasBeenSet) {
     mapSize++;
   }
   if (m_terminationHookEnabledHasBeenSet) {
@@ -1025,6 +1038,11 @@ void DeploymentGroupInfo::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const
   if (m_ec2DeploymentOptionsHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ec2DeploymentOptions"));
     m_ec2DeploymentOptions.CborEncode(encoder);
+  }
+
+  if (m_deploymentQueueHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("deploymentQueue"));
+    m_deploymentQueue.CborEncode(encoder);
   }
 
   if (m_terminationHookEnabledHasBeenSet) {

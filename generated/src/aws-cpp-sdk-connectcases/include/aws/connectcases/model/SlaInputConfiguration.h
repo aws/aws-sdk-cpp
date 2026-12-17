@@ -91,9 +91,29 @@ class SlaInputConfiguration {
 
   ///@{
   /**
+   * <p>The name of the field that the SLA tracks. You can provide
+   * <code>fieldName</code> instead of <code>fieldId</code>, but not both.</p>
+   */
+  inline const Aws::String& GetFieldName() const { return m_fieldName; }
+  inline bool FieldNameHasBeenSet() const { return m_fieldNameHasBeenSet; }
+  template <typename FieldNameT = Aws::String>
+  void SetFieldName(FieldNameT&& value) {
+    m_fieldNameHasBeenSet = true;
+    m_fieldName = std::forward<FieldNameT>(value);
+  }
+  template <typename FieldNameT = Aws::String>
+  SlaInputConfiguration& WithFieldName(FieldNameT&& value) {
+    SetFieldName(std::forward<FieldNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Represents a list of target field values for the fieldId specified in
    * SlaInputConfiguration. The SLA is considered met if any one of these target
-   * field values matches the actual field value.</p>
+   * field values matches the actual field value. You can specify up to 50 values.
+   * Each value must be an option of the field.</p>
    */
   inline const Aws::Vector<FieldValueUnion>& GetTargetFieldValues() const { return m_targetFieldValues; }
   inline bool TargetFieldValuesHasBeenSet() const { return m_targetFieldValuesHasBeenSet; }
@@ -137,12 +157,15 @@ class SlaInputConfiguration {
 
   Aws::String m_fieldId;
 
+  Aws::String m_fieldName;
+
   Aws::Vector<FieldValueUnion> m_targetFieldValues;
 
   long long m_targetSlaMinutes{0};
   bool m_nameHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_fieldIdHasBeenSet = false;
+  bool m_fieldNameHasBeenSet = false;
   bool m_targetFieldValuesHasBeenSet = false;
   bool m_targetSlaMinutesHasBeenSet = false;
 };

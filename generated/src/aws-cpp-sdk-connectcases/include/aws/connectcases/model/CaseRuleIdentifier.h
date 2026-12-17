@@ -20,8 +20,8 @@ namespace ConnectCases {
 namespace Model {
 
 /**
- * <p>Object containing case rule identifier information.</p><p><h3>See Also:</h3>
- * <a
+ * <p>Object containing case rule identifier information. Identify the case rule by
+ * <code>id</code> or <code>name</code>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/CaseRuleIdentifier">AWS
  * API Reference</a></p>
  */
@@ -34,7 +34,8 @@ class CaseRuleIdentifier {
 
   ///@{
   /**
-   * <p>Unique identifier of a case rule.</p>
+   * <p>Unique identifier of a case rule. Provide <code>id</code> or
+   * <code>name</code>, not both.</p>
    */
   inline const Aws::String& GetId() const { return m_id; }
   inline bool IdHasBeenSet() const { return m_idHasBeenSet; }
@@ -49,9 +50,31 @@ class CaseRuleIdentifier {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The name of the case rule. You can provide <code>name</code> instead of
+   * <code>id</code>.</p>
+   */
+  inline const Aws::String& GetName() const { return m_name; }
+  inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
+  template <typename NameT = Aws::String>
+  void SetName(NameT&& value) {
+    m_nameHasBeenSet = true;
+    m_name = std::forward<NameT>(value);
+  }
+  template <typename NameT = Aws::String>
+  CaseRuleIdentifier& WithName(NameT&& value) {
+    SetName(std::forward<NameT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_id;
+
+  Aws::String m_name;
   bool m_idHasBeenSet = false;
+  bool m_nameHasBeenSet = false;
 };
 
 }  // namespace Model

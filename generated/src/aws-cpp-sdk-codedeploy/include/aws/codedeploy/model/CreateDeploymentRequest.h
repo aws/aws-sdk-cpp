@@ -9,6 +9,7 @@
 #include <aws/codedeploy/model/AlarmConfiguration.h>
 #include <aws/codedeploy/model/AutoRollbackConfiguration.h>
 #include <aws/codedeploy/model/DeploymentMode.h>
+#include <aws/codedeploy/model/DeploymentPriority.h>
 #include <aws/codedeploy/model/EC2DeploymentOptions.h>
 #include <aws/codedeploy/model/FileExistsBehavior.h>
 #include <aws/codedeploy/model/RevisionLocation.h>
@@ -327,6 +328,34 @@ class CreateDeploymentRequest : public CodeDeployRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The priority of the deployment. Valid values are <code>NORMAL</code> and
+   * <code>EXPEDITED</code>. Values are case-sensitive. If you don't specify a
+   * priority, <code>NORMAL</code> is used. Any other value is rejected with an
+   * <code>InvalidInputException</code>.</p> <p>To create an <code>EXPEDITED</code>
+   * deployment on any deployment group, you need permission for
+   * <code>codedeploy:StopDeployment</code> on that deployment group, because an
+   * expedited deployment can stop a waiting deployment. Without it, the request
+   * fails with an <code>AccessDeniedException</code>.</p> <p>On a deployment group
+   * that uses deployment queuing, an <code>EXPEDITED</code> deployment replaces the
+   * deployment that is waiting, regardless of who created it. The replaced
+   * deployment ends with status <code>Stopped</code> and error code
+   * <code>DEPLOYMENT_PREEMPTED</code>. Rollbacks are never replaced. On other
+   * deployment groups, the priority has no effect.</p>
+   */
+  inline DeploymentPriority GetPriority() const { return m_priority; }
+  inline bool PriorityHasBeenSet() const { return m_priorityHasBeenSet; }
+  inline void SetPriority(DeploymentPriority value) {
+    m_priorityHasBeenSet = true;
+    m_priority = value;
+  }
+  inline CreateDeploymentRequest& WithPriority(DeploymentPriority value) {
+    SetPriority(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_applicationName;
 
@@ -353,6 +382,8 @@ class CreateDeploymentRequest : public CodeDeployRequest {
   AlarmConfiguration m_overrideAlarmConfiguration;
 
   EC2DeploymentOptions m_ec2DeploymentOptions;
+
+  DeploymentPriority m_priority{DeploymentPriority::NOT_SET};
   bool m_applicationNameHasBeenSet = false;
   bool m_deploymentGroupNameHasBeenSet = false;
   bool m_revisionHasBeenSet = false;
@@ -366,6 +397,7 @@ class CreateDeploymentRequest : public CodeDeployRequest {
   bool m_deploymentModeHasBeenSet = false;
   bool m_overrideAlarmConfigurationHasBeenSet = false;
   bool m_ec2DeploymentOptionsHasBeenSet = false;
+  bool m_priorityHasBeenSet = false;
 };
 
 }  // namespace Model

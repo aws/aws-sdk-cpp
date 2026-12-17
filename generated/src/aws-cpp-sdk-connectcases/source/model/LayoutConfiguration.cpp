@@ -22,6 +22,10 @@ LayoutConfiguration& LayoutConfiguration::operator=(JsonView jsonValue) {
     m_defaultLayout = jsonValue.GetString("defaultLayout");
     m_defaultLayoutHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("defaultLayoutName")) {
+    m_defaultLayoutName = jsonValue.GetString("defaultLayoutName");
+    m_defaultLayoutNameHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue LayoutConfiguration::Jsonize() const {
 
   if (m_defaultLayoutHasBeenSet) {
     payload.WithString("defaultLayout", m_defaultLayout);
+  }
+
+  if (m_defaultLayoutNameHasBeenSet) {
+    payload.WithString("defaultLayoutName", m_defaultLayoutName);
   }
 
   return payload;

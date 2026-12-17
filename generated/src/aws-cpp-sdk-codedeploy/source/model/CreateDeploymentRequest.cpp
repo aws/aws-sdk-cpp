@@ -56,6 +56,9 @@ Aws::String CreateDeploymentRequest::SerializePayload() const {
   if (m_ec2DeploymentOptionsHasBeenSet) {
     mapSize++;
   }
+  if (m_priorityHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -123,6 +126,11 @@ Aws::String CreateDeploymentRequest::SerializePayload() const {
   if (m_ec2DeploymentOptionsHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("ec2DeploymentOptions"));
     m_ec2DeploymentOptions.CborEncode(encoder);
+  }
+
+  if (m_priorityHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("priority"));
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString(DeploymentPriorityMapper::GetNameForDeploymentPriority(m_priority).c_str()));
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

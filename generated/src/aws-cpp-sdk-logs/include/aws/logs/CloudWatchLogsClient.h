@@ -2998,15 +2998,19 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * <code>logs:PutAccountPolicy</code> permissions.</p> </li> <li> <p>To create a
    * subscription filter policy, you must have the
    * <code>logs:PutSubscriptionFilter</code> and <code>logs:PutAccountPolicy</code>
-   * permissions.</p> </li> <li> <p>To create a transformer policy, you must have the
-   * <code>logs:PutTransformer</code> and <code>logs:PutAccountPolicy</code>
-   * permissions.</p> </li> <li> <p>To create a field index policy, you must have the
+   * permissions. For a policy that delivers to an OpenTelemetry Protocol (OTLP)
+   * endpoint, you must also have <code>secretsmanager:GetSecretValue</code>
+   * permission on the secret that the policy references. You must also have
+   * <code>kms:Decrypt</code> permission on its key. If you can't read the secret,
+   * the request fails with <code>AccessDeniedException</code>.</p> </li> <li> <p>To
+   * create a transformer policy, you must have the <code>logs:PutTransformer</code>
+   * and <code>logs:PutAccountPolicy</code> permissions.</p> </li> <li> <p>To create
+   * a field index policy, you must have the <code>logs:PutIndexPolicy</code> and
+   * <code>logs:PutAccountPolicy</code> permissions.</p> </li> <li> <p>To configure
+   * facets for field index policies, you must have the
    * <code>logs:PutIndexPolicy</code> and <code>logs:PutAccountPolicy</code>
-   * permissions.</p> </li> <li> <p>To configure facets for field index policies, you
-   * must have the <code>logs:PutIndexPolicy</code> and
-   * <code>logs:PutAccountPolicy</code> permissions.</p> </li> <li> <p>To create a
-   * metric extraction policy, you must have the
-   * <code>logs:PutMetricExtractionPolicy</code> and
+   * permissions.</p> </li> <li> <p>To create a metric extraction policy, you must
+   * have the <code>logs:PutMetricExtractionPolicy</code> and
    * <code>logs:PutAccountPolicy</code> permissions.</p> </li> <li> <p>To create a
    * retention policy, you must have the <code>logs:PutRetentionPolicy</code> and
    * <code>logs:PutAccountPolicy</code> permissions. A dry run requires the same
@@ -3047,11 +3051,12 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * account-level data protection policy, then the two policies are cumulative. Any
    * sensitive term specified in either policy is masked.</p> <p> <b>Subscription
    * filter policy</b> </p> <p>A subscription filter policy sets up a real-time feed
-   * of log events from CloudWatch Logs to other Amazon Web Services services.
-   * Account-level subscription filter policies apply to both existing log groups and
-   * log groups that are created later in this account. Supported destinations are
-   * Kinesis Data Streams, Firehose, and Lambda. When log events are sent to the
-   * receiving service, they are Base64 encoded and compressed with the GZIP
+   * of log events from CloudWatch Logs to other Amazon Web Services services or to
+   * an OTLP endpoint. Account-level subscription filter policies apply to both
+   * existing log groups and log groups that are created later in this account.
+   * CloudWatch Logs Base64 encodes log events and compresses them with the GZIP
+   * format before it sends them to an Amazon Web Services destination. For an OTLP
+   * endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP
    * format.</p> <p>The following destinations are supported for subscription
    * filters:</p> <ul> <li> <p>An Kinesis Data Streams data stream in the same
    * account as the subscription policy, for same-account delivery.</p> </li> <li>
@@ -3061,26 +3066,29 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * logical destination in a different account created with <a
    * href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html">PutDestination</a>,
    * for cross-account delivery. Kinesis Data Streams and Firehose are supported as
-   * logical destinations.</p> </li> </ul> <p>Each account can have one account-level
-   * subscription filter policy per Region. If you are updating an existing filter,
-   * you must specify the correct name in <code>PolicyName</code>. To perform a
-   * <code>PutAccountPolicy</code> subscription filter operation for any destination
-   * except a Lambda function, you must also have the <code>iam:PassRole</code>
-   * permission.</p> <p> <b>Transformer policy</b> </p> <p>Creates or updates a
-   * <i>log transformer policy</i> for your account. You use log transformers to
-   * transform log events into a different format, making them easier for you to
-   * process and analyze. You can also transform logs from different sources into
-   * standardized formats that contain relevant, source-specific information. After
-   * you have created a transformer, CloudWatch Logs performs this transformation at
-   * the time of log ingestion. You can then refer to the transformed versions of the
-   * logs during operations such as querying with CloudWatch Logs Insights or
-   * creating metric filters or subscription filters.</p> <p>You can also use a
-   * transformer to copy metadata from metadata keys into the log events themselves.
-   * This metadata can include log group name, log stream name, account ID and
-   * Region.</p> <p>A transformer for a log group is a series of processors, where
-   * each processor applies one type of transformation to the log events ingested
-   * into this log group. For more information about the available processors to use
-   * in a transformer, see <a
+   * logical destinations.</p> </li> <li> <p>An HTTPS endpoint that accepts OTLP
+   * data, such as a third-party observability platform. Specify it with
+   * <code>OtlpDestination</code> instead of <code>DestinationArn</code>.</p> </li>
+   * </ul> <p>Each account can have one account-level subscription filter policy per
+   * Region. If you are updating an existing filter, you must specify the correct
+   * name in <code>PolicyName</code>. To perform a <code>PutAccountPolicy</code>
+   * subscription filter operation for any destination except a Lambda function or an
+   * OTLP endpoint, you must also have the <code>iam:PassRole</code> permission.</p>
+   * <p> <b>Transformer policy</b> </p> <p>Creates or updates a <i>log transformer
+   * policy</i> for your account. You use log transformers to transform log events
+   * into a different format, making them easier for you to process and analyze. You
+   * can also transform logs from different sources into standardized formats that
+   * contain relevant, source-specific information. After you have created a
+   * transformer, CloudWatch Logs performs this transformation at the time of log
+   * ingestion. You can then refer to the transformed versions of the logs during
+   * operations such as querying with CloudWatch Logs Insights or creating metric
+   * filters or subscription filters.</p> <p>You can also use a transformer to copy
+   * metadata from metadata keys into the log events themselves. This metadata can
+   * include log group name, log stream name, account ID and Region.</p> <p>A
+   * transformer for a log group is a series of processors, where each processor
+   * applies one type of transformation to the log events ingested into this log
+   * group. For more information about the available processors to use in a
+   * transformer, see <a
    * href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
    * Processors that you can use</a>.</p> <p>Having log events in standardized format
    * enables visibility across your applications for your log analysis, reporting,
@@ -4056,7 +4064,9 @@ class AWS_CLOUDWATCHLOGS_API CloudWatchLogsClient : public Aws::Client::AWSJsonC
    * permission. For an OTLP endpoint, you don't need <code>iam:PassRole</code>.
    * Instead, you must also have permission to read the secret referenced in
    * <code>otlpDestination</code>: <code>secretsmanager:GetSecretValue</code> on the
-   * secret and <code>kms:Decrypt</code> on its key.</p><p><h3>See Also:</h3>   <a
+   * secret and <code>kms:Decrypt</code> on its key. If you can't read the secret,
+   * the request fails with <code>AccessDeniedException</code>.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutSubscriptionFilter">AWS
    * API Reference</a></p>
    */

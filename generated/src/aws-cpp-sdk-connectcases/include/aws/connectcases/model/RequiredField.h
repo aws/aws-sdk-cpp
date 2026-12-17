@@ -20,8 +20,9 @@ namespace ConnectCases {
 namespace Model {
 
 /**
- * <p>List of fields that must have a value provided to create a
- * case.</p><p><h3>See Also:</h3>   <a
+ * <p>List of fields that must have a value provided to create a case. In a
+ * request, identify the field by <code>fieldId</code> or
+ * <code>name</code>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/RequiredField">AWS
  * API Reference</a></p>
  */
@@ -34,7 +35,8 @@ class RequiredField {
 
   ///@{
   /**
-   * <p>Unique identifier of a field.</p>
+   * <p>Unique identifier of a field. In a request, provide <code>fieldId</code> or
+   * <code>name</code>, not both.</p>
    */
   inline const Aws::String& GetFieldId() const { return m_fieldId; }
   inline bool FieldIdHasBeenSet() const { return m_fieldIdHasBeenSet; }
@@ -49,9 +51,31 @@ class RequiredField {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The name of the field. In a request, you can provide <code>name</code>
+   * instead of <code>fieldId</code>.</p>
+   */
+  inline const Aws::String& GetName() const { return m_name; }
+  inline bool NameHasBeenSet() const { return m_nameHasBeenSet; }
+  template <typename NameT = Aws::String>
+  void SetName(NameT&& value) {
+    m_nameHasBeenSet = true;
+    m_name = std::forward<NameT>(value);
+  }
+  template <typename NameT = Aws::String>
+  RequiredField& WithName(NameT&& value) {
+    SetName(std::forward<NameT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_fieldId;
+
+  Aws::String m_name;
   bool m_fieldIdHasBeenSet = false;
+  bool m_nameHasBeenSet = false;
 };
 
 }  // namespace Model

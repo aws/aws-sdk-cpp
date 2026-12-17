@@ -10,6 +10,7 @@
 #include <aws/codedeploy/model/AutoScalingGroup.h>
 #include <aws/codedeploy/model/BlueGreenDeploymentConfiguration.h>
 #include <aws/codedeploy/model/ComputePlatform.h>
+#include <aws/codedeploy/model/DeploymentQueue.h>
 #include <aws/codedeploy/model/DeploymentStyle.h>
 #include <aws/codedeploy/model/EC2DeploymentOptions.h>
 #include <aws/codedeploy/model/EC2TagFilter.h>
@@ -515,6 +516,24 @@ class DeploymentGroupInfo {
 
   ///@{
   /**
+   * <p>Information about deployment queuing for the deployment group.</p>
+   */
+  inline const DeploymentQueue& GetDeploymentQueue() const { return m_deploymentQueue; }
+  inline bool DeploymentQueueHasBeenSet() const { return m_deploymentQueueHasBeenSet; }
+  template <typename DeploymentQueueT = DeploymentQueue>
+  void SetDeploymentQueue(DeploymentQueueT&& value) {
+    m_deploymentQueueHasBeenSet = true;
+    m_deploymentQueue = std::forward<DeploymentQueueT>(value);
+  }
+  template <typename DeploymentQueueT = DeploymentQueue>
+  DeploymentGroupInfo& WithDeploymentQueue(DeploymentQueueT&& value) {
+    SetDeploymentQueue(std::forward<DeploymentQueueT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Indicates whether the deployment group was configured to have CodeDeploy
    * install a termination hook into an Auto Scaling group.</p> <p>For more
    * information about the termination hook, see <a
@@ -580,6 +599,8 @@ class DeploymentGroupInfo {
 
   EC2DeploymentOptions m_ec2DeploymentOptions;
 
+  DeploymentQueue m_deploymentQueue;
+
   bool m_terminationHookEnabled{false};
   bool m_applicationNameHasBeenSet = false;
   bool m_deploymentGroupIdHasBeenSet = false;
@@ -604,6 +625,7 @@ class DeploymentGroupInfo {
   bool m_computePlatformHasBeenSet = false;
   bool m_ecsServicesHasBeenSet = false;
   bool m_ec2DeploymentOptionsHasBeenSet = false;
+  bool m_deploymentQueueHasBeenSet = false;
   bool m_terminationHookEnabledHasBeenSet = false;
 };
 

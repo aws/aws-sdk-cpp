@@ -26,6 +26,10 @@ FieldValue& FieldValue::operator=(JsonView jsonValue) {
     m_value = jsonValue.GetObject("value");
     m_valueHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("name")) {
+    m_name = jsonValue.GetString("name");
+    m_nameHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue FieldValue::Jsonize() const {
 
   if (m_valueHasBeenSet) {
     payload.WithObject("value", m_value.Jsonize());
+  }
+
+  if (m_nameHasBeenSet) {
+    payload.WithString("name", m_name);
   }
 
   return payload;

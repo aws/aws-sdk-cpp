@@ -90,14 +90,15 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>The CreateCluster API allows you to create both single-Region clusters and
-   * multi-Region clusters. With the addition of the <i>multiRegionProperties</i>
-   * parameter, you can create a cluster with witness Region support and establish
-   * peer relationships with clusters in other Regions during creation.</p>
-   * <p>Creating multi-Region clusters requires additional IAM permissions beyond
-   * those needed for single-Region clusters, as detailed in the <b>Required
-   * permissions</b> section below.</p>  <p> <b>Required permissions</b> </p>
-   * <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p>
-   * <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </dd>
+   * multi-Region clusters. Use the <i>multiRegionProperties</i> parameter to create
+   * a cluster that is part of a multi-Region cluster. A multi-Region cluster has
+   * either two peer Regions and a witness Region, or three peer Regions and no
+   * witness Region.</p>  <p>Creating multi-Region clusters requires additional
+   * IAM permissions beyond those needed for single-Region clusters, as detailed in
+   * the <b>Required permissions</b> section below.</p>  <p> <b>Required
+   * permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create
+   * a cluster.</p> <p>Resources:
+   * <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </dd>
    * <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p>
    * <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </dd>
    * <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure
@@ -525,18 +526,18 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>The <i>UpdateCluster</i> API allows you to modify both single-Region and
-   * multi-Region cluster configurations. With the <i>multiRegionProperties</i>
-   * parameter, you can set the witness Region and peer clusters of a multi-Region
-   * cluster.</p>  <p> <i>UpdateCluster</i> accepts
-   * <i>multiRegionProperties</i> when a multi-Region cluster is in the
-   * <code>PENDING_SETUP</code> state. After peering completes, <i>UpdateCluster</i>
-   * rejects any request that includes <i>multiRegionProperties</i>. To use a
-   * different witness Region or peer clusters, create a new multi-Region
-   * cluster.</p> <p>Note that updating multi-Region clusters requires additional IAM
-   * permissions beyond those needed for standard cluster updates, as detailed in the
-   * Permissions section.</p>  <p> <b>Required permissions</b> </p> <dl>
-   * <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p>
-   * <p>Resources:
+   * multi-Region cluster configurations. Use the <i>multiRegionProperties</i>
+   * parameter to set the peer clusters of a multi-Region cluster. For a cluster that
+   * has a witness Region, you can also set the witness Region.</p>  <p>
+   * <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region
+   * cluster is in the <code>PENDING_SETUP</code> state. After peering completes,
+   * <i>UpdateCluster</i> rejects any request that includes
+   * <i>multiRegionProperties</i>. To use a different witness Region or peer
+   * clusters, create a new multi-Region cluster.</p> <p>Note that updating
+   * multi-Region clusters requires additional IAM permissions beyond those needed
+   * for standard cluster updates, as detailed in the Permissions section.</p>
+   *  <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt>
+   * <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources:
    * <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
    * </code> </p> </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt>
    * <dd> <p>With this permission, you can set the cluster's recovery period. You

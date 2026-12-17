@@ -1884,9 +1884,10 @@ class AWS_GAMELIFT_API GameLiftClient : public Aws::Client::AWSRpcV2CborClient,
    * details for the requested compute resource. Depending on the fleet's compute
    * type, the result includes the following information: </p> <ul> <li> <p>For a
    * managed EC2 fleet, this operation returns information about the EC2
-   * instance.</p> </li> <li> <p>For an Anywhere fleet, this operation returns
-   * information about the registered compute.</p> </li> </ul><p><h3>See Also:</h3>
-   * <a
+   * instance.</p> </li> <li> <p>For a managed container fleet, this operation
+   * returns information about the container group and the instance it's running
+   * on.</p> </li> <li> <p>For an Anywhere fleet, this operation returns information
+   * about the registered compute.</p> </li> </ul><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/gamelift-2015-10-01/DescribeCompute">AWS
    * API Reference</a></p>
    */
@@ -3203,7 +3204,11 @@ class AWS_GAMELIFT_API GameLiftClient : public Aws::Client::AWSRpcV2CborClient,
    * details, see <a
    * href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli">
    * Starting a session (CLI)</a> in the <i>Amazon EC2 Systems Manager User
-   * Guide</i>.</p> </li> </ul><p><h3>See Also:</h3>   <a
+   * Guide</i>.</p> </li> <li> <p>With a managed container fleet, use these
+   * credentials and the target value with SSM to connect to the fleet instance with
+   * the container group. When connected to the instance, use Docker commands to
+   * interact with the container using the container name and runtime ID.</p> </li>
+   * </ul><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/gamelift-2015-10-01/GetComputeAccess">AWS
    * API Reference</a></p>
    */
@@ -3244,7 +3249,12 @@ class AWS_GAMELIFT_API GameLiftClient : public Aws::Client::AWSRpcV2CborClient,
    * auth token retrieval and refresh is handled automatically for any compute where
    * the Agent is running. If you're not using the Agent, create a mechanism to
    * retrieve and refresh auth tokens for computes that are running game server
-   * processes.</p> </li> </ul> <p> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * processes.</p> </li> <li> <p>For managed container fleets, if you're using the
+   * Amazon GameLift Servers Agent, auth token retrieval and refresh is handled
+   * automatically for any container or Anywhere compute where the Agent is running.
+   * If you're not using the Agent, use the alternative authentication method instead
+   * of using this operation.</p> </li> </ul> <p> <b>Learn more</b> </p> <ul> <li>
+   * <p> <a
    * href="https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-creating-anywhere.html">Create
    * an Anywhere fleet</a> </p> </li> <li> <p> <a
    * href="https://docs.aws.amazon.com/gamelift/latest/developerguide/integration-testing.html">Test
@@ -3485,16 +3495,22 @@ class AWS_GAMELIFT_API GameLiftClient : public Aws::Client::AWSRpcV2CborClient,
    * set of sequential pages.</p> <p> <b>Request options</b> </p> <ul> <li>
    * <p>Retrieve a list of all computes in a fleet. Specify a fleet ID. </p> </li>
    * <li> <p>Retrieve a list of all computes in a specific fleet location. Specify a
-   * fleet ID and location.</p> </li> </ul> <p> <b>Results</b> </p> <p>If successful,
-   * this operation returns information on a set of computes. Depending on the type
-   * of fleet, the result includes the following information: </p> <ul> <li> <p>For a
+   * fleet ID and location.</p> </li> <li> <p>Retrieve a list of managed container
+   * fleets based on compute status. Specify a fleet ID, status, and (optionally)
+   * location.</p> </li> </ul> <p> <b>Results</b> </p> <p>If successful, this
+   * operation returns information on a set of computes. Depending on the type of
+   * fleet, the result includes the following information: </p> <ul> <li> <p>For a
    * managed EC2 fleet (compute type <code>EC2</code>), this operation returns
    * information about the EC2 instance. Compute names are EC2 instance IDs.</p>
    * </li> <li> <p>For an Anywhere fleet (compute type <code>ANYWHERE</code>), this
    * operation returns compute names and details from when the compute was registered
    * with <code>RegisterCompute</code>. This includes
    * <code>GameLiftServiceSdkEndpoint</code> or
-   * <code>GameLiftAgentEndpoint</code>.</p> </li> </ul><p><h3>See Also:</h3>   <a
+   * <code>GameLiftAgentEndpoint</code>.</p> </li> <li> <p>For a managed container
+   * fleet, this operation returns information about the fleet's container groups and
+   * the instances they're running on. Compute names refer to game server container
+   * groups, which can include multiple containers.</p> </li> </ul><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/gamelift-2015-10-01/ListCompute">AWS
    * API Reference</a></p>
    */

@@ -22,6 +22,10 @@ CaseRuleIdentifier& CaseRuleIdentifier::operator=(JsonView jsonValue) {
     m_id = jsonValue.GetString("id");
     m_idHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("name")) {
+    m_name = jsonValue.GetString("name");
+    m_nameHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue CaseRuleIdentifier::Jsonize() const {
 
   if (m_idHasBeenSet) {
     payload.WithString("id", m_id);
+  }
+
+  if (m_nameHasBeenSet) {
+    payload.WithString("name", m_name);
   }
 
   return payload;

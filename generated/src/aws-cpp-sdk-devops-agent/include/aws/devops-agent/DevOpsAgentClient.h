@@ -16,14 +16,14 @@
 namespace Aws {
 namespace DevOpsAgent {
 /**
- * <p>AWS DevOps Agent is your always-available operations teammate. It resolves
- * and proactively prevents incidents, optimizes application reliability and
+ * <p>AWS Ops Agent is your always-available operations teammate. It resolves and
+ * proactively prevents incidents, optimizes application reliability and
  * performance, and handles on-demand SRE tasks across AWS, multicloud, and
- * on-premises environments. AWS DevOps Agent investigates incidents as an
- * experienced DevOps engineer would. It learns your applications and their
- * relationships. It works with your observability tools, runbooks, code
- * repositories, and CI/CD pipelines. The agent correlates telemetry, code, and
- * deployment data across all of them.</p>
+ * on-premises environments. AWS Ops Agent investigates incidents as an experienced
+ * DevOps engineer would. It learns your applications and their relationships. It
+ * works with your observability tools, runbooks, code repositories, and CI/CD
+ * pipelines. The agent correlates telemetry, code, and deployment data across all
+ * of them.</p>
  */
 class AWS_DEVOPSAGENT_API DevOpsAgentClient : public Aws::Client::AWSJsonClient,
                                               public Aws::Client::ClientWithAsyncTemplateMethods<DevOpsAgentClient>,
@@ -1270,8 +1270,8 @@ class AWS_DEVOPSAGENT_API DevOpsAgentClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Lists tags for the specified AWS DevOps Agent resource.</p><p><h3>See
-   * Also:</h3>   <a
+   * <p>Lists tags for the specified AWS Ops Agent resource.</p><p><h3>See Also:</h3>
+   * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/ListTagsForResource">AWS
    * API Reference</a></p>
    */
@@ -1398,7 +1398,7 @@ class AWS_DEVOPSAGENT_API DevOpsAgentClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Adds or overwrites tags for the specified AWS DevOps Agent
+   * <p>Adds or overwrites tags for the specified AWS Ops Agent
    * resource.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/TagResource">AWS
    * API Reference</a></p>
@@ -1424,7 +1424,7 @@ class AWS_DEVOPSAGENT_API DevOpsAgentClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Removes tags from the specified AWS DevOps Agent resource.</p><p><h3>See
+   * <p>Removes tags from the specified AWS Ops Agent resource.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/UntagResource">AWS
    * API Reference</a></p>
