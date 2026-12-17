@@ -29,13 +29,18 @@ python3 "${SRC_DIR}/docs/doxygen/run_docs_generation.py" --sdk_root "${SRC_DIR}"
 echo "Creating Cross Links"
 python3 "${SRC_DIR}/docs/doxygen/generate_cross_link_data.py" \
   --apiDefinitionsPath "${SRC_DIR}/tools/code-generation/api-descriptions/" \
+  --generatedSourcePath "${SRC_DIR}/generated/src" \
   --templatePath "${SRC_DIR}/docs/doxygen/static/crosslink_redirect.html" \
-  --outputPath "${OUTPUT_DIR}/crosslink_redirect.html"
+  --outputPath "${OUTPUT_DIR}/crosslink_redirect.html" \
+  --dataOutputPath "${OUTPUT_DIR}/${VERSION_NUM}/crosslink" \
+  --docsPath "${OUTPUT_DIR}/${VERSION_NUM}"
 
 echo "Staging static files"
 mkdir -p "${OUTPUT_DIR}/root/html"
 cp "${SRC_DIR}/LICENSE" "${OUTPUT_DIR}/root/html"
 mkdir -p "${OUTPUT_DIR}/LATEST"
+# The crosslink data is regenerated each build; drop files of modules that no longer exist.
+rm -rf "${OUTPUT_DIR}/LATEST/crosslink"
 rsync -av "${OUTPUT_DIR}"/"${VERSION_NUM}"/* "${OUTPUT_DIR}/LATEST"
 
 cp "${SRC_DIR}/docs/doxygen/static/index.html" -p "${OUTPUT_DIR}/"
