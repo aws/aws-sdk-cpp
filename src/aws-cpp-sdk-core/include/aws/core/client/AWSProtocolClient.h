@@ -56,7 +56,7 @@ namespace Aws
             {
                 const Aws::Http::URI& uri = endpoint.GetURI();
                 if (endpoint.IsEndpointOverride()) {
-                    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
+                  request.AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
                 }
                 ExtractSignerInfo(endpoint, signerName, signerRegionOverride, signerServiceNameOverride);
                 return MakeRequest(uri, request, method, signerName, signerRegionOverride, signerServiceNameOverride);

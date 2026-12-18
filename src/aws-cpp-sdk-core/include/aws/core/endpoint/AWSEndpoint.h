@@ -66,15 +66,15 @@ namespace Aws
             Crt::Optional<EndpointAttributes>& AccessAttributes();
             void SetAttributes(EndpointAttributes&& attributes);
 
-            const Aws::UnorderedMap<Aws::String, Aws::String>& GetHeaders() const;
-            void SetHeaders(Aws::UnorderedMap<Aws::String, Aws::String> headers);
-
             /**
              * Whether the endpoint was resolved from a user-provided endpoint
              * (endpointOverride, AWS_ENDPOINT_URL, endpoint_url or OverrideEndpoint()).
              */
             inline bool IsEndpointOverride() const { return m_isEndpointOverride; }
             inline void SetEndpointOverride(bool isEndpointOverride) { m_isEndpointOverride = isEndpointOverride; }
+
+            const Aws::UnorderedMap<Aws::String, Aws::String>& GetHeaders() const;
+            void SetHeaders(Aws::UnorderedMap<Aws::String, Aws::String> headers);
 
         protected:
             // A URI containing at minimum the scheme and host. May optionally include a port and a path.

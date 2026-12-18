@@ -261,9 +261,8 @@ bool AwsSmithyClientBase::ResolveIdentityAuth(
         return false;
     }
     pRequestCtx->m_endpoint = std::move(epResolutionOutcome.GetResultWithOwnership());
-    if (pRequestCtx->m_pRequest && pRequestCtx->m_endpoint.IsEndpointOverride())
-    {
-        pRequestCtx->m_pRequest->AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
+    if (pRequestCtx->m_pRequest && pRequestCtx->m_endpoint.IsEndpointOverride()) {
+      pRequestCtx->m_pRequest->AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
     }
     if (!Aws::Utils::IsValidHost(pRequestCtx->m_endpoint.GetURI().GetAuthority()))
     {
