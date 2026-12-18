@@ -188,6 +188,20 @@ TEST(ReferenceParity, XmlTextOutsideTheRootIsJudgedBeforeDecoding) {
   EXPECT_EQ(AwsQueryResponseReferenceMismatch("&#;<:/>"), "");
 }
 
+TEST(ReferenceParity, XmlWhitespaceBesideCDataIsUnjudged) {
+  for (const char* payload : {"<StringValue><value><![CDATA[\x01]]>\t</value></StringValue>",
+                              "<StringValue><value> <![CDATA[x]]></value></StringValue>",
+                              "<StringValue><value><![CDATA[a]]> <![CDATA[b]]></value></StringValue>"}) {
+    EXPECT_NE(Xml("StringValue", payload).valueUnjudged, "") << payload;
+    EXPECT_EQ(XmlReferenceMismatch(payload), "") << payload;
+  }
+  EXPECT_EQ(XmlReferenceMismatch("<glue><value><![CDATA[\x01]]>\t</value></glue>"), "");
+  ExpectReads(Xml("StringValue", "<StringValue><value><![CDATA[ x ]]></value></StringValue>"), "StringValue",
+              With(0, FuzzValue::String(" x ")));
+  ExpectReads(Xml("StringValue", "<StringValue><value><![CDATA[x]]> y</value></StringValue>"), "StringValue",
+              With(0, FuzzValue::String("x y")));
+}
+
 TEST(ReferenceParity, XmlScalarsAreReadAsLegacyClientsReadThem) {
   ExpectReads(Xml("IntegerValue", "<IntegerValue><value>\n 42\t</value></IntegerValue>"), "IntegerValue", With(0, FuzzValue::Integer(42)));
   ExpectReads(Xml("BooleanValue", "<BooleanValue><value> TRUE </value></BooleanValue>"), "BooleanValue", With(0, FuzzValue::Boolean(true)));
