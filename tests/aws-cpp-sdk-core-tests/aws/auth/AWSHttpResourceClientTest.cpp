@@ -90,6 +90,37 @@ namespace
             mockHttpClient->AddResponseToReturn(profileResponse);
             mockHttpClient->AddResponseToReturn(credsResponse);
         }
+
+        // Queues a successful IMDSv2 token response.
+        void addTokenResponse()
+        {
+            // This mocked URI is used to initiate http response and has nothing to do with the requested URI actually sent out.
+            std::shared_ptr<HttpRequest> tokenRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/api/token"),
+                                                                          HttpMethod::HTTP_PUT, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+            std::shared_ptr<StandardHttpResponse> tokenResponse = Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, tokenRequest);
+            tokenResponse->SetResponseCode(HttpResponseCode::OK);
+            tokenResponse->GetResponseBody() << "123321--=random token information xxx===";
+            mockHttpClient->AddResponseToReturn(tokenResponse);
+        }
+
+        // Queues a successful profile response followed by a successful credentials response.
+        void addProfileAndCredentialsResponses()
+        {
+            // These mocked URIs are used to initiate http response and have nothing to do with the requested URI actually sent out.
+            std::shared_ptr<HttpRequest> profileRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/meta-data/iam/security-credentials"),
+                                                                           HttpMethod::HTTP_GET, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+            std::shared_ptr<StandardHttpResponse> profileResponse = Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, profileRequest);
+            profileResponse->SetResponseCode(HttpResponseCode::OK);
+            profileResponse->GetResponseBody() << "credentials";
+            mockHttpClient->AddResponseToReturn(profileResponse);
+
+            std::shared_ptr<HttpRequest> credRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/meta-data/iam/security-credentials/credentials"),
+                                                                         HttpMethod::HTTP_GET, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+            std::shared_ptr<StandardHttpResponse> credResponse = Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, credRequest);
+            credResponse->SetResponseCode(HttpResponseCode::OK);
+            credResponse->GetResponseBody() << "{ \"AccessKeyId\": \"goodAccessKey\", \"SecretAccessKey\": \"goodSecretKey\", \"Token\": \"goodToken\" }";
+            mockHttpClient->AddResponseToReturn(credResponse);
+        }
     };
 
     static const char EC2_IMDS_TOKEN_TTL_HEADER[] = "x-aws-ec2-metadata-token-ttl-seconds";
@@ -410,6 +441,11 @@ namespace
         // Create EC2MetadataClient with default endpoint http://169.254.169.254
         auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
 
+#if defined(DISABLE_IMDSV1)
+        // IMDSv1 is disabled at build time, so there is no fallback: the profile request is only made once a token has been obtained.
+        addTokenResponse();
+#endif
+
         auto cred = ec2MetadataClient->GetDefaultCredentialsSecurely();
         auto mockRequest = mockHttpClient->GetMostRecentHttpRequest();
 
@@ -425,6 +461,11 @@ namespace
     {
         // Create EC2MetadataClient with default endpoint http://169.254.169.254
         auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
+
+#if defined(DISABLE_IMDSV1)
+        // IMDSv1 is disabled at build time, so there is no fallback: the profile request is only made once a token has been obtained.
+        addTokenResponse();
+#endif
 
         // This mocked URI is used to initiate http response and has nothing to do with the requested URI actually sent out.
         std::shared_ptr<HttpRequest> profileRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/meta-data/iam/security-credentials"),
@@ -449,6 +490,11 @@ namespace
     {
         // Create EC2MetadataClient with default endpoint http://169.254.169.254
         auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
+
+#if defined(DISABLE_IMDSV1)
+        // IMDSv1 is disabled at build time, so there is no fallback: the profile request is only made once a token has been obtained.
+        addTokenResponse();
+#endif
 
         // This mocked URI is used to initiate http response and has nothing to do with the requested URI actually sent out.
         std::shared_ptr<HttpRequest> profileRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/meta-data/iam/security-credentials"),
@@ -814,6 +860,11 @@ namespace
         ASSERT_EQ("", cred);
     }
 
+#endif
+
+    // The tests below cover IMDSv1 being disabled, either at runtime (disableImdsV1) or at build time
+    // (DISABLE_IMDSV1). When the IMDSv2 token request fails there is no fallback, so nothing may be
+    // requested with an empty token.
     TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientSkipsV1CallForConfiguration) {
         clientConfig.disableImdsV1 = true;
         auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
@@ -826,28 +877,118 @@ namespace
         tokenResponse->GetResponseBody() << "error information"; // empty body will be treated as NETWORK_ERROR, hence retryable error.
         mockHttpClient->AddResponseToReturn(tokenResponse);
 
-        std::shared_ptr<HttpRequest> profileRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/meta-data/iam/security-credentials"),
-                                                                       HttpMethod::HTTP_GET, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
-        std::shared_ptr<StandardHttpResponse> profileResponse = Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, profileRequest);
-        std::shared_ptr<StandardHttpResponse> profileResponseRetry = Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, profileRequest);
-        profileResponseRetry->SetResponseCode(HttpResponseCode::SERVICE_UNAVAILABLE);
-        profileResponseRetry->GetResponseBody() << "Throttling";
-        mockHttpClient->AddResponseToReturn(profileResponseRetry);
-        profileResponse->SetResponseCode(HttpResponseCode::OK);
-        profileResponse->GetResponseBody() << "credentials";
-        mockHttpClient->AddResponseToReturn(profileResponse);
+        // These must never be consumed, the token request failed.
+        addProfileAndCredentialsResponses();
 
         auto cred = ec2MetadataClient->GetDefaultCredentialsSecurely();
         auto mockRequests = mockHttpClient->GetAllRequestsMade();
-        ASSERT_EQ(6u, mockRequests.size());
+        ASSERT_EQ(1u, mockRequests.size());
         ASSERT_EQ("http://169.254.169.254/latest/api/token", mockRequests[0].GetURIString());
         ASSERT_EQ(Aws::Http::HttpMethod::HTTP_PUT, mockRequests[0].GetMethod());
         ASSERT_EQ("21600", mockRequests[0].GetHeaderValue(EC2_IMDS_TOKEN_TTL_HEADER));
-        for (size_t i = 1; i < mockRequests.size(); ++i) {
-            ASSERT_TRUE(mockRequests[i].HasHeader(EC2_IMDS_TOKEN_HEADER));
-        }
+        ASSERT_EQ("", cred);
     }
-#endif
+
+    TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientWithV1DisabledAbortsWhenTokenRequestIsThrottled)
+    {
+        clientConfig.disableImdsV1 = true;
+        auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
+
+        // This mocked URI is used to initiate http response and has nothing to do with the requested URI actually sent out.
+        std::shared_ptr<HttpRequest> tokenRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/api/token"),
+                                                                      HttpMethod::HTTP_PUT, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+        // max try 2 times
+        Aws::Vector<std::shared_ptr<StandardHttpResponse>> tokenResponses(3, Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, tokenRequest));
+        for (auto& response: tokenResponses)
+        {
+            response->SetResponseCode(HttpResponseCode::SERVICE_UNAVAILABLE);
+            response->GetResponseBody() << "Throttling";
+            mockHttpClient->AddResponseToReturn(response);
+        }
+
+        // These must never be consumed, the token request failed.
+        addProfileAndCredentialsResponses();
+
+        auto cred = ec2MetadataClient->GetDefaultCredentialsSecurely();
+        auto mockRequests = mockHttpClient->GetAllRequestsMade();
+        ASSERT_EQ(3u, mockRequests.size());
+        for (const auto& mockRequest : mockRequests)
+        {
+            ASSERT_EQ("http://169.254.169.254/latest/api/token", mockRequest.GetURIString());
+            ASSERT_EQ(Aws::Http::HttpMethod::HTTP_PUT, mockRequest.GetMethod());
+            ASSERT_EQ("21600", mockRequest.GetHeaderValue(EC2_IMDS_TOKEN_TTL_HEADER));
+        }
+        ASSERT_EQ("", cred);
+    }
+
+    TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientWithV1DisabledAbortsWhenTokenRequestGetsNoResponse)
+    {
+        clientConfig.disableImdsV1 = true;
+        auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
+
+        // Nothing is queued, so the token request gets no response at all, e.g. a connection timeout.
+        auto cred = ec2MetadataClient->GetDefaultCredentialsSecurely();
+        auto mockRequests = mockHttpClient->GetAllRequestsMade();
+        // 1 initial request + 2 retries should be done when request can't be made at all
+        ASSERT_EQ(3u, mockRequests.size());
+        for (const auto& mockRequest : mockRequests)
+        {
+            ASSERT_EQ("http://169.254.169.254/latest/api/token", mockRequest.GetURIString());
+            ASSERT_EQ(Aws::Http::HttpMethod::HTTP_PUT, mockRequest.GetMethod());
+        }
+        ASSERT_EQ("", cred);
+    }
+
+    TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientWithV1DisabledAbortsWhenTokenIsEmpty)
+    {
+        clientConfig.disableImdsV1 = true;
+        auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
+
+        // This mocked URI is used to initiate http response and has nothing to do with the requested URI actually sent out.
+        std::shared_ptr<HttpRequest> tokenRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/api/token"),
+                                                                      HttpMethod::HTTP_PUT, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+        std::shared_ptr<StandardHttpResponse> tokenResponse = Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, tokenRequest);
+        tokenResponse->SetResponseCode(HttpResponseCode::OK);
+        tokenResponse->GetResponseBody() << " \n \t ";
+        mockHttpClient->AddResponseToReturn(tokenResponse);
+
+        // These must never be consumed, the token is empty.
+        addProfileAndCredentialsResponses();
+
+        auto cred = ec2MetadataClient->GetDefaultCredentialsSecurely();
+        auto mockRequests = mockHttpClient->GetAllRequestsMade();
+        ASSERT_EQ(1u, mockRequests.size());
+        ASSERT_EQ("http://169.254.169.254/latest/api/token", mockRequests[0].GetURIString());
+        ASSERT_EQ(Aws::Http::HttpMethod::HTTP_PUT, mockRequests[0].GetMethod());
+        ASSERT_EQ("", cred);
+    }
+
+    TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientWithV1DisabledGetsCredentialsWithToken)
+    {
+        clientConfig.disableImdsV1 = true;
+        auto ec2MetadataClient = Aws::MakeShared<Aws::Internal::EC2MetadataClient>(ALLOCATION_TAG, clientConfig);
+
+        // This mocked URI is used to initiate http response and has nothing to do with the requested URI actually sent out.
+        std::shared_ptr<HttpRequest> tokenRequest = CreateHttpRequest(URI("http://169.254.169.254/latest/api/token"),
+                                                                      HttpMethod::HTTP_PUT, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+        std::shared_ptr<StandardHttpResponse> tokenResponse = Aws::MakeShared<StandardHttpResponse>(ALLOCATION_TAG, tokenRequest);
+        tokenResponse->SetResponseCode(HttpResponseCode::OK);
+        tokenResponse->GetResponseBody() << "123321--=random token information xxx===";
+        mockHttpClient->AddResponseToReturn(tokenResponse);
+
+        addProfileAndCredentialsResponses();
+
+        auto cred = ec2MetadataClient->GetDefaultCredentialsSecurely();
+        auto mockRequests = mockHttpClient->GetAllRequestsMade();
+        ASSERT_EQ(3u, mockRequests.size());
+        ASSERT_EQ("http://169.254.169.254/latest/api/token", mockRequests[0].GetURIString());
+        ASSERT_EQ(Aws::Http::HttpMethod::HTTP_PUT, mockRequests[0].GetMethod());
+        ASSERT_EQ("http://169.254.169.254/latest/meta-data/iam/security-credentials", mockRequests[1].GetURIString());
+        ASSERT_EQ("123321--=random token information xxx===", mockRequests[1].GetHeaderValue(EC2_IMDS_TOKEN_HEADER));
+        ASSERT_EQ("http://169.254.169.254/latest/meta-data/iam/security-credentials/credentials", mockRequests[2].GetURIString());
+        ASSERT_EQ("123321--=random token information xxx===", mockRequests[2].GetHeaderValue(EC2_IMDS_TOKEN_HEADER));
+        ASSERT_EQ("{ \"AccessKeyId\": \"goodAccessKey\", \"SecretAccessKey\": \"goodSecretKey\", \"Token\": \"goodToken\" }", cred);
+    }
 
     TEST_F(AWSHttpResourceClientTest, TestEC2MetadataClientGetRegionWithNullResponse)
     {
