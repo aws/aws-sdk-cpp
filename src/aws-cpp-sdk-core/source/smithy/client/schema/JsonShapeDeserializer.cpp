@@ -21,6 +21,61 @@
 using namespace smithy::schema;
 using namespace Aws::Utils;
 
+namespace {
+bool IsDigit(char c) { return c >= '0' && c <= '9'; }
+
+// Length of the run of digits at text[start], which is 0 when there is none.
+size_t DigitsLength(const Aws::String& text, size_t start) {
+  size_t end = start;
+  while (end < text.size() && IsDigit(text[end])) {
+    ++end;
+  }
+  return end - start;
+}
+
+// Length of the ["-"] ("0" / %x31-39 *DIGIT) prefix of text, or 0 when there is none.
+size_t BigIntegerLength(const Aws::String& text) {
+  const size_t start = !text.empty() && text[0] == '-' ? 1 : 0;
+  if (start >= text.size() || !IsDigit(text[start])) {
+    return 0;
+  }
+  return text[start] == '0' ? start + 1 : start + DigitsLength(text, start);
+}
+
+// The rpcv2Json grammars for bigInteger and bigDecimal values sent as JSON strings.
+bool IsBigIntegerText(const Aws::String& text) { return !text.empty() && BigIntegerLength(text) == text.size(); }
+
+bool IsBigDecimalText(const Aws::String& text) {
+  size_t pos = BigIntegerLength(text);
+  if (pos == 0) {
+    return false;
+  }
+  if (pos < text.size() && text[pos] == '.') {
+    const size_t digits = DigitsLength(text, pos + 1);
+    if (digits == 0) {
+      return false;
+    }
+    pos += 1 + digits;
+  }
+  if (pos < text.size() && (text[pos] == 'e' || text[pos] == 'E')) {
+    ++pos;
+    if (pos < text.size() && (text[pos] == '+' || text[pos] == '-')) {
+      ++pos;
+    }
+    const size_t digits = DigitsLength(text, pos);
+    if (digits == 0) {
+      return false;
+    }
+    pos += digits;
+  }
+  return pos == text.size();
+}
+
+Aws::Crt::ByteCursor TextCursor(const Aws::String& text) {
+  return Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(text.data()), text.size());
+}
+}  // namespace
+
 class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
  public:
   explicit Impl(Aws::Crt::ByteCursor data, CodecSettings settings)
@@ -187,21 +242,19 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
   Aws::Crt::Optional<int16_t> ReadShort(const Schema& schema) override { return NarrowInteger<int16_t>(ReadLong(schema)); }
 
   Aws::Crt::Optional<Aws::Crt::BigInteger> ReadBigInteger(const Schema&) override {
-    if (!IsNumberStart(PeekNonWs())) {
-      SkipValue();
+    const auto token = ReadBigNumberToken(IsBigIntegerText);
+    if (!token.has_value()) {
       return {};
     }
-    const Aws::String token = ReadNumberToken();
-    return Aws::Crt::BigInteger::FromString(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(token.data()), token.size()));
+    return Aws::Crt::BigInteger::FromString(TextCursor(*token));
   }
 
   Aws::Crt::Optional<Aws::Crt::BigDecimal> ReadBigDecimal(const Schema&) override {
-    if (!IsNumberStart(PeekNonWs())) {
-      SkipValue();
+    const auto token = ReadBigNumberToken(IsBigDecimalText);
+    if (!token.has_value()) {
       return {};
     }
-    const Aws::String token = ReadNumberToken();
-    return Aws::Crt::BigDecimal::FromString(Aws::Crt::ByteCursorFromArray(reinterpret_cast<const uint8_t*>(token.data()), token.size()));
+    return Aws::Crt::BigDecimal::FromString(TextCursor(*token));
   }
 
   Aws::Crt::Optional<Aws::String> ReadString(const Schema&) override {
@@ -226,7 +279,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       if (!token.has_value()) {
         return {};
       }
-      const auto format = ResolveTimestampFormat(schema, m_settings.GetDefaultTimestampFormat());
+      const auto format = m_settings.ResolveTimestampFormat(schema);
       const DateFormat df = format == TimestampFormatTrait::Format::HTTP_DATE ? DateFormat::RFC822 : DateFormat::ISO_8601;
       DateTime parsed(*token, df);
       if (!parsed.WasParseSuccessful()) {
@@ -388,6 +441,24 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     }
     SkipValue();
     return nullptr;
+  }
+
+  // The text of a bigInteger or bigDecimal: a JSON number, or, when the settings allow it, a JSON string that
+  // matches the protocol's grammar for the type.
+  Aws::Crt::Optional<Aws::String> ReadBigNumberToken(bool (*matchesGrammar)(const Aws::String&)) {
+    const char c = PeekNonWs();
+    if (c == '"' && m_settings.UsesStringsForBigNumbers()) {
+      auto text = ParseString();
+      if (!text.has_value() || !matchesGrammar(*text)) {
+        return {};
+      }
+      return text;
+    }
+    if (!IsNumberStart(c)) {
+      SkipValue();
+      return {};
+    }
+    return ReadNumberToken();
   }
 
   // True when ParseInt64 clamped an out-of-range integer, detected via its double magnitude.

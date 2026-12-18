@@ -1,0 +1,6 @@
+{
+  "type": "feature",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "lucix-aws",
+  "description": "Add the smithy.protocols#rpcv2Json schema-serde ClientProtocol, RpcV2JsonProtocol. It uses the JSON codec with new CodecSettings::RpcV2Json() settings, which write bigInteger and bigDecimal as JSON strings, accept strings that match the rpcv2Json grammars when reading, and ignore @timestampFormat so every timestamp is epoch-seconds."
+}
