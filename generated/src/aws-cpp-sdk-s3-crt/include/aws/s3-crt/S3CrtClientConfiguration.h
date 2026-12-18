@@ -97,6 +97,9 @@ struct AWS_S3CRT_API S3CrtClientConfiguration : public Aws::Client::GenericClien
   /* Throughput target in Gbps that we are trying to reach. Normally it's the NIC's throughput */
   double throughputTargetGbps = 10.0;
 
+  /** Cap on the number of active connections. 0 lets the CRT size the pool from throughputTargetGbps. */
+  uint32_t maxActiveConnectionsOverride = 0;
+
   /** Control the maximum memory used by downloads.
    *  When set to a value > 0, the SDK uses flow control to bring the memory usage very close
    *  to the specified window. Without this cap, memory usage grows proportional to file size.

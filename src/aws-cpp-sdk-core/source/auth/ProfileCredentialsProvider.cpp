@@ -8,6 +8,7 @@
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/config/ConfigAndCredentialsCacheManager.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
+#include <aws/core/internal/CrtRetryStrategy.h>
 #include <aws/core/platform/Environment.h>
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/utils/logging/LogMacros.h>
@@ -47,6 +48,8 @@ std::shared_ptr<Aws::Crt::Auth::ICredentialsProvider> GetProfileCrtProvider(
     }
     config.ProxyEnvVarOptions = options;
   }
+
+  config.RetryStrategy = Aws::Internal::CreateCrtRetryStrategy(credentialsConfig.profileCredentialsProviderConfig.retryStrategy);
 
   return CredentialsProvider::CreateCredentialsProviderProfile(config);
 }

@@ -1,0 +1,6 @@
+{
+  "type": "feature",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "sbiscigl",
+  "description": "STS web identity and profile credentials providers now use a configurable retry strategy, which defaults to the client's retry strategy. S3CrtClient's configuration-only constructor now builds its credentials chain from that configuration."
+}
