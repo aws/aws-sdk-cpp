@@ -12,7 +12,6 @@
 #include <algorithm>
 #include <aws/core/utils/memory/stl/AWSAllocator.h>
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 #include "zlib.h"
 
 #if defined(MSDOS) || defined(OS2) || defined(WIN32) || defined(__CYGWIN__)
@@ -26,7 +25,6 @@
 static const size_t ZLIB_CHUNK=263144;
 static const char AWS_REQUEST_COMPRESSION_ALLOCATION_TAG[] =
     "RequestCompressionAlloc";
-#endif // ENABLED_ZLIB_REQUEST_COMPRESSION
 
 static const char AWS_REQUEST_COMPRESSION_LOG_TAG[] = "RequestCompression";
 
@@ -41,7 +39,6 @@ Aws::String Aws::Client::GetCompressionAlgorithmId(const CompressionAlgorithm &a
     }
 }
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 #ifdef USE_AWS_MEMORY_MANAGEMENT
 static const char* ZlibMemTag = "zlib";
 static const size_t offset = sizeof(size_t); // to make space for size of the array
@@ -78,13 +75,11 @@ void aws_zfree(void * /* opaque */, void * ptr)
 }
 
 #endif // USE_AWS_MEMORY_MANAGEMENT
-#endif // ENABLED_ZLIB_REQUEST_COMPRESSION
 
 
 iostream_outcome Aws::Client::RequestCompression::compress(std::shared_ptr<Aws::IOStream> input,
                                                            const CompressionAlgorithm &algorithm) const
 {
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
     if (algorithm == CompressionAlgorithm::GZIP)
     {
         // calculating stream size
@@ -191,18 +186,11 @@ iostream_outcome Aws::Client::RequestCompression::compress(std::shared_ptr<Aws::
         AWS_LOGSTREAM_ERROR(AWS_REQUEST_COMPRESSION_LOG_TAG, "Compress request requested in runtime without support: " << GetCompressionAlgorithmId(algorithm));
         return false;
     }
-#else
-    // If there is no support to compress, always fail calls to this method.
-    AWS_LOGSTREAM_ERROR(AWS_REQUEST_COMPRESSION_LOG_TAG, "Compress request requested in runtime without support: " << GetCompressionAlgorithmId(algorithm));
-    AWS_UNREFERENCED_PARAM(input);     // silencing warning;
-    return false;
-#endif
 }
 
 Aws::Utils::Outcome<std::shared_ptr<Aws::IOStream>, bool>
 Aws::Client::RequestCompression::uncompress(std::shared_ptr<Aws::IOStream> input, const CompressionAlgorithm &algorithm) const
 {
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
     if (algorithm == CompressionAlgorithm::GZIP)
     {
         // calculating stream size
@@ -331,12 +319,6 @@ Aws::Client::RequestCompression::uncompress(std::shared_ptr<Aws::IOStream> input
         AWS_LOGSTREAM_ERROR(AWS_REQUEST_COMPRESSION_LOG_TAG, "Uncompress request requested in runtime without support: " << GetCompressionAlgorithmId(algorithm));
         return false;
     }
-#else
-    // If there is no support to compress, always fail calls to this method.
-    AWS_LOGSTREAM_ERROR(AWS_REQUEST_COMPRESSION_LOG_TAG, "Uncompress request requested in runtime without support: " << GetCompressionAlgorithmId(algorithm));
-    AWS_UNREFERENCED_PARAM(input);     // silencing warning;
-    return false;
-#endif
 }
 
 namespace {

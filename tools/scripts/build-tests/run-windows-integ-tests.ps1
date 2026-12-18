@@ -25,4 +25,6 @@ Write-Host "SERVICE_ID: $SERVICE_ID"
 Pop-Location
 # Run tests
 cd "${env:PREFIX_DIR}\\win-build"
-if ($SERVICE_ID) { & python ../aws-sdk-cpp/tools/scripts/run_integration_tests.py --testDir ./bin/Debug --serviceId $SERVICE_ID } else { & python ../aws-sdk-cpp/tools/scripts/run_integration_tests.py --testDir ./bin/Debug }
+$CTEST_ARGS = @('-C', 'Debug', '-L', 'integration', '--schedule-random', '--output-on-failure')
+if ($SERVICE_ID) { $CTEST_ARGS += @('-R', "^aws-cpp-sdk-(core|$($SERVICE_ID -replace ',', '|'))-(integration|integ)-tests$") }
+& 'C:\\Program Files\\CMake\\bin\\ctest.exe' @CTEST_ARGS

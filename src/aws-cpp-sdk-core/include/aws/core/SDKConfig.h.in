@@ -4,4 +4,6 @@
  */
 
 #cmakedefine USE_AWS_MEMORY_MANAGEMENT
+#cmakedefine USE_IMPORT_EXPORT 1
+#cmakedefine AWS_CRT_HTTP_USE_ASYNC_IO 1
 

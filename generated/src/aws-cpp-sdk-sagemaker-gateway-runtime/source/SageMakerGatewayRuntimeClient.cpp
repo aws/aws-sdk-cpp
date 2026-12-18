@@ -88,44 +88,6 @@ SageMakerGatewayRuntimeClient::SageMakerGatewayRuntimeClient(
   init(m_clientConfiguration);
 }
 
-/* Legacy constructors due deprecation */
-SageMakerGatewayRuntimeClient::SageMakerGatewayRuntimeClient(const Aws::Client::ClientConfiguration& clientConfiguration)
-    : BASECLASS(
-          clientConfiguration,
-          Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
-              ALLOCATION_TAG,
-              Aws::MakeShared<DefaultAWSCredentialsProviderChain>(ALLOCATION_TAG, clientConfiguration.ResolveCredentialProviderConfig()),
-              SERVICE_NAME, Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
-          Aws::MakeShared<SageMakerGatewayRuntimeErrorMarshaller>(ALLOCATION_TAG)),
-      m_clientConfiguration(clientConfiguration),
-      m_endpointProvider(Aws::MakeShared<SageMakerGatewayRuntimeEndpointProvider>(ALLOCATION_TAG)) {
-  init(m_clientConfiguration);
-}
-
-SageMakerGatewayRuntimeClient::SageMakerGatewayRuntimeClient(const AWSCredentials& credentials,
-                                                             const Aws::Client::ClientConfiguration& clientConfiguration)
-    : BASECLASS(clientConfiguration,
-                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(
-                    ALLOCATION_TAG, Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, credentials), SERVICE_NAME,
-                    Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
-                Aws::MakeShared<SageMakerGatewayRuntimeErrorMarshaller>(ALLOCATION_TAG)),
-      m_clientConfiguration(clientConfiguration),
-      m_endpointProvider(Aws::MakeShared<SageMakerGatewayRuntimeEndpointProvider>(ALLOCATION_TAG)) {
-  init(m_clientConfiguration);
-}
-
-SageMakerGatewayRuntimeClient::SageMakerGatewayRuntimeClient(const std::shared_ptr<AWSCredentialsProvider>& credentialsProvider,
-                                                             const Aws::Client::ClientConfiguration& clientConfiguration)
-    : BASECLASS(clientConfiguration,
-                Aws::MakeShared<Aws::Auth::DefaultAuthSignerProvider>(ALLOCATION_TAG, credentialsProvider, SERVICE_NAME,
-                                                                      Aws::Region::ComputeSignerRegion(clientConfiguration.region)),
-                Aws::MakeShared<SageMakerGatewayRuntimeErrorMarshaller>(ALLOCATION_TAG)),
-      m_clientConfiguration(clientConfiguration),
-      m_endpointProvider(Aws::MakeShared<SageMakerGatewayRuntimeEndpointProvider>(ALLOCATION_TAG)) {
-  init(m_clientConfiguration);
-}
-
-/* End of legacy constructors due deprecation */
 SageMakerGatewayRuntimeClient::~SageMakerGatewayRuntimeClient() { ShutdownSdkClient(this, -1); }
 
 std::shared_ptr<SageMakerGatewayRuntimeEndpointProviderBase>& SageMakerGatewayRuntimeClient::accessEndpointProvider() {
@@ -134,22 +96,17 @@ std::shared_ptr<SageMakerGatewayRuntimeEndpointProviderBase>& SageMakerGatewayRu
 
 void SageMakerGatewayRuntimeClient::init(const SageMakerGatewayRuntime::SageMakerGatewayRuntimeClientConfiguration& config) {
   AWSClient::SetServiceClientName("SageMaker Gateway Runtime");
-  if (!m_clientConfiguration.executor) {
-    if (!m_clientConfiguration.configFactories.executorCreateFn()) {
-      AWS_LOGSTREAM_FATAL(ALLOCATION_TAG, "Failed to initialize client: config is missing Executor or executorCreateFn");
-      m_isInitialized = false;
-      return;
-    }
+  if (!m_clientConfiguration.executor && m_clientConfiguration.configFactories.executorCreateFn) {
     m_clientConfiguration.executor = m_clientConfiguration.configFactories.executorCreateFn();
   }
+  if (!m_clientConfiguration.executor) {
+    AWS_LOGSTREAM_FATAL(ALLOCATION_TAG, "Failed to initialize client: config is missing Executor or executorCreateFn");
+    m_isInitialized = false;
+    return;
+  }
+  AWSClient::SetUserAgentExecutor(*m_clientConfiguration.executor);
   AWS_CHECK_PTR(SERVICE_NAME, m_endpointProvider);
   m_endpointProvider->InitBuiltInParameters(config, "sagemaker");
-}
-
-void SageMakerGatewayRuntimeClient::OverrideEndpoint(const Aws::String& endpoint) {
-  AWS_CHECK_PTR(SERVICE_NAME, m_endpointProvider);
-  m_clientConfiguration.endpointOverride = endpoint;
-  m_endpointProvider->OverrideEndpoint(endpoint);
 }
 SageMakerGatewayRuntimeClient::InvokeOperationOutcome SageMakerGatewayRuntimeClient::InvokeServiceOperation(
     const AmazonWebServiceRequest& request, const std::function<void(Aws::Endpoint::ResolveEndpointOutcome&)>& resolveUri,

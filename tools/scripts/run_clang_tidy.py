@@ -7,7 +7,7 @@
 Runs clang-tidy on the lines changed between --base and --head, as the clang-tidy-check
 workflow does.
 
-Running locally (from the repo root, with submodules checked out). Needs git, cmake and clang-tidy:
+Running locally (from the repo root). Needs git, cmake and clang-tidy:
 
     pip install clang-tidy        # or a system clang-tidy (apt install clang-tidy, brew install llvm)
     git fetch origin
@@ -17,8 +17,8 @@ On macOS the script passes the SDK path from `xcrun --show-sdk-path` to clang-ti
 headers are found without extra flags.
 
 Steps:
-  1. Pick BUILD_ONLY: s3, plus the services whose tests or high-level libraries changed
-     (and their test dependencies), using the lists in cmake/sdksCommon.cmake.
+  1. Pick BUILD_ONLY: s3, plus the high-level libraries that changed and the SDK components each
+     changed test links, read from the `LINK AWS::<name>` entries in the test's CMakeLists.txt.
   2. Configure CMake to produce compile_commands.json, with tests on and unity builds off
      so that every source file has its own compile command.
   3. Keep only changed files that have a compile command. Headers and tests of services
@@ -143,39 +143,25 @@ def git(*args: str, cwd: str) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
 
 
-def read_cmake_flatmap(sdks_common: str, list_name: str) -> dict:
-    """Read a list such as SDK_TEST_PROJECT_LIST from cmake/sdksCommon.cmake.
-
-    Entries look like `list(APPEND SDK_TEST_PROJECT_LIST "s3-crt:tests/a-tests,tests/b-tests")`.
-
-    :return: dict of key to list of values, e.g. {"s3-crt": ["tests/a-tests", "tests/b-tests"]}
-    """
-    result = {}
-    for key, values in re.findall(rf'{list_name} "([^":]+):([^"]*)"', sdks_common):
-        result.setdefault(key, []).extend(v for v in values.split(",") if v)
-    return result
+def linked_components(test_dir: str, repo_root: str) -> list:
+    """Return the SDK components the CMakeLists.txt in test_dir links, e.g. ["s3", "kms"] for AWS::s3 AWS::kms."""
+    path = os.path.join(repo_root, test_dir, "CMakeLists.txt")
+    if not os.path.isfile(path):
+        return []
+    with open(path) as cmake_file:
+        return [name for name in re.findall(r"AWS::([A-Za-z0-9-]+)", cmake_file.read()) if name != "aws-crt-cpp"]
 
 
 def select_services(changed_files: list, repo_root: str) -> list:
     """Return the BUILD_ONLY services needed to get compile commands for the changed files."""
-    with open(os.path.join(repo_root, "cmake", "sdksCommon.cmake")) as sdks_common_file:
-        sdks_common = sdks_common_file.read()
-    test_projects = read_cmake_flatmap(sdks_common, "SDK_TEST_PROJECT_LIST")
-    test_dependencies = read_cmake_flatmap(sdks_common, "TEST_DEPENDENCY_LIST")
-    service_by_test_dir = {project: service for service, projects in test_projects.items() for project in projects}
-
     services = set(DEFAULT_SERVICES)
     for top_dir in {"/".join(path.split("/")[:2]) for path in changed_files}:
-        service = service_by_test_dir.get(top_dir)
-        # src/ holds core and the high-level libraries, whose BUILD_ONLY name is the directory name
-        # after the prefix (src/aws-cpp-sdk-transfer -> transfer). Service clients under generated/ are ignored.
-        if service is None and top_dir.startswith("src/aws-cpp-sdk-"):
-            service = top_dir.removeprefix("src/aws-cpp-sdk-")
-        if service is None or service == "core":
-            continue
-        services.add(service)
-        # CMake drops a test project unless its test dependencies are also in BUILD_ONLY.
-        services.update(test_dependencies.get(service, []))
+        if top_dir.startswith("tests/"):
+            services.update(linked_components(top_dir, repo_root))
+        elif top_dir.startswith("src/aws-cpp-sdk-"):
+            # src/ holds core and the high-level libraries, whose BUILD_ONLY name is the directory name
+            # after the prefix (src/aws-cpp-sdk-transfer -> transfer). Service clients under generated/ are ignored.
+            services.add(top_dir.removeprefix("src/aws-cpp-sdk-"))
     services.discard("core")  # always built
     # Set order varies between Python runs; a stable order keeps BUILD_ONLY identical across reruns,
     # so CMake doesn't see a changed cache value and the logged value is reproducible.
@@ -196,8 +182,8 @@ def configure(repo_root: str, build_dir: str, services: list) -> tuple:
     result = subprocess.run(["cmake", "-S", repo_root, "-B", build_dir,
                              "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
                              f"-DBUILD_ONLY={';'.join(services)}",
-                             "-DENABLE_UNITY_BUILD=OFF",
-                             "-DENABLE_TESTING=ON"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                             "-DCMAKE_UNITY_BUILD=OFF",
+                             "-DBUILD_TESTING=ON"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     return result.returncode == 0, result.stdout
 
 

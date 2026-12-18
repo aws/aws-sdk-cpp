@@ -10,11 +10,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Shells out to the in-tree {@code bdd-bytecoder.py} compiler to turn the JSON form of a
+ * Shells out to the CRT's {@code bdd-bytecoder.py} compiler to turn the JSON form of a
  * {@code smithy.rules#endpointBdd} trait into the binary BDD bytecode blob consumed by the
  * CRT {@code BddEngine}. The bytecoder path and python executable are supplied by the caller
- * (threaded in from {@code smithy_cpp_gen.py} as gradle properties) because the gradle working
- * directory cannot reach the compiler under {@code crt/} on its own.
+ * (threaded in from {@code smithy_cpp_gen.py} as gradle properties, from the CRT release the SDK pins).
  */
 public final class BddBytecoder {
 

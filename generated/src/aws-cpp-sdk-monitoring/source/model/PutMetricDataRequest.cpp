@@ -69,7 +69,6 @@ Aws::Http::HeaderValueCollection PutMetricDataRequest::GetRequestSpecificHeaders
   return headers;
 }
 
-#ifdef ENABLED_ZLIB_REQUEST_COMPRESSION
 Aws::Client::CompressionAlgorithm PutMetricDataRequest::GetSelectedCompressionAlgorithm(
     Aws::Client::RequestCompressionConfig config) const {
   if (config.useRequestCompression == Aws::Client::UseRequestCompression::DISABLE) {
@@ -86,4 +85,3 @@ Aws::Client::CompressionAlgorithm PutMetricDataRequest::GetSelectedCompressionAl
     return Aws::Client::CompressionAlgorithm::GZIP;
   }
 }
-#endif

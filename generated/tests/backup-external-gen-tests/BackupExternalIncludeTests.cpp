@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/backup-external/BackupExternalClient.h>
+#include <aws/backup-external/BackupExternalClientConfiguration.h>
 #include <aws/backup-external/BackupExternalClientPagination.h>
 #include <aws/backup-external/BackupExternalEndpointProvider.h>
 #include <aws/backup-external/BackupExternalErrorMarshaller.h>

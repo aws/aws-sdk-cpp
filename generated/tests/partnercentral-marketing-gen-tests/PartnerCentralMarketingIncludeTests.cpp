@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/partnercentral-marketing/PartnerCentralMarketingClient.h>
+#include <aws/partnercentral-marketing/PartnerCentralMarketingClientConfiguration.h>
 #include <aws/partnercentral-marketing/PartnerCentralMarketingClientPagination.h>
 #include <aws/partnercentral-marketing/PartnerCentralMarketingEndpointProvider.h>
 #include <aws/partnercentral-marketing/PartnerCentralMarketingErrorMarshaller.h>

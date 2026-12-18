@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/cloudextensions/CloudExtensionsClient.h>
+#include <aws/cloudextensions/CloudExtensionsClientConfiguration.h>
 #include <aws/cloudextensions/CloudExtensionsClientPagination.h>
 #include <aws/cloudextensions/CloudExtensionsEndpointProvider.h>
 #include <aws/cloudextensions/CloudExtensionsErrorMarshaller.h>

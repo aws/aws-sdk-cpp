@@ -40,6 +40,12 @@ void DynamoDBStreamsBuiltInParameters::SetFromClientConfiguration(const DynamoDB
 }
 
 void DynamoDBStreamsBuiltInParameters::SetServiceSpecificParameters(const DynamoDBStreamsClientConfiguration& config) {
+  if (config.useFIPS) {
+    SetBooleanParameter("UseFIPS", true);
+  }
+  if (config.useDualStack) {
+    SetBooleanParameter("UseDualStack", true);
+  }
   if (!config.accountId.empty()) {
     SetStringParameter("AccountId", config.accountId);
   }

@@ -67,7 +67,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace PartnerCentralMarketing {
-using PartnerCentralMarketingClientConfiguration = Aws::Client::GenericClientConfiguration;
 using PartnerCentralMarketingEndpointProviderBase = Aws::PartnerCentralMarketing::Endpoint::PartnerCentralMarketingEndpointProviderBase;
 using PartnerCentralMarketingEndpointProvider = Aws::PartnerCentralMarketing::Endpoint::PartnerCentralMarketingEndpointProvider;
 

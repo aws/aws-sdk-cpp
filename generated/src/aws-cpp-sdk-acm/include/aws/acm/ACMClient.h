@@ -2105,7 +2105,6 @@ class AWS_ACM_API ACMClient : public Aws::Client::AWSJsonClient,
     return SubmitAsync(&ACMClient::UpdateMemberCertificateOptions, request, handler, context);
   }
 
-  virtual void OverrideEndpoint(const Aws::String& endpoint);
   virtual std::shared_ptr<ACMEndpointProviderBase>& accessEndpointProvider();
 
  private:

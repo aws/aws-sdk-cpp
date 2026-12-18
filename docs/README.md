@@ -10,5 +10,5 @@ Here you can find some helpful information on usage of the SDK.
 * [Memory Management](./Memory_Management.md)
 * [Advanced Topics](./Advanced_topics.md)
 * [Coding Standards](./CODING_STANDARDS.md)
-* [Add as CMake external project](./CMake_External_Project.md)
+* [Build the SDK inside your project](./CMake_FetchContent.md)
 * [OpenSSL RAND Engine override and S2N](./OpenSSLRand.md)

@@ -1,0 +1,10 @@
+prefix=${pcfiledir}/@PKG_PREFIX@
+includedir=${prefix}/@PKG_INCLUDEDIR@
+libdir=${prefix}/@PKG_LIBDIR@
+
+Name: @PKG_NAME@
+Description: @PKG_DESCRIPTION@
+Version: @PROJECT_VERSION@
+Cflags: -I${includedir} @PKG_CFLAGS@
+Libs: -L${libdir} -l$<TARGET_LINKER_FILE_BASE_NAME:@PKG_NAME@> @PKG_LIBS@
+Requires:@PKG_REQUIRES@

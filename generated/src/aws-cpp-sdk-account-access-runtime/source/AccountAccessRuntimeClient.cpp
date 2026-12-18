@@ -57,17 +57,6 @@ AccountAccessRuntimeClient::AccountAccessRuntimeClient(
   init(m_clientConfiguration);
 }
 
-/* Legacy constructors due deprecation */
-AccountAccessRuntimeClient::AccountAccessRuntimeClient(const Aws::Auth::BearerTokenAuthSignerProvider& bearerTokenProvider,
-                                                       const Aws::Client::ClientConfiguration& clientConfiguration)
-    : BASECLASS(clientConfiguration, Aws::MakeShared<Aws::Auth::BearerTokenAuthSignerProvider>(ALLOCATION_TAG, bearerTokenProvider),
-                Aws::MakeShared<AccountAccessRuntimeErrorMarshaller>(ALLOCATION_TAG)),
-      m_clientConfiguration(clientConfiguration),
-      m_endpointProvider(Aws::MakeShared<AccountAccessRuntimeEndpointProvider>(ALLOCATION_TAG)) {
-  init(m_clientConfiguration);
-}
-
-/* End of legacy constructors due deprecation */
 AccountAccessRuntimeClient::~AccountAccessRuntimeClient() { ShutdownSdkClient(this, -1); }
 
 std::shared_ptr<AccountAccessRuntimeEndpointProviderBase>& AccountAccessRuntimeClient::accessEndpointProvider() {
@@ -76,22 +65,17 @@ std::shared_ptr<AccountAccessRuntimeEndpointProviderBase>& AccountAccessRuntimeC
 
 void AccountAccessRuntimeClient::init(const AccountAccessRuntime::AccountAccessRuntimeClientConfiguration& config) {
   AWSClient::SetServiceClientName("Account Access Runtime");
-  if (!m_clientConfiguration.executor) {
-    if (!m_clientConfiguration.configFactories.executorCreateFn()) {
-      AWS_LOGSTREAM_FATAL(ALLOCATION_TAG, "Failed to initialize client: config is missing Executor or executorCreateFn");
-      m_isInitialized = false;
-      return;
-    }
+  if (!m_clientConfiguration.executor && m_clientConfiguration.configFactories.executorCreateFn) {
     m_clientConfiguration.executor = m_clientConfiguration.configFactories.executorCreateFn();
   }
+  if (!m_clientConfiguration.executor) {
+    AWS_LOGSTREAM_FATAL(ALLOCATION_TAG, "Failed to initialize client: config is missing Executor or executorCreateFn");
+    m_isInitialized = false;
+    return;
+  }
+  AWSClient::SetUserAgentExecutor(*m_clientConfiguration.executor);
   AWS_CHECK_PTR(SERVICE_NAME, m_endpointProvider);
   m_endpointProvider->InitBuiltInParameters(config, "account-access");
-}
-
-void AccountAccessRuntimeClient::OverrideEndpoint(const Aws::String& endpoint) {
-  AWS_CHECK_PTR(SERVICE_NAME, m_endpointProvider);
-  m_clientConfiguration.endpointOverride = endpoint;
-  m_endpointProvider->OverrideEndpoint(endpoint);
 }
 AccountAccessRuntimeClient::InvokeOperationOutcome AccountAccessRuntimeClient::InvokeServiceOperation(
     const AmazonWebServiceRequest& request, const std::function<void(Aws::Endpoint::ResolveEndpointOutcome&)>& resolveUri,

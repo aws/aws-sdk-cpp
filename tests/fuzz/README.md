@@ -5,8 +5,8 @@ Coverage-guided fuzzing for the schema-based serde in `aws-cpp-sdk-core`
 [google/fuzztest](https://github.com/google/fuzztest).
 
 FuzzTest supports only Linux with Clang (GCC is not supported), so on every host, macOS included, the build and the runs
-happen in an Amazon Linux 2023 container (`tools/CI/docker-file/AmazonLinux2023-schema-fuzz`) with Clang 18.
-`tools/scripts/run_fuzz.sh build` configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON` and builds
+happen in an Amazon Linux 2023 container (`tests/fuzz/Dockerfile`) with Clang 18.
+`tests/fuzz/run_fuzz.sh build` configures a core-only static build with `-DENABLE_SCHEMA_FUZZ_TESTS=ON` and builds
 `aws-cpp-sdk-schema-fuzz-tests`; every other mode only runs a binary built that way. The build trees live in the Docker
 volume `aws-sdk-cpp-schema-fuzz-build`. `BUILD_ONLY=sts` is there because an empty `BUILD_ONLY` configures every service;
 only the fuzz target is built, so STS is never compiled.
@@ -15,12 +15,12 @@ only the fuzz target is built, so STS is never compiled.
 
 | Command | What it does |
 |---|---|
-| `tools/scripts/run_fuzz.sh build <unit\|fuzzing>` | Builds the binary the run modes use: `unit` for `unit`, `fuzzing` (coverage-instrumented, `-DFUZZTEST_FUZZING_MODE=ON`) for the rest. Re-run it after changing code. |
-| `tools/scripts/run_fuzz.sh unit [gtest-args]` | Unit-test mode: every target replays its seeds and `corpus/`, plus a short random burst; plain gtests run too. ASan + UBSan (`SCHEMA_FUZZ_UNIT_SANITIZERS`, on by default), no coverage instrumentation. |
-| `tools/scripts/run_fuzz.sh fuzz <Suite.Test> <duration>` | One target, coverage-guided, ASan + UBSan, e.g. `10m`. |
-| `tools/scripts/run_fuzz.sh campaign [duration] [jobs]` | Every `FUZZ_TEST` in parallel, `<duration>` each (default `30m`); see [Campaign](#campaign). |
-| `tools/scripts/run_fuzz.sh repro <Suite.Test> <repo-path>` | Runs one raw byte file as the only seed, under sanitizers. Byte targets only; typed targets are rejected with a pointer to `replay`. |
-| `tools/scripts/run_fuzz.sh replay <Suite.Test> <repo-path>` | Replays a FuzzTest reproducer file with `FUZZTEST_REPLAY=/src/<repo-path>` against the fuzzing-mode binary, under sanitizers. Works for every target. |
+| `tests/fuzz/run_fuzz.sh build <unit\|fuzzing>` | Builds the binary the run modes use: `unit` for `unit`, `fuzzing` (coverage-instrumented, `-DFUZZTEST_FUZZING_MODE=ON`) for the rest. Re-run it after changing code. |
+| `tests/fuzz/run_fuzz.sh unit [gtest-args]` | Unit-test mode: every target replays its seeds and `corpus/`, plus a short random burst; plain gtests run too. ASan + UBSan (`SCHEMA_FUZZ_UNIT_SANITIZERS`, on by default), no coverage instrumentation. |
+| `tests/fuzz/run_fuzz.sh fuzz <Suite.Test> <duration>` | One target, coverage-guided, ASan + UBSan, e.g. `10m`. |
+| `tests/fuzz/run_fuzz.sh campaign [duration] [jobs]` | Every `FUZZ_TEST` in parallel, `<duration>` each (default `30m`); see [Campaign](#campaign). |
+| `tests/fuzz/run_fuzz.sh repro <Suite.Test> <repo-path>` | Runs one raw byte file as the only seed, under sanitizers. Byte targets only; typed targets are rejected with a pointer to `replay`. |
+| `tests/fuzz/run_fuzz.sh replay <Suite.Test> <repo-path>` | Replays a FuzzTest reproducer file with `FUZZTEST_REPLAY=/src/<repo-path>` against the fuzzing-mode binary, under sanitizers. Works for every target. |
 
 Example: `run_fuzz.sh build unit && run_fuzz.sh unit --gtest_filter='JsonCodecFuzz.*'`.
 
@@ -216,8 +216,8 @@ Fuzzing mode compiles with `-fno-jump-tables`. On AArch64, a late SimplifyCFG pa
 tables of `__sancov_cntrs` pointers outside COMDAT groups, which fails to link across translation units
 with "defined in discarded section".
 
-`ENABLE_SCHEMA_FUZZ_TESTS` cannot be combined with `ENABLE_TESTING`: the vendored gtest and FuzzTest's
-gtest collide, and CMake stops with an error.
+With `ENABLE_SCHEMA_FUZZ_TESTS` on, the SDK's own tests aren't built and `BUILD_TESTING` is ignored, because FuzzTest
+brings its own GoogleTest.
 
 ## When a target fails
 

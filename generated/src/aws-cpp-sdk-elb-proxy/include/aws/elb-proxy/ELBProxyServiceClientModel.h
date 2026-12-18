@@ -65,7 +65,6 @@ class RetryStrategy;
 }  // namespace Client
 
 namespace ELBProxy {
-using ELBProxyClientConfiguration = Aws::Client::GenericClientConfiguration;
 using ELBProxyEndpointProviderBase = Aws::ELBProxy::Endpoint::ELBProxyEndpointProviderBase;
 using ELBProxyEndpointProvider = Aws::ELBProxy::Endpoint::ELBProxyEndpointProvider;
 

@@ -4,8 +4,8 @@
  */
 
 #pragma once
+#include <aws/appconfigcloudextension/AppConfigCloudExtensionClientConfiguration.h>
 #include <aws/appconfigcloudextension/AppConfigCloudExtension_EXPORTS.h>
-#include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/core/endpoint/BDDEndpointProvider.h>
 #include <aws/core/endpoint/EndpointParameter.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
@@ -14,14 +14,20 @@
 namespace Aws {
 namespace AppConfigCloudExtension {
 namespace Endpoint {
+using AppConfigCloudExtensionClientConfiguration = Aws::AppConfigCloudExtension::AppConfigCloudExtensionClientConfiguration;
 using EndpointParameters = Aws::Endpoint::EndpointParameters;
 using Aws::Endpoint::BDDEndpointProvider;
 using Aws::Endpoint::EndpointProviderBase;
 
 using AppConfigCloudExtensionClientContextParameters = Aws::Endpoint::ClientContextParameters;
 
-using AppConfigCloudExtensionClientConfiguration = Aws::Client::GenericClientConfiguration;
-using AppConfigCloudExtensionBuiltInParameters = Aws::Endpoint::BuiltInParameters;
+class AWS_APPCONFIGCLOUDEXTENSION_API AppConfigCloudExtensionBuiltInParameters : public Aws::Endpoint::BuiltInParameters {
+ public:
+  virtual ~AppConfigCloudExtensionBuiltInParameters() {};
+  using Aws::Endpoint::BuiltInParameters::SetFromClientConfiguration;
+  virtual void SetFromClientConfiguration(const AppConfigCloudExtensionClientConfiguration& config);
+  virtual void SetFromClientConfiguration(const AppConfigCloudExtensionClientConfiguration& config, const Aws::String& serviceName);
+};
 
 /**
  * The type for the AppConfigCloudExtension Client Endpoint Provider.
@@ -36,6 +42,26 @@ using AppConfigCloudExtensionDefaultEpProviderBase =
     BDDEndpointProvider<AppConfigCloudExtensionClientConfiguration, AppConfigCloudExtensionBuiltInParameters,
                         AppConfigCloudExtensionClientContextParameters>;
 
+}  // namespace Endpoint
+}  // namespace AppConfigCloudExtension
+
+namespace Endpoint {
+/**
+ * Export endpoint provider symbols for Windows DLL, otherwise declare as extern
+ */
+AWS_APPCONFIGCLOUDEXTENSION_EXTERN template class AWS_APPCONFIGCLOUDEXTENSION_API
+    Aws::Endpoint::EndpointProviderBase<AppConfigCloudExtension::Endpoint::AppConfigCloudExtensionClientConfiguration,
+                                        AppConfigCloudExtension::Endpoint::AppConfigCloudExtensionBuiltInParameters,
+                                        AppConfigCloudExtension::Endpoint::AppConfigCloudExtensionClientContextParameters>;
+
+AWS_APPCONFIGCLOUDEXTENSION_EXTERN template class AWS_APPCONFIGCLOUDEXTENSION_API
+    Aws::Endpoint::BDDEndpointProvider<AppConfigCloudExtension::Endpoint::AppConfigCloudExtensionClientConfiguration,
+                                       AppConfigCloudExtension::Endpoint::AppConfigCloudExtensionBuiltInParameters,
+                                       AppConfigCloudExtension::Endpoint::AppConfigCloudExtensionClientContextParameters>;
+}  // namespace Endpoint
+
+namespace AppConfigCloudExtension {
+namespace Endpoint {
 /**
  * Default endpoint provider used for this service
  */

@@ -7,6 +7,7 @@
 #include <aws/testing/AwsTestHelpers.h>
 
 #include <aws/amplifygen3/AmplifyGen3Client.h>
+#include <aws/amplifygen3/AmplifyGen3ClientConfiguration.h>
 #include <aws/amplifygen3/AmplifyGen3ClientPagination.h>
 #include <aws/amplifygen3/AmplifyGen3EndpointProvider.h>
 #include <aws/amplifygen3/AmplifyGen3ErrorMarshaller.h>

@@ -18,8 +18,7 @@ target_include_directories(schema-fuzz-tinyxml2 SYSTEM PUBLIC ${schema_fuzz_tiny
 
 add_executable(aws-cpp-sdk-schema-fuzz-tests ${SCHEMA_FUZZ_HARNESS_SRC} ${SCHEMA_FUZZ_TARGET_SRC})
 set_target_properties(aws-cpp-sdk-schema-fuzz-tests PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
-# Warnings only: set_compiler_flags would force -fno-exceptions and the SDK's C++ standard, and FuzzTest needs C++17.
-set_compiler_warnings(aws-cpp-sdk-schema-fuzz-tests)
+target_compile_options(aws-cpp-sdk-schema-fuzz-tests PRIVATE -Wall -Wextra -pedantic)
 target_include_directories(aws-cpp-sdk-schema-fuzz-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(aws-cpp-sdk-schema-fuzz-tests PRIVATE
         "SCHEMA_FUZZ_CORPUS_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/corpus\""
@@ -37,9 +36,4 @@ if (SCHEMA_FUZZ_SANITIZERS)
     target_compile_options(aws-cpp-sdk-core PRIVATE -fsanitize=${SCHEMA_FUZZ_SANITIZERS} -fno-sanitize-recover=undefined -fno-omit-frame-pointer)
     target_compile_options(aws-cpp-sdk-schema-fuzz-tests PRIVATE -fsanitize=${SCHEMA_FUZZ_SANITIZERS} -fno-sanitize-recover=undefined -fno-omit-frame-pointer)
     target_link_options(aws-cpp-sdk-schema-fuzz-tests PRIVATE -fsanitize=${SCHEMA_FUZZ_SANITIZERS})
-endif ()
-
-if (AUTORUN_UNIT_TESTS)
-    add_custom_command(TARGET aws-cpp-sdk-schema-fuzz-tests POST_BUILD
-            COMMAND $<TARGET_FILE:aws-cpp-sdk-schema-fuzz-tests> "--gtest_brief=1")
 endif ()

@@ -5,21 +5,4 @@
 
 #pragma once
 
-#if defined (USE_WINDOWS_DLL_SEMANTICS) || defined (_WIN32)
-    #ifdef _MSC_VER
-        #pragma warning(disable : 4251)
-    #endif // MSVC
-
-    #ifdef USE_IMPORT_EXPORT
-        #ifdef AWS_TESTING_EXPORTS
-            #define  AWS_TESTING_API __declspec(dllexport)
-        #else
-            #define  AWS_TESTING_API __declspec(dllimport)
-        #endif /* AWS_TESTING_EXPORTS */
-    #else
-        #define AWS_TESTING_API
-    #endif // USE_IMPORT_EXPORT
-#else // defined (USE_WINDOWS_DLL_SEMANTICS) || defined (_WIN32)
-    #define AWS_TESTING_API
-#endif // defined (USE_WINDOWS_DLL_SEMANTICS) || defined (_WIN32)
-
+#define AWS_TESTING_API
