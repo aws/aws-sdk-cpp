@@ -439,7 +439,6 @@ TEST_F(DynamoDBUnitTest, ShouldUseStandardEndpointIfAccountIdMissingFromCredenti
   const Aws::String missingConfigFile = configFile.GetFileName() + "_no_config";
   Environment::EnvironmentRAII envVars{{{CREDS_FILE_ENV_VAR, configFile.GetFileName().c_str()},
                                         {CONFIGURATION_FILE_ENV_VAR, missingConfigFile.c_str()}}};
-  Aws::Config::ReloadCachedCredentialsFile();
 
   DynamoDBClientConfiguration configuration;
   configuration.region = "us-east-1";
@@ -482,7 +481,6 @@ TEST_F(DynamoDBUnitTest, ShouldUseAccountIDEndpointFromCredentialsFile)
   const Aws::String missingConfigFile = configFile.GetFileName() + "_no_config";
   Environment::EnvironmentRAII envVars{{{CREDS_FILE_ENV_VAR, configFile.GetFileName().c_str()},
                                         {CONFIGURATION_FILE_ENV_VAR, missingConfigFile.c_str()}}};
-  Aws::Config::ReloadCachedCredentialsFile();
 
   DynamoDBClientConfiguration configuration;
   configuration.region = "us-east-1";
