@@ -7,6 +7,7 @@
 #include <aws/core/client/AsyncOperationState.h>
 #include <aws/core/client/CoreErrors.h>
 #include <aws/core/client/RetryStrategy.h>
+#include <aws/core/client/UserAgent.h>
 #include <aws/core/http/HttpClientFactory.h>
 #include <aws/core/internal/ClockSkew.h>
 #include <aws/core/internal/CredentialsCachingProvider.h>
@@ -260,6 +261,9 @@ bool AwsSmithyClientBase::ResolveIdentityAuth(
         return false;
     }
     pRequestCtx->m_endpoint = std::move(epResolutionOutcome.GetResultWithOwnership());
+    if (pRequestCtx->m_pRequest && pRequestCtx->m_endpoint.IsEndpointOverride()) {
+      pRequestCtx->m_pRequest->AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
+    }
     if (!Aws::Utils::IsValidHost(pRequestCtx->m_endpoint.GetURI().GetAuthority()))
     {
         AWS_LOGSTREAM_ERROR(AWS_SMITHY_CLIENT_LOG, "Invalid DNS Label found in URI host");
