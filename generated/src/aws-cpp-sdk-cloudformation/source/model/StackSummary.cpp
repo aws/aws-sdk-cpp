@@ -93,6 +93,11 @@ StackSummary& StackSummary::operator=(const XmlNode& xmlNode) {
 
       m_lastOperationsHasBeenSet = true;
     }
+    XmlNode aliasNameNode = resultNode.FirstChild("AliasName");
+    if (!aliasNameNode.IsNull()) {
+      m_aliasName = Aws::Utils::Xml::DecodeEscapedXmlText(aliasNameNode.GetText());
+      m_aliasNameHasBeenSet = true;
+    }
   }
 
   return *this;
@@ -159,6 +164,10 @@ void StackSummary::OutputToStream(Aws::OStream& oStream, const char* location, u
       item.OutputToStream(oStream, lastOperationsSs.str().c_str());
     }
   }
+
+  if (m_aliasNameHasBeenSet) {
+    oStream << location << index << locationValue << ".AliasName=" << StringUtils::URLEncode(m_aliasName.c_str()) << "&";
+  }
 }
 
 void StackSummary::OutputToStream(Aws::OStream& oStream, const char* location) const {
@@ -208,6 +217,9 @@ void StackSummary::OutputToStream(Aws::OStream& oStream, const char* location) c
       lastOperationsSs << location << ".LastOperations.member." << lastOperationsIdx++;
       item.OutputToStream(oStream, lastOperationsSs.str().c_str());
     }
+  }
+  if (m_aliasNameHasBeenSet) {
+    oStream << location << ".AliasName=" << StringUtils::URLEncode(m_aliasName.c_str()) << "&";
   }
 }
 

@@ -23,8 +23,8 @@ namespace CODA {
 namespace Model {
 
 /**
- * <p>The permissions that a delegation provisions for one capability, shown to the
- * customer before acceptance.</p><p><h3>See Also:</h3>   <a
+ * <p>The permissions that a delegation provisions for one
+ * capability.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/coda-2026-10-07/DelegationCapability">AWS
  * API Reference</a></p>
  */
@@ -73,7 +73,8 @@ class DelegationCapability {
 
   ///@{
   /**
-   * <p>A description of the capability, shown to the customer before acceptance.</p>
+   * <p>A description of the capability as it was when the delegation was created. It
+   * is returned only to the service provider that created the delegation.</p>
    */
   inline const Aws::String& GetDescription() const { return m_description; }
   inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }

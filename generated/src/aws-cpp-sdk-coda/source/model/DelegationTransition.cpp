@@ -34,14 +34,6 @@ DelegationTransition& DelegationTransition::operator=(JsonView jsonValue) {
     m_status = DelegationStatusMapper::GetDelegationStatusForName(jsonValue.GetString("Status"));
     m_statusHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("StatusReason")) {
-    m_statusReason = jsonValue.GetString("StatusReason");
-    m_statusReasonHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("Description")) {
-    m_description = jsonValue.GetString("Description");
-    m_descriptionHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("ExpiresAt")) {
     m_expiresAt = jsonValue.GetDouble("ExpiresAt");
     m_expiresAtHasBeenSet = true;
@@ -99,14 +91,6 @@ JsonValue DelegationTransition::Jsonize() const {
 
   if (m_statusHasBeenSet) {
     payload.WithString("Status", DelegationStatusMapper::GetNameForDelegationStatus(m_status));
-  }
-
-  if (m_statusReasonHasBeenSet) {
-    payload.WithString("StatusReason", m_statusReason);
-  }
-
-  if (m_descriptionHasBeenSet) {
-    payload.WithString("Description", m_description);
   }
 
   if (m_expiresAtHasBeenSet) {

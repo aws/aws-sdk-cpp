@@ -1,3 +1,14 @@
+# 1.11.954 (2026-12-18)
+
+## SDK Highlights
+* **Bug Fix**: Remove the cspell spell-check workflow and its .cspell.json dictionary.
+
+## Service Updates
+* **CODA**: This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead.
+* **CloudFormation**: AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
+* **Polly**: Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only.
+* **SageMaker**: Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.
+
 # 1.11.953 (2026-12-17)
 
 ## Service Updates

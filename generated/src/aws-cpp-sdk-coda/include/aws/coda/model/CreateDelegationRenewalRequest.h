@@ -89,36 +89,15 @@ class CreateDelegationRenewalRequest : public CODARequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>A message delivered to the customer with the renewal proposal.</p>
-   */
-  inline const Aws::String& GetMessage() const { return m_message; }
-  inline bool MessageHasBeenSet() const { return m_messageHasBeenSet; }
-  template <typename MessageT = Aws::String>
-  void SetMessage(MessageT&& value) {
-    m_messageHasBeenSet = true;
-    m_message = std::forward<MessageT>(value);
-  }
-  template <typename MessageT = Aws::String>
-  CreateDelegationRenewalRequest& WithMessage(MessageT&& value) {
-    SetMessage(std::forward<MessageT>(value));
-    return *this;
-  }
-  ///@}
  private:
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
   Aws::String m_delegationArn;
 
   Aws::Utils::DateTime m_proposedExpiresAt{};
-
-  Aws::String m_message;
   bool m_clientTokenHasBeenSet = true;
   bool m_delegationArnHasBeenSet = false;
   bool m_proposedExpiresAtHasBeenSet = false;
-  bool m_messageHasBeenSet = false;
 };
 
 }  // namespace Model

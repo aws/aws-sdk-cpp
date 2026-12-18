@@ -271,6 +271,26 @@ class StackSummary {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The alias that you assign to the stack, if any. You can use an alias in place
+   * of the stack name in any CloudFormation API call that accepts the
+   * <code>StackName</code> parameter.</p>
+   */
+  inline const Aws::String& GetAliasName() const { return m_aliasName; }
+  inline bool AliasNameHasBeenSet() const { return m_aliasNameHasBeenSet; }
+  template <typename AliasNameT = Aws::String>
+  void SetAliasName(AliasNameT&& value) {
+    m_aliasNameHasBeenSet = true;
+    m_aliasName = std::forward<AliasNameT>(value);
+  }
+  template <typename AliasNameT = Aws::String>
+  StackSummary& WithAliasName(AliasNameT&& value) {
+    SetAliasName(std::forward<AliasNameT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_stackId;
 
@@ -295,6 +315,8 @@ class StackSummary {
   StackDriftInformationSummary m_driftInformation;
 
   Aws::Vector<OperationEntry> m_lastOperations;
+
+  Aws::String m_aliasName;
   bool m_stackIdHasBeenSet = false;
   bool m_stackNameHasBeenSet = false;
   bool m_templateDescriptionHasBeenSet = false;
@@ -307,6 +329,7 @@ class StackSummary {
   bool m_rootIdHasBeenSet = false;
   bool m_driftInformationHasBeenSet = false;
   bool m_lastOperationsHasBeenSet = false;
+  bool m_aliasNameHasBeenSet = false;
 };
 
 }  // namespace Model

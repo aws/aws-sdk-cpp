@@ -27,10 +27,6 @@ Aws::String CreateDelegationRenewalRequest::SerializePayload() const {
     payload.WithDouble("ProposedExpiresAt", m_proposedExpiresAt.SecondsWithMSPrecision());
   }
 
-  if (m_messageHasBeenSet) {
-    payload.WithString("Message", m_message);
-  }
-
   return payload.View().WriteReadable();
 }
 

@@ -38,6 +38,8 @@
 #include <aws/sagemaker/model/AIRecommendation.h>
 #include <aws/sagemaker/model/AIRecommendationAcceleratorLimit.h>
 #include <aws/sagemaker/model/AIRecommendationAdapterDetails.h>
+#include <aws/sagemaker/model/AIRecommendationClusterConfig.h>
+#include <aws/sagemaker/model/AIRecommendationComputeAllowance.h>
 #include <aws/sagemaker/model/AIRecommendationComputeSpec.h>
 #include <aws/sagemaker/model/AIRecommendationConstraint.h>
 #include <aws/sagemaker/model/AIRecommendationCurrency.h>
@@ -52,6 +54,7 @@
 #include <aws/sagemaker/model/AIRecommendationJobSummary.h>
 #include <aws/sagemaker/model/AIRecommendationMetric.h>
 #include <aws/sagemaker/model/AIRecommendationModelDetails.h>
+#include <aws/sagemaker/model/AIRecommendationNodeLimit.h>
 #include <aws/sagemaker/model/AIRecommendationNodeSelector.h>
 #include <aws/sagemaker/model/AIRecommendationOptimizationDetail.h>
 #include <aws/sagemaker/model/AIRecommendationOptimizationType.h>

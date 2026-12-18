@@ -23,10 +23,6 @@ Aws::String RejectDelegationRequest::SerializePayload() const {
     payload.WithString("DelegationArn", m_delegationArn);
   }
 
-  if (m_statusReasonHasBeenSet) {
-    payload.WithString("StatusReason", m_statusReason);
-  }
-
   return payload.View().WriteReadable();
 }
 

@@ -34,14 +34,6 @@ DelegationSummary& DelegationSummary::operator=(JsonView jsonValue) {
     m_status = DelegationStatusMapper::GetDelegationStatusForName(jsonValue.GetString("Status"));
     m_statusHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("StatusReason")) {
-    m_statusReason = jsonValue.GetString("StatusReason");
-    m_statusReasonHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("Description")) {
-    m_description = jsonValue.GetString("Description");
-    m_descriptionHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("ExpiresAt")) {
     m_expiresAt = jsonValue.GetDouble("ExpiresAt");
     m_expiresAtHasBeenSet = true;
@@ -65,6 +57,10 @@ DelegationSummary& DelegationSummary::operator=(JsonView jsonValue) {
   if (jsonValue.ValueExists("RenewalStatus")) {
     m_renewalStatus = RenewalStatusMapper::GetRenewalStatusForName(jsonValue.GetString("RenewalStatus"));
     m_renewalStatusHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("Description")) {
+    m_description = jsonValue.GetString("Description");
+    m_descriptionHasBeenSet = true;
   }
   if (jsonValue.ValueExists("TargetName")) {
     m_targetName = jsonValue.GetString("TargetName");
@@ -99,14 +95,6 @@ JsonValue DelegationSummary::Jsonize() const {
     payload.WithString("Status", DelegationStatusMapper::GetNameForDelegationStatus(m_status));
   }
 
-  if (m_statusReasonHasBeenSet) {
-    payload.WithString("StatusReason", m_statusReason);
-  }
-
-  if (m_descriptionHasBeenSet) {
-    payload.WithString("Description", m_description);
-  }
-
   if (m_expiresAtHasBeenSet) {
     payload.WithDouble("ExpiresAt", m_expiresAt.SecondsWithMSPrecision());
   }
@@ -129,6 +117,10 @@ JsonValue DelegationSummary::Jsonize() const {
 
   if (m_renewalStatusHasBeenSet) {
     payload.WithString("RenewalStatus", RenewalStatusMapper::GetNameForRenewalStatus(m_renewalStatus));
+  }
+
+  if (m_descriptionHasBeenSet) {
+    payload.WithString("Description", m_description);
   }
 
   if (m_targetNameHasBeenSet) {

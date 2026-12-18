@@ -94,8 +94,9 @@ class CreateCapabilityRequest : public CODARequest {
 
   ///@{
   /**
-   * <p>A description of the capability, shown to the customer in each delegation
-   * that includes the capability.</p>
+   * <p>A description of the capability. In a delegation that includes the
+   * capability, it is returned only to the service provider that created the
+   * delegation.</p>
    */
   inline const Aws::String& GetDescription() const { return m_description; }
   inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }

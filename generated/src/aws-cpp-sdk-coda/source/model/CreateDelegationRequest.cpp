@@ -39,10 +39,6 @@ Aws::String CreateDelegationRequest::SerializePayload() const {
     payload.WithDouble("ExpiresAt", m_expiresAt.SecondsWithMSPrecision());
   }
 
-  if (m_messageHasBeenSet) {
-    payload.WithString("Message", m_message);
-  }
-
   if (m_descriptionHasBeenSet) {
     payload.WithString("Description", m_description);
   }

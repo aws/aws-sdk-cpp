@@ -67,33 +67,12 @@ class RejectDelegationRenewalRequest : public CODARequest {
     return *this;
   }
   ///@}
-
-  ///@{
-  /**
-   * <p>The reason for rejecting the renewal.</p>
-   */
-  inline const Aws::String& GetStatusReason() const { return m_statusReason; }
-  inline bool StatusReasonHasBeenSet() const { return m_statusReasonHasBeenSet; }
-  template <typename StatusReasonT = Aws::String>
-  void SetStatusReason(StatusReasonT&& value) {
-    m_statusReasonHasBeenSet = true;
-    m_statusReason = std::forward<StatusReasonT>(value);
-  }
-  template <typename StatusReasonT = Aws::String>
-  RejectDelegationRenewalRequest& WithStatusReason(StatusReasonT&& value) {
-    SetStatusReason(std::forward<StatusReasonT>(value));
-    return *this;
-  }
-  ///@}
  private:
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
   Aws::String m_delegationArn;
-
-  Aws::String m_statusReason;
   bool m_clientTokenHasBeenSet = true;
   bool m_delegationArnHasBeenSet = false;
-  bool m_statusReasonHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -154,25 +154,8 @@ class CreateDelegationRequest : public CODARequest {
 
   ///@{
   /**
-   * <p>A message delivered to the customer with the offer.</p>
-   */
-  inline const Aws::String& GetMessage() const { return m_message; }
-  inline bool MessageHasBeenSet() const { return m_messageHasBeenSet; }
-  template <typename MessageT = Aws::String>
-  void SetMessage(MessageT&& value) {
-    m_messageHasBeenSet = true;
-    m_message = std::forward<MessageT>(value);
-  }
-  template <typename MessageT = Aws::String>
-  CreateDelegationRequest& WithMessage(MessageT&& value) {
-    SetMessage(std::forward<MessageT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>A description of the delegation, shown to the customer.</p>
+   * <p>A description of the delegation. It is returned only to you, the service
+   * provider that created the delegation, and cannot be changed after creation.</p>
    */
   inline const Aws::String& GetDescription() const { return m_description; }
   inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
@@ -276,8 +259,6 @@ class CreateDelegationRequest : public CODARequest {
 
   Aws::Utils::DateTime m_expiresAt{};
 
-  Aws::String m_message;
-
   Aws::String m_description;
 
   Aws::Vector<DelegationCapabilityParameter> m_capabilityParameters;
@@ -291,7 +272,6 @@ class CreateDelegationRequest : public CODARequest {
   bool m_targetHasBeenSet = false;
   bool m_targetNameHasBeenSet = false;
   bool m_expiresAtHasBeenSet = false;
-  bool m_messageHasBeenSet = false;
   bool m_descriptionHasBeenSet = false;
   bool m_capabilityParametersHasBeenSet = false;
   bool m_roleTagsHasBeenSet = false;

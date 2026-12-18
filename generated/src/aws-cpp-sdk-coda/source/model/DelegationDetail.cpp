@@ -34,14 +34,6 @@ DelegationDetail& DelegationDetail::operator=(JsonView jsonValue) {
     m_status = DelegationStatusMapper::GetDelegationStatusForName(jsonValue.GetString("Status"));
     m_statusHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("StatusReason")) {
-    m_statusReason = jsonValue.GetString("StatusReason");
-    m_statusReasonHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("Description")) {
-    m_description = jsonValue.GetString("Description");
-    m_descriptionHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("ExpiresAt")) {
     m_expiresAt = jsonValue.GetDouble("ExpiresAt");
     m_expiresAtHasBeenSet = true;
@@ -78,13 +70,13 @@ DelegationDetail& DelegationDetail::operator=(JsonView jsonValue) {
     m_target = jsonValue.GetObject("Target");
     m_targetHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("Description")) {
+    m_description = jsonValue.GetString("Description");
+    m_descriptionHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("TargetName")) {
     m_targetName = jsonValue.GetString("TargetName");
     m_targetNameHasBeenSet = true;
-  }
-  if (jsonValue.ValueExists("Message")) {
-    m_message = jsonValue.GetString("Message");
-    m_messageHasBeenSet = true;
   }
   if (jsonValue.ValueExists("Tags")) {
     Aws::Map<Aws::String, JsonView> tagsJsonMap = jsonValue.GetObject("Tags").GetAllObjects();
@@ -131,14 +123,6 @@ JsonValue DelegationDetail::Jsonize() const {
     payload.WithString("Status", DelegationStatusMapper::GetNameForDelegationStatus(m_status));
   }
 
-  if (m_statusReasonHasBeenSet) {
-    payload.WithString("StatusReason", m_statusReason);
-  }
-
-  if (m_descriptionHasBeenSet) {
-    payload.WithString("Description", m_description);
-  }
-
   if (m_expiresAtHasBeenSet) {
     payload.WithDouble("ExpiresAt", m_expiresAt.SecondsWithMSPrecision());
   }
@@ -175,12 +159,12 @@ JsonValue DelegationDetail::Jsonize() const {
     payload.WithObject("Target", m_target.Jsonize());
   }
 
-  if (m_targetNameHasBeenSet) {
-    payload.WithString("TargetName", m_targetName);
+  if (m_descriptionHasBeenSet) {
+    payload.WithString("Description", m_description);
   }
 
-  if (m_messageHasBeenSet) {
-    payload.WithString("Message", m_message);
+  if (m_targetNameHasBeenSet) {
+    payload.WithString("TargetName", m_targetName);
   }
 
   if (m_tagsHasBeenSet) {

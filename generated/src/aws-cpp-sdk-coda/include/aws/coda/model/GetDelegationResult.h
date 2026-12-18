@@ -49,8 +49,7 @@ class GetDelegationResult {
 
   ///@{
   /**
-   * <p>The permissions that each capability of the delegation provisions, shown to
-   * the customer before acceptance.</p>
+   * <p>The permissions that each capability of the delegation provisions.</p>
    */
   inline const Aws::Vector<DelegationCapability>& GetCapabilities() const { return m_capabilities; }
   template <typename CapabilitiesT = Aws::Vector<DelegationCapability>>

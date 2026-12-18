@@ -148,26 +148,6 @@ class CapabilityGrantDetail {
 
   ///@{
   /**
-   * <p>The delegation's expiration date and time when the grant was created. A
-   * renewal does not update this value; for the current expiration, see the
-   * delegation's <code>ExpiresAt</code>.</p>
-   */
-  inline const Aws::Utils::DateTime& GetExpiresAt() const { return m_expiresAt; }
-  inline bool ExpiresAtHasBeenSet() const { return m_expiresAtHasBeenSet; }
-  template <typename ExpiresAtT = Aws::Utils::DateTime>
-  void SetExpiresAt(ExpiresAtT&& value) {
-    m_expiresAtHasBeenSet = true;
-    m_expiresAt = std::forward<ExpiresAtT>(value);
-  }
-  template <typename ExpiresAtT = Aws::Utils::DateTime>
-  CapabilityGrantDetail& WithExpiresAt(ExpiresAtT&& value) {
-    SetExpiresAt(std::forward<ExpiresAtT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The date and time when the grant was created.</p>
    */
   inline const Aws::Utils::DateTime& GetCreatedAt() const { return m_createdAt; }
@@ -281,8 +261,6 @@ class CapabilityGrantDetail {
 
   GrantStatus m_status{GrantStatus::NOT_SET};
 
-  Aws::Utils::DateTime m_expiresAt{};
-
   Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
@@ -298,7 +276,6 @@ class CapabilityGrantDetail {
   bool m_linkedAccountArnHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_statusHasBeenSet = false;
-  bool m_expiresAtHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
   bool m_roleArnHasBeenSet = false;

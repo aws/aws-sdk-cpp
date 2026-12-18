@@ -42,10 +42,6 @@ CapabilityGrantSummary& CapabilityGrantSummary::operator=(JsonView jsonValue) {
     m_status = GrantStatusMapper::GetGrantStatusForName(jsonValue.GetString("Status"));
     m_statusHasBeenSet = true;
   }
-  if (jsonValue.ValueExists("ExpiresAt")) {
-    m_expiresAt = jsonValue.GetDouble("ExpiresAt");
-    m_expiresAtHasBeenSet = true;
-  }
   if (jsonValue.ValueExists("CreatedAt")) {
     m_createdAt = jsonValue.GetDouble("CreatedAt");
     m_createdAtHasBeenSet = true;
@@ -82,10 +78,6 @@ JsonValue CapabilityGrantSummary::Jsonize() const {
 
   if (m_statusHasBeenSet) {
     payload.WithString("Status", GrantStatusMapper::GetNameForGrantStatus(m_status));
-  }
-
-  if (m_expiresAtHasBeenSet) {
-    payload.WithDouble("ExpiresAt", m_expiresAt.SecondsWithMSPrecision());
   }
 
   if (m_createdAtHasBeenSet) {

@@ -141,7 +141,7 @@ class CreateAIRecommendationJobRequest : public SageMakerRequest {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker
-   * AI to perform tasks on your behalf.</p>
+   * AI to perform tasks on your behalf. You must use a role in your account.</p>
    */
   inline const Aws::String& GetRoleArn() const { return m_roleArn; }
   inline bool RoleArnHasBeenSet() const { return m_roleArnHasBeenSet; }
@@ -204,8 +204,9 @@ class CreateAIRecommendationJobRequest : public SageMakerRequest {
    * <p>The compute resource specification for the recommendation job. You can
    * specify up to 3 instance types to consider, and optionally provide capacity
    * reservation configuration. Use <code>ResourceLimits</code> to cap the
-   * accelerator devices that a recommended deployment can use on each instance
-   * type.</p>
+   * accelerator devices that a recommended deployment can use on each instance type.
+   * To run the job on a SageMaker HyperPod cluster, use
+   * <code>ClusterConfig</code>.</p>
    */
   inline const AIRecommendationComputeSpec& GetComputeSpec() const { return m_computeSpec; }
   inline bool ComputeSpecHasBeenSet() const { return m_computeSpecHasBeenSet; }

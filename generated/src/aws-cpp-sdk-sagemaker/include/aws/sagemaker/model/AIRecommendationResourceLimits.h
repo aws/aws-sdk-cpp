@@ -37,8 +37,9 @@ class AIRecommendationResourceLimits {
   /**
    * <p>The most accelerator devices a recommended deployment may use, per instance
    * type. Each instance type may appear at most once and, when
-   * <code>InstanceTypes</code> is set, must be one of them. An instance type with no
-   * entry has no limit. Absent means no limit.</p>
+   * <code>InstanceTypes</code> is set, must be one of them. On a cluster job it must
+   * be the instance type <code>ClusterConfig.ComputeAllowance.NodeLimits</code>
+   * selects. An instance type with no entry has no limit. Absent means no limit.</p>
    */
   inline const Aws::Vector<AIRecommendationAcceleratorLimit>& GetAcceleratorLimits() const { return m_acceleratorLimits; }
   inline bool AcceleratorLimitsHasBeenSet() const { return m_acceleratorLimitsHasBeenSet; }

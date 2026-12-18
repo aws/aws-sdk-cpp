@@ -131,241 +131,793 @@ static const int Kiara_HASH = HashingUtils::HashString("Kiara");
 static const int Leo_HASH = HashingUtils::HashString("Leo");
 static const int Nate_HASH = HashingUtils::HashString("Nate");
 static const int Tina_HASH = HashingUtils::HashString("Tina");
+static const int Gergely_HASH = HashingUtils::HashString("Gergely");
+static const int Kieran_HASH = HashingUtils::HashString("Kieran");
+static const int Lubomir_HASH = HashingUtils::HashString("Lubomir");
+static const int Maitane_HASH = HashingUtils::HashString("Maitane");
+static const int Nick_HASH = HashingUtils::HashString("Nick");
+static const int Sadie_HASH = HashingUtils::HashString("Sadie");
+static const int Spencer_HASH = HashingUtils::HashString("Spencer");
+static const int Tereixa_HASH = HashingUtils::HashString("Tereixa");
+
+/*
+The if-else chains in this file are converted into a jump table by the compiler,
+which allows constant time lookup. The chain has been broken into helper functions
+because MSVC has a maximum of 122 chained if-else blocks.
+*/
+static bool GetEnumForNameHelper0(int hashCode, VoiceId& enumValue) {
+  if (hashCode == Aditi_HASH) {
+    enumValue = VoiceId::Aditi;
+    return true;
+  } else if (hashCode == Amy_HASH) {
+    enumValue = VoiceId::Amy;
+    return true;
+  } else if (hashCode == Astrid_HASH) {
+    enumValue = VoiceId::Astrid;
+    return true;
+  } else if (hashCode == Bianca_HASH) {
+    enumValue = VoiceId::Bianca;
+    return true;
+  } else if (hashCode == Brian_HASH) {
+    enumValue = VoiceId::Brian;
+    return true;
+  } else if (hashCode == Camila_HASH) {
+    enumValue = VoiceId::Camila;
+    return true;
+  } else if (hashCode == Carla_HASH) {
+    enumValue = VoiceId::Carla;
+    return true;
+  } else if (hashCode == Carmen_HASH) {
+    enumValue = VoiceId::Carmen;
+    return true;
+  } else if (hashCode == Celine_HASH) {
+    enumValue = VoiceId::Celine;
+    return true;
+  } else if (hashCode == Chantal_HASH) {
+    enumValue = VoiceId::Chantal;
+    return true;
+  } else if (hashCode == Conchita_HASH) {
+    enumValue = VoiceId::Conchita;
+    return true;
+  } else if (hashCode == Cristiano_HASH) {
+    enumValue = VoiceId::Cristiano;
+    return true;
+  } else if (hashCode == Dora_HASH) {
+    enumValue = VoiceId::Dora;
+    return true;
+  } else if (hashCode == Emma_HASH) {
+    enumValue = VoiceId::Emma;
+    return true;
+  } else if (hashCode == Enrique_HASH) {
+    enumValue = VoiceId::Enrique;
+    return true;
+  } else if (hashCode == Ewa_HASH) {
+    enumValue = VoiceId::Ewa;
+    return true;
+  } else if (hashCode == Filiz_HASH) {
+    enumValue = VoiceId::Filiz;
+    return true;
+  } else if (hashCode == Gabrielle_HASH) {
+    enumValue = VoiceId::Gabrielle;
+    return true;
+  } else if (hashCode == Geraint_HASH) {
+    enumValue = VoiceId::Geraint;
+    return true;
+  } else if (hashCode == Giorgio_HASH) {
+    enumValue = VoiceId::Giorgio;
+    return true;
+  } else if (hashCode == Gwyneth_HASH) {
+    enumValue = VoiceId::Gwyneth;
+    return true;
+  } else if (hashCode == Hans_HASH) {
+    enumValue = VoiceId::Hans;
+    return true;
+  } else if (hashCode == Ines_HASH) {
+    enumValue = VoiceId::Ines;
+    return true;
+  } else if (hashCode == Ivy_HASH) {
+    enumValue = VoiceId::Ivy;
+    return true;
+  } else if (hashCode == Jacek_HASH) {
+    enumValue = VoiceId::Jacek;
+    return true;
+  } else if (hashCode == Jan_HASH) {
+    enumValue = VoiceId::Jan;
+    return true;
+  } else if (hashCode == Joanna_HASH) {
+    enumValue = VoiceId::Joanna;
+    return true;
+  } else if (hashCode == Joey_HASH) {
+    enumValue = VoiceId::Joey;
+    return true;
+  } else if (hashCode == Justin_HASH) {
+    enumValue = VoiceId::Justin;
+    return true;
+  } else if (hashCode == Karl_HASH) {
+    enumValue = VoiceId::Karl;
+    return true;
+  } else if (hashCode == Kendra_HASH) {
+    enumValue = VoiceId::Kendra;
+    return true;
+  } else if (hashCode == Kevin_HASH) {
+    enumValue = VoiceId::Kevin;
+    return true;
+  } else if (hashCode == Kimberly_HASH) {
+    enumValue = VoiceId::Kimberly;
+    return true;
+  } else if (hashCode == Lea_HASH) {
+    enumValue = VoiceId::Lea;
+    return true;
+  } else if (hashCode == Liv_HASH) {
+    enumValue = VoiceId::Liv;
+    return true;
+  } else if (hashCode == Lotte_HASH) {
+    enumValue = VoiceId::Lotte;
+    return true;
+  } else if (hashCode == Lucia_HASH) {
+    enumValue = VoiceId::Lucia;
+    return true;
+  } else if (hashCode == Lupe_HASH) {
+    enumValue = VoiceId::Lupe;
+    return true;
+  } else if (hashCode == Mads_HASH) {
+    enumValue = VoiceId::Mads;
+    return true;
+  } else if (hashCode == Maja_HASH) {
+    enumValue = VoiceId::Maja;
+    return true;
+  } else if (hashCode == Marlene_HASH) {
+    enumValue = VoiceId::Marlene;
+    return true;
+  } else if (hashCode == Mathieu_HASH) {
+    enumValue = VoiceId::Mathieu;
+    return true;
+  } else if (hashCode == Matthew_HASH) {
+    enumValue = VoiceId::Matthew;
+    return true;
+  } else if (hashCode == Maxim_HASH) {
+    enumValue = VoiceId::Maxim;
+    return true;
+  } else if (hashCode == Mia_HASH) {
+    enumValue = VoiceId::Mia;
+    return true;
+  } else if (hashCode == Miguel_HASH) {
+    enumValue = VoiceId::Miguel;
+    return true;
+  } else if (hashCode == Mizuki_HASH) {
+    enumValue = VoiceId::Mizuki;
+    return true;
+  } else if (hashCode == Naja_HASH) {
+    enumValue = VoiceId::Naja;
+    return true;
+  } else if (hashCode == Nicole_HASH) {
+    enumValue = VoiceId::Nicole;
+    return true;
+  } else if (hashCode == Olivia_HASH) {
+    enumValue = VoiceId::Olivia;
+    return true;
+  } else if (hashCode == Penelope_HASH) {
+    enumValue = VoiceId::Penelope;
+    return true;
+  } else if (hashCode == Raveena_HASH) {
+    enumValue = VoiceId::Raveena;
+    return true;
+  } else if (hashCode == Ricardo_HASH) {
+    enumValue = VoiceId::Ricardo;
+    return true;
+  } else if (hashCode == Ruben_HASH) {
+    enumValue = VoiceId::Ruben;
+    return true;
+  } else if (hashCode == Russell_HASH) {
+    enumValue = VoiceId::Russell;
+    return true;
+  } else if (hashCode == Salli_HASH) {
+    enumValue = VoiceId::Salli;
+    return true;
+  } else if (hashCode == Seoyeon_HASH) {
+    enumValue = VoiceId::Seoyeon;
+    return true;
+  } else if (hashCode == Takumi_HASH) {
+    enumValue = VoiceId::Takumi;
+    return true;
+  } else if (hashCode == Tatyana_HASH) {
+    enumValue = VoiceId::Tatyana;
+    return true;
+  } else if (hashCode == Vicki_HASH) {
+    enumValue = VoiceId::Vicki;
+    return true;
+  } else if (hashCode == Vitoria_HASH) {
+    enumValue = VoiceId::Vitoria;
+    return true;
+  } else if (hashCode == Zeina_HASH) {
+    enumValue = VoiceId::Zeina;
+    return true;
+  } else if (hashCode == Zhiyu_HASH) {
+    enumValue = VoiceId::Zhiyu;
+    return true;
+  } else if (hashCode == Aria_HASH) {
+    enumValue = VoiceId::Aria;
+    return true;
+  } else if (hashCode == Ayanda_HASH) {
+    enumValue = VoiceId::Ayanda;
+    return true;
+  } else if (hashCode == Arlet_HASH) {
+    enumValue = VoiceId::Arlet;
+    return true;
+  } else if (hashCode == Hannah_HASH) {
+    enumValue = VoiceId::Hannah;
+    return true;
+  } else if (hashCode == Arthur_HASH) {
+    enumValue = VoiceId::Arthur;
+    return true;
+  } else if (hashCode == Daniel_HASH) {
+    enumValue = VoiceId::Daniel;
+    return true;
+  } else if (hashCode == Liam_HASH) {
+    enumValue = VoiceId::Liam;
+    return true;
+  } else if (hashCode == Pedro_HASH) {
+    enumValue = VoiceId::Pedro;
+    return true;
+  } else if (hashCode == Kajal_HASH) {
+    enumValue = VoiceId::Kajal;
+    return true;
+  } else if (hashCode == Hiujin_HASH) {
+    enumValue = VoiceId::Hiujin;
+    return true;
+  } else if (hashCode == Laura_HASH) {
+    enumValue = VoiceId::Laura;
+    return true;
+  } else if (hashCode == Elin_HASH) {
+    enumValue = VoiceId::Elin;
+    return true;
+  } else if (hashCode == Ida_HASH) {
+    enumValue = VoiceId::Ida;
+    return true;
+  } else if (hashCode == Suvi_HASH) {
+    enumValue = VoiceId::Suvi;
+    return true;
+  } else if (hashCode == Ola_HASH) {
+    enumValue = VoiceId::Ola;
+    return true;
+  } else if (hashCode == Hala_HASH) {
+    enumValue = VoiceId::Hala;
+    return true;
+  } else if (hashCode == Andres_HASH) {
+    enumValue = VoiceId::Andres;
+    return true;
+  } else if (hashCode == Sergio_HASH) {
+    enumValue = VoiceId::Sergio;
+    return true;
+  } else if (hashCode == Remi_HASH) {
+    enumValue = VoiceId::Remi;
+    return true;
+  } else if (hashCode == Adriano_HASH) {
+    enumValue = VoiceId::Adriano;
+    return true;
+  } else if (hashCode == Thiago_HASH) {
+    enumValue = VoiceId::Thiago;
+    return true;
+  } else if (hashCode == Ruth_HASH) {
+    enumValue = VoiceId::Ruth;
+    return true;
+  } else if (hashCode == Stephen_HASH) {
+    enumValue = VoiceId::Stephen;
+    return true;
+  } else if (hashCode == Kazuha_HASH) {
+    enumValue = VoiceId::Kazuha;
+    return true;
+  } else if (hashCode == Tomoko_HASH) {
+    enumValue = VoiceId::Tomoko;
+    return true;
+  } else if (hashCode == Niamh_HASH) {
+    enumValue = VoiceId::Niamh;
+    return true;
+  } else if (hashCode == Sofie_HASH) {
+    enumValue = VoiceId::Sofie;
+    return true;
+  } else if (hashCode == Lisa_HASH) {
+    enumValue = VoiceId::Lisa;
+    return true;
+  } else if (hashCode == Isabelle_HASH) {
+    enumValue = VoiceId::Isabelle;
+    return true;
+  } else if (hashCode == Zayd_HASH) {
+    enumValue = VoiceId::Zayd;
+    return true;
+  } else if (hashCode == Danielle_HASH) {
+    enumValue = VoiceId::Danielle;
+    return true;
+  } else if (hashCode == Gregory_HASH) {
+    enumValue = VoiceId::Gregory;
+    return true;
+  } else if (hashCode == Burcu_HASH) {
+    enumValue = VoiceId::Burcu;
+    return true;
+  } else if (hashCode == Jitka_HASH) {
+    enumValue = VoiceId::Jitka;
+    return true;
+  } else if (hashCode == Sabrina_HASH) {
+    enumValue = VoiceId::Sabrina;
+    return true;
+  } else if (hashCode == Jasmine_HASH) {
+    enumValue = VoiceId::Jasmine;
+    return true;
+  } else if (hashCode == Jihye_HASH) {
+    enumValue = VoiceId::Jihye;
+    return true;
+  } else if (hashCode == Ambre_HASH) {
+    enumValue = VoiceId::Ambre;
+    return true;
+  } else if (hashCode == Beatrice_HASH) {
+    enumValue = VoiceId::Beatrice;
+    return true;
+  } else if (hashCode == Florian_HASH) {
+    enumValue = VoiceId::Florian;
+    return true;
+  } else if (hashCode == Lennart_HASH) {
+    enumValue = VoiceId::Lennart;
+    return true;
+  } else if (hashCode == Lorenzo_HASH) {
+    enumValue = VoiceId::Lorenzo;
+    return true;
+  } else if (hashCode == Tiffany_HASH) {
+    enumValue = VoiceId::Tiffany;
+    return true;
+  } else if (hashCode == Arjun_HASH) {
+    enumValue = VoiceId::Arjun;
+    return true;
+  } else if (hashCode == Carlos_HASH) {
+    enumValue = VoiceId::Carlos;
+    return true;
+  } else if (hashCode == Carolina_HASH) {
+    enumValue = VoiceId::Carolina;
+    return true;
+  } else if (hashCode == Curtis_HASH) {
+    enumValue = VoiceId::Curtis;
+    return true;
+  } else if (hashCode == Hyunduk_HASH) {
+    enumValue = VoiceId::Hyunduk;
+    return true;
+  } else if (hashCode == Kenneth_HASH) {
+    enumValue = VoiceId::Kenneth;
+    return true;
+  } else if (hashCode == Kiara_HASH) {
+    enumValue = VoiceId::Kiara;
+    return true;
+  } else if (hashCode == Leo_HASH) {
+    enumValue = VoiceId::Leo;
+    return true;
+  } else if (hashCode == Nate_HASH) {
+    enumValue = VoiceId::Nate;
+    return true;
+  } else if (hashCode == Tina_HASH) {
+    enumValue = VoiceId::Tina;
+    return true;
+  } else if (hashCode == Gergely_HASH) {
+    enumValue = VoiceId::Gergely;
+    return true;
+  } else if (hashCode == Kieran_HASH) {
+    enumValue = VoiceId::Kieran;
+    return true;
+  } else if (hashCode == Lubomir_HASH) {
+    enumValue = VoiceId::Lubomir;
+    return true;
+  } else if (hashCode == Maitane_HASH) {
+    enumValue = VoiceId::Maitane;
+    return true;
+  } else if (hashCode == Nick_HASH) {
+    enumValue = VoiceId::Nick;
+    return true;
+  } else if (hashCode == Sadie_HASH) {
+    enumValue = VoiceId::Sadie;
+    return true;
+  }
+  return false;
+}
+static bool GetEnumForNameHelper1(int hashCode, VoiceId& enumValue) {
+  if (hashCode == Spencer_HASH) {
+    enumValue = VoiceId::Spencer;
+    return true;
+  } else if (hashCode == Tereixa_HASH) {
+    enumValue = VoiceId::Tereixa;
+    return true;
+  }
+  return false;
+}
+
+static bool GetNameForEnumHelper0(VoiceId enumValue, Aws::String& value) {
+  switch (enumValue) {
+    case VoiceId::Aditi:
+      value = "Aditi";
+      return true;
+    case VoiceId::Amy:
+      value = "Amy";
+      return true;
+    case VoiceId::Astrid:
+      value = "Astrid";
+      return true;
+    case VoiceId::Bianca:
+      value = "Bianca";
+      return true;
+    case VoiceId::Brian:
+      value = "Brian";
+      return true;
+    case VoiceId::Camila:
+      value = "Camila";
+      return true;
+    case VoiceId::Carla:
+      value = "Carla";
+      return true;
+    case VoiceId::Carmen:
+      value = "Carmen";
+      return true;
+    case VoiceId::Celine:
+      value = "Celine";
+      return true;
+    case VoiceId::Chantal:
+      value = "Chantal";
+      return true;
+    case VoiceId::Conchita:
+      value = "Conchita";
+      return true;
+    case VoiceId::Cristiano:
+      value = "Cristiano";
+      return true;
+    case VoiceId::Dora:
+      value = "Dora";
+      return true;
+    case VoiceId::Emma:
+      value = "Emma";
+      return true;
+    case VoiceId::Enrique:
+      value = "Enrique";
+      return true;
+    case VoiceId::Ewa:
+      value = "Ewa";
+      return true;
+    case VoiceId::Filiz:
+      value = "Filiz";
+      return true;
+    case VoiceId::Gabrielle:
+      value = "Gabrielle";
+      return true;
+    case VoiceId::Geraint:
+      value = "Geraint";
+      return true;
+    case VoiceId::Giorgio:
+      value = "Giorgio";
+      return true;
+    case VoiceId::Gwyneth:
+      value = "Gwyneth";
+      return true;
+    case VoiceId::Hans:
+      value = "Hans";
+      return true;
+    case VoiceId::Ines:
+      value = "Ines";
+      return true;
+    case VoiceId::Ivy:
+      value = "Ivy";
+      return true;
+    case VoiceId::Jacek:
+      value = "Jacek";
+      return true;
+    case VoiceId::Jan:
+      value = "Jan";
+      return true;
+    case VoiceId::Joanna:
+      value = "Joanna";
+      return true;
+    case VoiceId::Joey:
+      value = "Joey";
+      return true;
+    case VoiceId::Justin:
+      value = "Justin";
+      return true;
+    case VoiceId::Karl:
+      value = "Karl";
+      return true;
+    case VoiceId::Kendra:
+      value = "Kendra";
+      return true;
+    case VoiceId::Kevin:
+      value = "Kevin";
+      return true;
+    case VoiceId::Kimberly:
+      value = "Kimberly";
+      return true;
+    case VoiceId::Lea:
+      value = "Lea";
+      return true;
+    case VoiceId::Liv:
+      value = "Liv";
+      return true;
+    case VoiceId::Lotte:
+      value = "Lotte";
+      return true;
+    case VoiceId::Lucia:
+      value = "Lucia";
+      return true;
+    case VoiceId::Lupe:
+      value = "Lupe";
+      return true;
+    case VoiceId::Mads:
+      value = "Mads";
+      return true;
+    case VoiceId::Maja:
+      value = "Maja";
+      return true;
+    case VoiceId::Marlene:
+      value = "Marlene";
+      return true;
+    case VoiceId::Mathieu:
+      value = "Mathieu";
+      return true;
+    case VoiceId::Matthew:
+      value = "Matthew";
+      return true;
+    case VoiceId::Maxim:
+      value = "Maxim";
+      return true;
+    case VoiceId::Mia:
+      value = "Mia";
+      return true;
+    case VoiceId::Miguel:
+      value = "Miguel";
+      return true;
+    case VoiceId::Mizuki:
+      value = "Mizuki";
+      return true;
+    case VoiceId::Naja:
+      value = "Naja";
+      return true;
+    case VoiceId::Nicole:
+      value = "Nicole";
+      return true;
+    case VoiceId::Olivia:
+      value = "Olivia";
+      return true;
+    case VoiceId::Penelope:
+      value = "Penelope";
+      return true;
+    case VoiceId::Raveena:
+      value = "Raveena";
+      return true;
+    case VoiceId::Ricardo:
+      value = "Ricardo";
+      return true;
+    case VoiceId::Ruben:
+      value = "Ruben";
+      return true;
+    case VoiceId::Russell:
+      value = "Russell";
+      return true;
+    case VoiceId::Salli:
+      value = "Salli";
+      return true;
+    case VoiceId::Seoyeon:
+      value = "Seoyeon";
+      return true;
+    case VoiceId::Takumi:
+      value = "Takumi";
+      return true;
+    case VoiceId::Tatyana:
+      value = "Tatyana";
+      return true;
+    case VoiceId::Vicki:
+      value = "Vicki";
+      return true;
+    case VoiceId::Vitoria:
+      value = "Vitoria";
+      return true;
+    case VoiceId::Zeina:
+      value = "Zeina";
+      return true;
+    case VoiceId::Zhiyu:
+      value = "Zhiyu";
+      return true;
+    case VoiceId::Aria:
+      value = "Aria";
+      return true;
+    case VoiceId::Ayanda:
+      value = "Ayanda";
+      return true;
+    case VoiceId::Arlet:
+      value = "Arlet";
+      return true;
+    case VoiceId::Hannah:
+      value = "Hannah";
+      return true;
+    case VoiceId::Arthur:
+      value = "Arthur";
+      return true;
+    case VoiceId::Daniel:
+      value = "Daniel";
+      return true;
+    case VoiceId::Liam:
+      value = "Liam";
+      return true;
+    case VoiceId::Pedro:
+      value = "Pedro";
+      return true;
+    case VoiceId::Kajal:
+      value = "Kajal";
+      return true;
+    case VoiceId::Hiujin:
+      value = "Hiujin";
+      return true;
+    case VoiceId::Laura:
+      value = "Laura";
+      return true;
+    case VoiceId::Elin:
+      value = "Elin";
+      return true;
+    case VoiceId::Ida:
+      value = "Ida";
+      return true;
+    case VoiceId::Suvi:
+      value = "Suvi";
+      return true;
+    case VoiceId::Ola:
+      value = "Ola";
+      return true;
+    case VoiceId::Hala:
+      value = "Hala";
+      return true;
+    case VoiceId::Andres:
+      value = "Andres";
+      return true;
+    case VoiceId::Sergio:
+      value = "Sergio";
+      return true;
+    case VoiceId::Remi:
+      value = "Remi";
+      return true;
+    case VoiceId::Adriano:
+      value = "Adriano";
+      return true;
+    case VoiceId::Thiago:
+      value = "Thiago";
+      return true;
+    case VoiceId::Ruth:
+      value = "Ruth";
+      return true;
+    case VoiceId::Stephen:
+      value = "Stephen";
+      return true;
+    case VoiceId::Kazuha:
+      value = "Kazuha";
+      return true;
+    case VoiceId::Tomoko:
+      value = "Tomoko";
+      return true;
+    case VoiceId::Niamh:
+      value = "Niamh";
+      return true;
+    case VoiceId::Sofie:
+      value = "Sofie";
+      return true;
+    case VoiceId::Lisa:
+      value = "Lisa";
+      return true;
+    case VoiceId::Isabelle:
+      value = "Isabelle";
+      return true;
+    case VoiceId::Zayd:
+      value = "Zayd";
+      return true;
+    case VoiceId::Danielle:
+      value = "Danielle";
+      return true;
+    case VoiceId::Gregory:
+      value = "Gregory";
+      return true;
+    case VoiceId::Burcu:
+      value = "Burcu";
+      return true;
+    case VoiceId::Jitka:
+      value = "Jitka";
+      return true;
+    case VoiceId::Sabrina:
+      value = "Sabrina";
+      return true;
+    case VoiceId::Jasmine:
+      value = "Jasmine";
+      return true;
+    case VoiceId::Jihye:
+      value = "Jihye";
+      return true;
+    case VoiceId::Ambre:
+      value = "Ambre";
+      return true;
+    case VoiceId::Beatrice:
+      value = "Beatrice";
+      return true;
+    case VoiceId::Florian:
+      value = "Florian";
+      return true;
+    case VoiceId::Lennart:
+      value = "Lennart";
+      return true;
+    case VoiceId::Lorenzo:
+      value = "Lorenzo";
+      return true;
+    case VoiceId::Tiffany:
+      value = "Tiffany";
+      return true;
+    case VoiceId::Arjun:
+      value = "Arjun";
+      return true;
+    case VoiceId::Carlos:
+      value = "Carlos";
+      return true;
+    case VoiceId::Carolina:
+      value = "Carolina";
+      return true;
+    case VoiceId::Curtis:
+      value = "Curtis";
+      return true;
+    case VoiceId::Hyunduk:
+      value = "Hyunduk";
+      return true;
+    case VoiceId::Kenneth:
+      value = "Kenneth";
+      return true;
+    case VoiceId::Kiara:
+      value = "Kiara";
+      return true;
+    case VoiceId::Leo:
+      value = "Leo";
+      return true;
+    case VoiceId::Nate:
+      value = "Nate";
+      return true;
+    case VoiceId::Tina:
+      value = "Tina";
+      return true;
+    case VoiceId::Gergely:
+      value = "Gergely";
+      return true;
+    case VoiceId::Kieran:
+      value = "Kieran";
+      return true;
+    case VoiceId::Lubomir:
+      value = "Lubomir";
+      return true;
+    case VoiceId::Maitane:
+      value = "Maitane";
+      return true;
+    case VoiceId::Nick:
+      value = "Nick";
+      return true;
+    case VoiceId::Sadie:
+      value = "Sadie";
+      return true;
+    default:
+      return false;
+  }
+}
+static bool GetNameForEnumHelper1(VoiceId enumValue, Aws::String& value) {
+  switch (enumValue) {
+    case VoiceId::Spencer:
+      value = "Spencer";
+      return true;
+    case VoiceId::Tereixa:
+      value = "Tereixa";
+      return true;
+    default:
+      return false;
+  }
+}
 
 VoiceId GetVoiceIdForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
-  if (hashCode == Aditi_HASH) {
-    return VoiceId::Aditi;
-  } else if (hashCode == Amy_HASH) {
-    return VoiceId::Amy;
-  } else if (hashCode == Astrid_HASH) {
-    return VoiceId::Astrid;
-  } else if (hashCode == Bianca_HASH) {
-    return VoiceId::Bianca;
-  } else if (hashCode == Brian_HASH) {
-    return VoiceId::Brian;
-  } else if (hashCode == Camila_HASH) {
-    return VoiceId::Camila;
-  } else if (hashCode == Carla_HASH) {
-    return VoiceId::Carla;
-  } else if (hashCode == Carmen_HASH) {
-    return VoiceId::Carmen;
-  } else if (hashCode == Celine_HASH) {
-    return VoiceId::Celine;
-  } else if (hashCode == Chantal_HASH) {
-    return VoiceId::Chantal;
-  } else if (hashCode == Conchita_HASH) {
-    return VoiceId::Conchita;
-  } else if (hashCode == Cristiano_HASH) {
-    return VoiceId::Cristiano;
-  } else if (hashCode == Dora_HASH) {
-    return VoiceId::Dora;
-  } else if (hashCode == Emma_HASH) {
-    return VoiceId::Emma;
-  } else if (hashCode == Enrique_HASH) {
-    return VoiceId::Enrique;
-  } else if (hashCode == Ewa_HASH) {
-    return VoiceId::Ewa;
-  } else if (hashCode == Filiz_HASH) {
-    return VoiceId::Filiz;
-  } else if (hashCode == Gabrielle_HASH) {
-    return VoiceId::Gabrielle;
-  } else if (hashCode == Geraint_HASH) {
-    return VoiceId::Geraint;
-  } else if (hashCode == Giorgio_HASH) {
-    return VoiceId::Giorgio;
-  } else if (hashCode == Gwyneth_HASH) {
-    return VoiceId::Gwyneth;
-  } else if (hashCode == Hans_HASH) {
-    return VoiceId::Hans;
-  } else if (hashCode == Ines_HASH) {
-    return VoiceId::Ines;
-  } else if (hashCode == Ivy_HASH) {
-    return VoiceId::Ivy;
-  } else if (hashCode == Jacek_HASH) {
-    return VoiceId::Jacek;
-  } else if (hashCode == Jan_HASH) {
-    return VoiceId::Jan;
-  } else if (hashCode == Joanna_HASH) {
-    return VoiceId::Joanna;
-  } else if (hashCode == Joey_HASH) {
-    return VoiceId::Joey;
-  } else if (hashCode == Justin_HASH) {
-    return VoiceId::Justin;
-  } else if (hashCode == Karl_HASH) {
-    return VoiceId::Karl;
-  } else if (hashCode == Kendra_HASH) {
-    return VoiceId::Kendra;
-  } else if (hashCode == Kevin_HASH) {
-    return VoiceId::Kevin;
-  } else if (hashCode == Kimberly_HASH) {
-    return VoiceId::Kimberly;
-  } else if (hashCode == Lea_HASH) {
-    return VoiceId::Lea;
-  } else if (hashCode == Liv_HASH) {
-    return VoiceId::Liv;
-  } else if (hashCode == Lotte_HASH) {
-    return VoiceId::Lotte;
-  } else if (hashCode == Lucia_HASH) {
-    return VoiceId::Lucia;
-  } else if (hashCode == Lupe_HASH) {
-    return VoiceId::Lupe;
-  } else if (hashCode == Mads_HASH) {
-    return VoiceId::Mads;
-  } else if (hashCode == Maja_HASH) {
-    return VoiceId::Maja;
-  } else if (hashCode == Marlene_HASH) {
-    return VoiceId::Marlene;
-  } else if (hashCode == Mathieu_HASH) {
-    return VoiceId::Mathieu;
-  } else if (hashCode == Matthew_HASH) {
-    return VoiceId::Matthew;
-  } else if (hashCode == Maxim_HASH) {
-    return VoiceId::Maxim;
-  } else if (hashCode == Mia_HASH) {
-    return VoiceId::Mia;
-  } else if (hashCode == Miguel_HASH) {
-    return VoiceId::Miguel;
-  } else if (hashCode == Mizuki_HASH) {
-    return VoiceId::Mizuki;
-  } else if (hashCode == Naja_HASH) {
-    return VoiceId::Naja;
-  } else if (hashCode == Nicole_HASH) {
-    return VoiceId::Nicole;
-  } else if (hashCode == Olivia_HASH) {
-    return VoiceId::Olivia;
-  } else if (hashCode == Penelope_HASH) {
-    return VoiceId::Penelope;
-  } else if (hashCode == Raveena_HASH) {
-    return VoiceId::Raveena;
-  } else if (hashCode == Ricardo_HASH) {
-    return VoiceId::Ricardo;
-  } else if (hashCode == Ruben_HASH) {
-    return VoiceId::Ruben;
-  } else if (hashCode == Russell_HASH) {
-    return VoiceId::Russell;
-  } else if (hashCode == Salli_HASH) {
-    return VoiceId::Salli;
-  } else if (hashCode == Seoyeon_HASH) {
-    return VoiceId::Seoyeon;
-  } else if (hashCode == Takumi_HASH) {
-    return VoiceId::Takumi;
-  } else if (hashCode == Tatyana_HASH) {
-    return VoiceId::Tatyana;
-  } else if (hashCode == Vicki_HASH) {
-    return VoiceId::Vicki;
-  } else if (hashCode == Vitoria_HASH) {
-    return VoiceId::Vitoria;
-  } else if (hashCode == Zeina_HASH) {
-    return VoiceId::Zeina;
-  } else if (hashCode == Zhiyu_HASH) {
-    return VoiceId::Zhiyu;
-  } else if (hashCode == Aria_HASH) {
-    return VoiceId::Aria;
-  } else if (hashCode == Ayanda_HASH) {
-    return VoiceId::Ayanda;
-  } else if (hashCode == Arlet_HASH) {
-    return VoiceId::Arlet;
-  } else if (hashCode == Hannah_HASH) {
-    return VoiceId::Hannah;
-  } else if (hashCode == Arthur_HASH) {
-    return VoiceId::Arthur;
-  } else if (hashCode == Daniel_HASH) {
-    return VoiceId::Daniel;
-  } else if (hashCode == Liam_HASH) {
-    return VoiceId::Liam;
-  } else if (hashCode == Pedro_HASH) {
-    return VoiceId::Pedro;
-  } else if (hashCode == Kajal_HASH) {
-    return VoiceId::Kajal;
-  } else if (hashCode == Hiujin_HASH) {
-    return VoiceId::Hiujin;
-  } else if (hashCode == Laura_HASH) {
-    return VoiceId::Laura;
-  } else if (hashCode == Elin_HASH) {
-    return VoiceId::Elin;
-  } else if (hashCode == Ida_HASH) {
-    return VoiceId::Ida;
-  } else if (hashCode == Suvi_HASH) {
-    return VoiceId::Suvi;
-  } else if (hashCode == Ola_HASH) {
-    return VoiceId::Ola;
-  } else if (hashCode == Hala_HASH) {
-    return VoiceId::Hala;
-  } else if (hashCode == Andres_HASH) {
-    return VoiceId::Andres;
-  } else if (hashCode == Sergio_HASH) {
-    return VoiceId::Sergio;
-  } else if (hashCode == Remi_HASH) {
-    return VoiceId::Remi;
-  } else if (hashCode == Adriano_HASH) {
-    return VoiceId::Adriano;
-  } else if (hashCode == Thiago_HASH) {
-    return VoiceId::Thiago;
-  } else if (hashCode == Ruth_HASH) {
-    return VoiceId::Ruth;
-  } else if (hashCode == Stephen_HASH) {
-    return VoiceId::Stephen;
-  } else if (hashCode == Kazuha_HASH) {
-    return VoiceId::Kazuha;
-  } else if (hashCode == Tomoko_HASH) {
-    return VoiceId::Tomoko;
-  } else if (hashCode == Niamh_HASH) {
-    return VoiceId::Niamh;
-  } else if (hashCode == Sofie_HASH) {
-    return VoiceId::Sofie;
-  } else if (hashCode == Lisa_HASH) {
-    return VoiceId::Lisa;
-  } else if (hashCode == Isabelle_HASH) {
-    return VoiceId::Isabelle;
-  } else if (hashCode == Zayd_HASH) {
-    return VoiceId::Zayd;
-  } else if (hashCode == Danielle_HASH) {
-    return VoiceId::Danielle;
-  } else if (hashCode == Gregory_HASH) {
-    return VoiceId::Gregory;
-  } else if (hashCode == Burcu_HASH) {
-    return VoiceId::Burcu;
-  } else if (hashCode == Jitka_HASH) {
-    return VoiceId::Jitka;
-  } else if (hashCode == Sabrina_HASH) {
-    return VoiceId::Sabrina;
-  } else if (hashCode == Jasmine_HASH) {
-    return VoiceId::Jasmine;
-  } else if (hashCode == Jihye_HASH) {
-    return VoiceId::Jihye;
-  } else if (hashCode == Ambre_HASH) {
-    return VoiceId::Ambre;
-  } else if (hashCode == Beatrice_HASH) {
-    return VoiceId::Beatrice;
-  } else if (hashCode == Florian_HASH) {
-    return VoiceId::Florian;
-  } else if (hashCode == Lennart_HASH) {
-    return VoiceId::Lennart;
-  } else if (hashCode == Lorenzo_HASH) {
-    return VoiceId::Lorenzo;
-  } else if (hashCode == Tiffany_HASH) {
-    return VoiceId::Tiffany;
-  } else if (hashCode == Arjun_HASH) {
-    return VoiceId::Arjun;
-  } else if (hashCode == Carlos_HASH) {
-    return VoiceId::Carlos;
-  } else if (hashCode == Carolina_HASH) {
-    return VoiceId::Carolina;
-  } else if (hashCode == Curtis_HASH) {
-    return VoiceId::Curtis;
-  } else if (hashCode == Hyunduk_HASH) {
-    return VoiceId::Hyunduk;
-  } else if (hashCode == Kenneth_HASH) {
-    return VoiceId::Kenneth;
-  } else if (hashCode == Kiara_HASH) {
-    return VoiceId::Kiara;
-  } else if (hashCode == Leo_HASH) {
-    return VoiceId::Leo;
-  } else if (hashCode == Nate_HASH) {
-    return VoiceId::Nate;
-  } else if (hashCode == Tina_HASH) {
-    return VoiceId::Tina;
+  VoiceId enumValue;
+  if (GetEnumForNameHelper0(hashCode, enumValue)) {
+    return enumValue;
+  } else if (GetEnumForNameHelper1(hashCode, enumValue)) {
+    return enumValue;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -377,249 +929,18 @@ VoiceId GetVoiceIdForName(const Aws::String& name) {
 }
 
 Aws::String GetNameForVoiceId(VoiceId enumValue) {
-  switch (enumValue) {
-    case VoiceId::NOT_SET:
-      return {};
-    case VoiceId::Aditi:
-      return "Aditi";
-    case VoiceId::Amy:
-      return "Amy";
-    case VoiceId::Astrid:
-      return "Astrid";
-    case VoiceId::Bianca:
-      return "Bianca";
-    case VoiceId::Brian:
-      return "Brian";
-    case VoiceId::Camila:
-      return "Camila";
-    case VoiceId::Carla:
-      return "Carla";
-    case VoiceId::Carmen:
-      return "Carmen";
-    case VoiceId::Celine:
-      return "Celine";
-    case VoiceId::Chantal:
-      return "Chantal";
-    case VoiceId::Conchita:
-      return "Conchita";
-    case VoiceId::Cristiano:
-      return "Cristiano";
-    case VoiceId::Dora:
-      return "Dora";
-    case VoiceId::Emma:
-      return "Emma";
-    case VoiceId::Enrique:
-      return "Enrique";
-    case VoiceId::Ewa:
-      return "Ewa";
-    case VoiceId::Filiz:
-      return "Filiz";
-    case VoiceId::Gabrielle:
-      return "Gabrielle";
-    case VoiceId::Geraint:
-      return "Geraint";
-    case VoiceId::Giorgio:
-      return "Giorgio";
-    case VoiceId::Gwyneth:
-      return "Gwyneth";
-    case VoiceId::Hans:
-      return "Hans";
-    case VoiceId::Ines:
-      return "Ines";
-    case VoiceId::Ivy:
-      return "Ivy";
-    case VoiceId::Jacek:
-      return "Jacek";
-    case VoiceId::Jan:
-      return "Jan";
-    case VoiceId::Joanna:
-      return "Joanna";
-    case VoiceId::Joey:
-      return "Joey";
-    case VoiceId::Justin:
-      return "Justin";
-    case VoiceId::Karl:
-      return "Karl";
-    case VoiceId::Kendra:
-      return "Kendra";
-    case VoiceId::Kevin:
-      return "Kevin";
-    case VoiceId::Kimberly:
-      return "Kimberly";
-    case VoiceId::Lea:
-      return "Lea";
-    case VoiceId::Liv:
-      return "Liv";
-    case VoiceId::Lotte:
-      return "Lotte";
-    case VoiceId::Lucia:
-      return "Lucia";
-    case VoiceId::Lupe:
-      return "Lupe";
-    case VoiceId::Mads:
-      return "Mads";
-    case VoiceId::Maja:
-      return "Maja";
-    case VoiceId::Marlene:
-      return "Marlene";
-    case VoiceId::Mathieu:
-      return "Mathieu";
-    case VoiceId::Matthew:
-      return "Matthew";
-    case VoiceId::Maxim:
-      return "Maxim";
-    case VoiceId::Mia:
-      return "Mia";
-    case VoiceId::Miguel:
-      return "Miguel";
-    case VoiceId::Mizuki:
-      return "Mizuki";
-    case VoiceId::Naja:
-      return "Naja";
-    case VoiceId::Nicole:
-      return "Nicole";
-    case VoiceId::Olivia:
-      return "Olivia";
-    case VoiceId::Penelope:
-      return "Penelope";
-    case VoiceId::Raveena:
-      return "Raveena";
-    case VoiceId::Ricardo:
-      return "Ricardo";
-    case VoiceId::Ruben:
-      return "Ruben";
-    case VoiceId::Russell:
-      return "Russell";
-    case VoiceId::Salli:
-      return "Salli";
-    case VoiceId::Seoyeon:
-      return "Seoyeon";
-    case VoiceId::Takumi:
-      return "Takumi";
-    case VoiceId::Tatyana:
-      return "Tatyana";
-    case VoiceId::Vicki:
-      return "Vicki";
-    case VoiceId::Vitoria:
-      return "Vitoria";
-    case VoiceId::Zeina:
-      return "Zeina";
-    case VoiceId::Zhiyu:
-      return "Zhiyu";
-    case VoiceId::Aria:
-      return "Aria";
-    case VoiceId::Ayanda:
-      return "Ayanda";
-    case VoiceId::Arlet:
-      return "Arlet";
-    case VoiceId::Hannah:
-      return "Hannah";
-    case VoiceId::Arthur:
-      return "Arthur";
-    case VoiceId::Daniel:
-      return "Daniel";
-    case VoiceId::Liam:
-      return "Liam";
-    case VoiceId::Pedro:
-      return "Pedro";
-    case VoiceId::Kajal:
-      return "Kajal";
-    case VoiceId::Hiujin:
-      return "Hiujin";
-    case VoiceId::Laura:
-      return "Laura";
-    case VoiceId::Elin:
-      return "Elin";
-    case VoiceId::Ida:
-      return "Ida";
-    case VoiceId::Suvi:
-      return "Suvi";
-    case VoiceId::Ola:
-      return "Ola";
-    case VoiceId::Hala:
-      return "Hala";
-    case VoiceId::Andres:
-      return "Andres";
-    case VoiceId::Sergio:
-      return "Sergio";
-    case VoiceId::Remi:
-      return "Remi";
-    case VoiceId::Adriano:
-      return "Adriano";
-    case VoiceId::Thiago:
-      return "Thiago";
-    case VoiceId::Ruth:
-      return "Ruth";
-    case VoiceId::Stephen:
-      return "Stephen";
-    case VoiceId::Kazuha:
-      return "Kazuha";
-    case VoiceId::Tomoko:
-      return "Tomoko";
-    case VoiceId::Niamh:
-      return "Niamh";
-    case VoiceId::Sofie:
-      return "Sofie";
-    case VoiceId::Lisa:
-      return "Lisa";
-    case VoiceId::Isabelle:
-      return "Isabelle";
-    case VoiceId::Zayd:
-      return "Zayd";
-    case VoiceId::Danielle:
-      return "Danielle";
-    case VoiceId::Gregory:
-      return "Gregory";
-    case VoiceId::Burcu:
-      return "Burcu";
-    case VoiceId::Jitka:
-      return "Jitka";
-    case VoiceId::Sabrina:
-      return "Sabrina";
-    case VoiceId::Jasmine:
-      return "Jasmine";
-    case VoiceId::Jihye:
-      return "Jihye";
-    case VoiceId::Ambre:
-      return "Ambre";
-    case VoiceId::Beatrice:
-      return "Beatrice";
-    case VoiceId::Florian:
-      return "Florian";
-    case VoiceId::Lennart:
-      return "Lennart";
-    case VoiceId::Lorenzo:
-      return "Lorenzo";
-    case VoiceId::Tiffany:
-      return "Tiffany";
-    case VoiceId::Arjun:
-      return "Arjun";
-    case VoiceId::Carlos:
-      return "Carlos";
-    case VoiceId::Carolina:
-      return "Carolina";
-    case VoiceId::Curtis:
-      return "Curtis";
-    case VoiceId::Hyunduk:
-      return "Hyunduk";
-    case VoiceId::Kenneth:
-      return "Kenneth";
-    case VoiceId::Kiara:
-      return "Kiara";
-    case VoiceId::Leo:
-      return "Leo";
-    case VoiceId::Nate:
-      return "Nate";
-    case VoiceId::Tina:
-      return "Tina";
-    default:
-      EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
-      if (overflowContainer) {
-        return overflowContainer->RetrieveOverflow(static_cast<int>(enumValue));
-      }
-
-      return {};
+  Aws::String value;
+  if (GetNameForEnumHelper0(enumValue, value)) {
+    return value;
+  } else if (GetNameForEnumHelper1(enumValue, value)) {
+    return value;
   }
+  EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
+  if (overflowContainer) {
+    return overflowContainer->RetrieveOverflow(static_cast<int>(enumValue));
+  }
+
+  return {};
 }
 
 }  // namespace VoiceIdMapper

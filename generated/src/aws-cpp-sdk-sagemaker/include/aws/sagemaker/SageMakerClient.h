@@ -2337,10 +2337,8 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Creates a model monitor configuration.</p> <p>The operation runs
    * synchronously and is idempotent. If you retry the request with the same
-   * <code>ClientToken</code>, you get the result of the original request.</p>
-   * <p>This operation is in public preview release for Amazon SageMaker AI and is
-   * subject to change. This feature is not recommended for production
-   * environments.</p> <p><h3>See Also:</h3>   <a
+   * <code>ClientToken</code>, you get the result of the original
+   * request.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfig">AWS
    * API Reference</a></p>
    */
@@ -4732,10 +4730,8 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
    * <p>Deletes a model monitor configuration. You identify the configuration by its
    * name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the
    * configuration changes to <code>Deleting</code>, and SageMaker AI removes the
-   * configuration when deletion completes. The response is empty.</p>  <p>This
-   * operation is in public preview release for Amazon SageMaker AI and is subject to
-   * change. This feature is not recommended for production environments.</p>
-   * <p><h3>See Also:</h3>   <a
+   * configuration when deletion completes. The response is empty.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfig">AWS
    * API Reference</a></p>
    */
@@ -8138,10 +8134,8 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Returns information about a model monitor configuration. You identify the
-   * configuration by its name or Amazon Resource Name (ARN).</p>  <p>This
-   * operation is in public preview release for Amazon SageMaker AI and is subject to
-   * change. This feature is not recommended for production environments.</p>
-   * <p><h3>See Also:</h3>   <a
+   * configuration by its name or Amazon Resource Name (ARN).</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfig">AWS
    * API Reference</a></p>
    */
@@ -8169,10 +8163,8 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>Returns information about one execution of a model monitor configuration. You
    * identify the execution by the name or Amazon Resource Name (ARN) of the
-   * configuration and the time that the execution was scheduled to run.</p>
-   * <p>This operation is in public preview release for Amazon SageMaker AI and is
-   * subject to change. This feature is not recommended for production
-   * environments.</p> <p><h3>See Also:</h3>   <a
+   * configuration and the time that the execution was scheduled to
+   * run.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecution">AWS
    * API Reference</a></p>
    */
@@ -10167,9 +10159,7 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
    * AI lists the configurations newest first. Results are paginated. To get the next
    * page, use <code>NextToken</code>. A target can have more than one configuration,
    * so the response includes every configuration that is attached to the target that
-   * you specify.</p>  <p>This operation is in public preview release for
-   * Amazon SageMaker AI and is subject to change. This feature is not recommended
-   * for production environments.</p> <p><h3>See Also:</h3>   <a
+   * you specify.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigs">AWS
    * API Reference</a></p>
    */
@@ -10197,10 +10187,8 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Lists the executions of a model monitor configuration, newest first. Results
-   * are paginated. To get the next page, use <code>NextToken</code>.</p>
-   * <p>This operation is in public preview release for Amazon SageMaker AI and is
-   * subject to change. This feature is not recommended for production
-   * environments.</p> <p><h3>See Also:</h3>   <a
+   * are paginated. To get the next page, use <code>NextToken</code>.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutions">AWS
    * API Reference</a></p>
    */
@@ -13419,10 +13407,8 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
    * their current values. If another request modifies the configuration at the same
    * time, you get a <code>ConflictException</code>.</p> <p>The operation runs
    * synchronously and is idempotent. If you retry the request with the same
-   * <code>ClientToken</code>, you get the result of the original request.</p>
-   * <p>This operation is in public preview release for Amazon SageMaker AI and is
-   * subject to change. This feature is not recommended for production
-   * environments.</p> <p><h3>See Also:</h3>   <a
+   * <code>ClientToken</code>, you get the result of the original
+   * request.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfig">AWS
    * API Reference</a></p>
    */

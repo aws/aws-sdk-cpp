@@ -111,44 +111,6 @@ class DelegationSummary {
 
   ///@{
   /**
-   * <p>The reason most recently given when the delegation was rejected or revoked,
-   * or when a renewal was rejected.</p>
-   */
-  inline const Aws::String& GetStatusReason() const { return m_statusReason; }
-  inline bool StatusReasonHasBeenSet() const { return m_statusReasonHasBeenSet; }
-  template <typename StatusReasonT = Aws::String>
-  void SetStatusReason(StatusReasonT&& value) {
-    m_statusReasonHasBeenSet = true;
-    m_statusReason = std::forward<StatusReasonT>(value);
-  }
-  template <typename StatusReasonT = Aws::String>
-  DelegationSummary& WithStatusReason(StatusReasonT&& value) {
-    SetStatusReason(std::forward<StatusReasonT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
-   * <p>A description of the delegation, set by the service provider and shown to the
-   * customer. It cannot be changed after creation.</p>
-   */
-  inline const Aws::String& GetDescription() const { return m_description; }
-  inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
-  template <typename DescriptionT = Aws::String>
-  void SetDescription(DescriptionT&& value) {
-    m_descriptionHasBeenSet = true;
-    m_description = std::forward<DescriptionT>(value);
-  }
-  template <typename DescriptionT = Aws::String>
-  DelegationSummary& WithDescription(DescriptionT&& value) {
-    SetDescription(std::forward<DescriptionT>(value));
-    return *this;
-  }
-  ///@}
-
-  ///@{
-  /**
    * <p>The date and time when the delegation and its grants expire.</p>
    */
   inline const Aws::Utils::DateTime& GetExpiresAt() const { return m_expiresAt; }
@@ -256,6 +218,26 @@ class DelegationSummary {
 
   ///@{
   /**
+   * <p>A description of the delegation, set by the service provider. It is returned
+   * only to the service provider that created the delegation and cannot be changed
+   * after creation.</p>
+   */
+  inline const Aws::String& GetDescription() const { return m_description; }
+  inline bool DescriptionHasBeenSet() const { return m_descriptionHasBeenSet; }
+  template <typename DescriptionT = Aws::String>
+  void SetDescription(DescriptionT&& value) {
+    m_descriptionHasBeenSet = true;
+    m_description = std::forward<DescriptionT>(value);
+  }
+  template <typename DescriptionT = Aws::String>
+  DelegationSummary& WithDescription(DescriptionT&& value) {
+    SetDescription(std::forward<DescriptionT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A label that the service provider assigns to the delegation's target, such as
    * the customer's name. It is returned only to the service provider that created
    * the delegation and cannot be changed after creation.</p>
@@ -307,10 +289,6 @@ class DelegationSummary {
 
   DelegationStatus m_status{DelegationStatus::NOT_SET};
 
-  Aws::String m_statusReason;
-
-  Aws::String m_description;
-
   Aws::Utils::DateTime m_expiresAt{};
 
   Aws::Utils::DateTime m_acceptedAt{};
@@ -323,6 +301,8 @@ class DelegationSummary {
 
   RenewalStatus m_renewalStatus{RenewalStatus::NOT_SET};
 
+  Aws::String m_description;
+
   Aws::String m_targetName;
 
   Aws::Map<Aws::String, Aws::String> m_tags;
@@ -330,14 +310,13 @@ class DelegationSummary {
   bool m_packageArnHasBeenSet = false;
   bool m_targetAccountIdHasBeenSet = false;
   bool m_statusHasBeenSet = false;
-  bool m_statusReasonHasBeenSet = false;
-  bool m_descriptionHasBeenSet = false;
   bool m_expiresAtHasBeenSet = false;
   bool m_acceptedAtHasBeenSet = false;
   bool m_revokedAtHasBeenSet = false;
   bool m_createdAtHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
   bool m_renewalStatusHasBeenSet = false;
+  bool m_descriptionHasBeenSet = false;
   bool m_targetNameHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
 };

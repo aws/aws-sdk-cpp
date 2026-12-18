@@ -1,6 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "tools",
-  "contributor": "Madrigal",
-  "description": "Remove the cspell spell-check workflow and its .cspell.json dictionary."
-}

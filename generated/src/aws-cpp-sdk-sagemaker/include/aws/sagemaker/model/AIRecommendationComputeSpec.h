@@ -7,6 +7,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/AICapacityReservationConfig.h>
+#include <aws/sagemaker/model/AIRecommendationClusterConfig.h>
 #include <aws/sagemaker/model/AIRecommendationInstanceType.h>
 #include <aws/sagemaker/model/AIRecommendationResourceLimits.h>
 
@@ -79,10 +80,37 @@ class AIRecommendationComputeSpec {
 
   ///@{
   /**
+   * <p>The SageMaker HyperPod cluster to benchmark candidate deployments on. While
+   * the job runs, SageMaker AI creates an instance group in the cluster, adds nodes
+   * of the instance type in <code>ComputeAllowance</code> to it, up to
+   * <code>MaxNodes</code>, and removes them when the job ends. These nodes are
+   * billed as part of your cluster. If <code>OptimizeModel</code> is true, model
+   * optimization runs as SageMaker AI optimization jobs in your account, not on the
+   * cluster. You can't specify <code>ClusterConfig</code> together with
+   * <code>InstanceTypes</code> or <code>CapacityReservationConfig</code>.</p>
+   */
+  inline const AIRecommendationClusterConfig& GetClusterConfig() const { return m_clusterConfig; }
+  inline bool ClusterConfigHasBeenSet() const { return m_clusterConfigHasBeenSet; }
+  template <typename ClusterConfigT = AIRecommendationClusterConfig>
+  void SetClusterConfig(ClusterConfigT&& value) {
+    m_clusterConfigHasBeenSet = true;
+    m_clusterConfig = std::forward<ClusterConfigT>(value);
+  }
+  template <typename ClusterConfigT = AIRecommendationClusterConfig>
+  AIRecommendationComputeSpec& WithClusterConfig(ClusterConfigT&& value) {
+    SetClusterConfig(std::forward<ClusterConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Limits on the resources a recommended deployment may use. The service chooses
    * each candidate's layout within them. Available where numeric performance targets
-   * are enabled. Absent means no limit. These limits cap the recommended
-   * deployment.</p>
+   * are enabled. Absent means no limit. These limits cap the recommended deployment;
+   * on a job with <code>ComputeSpec.ClusterConfig</code>,
+   * <code>ClusterConfig.ComputeAllowance</code> caps the job's own use of the
+   * cluster.</p>
    */
   inline const AIRecommendationResourceLimits& GetResourceLimits() const { return m_resourceLimits; }
   inline bool ResourceLimitsHasBeenSet() const { return m_resourceLimitsHasBeenSet; }
@@ -102,9 +130,12 @@ class AIRecommendationComputeSpec {
 
   AICapacityReservationConfig m_capacityReservationConfig;
 
+  AIRecommendationClusterConfig m_clusterConfig;
+
   AIRecommendationResourceLimits m_resourceLimits;
   bool m_instanceTypesHasBeenSet = false;
   bool m_capacityReservationConfigHasBeenSet = false;
+  bool m_clusterConfigHasBeenSet = false;
   bool m_resourceLimitsHasBeenSet = false;
 };
 

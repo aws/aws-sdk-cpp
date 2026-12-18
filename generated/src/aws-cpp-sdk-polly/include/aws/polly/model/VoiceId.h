@@ -127,7 +127,15 @@ enum class VoiceId {
   Kiara,
   Leo,
   Nate,
-  Tina
+  Tina,
+  Gergely,
+  Kieran,
+  Lubomir,
+  Maitane,
+  Nick,
+  Sadie,
+  Spencer,
+  Tereixa
 };
 
 namespace VoiceIdMapper {
