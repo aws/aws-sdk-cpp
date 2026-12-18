@@ -160,12 +160,22 @@ namespace Aws
                 else if (!httpResponse->GetResponseBody() || httpResponse->GetResponseBody().tellp() < 1)
                 {
                   auto responseCode = httpResponse->GetResponseCode();
-                  auto errorCode = AWSClient::GuessBodylessErrorType(responseCode);
+                  // A bodyless error can still name its type in X-Amzn-ErrorType; the JSON marshaller resolves it.
+                  AWSError<CoreErrors> named;
+                  bool hasNamedError = false;
+                  if (httpResponse->HasHeader("x-amzn-ErrorType")) {
+                    named = GetErrorMarshaller()->BuildAWSError(httpResponse);
+                    hasNamedError = named.GetErrorType() != CoreErrors::UNKNOWN || !named.GetExceptionName().empty();
+                  }
+                  if (hasNamedError) {
+                    error = std::move(named);
+                  } else {
+                    auto errorCode = AWSClient::GuessBodylessErrorType(responseCode);
 
-                  Aws::StringStream ss;
-                  ss << "No response body.";
-                  error = AWSError<CoreErrors>(errorCode, "", ss.str(),
-                      IsRetryableHttpResponseCode(responseCode));
+                    Aws::StringStream ss;
+                    ss << "No response body.";
+                    error = AWSError<CoreErrors>(errorCode, "", ss.str(), IsRetryableHttpResponseCode(responseCode));
+                  }
                 }
                 else
                 {

@@ -23,6 +23,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingXAmznErrorType) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingXAmznErrorTypeWithUri) {
@@ -37,6 +38,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingXAmznErrorTypeWithUr
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingXAmznErrorTypeWithUriAndNamespace) {
@@ -52,6 +54,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingXAmznErrorTypeWithUr
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingXAmznErrorTypeWithUriAndDifferentNamespace) {
@@ -67,6 +70,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingXAmznErrorTypeWithUr
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingCode) {
@@ -82,6 +86,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingCode) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingCodeAndNamespace) {
@@ -97,6 +102,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingCodeAndNamespace) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingCodeUriAndNamespace) {
@@ -114,6 +120,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorUsingCodeUriAndNamespace)
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithDunderType) {
@@ -129,6 +136,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithDunderType) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithDunderTypeAndNamespace) {
@@ -144,6 +152,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithDunderTypeAndNamespac
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithDunderTypeUriAndNamespace) {
@@ -161,6 +170,7 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithDunderTypeUriAndNames
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }
 
 AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithNestedTypeProperty) {
@@ -178,4 +188,5 @@ AWS_PROTOCOL_TEST(GreetingWithErrors2, RestJsonFooErrorWithNestedTypeProperty) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(FooError)", outcome.GetError().GetExceptionName());
 }

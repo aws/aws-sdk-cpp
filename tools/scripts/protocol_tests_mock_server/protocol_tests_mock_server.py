@@ -56,8 +56,9 @@ def make_response(resp):
         response = flask.make_response(base64.b64decode(resp["body"]))
     else:
         response = flask.make_response()
-    for k, v in resp.get("headers", dict()):
-        response.headers[k] = v
+    # SetNextResponse sends headers as a list of {"key": ..., "val": ...} objects
+    for header in resp.get("headers", []):
+        response.headers[header["key"]] = header.get("val", "")
     response.status = resp.get("StatusCode", 200)
     return response
 

@@ -5,6 +5,7 @@
 
 package com.amazonaws.util.awsclientgenerator.transform;
 
+import com.amazonaws.util.awsclientgenerator.domainmodels.c2j.C2jMetadata;
 import com.amazonaws.util.awsclientgenerator.domainmodels.c2j_protocol_test.*;
 import com.amazonaws.util.awsclientgenerator.domainmodels.protocol_test.ProtocolTestCase;
 import com.amazonaws.util.awsclientgenerator.domainmodels.protocol_test.ProtocolTestModel;
@@ -39,6 +40,14 @@ public class C2jProtocolTestToGeneratorModelTransformer {
         }
     }
 
+    /**
+     * CBOR protocol test bodies are binary and already base64-encoded in the test suite, so they pass through as-is.
+     * Decide by the suite's protocol, not its name: several suites (plain, query-compatible, non-query-compatible) use it.
+     */
+    private static boolean isCborProtocol(C2jMetadata metadata) {
+        return metadata != null && "smithy-rpc-v2-cbor".equals(metadata.getProtocol());
+    }
+
     public ProtocolTestModel convert(C2jTestSuite c2jTestSuite) {
         ProtocolTestModel model = new ProtocolTestModel();
         model.setName(c2jTestSuite.getName());
@@ -68,7 +77,7 @@ public class C2jProtocolTestToGeneratorModelTransformer {
                     input.get().setSerialized(inputTestCase.getSerialized());
                     if (input.get().getSerialized().getBody() != null) {
                         input.get().getSerialized().setBody(
-                            c2jTestSuite.getName().equals("smithy-rpc-v2-cbor") ? input.get().getSerialized().getBody() : Base64.getEncoder().encodeToString(input.get().getSerialized().getBody().getBytes())
+                            isCborProtocol(inputTestSuite.getMetadata()) ? input.get().getSerialized().getBody() : Base64.getEncoder().encodeToString(input.get().getSerialized().getBody().getBytes())
                         );
                     }
                     testCase.setInput(input);
@@ -103,7 +112,7 @@ public class C2jProtocolTestToGeneratorModelTransformer {
                     output.get().setResponse(outputTestCase.getResponse());
                     if (output.get().getResponse().getBody() != null) {
                         output.get().getResponse().setBody(
-                            c2jTestSuite.getName().equals("smithy-rpc-v2-cbor") ? output.get().getResponse().getBody() : Base64.getEncoder().encodeToString(output.get().getResponse().getBody().getBytes())
+                            isCborProtocol(outputTestSuite.getMetadata()) ? output.get().getResponse().getBody() : Base64.getEncoder().encodeToString(output.get().getResponse().getBody().getBytes())
                         );
                     }
 

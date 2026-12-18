@@ -24,4 +24,6 @@ AWS_PROTOCOL_TEST(GreetingWithErrors0, RestJsonInvalidGreetingError) {
 
   auto outcome = client.GreetingWithErrors(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(InvalidGreeting)", outcome.GetError().GetExceptionName());
+  EXPECT_EQ(R"(Hi)", outcome.GetError().GetMessage());
 }
