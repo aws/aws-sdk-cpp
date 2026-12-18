@@ -607,3 +607,65 @@ TEST_F(AWSConfigFileProfileConfigLoaderTest, TestSsoStartUrlShouldHandleTabbedCo
   ASSERT_TRUE(profile != loadedProfiles.end());
   ASSERT_STREQ("https://lumiere.com/for-those-who-come-after#when-one-falls-we-continue", profile->second.GetSsoStartUrl().c_str());
 }
+
+TEST_F(AWSConfigFileProfileConfigLoaderTest, TestPropertyValuesContainingBracketsAreNotSections) {
+  TempFile configFile(std::ios_base::out | std::ios_base::trunc);
+  ASSERT_TRUE(configFile.good());
+
+  configFile << R"([profile bracketed])" << "\n"
+             << R"(region = us-east-1)" << "\n"
+             << R"(endpoint_url = http://[::1]:8000)" << "\n"
+             << R"(  credential_process = /usr/bin/credhelper --profile [dev])" << "\n"
+             << R"(aws_access_key_id = AKIA[KEY])" << "\n"
+             << R"(aws_secret_access_key = secret[value])" << "\n"
+             << R"(aws_session_token = [token])" << "\n"
+             << R"(custom_property = [not a section])" << "\n"
+             << R"(source_profile = other)" << "\n"
+             << "\n"
+             << R"(  [profile other]  )" << "\n"
+             << R"(region = us-west-2)" << "\n";
+  configFile.flush();
+
+  AWSConfigFileProfileConfigLoader loader(configFile.GetFileName(), true);
+  ASSERT_TRUE(loader.Load());
+  const auto& profiles = loader.GetProfiles();
+  ASSERT_EQ(2u, profiles.size());
+  ASSERT_NE(profiles.end(), profiles.find("bracketed"));
+  ASSERT_NE(profiles.end(), profiles.find("other"));
+
+  const auto& profile = profiles.at("bracketed");
+  ASSERT_EQ("us-east-1", profile.GetRegion());
+  ASSERT_EQ("http://[::1]:8000", profile.GetGlobalEndpointUrl());
+  ASSERT_EQ("/usr/bin/credhelper --profile [dev]", profile.GetCredentialProcess());
+  ASSERT_EQ("AKIA[KEY]", profile.GetCredentials().GetAWSAccessKeyId());
+  ASSERT_EQ("secret[value]", profile.GetCredentials().GetAWSSecretKey());
+  ASSERT_EQ("[token]", profile.GetCredentials().GetSessionToken());
+  ASSERT_EQ("[not a section]", profile.GetValue("custom_property"));
+  // Keys following a value containing brackets must still be parsed
+  ASSERT_EQ("other", profile.GetSourceProfile());
+
+  // The section following a value containing brackets must still be parsed
+  ASSERT_EQ("us-west-2", profiles.at("other").GetRegion());
+}
+
+TEST_F(AWSConfigFileProfileConfigLoaderTest, TestCredentialsFilePropertyValuesContainingBracketsAreNotSections) {
+  TempFile configFile(std::ios_base::out | std::ios_base::trunc);
+  ASSERT_TRUE(configFile.good());
+
+  configFile << R"([default])" << "\n"
+             << R"(aws_access_key_id = AKIAKEY)" << "\n"
+             << R"(aws_secret_access_key = secret[value])" << "\n"
+             << R"(region = us-east-1)" << "\n";
+  configFile.flush();
+
+  AWSConfigFileProfileConfigLoader loader(configFile.GetFileName(), false);
+  ASSERT_TRUE(loader.Load());
+  const auto& profiles = loader.GetProfiles();
+  ASSERT_EQ(1u, profiles.size());
+  ASSERT_NE(profiles.end(), profiles.find("default"));
+
+  const auto& profile = profiles.at("default");
+  ASSERT_EQ("AKIAKEY", profile.GetCredentials().GetAWSAccessKeyId());
+  ASSERT_EQ("secret[value]", profile.GetCredentials().GetAWSSecretKey());
+  ASSERT_EQ("us-east-1", profile.GetRegion());
+}
