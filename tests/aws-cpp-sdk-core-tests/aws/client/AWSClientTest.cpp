@@ -3,38 +3,37 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-#include <aws/testing/AwsCppSdkGTestSuite.h>
-#include <aws/testing/AwsTestHelpers.h>
-#include <aws/core/http/standard/StandardHttpRequest.h>
-#include <aws/core/http/standard/StandardHttpResponse.h>
-#include <aws/core/http/HttpClientFactory.h>
-#include <aws/core/utils/HashingUtils.h>
-#include <aws/core/utils/Outcome.h>
+#include <aws/core/AmazonSerializableWebServiceRequest.h>
 #include <aws/core/Globals.h>
-#include <aws/testing/mocks/http/MockHttpClient.h>
-#include <aws/core/utils/EnumParseOverflowContainer.h>
-#include <aws/testing/mocks/aws/client/MockAWSClient.h>
-#include <aws/testing/platform/PlatformTesting.h>
-#include <aws/core/platform/FileSystem.h>
+#include <aws/core/Region.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/auth/ProfileCredentialsProvider.h>
-#include <aws/core/platform/Environment.h>
-
-#include <fstream>
-#include <thread>
-#include <aws/core/utils/logging/LogMacros.h>
-#include <aws/core/client/AWSErrorMarshaller.h>
-#include <aws/core/utils/xml/XmlSerializer.h>
-#include <aws/core/AmazonSerializableWebServiceRequest.h>
-#include <aws/core/Region.h>
 #include <aws/core/auth/signer/AWSAuthV4Signer.h>
+#include <aws/core/client/AWSErrorMarshaller.h>
 #include <aws/core/client/AWSJsonClient.h>
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/endpoint/AWSEndpoint.h>
+#include <aws/core/http/HttpClientFactory.h>
+#include <aws/core/http/standard/StandardHttpRequest.h>
+#include <aws/core/http/standard/StandardHttpResponse.h>
+#include <aws/core/platform/Environment.h>
+#include <aws/core/platform/FileSystem.h>
+#include <aws/core/utils/EnumParseOverflowContainer.h>
+#include <aws/core/utils/HashingUtils.h>
+#include <aws/core/utils/Outcome.h>
 #include <aws/core/utils/StringUtils.h>
+#include <aws/core/utils/logging/LogMacros.h>
 #include <aws/core/utils/memory/stl/AWSAllocator.h>
-#include <algorithm>
+#include <aws/core/utils/xml/XmlSerializer.h>
+#include <aws/testing/AwsCppSdkGTestSuite.h>
+#include <aws/testing/AwsTestHelpers.h>
+#include <aws/testing/mocks/aws/client/MockAWSClient.h>
+#include <aws/testing/mocks/http/MockHttpClient.h>
+#include <aws/testing/platform/PlatformTesting.h>
 
+#include <algorithm>
+#include <fstream>
+#include <thread>
 
 using namespace Aws;
 using namespace Aws::Client;
@@ -693,58 +692,51 @@ TEST_F(AWSClientTestSuite, TestCborUserAgent)
 
 }
 namespace {
-class EndpointJsonClient : public Aws::Client::AWSJsonClient
-{
-public:
-    explicit EndpointJsonClient(const ClientConfiguration& config)
-        : AWSJsonClient(config,
-                        Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG,
-                            Aws::MakeShared<SimpleAWSCredentialsProvider>(ALLOCATION_TAG, "AKIDEXAMPLE", "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"),
-                            "service", Aws::Region::US_EAST_1),
-                        Aws::MakeShared<MockAWSErrorMarshaller>(ALLOCATION_TAG))
-    {
-    }
+class EndpointJsonClient : public Aws::Client::AWSJsonClient {
+ public:
+  explicit EndpointJsonClient(const ClientConfiguration& config)
+      : AWSJsonClient(config,
+                      Aws::MakeShared<AWSAuthV4Signer>(ALLOCATION_TAG,
+                                                       Aws::MakeShared<SimpleAWSCredentialsProvider>(
+                                                           ALLOCATION_TAG, "AKIDEXAMPLE", "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"),
+                                                       "service", Aws::Region::US_EAST_1),
+                      Aws::MakeShared<MockAWSErrorMarshaller>(ALLOCATION_TAG)) {}
 
-    JsonOutcome MakeRequestToEndpoint(const Aws::AmazonWebServiceRequest& request, const Aws::Endpoint::AWSEndpoint& endpoint) const
-    {
-        return MakeRequest(request, endpoint, HttpMethod::HTTP_POST, Aws::Auth::SIGV4_SIGNER);
-    }
+  JsonOutcome MakeRequestToEndpoint(const Aws::AmazonWebServiceRequest& request, const Aws::Endpoint::AWSEndpoint& endpoint) const {
+    return MakeRequest(request, endpoint, HttpMethod::HTTP_POST, Aws::Auth::SIGV4_SIGNER);
+  }
 };
 
-bool UserAgentHasBusinessMetric(const Aws::String& userAgent, const Aws::String& metric)
-{
-    for (const auto& part : Aws::Utils::StringUtils::Split(userAgent, ' '))
-    {
-        if (part.find("m/") == 0)
-        {
-            const auto metrics = Aws::Utils::StringUtils::Split(part.substr(2), ',');
-            return std::find(metrics.begin(), metrics.end(), metric) != metrics.end();
-        }
+bool UserAgentHasBusinessMetric(const Aws::String& userAgent, const Aws::String& metric) {
+  for (const auto& part : Aws::Utils::StringUtils::Split(userAgent, ' ')) {
+    if (part.find("m/") == 0) {
+      const auto metrics = Aws::Utils::StringUtils::Split(part.substr(2), ',');
+      return std::find(metrics.begin(), metrics.end(), metric) != metrics.end();
     }
-    return false;
+  }
+  return false;
 }
 }  // namespace
 
-TEST_F(AWSClientTestSuite, TestEndpointOverrideBusinessMetricFromResolvedEndpoint)
-{
-    ClientConfiguration config;
-    config.scheme = Scheme::HTTP;
-    const EndpointJsonClient jsonClient(config);
-    const auto endpointOverrideMetric = UserAgent::BusinessMetricForFeature(UserAgentFeature::ENDPOINT_OVERRIDE);
+TEST_F(AWSClientTestSuite, TestEndpointOverrideBusinessMetricFromResolvedEndpoint) {
+  ClientConfiguration config;
+  config.scheme = Scheme::HTTP;
+  const EndpointJsonClient jsonClient(config);
+  const auto endpointOverrideMetric = UserAgent::BusinessMetricForFeature(UserAgentFeature::ENDPOINT_OVERRIDE);
 
-    Aws::Endpoint::AWSEndpoint endpoint;
-    endpoint.SetURL("http://localhost:1234");
-    const AmazonWebServiceRequestMock request;
-    QueueMockResponse(HttpResponseCode::OK, {}, "{}");
-    jsonClient.MakeRequestToEndpoint(request, endpoint);
-    EXPECT_FALSE(UserAgentHasBusinessMetric(mockHttpClient->GetMostRecentHttpRequest().GetUserAgent(), endpointOverrideMetric));
+  Aws::Endpoint::AWSEndpoint endpoint;
+  endpoint.SetURL("http://localhost:1234");
+  const AmazonWebServiceRequestMock request;
+  QueueMockResponse(HttpResponseCode::OK, {}, "{}");
+  jsonClient.MakeRequestToEndpoint(request, endpoint);
+  EXPECT_FALSE(UserAgentHasBusinessMetric(mockHttpClient->GetMostRecentHttpRequest().GetUserAgent(), endpointOverrideMetric));
 
-    // e.g. resolved after the client's OverrideEndpoint() was called
-    endpoint.SetEndpointOverride(true);
-    const AmazonWebServiceRequestMock overriddenRequest;
-    QueueMockResponse(HttpResponseCode::OK, {}, "{}");
-    jsonClient.MakeRequestToEndpoint(overriddenRequest, endpoint);
-    EXPECT_TRUE(UserAgentHasBusinessMetric(mockHttpClient->GetMostRecentHttpRequest().GetUserAgent(), endpointOverrideMetric));
+  // e.g. resolved after the client's OverrideEndpoint() was called
+  endpoint.SetEndpointOverride(true);
+  const AmazonWebServiceRequestMock overriddenRequest;
+  QueueMockResponse(HttpResponseCode::OK, {}, "{}");
+  jsonClient.MakeRequestToEndpoint(overriddenRequest, endpoint);
+  EXPECT_TRUE(UserAgentHasBusinessMetric(mockHttpClient->GetMostRecentHttpRequest().GetUserAgent(), endpointOverrideMetric));
 }
 
 using namespace Aws::Utils::Xml;
