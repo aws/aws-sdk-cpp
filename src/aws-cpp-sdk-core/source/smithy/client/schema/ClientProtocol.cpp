@@ -83,6 +83,15 @@ Aws::UniquePtr<ShapeDeserializer> RpcV2CborProtocol::CreateOutputDeserializer(Aw
   return m_codec.CreateDeserializer(data);
 }
 
+Aws::String RpcV2JsonProtocol::GetProtocolId() const { return "smithy.protocols#rpcv2Json"; }
+Aws::String RpcV2JsonProtocol::GetContentType() const { return "application/json"; }
+ClientProtocol::SerializerOutcome RpcV2JsonProtocol::SerializeInput(const Schema& schema, const SerializableStruct& input) const {
+  return m_codec.Serialize(schema, input);
+}
+Aws::UniquePtr<ShapeDeserializer> RpcV2JsonProtocol::CreateOutputDeserializer(Aws::Crt::ByteCursor data) const {
+  return m_codec.CreateDeserializer(data);
+}
+
 Aws::String RestXmlProtocol::GetProtocolId() const { return "aws.protocols#restXml"; }
 Aws::String RestXmlProtocol::GetContentType() const { return "application/xml"; }
 ClientProtocol::SerializerOutcome RestXmlProtocol::SerializeInput(const Schema& schema, const SerializableStruct& input) const {
