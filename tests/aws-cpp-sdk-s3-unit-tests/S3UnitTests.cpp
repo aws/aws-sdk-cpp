@@ -11,9 +11,11 @@
 #include <aws/s3/S3Client.h>
 #include <aws/s3/S3ErrorMarshaller.h>
 #include <aws/s3/model/CopyObjectRequest.h>
+#include <aws/s3/model/DeleteObjectRequest.h>
 #include <aws/s3/model/DeleteObjectsRequest.h>
 #include <aws/s3/model/GetObjectRequest.h>
 #include <aws/s3/model/HeadBucketRequest.h>
+#include <aws/s3/model/HeadObjectRequest.h>
 #include <aws/s3/model/ListObjectsV2Request.h>
 #include <aws/s3/model/PutObjectRequest.h>
 #include <aws/s3/model/UploadPartRequest.h>
@@ -1062,4 +1064,55 @@ TEST_F(S3UnitTest, ServiceSpecificBuiltInParametersReachTheEndpointProvider) {
   EXPECT_TRUE(builtIns.GetParameter("DisableMultiRegionAccessPoints").GetBoolValueNoCheck());
   EXPECT_TRUE(builtIns.GetParameter("DisableS3ExpressSessionAuth").GetBoolValueNoCheck());
   EXPECT_TRUE(builtIns.GetParameter("UseGlobalEndpoint").GetBoolValueNoCheck());
+}
+
+TEST_F(S3UnitTest, EmptyUriLabelIsRejectedBeforeSending) {
+  _mockHttpClient->Reset();
+
+  // An empty Key would collapse /{Bucket}/{Key+} to /bucket/, which S3 treats as ListObjects.
+  const auto getObject = _s3Client->GetObject(GetObjectRequest().WithBucket("bucket").WithKey(""));
+  ASSERT_FALSE(getObject.IsSuccess());
+  EXPECT_EQ(S3Errors::INVALID_PARAMETER_VALUE, getObject.GetError().GetErrorType());
+  EXPECT_EQ("Required field [Key] must not be empty", getObject.GetError().GetMessage());
+
+  const auto headObject = _s3Client->HeadObject(HeadObjectRequest().WithBucket("bucket").WithKey(""));
+  ASSERT_FALSE(headObject.IsSuccess());
+  EXPECT_EQ(S3Errors::INVALID_PARAMETER_VALUE, headObject.GetError().GetErrorType());
+
+  const auto deleteObject = _s3Client->DeleteObject(DeleteObjectRequest().WithBucket("bucket").WithKey(""));
+  ASSERT_FALSE(deleteObject.IsSuccess());
+  EXPECT_EQ(S3Errors::INVALID_PARAMETER_VALUE, deleteObject.GetError().GetErrorType());
+
+  const auto emptyBucket = _s3Client->GetObject(GetObjectRequest().WithBucket("").WithKey("key"));
+  ASSERT_FALSE(emptyBucket.IsSuccess());
+  EXPECT_EQ(S3Errors::INVALID_PARAMETER_VALUE, emptyBucket.GetError().GetErrorType());
+  EXPECT_EQ("Required field [Bucket] must not be empty", emptyBucket.GetError().GetMessage());
+
+  EXPECT_TRUE(_mockHttpClient->GetAllRequestsMade().empty());
+}
+
+TEST_F(S3UnitTest, UnsetUriLabelIsStillReportedAsMissing) {
+  _mockHttpClient->Reset();
+
+  const auto response = _s3Client->GetObject(GetObjectRequest().WithBucket("bucket"));
+  ASSERT_FALSE(response.IsSuccess());
+  EXPECT_EQ(S3Errors::MISSING_PARAMETER, response.GetError().GetErrorType());
+  EXPECT_EQ("Missing required field [Key]", response.GetError().GetMessage());
+  EXPECT_TRUE(_mockHttpClient->GetAllRequestsMade().empty());
+}
+
+TEST_F(S3UnitTest, NonEmptyUriLabelIsSent) {
+  _mockHttpClient->Reset();
+
+  auto mockRequest = Aws::MakeShared<Standard::StandardHttpRequest>(ALLOCATION_TAG, "mockuri", HttpMethod::HTTP_GET);
+  mockRequest->SetResponseStreamFactory([]() -> IOStream* {
+    return Aws::New<StringStream>(ALLOCATION_TAG, "", std::ios_base::in | std::ios_base::binary);
+  });
+  auto mockResponse = Aws::MakeShared<Standard::StandardHttpResponse>(ALLOCATION_TAG, mockRequest);
+  mockResponse->SetResponseCode(HttpResponseCode::OK);
+  _mockHttpClient->AddResponseToReturn(mockResponse);
+
+  const auto response = _s3Client->GetObject(GetObjectRequest().WithBucket("bucket").WithKey("key"));
+  AWS_EXPECT_SUCCESS(response);
+  EXPECT_EQ("https://bucket.s3.us-east-1.amazonaws.com/key", _mockHttpClient->GetMostRecentHttpRequest().GetUri().GetURIString());
 }
