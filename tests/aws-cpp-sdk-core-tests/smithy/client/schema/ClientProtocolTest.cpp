@@ -235,3 +235,20 @@ TEST_F(ClientProtocolTest, DeserializeResponseReportsMalformedBody) {
   ASSERT_FALSE(xmlOutcome.IsSuccess());
   EXPECT_EQ(xmlOutcome.GetError().GetExceptionName(), "SerializationException");
 }
+
+TEST_F(ClientProtocolTest, RpcV2CborSendsNoBodyForAnOperationWithoutInput) {
+  auto unit = Schema::StructureBuilder("smithy.api#Unit").Build();
+  LambdaStruct noInput(*unit, [](ShapeSerializer&) {});
+  auto parts = RpcV2CborProtocol().SerializeHttpRequest(OperationRequestContext{"NoInputOutput", "2020-07-14"}, noInput);
+  ASSERT_TRUE(parts.IsSuccess());
+  EXPECT_FALSE(parts.GetResult().body.has_value());
+  EXPECT_TRUE(parts.GetResult().contentType.empty());
+
+  auto empty = Schema::StructureBuilder("EmptyInputOutputRequest").Build();
+  LambdaStruct emptyInput(*empty, [](ShapeSerializer&) {});
+  auto emptyParts = RpcV2CborProtocol().SerializeHttpRequest(OperationRequestContext{"EmptyInputOutput", "2020-07-14"}, emptyInput);
+  ASSERT_TRUE(emptyParts.IsSuccess());
+  ASSERT_TRUE(emptyParts.GetResult().body.has_value());
+  EXPECT_FALSE(emptyParts.GetResult().body->empty());
+  EXPECT_EQ(emptyParts.GetResult().contentType, "application/cbor");
+}

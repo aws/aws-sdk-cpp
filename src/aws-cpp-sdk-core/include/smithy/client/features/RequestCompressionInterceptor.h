@@ -11,6 +11,7 @@
 #include <smithy/client/features/RequestPayloadCompression.h>
 #include <smithy/interceptor/Interceptor.h>
 
+#include <cstdlib>
 #include <memory>
 
 namespace smithy {
@@ -36,7 +37,17 @@ class RequestCompressionInterceptor : public smithy::interceptor::Interceptor {
       return httpRequest;
     }
 
-    const auto algorithm = request.GetSelectedCompressionAlgorithm(m_compressionConfig);
+    // The minimum size applies to the body the client attached, so a request whose body the protocol built is sized
+    // the same way as one that built its own.
+    Aws::Client::RequestCompressionConfig compressionConfig = m_compressionConfig;
+    if (!request.IsStreaming()) {
+      if (ContentLength(*httpRequest) < compressionConfig.requestMinCompressionSizeBytes) {
+        return httpRequest;
+      }
+      compressionConfig.requestMinCompressionSizeBytes = 0;
+    }
+
+    const auto algorithm = request.GetSelectedCompressionAlgorithm(compressionConfig);
     if (algorithm == Aws::Client::CompressionAlgorithm::NONE) {
       return httpRequest;
     }
@@ -60,6 +71,13 @@ class RequestCompressionInterceptor : public smithy::interceptor::Interceptor {
   }
 
  private:
+  static size_t ContentLength(const Aws::Http::HttpRequest& httpRequest) {
+    if (!httpRequest.HasHeader(Aws::Http::CONTENT_LENGTH_HEADER)) {
+      return 0;
+    }
+    return static_cast<size_t>(std::strtoull(httpRequest.GetHeaderValue(Aws::Http::CONTENT_LENGTH_HEADER).c_str(), nullptr, 10));
+  }
+
   Aws::Client::RequestCompressionConfig m_compressionConfig;
   std::shared_ptr<Aws::Http::HttpClient> m_httpClient;
 };

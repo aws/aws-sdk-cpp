@@ -39,10 +39,11 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     }
   }
 
-  void ReadList(const Schema&, const ListElementConsumer& consumer) override {
+  void ReadList(const Schema& schema, const ListElementConsumer& consumer) override {
     if (m_state.HasFailed()) {
       return;
     }
+    const bool sparse = IsSparse(schema);
     if (PeekNonWs() != '[') {
       SkipValue();
       return;
@@ -58,7 +59,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     }
     while (!m_state.HasFailed()) {
       PeekNonWs();
-      if (IsNull()) {
+      if (IsNull() && !sparse) {
         SkipValue();
       } else {
         ConsumeOne([&] { consumer(*this); });
@@ -69,10 +70,11 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
     }
   }
 
-  void ReadMap(const Schema&, const MapEntryConsumer& consumer) override {
+  void ReadMap(const Schema& schema, const MapEntryConsumer& consumer) override {
     if (m_state.HasFailed()) {
       return;
     }
+    const bool sparse = IsSparse(schema);
     if (PeekNonWs() != '{') {
       SkipValue();
       return;
@@ -95,7 +97,7 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
       if (!ExpectColon()) {
         return;
       }
-      if (IsNull()) {
+      if (IsNull() && !sparse) {
         SkipValue();
       } else {
         ConsumeOne([&] { consumer(*key, *this); });
@@ -324,6 +326,15 @@ class JsonShapeDeserializer::Impl final : public ShapeDeserializer {
         break;
       }
     }
+  }
+
+  // A @sparse list / map keeps its null elements: they are handed to the consumer, which reads the null.
+  static bool IsSparse(const Schema& schema) {
+    if (schema.HasTrait(SparseTrait::KEY())) {
+      return true;
+    }
+    const auto target = schema.GetMemberTarget();
+    return target && (*target)->HasTrait(SparseTrait::KEY());
   }
 
   // JSON-flavored document nodes: carries this deserializer's timestamp format so AsBlob/AsTimestamp
