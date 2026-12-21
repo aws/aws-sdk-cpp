@@ -52,7 +52,9 @@ class ListFirewallRuleDomainsRequest : public Route53ResolverRequest {
   ///@{
   /**
    * <p>The threat protection ID that identifies an AutoAllowlist rule. Provide this
-   * to list an AutoAllowlist rule's domains.</p>
+   * to list an AutoAllowlist rule's domains. Specify either
+   * <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>,
+   * but not both.</p>
    */
   inline const Aws::String& GetFirewallThreatProtectionId() const { return m_firewallThreatProtectionId; }
   inline bool FirewallThreatProtectionIdHasBeenSet() const { return m_firewallThreatProtectionIdHasBeenSet; }
@@ -71,7 +73,12 @@ class ListFirewallRuleDomainsRequest : public Route53ResolverRequest {
   ///@{
   /**
    * <p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list
-   * the domains that the rule currently allows.</p>
+   * the domains that the rule currently allows. Only the AutoAllowlist rule's
+   * managed domain list is accepted. In this mode, each returned domain includes
+   * only <code>DomainName</code>, which ends with a trailing period (for example,
+   * <code>example.com.</code>), and you can't specify <code>QueryOptions</code>.
+   * Specify either <code>FirewallThreatProtectionId</code> or
+   * <code>FirewallDomainListId</code>, but not both.</p>
    */
   inline const Aws::String& GetFirewallDomainListId() const { return m_firewallDomainListId; }
   inline bool FirewallDomainListIdHasBeenSet() const { return m_firewallDomainListIdHasBeenSet; }
@@ -91,7 +98,8 @@ class ListFirewallRuleDomainsRequest : public Route53ResolverRequest {
   /**
    * <p>Optional filters and sort order for the returned domains. If you don't
    * specify this, the operation returns the <code>OBSERVED</code> domains sorted by
-   * <code>TIME_ADDED</code> in descending order. See
+   * <code>TIME_ADDED</code> in descending order. Valid only with
+   * <code>FirewallThreatProtectionId</code>. See
    * <a>ListFirewallRuleDomainsQueryOptions</a>.</p>
    */
   inline const ListFirewallRuleDomainsQueryOptions& GetQueryOptions() const { return m_queryOptions; }

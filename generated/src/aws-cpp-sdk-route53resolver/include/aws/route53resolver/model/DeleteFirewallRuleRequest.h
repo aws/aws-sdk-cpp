@@ -69,7 +69,8 @@ class DeleteFirewallRuleRequest : public Route53ResolverRequest {
 
   ///@{
   /**
-   * <p> The ID that is created for a DNS Firewall Advanced rule. </p>
+   * <p> The ID that is created for a DNS Firewall Advanced rule. For an
+   * AutoAllowlist rule, use this ID to delete the rule. </p>
    */
   inline const Aws::String& GetFirewallThreatProtectionId() const { return m_firewallThreatProtectionId; }
   inline bool FirewallThreatProtectionIdHasBeenSet() const { return m_firewallThreatProtectionIdHasBeenSet; }

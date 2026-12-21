@@ -108,7 +108,8 @@ class FirewallDomainList {
 
   ///@{
   /**
-   * <p>The status of the domain list. </p>
+   * <p>The status of the domain list. For the status values of an AutoAllowlist
+   * rule's managed domain list, see <a>FirewallDomainListMetadata</a>.</p>
    */
   inline FirewallDomainListStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }

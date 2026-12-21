@@ -212,6 +212,10 @@ GetRunResult& GetRunResult::operator=(const Aws::AmazonWebServiceResult<JsonValu
     m_parametersUri = jsonValue.GetString("parametersUri");
     m_parametersUriHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("resourceDigestsUri")) {
+    m_resourceDigestsUri = jsonValue.GetString("resourceDigestsUri");
+    m_resourceDigestsUriHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

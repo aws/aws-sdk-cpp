@@ -33,7 +33,8 @@ namespace Model {
  * per-run <code>InlineSetting</code> entry override the corresponding fields in
  * this object for that run. The <code>parameters</code> and <code>runTags</code>
  * fields are merged rather than replaced — run-specific values take precedence
- * when keys overlap.</p><p><h3>See Also:</h3>   <a
+ * when keys overlap. An entry that specifies <code>parametersUri</code> doesn't
+ * use the <code>parameters</code> of this object.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/omics-2022-11-28/DefaultRunSetting">AWS
  * API Reference</a></p>
  */

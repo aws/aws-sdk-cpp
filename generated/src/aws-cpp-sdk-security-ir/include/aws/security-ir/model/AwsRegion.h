@@ -44,6 +44,7 @@ enum class AwsRegion {
   me_south_1,
   mx_central_1,
   sa_east_1,
+  sa_west_1,
   us_east_1,
   us_east_2,
   us_west_1,

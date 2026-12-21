@@ -35,6 +35,8 @@
 #include <aws/securityhub/model/ListInvitationsPaginationTraits.h>
 #include <aws/securityhub/model/ListMembersPaginationTraits.h>
 #include <aws/securityhub/model/ListOrganizationAdminAccountsPaginationTraits.h>
+#include <aws/securityhub/model/ListProviderDeploymentsPaginationTraits.h>
+#include <aws/securityhub/model/ListProviderTenantsPaginationTraits.h>
 #include <aws/securityhub/model/ListSecurityControlDefinitionsPaginationTraits.h>
 #include <aws/securityhub/model/ListStandardsControlAssociationsPaginationTraits.h>
 
@@ -373,6 +375,30 @@ class SecurityHubPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListOrganizationAdminAccountsRequest,
                                              Pagination::ListOrganizationAdminAccountsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListProviderDeployments operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListProviderDeploymentsRequest,
+                                    Pagination::ListProviderDeploymentsPaginationTraits<DerivedClient>>
+  ListProviderDeploymentsPaginator(const Model::ListProviderDeploymentsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListProviderDeploymentsRequest,
+                                             Pagination::ListProviderDeploymentsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListProviderTenants operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListProviderTenantsRequest,
+                                    Pagination::ListProviderTenantsPaginationTraits<DerivedClient>>
+  ListProviderTenantsPaginator(const Model::ListProviderTenantsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListProviderTenantsRequest,
+                                             Pagination::ListProviderTenantsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

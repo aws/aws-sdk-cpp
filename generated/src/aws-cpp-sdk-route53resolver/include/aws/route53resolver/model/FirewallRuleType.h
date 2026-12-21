@@ -31,8 +31,7 @@ namespace Model {
  * <code>DnsThreatProtection</code> fields on <a>CreateFirewallRule</a> and
  * <a>UpdateFirewallRule</a>.</p> <p>Call <a>ListFirewallRuleTypes</a> to discover
  * which rule-type variants and which values within each variant are available in
- * your account and Region. It doesn't return the <code>AutoAllowlist</code>
- * variant.</p><p><h3>See Also:</h3>   <a
+ * your account and Region.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/FirewallRuleType">AWS
  * API Reference</a></p>
  */

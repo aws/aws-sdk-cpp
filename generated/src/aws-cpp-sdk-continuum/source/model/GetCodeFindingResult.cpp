@@ -250,6 +250,10 @@ GetCodeFindingResult& GetCodeFindingResult::operator=(const Aws::AmazonWebServic
     m_completedAt = jsonValue.GetString("completedAt");
     m_completedAtHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("sourceRepository")) {
+    m_sourceRepository = jsonValue.GetObject("sourceRepository");
+    m_sourceRepositoryHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("notPursuedReason")) {
     m_notPursuedReason = NotPursuedReasonMapper::GetNotPursuedReasonForName(jsonValue.GetString("notPursuedReason"));
     m_notPursuedReasonHasBeenSet = true;

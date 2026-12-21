@@ -409,7 +409,7 @@ class FirewallRule {
    * <code>AutoAllowlist</code> — an AutoAllowlist rule, which allows the domains on
    * its managed domain list. See <a>AutoAllowlistConfig</a>.</p> </li> </ul> <p>To
    * enumerate the values supported in your account, call
-   * <a>ListFirewallRuleTypes</a>. It doesn't return <code>AutoAllowlist</code>.</p>
+   * <a>ListFirewallRuleTypes</a>.</p>
    */
   inline const FirewallRuleType& GetFirewallRuleType() const { return m_firewallRuleType; }
   inline bool FirewallRuleTypeHasBeenSet() const { return m_firewallRuleTypeHasBeenSet; }

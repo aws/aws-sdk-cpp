@@ -42,6 +42,8 @@
 #include <aws/continuum/model/CodeConfigurationDetails.h>
 #include <aws/continuum/model/CodeScanData.h>
 #include <aws/continuum/model/CodeScanSummary.h>
+#include <aws/continuum/model/CodeSourceRepository.h>
+#include <aws/continuum/model/CodeSourceRepositoryProvider.h>
 #include <aws/continuum/model/CollectorDetails.h>
 #include <aws/continuum/model/CollectorStatus.h>
 #include <aws/continuum/model/CollectorSummary.h>

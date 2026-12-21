@@ -310,6 +310,7 @@
 #include <aws/workspaces/model/ImportCustomWorkspaceImageResult.h>
 #include <aws/workspaces/model/ImportWorkspaceImageRequest.h>
 #include <aws/workspaces/model/ImportWorkspaceImageResult.h>
+#include <aws/workspaces/model/InstalledApplicationsDifference.h>
 #include <aws/workspaces/model/InternetFallbackProtocol.h>
 #include <aws/workspaces/model/IosClientBrandingAttributes.h>
 #include <aws/workspaces/model/IosImportClientBrandingAttributes.h>
@@ -411,6 +412,10 @@
 #include <aws/workspaces/model/ServiceQuotaExceededException.h>
 #include <aws/workspaces/model/SessionConnectionState.h>
 #include <aws/workspaces/model/Snapshot.h>
+#include <aws/workspaces/model/SnapshotProperties.h>
+#include <aws/workspaces/model/SnapshotPropertyDifference.h>
+#include <aws/workspaces/model/SnapshotPropertyDifferenceDetails.h>
+#include <aws/workspaces/model/SnapshotPropertyName.h>
 #include <aws/workspaces/model/StandbyWorkspace.h>
 #include <aws/workspaces/model/StandbyWorkspaceRelationshipType.h>
 #include <aws/workspaces/model/StandbyWorkspacesProperties.h>
@@ -466,6 +471,7 @@
 #include <aws/workspaces/model/WorkSpaceApplicationDeployment.h>
 #include <aws/workspaces/model/WorkSpaceApplicationLicenseType.h>
 #include <aws/workspaces/model/WorkSpaceApplicationState.h>
+#include <aws/workspaces/model/WorkSpaceApplicationSummary.h>
 #include <aws/workspaces/model/WorkSpaceAssociatedResourceType.h>
 #include <aws/workspaces/model/Workspace.h>
 #include <aws/workspaces/model/WorkspaceAccessProperties.h>

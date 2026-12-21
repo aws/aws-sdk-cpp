@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/connecthealth/ConnectHealth_EXPORTS.h>
+#include <aws/connecthealth/model/BaseSectionSelection.h>
 #include <aws/connecthealth/model/CustomTemplateBase.h>
 #include <aws/connecthealth/model/TemplateSectionInstruction.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -52,7 +53,18 @@ class CustomTemplate {
 
   ///@{
   /**
-   * <p>Custom instructions for each section of the template</p>
+   * <p>Custom instructions for each section of the template. If you provide
+   * instructions, specify 1 to 20. If you omit them, you must set
+   * <code>baseSectionsToInclude</code>, and the note contains only the standard
+   * sections that you keep.</p> <p>Without <code>baseSectionsToInclude</code>, the
+   * note contains exactly the sections that these instructions define.</p> <p>With
+   * <code>baseSectionsToInclude</code>, an instruction whose
+   * <code>sectionHeader</code> is the name of a standard section that you keep
+   * rewrites that section. An instruction with any other header adds a section to
+   * the note. The service rejects a header that names a standard section that you
+   * don't keep. It also rejects a header that matches a standard section name except
+   * for case or underscores, for example <code>plan</code> or
+   * <code>HistoryOfPresentIllness</code>. Section headers must be unique.</p>
    */
   inline const Aws::Vector<TemplateSectionInstruction>& GetTemplateInstructions() const { return m_templateInstructions; }
   inline bool TemplateInstructionsHasBeenSet() const { return m_templateInstructionsHasBeenSet; }
@@ -73,12 +85,39 @@ class CustomTemplate {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Additive template customization is in preview release for Amazon Connect
+   * Health and is subject to change. To request access to this feature, contact your
+   * AWS account team.</p> <p>The standard sections of the base template
+   * (<code>templateType</code>) to keep in the note. The service generates the
+   * sections that you keep as it does for the base template, so you only need to
+   * provide instructions for the sections that you add or rewrite. You can use this
+   * only when <code>templateType</code> is <code>HISTORY_AND_PHYSICAL</code>.</p>
+   */
+  inline const BaseSectionSelection& GetBaseSectionsToInclude() const { return m_baseSectionsToInclude; }
+  inline bool BaseSectionsToIncludeHasBeenSet() const { return m_baseSectionsToIncludeHasBeenSet; }
+  template <typename BaseSectionsToIncludeT = BaseSectionSelection>
+  void SetBaseSectionsToInclude(BaseSectionsToIncludeT&& value) {
+    m_baseSectionsToIncludeHasBeenSet = true;
+    m_baseSectionsToInclude = std::forward<BaseSectionsToIncludeT>(value);
+  }
+  template <typename BaseSectionsToIncludeT = BaseSectionSelection>
+  CustomTemplate& WithBaseSectionsToInclude(BaseSectionsToIncludeT&& value) {
+    SetBaseSectionsToInclude(std::forward<BaseSectionsToIncludeT>(value));
+    return *this;
+  }
+  ///@}
  private:
   CustomTemplateBase m_templateType{CustomTemplateBase::NOT_SET};
 
   Aws::Vector<TemplateSectionInstruction> m_templateInstructions;
+
+  BaseSectionSelection m_baseSectionsToInclude;
   bool m_templateTypeHasBeenSet = false;
   bool m_templateInstructionsHasBeenSet = false;
+  bool m_baseSectionsToIncludeHasBeenSet = false;
 };
 
 }  // namespace Model

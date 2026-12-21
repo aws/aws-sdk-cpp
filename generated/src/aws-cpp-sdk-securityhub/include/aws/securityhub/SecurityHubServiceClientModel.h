@@ -44,6 +44,8 @@
 #include <aws/securityhub/model/CreateFindingAggregatorResult.h>
 #include <aws/securityhub/model/CreateInsightResult.h>
 #include <aws/securityhub/model/CreateMembersResult.h>
+#include <aws/securityhub/model/CreateProviderDeploymentResult.h>
+#include <aws/securityhub/model/CreateProviderTenantResult.h>
 #include <aws/securityhub/model/CreateTicketV2Result.h>
 #include <aws/securityhub/model/DeclineInvitationsResult.h>
 #include <aws/securityhub/model/DeleteActionTargetResult.h>
@@ -56,6 +58,8 @@
 #include <aws/securityhub/model/DeleteInsightResult.h>
 #include <aws/securityhub/model/DeleteInvitationsResult.h>
 #include <aws/securityhub/model/DeleteMembersResult.h>
+#include <aws/securityhub/model/DeleteProviderDeploymentResult.h>
+#include <aws/securityhub/model/DeleteProviderTenantResult.h>
 #include <aws/securityhub/model/DescribeActionTargetsRequest.h>
 #include <aws/securityhub/model/DescribeActionTargetsResult.h>
 #include <aws/securityhub/model/DescribeHubRequest.h>
@@ -114,6 +118,8 @@
 #include <aws/securityhub/model/GetInvitationsCountRequest.h>
 #include <aws/securityhub/model/GetInvitationsCountResult.h>
 #include <aws/securityhub/model/GetMembersResult.h>
+#include <aws/securityhub/model/GetProviderDeploymentResult.h>
+#include <aws/securityhub/model/GetProviderTenantResult.h>
 #include <aws/securityhub/model/GetRecommendedPolicyV2Result.h>
 #include <aws/securityhub/model/GetRemediationsV2Request.h>
 #include <aws/securityhub/model/GetRemediationsV2Result.h>
@@ -156,14 +162,20 @@
 #include <aws/securityhub/model/ListMembersResult.h>
 #include <aws/securityhub/model/ListOrganizationAdminAccountsRequest.h>
 #include <aws/securityhub/model/ListOrganizationAdminAccountsResult.h>
+#include <aws/securityhub/model/ListProviderDeploymentsRequest.h>
+#include <aws/securityhub/model/ListProviderDeploymentsResult.h>
+#include <aws/securityhub/model/ListProviderTenantsRequest.h>
+#include <aws/securityhub/model/ListProviderTenantsResult.h>
 #include <aws/securityhub/model/ListSecurityControlDefinitionsRequest.h>
 #include <aws/securityhub/model/ListSecurityControlDefinitionsResult.h>
 #include <aws/securityhub/model/ListStandardsControlAssociationsResult.h>
 #include <aws/securityhub/model/ListTagsForResourceResult.h>
+#include <aws/securityhub/model/PutProviderParametersResult.h>
 #include <aws/securityhub/model/RegisterConnectorV2Result.h>
 #include <aws/securityhub/model/StartConfigurationPolicyAssociationResult.h>
 #include <aws/securityhub/model/StartConfigurationPolicyDisassociationResult.h>
 #include <aws/securityhub/model/StartExportJobV2Result.h>
+#include <aws/securityhub/model/StartProviderDeploymentResult.h>
 #include <aws/securityhub/model/TagResourceResult.h>
 #include <aws/securityhub/model/UntagResourceResult.h>
 #include <aws/securityhub/model/UpdateActionTargetResult.h>
@@ -176,6 +188,8 @@
 #include <aws/securityhub/model/UpdateFindingsResult.h>
 #include <aws/securityhub/model/UpdateInsightResult.h>
 #include <aws/securityhub/model/UpdateOrganizationConfigurationResult.h>
+#include <aws/securityhub/model/UpdateProviderDeploymentResult.h>
+#include <aws/securityhub/model/UpdateProviderTenantResult.h>
 #include <aws/securityhub/model/UpdateSecurityControlResult.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationRequest.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationResult.h>
@@ -238,6 +252,8 @@ class CreateConnectorV2Request;
 class CreateFindingAggregatorRequest;
 class CreateInsightRequest;
 class CreateMembersRequest;
+class CreateProviderDeploymentRequest;
+class CreateProviderTenantRequest;
 class CreateTicketV2Request;
 class DeclineInvitationsRequest;
 class DeleteActionTargetRequest;
@@ -250,6 +266,8 @@ class DeleteFindingAggregatorRequest;
 class DeleteInsightRequest;
 class DeleteInvitationsRequest;
 class DeleteMembersRequest;
+class DeleteProviderDeploymentRequest;
+class DeleteProviderTenantRequest;
 class DescribeActionTargetsRequest;
 class DescribeHubRequest;
 class DescribeOrganizationConfigurationRequest;
@@ -290,6 +308,8 @@ class GetInsightResultsRequest;
 class GetInsightsRequest;
 class GetInvitationsCountRequest;
 class GetMembersRequest;
+class GetProviderDeploymentRequest;
+class GetProviderTenantRequest;
 class GetRecommendedPolicyV2Request;
 class GetRemediationsV2Request;
 class GetResourcesStatisticsV2Request;
@@ -315,13 +335,17 @@ class ListFreeTrialStatusesV2Request;
 class ListInvitationsRequest;
 class ListMembersRequest;
 class ListOrganizationAdminAccountsRequest;
+class ListProviderDeploymentsRequest;
+class ListProviderTenantsRequest;
 class ListSecurityControlDefinitionsRequest;
 class ListStandardsControlAssociationsRequest;
 class ListTagsForResourceRequest;
+class PutProviderParametersRequest;
 class RegisterConnectorV2Request;
 class StartConfigurationPolicyAssociationRequest;
 class StartConfigurationPolicyDisassociationRequest;
 class StartExportJobV2Request;
+class StartProviderDeploymentRequest;
 class TagResourceRequest;
 class UntagResourceRequest;
 class UpdateActionTargetRequest;
@@ -334,6 +358,8 @@ class UpdateFindingAggregatorRequest;
 class UpdateFindingsRequest;
 class UpdateInsightRequest;
 class UpdateOrganizationConfigurationRequest;
+class UpdateProviderDeploymentRequest;
+class UpdateProviderTenantRequest;
 class UpdateSecurityControlRequest;
 class UpdateSecurityHubConfigurationRequest;
 class UpdateSecurityHubV2Request;
@@ -365,6 +391,8 @@ typedef Aws::Utils::Outcome<CreateConnectorV2Result, SecurityHubError> CreateCon
 typedef Aws::Utils::Outcome<CreateFindingAggregatorResult, SecurityHubError> CreateFindingAggregatorOutcome;
 typedef Aws::Utils::Outcome<CreateInsightResult, SecurityHubError> CreateInsightOutcome;
 typedef Aws::Utils::Outcome<CreateMembersResult, SecurityHubError> CreateMembersOutcome;
+typedef Aws::Utils::Outcome<CreateProviderDeploymentResult, SecurityHubError> CreateProviderDeploymentOutcome;
+typedef Aws::Utils::Outcome<CreateProviderTenantResult, SecurityHubError> CreateProviderTenantOutcome;
 typedef Aws::Utils::Outcome<CreateTicketV2Result, SecurityHubError> CreateTicketV2Outcome;
 typedef Aws::Utils::Outcome<DeclineInvitationsResult, SecurityHubError> DeclineInvitationsOutcome;
 typedef Aws::Utils::Outcome<DeleteActionTargetResult, SecurityHubError> DeleteActionTargetOutcome;
@@ -377,6 +405,8 @@ typedef Aws::Utils::Outcome<DeleteFindingAggregatorResult, SecurityHubError> Del
 typedef Aws::Utils::Outcome<DeleteInsightResult, SecurityHubError> DeleteInsightOutcome;
 typedef Aws::Utils::Outcome<DeleteInvitationsResult, SecurityHubError> DeleteInvitationsOutcome;
 typedef Aws::Utils::Outcome<DeleteMembersResult, SecurityHubError> DeleteMembersOutcome;
+typedef Aws::Utils::Outcome<DeleteProviderDeploymentResult, SecurityHubError> DeleteProviderDeploymentOutcome;
+typedef Aws::Utils::Outcome<DeleteProviderTenantResult, SecurityHubError> DeleteProviderTenantOutcome;
 typedef Aws::Utils::Outcome<DescribeActionTargetsResult, SecurityHubError> DescribeActionTargetsOutcome;
 typedef Aws::Utils::Outcome<DescribeHubResult, SecurityHubError> DescribeHubOutcome;
 typedef Aws::Utils::Outcome<DescribeOrganizationConfigurationResult, SecurityHubError> DescribeOrganizationConfigurationOutcome;
@@ -417,6 +447,8 @@ typedef Aws::Utils::Outcome<GetInsightResultsResult, SecurityHubError> GetInsigh
 typedef Aws::Utils::Outcome<GetInsightsResult, SecurityHubError> GetInsightsOutcome;
 typedef Aws::Utils::Outcome<GetInvitationsCountResult, SecurityHubError> GetInvitationsCountOutcome;
 typedef Aws::Utils::Outcome<GetMembersResult, SecurityHubError> GetMembersOutcome;
+typedef Aws::Utils::Outcome<GetProviderDeploymentResult, SecurityHubError> GetProviderDeploymentOutcome;
+typedef Aws::Utils::Outcome<GetProviderTenantResult, SecurityHubError> GetProviderTenantOutcome;
 typedef Aws::Utils::Outcome<GetRecommendedPolicyV2Result, SecurityHubError> GetRecommendedPolicyV2Outcome;
 typedef Aws::Utils::Outcome<GetRemediationsV2Result, SecurityHubError> GetRemediationsV2Outcome;
 typedef Aws::Utils::Outcome<GetResourcesStatisticsV2Result, SecurityHubError> GetResourcesStatisticsV2Outcome;
@@ -442,13 +474,17 @@ typedef Aws::Utils::Outcome<ListFreeTrialStatusesV2Result, SecurityHubError> Lis
 typedef Aws::Utils::Outcome<ListInvitationsResult, SecurityHubError> ListInvitationsOutcome;
 typedef Aws::Utils::Outcome<ListMembersResult, SecurityHubError> ListMembersOutcome;
 typedef Aws::Utils::Outcome<ListOrganizationAdminAccountsResult, SecurityHubError> ListOrganizationAdminAccountsOutcome;
+typedef Aws::Utils::Outcome<ListProviderDeploymentsResult, SecurityHubError> ListProviderDeploymentsOutcome;
+typedef Aws::Utils::Outcome<ListProviderTenantsResult, SecurityHubError> ListProviderTenantsOutcome;
 typedef Aws::Utils::Outcome<ListSecurityControlDefinitionsResult, SecurityHubError> ListSecurityControlDefinitionsOutcome;
 typedef Aws::Utils::Outcome<ListStandardsControlAssociationsResult, SecurityHubError> ListStandardsControlAssociationsOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, SecurityHubError> ListTagsForResourceOutcome;
+typedef Aws::Utils::Outcome<PutProviderParametersResult, SecurityHubError> PutProviderParametersOutcome;
 typedef Aws::Utils::Outcome<RegisterConnectorV2Result, SecurityHubError> RegisterConnectorV2Outcome;
 typedef Aws::Utils::Outcome<StartConfigurationPolicyAssociationResult, SecurityHubError> StartConfigurationPolicyAssociationOutcome;
 typedef Aws::Utils::Outcome<StartConfigurationPolicyDisassociationResult, SecurityHubError> StartConfigurationPolicyDisassociationOutcome;
 typedef Aws::Utils::Outcome<StartExportJobV2Result, SecurityHubError> StartExportJobV2Outcome;
+typedef Aws::Utils::Outcome<StartProviderDeploymentResult, SecurityHubError> StartProviderDeploymentOutcome;
 typedef Aws::Utils::Outcome<TagResourceResult, SecurityHubError> TagResourceOutcome;
 typedef Aws::Utils::Outcome<UntagResourceResult, SecurityHubError> UntagResourceOutcome;
 typedef Aws::Utils::Outcome<UpdateActionTargetResult, SecurityHubError> UpdateActionTargetOutcome;
@@ -461,6 +497,8 @@ typedef Aws::Utils::Outcome<UpdateFindingAggregatorResult, SecurityHubError> Upd
 typedef Aws::Utils::Outcome<UpdateFindingsResult, SecurityHubError> UpdateFindingsOutcome;
 typedef Aws::Utils::Outcome<UpdateInsightResult, SecurityHubError> UpdateInsightOutcome;
 typedef Aws::Utils::Outcome<UpdateOrganizationConfigurationResult, SecurityHubError> UpdateOrganizationConfigurationOutcome;
+typedef Aws::Utils::Outcome<UpdateProviderDeploymentResult, SecurityHubError> UpdateProviderDeploymentOutcome;
+typedef Aws::Utils::Outcome<UpdateProviderTenantResult, SecurityHubError> UpdateProviderTenantOutcome;
 typedef Aws::Utils::Outcome<UpdateSecurityControlResult, SecurityHubError> UpdateSecurityControlOutcome;
 typedef Aws::Utils::Outcome<UpdateSecurityHubConfigurationResult, SecurityHubError> UpdateSecurityHubConfigurationOutcome;
 typedef Aws::Utils::Outcome<UpdateSecurityHubV2Result, SecurityHubError> UpdateSecurityHubV2Outcome;
@@ -492,6 +530,8 @@ typedef std::future<CreateConnectorV2Outcome> CreateConnectorV2OutcomeCallable;
 typedef std::future<CreateFindingAggregatorOutcome> CreateFindingAggregatorOutcomeCallable;
 typedef std::future<CreateInsightOutcome> CreateInsightOutcomeCallable;
 typedef std::future<CreateMembersOutcome> CreateMembersOutcomeCallable;
+typedef std::future<CreateProviderDeploymentOutcome> CreateProviderDeploymentOutcomeCallable;
+typedef std::future<CreateProviderTenantOutcome> CreateProviderTenantOutcomeCallable;
 typedef std::future<CreateTicketV2Outcome> CreateTicketV2OutcomeCallable;
 typedef std::future<DeclineInvitationsOutcome> DeclineInvitationsOutcomeCallable;
 typedef std::future<DeleteActionTargetOutcome> DeleteActionTargetOutcomeCallable;
@@ -504,6 +544,8 @@ typedef std::future<DeleteFindingAggregatorOutcome> DeleteFindingAggregatorOutco
 typedef std::future<DeleteInsightOutcome> DeleteInsightOutcomeCallable;
 typedef std::future<DeleteInvitationsOutcome> DeleteInvitationsOutcomeCallable;
 typedef std::future<DeleteMembersOutcome> DeleteMembersOutcomeCallable;
+typedef std::future<DeleteProviderDeploymentOutcome> DeleteProviderDeploymentOutcomeCallable;
+typedef std::future<DeleteProviderTenantOutcome> DeleteProviderTenantOutcomeCallable;
 typedef std::future<DescribeActionTargetsOutcome> DescribeActionTargetsOutcomeCallable;
 typedef std::future<DescribeHubOutcome> DescribeHubOutcomeCallable;
 typedef std::future<DescribeOrganizationConfigurationOutcome> DescribeOrganizationConfigurationOutcomeCallable;
@@ -544,6 +586,8 @@ typedef std::future<GetInsightResultsOutcome> GetInsightResultsOutcomeCallable;
 typedef std::future<GetInsightsOutcome> GetInsightsOutcomeCallable;
 typedef std::future<GetInvitationsCountOutcome> GetInvitationsCountOutcomeCallable;
 typedef std::future<GetMembersOutcome> GetMembersOutcomeCallable;
+typedef std::future<GetProviderDeploymentOutcome> GetProviderDeploymentOutcomeCallable;
+typedef std::future<GetProviderTenantOutcome> GetProviderTenantOutcomeCallable;
 typedef std::future<GetRecommendedPolicyV2Outcome> GetRecommendedPolicyV2OutcomeCallable;
 typedef std::future<GetRemediationsV2Outcome> GetRemediationsV2OutcomeCallable;
 typedef std::future<GetResourcesStatisticsV2Outcome> GetResourcesStatisticsV2OutcomeCallable;
@@ -569,13 +613,17 @@ typedef std::future<ListFreeTrialStatusesV2Outcome> ListFreeTrialStatusesV2Outco
 typedef std::future<ListInvitationsOutcome> ListInvitationsOutcomeCallable;
 typedef std::future<ListMembersOutcome> ListMembersOutcomeCallable;
 typedef std::future<ListOrganizationAdminAccountsOutcome> ListOrganizationAdminAccountsOutcomeCallable;
+typedef std::future<ListProviderDeploymentsOutcome> ListProviderDeploymentsOutcomeCallable;
+typedef std::future<ListProviderTenantsOutcome> ListProviderTenantsOutcomeCallable;
 typedef std::future<ListSecurityControlDefinitionsOutcome> ListSecurityControlDefinitionsOutcomeCallable;
 typedef std::future<ListStandardsControlAssociationsOutcome> ListStandardsControlAssociationsOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
+typedef std::future<PutProviderParametersOutcome> PutProviderParametersOutcomeCallable;
 typedef std::future<RegisterConnectorV2Outcome> RegisterConnectorV2OutcomeCallable;
 typedef std::future<StartConfigurationPolicyAssociationOutcome> StartConfigurationPolicyAssociationOutcomeCallable;
 typedef std::future<StartConfigurationPolicyDisassociationOutcome> StartConfigurationPolicyDisassociationOutcomeCallable;
 typedef std::future<StartExportJobV2Outcome> StartExportJobV2OutcomeCallable;
+typedef std::future<StartProviderDeploymentOutcome> StartProviderDeploymentOutcomeCallable;
 typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdateActionTargetOutcome> UpdateActionTargetOutcomeCallable;
@@ -588,6 +636,8 @@ typedef std::future<UpdateFindingAggregatorOutcome> UpdateFindingAggregatorOutco
 typedef std::future<UpdateFindingsOutcome> UpdateFindingsOutcomeCallable;
 typedef std::future<UpdateInsightOutcome> UpdateInsightOutcomeCallable;
 typedef std::future<UpdateOrganizationConfigurationOutcome> UpdateOrganizationConfigurationOutcomeCallable;
+typedef std::future<UpdateProviderDeploymentOutcome> UpdateProviderDeploymentOutcomeCallable;
+typedef std::future<UpdateProviderTenantOutcome> UpdateProviderTenantOutcomeCallable;
 typedef std::future<UpdateSecurityControlOutcome> UpdateSecurityControlOutcomeCallable;
 typedef std::future<UpdateSecurityHubConfigurationOutcome> UpdateSecurityHubConfigurationOutcomeCallable;
 typedef std::future<UpdateSecurityHubV2Outcome> UpdateSecurityHubV2OutcomeCallable;
@@ -674,6 +724,12 @@ typedef std::function<void(const SecurityHubClient*, const Model::CreateInsightR
 typedef std::function<void(const SecurityHubClient*, const Model::CreateMembersRequest&, const Model::CreateMembersOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateMembersResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::CreateProviderDeploymentRequest&,
+                           const Model::CreateProviderDeploymentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateProviderDeploymentResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::CreateProviderTenantRequest&, const Model::CreateProviderTenantOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateProviderTenantResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::CreateTicketV2Request&, const Model::CreateTicketV2Outcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateTicketV2ResponseReceivedHandler;
@@ -710,6 +766,12 @@ typedef std::function<void(const SecurityHubClient*, const Model::DeleteInvitati
 typedef std::function<void(const SecurityHubClient*, const Model::DeleteMembersRequest&, const Model::DeleteMembersOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteMembersResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::DeleteProviderDeploymentRequest&,
+                           const Model::DeleteProviderDeploymentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteProviderDeploymentResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::DeleteProviderTenantRequest&, const Model::DeleteProviderTenantOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteProviderTenantResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::DescribeActionTargetsRequest&, const Model::DescribeActionTargetsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeActionTargetsResponseReceivedHandler;
@@ -837,6 +899,12 @@ typedef std::function<void(const SecurityHubClient*, const Model::GetInvitations
 typedef std::function<void(const SecurityHubClient*, const Model::GetMembersRequest&, const Model::GetMembersOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetMembersResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::GetProviderDeploymentRequest&, const Model::GetProviderDeploymentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetProviderDeploymentResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::GetProviderTenantRequest&, const Model::GetProviderTenantOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    GetProviderTenantResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::GetRecommendedPolicyV2Request&,
                            const Model::GetRecommendedPolicyV2Outcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetRecommendedPolicyV2ResponseReceivedHandler;
@@ -917,6 +985,12 @@ typedef std::function<void(const SecurityHubClient*, const Model::ListOrganizati
                            const Model::ListOrganizationAdminAccountsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListOrganizationAdminAccountsResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::ListProviderDeploymentsRequest&,
+                           const Model::ListProviderDeploymentsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListProviderDeploymentsResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::ListProviderTenantsRequest&, const Model::ListProviderTenantsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListProviderTenantsResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::ListSecurityControlDefinitionsRequest&,
                            const Model::ListSecurityControlDefinitionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -928,6 +1002,9 @@ typedef std::function<void(const SecurityHubClient*, const Model::ListStandardsC
 typedef std::function<void(const SecurityHubClient*, const Model::ListTagsForResourceRequest&, const Model::ListTagsForResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTagsForResourceResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::PutProviderParametersRequest&, const Model::PutProviderParametersOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    PutProviderParametersResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::RegisterConnectorV2Request&, const Model::RegisterConnectorV2Outcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     RegisterConnectorV2ResponseReceivedHandler;
@@ -942,6 +1019,9 @@ typedef std::function<void(const SecurityHubClient*, const Model::StartConfigura
 typedef std::function<void(const SecurityHubClient*, const Model::StartExportJobV2Request&, const Model::StartExportJobV2Outcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     StartExportJobV2ResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::StartProviderDeploymentRequest&,
+                           const Model::StartProviderDeploymentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    StartProviderDeploymentResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::TagResourceRequest&, const Model::TagResourceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     TagResourceResponseReceivedHandler;
@@ -979,6 +1059,12 @@ typedef std::function<void(const SecurityHubClient*, const Model::UpdateOrganiza
                            const Model::UpdateOrganizationConfigurationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateOrganizationConfigurationResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::UpdateProviderDeploymentRequest&,
+                           const Model::UpdateProviderDeploymentOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateProviderDeploymentResponseReceivedHandler;
+typedef std::function<void(const SecurityHubClient*, const Model::UpdateProviderTenantRequest&, const Model::UpdateProviderTenantOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateProviderTenantResponseReceivedHandler;
 typedef std::function<void(const SecurityHubClient*, const Model::UpdateSecurityControlRequest&, const Model::UpdateSecurityControlOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateSecurityControlResponseReceivedHandler;

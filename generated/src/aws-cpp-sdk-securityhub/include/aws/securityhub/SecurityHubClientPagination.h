@@ -34,6 +34,8 @@
 #include <aws/securityhub/model/ListInvitationsPaginationTraits.h>
 #include <aws/securityhub/model/ListMembersPaginationTraits.h>
 #include <aws/securityhub/model/ListOrganizationAdminAccountsPaginationTraits.h>
+#include <aws/securityhub/model/ListProviderDeploymentsPaginationTraits.h>
+#include <aws/securityhub/model/ListProviderTenantsPaginationTraits.h>
 #include <aws/securityhub/model/ListSecurityControlDefinitionsPaginationTraits.h>
 #include <aws/securityhub/model/ListStandardsControlAssociationsPaginationTraits.h>
 
@@ -108,6 +110,11 @@ using ListMembersPaginator = Aws::Utils::Pagination::Paginator<SecurityHubClient
 using ListOrganizationAdminAccountsPaginator =
     Aws::Utils::Pagination::Paginator<SecurityHubClient, Model::ListOrganizationAdminAccountsRequest,
                                       Pagination::ListOrganizationAdminAccountsPaginationTraits<SecurityHubClient>>;
+using ListProviderDeploymentsPaginator =
+    Aws::Utils::Pagination::Paginator<SecurityHubClient, Model::ListProviderDeploymentsRequest,
+                                      Pagination::ListProviderDeploymentsPaginationTraits<SecurityHubClient>>;
+using ListProviderTenantsPaginator = Aws::Utils::Pagination::Paginator<SecurityHubClient, Model::ListProviderTenantsRequest,
+                                                                       Pagination::ListProviderTenantsPaginationTraits<SecurityHubClient>>;
 using ListSecurityControlDefinitionsPaginator =
     Aws::Utils::Pagination::Paginator<SecurityHubClient, Model::ListSecurityControlDefinitionsRequest,
                                       Pagination::ListSecurityControlDefinitionsPaginationTraits<SecurityHubClient>>;

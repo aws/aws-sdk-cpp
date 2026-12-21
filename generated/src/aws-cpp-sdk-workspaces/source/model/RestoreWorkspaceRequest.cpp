@@ -20,12 +20,21 @@ Aws::String RestoreWorkspaceRequest::SerializePayload() const {
   if (m_workspaceIdHasBeenSet) {
     mapSize++;
   }
+  if (m_selectedSnapshotTimestampHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
   if (m_workspaceIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("WorkspaceId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_workspaceId.c_str()));
+  }
+
+  if (m_selectedSnapshotTimestampHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("SelectedSnapshotTimestamp"));
+    encoder.WriteTag(1);  // 1 represents Epoch-based date/time. See https://www.rfc-editor.org/rfc/rfc8949.html#tags
+    encoder.WriteUInt(m_selectedSnapshotTimestamp.Seconds());
   }
   const auto str = Aws::String(reinterpret_cast<char*>(encoder.GetEncodedData().ptr), encoder.GetEncodedData().len);
   return str;

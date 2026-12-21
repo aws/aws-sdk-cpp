@@ -82,6 +82,10 @@ FindingSummary& FindingSummary::operator=(JsonView jsonValue) {
     m_completedAt = jsonValue.GetString("completedAt");
     m_completedAtHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("sourceRepository")) {
+    m_sourceRepository = jsonValue.GetObject("sourceRepository");
+    m_sourceRepositoryHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("type")) {
     m_type = FindingTypeMapper::GetFindingTypeForName(jsonValue.GetString("type"));
     m_typeHasBeenSet = true;
@@ -174,6 +178,10 @@ JsonValue FindingSummary::Jsonize() const {
 
   if (m_completedAtHasBeenSet) {
     payload.WithString("completedAt", m_completedAt.ToGmtString(Aws::Utils::DateFormat::ISO_8601));
+  }
+
+  if (m_sourceRepositoryHasBeenSet) {
+    payload.WithObject("sourceRepository", m_sourceRepository.Jsonize());
   }
 
   if (m_typeHasBeenSet) {

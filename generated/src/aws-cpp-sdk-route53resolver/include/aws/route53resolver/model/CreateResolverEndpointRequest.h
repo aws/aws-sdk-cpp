@@ -176,9 +176,6 @@ class CreateResolverEndpointRequest : public Route53ResolverRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the Outpost. If you specify this, you must
    * also specify a value for the <code>PreferredInstanceType</code>. </p>
-   * <p>Resolver endpoints on Outposts are supported on first-generation Outposts
-   * only. Inbound and outbound Resolver endpoints aren't supported on
-   * second-generation Outposts.</p>
    */
   inline const Aws::String& GetOutpostArn() const { return m_outpostArn; }
   inline bool OutpostArnHasBeenSet() const { return m_outpostArnHasBeenSet; }

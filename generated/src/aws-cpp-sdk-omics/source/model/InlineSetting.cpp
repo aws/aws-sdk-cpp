@@ -53,6 +53,10 @@ InlineSetting& InlineSetting::operator=(JsonView jsonValue) {
     m_engineSettings = jsonValue.GetObject("engineSettings");
     m_engineSettingsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("parametersUri")) {
+    m_parametersUri = jsonValue.GetString("parametersUri");
+    m_parametersUriHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -97,6 +101,10 @@ JsonValue InlineSetting::Jsonize() const {
     if (!m_engineSettings.View().IsNull()) {
       payload.WithObject("engineSettings", JsonValue(m_engineSettings.View()));
     }
+  }
+
+  if (m_parametersUriHasBeenSet) {
+    payload.WithString("parametersUri", m_parametersUri);
   }
 
   return payload;

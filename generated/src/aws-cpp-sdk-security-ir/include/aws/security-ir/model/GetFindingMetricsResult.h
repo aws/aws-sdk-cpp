@@ -98,11 +98,8 @@ class GetFindingMetricsResult {
 
   ///@{
   /**
-   * <p>The total number of findings attached to an investigation during the
-   * requested date range, before deduplicating to origin findings. This is the wide
-   * end of the investigation flow; <code>findingsInvestigated</code> is the
-   * deduplicated (origin-finding) subset. Optional (additive): older producers
-   * deployed before the Clio service change will omit it.</p>
+   * <p>The total number of findings investigated during the requested date
+   * range.</p>
    */
   inline long long GetTotalFindingsInvestigated() const { return m_totalFindingsInvestigated; }
   inline void SetTotalFindingsInvestigated(long long value) {
@@ -196,10 +193,7 @@ class GetFindingMetricsResult {
   ///@{
   /**
    * <p>The number of findings whose triage was in progress during the requested date
-   * range. These are findings that have been triaged but do not yet have a triage
-   * outcome: they have not been sent to investigation, classified as posture, or
-   * closed as a triage false positive. Optional (additive): older producers deployed
-   * before the Clio service change will omit it.</p>
+   * range.</p>
    */
   inline long long GetFindingsTriagedInProgress() const { return m_findingsTriagedInProgress; }
   inline void SetFindingsTriagedInProgress(long long value) {
@@ -247,10 +241,7 @@ class GetFindingMetricsResult {
   ///@{
   /**
    * <p>The number of findings triaged as posture or low-fidelity during the
-   * requested date range. These are findings that were triaged out as
-   * posture/low-fidelity (triage result &quot;Other&quot;) rather than progressing
-   * to an investigation. Optional (additive): older producers deployed before the
-   * Clio service change will omit it.</p>
+   * requested date range.</p>
    */
   inline long long GetPostureFindings() const { return m_postureFindings; }
   inline void SetPostureFindings(long long value) {

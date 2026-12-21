@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/continuum/Continuum_EXPORTS.h>
+#include <aws/continuum/model/CodeSourceRepository.h>
 #include <aws/continuum/model/IssueEvidenceAvailability.h>
 #include <aws/continuum/model/IssuePatchDelivery.h>
 #include <aws/continuum/model/IssuePhase.h>
@@ -40,6 +41,27 @@ class GetCodeIssueResult {
   AWS_CONTINUUM_API GetCodeIssueResult() = default;
   AWS_CONTINUUM_API GetCodeIssueResult(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
   AWS_CONTINUUM_API GetCodeIssueResult& operator=(const Aws::AmazonWebServiceResult<Aws::Utils::Json::JsonValue>& result);
+
+  ///@{
+  /**
+   * <p>The historical repository or archive this item came from. Absent when source
+   * lineage is not yet pinned, or when older records cannot be resolved. Absence
+   * means unknown, not the currently configured repository. An issue carries its
+   * primary finding's source; all sourced members must have compatible repository
+   * provenance.</p>
+   */
+  inline const CodeSourceRepository& GetSourceRepository() const { return m_sourceRepository; }
+  template <typename SourceRepositoryT = CodeSourceRepository>
+  void SetSourceRepository(SourceRepositoryT&& value) {
+    m_sourceRepositoryHasBeenSet = true;
+    m_sourceRepository = std::forward<SourceRepositoryT>(value);
+  }
+  template <typename SourceRepositoryT = CodeSourceRepository>
+  GetCodeIssueResult& WithSourceRepository(SourceRepositoryT&& value) {
+    SetSourceRepository(std::forward<SourceRepositoryT>(value));
+    return *this;
+  }
+  ///@}
 
   ///@{
   /**
@@ -358,6 +380,8 @@ class GetCodeIssueResult {
   inline Aws::Http::HttpResponseCode GetHttpResponseCode() const { return m_HttpResponseCode; }
 
  private:
+  CodeSourceRepository m_sourceRepository;
+
   Aws::String m_issueId;
 
   Aws::String m_issueArn;
@@ -396,6 +420,7 @@ class GetCodeIssueResult {
 
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
+  bool m_sourceRepositoryHasBeenSet = false;
   bool m_issueIdHasBeenSet = false;
   bool m_issueArnHasBeenSet = false;
   bool m_nameHasBeenSet = false;

@@ -89,9 +89,9 @@ class CreateCodeFindingResult {
   ///@{
   /**
    * <p>The lifecycle status of a finding as it moves through Continuum's processing
-   * pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
-   * promoted into a separate Issue (not yet implemented), which owns the subsequent
-   * remediation lifecycle; the finding's own status does not change after that.</p>
+   * pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED
+   * finding is associated with an issue, which owns the subsequent remediation
+   * lifecycle. The finding's own status doesn't change after that.</p>
    */
   inline FindingStatus GetStatus() const { return m_status; }
   inline void SetStatus(FindingStatus value) {

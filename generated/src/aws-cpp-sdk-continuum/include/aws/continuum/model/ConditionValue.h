@@ -26,8 +26,8 @@ namespace Model {
  * <p>The value of a condition. Specify exactly one member, matching the signal and
  * operator: <code>packageIdentity</code> for PACKAGE_IDENTITY with MATCHES,
  * <code>severity</code> for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or
- * NOT_EQUALS, <code>stringValue</code> for EQUALS or NOT_EQUALS, and
- * <code>stringSet</code> for IN.</p><p><h3>See Also:</h3>   <a
+ * NOT_EQUALS, and <code>stringSet</code> for INSPECTOR_SEVERITY with IN. No signal
+ * takes <code>stringValue</code>.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ConditionValue">AWS
  * API Reference</a></p>
  */
@@ -74,7 +74,9 @@ class ConditionValue {
 
   ///@{
   /**
-   * <p>A single value, for the EQUALS and NOT_EQUALS operators.</p>
+   * <p>A single string value. No signal accepts it, so a condition that sets
+   * <code>stringValue</code> returns <code>ValidationException</code>. For one
+   * severity, use <code>severity</code>.</p>
    */
   inline const Aws::String& GetStringValue() const { return m_stringValue; }
   inline bool StringValueHasBeenSet() const { return m_stringValueHasBeenSet; }

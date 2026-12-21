@@ -47,6 +47,7 @@ static const int me_central_1_HASH = HashingUtils::HashString("me-central-1");
 static const int me_south_1_HASH = HashingUtils::HashString("me-south-1");
 static const int mx_central_1_HASH = HashingUtils::HashString("mx-central-1");
 static const int sa_east_1_HASH = HashingUtils::HashString("sa-east-1");
+static const int sa_west_1_HASH = HashingUtils::HashString("sa-west-1");
 static const int us_east_1_HASH = HashingUtils::HashString("us-east-1");
 static const int us_east_2_HASH = HashingUtils::HashString("us-east-2");
 static const int us_west_1_HASH = HashingUtils::HashString("us-west-1");
@@ -118,6 +119,8 @@ AwsRegion GetAwsRegionForName(const Aws::String& name) {
     return AwsRegion::mx_central_1;
   } else if (hashCode == sa_east_1_HASH) {
     return AwsRegion::sa_east_1;
+  } else if (hashCode == sa_west_1_HASH) {
+    return AwsRegion::sa_west_1;
   } else if (hashCode == us_east_1_HASH) {
     return AwsRegion::us_east_1;
   } else if (hashCode == us_east_2_HASH) {
@@ -204,6 +207,8 @@ Aws::String GetNameForAwsRegion(AwsRegion enumValue) {
       return "mx-central-1";
     case AwsRegion::sa_east_1:
       return "sa-east-1";
+    case AwsRegion::sa_west_1:
+      return "sa-west-1";
     case AwsRegion::us_east_1:
       return "us-east-1";
     case AwsRegion::us_east_2:

@@ -26,6 +26,10 @@ GitHubConfiguration& GitHubConfiguration::operator=(JsonView jsonValue) {
     m_organizationName = jsonValue.GetString("organizationName");
     m_organizationNameHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("accessToken")) {
+    m_accessToken = jsonValue.GetString("accessToken");
+    m_accessTokenHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue GitHubConfiguration::Jsonize() const {
 
   if (m_organizationNameHasBeenSet) {
     payload.WithString("organizationName", m_organizationName);
+  }
+
+  if (m_accessTokenHasBeenSet) {
+    payload.WithString("accessToken", m_accessToken);
   }
 
   return payload;

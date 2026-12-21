@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/continuum/Continuum_EXPORTS.h>
+#include <aws/continuum/model/CodeSourceRepository.h>
 #include <aws/continuum/model/FindingDiscardReason.h>
 #include <aws/continuum/model/FindingSeverityId.h>
 #include <aws/continuum/model/FindingStatus.h>
@@ -151,9 +152,9 @@ class FindingSummary {
   ///@{
   /**
    * <p>The lifecycle status of a finding as it moves through Continuum's processing
-   * pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
-   * promoted into a separate Issue (not yet implemented), which owns the subsequent
-   * remediation lifecycle; the finding's own status does not change after that.</p>
+   * pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED
+   * finding is associated with an issue, which owns the subsequent remediation
+   * lifecycle. The finding's own status doesn't change after that.</p>
    */
   inline FindingStatus GetStatus() const { return m_status; }
   inline bool StatusHasBeenSet() const { return m_statusHasBeenSet; }
@@ -330,6 +331,28 @@ class FindingSummary {
 
   ///@{
   /**
+   * <p>The historical repository or archive this item came from. Absent when source
+   * lineage is not yet pinned, or when older records cannot be resolved. Absence
+   * means unknown, not the currently configured repository. An issue carries its
+   * primary finding's source; all sourced members must have compatible repository
+   * provenance.</p>
+   */
+  inline const CodeSourceRepository& GetSourceRepository() const { return m_sourceRepository; }
+  inline bool SourceRepositoryHasBeenSet() const { return m_sourceRepositoryHasBeenSet; }
+  template <typename SourceRepositoryT = CodeSourceRepository>
+  void SetSourceRepository(SourceRepositoryT&& value) {
+    m_sourceRepositoryHasBeenSet = true;
+    m_sourceRepository = std::forward<SourceRepositoryT>(value);
+  }
+  template <typename SourceRepositoryT = CodeSourceRepository>
+  FindingSummary& WithSourceRepository(SourceRepositoryT&& value) {
+    SetSourceRepository(std::forward<SourceRepositoryT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>What kind of finding this is, and who produced it.</p>
    */
   inline FindingType GetType() const { return m_type; }
@@ -464,6 +487,8 @@ class FindingSummary {
 
   Aws::Utils::DateTime m_completedAt{};
 
+  CodeSourceRepository m_sourceRepository;
+
   FindingType m_type{FindingType::NOT_SET};
 
   Aws::String m_title;
@@ -491,6 +516,7 @@ class FindingSummary {
   bool m_duplicateOfIssueIdHasBeenSet = false;
   bool m_createdIssueIdHasBeenSet = false;
   bool m_completedAtHasBeenSet = false;
+  bool m_sourceRepositoryHasBeenSet = false;
   bool m_typeHasBeenSet = false;
   bool m_titleHasBeenSet = false;
   bool m_severityHasBeenSet = false;

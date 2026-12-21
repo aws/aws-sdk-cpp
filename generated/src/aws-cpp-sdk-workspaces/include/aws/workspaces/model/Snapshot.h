@@ -7,6 +7,7 @@
 #include <aws/core/utils/DateTime.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
+#include <aws/workspaces/model/SnapshotProperties.h>
 
 #include <utility>
 
@@ -48,9 +49,53 @@ class Snapshot {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The time when the snapshot expires. After this time, you can't use the
+   * snapshot to restore or rebuild the WorkSpace.</p>
+   */
+  inline const Aws::Utils::DateTime& GetExpirationTime() const { return m_expirationTime; }
+  inline bool ExpirationTimeHasBeenSet() const { return m_expirationTimeHasBeenSet; }
+  template <typename ExpirationTimeT = Aws::Utils::DateTime>
+  void SetExpirationTime(ExpirationTimeT&& value) {
+    m_expirationTimeHasBeenSet = true;
+    m_expirationTime = std::forward<ExpirationTimeT>(value);
+  }
+  template <typename ExpirationTimeT = Aws::Utils::DateTime>
+  Snapshot& WithExpirationTime(ExpirationTimeT&& value) {
+    SetExpirationTime(std::forward<ExpirationTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The properties of the snapshot, including how it differs from the WorkSpace
+   * as it is now.</p>
+   */
+  inline const SnapshotProperties& GetSnapshotProperties() const { return m_snapshotProperties; }
+  inline bool SnapshotPropertiesHasBeenSet() const { return m_snapshotPropertiesHasBeenSet; }
+  template <typename SnapshotPropertiesT = SnapshotProperties>
+  void SetSnapshotProperties(SnapshotPropertiesT&& value) {
+    m_snapshotPropertiesHasBeenSet = true;
+    m_snapshotProperties = std::forward<SnapshotPropertiesT>(value);
+  }
+  template <typename SnapshotPropertiesT = SnapshotProperties>
+  Snapshot& WithSnapshotProperties(SnapshotPropertiesT&& value) {
+    SetSnapshotProperties(std::forward<SnapshotPropertiesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Utils::DateTime m_snapshotTime{};
+
+  Aws::Utils::DateTime m_expirationTime{};
+
+  SnapshotProperties m_snapshotProperties;
   bool m_snapshotTimeHasBeenSet = false;
+  bool m_expirationTimeHasBeenSet = false;
+  bool m_snapshotPropertiesHasBeenSet = false;
 };
 
 }  // namespace Model

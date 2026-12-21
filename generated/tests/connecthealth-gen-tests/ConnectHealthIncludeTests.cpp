@@ -19,7 +19,10 @@
 #include <aws/connecthealth/internal/ConnectHealthEndpointRules.h>
 #include <aws/connecthealth/model/ActivateSubscriptionRequest.h>
 #include <aws/connecthealth/model/ActivateSubscriptionResult.h>
+#include <aws/connecthealth/model/AllBaseSections.h>
 #include <aws/connecthealth/model/ArtifactDetails.h>
+#include <aws/connecthealth/model/BaseSectionName.h>
+#include <aws/connecthealth/model/BaseSectionSelection.h>
 #include <aws/connecthealth/model/Checklist.h>
 #include <aws/connecthealth/model/ChecklistItem.h>
 #include <aws/connecthealth/model/ChecklistItemStatus.h>

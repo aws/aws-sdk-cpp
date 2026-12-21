@@ -44,6 +44,8 @@
 #include <aws/securityhub/model/CreateFindingAggregatorRequest.h>
 #include <aws/securityhub/model/CreateInsightRequest.h>
 #include <aws/securityhub/model/CreateMembersRequest.h>
+#include <aws/securityhub/model/CreateProviderDeploymentRequest.h>
+#include <aws/securityhub/model/CreateProviderTenantRequest.h>
 #include <aws/securityhub/model/CreateTicketV2Request.h>
 #include <aws/securityhub/model/DeclineInvitationsRequest.h>
 #include <aws/securityhub/model/DeleteActionTargetRequest.h>
@@ -56,6 +58,8 @@
 #include <aws/securityhub/model/DeleteInsightRequest.h>
 #include <aws/securityhub/model/DeleteInvitationsRequest.h>
 #include <aws/securityhub/model/DeleteMembersRequest.h>
+#include <aws/securityhub/model/DeleteProviderDeploymentRequest.h>
+#include <aws/securityhub/model/DeleteProviderTenantRequest.h>
 #include <aws/securityhub/model/DescribeActionTargetsRequest.h>
 #include <aws/securityhub/model/DescribeHubRequest.h>
 #include <aws/securityhub/model/DescribeOrganizationConfigurationRequest.h>
@@ -96,6 +100,8 @@
 #include <aws/securityhub/model/GetInsightsRequest.h>
 #include <aws/securityhub/model/GetInvitationsCountRequest.h>
 #include <aws/securityhub/model/GetMembersRequest.h>
+#include <aws/securityhub/model/GetProviderDeploymentRequest.h>
+#include <aws/securityhub/model/GetProviderTenantRequest.h>
 #include <aws/securityhub/model/GetRecommendedPolicyV2Request.h>
 #include <aws/securityhub/model/GetRemediationsV2Request.h>
 #include <aws/securityhub/model/GetResourcesStatisticsV2Request.h>
@@ -121,13 +127,17 @@
 #include <aws/securityhub/model/ListInvitationsRequest.h>
 #include <aws/securityhub/model/ListMembersRequest.h>
 #include <aws/securityhub/model/ListOrganizationAdminAccountsRequest.h>
+#include <aws/securityhub/model/ListProviderDeploymentsRequest.h>
+#include <aws/securityhub/model/ListProviderTenantsRequest.h>
 #include <aws/securityhub/model/ListSecurityControlDefinitionsRequest.h>
 #include <aws/securityhub/model/ListStandardsControlAssociationsRequest.h>
 #include <aws/securityhub/model/ListTagsForResourceRequest.h>
+#include <aws/securityhub/model/PutProviderParametersRequest.h>
 #include <aws/securityhub/model/RegisterConnectorV2Request.h>
 #include <aws/securityhub/model/StartConfigurationPolicyAssociationRequest.h>
 #include <aws/securityhub/model/StartConfigurationPolicyDisassociationRequest.h>
 #include <aws/securityhub/model/StartExportJobV2Request.h>
+#include <aws/securityhub/model/StartProviderDeploymentRequest.h>
 #include <aws/securityhub/model/TagResourceRequest.h>
 #include <aws/securityhub/model/UntagResourceRequest.h>
 #include <aws/securityhub/model/UpdateActionTargetRequest.h>
@@ -140,6 +150,8 @@
 #include <aws/securityhub/model/UpdateFindingsRequest.h>
 #include <aws/securityhub/model/UpdateInsightRequest.h>
 #include <aws/securityhub/model/UpdateOrganizationConfigurationRequest.h>
+#include <aws/securityhub/model/UpdateProviderDeploymentRequest.h>
+#include <aws/securityhub/model/UpdateProviderTenantRequest.h>
 #include <aws/securityhub/model/UpdateSecurityControlRequest.h>
 #include <aws/securityhub/model/UpdateSecurityHubConfigurationRequest.h>
 #include <aws/securityhub/model/UpdateSecurityHubV2Request.h>
@@ -573,6 +585,28 @@ CreateMembersOutcome SecurityHubClient::CreateMembers(const CreateMembersRequest
   return result.IsSuccess() ? CreateMembersOutcome(result.GetResultWithOwnership()) : CreateMembersOutcome(std::move(result.GetError()));
 }
 
+CreateProviderDeploymentOutcome SecurityHubClient::CreateProviderDeployment(const CreateProviderDeploymentRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providerdeployments");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateProviderDeploymentOutcome(result.GetResultWithOwnership())
+                            : CreateProviderDeploymentOutcome(std::move(result.GetError()));
+}
+
+CreateProviderTenantOutcome SecurityHubClient::CreateProviderTenant(const CreateProviderTenantRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providertenants");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? CreateProviderTenantOutcome(result.GetResultWithOwnership())
+                            : CreateProviderTenantOutcome(std::move(result.GetError()));
+}
+
 CreateTicketV2Outcome SecurityHubClient::CreateTicketV2(const CreateTicketV2Request& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -756,6 +790,42 @@ DeleteMembersOutcome SecurityHubClient::DeleteMembers(const DeleteMembersRequest
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? DeleteMembersOutcome(result.GetResultWithOwnership()) : DeleteMembersOutcome(std::move(result.GetError()));
+}
+
+DeleteProviderDeploymentOutcome SecurityHubClient::DeleteProviderDeployment(const DeleteProviderDeploymentRequest& request) const {
+  if (!request.DeploymentIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteProviderDeployment", "Required field: DeploymentId, is not set");
+    return DeleteProviderDeploymentOutcome(Aws::Client::AWSError<SecurityHubErrors>(
+        SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providerdeployments/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDeploymentId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteProviderDeploymentOutcome(result.GetResultWithOwnership())
+                            : DeleteProviderDeploymentOutcome(std::move(result.GetError()));
+}
+
+DeleteProviderTenantOutcome SecurityHubClient::DeleteProviderTenant(const DeleteProviderTenantRequest& request) const {
+  if (!request.TenantIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteProviderTenant", "Required field: TenantId, is not set");
+    return DeleteProviderTenantOutcome(Aws::Client::AWSError<SecurityHubErrors>(SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [TenantId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providertenants/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTenantId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteProviderTenantOutcome(result.GetResultWithOwnership())
+                            : DeleteProviderTenantOutcome(std::move(result.GetError()));
 }
 
 DescribeActionTargetsOutcome SecurityHubClient::DescribeActionTargets(const DescribeActionTargetsRequest& request) const {
@@ -1288,6 +1358,42 @@ GetMembersOutcome SecurityHubClient::GetMembers(const GetMembersRequest& request
   return result.IsSuccess() ? GetMembersOutcome(result.GetResultWithOwnership()) : GetMembersOutcome(std::move(result.GetError()));
 }
 
+GetProviderDeploymentOutcome SecurityHubClient::GetProviderDeployment(const GetProviderDeploymentRequest& request) const {
+  if (!request.DeploymentIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetProviderDeployment", "Required field: DeploymentId, is not set");
+    return GetProviderDeploymentOutcome(Aws::Client::AWSError<SecurityHubErrors>(SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                 "Missing required field [DeploymentId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providerdeployments/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDeploymentId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetProviderDeploymentOutcome(result.GetResultWithOwnership())
+                            : GetProviderDeploymentOutcome(std::move(result.GetError()));
+}
+
+GetProviderTenantOutcome SecurityHubClient::GetProviderTenant(const GetProviderTenantRequest& request) const {
+  if (!request.TenantIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("GetProviderTenant", "Required field: TenantId, is not set");
+    return GetProviderTenantOutcome(Aws::Client::AWSError<SecurityHubErrors>(SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [TenantId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providertenants/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTenantId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? GetProviderTenantOutcome(result.GetResultWithOwnership())
+                            : GetProviderTenantOutcome(std::move(result.GetError()));
+}
+
 GetRecommendedPolicyV2Outcome SecurityHubClient::GetRecommendedPolicyV2(const GetRecommendedPolicyV2Request& request) const {
   if (!request.MetadataUidHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecommendedPolicyV2", "Required field: MetadataUid, is not set");
@@ -1576,6 +1682,28 @@ ListOrganizationAdminAccountsOutcome SecurityHubClient::ListOrganizationAdminAcc
                             : ListOrganizationAdminAccountsOutcome(std::move(result.GetError()));
 }
 
+ListProviderDeploymentsOutcome SecurityHubClient::ListProviderDeployments(const ListProviderDeploymentsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providerdeployments");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListProviderDeploymentsOutcome(result.GetResultWithOwnership())
+                            : ListProviderDeploymentsOutcome(std::move(result.GetError()));
+}
+
+ListProviderTenantsOutcome SecurityHubClient::ListProviderTenants(const ListProviderTenantsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providertenants");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListProviderTenantsOutcome(result.GetResultWithOwnership())
+                            : ListProviderTenantsOutcome(std::move(result.GetError()));
+}
+
 ListSecurityControlDefinitionsOutcome SecurityHubClient::ListSecurityControlDefinitions(
     const ListSecurityControlDefinitionsRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1624,6 +1752,24 @@ ListTagsForResourceOutcome SecurityHubClient::ListTagsForResource(const ListTags
                             : ListTagsForResourceOutcome(std::move(result.GetError()));
 }
 
+PutProviderParametersOutcome SecurityHubClient::PutProviderParameters(const PutProviderParametersRequest& request) const {
+  if (!request.MessageIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("PutProviderParameters", "Required field: MessageId, is not set");
+    return PutProviderParametersOutcome(Aws::Client::AWSError<SecurityHubErrors>(SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                 "Missing required field [MessageId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providerparameters/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetMessageId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutProviderParametersOutcome(result.GetResultWithOwnership())
+                            : PutProviderParametersOutcome(std::move(result.GetError()));
+}
+
 RegisterConnectorV2Outcome SecurityHubClient::RegisterConnectorV2(const RegisterConnectorV2Request& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1668,6 +1814,25 @@ StartExportJobV2Outcome SecurityHubClient::StartExportJobV2(const StartExportJob
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? StartExportJobV2Outcome(result.GetResultWithOwnership())
                             : StartExportJobV2Outcome(std::move(result.GetError()));
+}
+
+StartProviderDeploymentOutcome SecurityHubClient::StartProviderDeployment(const StartProviderDeploymentRequest& request) const {
+  if (!request.DeploymentIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("StartProviderDeployment", "Required field: DeploymentId, is not set");
+    return StartProviderDeploymentOutcome(Aws::Client::AWSError<SecurityHubErrors>(
+        SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providerdeployments/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDeploymentId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/start");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? StartProviderDeploymentOutcome(result.GetResultWithOwnership())
+                            : StartProviderDeploymentOutcome(std::move(result.GetError()));
 }
 
 TagResourceOutcome SecurityHubClient::TagResource(const TagResourceRequest& request) const {
@@ -1865,6 +2030,42 @@ UpdateOrganizationConfigurationOutcome SecurityHubClient::UpdateOrganizationConf
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateOrganizationConfigurationOutcome(result.GetResultWithOwnership())
                             : UpdateOrganizationConfigurationOutcome(std::move(result.GetError()));
+}
+
+UpdateProviderDeploymentOutcome SecurityHubClient::UpdateProviderDeployment(const UpdateProviderDeploymentRequest& request) const {
+  if (!request.DeploymentIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateProviderDeployment", "Required field: DeploymentId, is not set");
+    return UpdateProviderDeploymentOutcome(Aws::Client::AWSError<SecurityHubErrors>(
+        SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providerdeployments/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDeploymentId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
+  return result.IsSuccess() ? UpdateProviderDeploymentOutcome(result.GetResultWithOwnership())
+                            : UpdateProviderDeploymentOutcome(std::move(result.GetError()));
+}
+
+UpdateProviderTenantOutcome SecurityHubClient::UpdateProviderTenant(const UpdateProviderTenantRequest& request) const {
+  if (!request.TenantIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateProviderTenant", "Required field: TenantId, is not set");
+    return UpdateProviderTenantOutcome(Aws::Client::AWSError<SecurityHubErrors>(SecurityHubErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [TenantId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/providertenants/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTenantId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PATCH);
+  return result.IsSuccess() ? UpdateProviderTenantOutcome(result.GetResultWithOwnership())
+                            : UpdateProviderTenantOutcome(std::move(result.GetError()));
 }
 
 UpdateSecurityControlOutcome SecurityHubClient::UpdateSecurityControl(const UpdateSecurityControlRequest& request) const {

@@ -30,6 +30,10 @@ CustomTemplate& CustomTemplate::operator=(JsonView jsonValue) {
     }
     m_templateInstructionsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("baseSectionsToInclude")) {
+    m_baseSectionsToInclude = jsonValue.GetObject("baseSectionsToInclude");
+    m_baseSectionsToIncludeHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -47,6 +51,10 @@ JsonValue CustomTemplate::Jsonize() const {
       templateInstructionsJsonList[templateInstructionsIndex].AsObject(m_templateInstructions[templateInstructionsIndex].Jsonize());
     }
     payload.WithArray("templateInstructions", std::move(templateInstructionsJsonList));
+  }
+
+  if (m_baseSectionsToIncludeHasBeenSet) {
+    payload.WithObject("baseSectionsToInclude", m_baseSectionsToInclude.Jsonize());
   }
 
   return payload;

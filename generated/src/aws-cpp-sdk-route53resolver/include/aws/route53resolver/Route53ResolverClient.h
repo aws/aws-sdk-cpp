@@ -274,8 +274,9 @@ class AWS_ROUTE53RESOLVER_API Route53ResolverClient : public Aws::Client::AWSJso
   }
 
   /**
-   * <p>Deletes multiple DNS Firewall rules from the specified rule
-   * group.</p><p><h3>See Also:</h3>   <a
+   * <p>Deletes multiple DNS Firewall rules from the specified rule group. Deleting
+   * an AutoAllowlist rule also deletes its managed domain list and the domains that
+   * you allowed.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/BatchDeleteFirewallRule">AWS
    * API Reference</a></p>
    */
@@ -371,8 +372,7 @@ class AWS_ROUTE53RESOLVER_API Route53ResolverClient : public Aws::Client::AWSJso
    * match one of the rule-type variants:
    * <code>FirewallAdvancedContentCategory</code>,
    * <code>FirewallAdvancedThreatCategory</code>, <code>DnsThreatProtection</code>,
-   * <code>PartnerThreatProtection</code>, or <code>AutoAllowlist</code>.
-   * <a>ListFirewallRuleTypes</a> returns the first four. The
+   * <code>PartnerThreatProtection</code>, or <code>AutoAllowlist</code>. The
    * <code>PartnerThreatProtection</code> variant requires an active Amazon Web
    * Services Marketplace subscription to the named partner product.</p> </li> </ul>
    * <p>For rules that require asynchronous provisioning (the
@@ -381,9 +381,10 @@ class AWS_ROUTE53RESOLVER_API Route53ResolverClient : public Aws::Client::AWSJso
    * to <code>COMPLETE</code> once the rule is provisioned: for
    * <code>PartnerThreatProtection</code>, when the marketplace entitlement is
    * verified, and for <code>AutoAllowlist</code>, when DNS Firewall has read the
-   * look-back window of every VPC that uses the rule group, which can take hours for
-   * a rule group that many VPCs use. If provisioning fails, <code>Status</code>
-   * becomes <code>CREATION_FAILED</code> and <code>StatusMessage</code> contains a
+   * look-back window of every VPC that uses the rule group, which can take days for
+   * a rule group that thousands of VPCs use. If provisioning of a
+   * <code>PartnerThreatProtection</code> rule fails, <code>Status</code> becomes
+   * <code>CREATION_FAILED</code> and <code>StatusMessage</code> contains a
    * human-readable reason; the rule is then immutable and must be removed with
    * <a>DeleteFirewallRule</a>.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/CreateFirewallRule">AWS
@@ -441,9 +442,11 @@ class AWS_ROUTE53RESOLVER_API Route53ResolverClient : public Aws::Client::AWSJso
 
   /**
    * <p>Creates a Route 53 Resolver on an Outpost.</p>  <p>This operation
-   * applies to first-generation Outposts only. On second-generation Outposts,
-   * Resolver is enabled by default and managed automatically by Amazon Web Services,
-   * so you don't need to create it.</p> <p><h3>See Also:</h3>   <a
+   * applies to first-generation Outposts only. By default, Amazon Web Services
+   * doesn't set up Resolver on second-generation Outposts. To use Resolver on a
+   * second-generation Outpost, contact Amazon Web Services Support. If your
+   * second-generation Outpost already has Resolver, it keeps it.</p>
+   * <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/CreateOutpostResolver">AWS
    * API Reference</a></p>
    */
@@ -601,7 +604,10 @@ class AWS_ROUTE53RESOLVER_API Route53ResolverClient : public Aws::Client::AWSJso
    * rules) or <code>FirewallThreatProtectionId</code> (for partner-managed and DNS
    * Firewall Advanced rules) — together with <code>FirewallRuleGroupId</code>.</p>
    * <p> <code>DeleteFirewallRule</code> is the only operation that succeeds against
-   * a rule whose <code>Status</code> is <code>CREATION_FAILED</code>.</p><p><h3>See
+   * a rule whose <code>Status</code> is <code>CREATION_FAILED</code>.</p> <p>To
+   * delete an AutoAllowlist rule, identify it by
+   * <code>FirewallThreatProtectionId</code>. Deleting an AutoAllowlist rule also
+   * deletes its managed domain list and the domains that you allowed.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/DeleteFirewallRule">AWS
    * API Reference</a></p>
@@ -1596,10 +1602,8 @@ class AWS_ROUTE53RESOLVER_API Route53ResolverClient : public Aws::Client::AWSJso
    * <code>PartnerThreatProtection</code>), the response also includes a
    * <a>SubscriptionInfo</a> identifying the Amazon Web Services Marketplace product
    * that backs it; absence of <code>SubscriptionInfo</code> means the variant is
-   * fully managed by Amazon Web Services and requires no separate subscription.</p>
-   * <p>This operation doesn't return the <code>AutoAllowlist</code> variant.
-   * Configure an AutoAllowlist rule with <a>AutoAllowlistConfig</a>.</p><p><h3>See
-   * Also:</h3>   <a
+   * fully managed by Amazon Web Services and requires no separate
+   * subscription.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/ListFirewallRuleTypes">AWS
    * API Reference</a></p>
    */

@@ -51,6 +51,34 @@ Snapshot& Snapshot::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                   }
                 }
                 m_snapshotTimeHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "ExpirationTime") {
+                auto tag = decoder->PopNextTagVal();
+                if (tag.has_value() &&
+                    tag.value() == 1)  // 1 represents Epoch-based date/time. See https://www.rfc-editor.org/rfc/rfc8949.html#tags
+                {
+                  auto dateType = decoder->PeekType();
+                  if (dateType.has_value()) {
+                    if (dateType.value() == Aws::Crt::Cbor::CborType::Float) {
+                      auto val = decoder->PopNextFloatVal();
+                      if (val.has_value()) {
+                        m_expirationTime = Aws::Utils::DateTime(val.value());
+                      }
+                    } else {
+                      auto val = decoder->PopNextUnsignedIntVal();
+                      if (val.has_value()) {
+                        m_expirationTime = Aws::Utils::DateTime(val.value());
+                      }
+                    }
+                  }
+                }
+                m_expirationTimeHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "SnapshotProperties") {
+                m_snapshotProperties = SnapshotProperties(decoder);
+                m_snapshotPropertiesHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -99,6 +127,34 @@ Snapshot& Snapshot::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecoder>
                 }
               }
               m_snapshotTimeHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "ExpirationTime") {
+              auto tag = decoder->PopNextTagVal();
+              if (tag.has_value() &&
+                  tag.value() == 1)  // 1 represents Epoch-based date/time. See https://www.rfc-editor.org/rfc/rfc8949.html#tags
+              {
+                auto dateType = decoder->PeekType();
+                if (dateType.has_value()) {
+                  if (dateType.value() == Aws::Crt::Cbor::CborType::Float) {
+                    auto val = decoder->PopNextFloatVal();
+                    if (val.has_value()) {
+                      m_expirationTime = Aws::Utils::DateTime(val.value());
+                    }
+                  } else {
+                    auto val = decoder->PopNextUnsignedIntVal();
+                    if (val.has_value()) {
+                      m_expirationTime = Aws::Utils::DateTime(val.value());
+                    }
+                  }
+                }
+              }
+              m_expirationTimeHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "SnapshotProperties") {
+              m_snapshotProperties = SnapshotProperties(decoder);
+              m_snapshotPropertiesHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -118,6 +174,12 @@ void Snapshot::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_snapshotTimeHasBeenSet) {
     mapSize++;
   }
+  if (m_expirationTimeHasBeenSet) {
+    mapSize++;
+  }
+  if (m_snapshotPropertiesHasBeenSet) {
+    mapSize++;
+  }
 
   encoder.WriteMapStart(mapSize);
 
@@ -125,6 +187,17 @@ void Snapshot::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("SnapshotTime"));
     encoder.WriteTag(1);  // 1 represents Epoch-based date/time. See https://www.rfc-editor.org/rfc/rfc8949.html#tags
     encoder.WriteUInt(m_snapshotTime.Seconds());
+  }
+
+  if (m_expirationTimeHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("ExpirationTime"));
+    encoder.WriteTag(1);  // 1 represents Epoch-based date/time. See https://www.rfc-editor.org/rfc/rfc8949.html#tags
+    encoder.WriteUInt(m_expirationTime.Seconds());
+  }
+
+  if (m_snapshotPropertiesHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("SnapshotProperties"));
+    m_snapshotProperties.CborEncode(encoder);
   }
 }
 

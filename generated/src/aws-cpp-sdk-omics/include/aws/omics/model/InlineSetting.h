@@ -110,7 +110,8 @@ class InlineSetting {
   /**
    * <p>Per-run workflow parameters. Merged with
    * <code>defaultRunSetting.parameters</code>; values in this object take precedence
-   * when keys overlap.</p>
+   * when keys overlap. If this entry specifies <code>parametersUri</code>, the run
+   * doesn't use <code>defaultRunSetting.parameters</code>.</p>
    */
   inline Aws::Utils::DocumentView GetParameters() const { return m_parameters; }
   inline bool ParametersHasBeenSet() const { return m_parametersHasBeenSet; }
@@ -191,6 +192,40 @@ class InlineSetting {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The S3 URI of a JSON file in your bucket that contains the parameters for
+   * this run. Specify either <code>parameters</code> or <code>parametersUri</code>
+   * for this run, not both. If you specify both, only this run fails. When you
+   * specify <code>parametersUri</code>, the run uses only this file and doesn't use
+   * <code>defaultRunSetting.parameters</code>.</p> <p>Amazon Web Services
+   * HealthOmics validates this file in the same way that it validates the
+   * <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't
+   * valid, Amazon Web Services HealthOmics fails only this run with the failure
+   * reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check
+   * <code>failureReason</code> and <code>statusMessage</code> in the
+   * <code>GetRun</code> response, correct the file, and start the run again. For
+   * more information about permissions, limits, and other requirements, see <a
+   * href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon
+   * Web Services HealthOmics run inputs</a> and <a
+   * href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web
+   * Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics
+   * User Guide.</p>
+   */
+  inline const Aws::String& GetParametersUri() const { return m_parametersUri; }
+  inline bool ParametersUriHasBeenSet() const { return m_parametersUriHasBeenSet; }
+  template <typename ParametersUriT = Aws::String>
+  void SetParametersUri(ParametersUriT&& value) {
+    m_parametersUriHasBeenSet = true;
+    m_parametersUri = std::forward<ParametersUriT>(value);
+  }
+  template <typename ParametersUriT = Aws::String>
+  InlineSetting& WithParametersUri(ParametersUriT&& value) {
+    SetParametersUri(std::forward<ParametersUriT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_runSettingId;
 
@@ -207,6 +242,8 @@ class InlineSetting {
   Aws::Map<Aws::String, Aws::String> m_runTags;
 
   Aws::Utils::Document m_engineSettings;
+
+  Aws::String m_parametersUri;
   bool m_runSettingIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
   bool m_outputUriHasBeenSet = false;
@@ -215,6 +252,7 @@ class InlineSetting {
   bool m_outputBucketOwnerIdHasBeenSet = false;
   bool m_runTagsHasBeenSet = false;
   bool m_engineSettingsHasBeenSet = false;
+  bool m_parametersUriHasBeenSet = false;
 };
 
 }  // namespace Model

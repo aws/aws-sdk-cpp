@@ -36,8 +36,8 @@ class ProviderConfiguration {
 
   ///@{
   /**
-   * <p>Configuration for a GitHub.com integration using the OAuth authorization code
-   * flow.</p>
+   * <p>Configuration for a GitHub.com integration. Authorize it with either an OAuth
+   * authorization code or an organization owner's access token.</p>
    */
   inline const GitHubConfiguration& GetGithub() const { return m_github; }
   inline bool GithubHasBeenSet() const { return m_githubHasBeenSet; }

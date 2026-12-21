@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/continuum/Continuum_EXPORTS.h>
+#include <aws/continuum/model/CodeSourceRepository.h>
 #include <aws/continuum/model/IssuePhase.h>
 #include <aws/continuum/model/IssueSeverity.h>
 #include <aws/continuum/model/IssueStatus.h>
@@ -36,6 +37,28 @@ class IssueSummary {
   AWS_CONTINUUM_API IssueSummary(Aws::Utils::Json::JsonView jsonValue);
   AWS_CONTINUUM_API IssueSummary& operator=(Aws::Utils::Json::JsonView jsonValue);
   AWS_CONTINUUM_API Aws::Utils::Json::JsonValue Jsonize() const;
+
+  ///@{
+  /**
+   * <p>The historical repository or archive this item came from. Absent when source
+   * lineage is not yet pinned, or when older records cannot be resolved. Absence
+   * means unknown, not the currently configured repository. An issue carries its
+   * primary finding's source; all sourced members must have compatible repository
+   * provenance.</p>
+   */
+  inline const CodeSourceRepository& GetSourceRepository() const { return m_sourceRepository; }
+  inline bool SourceRepositoryHasBeenSet() const { return m_sourceRepositoryHasBeenSet; }
+  template <typename SourceRepositoryT = CodeSourceRepository>
+  void SetSourceRepository(SourceRepositoryT&& value) {
+    m_sourceRepositoryHasBeenSet = true;
+    m_sourceRepository = std::forward<SourceRepositoryT>(value);
+  }
+  template <typename SourceRepositoryT = CodeSourceRepository>
+  IssueSummary& WithSourceRepository(SourceRepositoryT&& value) {
+    SetSourceRepository(std::forward<SourceRepositoryT>(value));
+    return *this;
+  }
+  ///@}
 
   ///@{
   /**
@@ -243,6 +266,8 @@ class IssueSummary {
   }
   ///@}
  private:
+  CodeSourceRepository m_sourceRepository;
+
   Aws::String m_issueId;
 
   Aws::String m_issueArn;
@@ -266,6 +291,7 @@ class IssueSummary {
   Aws::Utils::DateTime m_createdAt{};
 
   Aws::Utils::DateTime m_updatedAt{};
+  bool m_sourceRepositoryHasBeenSet = false;
   bool m_issueIdHasBeenSet = false;
   bool m_issueArnHasBeenSet = false;
   bool m_nameHasBeenSet = false;

@@ -18,6 +18,10 @@ namespace Model {
 IssueSummary::IssueSummary(JsonView jsonValue) { *this = jsonValue; }
 
 IssueSummary& IssueSummary::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("sourceRepository")) {
+    m_sourceRepository = jsonValue.GetObject("sourceRepository");
+    m_sourceRepositoryHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("issueId")) {
     m_issueId = jsonValue.GetString("issueId");
     m_issueIdHasBeenSet = true;
@@ -71,6 +75,10 @@ IssueSummary& IssueSummary::operator=(JsonView jsonValue) {
 
 JsonValue IssueSummary::Jsonize() const {
   JsonValue payload;
+
+  if (m_sourceRepositoryHasBeenSet) {
+    payload.WithObject("sourceRepository", m_sourceRepository.Jsonize());
+  }
 
   if (m_issueIdHasBeenSet) {
     payload.WithString("issueId", m_issueId);

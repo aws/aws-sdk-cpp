@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
@@ -49,9 +50,33 @@ class RebuildRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The time of the snapshot to rebuild the WorkSpace from. Use a
+   * <code>SnapshotTime</code> value from <code>RebuildSnapshots</code> in the
+   * <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time,
+   * WorkSpaces rebuilds the WorkSpace from its most recent snapshot.</p>
+   */
+  inline const Aws::Utils::DateTime& GetSelectedSnapshotTimestamp() const { return m_selectedSnapshotTimestamp; }
+  inline bool SelectedSnapshotTimestampHasBeenSet() const { return m_selectedSnapshotTimestampHasBeenSet; }
+  template <typename SelectedSnapshotTimestampT = Aws::Utils::DateTime>
+  void SetSelectedSnapshotTimestamp(SelectedSnapshotTimestampT&& value) {
+    m_selectedSnapshotTimestampHasBeenSet = true;
+    m_selectedSnapshotTimestamp = std::forward<SelectedSnapshotTimestampT>(value);
+  }
+  template <typename SelectedSnapshotTimestampT = Aws::Utils::DateTime>
+  RebuildRequest& WithSelectedSnapshotTimestamp(SelectedSnapshotTimestampT&& value) {
+    SetSelectedSnapshotTimestamp(std::forward<SelectedSnapshotTimestampT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_workspaceId;
+
+  Aws::Utils::DateTime m_selectedSnapshotTimestamp{};
   bool m_workspaceIdHasBeenSet = false;
+  bool m_selectedSnapshotTimestampHasBeenSet = false;
 };
 
 }  // namespace Model

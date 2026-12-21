@@ -22,6 +22,10 @@ GetCodeIssueResult::GetCodeIssueResult(const Aws::AmazonWebServiceResult<JsonVal
 GetCodeIssueResult& GetCodeIssueResult::operator=(const Aws::AmazonWebServiceResult<JsonValue>& result) {
   m_HttpResponseCode = result.GetResponseCode();
   JsonView jsonValue = result.GetPayload().View();
+  if (jsonValue.ValueExists("sourceRepository")) {
+    m_sourceRepository = jsonValue.GetObject("sourceRepository");
+    m_sourceRepositoryHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("issueId")) {
     m_issueId = jsonValue.GetString("issueId");
     m_issueIdHasBeenSet = true;

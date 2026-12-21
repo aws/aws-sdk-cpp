@@ -377,7 +377,19 @@ class GetRunResult {
 
   ///@{
   /**
-   * <p>The run's resource digests.</p>
+   * <p>The run's resource digests.</p> <p>For a run that you started with
+   * <code>parametersUri</code>, <code>GetRun</code> returns either
+   * <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If
+   * the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services
+   * HealthOmics can read it, <code>GetRun</code> returns all of its digests in
+   * <code>resourceDigests</code>. If the file is larger, or Amazon Web Services
+   * HealthOmics can't read it, <code>GetRun</code> returns
+   * <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p>
+   * <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon
+   * Web Services HealthOmics has no digest file for the run,
+   * <code>resourceDigests</code> contains only the digests of container images and
+   * of the <code>engineConfig</code> file. For more information, see
+   * <code>resourceDigestsUri</code>.</p>
    */
   inline const Aws::Map<Aws::String, Aws::String>& GetResourceDigests() const { return m_resourceDigests; }
   template <typename ResourceDigestsT = Aws::Map<Aws::String, Aws::String>>
@@ -834,6 +846,43 @@ class GetRunResult {
   ///@}
 
   ///@{
+  /**
+   * <p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS
+   * URL for a JSON file that contains the digest of every input URI of the run. The
+   * file is one JSON object that maps each input URI to its digest, in the same form
+   * as <code>resourceDigests</code>. The digest of an S3 object starts with
+   * <code>etag:</code>, the digest of a container image starts with
+   * <code>sha256:</code>, and the value for an <code>omics://</code> URI is
+   * <code>ACTIVE</code>.</p> <p>When <code>GetRun</code> returns this field, it
+   * omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when
+   * any of the following is true:</p> <ul> <li> <p>You did not start the run with
+   * <code>parametersUri</code>.</p> </li> <li> <p>The digest file is 1,000,000 bytes
+   * or smaller and Amazon Web Services HealthOmics can read it. In this case,
+   * <code>GetRun</code> returns all of its digests in
+   * <code>resourceDigests</code>.</p> </li> <li> <p>Amazon Web Services HealthOmics
+   * is still validating the parameters, or validation failed.</p> </li> <li> <p>The
+   * run started before this field was available.</p> </li> <li> <p>Amazon Web
+   * Services HealthOmics could not record the file or create the URL.</p> </li>
+   * </ul> <p>In the last three cases, <code>resourceDigests</code> contains only the
+   * digests of container images and of the <code>engineConfig</code> file.</p>
+   * <p>The presigned URL expires after a limited time. Call <code>GetRun</code>
+   * again to get a new URL. Treat the URL as a credential. You must not share or log
+   * it, because anyone who has it can read the file.</p>
+   */
+  inline const Aws::String& GetResourceDigestsUri() const { return m_resourceDigestsUri; }
+  template <typename ResourceDigestsUriT = Aws::String>
+  void SetResourceDigestsUri(ResourceDigestsUriT&& value) {
+    m_resourceDigestsUriHasBeenSet = true;
+    m_resourceDigestsUri = std::forward<ResourceDigestsUriT>(value);
+  }
+  template <typename ResourceDigestsUriT = Aws::String>
+  GetRunResult& WithResourceDigestsUri(ResourceDigestsUriT&& value) {
+    SetResourceDigestsUri(std::forward<ResourceDigestsUriT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -942,6 +991,8 @@ class GetRunResult {
 
   Aws::String m_parametersUri;
 
+  Aws::String m_resourceDigestsUri;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_arnHasBeenSet = false;
@@ -990,6 +1041,7 @@ class GetRunResult {
   bool m_outputUriPrefixModeHasBeenSet = false;
   bool m_requesterPaysEnabledHasBeenSet = false;
   bool m_parametersUriHasBeenSet = false;
+  bool m_resourceDigestsUriHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

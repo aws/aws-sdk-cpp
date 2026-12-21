@@ -67,7 +67,7 @@ class GetFirewallDomainListResult {
   ///@{
   /**
    * <p>For an AutoAllowlist domain list, the threat protection ID of the
-   * auto-allowlist rule that owns this domain list. Provide it to
+   * AutoAllowlist rule that owns this domain list. Provide it to
    * <a>ListFirewallRuleDomains</a> to review the observed, allowed, and denied
    * domains. Present only when <code>ManagedListType</code> is
    * <code>AUTOALLOWLIST</code>.</p>

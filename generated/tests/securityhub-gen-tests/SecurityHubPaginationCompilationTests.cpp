@@ -26,12 +26,14 @@
 #include <aws/securityhub/model/GetSoftwareV2PaginationTraits.h>
 #include <aws/securityhub/model/ListConfigurationPoliciesPaginationTraits.h>
 #include <aws/securityhub/model/ListEnabledProductsForImportPaginationTraits.h>
+#include <aws/securityhub/model/ListProviderTenantsPaginationTraits.h>
 #include <aws/securityhub/model/GetInsightsPaginationTraits.h>
 #include <aws/securityhub/model/ListStandardsControlAssociationsPaginationTraits.h>
 #include <aws/securityhub/model/GetSoftwareResourcesV2PaginationTraits.h>
 #include <aws/securityhub/model/GetResourcesV2PaginationTraits.h>
 #include <aws/securityhub/model/GetFindingsPaginationTraits.h>
 #include <aws/securityhub/model/ListMembersPaginationTraits.h>
+#include <aws/securityhub/model/ListProviderDeploymentsPaginationTraits.h>
 #include <aws/securityhub/model/GetEnabledStandardsPaginationTraits.h>
 #include <aws/securityhub/model/DescribeStandardsPaginationTraits.h>
 #include <aws/securityhub/model/GetRecommendedPolicyV2PaginationTraits.h>
